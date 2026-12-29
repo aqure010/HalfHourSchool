@@ -1,0 +1,483 @@
+= Where AI fits in your week | Find tasks worth handing over.
+Good candidates share four signs: they come **often**, they involve **text or data**, a mistake is **easy to notice**, and a draft saves real time. Keep away from tasks where nobody can tell a bad result from a good one.
+sort: Is it a good first task for AI?
+  Good start: First drafts of routine replies ; Turning meeting notes into a task list ; Sorting survey comments by topic
+  Poor start: Approving loans with no review ; Choosing who is laid off ; A task done once in ten years
+match: Which sign is it?
+  “I do this every morning” = it comes often
+  “It is mostly emails and forms” = it is text or data
+  “I would see an error at once” = mistakes are easy to notice
+  “The first draft takes me an hour” = a draft saves real time
+order: Find your first AI task.
+  Write down what you do for one week
+  Mark what repeats
+  Cross out what is too risky to get wrong
+  Estimate the minutes each one takes
+  Try the one with the most minutes and the least risk
+? Why start with a task where errors are easy to notice? | You can catch mistakes before they spread | The model works harder on such a task | It costs less per request | Nobody else will see it | You learn its limits safely.
+
+= Draw the workflow first | See the steps before you add AI.
+A **workflow** is what happens from start to finish: a trigger, steps, decisions, and a result. Draw today’s version first. Adding AI to a messy process gives you a faster mess. Then mark each step: a person, AI, or ordinary software.
+order: A small shop handles email orders. Put the steps in order.
+  An order email arrives
+  AI pulls out name, items and address
+  Software checks the stock
+  A person confirms anything unusual
+  Software creates the shipping label
+  AI drafts the confirmation message
+match: Match the part of a workflow.
+  Trigger = what starts it
+  Step = one piece of work
+  Decision = a point where the path can split
+  Handoff = the moment work passes to someone else
+sort: Who should do it?
+  AI: Read a messy email and find the items ; Draft a friendly reply
+  Ordinary software: Subtract 3 from the stock count ; Add up the price and tax
+  A person: Decide on a refund for a special case ; Call an angry long-time customer
+? Why not let AI add up the total? | Ordinary software is exact and cheaper | AI cannot read any kind of number | Totals are secret | Customers would object | Use exact tools for exact work.
+
+= Is it worth it? | Do the sums before you build.
+Time saved is not “AI is fast”. It is: minutes before, minus minutes after **including checking and fixing**, times how often. Then subtract the cost of tools and of setting it up.
+|Task|Before|After, with checking|Per week|Saved per week
+|Reply drafts|6 min|2 min|50|200 min
+|Monthly report|90 min|75 min|0.25|about 4 min
+lab: cost
+match: Match the number to its meaning.
+  Time before = how long a person takes now
+  Review time = minutes spent checking the AI’s work
+  Error cost = what a mistake costs to repair
+  Volume = how often the task comes up
+sort: Is it likely worth automating?
+  Likely: 300 similar messages a week, one minute saved each ; A daily report that takes an hour to assemble
+  Unlikely: A yearly letter that takes ten minutes ; A task where checking takes as long as doing it ; A task that changes completely each time
+? A draft saves 5 minutes but needs 4 minutes of checking. What is the real saving? | 1 minute | 5 minutes | 9 minutes | 4 minutes | Checking counts.
+? You save 2 minutes on a task done 90 times a week. How much is that? | 3 hours a week | 90 minutes a week | 45 minutes a week | 2 hours a week | 180 minutes.
+
+= The right amount of review | Match checking to risk.
+Reviewing everything is slow; reviewing nothing is reckless. Ask: how **bad** is a mistake, can it be **undone**, and who is **affected**? A person who approves every item without reading is not a safeguard. That is called **automation bias**: trusting the machine because it is usually right.
+sort: How much review does it need?
+  Spot check: Tags on your own photo library ; Suggested replies you edit before sending
+  Review every one: Emails to customers about money ; Text for a public website
+  Expert decides: A change to a patient’s treatment ; Terms in a signed contract
+match: Match the control.
+  Spot check = look at a small random sample
+  Approval step = nothing goes out until a person agrees
+  Undo = a way to reverse the action
+  Audit log = a record of what was done and by whom
+order: Set up review for a new workflow.
+  Review every result for the first weeks
+  Write down each kind of mistake
+  Fix the causes of the common ones
+  Move the safe kinds to spot checks
+  Keep full review for the risky kinds
+? A clerk clicks “approve” 400 times an hour. What is the danger? | Approval without reading | The computer slows down | The clerk learns too much | The log gets too short | Automation bias.
+
+= Choose a tool | Compare on what matters to you.
+Do not start from “which AI is best?” Start from your task, your data and your budget. Then test two or three tools on the **same** real cases. Demos show the best day; your own cases show a normal one.
+order: Choose a tool sensibly.
+  Write down the task and what good looks like
+  List your must-haves, such as privacy or language
+  Pick two or three tools that meet them
+  Try each on the same ten real cases
+  Compare quality, price and effort, then decide
+spot: Tap the signs that should worry you in a sales page.
+  Works with common file types.
+  * “100% accurate, guaranteed.” :: No honest vendor can promise this.
+  * No page says what happens to your data. :: Storage and use must be clear before you upload.
+  A free trial with your own files.
+  * You cannot export your work. :: You would be locked in.
+match: Match the question to the risk.
+  “Is our text used to train your models?” = privacy
+  “Can we download everything?” = being locked in
+  “What does it cost at ten times the volume?” = surprise bills
+  “Who else can see it?” = access
+sort: Must-have or nice-to-have for a clinic’s notes?
+  Must-have: Meets health privacy law ; A clear record of who saw what
+  Nice-to-have: A dark theme ; A choice of voices
+? What is wrong with choosing from a vendor’s demo? | Its examples were picked to look good | Demos are always false from start to end | Demos are too long | Demos use old computers | Bring your own cases.
+
+= Emails and letters | Go from rough notes to a sent message.
+The best input for an email is your **own rough notes**: what happened, what you want, what you can offer. The model arranges; you decide. Then read it as the receiver.
+prompt: A supplier’s delivery was a week late and you lost a sale. You want a discount on the next order and to stay on good terms. Write the prompt.
+  + Says what happened :: late|delay|week
+  + Says what you want :: discount|credit|reduc|% off
+  + Sets the tone :: tone|friendly|polite|firm|good terms|respectful|calm
+  + Gives a limit :: \d+|short|brief
+  = Write an email to our supplier, Ana, under 120 words. Their delivery came a week late and we lost a sale. Ask for 10% off our next order. Firm but friendly: we have worked together for four years and want to continue. Ask for an answer by Friday.
+order: From notes to sent.
+  Write rough notes: facts, goal, limits
+  Get a draft
+  Cut what you would never say
+  Check names, dates and promises
+  Read it once as the receiver
+  Send it yourself
+spot: Tap what to fix before this goes out.
+  Hi Ana, thank you for your message.
+  * As per my previous email, please be advised accordingly. :: Stiff, and it says nothing.
+  We would like to find a fair solution.
+  * We will never order from anyone else. :: A promise you did not make.
+  * Best, [Your Name] :: An unfilled blank.
+match: Match the tone to the case.
+  A late payment, first reminder = light and helpful
+  A late payment, third reminder = firm, with a date
+  Condolences = short and personal, in your own words
+  A complaint = factual, with what you ask for
+? Which message should you mostly write yourself? | A note to a grieving friend | A reminder of opening hours | A thank-you for an order | A room booking | The effort is the message.
+
+= Long documents | Read faster without missing what counts.
+A summary is a **map**, not the land. Say what you are reading **for**. “Summarize” gives you a general digest; “list every duty the tenant has, with the clause number” gives you something to act on. Then read those clauses yourself.
+prompt: You got a 30-page service contract. Ask for what a buyer must know before signing.
+  + Says what to look for :: cost|fee|price|cancel|duty|duties|deadline|renew|risk|liab
+  + Asks for the location :: clause|page|section|quote
+  + Asks for a usable format :: list|table|bullet
+  + Leaves room for gaps :: not (stated|mentioned|there|in)|missing|unclear|if
+  = From the contract below, make a table of every fee, deadline, renewal and cancellation term. Give the clause number and the exact words. Mark anything unclear. If a topic is not mentioned, say so.
+sort: Which question gets a useful answer?
+  Useful: What can they charge me for, and where does it say so? ; What must I do within 30 days? ; How do I cancel?
+  Too general: What do you think? ; Is it a good contract? ; Summarize it
+order: Read a long report with AI.
+  Decide what you need from it
+  Ask for the parts about that, with page numbers
+  Open and read those pages
+  Ask about what you did not understand
+  Write your own conclusion
+match: Match the document to the best question.
+  A lease = what does each side have to do, and by when?
+  A research paper = what was tested, on whom, and what was found?
+  A policy change = what is different from the old version?
+  A set of minutes = who agreed to do what?
+? A summary leaves out a penalty clause. Whose problem is it once you sign? | Yours | The model’s | The printer’s | Nobody’s | So read the clauses that matter.
+
+= Research you can stand behind | Use AI to search, not to believe.
+Tools that search the web give better answers than a model alone, and they still misread pages. Prefer the **original** source to someone’s retelling. Note the **date**. And look for the case **against** your idea, not only for it.
+order: Research a question.
+  Write one precise question
+  Ask for search terms and likely sources
+  Collect sources, original ones first
+  Open each and note the claim, date and page
+  Look for sources that disagree
+  Write the answer with its uncertainty
+sort: Original source or retelling?
+  Original: The census table itself ; A company’s own yearly report ; The published study
+  Retelling: A blog about the study ; A news summary of the report ; A chatbot’s account of the census
+spot: Tap the weak points in these notes.
+  Question: did bus use rise in our city from 2020 to 2024?
+  * Source: “the internet”. :: Name the page, so others can check.
+  City transport report, table 4, page 12.
+  * “Ridership doubled” (from a 2016 article). :: Too old for the question.
+  * All three articles copy one press release. :: Three copies are one source.
+match: Match the habit to its reason.
+  Note the date = facts expire
+  Seek disagreement = you may be wrong
+  Open every source = the summary may misread it
+  Keep page numbers = others can check you
+? Three websites say the same thing and all cite one study. How many sources do you have? | One | Three | Four | None | Follow them to the origin.
+
+= Compare and decide | Build a table that supports a choice.
+AI is good at laying out options. It does not know **what you value**. Give it your criteria and their weight; check the facts in each cell; and make the choice yourself.
+prompt: You are choosing between three used cars. Ask for a comparison that fits a family of five with a budget of $15,000.
+  + States your needs :: five|family|seats
+  + States the budget :: 15[, ]?000|budget
+  + Names criteria :: safety|cost|fuel|mileage|reliab|repair|insurance
+  + Asks for a table or ranking :: table|rank|compare|column
+  + Handles missing facts :: missing|unknown|not (given|sure|known)|don.t guess|do not guess
+  = Compare the three cars below for a family of five with a budget of $15,000. Table columns: price, mileage, seats, safety rating, yearly fuel cost, known faults. Use only the details I give; write “unknown” where one is missing. Then rank them, with safety counting double.
+sort: Who decides it?
+  You: Safety counts double ; We will not go over budget ; We can live with an old radio
+  Facts to look up: The crash-test rating ; The yearly insurance price ; The number of earlier owners
+match: Match the term.
+  Criterion = something you judge every option by
+  Weight = how much a criterion counts
+  Deal-breaker = a fault that rules an option out
+  Trade-off = gaining one thing by giving up another
+order: Decide with a table.
+  Name the deal-breakers
+  Choose and weigh the criteria
+  Fill in the facts and check them
+  Score each option
+  Ask if the result surprises you, and why
+? The table says B, your gut says A. What is the useful step? | Find the criterion you left out | Always follow what the table says | Always follow your gut | Ask for a longer table | The gap shows a value you did not write down.
+
+= Learn with AI | Use it as a tutor, not a ghostwriter.
+If it does the work, you do not learn. Ask it to **question** you, to explain in another way, to find the flaw in **your** answer. Try first, then compare. And check its facts, since a tutor can be wrong.
+sort: Does it help you learn?
+  Helps: Quiz me one question at a time ; Tell me where my reasoning breaks, not the answer ; Explain it with a cooking comparison
+  Does the work for you: Write my essay ; Give me all the answers ; Do my worksheet
+prompt: You are learning fractions, a language, or anything else. Ask for a tutor who makes you think.
+  + Names the topic and your level :: beginner|level|grade|know|learning|basics|intermediate
+  + Asks to be questioned :: quiz|ask me|question
+  + Holds back the answer :: (don.t|do not|without) (give|giving|tell|telling|show)|hint|let me try|wait
+  = I am a beginner learning fractions and I know how to add whole numbers. Ask me one question at a time. If I am wrong, give me a hint and do not tell me the answer until I have tried twice.
+order: Study one hard idea.
+  Try to explain it from memory
+  Ask where your explanation is wrong
+  Read the correction in a trusted source
+  Explain it again in your own words
+  Test yourself tomorrow
+match: Match the study method.
+  Retrieval = pulling the answer from memory
+  Spacing = coming back after a few days
+  Worked example = seeing one full solution first
+  Teach-back = explaining it to someone else
+? Why answer before you look? | Pulling it from memory makes it stick | It saves the tutor’s time | The tool needs your answer to work | Wrong answers are deleted | Effort is what builds memory.
+
+= Tidy messy data | Turn scraps into a clean table.
+Names typed five ways, dates in three formats, notes in one long cell: language models are good at this kind of cleanup. Ask for a **fixed format**, keep the **original** next to the result, and count: did 200 rows go in and 200 come out?
+|Original|Name|Date|Amount
+|smith, J. paid $40 mar 3|J. Smith|2026-03-03|40.00
+|Lee Ann - 3/5/26 - 25|Ann Lee|2026-03-05|25.00
+order: Clean a messy list safely.
+  Save a copy of the original
+  Decide on the columns and their formats
+  Test on ten rows and correct the prompt
+  Run the rest in batches
+  Compare row counts and totals with the original
+spot: The second row above has a hidden problem. Tap what could be wrong.
+  The amount has two decimals.
+  * “Lee Ann” may be a first name, not “Ann Lee”. :: The model guessed. Ask it to mark guesses.
+  * 3/5/26 could be 3 May in many countries. :: Say which date order the data uses.
+  The first row has a name.
+match: Match the check to the error it finds.
+  Row count = rows lost or doubled
+  Column total = amounts changed
+  Random sample of 20 = small wording errors
+  List of unique names = one person spelled two ways
+sort: Say it in the prompt, or check it afterward?
+  In the prompt: Dates are day first ; Write “unclear” when unsure
+  Afterward: The totals still match ; No row is missing
+? 200 rows went in and 197 came out. What now? | Find the three missing rows | Accept it; that is close | Run it once more and hope | Add three empty rows | Lost rows mean lost facts.
+
+= Ask questions of a spreadsheet | Let AI write the formula.
+Do not ask the model to add your column in its head. Ask it for the **formula**, or let it run code on the file. Then test the formula on three rows you can work out by hand.
+```
+=SUMIFS(C2:C500, B2:B500, "North", A2:A500, ">="&DATE(2026,1,1))
+```
+This adds column C where column B is North and the date in column A is in 2026 or later.
+prompt: Column A has dates, B has regions, C has sales. Ask for a formula that gives the average sale in the South region, and for an explanation.
+  + Describes the columns :: column|\b[ABC]\b
+  + Names the tool :: excel|sheets|spreadsheet
+  + Says what to compute :: average|mean
+  + Asks for an explanation or test :: explain|step|test|check|why
+  = In Google Sheets, column A has dates, B has regions and C has sales, rows 2 to 500. Give me a formula for the average sale in the South region. Explain each part and tell me how to test it on a few rows.
+match: Match the function to its job.
+  SUMIFS = adds numbers that meet conditions
+  COUNTIF = counts cells that meet a condition
+  AVERAGEIF = averages numbers that meet a condition
+  XLOOKUP = finds a value and returns its partner
+sort: Which question can the sheet answer?
+  Yes: Which region sold most in March? ; How many orders were over $500?
+  Not from this sheet: Why did customers leave? ; What will rivals do next year?
+order: Get a formula you can trust.
+  Say which tool and what is in each column
+  Describe the result in plain words
+  Paste the formula into a copy
+  Test it on rows you worked out by hand
+  Use it on the real sheet
+? The formula gives a number. What makes you trust it? | It matched rows you worked out by hand | It has many brackets | It has no error message in any cell | The model was confident | A wrong formula can run without any error.
+
+= Meetings | From talk to tasks.
+Tell people before you record: in some places consent is required by law, and it is good manners everywhere. The useful output is not a transcript but three lists: **decisions**, **tasks with owner and date**, and **open questions**.
+prompt: You have a rough transcript of a planning meeting. Ask for something the team can act on.
+  + Decisions :: decision|decided|agreed
+  + Tasks with an owner :: (task|action)[\s\S]*(owner|who|person|name)
+  + Dates :: date|deadline|when|due
+  + Open questions :: open|unresolved|undecided|question
+  + No guessing :: guess|not (assign|stated|clear|mention)|unclear|missing|no owner
+  = From the transcript below, list: 1) decisions made, 2) tasks with owner and due date, 3) open questions. Quote the words that show each decision. If a task has no owner or date, write “no owner” or “no date”. Do not guess.
+sort: Where does the line belong?
+  Decision: “OK, we go with the blue version.” ; “Then the launch moves to June.”
+  Task: “Sam, can you call the printer by Tuesday?” ; “I’ll send the numbers tonight.”
+  Open question: “Do we need a permit?” ; “Who pays for the extra stand?”
+order: Handle a meeting well.
+  Tell everyone and get consent to record
+  Hold the meeting
+  Get the three lists
+  Correct them while you still remember
+  Send them out the same day
+spot: Tap the errors these AI notes may hide.
+  The team talked about the summer fair.
+  * Decision: hire a band. :: Someone suggested it. Was it agreed? Check the quote.
+  * Task: Maria to book the hall. :: There are two Marias in the team.
+  The next meeting is on May 6.
+? AI notes say “Decision: hire a band”. What do you ask for? | The words that show it was agreed | A longer list of all the decisions | The name of the band | A second summary | A suggestion is not a decision.
+? What do you do before recording a meeting? | Tell people and get their consent | Put the recorder out of sight | Send the notes first | Ask only the manager | It may be required by law, and it is fair.
+? A task in the notes has no owner. What should the notes say? | “No owner”, so the team assigns one | The name that seems the most likely | The manager’s name | Nothing; leave the task out | A guess would look like a fact.
+? Why send the notes the same day? | People can still correct them | The recording expires at night | Old notes cannot be opened | It is cheaper by day | Memory fades quickly.
+
+= Customer support | Draft fast, answer truthfully.
+A good support flow: read the message, find the right policy, draft an answer **from the policy**, and pass hard cases to a person. In 2024 a Canadian tribunal held Air Canada to a wrong answer its website chatbot gave about a refund. A company answers for what its bot says.
+order: Handle one support message.
+  Sort it: billing, delivery, fault or other
+  Fetch the policy and the order record
+  Draft a reply from those facts only
+  Send risky or unclear cases to a person
+  Send the reply and log the reason
+sort: Answer with a draft, or hand to a person?
+  Draft: Where is my order? ; How do I change my address? ; What are your hours?
+  Person: Your product hurt my child ; I will take legal action ; I cannot pay and I am desperate
+match: Match the measure.
+  First reply time = how long until the customer hears from you
+  Resolution rate = the share of cases really solved
+  Handoff rate = the share passed to a person
+  Reopen rate = the share where the customer writes back
+spot: Policy: refunds within 30 days, with receipt. Tap what is wrong in the reply.
+  Thank you for writing to us.
+  * You can return it within 60 days. :: The policy says 30.
+  * No receipt is needed. :: The policy asks for one.
+  Please tell us your order number.
+? Handoffs drop to zero and complaints rise. What is likely? | The bot keeps cases it should pass on | Customers stopped writing | The policy got shorter | The bot now solves every case by itself | Fewer handoffs is not a goal by itself.
+
+= Marketing and posts | Keep it true and keep it yours.
+AI can turn one idea into a post, an email and a flyer. It also makes everything sound the same. Bring what it cannot have: your photos, your numbers, your customers’ real words (with permission). And never publish a claim you cannot prove.
+prompt: Turn one fact into three formats: your bakery now opens at 6 a.m. Ask for a post, an email subject and a door sign.
+  + Gives the fact :: 6|six
+  + Asks for all three formats :: post[\s\S]*(subject|email)[\s\S]*sign|sign[\s\S]*post
+  + Sets limits :: \d+ (words|characters)|short|under|at most|one line
+  + Guards the truth :: only|do not (add|invent|claim)|don.t (add|invent|claim)|no other|nothing else
+  = Our bakery now opens at 6 a.m. on weekdays. Write: a post under 40 words, an email subject under 45 characters, and a door sign in one line. Plain and warm. Use only this fact; do not invent offers or awards.
+sort: OK to publish?
+  Yes: A real customer’s words, used with permission ; Your own opening hours ; “Baked here every morning”, if it is
+  No: A review the AI made up ; “The best bread in the country”, with no proof ; A photo of a cake you do not sell
+match: Match the format to its limit.
+  Email subject = short enough to show on a phone
+  Door sign = readable while walking past
+  Product page = answers the questions buyers ask
+  Social post = one idea, with a reason to stop scrolling
+spot: Tap the claims that need proof.
+  We bake in small batches.
+  * Clinically proven to boost energy. :: A health claim needs real evidence, and the law may ban it.
+  * Trusted by thousands. :: Count them, or cut it.
+  Come and try a slice.
+? What makes AI-written marketing dull? | It lacks your own facts and voice | It has too few strong adjectives | It is too short | It uses real photos | Bring the details only you have.
+
+= Code and small tools without fear | Let AI write a script, safely.
+You can ask for a small program or an automation even if you do not code: rename 300 files, combine ten sheets, remind you of renewals. Protect yourself: work on a **copy**, ask what it will **change**, and try it on **three files** first. In the next stage you will write such code yourself.
+order: Use a script you did not write.
+  Describe the task and one example result
+  Ask what the script will change or delete
+  Make a copy of your files
+  Run it on three files
+  Look at the results by hand
+  Run it on the rest
+spot: Tap the lines that should make you stop.
+  This script reads every file in the folder.
+  * It deletes the originals when done. :: Ask for a version that keeps them.
+  * Paste your bank password here. :: Never put a password into a script like that.
+  It writes the new names to a list.
+  * Run it as administrator. :: It should not need full power to rename files.
+prompt: You have 300 photos named like IMG_2041.jpg and want the date first. Ask for a script and for safety.
+  + Describes the change :: rename|name|date
+  + Gives an example :: example|like|for instance|→|->|becomes
+  + Protects the originals :: copy|copies|original|backup|not delete|don.t delete
+  + Asks to test first :: test|preview|dry run|first (three|few|\d+)|show me
+  = Write a script that renames 300 photos so that the date taken comes first, for example IMG_2041.jpg becomes 2026-05-03_IMG_2041.jpg. Work on copies and never delete an original. First show me a preview of the new names. Explain how to run it on Windows.
+match: Match the safety word.
+  Backup = a copy you can return to
+  Dry run = shows what would happen without doing it
+  Permission = what a program is allowed to touch
+  Undo log = a list that lets you reverse the changes
+sort: Safe to try, or get help?
+  Safe to try: Renaming copies of photos ; Combining three small sheets in a new file
+  Get help: A script that moves money ; Changes to a hospital’s system
+? What is a dry run? | A test that shows changes without making them | A run on an empty computer | A run without the internet | A second run that repairs an earlier error | Look first, act later.
+
+= A shared library of what works | Make good results repeatable for a team.
+One person’s clever prompt helps one person. A team needs a **library**: templates that were tested, an owner for each, and clear rules on data. Keep it small. Ten good entries are used; two hundred are not.
+order: Add a prompt to the team’s library.
+  Prove it on real cases
+  Write what it is for and what it is not for
+  Add an example of good output
+  Name an owner and a review date
+  Tell the team and collect problems
+match: Match the entry’s field.
+  Purpose = the one job it does
+  Inputs = what you must fill in
+  Limits = when not to use it
+  Owner = who fixes it when it breaks
+sort: Belongs in the team’s AI rules?
+  Yes: Which tools are approved ; What data must never be entered ; Who reviews public text
+  No: A ban on ever making mistakes ; A list of every AI company
+spot: Tap the entries that need work.
+  “Weekly update”, tested on 12 projects, owner: Priya.
+  * “Best prompt EVER”, no description. :: Nobody can tell what it is for.
+  * “Contract check”, last updated three years ago. :: Rules and models change. Review it or retire it.
+  “Reply to late delivery”, with a sample answer.
+? Why keep the library small? | People find and trust what is there | Storage is expensive | Models can read only ten prompts at once | Long lists are not allowed | A crowded shelf goes unused.
+
+= When it breaks | Handle failure without drama.
+Workflows fail in quiet ways: a form changes, a model is updated, an odd customer appears. Plan for it: **notice** (a check that raises a flag), **stop** (a way to turn it off), **fall back** (how the work gets done meanwhile), **fix**, and **learn**.
+order: A reply bot sends a wrong price to 40 people. What now?
+  Turn the bot off
+  Switch to people answering by hand
+  Find everyone who got the wrong price
+  Tell them, and make it right
+  Find and fix the cause
+  Add a check that would have caught it
+match: Match the safeguard to the failure.
+  A cap of 50 emails an hour = a loop that sends thousands
+  An alert when a field is empty = a form that changed
+  A weekly test on saved cases = a model that was updated
+  A person on call = something nobody foresaw
+sort: Notice it, or limit the damage?
+  Notice: An alert when totals jump ; A daily sample read by a person
+  Limit the damage: A daily spending cap ; An off switch anyone on the team can use
+? The bot was right for six months and is wrong today. What do you check first? | What changed recently | Whether it is tired | Who built it | The color of the page | The policy, the form, the model or the data.
+? What belongs in a fallback plan? | How the work gets done without AI | A list of people to blame | A promise that it cannot fail again | A faster model | The work must go on.
+? Who should be able to press “stop”? | Anyone who sees it doing harm | Only the person who built it | Only the vendor | Nobody, to avoid mistakes | Speed limits the harm.
+
+= A day in a small clinic’s office | Practice on one full case.
+Read the case, then make the choices. A clinic’s front desk gets 80 messages a day: appointments, bills, refills and symptoms. The team wants AI to help. Patients’ data is protected by law, so only an approved tool with the right agreement may be used.
+sort: Decide for each kind of message.
+  AI drafts, staff sends: Opening hours and directions ; Moving an appointment ; Explaining how to read a bill
+  Straight to clinical staff: Chest pain since this morning ; A question about doubling a dose ; A rash after a new medicine
+order: Design the flow.
+  Check for emergency words first and alert staff
+  Sort the message by type
+  Draft from the clinic’s own information
+  Have staff read, correct and send
+  Record the kinds of errors each week
+spot: Tap the flaws in the first plan.
+  Staff read each draft before sending.
+  * Messages go to a free public chatbot. :: No agreement, so patient data must not go there.
+  * The bot answers symptoms at night by itself. :: A delay or a wrong answer could cost a life.
+  The hours page is the source for questions on hours.
+  * Nobody checks how often drafts are wrong. :: Without a count, problems stay hidden.
+match: What does each measure tell the clinic?
+  Minutes per message = is time really saved?
+  Share of drafts edited = how good are the drafts?
+  Urgent messages missed = is it safe? The target is zero
+  Patient complaints = how does it feel to patients?
+? Which number matters most in this case? | Urgent messages missed | Drafts written per day | Words per draft | Cost per draft | Safety comes before speed.
+? The tool saves an hour a day but missed one urgent message. What is right? | Pause it and fix the emergency check | Keep it; one miss is normal | Hide the miss from staff | Let it answer more messages to learn | One such miss can cost a life.
+
+= Plan your own workflow | Finish the stage with a real project.
+Take one task from your own week and write a one-page plan. Use this frame. Then run it for two weeks and compare the numbers.
+|Part|Question|Example
+|Task|What repeats?|Weekly parents’ newsletter
+|Steps|Who does what?|I collect notes; AI drafts; I check; I send
+|Source|Which facts may it use?|My notes only
+|Review|What must a person check?|Names, dates, prices
+|Measure|How will I know?|Minutes per week; corrections after sending
+|Stop|When do I go back?|Two wrong dates in a month
+prompt: Write the prompt at the heart of your workflow. It must work every week with new input.
+  + Has at least two blanks :: \{[^}]+\}[\s\S]*\{[^}]+\}|\[[^\]]+\][\s\S]*\[[^\]]+\]
+  + Limits the source :: only|from (these|the|my) notes|based on
+  + Fixes the format :: words|bullets|heading|table|sentences|list
+  + Handles missing facts :: missing|not (given|sure|know)|unclear|guess|leave out|mark
+  = Write this week’s newsletter for parents of {class}, using only these notes: {notes}. Use three headings: This week, Coming up, Please bring. Under 200 words, warm and plain. If a date or price is missing, mark it with [CHECK] and do not guess.
+order: Launch it well.
+  Write the one-page plan
+  Test the prompt on three past weeks
+  Run it with full review for two weeks
+  Compare time and errors with before
+  Keep, change or drop it
+sort: Is the plan ready?
+  Ready: “Saves 40 minutes a week; I check names and dates” ; “If it fails twice, I write it by hand”
+  Not ready: “AI will do everything” ; “We will see how it goes” ; “Nobody needs to check it”
+match: Match the plan’s part to its purpose.
+  Source = keeps the facts true
+  Review = catches errors before others see them
+  Measure = shows if it helps
+  Stop rule = tells you when to quit
+? After two weeks it saves no time. What is a good result? | You dropped it and know why | You kept it to look modern | You hid the numbers | You added more AI to it | Learning what not to automate is progress.
+> You have finished Stage 1. Stage 2 is where you start to build, and it needs Python basics: variables, functions, lists, dictionaries and files.

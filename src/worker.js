@@ -1,7 +1,7 @@
 import { verifyGoogle } from './auth.js';
-import { mark, parseExam, TERMS_VERSION } from '../public/js/rules.js';
+import { mark, parseExam, RULES, TERMS_VERSION } from '../public/js/rules.js';
 
-const SESSION_DAYS = 60, MAX_ITEMS = 600, MAX_DAILY = 300, COURSES = new Set(['quranic-arabic']);
+const SESSION_DAYS = 60, MAX_ITEMS = 600, MAX_DAILY = 300;
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, google_sub TEXT NOT NULL UNIQUE, name TEXT NOT NULL, created_at INTEGER NOT NULL, terms_version TEXT NOT NULL, terms_at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires_at INTEGER NOT NULL)`,
@@ -31,8 +31,8 @@ async function currentUser(req, env) {
 }
 // Accepts one finished exam from the browser, checks its shape, and marks it again here.
 export function cleanAttempt(a, now = Date.now()) {
-  if (!a || typeof a !== 'object' || !COURSES.has(a.course) || typeof a.exam !== 'string' || !parseExam(a.exam) || typeof a.id !== 'string' || !/^[0-9a-f-]{36}$/.test(a.id)) return null;
-  const cat = parseExam(a.exam).cat; if (cat > 64) return null;
+  if (!a || typeof a !== 'object' || typeof a.course !== 'string' || !Object.hasOwn(RULES, a.course) || typeof a.exam !== 'string' || !parseExam(a.exam, RULES[a.course]) || typeof a.id !== 'string' || !/^[0-9a-f-]{36}$/.test(a.id)) return null;
+  const cfg = RULES[a.course], cat = parseExam(a.exam, cfg).cat; if (cat > cfg.last) return null;
   if (!Array.isArray(a.items) || !a.items.length || a.items.length > (a.exam === 'P' ? MAX_ITEMS : 60)) return null;
   const items = [], seen = new Set();
   for (const x of a.items) {
@@ -41,7 +41,7 @@ export function cleanAttempt(a, now = Date.now()) {
   }
   const extra = { aloud: Math.max(0, Math.min(3, a.extra?.aloud | 0)) };
   const at = Number.isFinite(a.at) && a.at > 1.7e12 && a.at <= now + 60000 ? Math.floor(a.at) : now;
-  const m = mark(a.exam, items, extra);
+  const m = mark(a.exam, items, extra, cfg);
   return { id: a.id, course: a.course, exam: a.exam, items, extra, at, score: m.score, passed: m.passed, place: m.place };
 }
 const insert = (env, uid, a) => env.DB.prepare('INSERT OR IGNORE INTO attempts (id, user_id, course, exam, score, passed, place, items, extra, at) VALUES (?,?,?,?,?,?,?,?,?,?)').bind(a.id, uid, a.course, a.exam, a.score, a.passed ? 1 : 0, a.place, JSON.stringify(a.items), JSON.stringify(a.extra), a.at);
@@ -76,7 +76,7 @@ async function api(req, env, url) {
   if (!user) return fail('Please sign in', 401);
   if (path === '/api/auth/logout' && method === 'POST') { await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(user.token_hash).run(); return reply({ ok: true }, 200, { 'set-cookie': setCookie(url, 'ol_session', '', 0) }); }
   if (path === '/api/attempts' && method === 'GET') {
-    const course = url.searchParams.get('course'); if (!COURSES.has(course)) return fail('Unknown course');
+    const course = url.searchParams.get('course'); if (!course || !Object.hasOwn(RULES, course)) return fail('Unknown course');
     const [recent, all, placed] = await env.DB.batch([
       env.DB.prepare('SELECT * FROM attempts WHERE user_id = ? AND course = ? ORDER BY at DESC LIMIT 80').bind(user.id, course),
       env.DB.prepare("SELECT exam, MAX(score) AS score, MAX(passed) AS passed, MAX(at) AS at, COUNT(*) AS tries FROM attempts WHERE user_id = ? AND course = ? AND exam NOT IN ('R', 'P') GROUP BY exam").bind(user.id, course),

@@ -1,10 +1,11 @@
 import { $, $$, esc, rich, shuffle, playIcon, toast } from './ui.js';
 import { play, stop, preload } from './audio.js';
-import { SIZES, PASS, ALOUD_NEEDED, GATE_CATEGORY, LAST_WRITTEN, parseExam, placeFrom, mark } from './rules.js';
+import { SIZES, PASS, ALOUD_NEEDED, RULES, parseExam, placeFrom, mark } from './rules.js';
 import { save, state } from './store.js';
 import { aloudBlock, bindAloud } from './lesson.js';
 
-const TIMED = 12;
+const TIMED = 12, GATE_CATEGORY = 3, LAST_WRITTEN = RULES['quranic-arabic'].last; // these two are for the Quranic Arabic placement tables
+const cfg = () => RULES[state.course], GENERIC = 6; // other courses: questions per category in the placement exam
 // Pick n questions while rotating through question types, so no exam is all one kind.
 function mix(pool, n, used = new Set()) {
   const g = {}; for (const q of shuffle(pool)) if (!used.has(q.i)) (g[q.f] ??= []).push(q);
@@ -16,7 +17,7 @@ const tag = (qs, l, extra) => qs.map(q => ({ ...q, l, ...extra }));
 const ids = c => [...Array(20)].map((_, i) => `${c}-${i + 1}`);
 
 export async function compose(id, getCat, opt = {}) {
-  const e = parseExam(id), used = new Set();
+  const e = parseExam(id, cfg()), used = new Set();
   if (e.kind === 'lesson') { const l = `${e.cat}-${e.lesson}`, { pool } = await getCat(e.cat); return shuffle(tag(mix(pool[l], SIZES.lesson), l)); }
   if (e.kind === 'check') { const { pool } = await getCat(e.cat); return shuffle([0, 1, 2, 3, 4].flatMap(i => { const l = `${e.cat}-${(e.week - 1) * 5 + i + 1}`; return tag(mix(pool[l], 3, used), l); })); }
   if (e.kind === 'cat') { const { pool } = await getCat(e.cat), L = ids(e.cat), extra = new Set(shuffle(L).slice(0, SIZES.cat - 20)); return shuffle(L.flatMap(l => tag(mix(pool[l], extra.has(l) ? 2 : 1, used), l))); }
@@ -45,19 +46,21 @@ for (let c = 24; c <= Math.min(31, LAST_WRITTEN); c++) GRAMMAR[c] = ['phrase2', 
 for (let c = GATE_CATEGORY + 1; c <= LAST_WRITTEN; c++) GRAMMAR[c] ??= Array(4).fill('concept'); // later stages are tested on what their lessons teach
 for (let c = GATE_CATEGORY + 1; c <= LAST_WRITTEN; c++) PLACE[c] = [...(c <= 8 ? LATER : c <= 31 ? [['mean', 3], ['phrase', 1]] : [['line', 2], ['term', 2]]), ...[...new Set(GRAMMAR[c])].map(f => [f, GRAMMAR[c].filter(x => x === f).length])];
 const LATER_MAX = Array.from({ length: LAST_WRITTEN - GATE_CATEGORY }, (_, i) => PLACE[GATE_CATEGORY + 1 + i]).flat().reduce((n, x) => n + x[1], 0);
-async function placementPart(c, getCat, asked = []) { const { pool } = await getCat(c), all = Object.entries(pool).flatMap(([l, qs]) => tag(qs, l)); const seen = new Set(asked.map(q => q.i)); return PLACE[c].flatMap(([f, n]) => shuffle(all.filter(q => q.f === f)).filter(q => !seen.has(q.i) && seen.add(q.i)).slice(0, n)); }
+async function placementPart(c, getCat, asked = []) {
+  if (state.course !== 'quranic-arabic') { const { pool } = await getCat(c), used = new Set(asked.map(q => q.i)); return shuffle(ids(c)).slice(0, GENERIC).flatMap(l => tag(mix(pool[l], 1, used), l)); }
+  const { pool } = await getCat(c), all = Object.entries(pool).flatMap(([l, qs]) => tag(qs, l)); const seen = new Set(asked.map(q => q.i)); return PLACE[c].flatMap(([f, n]) => shuffle(all.filter(q => q.f === f)).filter(q => !seen.has(q.i) && seen.add(q.i)).slice(0, n)); }
 
 export async function runExam(view, id, { getCat, title, course, opt = {}, onDone }) {
-  const e = parseExam(id), instant = ['lesson', 'check', 'practice'].includes(e.kind);
-  const later = e.kind === 'placement' && state.sum.gate, first = later ? GATE_CATEGORY + 1 : 1, lastPart = later ? LAST_WRITTEN : GATE_CATEGORY;
+  const e = parseExam(id, cfg()), quran = state.course === 'quranic-arabic', instant = ['lesson', 'check', 'practice'].includes(e.kind);
+  const later = e.kind === 'placement' && state.sum.gate, first = later ? cfg().gate + 1 : 1, lastPart = later ? cfg().last : cfg().gate;
   let qs = e.kind === 'placement' ? await placementPart(first, getCat) : await compose(id, getCat, opt), part = first, extraTime = false;
   if (!qs.length) { view.innerHTML = `<div class="exam stack"><h1>Nothing to practice yet</h1><p>Take a lesson test first. Your missed questions will then appear here.</p><a class="btn" href="#/c/${course.id}/course">Go to the course</a></div>`; return; }
   const answers = [], items = []; let n = 0, clock = 0, alive = true;
   const leave = ev => { ev.preventDefault(); ev.returnValue = ''; };
   const quit = () => { alive = false; cancelAnimationFrame(clock); stop(); removeEventListener('beforeunload', leave); document.removeEventListener('keydown', keys); };
-  const intro = { lesson: '10 questions. You see the answer after each one.', check: '15 questions from this week’s five lessons. You see the answer after each one.', cat: '30 questions from the whole category. Answers are shown at the end.', gate: `${qs.length} questions, then three passages to read aloud. Six questions are timed. Answers are shown at the end.`, placement: later ? `Up to ${LATER_MAX} questions on words, grammar and meaning, one category at a time. It stops when it finds your level, so most people answer far fewer.` : 'Up to 36 questions in three parts: letters, marked words, and fluent reading. It stops when it finds your level, so stopping early is normal.', practice: 'Questions you missed, and others from your weaker lessons. These do not change your grades.' }[e.kind];
-  view.innerHTML = `<div class="exam stack"><h1>${esc(title)}</h1><p>${intro}</p>${e.kind === 'practice' || e.kind === 'placement' ? '' : `<p>You need <strong>${PASS}%</strong> to pass. You can retake it as often as you like, with different questions.</p>`}<p>Some questions play audio, so turn your sound on.</p>${e.kind === 'gate' ? '<label class="agree"><input type="checkbox" id="xt"><span>Give me double time on the timed questions</span></label>' : ''}${needKey() ? key() : ''}<div class="row"><button class="btn" id="go">Start</button><a class="btn alt" href="#/c/${course.id}/course">Not now</a></div></div>`;
-  function needKey() { return e.kind === 'placement' || e.kind === 'gate' || e.cat === 2 || e.cat === 3; }
+  const intro = { lesson: '10 questions. You see the answer after each one.', check: '15 questions from this week’s five lessons. You see the answer after each one.', cat: '30 questions from the whole category. Answers are shown at the end.', gate: `${qs.length} questions, then three passages to read aloud. Six questions are timed. Answers are shown at the end.`, placement: !quran ? `Up to ${GENERIC * cfg().last} questions, one category at a time. It stops when it finds your level.` : later ? `Up to ${LATER_MAX} questions on words, grammar and meaning, one category at a time. It stops when it finds your level, so most people answer far fewer.` : 'Up to 36 questions in three parts: letters, marked words, and fluent reading. It stops when it finds your level, so stopping early is normal.', practice: 'Questions you missed, and others from your weaker lessons. These do not change your grades.' }[e.kind];
+  view.innerHTML = `<div class="exam stack"><h1>${esc(title)}</h1><p>${intro}</p>${e.kind === 'practice' || e.kind === 'placement' ? '' : `<p>You need <strong>${PASS}%</strong> to pass. You can retake it as often as you like, with different questions.</p>`}${quran ? '<p>Some questions play audio, so turn your sound on.</p>' : ''}${e.kind === 'gate' ? '<label class="agree"><input type="checkbox" id="xt"><span>Give me double time on the timed questions</span></label>' : ''}${needKey() ? key() : ''}<div class="row"><button class="btn" id="go">Start</button><a class="btn alt" href="#/c/${course.id}/course">Not now</a></div></div>`;
+  function needKey() { return quran && (e.kind === 'placement' || e.kind === 'gate' || e.cat === 2 || e.cat === 3); }
   $('#go').onclick = () => { extraTime = !!$('#xt')?.checked; addEventListener('beforeunload', leave); document.addEventListener('keydown', keys); show(); };
   let act = null; const keys = ev => { if (ev.target.closest?.('input,textarea') || ev.metaKey || ev.ctrlKey) return; act?.(ev); };
 
@@ -89,8 +92,8 @@ ${q.k === 'follow' ? `<div class="follow" lang="ar">${q.w.map((w, i) => `<button
   async function next() {
     if (!alive) return; n++;
     if (n < qs.length) return show();
-    if (e.kind === 'placement' && placeFrom(items) > part && part < lastPart) { part++; qs = [...qs, ...await placementPart(part, getCat, qs)]; return show(); }
-    if (e.kind === 'gate' && mark(id, items, { aloud: 3 }).passed) return readAloud();
+    if (e.kind === 'placement' && placeFrom(items, cfg()) > part && part < lastPart) { part++; qs = [...qs, ...await placementPart(part, getCat, qs)]; return show(); }
+    if (e.kind === 'gate' && mark(id, items, { aloud: 3 }, cfg()).passed) return readAloud();
     finish();
   }
   async function readAloud() {

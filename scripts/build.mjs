@@ -5,7 +5,7 @@ import * as Q from './quran.mjs';
 import { letters, byChar, near, look, places, areas, sifat } from '../content/letters.mjs';
 import { stages, planned, skills } from '../content/plan.mjs';
 import { existsSync } from 'node:fs';
-import { LAST_WRITTEN } from '../public/js/rules.js';
+import { RULES } from '../public/js/rules.js';
 import { makeSarf } from './sarf.mjs';
 import { makeNahw } from './nahw.mjs';
 import { makeGrammar, vocabFor, vocabItem, coverage, words as allWords, W, has, per, assign, glossOf, segs } from './grammar.mjs';
@@ -224,6 +224,5 @@ planned.slice(cats.length - 8).forEach((p, i) => meta.categories.push({ id: cats
 meta.core = { words: allWords.all, share: Math.floor(coverage() * 100) };
 writeFileSync(new URL('course.json', OUT), JSON.stringify(meta));
 writeFileSync(new URL('letters.json', OUT), JSON.stringify({ places, areas, letters: letters.map(l => ({ ...l, audio: commons(l.audio[0]), by: l.audio[1], lic: l.audio[2], page: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(l.audio[0].replace(/ /g, '_')), heavy: sifat.istila.includes(l.c) })) }));
-writeFileSync(new URL('../index.json', OUT), JSON.stringify([{ id: 'quranic-arabic', title: 'Quranic Arabic', native: 'العربية', about: 'Learn to read the Quran and understand it in Arabic, from the first letter to classical commentary.', categories: meta.categories.length, written: cats.length, lessons: cats.length * 20 }]));
-if (LAST_WRITTEN !== cats.length) throw new Error(`Set LAST_WRITTEN to ${cats.length} in public/js/rules.js`);
+if (RULES['quranic-arabic'].last !== cats.length) throw new Error(`Set last to ${cats.length} for quranic-arabic in public/js/rules.js`);
 console.log(`${total} questions in all; ${meta.categories.length} categories; ${allWords.all} words cover ${(coverage() * 100).toFixed(1)}% of the text`);

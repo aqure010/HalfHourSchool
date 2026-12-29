@@ -1,6 +1,10 @@
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 // Inline text: **bold** and {arabic}
-export const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\{([^}]*)\}/g, (_, a) => `<span class="ar${a.length > 24 ? ' long' : ''}" lang="ar">${a}</span>`);
+const richAr = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\{([^}]*)\}/g, (_, a) => `<span class="ar${a.length > 24 ? ' long' : ''}" lang="ar">${a}</span>`);
+// Courses other than Quranic Arabic use `code` instead of {arabic}.
+let plain = false; export const setPlain = v => { plain = v; };
+const richPlain = s => String(s ?? '').split(/(`[^`]+`)/).map((x, i) => i % 2 ? `<code>${esc(x.slice(1, -1))}</code>` : esc(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')).join('');
+export const rich = s => plain ? richPlain(s) : richAr(s);
 // Wraps bare Arabic letters in plain text so they use the Quran font.
 export const auto = s => esc(s).replace(/[\u0600-\u06ff]+(?:[ ][\u0600-\u06ff]+)*/g, m => `<span class="ar" lang="ar">${m}</span>`);
 export const $ = (s, r = document) => r.querySelector(s);

@@ -1,0 +1,370 @@
+= What counts as AI | Tell AI apart from ordinary software.
+Ordinary software follows rules a person wrote. A payroll program multiplies hours by pay, the same way every time. **Machine learning** is different: people give the computer examples, and it finds a pattern that it can use on new cases. Most of what is called AI today is machine learning.
+A useful test: could someone write the whole rule down? “Add 6% tax” is a rule. “Is this photo a cat?” is not; nobody can list every rule for whiskers, light and angle.
+sort: Is it a written rule, or a learned pattern?
+  Written rule: Add 6% tax to an order ; Lock an account after five wrong passwords ; Sort names from A to Z
+  Learned pattern: Decide if an email is spam from millions of examples ; Turn speech into text ; Suggest the next song you may like
+match: Match each term to its meaning.
+  Artificial intelligence = computers doing tasks that seem to need human thinking
+  Machine learning = finding patterns in examples instead of following written rules
+  Model = the result of training, which takes an input and gives an output
+  Rule-based software = a program that does exactly what a person wrote step by step
+? Why is “find cats in photos” hard to write as rules? | Cats look different in endless ways | Photos are too large to open | Computers cannot keep that many pictures | Cats are not in any database | Learning from examples handles the variety.
+? A thermostat turns the heat on below 68°F. What is it? | A written rule | A trained model | A language model | A neural network | One fixed condition, no learning.
+
+= Kinds of AI you already use | Name the job each kind does.
+“AI” is a family, not one thing. Some systems **predict** a number or a label. Some **recommend**. Some **generate** new text, images, sound or code. Knowing the kind tells you what to expect and how it can fail.
+match: What does each kind do?
+  Classifier = puts an input into one of several groups
+  Forecasting model = estimates a future number from past data
+  Recommender = picks items you are likely to want
+  Generative model = produces new text, images, sound or code
+sort: Which kind of AI is at work?
+  Classifies: A bank marks a payment as suspicious ; A phone labels a photo “beach”
+  Forecasts: A shop estimates next week’s sales ; A map app estimates arrival time
+  Recommends: A video app fills your home page ; A store shows “you may also like”
+  Generates: A tool drafts a cover letter ; A program draws a logo from a description
+? Which kind can invent something that was never true? | A generative model | A forecasting model | A classifier | A sorting rule | It produces new content, so it can produce false content.
+
+= Training and using | See the two lives of a model.
+A model has two phases. In **training**, it sees many examples and its internal numbers are adjusted until its outputs fit. That is slow and expensive. In **inference**, the finished model answers your request. That is quick, and it normally does **not** change the model.
+So correcting a chatbot in a conversation does not retrain it. It may follow your correction for the rest of that chat, because your words are still in front of it.
+order: How is a model made and used?
+  Collect examples
+  Clean and check the examples
+  Train: adjust the numbers until outputs fit
+  Test on examples it has never seen
+  Release it and answer requests
+sort: Training or inference?
+  Training: Adjusting billions of internal numbers ; Feeding in a huge library of text
+  Inference: Answering your question about taxes ; Translating a sentence you typed ; Summarizing a file you uploaded
+match: Match the words.
+  Parameters = the internal numbers that training adjusts
+  Training data = the examples a model learns from
+  Inference = using the finished model to get an answer
+  Test set = examples kept aside to check the model fairly
+? You correct a chatbot. Tomorrow, in a new chat, it repeats the mistake. Why? | The correction was never part of its training | It saw your correction and chose to ignore it | The company erased your words | Models forget what they learn each night | Chatting is inference. Some products save notes, but the model itself is unchanged.
+
+= Teach a machine yourself | Train a small classifier with your own examples.
+This lab really learns. It counts which words appear in each group, then scores a new message. Try to **break** it: test a message with words it has never seen, or teach it a wrong example and watch the damage.
+lab: classifier
+  Please find the invoice attached = work
+  The meeting moved to 3 pm = work
+  Can you send the report today = work
+  Dinner at our place on Saturday = personal
+  Happy birthday, see you tonight = personal
+  Are the kids coming on Saturday = personal
+> Three lessons to notice: more examples help, bad examples hurt, and the model knows nothing outside what it was shown.
+sort: What will this do to the classifier?
+  Helps: Adding twenty varied work messages ; Fixing an example with the wrong label
+  Hurts: Labeling a birthday note as work ; Copying one message fifty times ; Leaving out one group entirely
+match: Match the idea to the lab.
+  Label = the group name given to an example
+  Overweighting = one repeated example counts far too much
+  Unseen words = parts of a message the model cannot use
+  Noisy data = examples whose labels are wrong
+? Your classifier has seen only work messages from one team. Where will it fail most? | On messages from other teams | On messages it was trained on | On very short training runs | On the oldest computers | It learned that team’s wording.
+? What is the best cure for a classifier that is weak on one group? | More varied examples of that group | A longer and clearer name for that group | Fewer examples of every group | Running it several times | It learns from examples.
+
+= What “intelligent” does and does not mean | Describe an AI honestly.
+AI can write a sonnet and miss an easy count. Its skills are uneven, because it learned from text, not from living. It has no job, no duty to you, and no reliable sense of when it is wrong. Useful words to describe it: **trained**, **predicts**, **generates**. Risky words: **knows**, **wants**, **promises**.
+spot: Tap the claims you should not trust as stated.
+  This tool drafts emails from your notes.
+  * Our AI is never wrong. :: No model is free of errors. Ask how often it is wrong, and on what.
+  It was tested on 5,000 real support tickets.
+  * The AI understands your feelings just as a friend does. :: It produces fitting words. That is not the same as a relationship.
+  * It is unbiased because it is a computer. :: It learned from human data, with human bias in it.
+  It can make mistakes, so a person reviews each reply.
+sort: Usually strong, or unreliable without help?
+  Usually strong: Rewriting a paragraph in a friendlier tone ; Listing ideas for a school event ; Explaining a common idea in simple words
+  Unreliable without help: Quoting an exact page from a rare book ; Giving today’s price of a stock ; Knowing what your manager decided yesterday
+match: Turn a loose claim into an honest one.
+  “It knows law” = it has seen much legal text and can still be wrong
+  “It remembers me” = the product may have saved notes about me
+  “It decided to refuse” = its training and settings led to a refusal
+  “It is creative” = it combines patterns in ways that are new to me
+? A seller says a tool is “95% accurate”. What is the best next question? | On which cases, and measured how? | Is that the same on every kind of computer? | Can it reach 96% next year? | How many people built it? | A number means nothing without the test behind it.
+
+= Text becomes tokens | See how a model reads.
+A language model does not read letters or words. It reads **tokens**: common chunks of text. A short word is often one token; a long or rare word is several. In English, a token is very roughly four characters, so 100 tokens are about 75 words. Other languages may need more tokens for the same meaning.
+lab: tokens | Unbelievably, the internationalization team rescheduled Tuesday’s meeting.
+This matters to you in three ways: length limits are counted in tokens, prices are charged by token, and letter tasks (“how many r’s?”) are awkward because the model does not see letters one by one.
+match: Match each term.
+  Token = a chunk of text the model reads as one unit
+  Tokenizer = the tool that cuts text into those chunks
+  Token limit = the most text a model can handle at once
+  Rare word = text likely to be cut into several pieces
+sort: Which is likely to use more tokens?
+  Few tokens: The word “cat” ; A yes or no answer
+  Many tokens: A 40-page contract ; A long table of numbers ; The full log of a day’s chat
+? About how many English words are 1,000 tokens? | 750 | 100 | 1,000 | 4,000 | About three quarters.
+? Why can counting letters trip a language model? | It sees chunks, not single letters | It was never shown any English words | It counts only capital letters | It reads from right to left | Tokens hide the letters inside.
+
+= One word at a time | Watch next-word prediction happen.
+A language model does one thing, over and over: given the text so far, it gives each possible next token a **probability**, picks one, adds it, and repeats. Your question, its answer, a poem, a program: all are made this way.
+Here is a real, tiny version. It looks only at the last two words and learned from eleven sentences. Large models look at thousands of tokens and learned from an enormous amount of text.
+lab: nextword
+Try this: write “the” and look at the options. Then replace the training text with your own paragraph and see its voice change.
+order: What happens when you press Enter?
+  Your text is cut into tokens
+  The model scores every possible next token
+  One token is picked
+  The token is added to the text
+  The steps repeat until the answer ends
+match: What does each part do?
+  Probability = how likely each next token is
+  Sampling = picking one of the likely tokens
+  Generation = repeating the step to build a long text
+  Training text = what decided which words follow which
+? Why does the tiny model write odd sentences? | It sees two words and little text | It has a dictionary with errors in it | It is set to joke with you | It needs a faster computer | More context and more data make the difference.
+? What does the model do after choosing a token? | Adds it and predicts again | Checks it against the web | Asks a person to approve it | Deletes the earlier text | The loop goes on, token by token.
+
+= Temperature: safe or surprising | Control the randomness.
+**Temperature** changes how the next token is picked. Low: almost always the top choice, so answers are steady. High: unlikely choices get a chance, so answers vary and may drift. Some products hide this setting; in code you often set it yourself.
+lab: temperature
+  For breakfast I had
+  eggs = 3
+  toast = 2.6
+  yogurt = 1.8
+  soup = 0.2
+  a violin = -2
+sort: Low or high temperature?
+  Low: Pulling dates out of an invoice ; Sorting tickets into five groups ; Converting an address to a fixed format
+  High: Finding thirty names for a cafe ; Writing three very different openings for a story
+match: What will you see?
+  Very low temperature = nearly the same answer each time
+  Medium temperature = natural wording with some variety
+  Very high temperature = strange or broken choices
+  Same prompt, different answers = sampling picked different tokens
+? You ask twice and get two different answers. What does that show? | Picking the next token involves chance | The first answer must be false | The model learned something new in between | Your question was too short | Variation is normal, and not proof of error.
+? Does temperature 0 make answers true? | No, only steadier | Yes, always | Yes, for numbers | No, it makes them longer | It can repeat the same mistake steadily.
+
+= The context window | Know what the model can see.
+The **context window** is everything the model can see at once: instructions, files, the chat so far and its own answer. It is not a memory. What is outside it does not exist for the model. In a very long chat, older parts may be cut or summarized, and details get lost.
+A big window is not a reason to fill it. Unrelated text can distract the model and costs money.
+lab: context | 8000 | Task: answer a customer who asks why order 5512 is late.
+  The customer’s message = 200 = needed
+  Shipping record for order 5512 = 400 = needed
+  Late delivery policy = 900 = needed
+  Company history since 1962 = 5200 = noise
+  All of last month’s orders = 9000 = noise
+  Two good replies as examples = 600 = useful
+sort: Is it in the model’s view?
+  In view: The file you just attached to this chat ; Your last message ; The product’s built-in instructions
+  Not in view: A document on your desk ; What a coworker told you ; An email you did not paste
+match: Match the symptom to the cause.
+  It forgets a rule from the start of a long chat = early text dropped or drowned out
+  It asks for facts you never gave = the information is not in its view
+  It mixes two projects in one answer = unrelated text shares the chat
+  It rejects a huge file = the input is over the token limit
+? What is a good habit when you change topic? | Start a new chat | Type in capital letters | Repeat every message | Ask it to try harder | Old, unrelated text stops interfering.
+
+= Instructions you cannot see | Understand what sits around your prompt.
+Between you and the model there is a **product**. It adds hidden instructions (often called a **system prompt**), may add saved notes about you, may give the model **tools** such as web search, and may filter results. So the same model can behave differently in two apps.
+order: What does the model receive, from first to last?
+  The product’s system prompt
+  Saved notes or project files, if any
+  The conversation so far
+  Your newest message
+match: Which layer is it?
+  System prompt = standing instructions from the product’s maker
+  Memory feature = notes a product keeps between chats
+  Tool = something the model can call, such as search or a calculator
+  Model = the part that predicts the text itself
+sort: Model, or product around it?
+  Model: How well it writes in Spanish ; The date its training data ends
+  Product: Whether it can search the web ; How long your chats are stored ; Whether it saves notes about you
+? Two apps use the same model, but only one gives today’s news. Why? | It gives the model a search tool | It has a more polite system prompt | Its users type faster | It has a larger screen | News needs a tool, or fresh text in the context.
+? What is a cutoff date? | When a model’s training data ends | When your subscription ends | When a chat is deleted | When a file becomes too old to be opened | Later events are unknown unless they are supplied.
+
+= Confident and wrong | Understand hallucinations. | judgment
+A **hallucination** is false content written as if it were true. It is not a glitch in the machine: the model always writes what is likely, and a likely sentence can be false. It is most common with exact details: quotes, sources, laws, numbers, names, links, and anything rare or recent.
+spot: A chatbot wrote this about a town festival. Tap the parts you must check before you publish.
+  Festivals bring neighbors together.
+  * The event began in 1874. :: An exact date needs a source.
+  Food stalls are popular at events like this.
+  * As Mayor Ellen Pratt said, “This festival is our heart.” :: A quote and a name can both be invented.
+  * A 2019 study found visitors spend $83 each. :: Numbers and studies are classic hallucinations. Find the study.
+  It is wise to bring a jacket in the evening.
+sort: Higher or lower risk of invention?
+  Higher risk: The exact wording of a court ruling ; A list of five journal articles with page numbers ; Facts about a small local company
+  Lower risk: Rewording a paragraph you pasted ; Explaining what photosynthesis is ; Turning your notes into bullets
+match: What is each one?
+  Hallucination = false content that sounds sure
+  Grounding = giving the model real sources to answer from
+  Citation = a pointer to where a claim comes from
+  Verification = checking a claim yourself in a trusted place
+? Why does the tone of an answer not tell you if it is right? | It sounds equally sure either way | It always sounds unsure | Tone is only for speech | The tone is set by you, not by the model | Fluent is not the same as true.
+
+= Checking an answer | Follow a routine that catches errors. | judgment
+Do not check everything equally. Check what is **specific** and what would **hurt** if wrong. Go to a source outside the chat: asking the same model “are you sure?” often gives an apology, not evidence.
+order: Put the checking routine in order.
+  List the claims that matter
+  Mark the exact ones: names, numbers, quotes, dates
+  Find each in a trusted source outside the chat
+  Fix or remove what you cannot confirm
+  Keep the links next to your final text
+sort: Good evidence, or not evidence?
+  Good evidence: The law on the government’s own website ; The original report, opened and read ; Your own sales records
+  Not evidence: The same chatbot saying “yes, I am sure” ; A link you did not open ; Two chatbots that agree
+match: Where would you check it?
+  A medicine dose = the label or a pharmacist
+  A tax rule = the tax authority’s own site
+  A quote from a speech = a recording or transcript
+  A total in a report = your spreadsheet
+? A chatbot gives a link as proof. What do you do? | Open it and see if it says so | Trust it, because links are facts | Ask for a second link | Copy it into your report | Links can be wrong, dead or about something else.
+? Which claim deserves the most care? | A dose for a child’s medicine | A synonym for “happy” | A title for the last slide of a talk | A theme for a party | Harm, if wrong, is highest.
+
+= Bias and gaps | See whose view is missing. | judgment
+A model learned from what people wrote. Some groups wrote more, some places are barely covered, and old prejudice is in there too. **Bias** shows up as unfair patterns; **gaps** show up as thin, generic or wrong answers. Fairness needs testing: try the same request with only one detail changed.
+spot: A tool ranks job applicants. Tap the warning signs.
+  * It learned from ten years of the company’s past hires. :: If past hiring was unfair, it learns to repeat it.
+  It explains which skills it matched.
+  * It scores people from one postcode lower. :: A postcode can stand in for race or income.
+  * Nobody has compared results for men and women. :: Without a comparison, unfair results stay hidden.
+  A person reviews every rejection.
+sort: Bias, gap or neither?
+  Bias: It describes nurses as “she” and engineers as “he” ; It rates the same CV lower with a foreign name
+  Gap: It knows little about a small island’s laws ; It writes poorly in a rarely written language
+  Neither: It uses a comma you dislike ; It answers in English because you wrote in English
+match: What does each check do?
+  Swap test = change one detail and compare the answers
+  Coverage test = ask about people and places often left out
+  Outcome test = compare results between groups
+  Human review = let a person overrule the result
+? Which test can show name bias in CV scoring? | The same CV with different names | A shorter CV for each of the jobs | A new font for each CV | One CV sent on two days | Only the name changes, so the name is the cause.
+
+= Numbers, dates and logic | Use the right tool for exact work. | judgment
+A language model writes numbers the way it writes words: by likelihood. Easy sums usually work; long ones may slip. The fix is not a better question but a better **tool**: a calculator, a spreadsheet or code. Many AI products can run code. Ask for it, and look at the steps.
+sort: Let the model write it, or use an exact tool?
+  Model is fine: Explain what an average is ; Suggest which chart fits the data ; Describe a trend you give it
+  Use an exact tool: Add up 400 expenses ; Count days between two dates ; Work out loan payments ; Count words in a chapter
+match: Choose the tool.
+  Total a column = a spreadsheet formula
+  Repeat a calculation on many files = a short program
+  Check a single sum = a calculator
+  Explain the result to a friend = a language model
+blank: Complete the safe habits.
+  For exact sums, ask the AI to use [code] | rhyme | bullet points
+  Check a long calculation by estimating the [size] of the answer | color | title
+  Keep the original [data] so that you can repeat the work | greeting | font
+? An AI adds a long list and gives a total. What is the quickest useful check? | Add the column in a spreadsheet | Ask it to say the total again | See if the total looks tidy | Check that it has a dollar sign | An exact tool settles it.
+? Why may the model’s explanation of its sum not prove the sum? | The explanation is also predicted text | Explanations of sums are always false | Sums cannot be explained | It explains only even numbers | Run the calculation instead.
+
+= When the threshold matters | Trade missed cases for false alarms. | concepts
+Many AI systems give a **score**, and someone chooses the line. Move the line and you change the kind of mistake. There is no perfect spot: a cancer screen should miss little; a spam filter should rarely hide a real email.
+lab: threshold | spam | normal mail
+  .05=0 ; .12=0 ; .18=0 ; .25=0 ; .31=1 ; .38=0 ; .44=0 ; .52=1 ; .58=0 ; .63=1 ; .7=1 ; .74=0 ; .82=1 ; .88=1 ; .95=1
+match: Match the terms.
+  False alarm = flagged, but it was fine
+  Miss = a real case that was not flagged
+  Precision = the share of flags that are right
+  Recall = the share of real cases that were caught
+sort: Which mistake is worse here?
+  A miss is worse: Screening for a serious illness ; Detecting smoke in a building ; Checking bags for weapons
+  A false alarm is worse: Hiding a customer’s real email as spam ; Freezing honest accounts by mistake ; Accusing a student of cheating
+? You lower the threshold. What happens? | More caught, and more false alarms | Fewer caught, and fewer flags | More caught, and no false alarms | Nothing, until you retrain | Everything above the line is flagged.
+? A filter flags 10 messages and 9 are spam. What is 90%? | Its precision | Its recall | Its speed | Its threshold | Nine of ten flags are right.
+
+= What not to paste | Protect people and secrets. | judgment
+Text you give an AI product goes to a company’s servers. Depending on the product and settings, it may be stored, read by reviewers, or used to improve models. So know the product’s rules, and your employer’s, before you paste. When in doubt, take the identifying details out.
+spot: You want help rewording this note. Tap what to remove first.
+  Hello, we met last week about the repair.
+  * My patient Dana Reyes, born 3 May 1961, has diabetes. :: A name with a birth date and a condition is private health data.
+  The pump makes noise in the morning.
+  * The admin password is Harbor-22. :: Never paste a password. If you did, change it.
+  * Card number 4000 1234 5678 9010. :: Payment details never belong in a chat.
+  Please make this sound more polite.
+sort: Fine to paste in a public tool?
+  Usually fine: A paragraph from your published blog ; A question about grammar ; A made-up example
+  Not without permission: A customer list with emails ; Unreleased financial results ; A friend’s medical letter
+match: Make it safer.
+  “Dana Reyes, 61” = “a customer in her sixties”
+  A real password = nothing at all: leave it out
+  A company’s secret plan = a tool your employer has approved
+  A child’s photo = a description without the picture
+? Your company has an approved AI tool. Why use that one for work files? | Its terms on storage and use were agreed | It gives longer answers | It is always more accurate | It works even when there is no internet | The data stays under rules your company accepted.
+? What should you do after pasting a password by mistake? | Change the password now | Delete the chat and forget it | Ask the AI to forget it | Wait to see if it is used | Treat it as exposed.
+
+= Fakes and scams | Spot AI used against you. | judgment
+AI makes it cheap to copy a voice, a face or a writing style. Looking for odd fingers no longer works well. Look at the **request** instead: hurry, secrecy, money, a new way to pay. Then check through a channel you already trust.
+spot: Your “boss” calls. Tap the danger signs.
+  “Hi, it’s me. Do you have a minute?”
+  * “I need gift cards bought in the next ten minutes.” :: Hurry and an odd way to pay are the classic pair.
+  * “Don’t tell anyone. It’s a surprise.” :: Secrecy keeps you from checking.
+  “I’m traveling this week, as you know.”
+  * “Text the codes to this new number.” :: A new channel is how the thief receives the money.
+order: What do you do when a call feels wrong?
+  Stop and do nothing yet
+  End the call politely
+  Call back on a number you already had
+  Ask something only that person would know
+  Report the attempt
+match: Name the trick.
+  Voice cloning = copying how someone sounds from a short recording
+  Deepfake = a realistic false image or video of a person
+  Phishing = a message built to steal passwords or money
+  Family code word = a secret agreed in advance to prove who is calling
+sort: Does it prove who is calling?
+  Proves little: The voice sounds right ; The caller knows your job title ; The photo looks real
+  Better proof: You called back on a known number ; They gave the agreed code word
+? What is the strongest defense against a cloned voice? | Call back on a number you know | Listen for breathing sounds | Ask them to repeat it more slowly | Record the call for later | Change the channel, not just the question.
+
+= Honesty about AI use | Decide what to say, and to whom. | judgment
+Is it wrong to use AI? It depends on what others **expect**. A class may forbid it; an office may encourage it. Three questions settle most cases: Is it allowed here? Would the other person feel misled? Can I stand behind every line?
+sort: What is the honest choice?
+  Fine as it is: Fixing the spelling in your own email ; Brainstorming names for your cat
+  Say that you used AI: Sending a client a report the AI mostly wrote ; Posting a realistic picture of an event that never took place
+  Do not do it: Handing in an AI essay where the course forbids it ; Writing a review of a product you never tried
+match: Match the principle.
+  Transparency = telling people when it would matter to them
+  Accountability = a person answers for the result
+  Consent = people agree to how their words or image are used
+  Credit = naming whose work you built on
+order: Use this before you share AI-assisted work.
+  Check the rules of the place
+  Read every line yourself
+  Correct and confirm the facts
+  Say how AI was used, if it matters
+  Put your own name to it
+? Who is responsible for a mistake in an AI-written report you sent? | You | The model | Nobody | The reader | You chose to send it.
+? What makes a fake customer review wrong, even if well written? | It claims an experience nobody had | It has no spelling errors in any line | It is shorter than others | It uses a common phrase | It deceives the reader.
+
+= AI, jobs and the planet | Weigh real effects without hype. | concepts
+AI changes **tasks** more often than it replaces whole jobs. Training and running models also uses electricity, water for cooling and hardware. Both topics attract loud claims, so ask of each: who measured it, when, and compared with what?
+sort: In an accountant’s week, which tasks can AI take a first pass at?
+  AI can draft: Sorting receipts by type ; Writing a first reply to a common question ; Summarizing a long rule
+  Person must own: Signing the tax return ; Advising a worried client on a hard choice ; Deciding what to do about possible fraud
+spot: Tap the claims that need evidence before you repeat them.
+  * AI will replace all office workers in two years. :: A sweeping forecast. Who says so, from what data?
+  Some tasks in most office jobs can be helped by AI.
+  * One AI question uses as much power as a house does in a day. :: Figures vary widely by model and year. Look for a dated, named source.
+  Data centers use electricity and often water.
+match: What does each term mean?
+  Automation = the task is done with no person in the loop
+  Augmentation = a person does the task with help
+  Data center = a building full of computers that run such services
+  Reskilling = learning new skills as tasks change
+? What is a fair way to predict the effect of AI on one job? | List its tasks and judge each one | Ask a chatbot for the job’s end date | Look at the job’s title only | Assume it will vanish | Tasks change at different speeds.
+? How can you use less computing for the same result? | Use a smaller model when it is enough | Ask the same thing five times | Always attach every file you have to each question | Use the largest model for spelling | Match the model to the task.
+
+= Your own rules for using AI | Put the month together. | judgment
+You now know what the machine does: it predicts, from patterns, within what it can see. From that come good habits. Read these, then order the routine you will use from now on.
+order: A safe routine for any AI task.
+  Decide what you need and how bad an error would be
+  Choose a tool you are allowed to use for this data
+  Remove private details
+  Ask, with the context it needs
+  Check exact facts outside the chat
+  Edit, then take responsibility for the result
+sort: Green, yellow or red?
+  Green, go ahead: Ideas for a birthday dinner ; A clearer version of your own sentence
+  Yellow, check well: A summary of a contract for yourself ; Facts for a school talk
+  Red, get a qualified person: Whether to stop a heart medicine ; What to plead in court
+match: Match the habit to the reason.
+  Start a new chat for a new topic = old text distracts the model
+  Ask for sources and open them = links can be invented
+  Use code for sums = numbers are predicted like words
+  Take names out = your text goes to someone’s server
+? Which sentence sums up a language model best? | It writes likely text from patterns in its training and context | It looks up each answer in an encyclopedia that people have checked | It thinks like a person but much faster | It copies its answers from one hidden website | Everything else in this month follows from that.
+? The stakes are high and you cannot check the answer. What now? | Do not rely on it; ask someone qualified | Rely on it if it sounds sure and gives reasons | Ask it three more times | Use the longest answer | If you cannot verify it, you cannot own it.

@@ -6,6 +6,8 @@ A free, open-source site for learning languages. The home page lists every langu
 
 ## What is ready
 
+### Quranic Arabic (complete)
+
 | Part | Status |
 |---|---|
 | Stage 1, Reading (categories 1–3): 60 lessons | Ready |
@@ -23,7 +25,24 @@ A free, open-source site for learning languages. The home page lists every langu
 | Stage 10, Reading the commentaries (categories 52–58): 140 lessons on al-Jalālayn, Ibn Kathīr, aṭ-Ṭabarī, al-Qurṭubī, al-Kashshāf with al-Bayḍāwī, ar-Rāzī with Abū Ḥayyān, and modern tafsīr | Ready |
 | Stage 11, Research (categories 59–64): 120 lessons on ʿulūm al-Qurʾān, the readings and script, the language of uṣūl al-fiqh, principles of tafsīr, iʿjāz, and a guided research study | Ready |
 
-Nothing after category 3 opens until the reading fluency gate is passed.
+In this course, nothing after category 3 opens until the reading fluency gate is passed.
+
+### Artificial Intelligence (in progress)
+
+| Part | Status |
+|---|---|
+| Stage 1, Using AI well (categories 1–3): 60 lessons, 196 activities, no code | Ready |
+| Stage 2, Building with AI (categories 4–7). Needs the Python course, Stage 1 | Planned |
+| Stage 3, How models learn (categories 8–10). Needs the Python course, Stage 1 | Planned |
+| Stage 4, Your own model (categories 11–12). Needs Stage 3 | Planned |
+
+### Next, in this order
+
+Python, HTML, Java, Urdu, Turkish, Spanish, Japanese, Italian, Chinese, Korean, French, Russian, German. The list with prerequisites is in `content/catalog.mjs`.
+
+### Writing a course
+
+A course is a folder in `content/` with a `course.mjs` (stages, skills, weekly plan) and one plain text file per category. Every lesson must have at least one activity: `sort`, `match`, `order`, `spot`, `blank`, `prompt` or `lab`. Activities also feed the tests. Run `npm run build:courses`, then `npm test`.
 
 ## Put it online
 

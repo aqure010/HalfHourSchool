@@ -1,17 +1,21 @@
 // Exam and unlocking rules. Used by both the browser and the server, so they always agree.
 export const PASS = 80;
-export const TERMS_VERSION = '2026-12-24';
-export const LAST_WRITTEN = 64;        // the newest category with lessons
-export const GATE_CATEGORY = 3;       // nothing after this opens until its exam is passed
+export const TERMS_VERSION = '2026-12-29';
+// last: the newest category with lessons. gate: nothing after this category opens until its exam is passed (0 = no gate).
+export const RULES = {
+  'quranic-arabic': { last: 64, gate: 3 },
+  ai: { last: 3, gate: 0 },
+};
+const Q = RULES['quranic-arabic'];
 export const ALOUD_NEEDED = 3;        // read-aloud passages in the fluency gate
 export const SIZES = { lesson: 10, check: 15, cat: 30, gate: 36, placement: 60, practice: 10 };
 
 // Exam ids: L:1-4 (lesson), K:1-2 (category 1, week 2), C:1 (category), P (placement), R (practice)
-export function parseExam(id) {
+export function parseExam(id, cfg = Q) {
   let m;
   if ((m = /^L:(\d{1,2})-(\d{1,2})$/.exec(id))) return +m[2] >= 1 && +m[2] <= 20 ? { kind: 'lesson', cat: +m[1], lesson: +m[2] } : null;
   if ((m = /^K:(\d{1,2})-([1-4])$/.exec(id))) return { kind: 'check', cat: +m[1], week: +m[2] };
-  if ((m = /^C:(\d{1,2})$/.exec(id))) return { kind: +m[1] === GATE_CATEGORY ? 'gate' : 'cat', cat: +m[1] };
+  if ((m = /^C:(\d{1,2})$/.exec(id))) return { kind: +m[1] === cfg.gate ? 'gate' : 'cat', cat: +m[1] };
   if (id === 'P') return { kind: 'placement', cat: 0 };
   if (id === 'R') return { kind: 'practice', cat: 0 };
   return null;
@@ -19,18 +23,18 @@ export function parseExam(id) {
 export const minItems = kind => ({ lesson: 8, check: 12, cat: 24, gate: 28, placement: 8, practice: 1 })[kind];
 
 // items: [questionId, skill, lessonId, 1|0]
-export function mark(examId, items, extra = {}) {
-  const e = parseExam(examId);
+export function mark(examId, items, extra = {}, cfg = Q) {
+  const e = parseExam(examId, cfg);
   if (!e) return null;
   const total = items.length, right = items.filter(x => x[3]).length;
   const score = total ? Math.round((right / total) * 100) : 0;
   let passed = e.kind !== 'practice' && e.kind !== 'placement' && total >= minItems(e.kind) && score >= PASS;
   if (e.kind === 'gate' && (extra.aloud | 0) < ALOUD_NEEDED) passed = false;
-  const place = e.kind === 'placement' ? placeFrom(items) : null;
+  const place = e.kind === 'placement' ? placeFrom(items, cfg) : null;
   return { score, passed, right, total, place };
 }
 // The placement exam goes category by category and stops at the first one not mastered.
-export function placeFrom(items) {
+export function placeFrom(items, { gate: GATE_CATEGORY, last: LAST_WRITTEN } = Q) {
   const later = items.length && items.every(i => parseInt(i[2]) > GATE_CATEGORY), end = later ? LAST_WRITTEN : GATE_CATEGORY;
   for (let c = later ? GATE_CATEGORY + 1 : 1; c < end; c++) {
     const x = items.filter(i => i[2].startsWith(c + '-'));
@@ -39,7 +43,7 @@ export function placeFrom(items) {
   return end;
 }
 
-export function summarise(attempts) {
+export function summarise(attempts, { gate: GATE_CATEGORY } = Q) {
   const best = {}; let place = null, placeAt = -1;
   for (const a of attempts) {
     if (a.exam === 'R') continue;
@@ -49,7 +53,7 @@ export function summarise(attempts) {
   }
   const passed = id => !!best[id]?.passed;
   const catPassed = c => passed(`C:${c}`);
-  const gate = catPassed(GATE_CATEGORY);
+  const gate = !GATE_CATEGORY || catPassed(GATE_CATEGORY);
   const catOpen = c => c > GATE_CATEGORY ? gate && (c === GATE_CATEGORY + 1 || (place ?? 1) >= c || catPassed(c - 1) || catPassed(c)) : c === 1 || catPassed(c - 1) || catPassed(c) || (place ?? 1) >= c || [...Array(20)].some((_, i) => passed(`L:${c}-${i + 1}`)) || [1, 2, 3, 4].some(w => passed(`K:${c}-${w}`));
   const lessonDone = (c, l) => passed(`L:${c}-${l}`) || passed(`K:${c}-${Math.ceil(l / 5)}`) || catPassed(c);
   const lessonOpen = (c, l) => {

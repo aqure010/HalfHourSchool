@@ -1,0 +1,84 @@
+// Builds every course written in the plain text format of content/<course>/catNN.txt, then the site-wide course list.
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'; import { createHash } from 'node:crypto';
+import { catalog } from '../content/catalog.mjs'; import { RULES } from '../public/js/rules.js';
+const at = p => new URL('../' + p, import.meta.url), id8 = x => createHash('md5').update(JSON.stringify(x)).digest('hex').slice(0, 8);
+const cut = s => s.split(/\s*(?<!\\)\|\s*/).map(x => x.replace(/\\\|/g, '|').trim());
+const uniq = a => [...new Set(a)];
+let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648, shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+export function parse(text, file, skills) {
+  const head = {}, lessons = []; let L = null, act = null, fence = null;
+  const bad = (n, m) => { throw new Error(`${file}:${n + 1} ${m}`); };
+  text.split('\n').forEach((raw, n) => {
+    if (fence) { if (raw.startsWith('```')) { L.body.push({ t: 'code', x: fence.x.join('\n'), lang: fence.lang }); fence = null; } else fence.x.push(raw); return; }
+    const s = raw.trimEnd(); if (!s.trim() || s.startsWith('//')) { if (!s.trim()) act = null; return; }
+    if (!L && /^(title|about|weeks|stage|skill):/.test(s)) { const [, k, v] = /^(\w+):\s*(.*)$/.exec(s); head[k] = v; return; }
+    if (s.startsWith('= ')) { const [title, goal, skill] = cut(s.slice(2)); L = { title, goal, skill: skill || head.skill, body: [], qs: [] }; if (!goal || !skills[L.skill]) bad(n, 'lesson needs a goal and a known skill'); lessons.push(L); act = null; return; }
+    if (!L) bad(n, 'text before the first lesson');
+    if (s.startsWith('```')) { fence = { lang: s.slice(3), x: [] }; return; }
+    let m;
+    if (act && /^ {2}/.test(raw)) { act.lines.push(s.trim()); return; }
+    if ((m = /^(sort|match|order|spot|prompt|blank|lab):\s*(.*)$/.exec(s))) { act = { t: m[1], ask: m[2], lines: [], n }; L.body.push(act); return; }
+    act = null;
+    if (s.startsWith('? ')) { const [q, ok, ...r] = cut(s.slice(2)); if (r.length < 3) bad(n, 'question needs an answer, wrong options and a reason'); L.qs.push({ f: 'concept', q, o: [ok, ...r.slice(0, -1)], why: r.at(-1) }); return; }
+    const last = L.body.at(-1), add = (t, x) => last?.t === t && last.n === n - 1 ? (last.x.push(x), last.n = n) : L.body.push({ t, x: [x], n });
+    if (s.startsWith('- ')) return void add('list', s.slice(2));
+    if ((m = /^\d+\. (.*)$/.exec(s))) return void add('steps', m[1]);
+    if (s.startsWith('|')) { const row = cut(s.slice(1)); return void (last?.t === 'table' && last.n === n - 1 ? (row.length === last.head.length || bad(n, 'uneven table row'), last.rows.push(row), last.n = n) : L.body.push({ t: 'table', head: row, rows: [], n })); }
+    if (s.startsWith('## ')) return void L.body.push({ t: 'h', x: s.slice(3) });
+    if (s.startsWith('> ')) return void L.body.push({ t: 'note', x: s.slice(2) });
+    L.body.push({ t: 'p', x: s });
+  });
+  if (fence) throw new Error(`${file}: open code block`);
+  for (const l of lessons) l.body = l.body.map(b => { const k = b.n; delete b.n; return activity[b.t] ? activity[b.t](b, l, m => bad(k, m)) : b; });
+  return { ...head, lessons };
+}
+// Each activity becomes a block on the page and also feeds the question pool, so tests cover what was practiced.
+const pairs = (b, bad) => b.lines.map(x => { const i = x.indexOf(' = '); if (i < 0) bad('needs "term = meaning"'); return [x.slice(0, i), x.slice(i + 3)]; });
+const activity = {
+  sort(b, l, bad) { // "  Bucket: item ; item"
+    const g = b.lines.map(x => { const i = x.indexOf(': '); if (i < 0) bad('needs "Bucket: item ; item"'); return [x.slice(0, i), x.slice(i + 2).split(/\s+;\s+/)]; }), names = g.map(x => x[0]); if (g.length < 2) bad('needs two buckets');
+    for (const [name, items] of g) for (const x of items) l.qs.push({ f: 'sort', q: `${b.ask} “${x}”`, o: [name, ...names.filter(y => y !== name)].slice(0, 5) });
+    return { t: 'sort', ask: b.ask, names, x: shuffle(g.flatMap(([, it], i) => it.map(x => [x, i]))) };
+  },
+  match(b, l, bad) { const p = pairs(b, bad); if (p.length < 4) bad('match needs four pairs'); const o = i => shuffle(p.map((_, k) => k).filter(k => k !== i)).slice(0, 3);
+    p.forEach(([a, d], i) => { l.qs.push({ f: 'match', q: `Which description fits **${a}**?`, o: [d, ...o(i).map(k => p[k][1])] }, { f: 'term', q: `Which one is this? “${d}”`, o: [a, ...o(i).map(k => p[k][0])] }); });
+    return { t: 'match', ask: b.ask, x: p }; },
+  order(b, l, bad) { const s = b.lines; if (s.length < 4) bad('order needs four steps'); for (let i = 0; i < s.length - 1; i++) l.qs.push({ f: 'order', q: `${b.ask} What comes right after “${s[i]}”?`, o: [s[i + 1], ...shuffle(s.filter((_, k) => k !== i && k !== i + 1)).slice(0, 3)] }); return { t: 'order', ask: b.ask, x: s }; },
+  spot(b, l, bad) { const x = b.lines.map(z => { const m = /^\* (.*?) :: (.*)$/.exec(z); return m ? [m[1], m[2]] : [z, 0]; }); if (!x.some(z => z[1])) bad('spot needs a marked line'); return { t: 'spot', ask: b.ask, x }; },
+  blank(b, l, bad) { const x = b.lines.map(z => { const [s, ...w] = cut(z), m = /\[(.+?)\]/.exec(s); if (!m || w.length < 2) bad('blank needs [answer] and two wrong words'); l.qs.push({ f: 'blank', q: `Fill the gap: ${s.replace(m[0], '_____')}`, o: [m[1], ...w] }); return [s.slice(0, m.index), m[1], s.slice(m.index + m[0].length), shuffle([m[1], ...w])]; }); return { t: 'blank', ask: b.ask, x }; },
+  prompt(b, l, bad) { const c = b.lines.filter(x => x.startsWith('+ ')).map(x => { const [a, r] = x.slice(2).split(' :: '); if (!r) bad('needs "+ label :: pattern"'); new RegExp(r, 'i'); return [a, r]; }), ex = b.lines.filter(x => x.startsWith('= ')).map(x => x.slice(2)).join('\n'); if (!c.length || !ex) bad('prompt needs checks and an example');
+    for (const [a, r] of c) if (!new RegExp(r, 'i').test(ex)) bad(`the example fails its own check "${a}"`); return { t: 'prompt', ask: b.ask, x: c, ex }; },
+  lab(b) { const [name, ...a] = cut(b.ask); return { t: 'lab', name, args: a, lines: b.lines }; },
+};
+const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab']);
+
+const list = [], short = [];
+for (const c of catalog) {
+  const entry = { ...c }; list.push(entry);
+  if (c.id === 'quranic-arabic') { const m = JSON.parse(readFileSync(at('public/courses/quranic-arabic/course.json'))), w = m.categories.filter(x => x.ready).length; Object.assign(entry, { categories: m.categories.length, written: w, lessons: w * 20 }); continue; }
+  if (!existsSync(at(`content/${c.id}/course.mjs`))) continue;
+  const { default: def } = await import(at(`content/${c.id}/course.mjs`)), out = `public/courses/${c.id}/`; mkdirSync(at(out), { recursive: true });
+  const meta = { id: c.id, language: c.title, pass: 80, needs: c.needs, ...def, categories: [] }; let n = 0, qs = 0, acts = 0;
+  for (const [i, p] of def.categories.entries()) {
+    const id = i + 1, f = `content/${c.id}/cat${String(id).padStart(2, '0')}.txt`; if (!existsSync(at(f))) { meta.categories.push({ id, ...p, ready: false }); continue; }
+    if (n !== i) throw new Error(`${f} is written before the category before it`);
+    const { lessons } = parse(`skill: ${p.skill}\n` + readFileSync(at(f), 'utf8'), f, def.skills), pool = {};
+    if (lessons.length !== 20) throw new Error(`${f} has ${lessons.length} lessons`);
+    const L = lessons.map((l, k) => {
+      const lid = `${id}-${k + 1}`, seen = new Set(), play = l.body.filter(b => PLAY.has(b.t)).length; acts += play;
+      if (!play) throw new Error(`${f}: "${l.title}" has nothing interactive`);
+      pool[lid] = l.qs.map(q => ({ i: id8([c.id, q.f, q.q, q.o[0]]), k: 'mc', s: l.skill, ...q })).filter(q => !seen.has(q.i) && seen.add(q.i));
+      for (const q of pool[lid]) if (uniq(q.o).length !== q.o.length || q.o.length < 2 || q.o.some(x => !x)) throw new Error(`${f}: bad options in "${q.q}"`);
+      if (pool[lid].length < 14) short.push(`${f}: "${l.title}" has only ${pool[lid].length}`);
+      qs += pool[lid].length; return { id: lid, title: l.title, goal: l.goal, body: l.body };
+    });
+    writeFileSync(at(`${out}cat-${id}.json`), JSON.stringify({ id, lessons: L, pool }));
+    meta.categories.push({ id, ...p, ready: true, lessons: L.map(({ id, title, goal }) => ({ id, title, goal })) }); n++;
+  }
+  if (RULES[c.id]?.last !== n) throw new Error(`Set last to ${n} for ${c.id} in public/js/rules.js`);
+  writeFileSync(at(out + 'course.json'), JSON.stringify(meta)); Object.assign(entry, { categories: meta.categories.length, written: n, lessons: n * 20 });
+  console.log(`${c.title}: ${n} of ${meta.categories.length} categories, ${n * 20} lessons, ${acts} activities, ${qs} questions`);
+}
+if (short.length) throw new Error('Lessons need 14 questions:\n' + short.join('\n'));
+writeFileSync(at('public/courses/index.json'), JSON.stringify(list));

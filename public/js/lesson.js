@@ -1,5 +1,7 @@
 import { $, $$, esc, rich, auto, playIcon, toast } from './ui.js';
 import { play, stop, record } from './audio.js';
+import { html as playHtml, bind as playBind, PLAY } from './activities.js';
+import { activityDone } from './store.js';
 import { mouthSvg, bindMouth } from './mouth.js';
 let D = { letters: [], places: {} }; const by = {};
 export const setData = d => { D = d; d.letters.forEach(l => { by[l.c] = l; }); };
@@ -39,7 +41,13 @@ const R = {
   vocab: b => `<section><h2 style="margin:0 0 12px">New words</h2><div class="vocab">${b.x.map(v => `<button class="card v" data-play="${J(v.au)}"><span class="ar" lang="ar">${esc(v.d)}</span><strong>${esc(v.g)}</strong><span class="small dim">${v.n.toLocaleString()} times. Hear it: <span class="ar" lang="ar">${esc(v.ex)}</span></span></button>`).join('')}</div></section>`,
   phrases: b => `<section class="card"><h2 style="margin:0 0 6px">Read and understand</h2><p class="small dim">Read the line, say what it means, then check.</p>${b.x.map(y => `<div class="ayah"><button class="play" data-play="${J(y.au)}" aria-label="Play ${y.r}">${playIcon}</button><div style="flex:1"><div class="txt" lang="ar">${esc(y.w)}</div><details><summary class="small">Show the meaning</summary><p style="margin-top:6px">${esc(y.g)}</p></details></div><span class="dim small">${y.r}</span></div>`).join('')}</section>`,
 };
-export const renderBlocks = body => body.map(b => R[b.t](b)).join('');
+R.code = b => `<pre class="code"><code>${esc(b.x)}</code></pre>`;
+export const renderBlocks = body => body.map(b => PLAY.has(b.t) ? playHtml[b.t](b) : R[b.t](b)).join('');
+// Turns on the interactive practice of a lesson and keeps count of what is finished.
+export function bindActivities(root, body, lesson, onCount) {
+  const acts = body.filter(b => PLAY.has(b.t));
+  $$('[data-act]', root).forEach((el, i) => playBind[acts[i].t](el, acts[i], () => { el.classList.add('solved'); onCount(activityDone(lesson, i).length, acts.length); }));
+}
 export function bindMedia(root) {
   bindMouth(root, D.places, D.letters); bindAloud(root);
   root.addEventListener('click', e => {
