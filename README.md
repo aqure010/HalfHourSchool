@@ -36,14 +36,14 @@ In this course, nothing after category 3 opens until the reading fluency gate is
 | Stage 3, How models learn (categories 8–10): 60 lessons, 312 activities on math, classic machine learning and neural networks, all in the browser with NumPy. Needs the Python course, Stage 1 | Ready |
 | Stage 4, Your own model (categories 11–12): 40 lessons, 218 activities. Learners build and train a small transformer in the browser. Needs Stage 3 | Ready |
 
-### Python (in progress)
+### Python
 
 | Part | Status |
 |---|---|
 | Stage 1, Foundations (categories 1–3): 60 lessons, 316 activities. Enough for the AI course | Ready |
 | Stage 2, Writing good programs (categories 4–6): 60 lessons on the standard library, classes, testing and tools. Needs Stage 1 | Ready |
-| Stage 3, Python at work (categories 7–10). Needs Stage 2 | Planned |
-| Stage 4, Advanced Python (categories 11–12). Needs Stage 2 and a Stage 3 category | Planned |
+| Stage 3, Python at work (categories 7–10): 80 lessons, 450 activities on office automation, data analysis with pandas, databases and web services, and science, engineering and finance with NumPy. Needs Stage 2 | Ready |
+| Stage 4, Advanced Python (categories 11–12): 40 lessons, 242 activities on the language in depth, algorithms, speed, publishing and a project of your own. Needs Stage 2 and a Stage 3 category | Ready |
 
 Learners write and run real Python on the page. The build runs every code example, works out every answer, and checks that each exercise can be solved and that its starting code does not already pass.
 

@@ -1,0 +1,1171 @@
+= How the time grows | Compare methods before you measure.
+What counts is not how fast a program is with 100 items, but how the time **grows** with more. This is written as `O(...)`:
+|Growth|Ten times the data means|Example
+|`O(1)`|the same time|look up a key in a dictionary
+|`O(log n)`|a little more|search in a sorted list
+|`O(n)`|10 times|add up a list
+|`O(n log n)`|a little over 10 times|sort
+|`O(n²)`|100 times|compare each with each
+play: Count the steps rather than the seconds. Double `n` and compare.
+  def pairs(n):
+      steps = 0
+      for i in range(n):
+          for j in range(i + 1, n):
+              steps += 1
+      return steps
+
+  def halving(n):
+      steps = 0
+      while n > 1:
+          n //= 2
+          steps += 1
+      return steps
+
+  for n in (100, 200, 400, 800):
+      print(f"{n:4}  each with each: {pairs(n):7}   halving: {halving(n)}")
+match: How does the time grow?
+  x in a set = stays the same: O(1)
+  x in a list = grows with the length: O(n)
+  sorted(list) = O(n log n)
+  two loops inside each other over all items = O(n²)
+  all subsets of a set = doubles with each item: O(2ⁿ)
+py: This function is `O(n²)`. Write it anew as `O(n)`: `has_pair(numbers, target)` returns `True` if two **different positions** in the list add up to `target`. Use a set of the numbers seen so far.
+  def has_pair(numbers, target):
+      for i, a in enumerate(numbers):
+          for b in numbers[i + 1:]:
+              if a + b == target:
+                  return True
+      return False
+  ---
+  def has_pair(numbers, target):
+      seen = set()
+      for x in numbers:
+          if target - x in seen:
+              return True
+          seen.add(x)
+      return False
+  ---
+  has_pair([3, 8, 5], 13) is True and has_pair([3, 8, 5], 6) is False :: The same number may not be used twice
+  has_pair([3, 3], 6) is True and has_pair([], 0) is False :: Two equal numbers, and an empty list
+  steps(has_pair, many(range(0, 2000, 2)), 1) < 20_000 :: 1,000 numbers need a few thousand steps, not half a million
+  ---
+  class Steps(int):
+      n = 0
+      def count(name):
+          def f(self, other): Steps.n += 1; return getattr(int, name)(self, other)
+          return f
+      for k in "__add__ __radd__ __sub__ __rsub__ __eq__ __ne__ __lt__ __le__ __gt__ __ge__".split(): locals()[k] = count(k)
+      __hash__ = int.__hash__
+  def steps(f, *args): Steps.n = 0; f(*args); return Steps.n
+  def many(x): return [Steps(i) for i in x]
+eval:
+  math.ceil(math.log2(1_000_000)) | 1000 | 500000 | 6
+  1000 * 999 // 2 | 1000000 | 1998 | 500
+  2 ** 30 > 10 ** 9 | False | 30 | None
+sort: What dominates for a very large n?
+  n²: n² + 1000 n ; 5 n² + 3
+  n: 3 n + 500 ; n + log n
+  log n: log n + 20
+order: From the slowest growth to the fastest.
+  O(1)
+  O(log n)
+  O(n)
+  O(n log n)
+  O(n²)
+  O(2ⁿ)
+? A program needs 2 seconds for 10,000 items and is `O(n²)`. How long for 100,000? | About 200 seconds | About 20 seconds | About 2 seconds | About 2,000 seconds | Ten times the data, a hundred times the time.
+? An `O(n²)` method is faster than an `O(n)` method with 20 items. How can that be? | Each step of the other one may take much longer | The measurement must have been wrong in this case | O(n²) is always faster than O(n) | With fewer than 100 items, no time passes | O says nothing about small amounts.
+
+= Search and sort | Know the classic methods.
+**Binary search** in a sorted list: look at the middle, and throw away half. With a million items, 20 looks are enough.
+py: Write `first_at_least(items, x)` for a sorted list: the first position whose value is `>= x`, or `len(items)` if there is none. Halve the range in each step. (Python has it ready as `bisect.bisect_left`.)
+  # Your code
+  ---
+  def first_at_least(items, x):
+      low, high = 0, len(items)
+      while low < high:
+          middle = (low + high) // 2
+          if items[middle] < x:
+              low = middle + 1
+          else:
+              high = middle
+      return low
+  ---
+  [first_at_least([10, 20, 20, 30], x) for x in (5, 20, 25, 31)] == [0, 1, 3, 4] :: Finds the right position in each case
+  first_at_least([], 1) == 0 :: Works for an empty list
+  first_at_least(Spy(range(10**6)), 777_777) == 777_777 and LOOKS[0] <= 21 :: Looks at no more than about 20 items
+  ---
+  LOOKS = [0]
+  class Spy:
+      def __init__(self, x): self.x = x
+      def __len__(self): return len(self.x)
+      def __getitem__(self, i): LOOKS[0] += 1; return self.x[i]
+**Merge sort**: divide the list, sort both halves, and merge them.
+py: Write `merge(a, b)` that joins two sorted lists into one sorted list in `O(n)`, without `sorted`, and `merge_sort(items)`, which uses it.
+  # Your code
+  ---
+  def merge(a, b):
+      result, i, j = [], 0, 0
+      while i < len(a) and j < len(b):
+          if b[j] < a[i]:
+              result.append(b[j])
+              j += 1
+          else:
+              result.append(a[i])
+              i += 1
+      return result + a[i:] + b[j:]
+
+  def merge_sort(items):
+      if len(items) < 2:
+          return list(items)
+      half = len(items) // 2
+      return merge(merge_sort(items[:half]), merge_sort(items[half:]))
+  ---
+  merge([1, 4], [2, 3, 9]) == [1, 2, 3, 4, 9] and merge([], [1]) == [1] :: Joins two sorted lists
+  merge_sort([5, 2, 8, 2, 1]) == [1, 2, 2, 5, 8] and merge_sort([]) == [] :: Sorts
+  "sorted(" not in src and ".sort(" not in src :: Written by hand
+eval:
+  bisect.bisect_left([10, 20, 30], 20) | 2 | 20 | True
+  sorted([("b", 1), ("a", 1)], key=lambda p: p[1]) | [('a', 1), ('b', 1)] | [1, 1] | ['a', 'b']
+> Python’s sort is **stable**: items with equal keys keep their order. So you can sort by name first and then by city.
+match: Which method fits?
+  one search in an unsorted list = just look through it
+  thousands of searches for an exact value = a dictionary or a set
+  thousands of searches for “the next larger” = sort once, then bisect
+  only the ten largest of a million = heapq.nlargest
+sort: What must be true before a binary search?
+  Needed: The list is sorted ; Any position can be read directly
+  Not needed: All values are different ; The length is a power of two
+order: Binary search for 23 in [4, 9, 15, 23, 42, 50, 61].
+  Begin with the whole list as the range
+  Look at the middle, which is 23
+  23 is not smaller than 23, so keep the left part
+  Halve the range again and again
+  The range is empty, and its place is the answer
+? Why learn sorting methods if `sorted` exists? | The ideas in them solve many other problems | Python’s sort is slower than one of your own | `sorted` does not work with long lists | You need your own version for numbers | Dividing, merging and halving come back everywhere.
+? A list is sorted once and searched once. Is this better than looking through it? | No, sorting costs more than one look through the list | Yes, since a search in a sorted list is always the best | Yes, but only if the list has fewer than ten items | No, because a sorted list can no longer be searched | It pays off with many searches.
+
+= Recursion and memory | Solve a problem by smaller ones.
+play: How many ways are there to climb 5 stairs, one or two at a time? The program shows how often it does the same work.
+  from collections import Counter
+  asked = Counter()
+  def ways(n):
+      asked[n] += 1
+      return 1 if n <= 1 else ways(n - 1) + ways(n - 2)
+  print(ways(5), dict(asked))
+  asked.clear();  ways(20);  print("for 20 stairs:", asked.total(), "calls")
+If the same sub-problems come back, store the results. This is **dynamic programming**.
+py: Write `fewest_coins(coins, amount)`: the smallest number of coins that make up `amount` exactly, or `None` if it is impossible. Work upward from 0 to `amount`: `best[a] = 1 + min(best[a - c])`.
+  # Your code
+  ---
+  def fewest_coins(coins, amount):
+      best = [0] + [None] * amount
+      for a in range(1, amount + 1):
+          options = [best[a - c] for c in coins if c <= a and best[a - c] is not None]
+          if options:
+              best[a] = 1 + min(options)
+      return best[amount]
+  ---
+  fewest_coins([1, 3, 4], 6) == 2 :: 3 + 3 is better than 4 + 1 + 1
+  fewest_coins([5, 10], 3) is None :: Impossible amounts give None
+  fewest_coins([1, 5, 10, 25], 0) == 0 :: Nothing needs no coin
+  fewest_coins([1, 7, 10], 5000) == 500 :: Fast for large amounts
+py: Write `typing_errors(a, b)`: the smallest number of letters to insert, delete or replace to turn `a` into `b` (the edit distance). Use `functools.cache` with an inner function of two positions.
+  from functools import cache
+  # Your code
+  ---
+  from functools import cache
+
+  def typing_errors(a, b):
+      @cache
+      def d(i, j):
+          if i == 0 or j == 0:
+              return i + j
+          return min(d(i - 1, j) + 1, d(i, j - 1) + 1, d(i - 1, j - 1) + (a[i - 1] != b[j - 1]))
+      return d(len(a), len(b))
+  ---
+  typing_errors("kitten", "sitting") == 3 :: The classic example
+  typing_errors("", "abc") == 3 and typing_errors("same", "same") == 0 :: Empty and equal words
+  typing_errors("a" * 60, "b" * 60) == 60 :: Fast enough for long words
+match: What is the idea of the method?
+  divide and conquer = split into independent parts, such as merge sort
+  dynamic programming = store results of parts that come back
+  greedy = always take what looks best now
+  backtracking = try, and go back from a dead end
+eval:
+  (lambda f: f(f, 5))(lambda f, n: 1 if n == 0 else n * f(f, n - 1)) | 15 | 5 | 25
+  sys.getrecursionlimit() >= 1000 | False | None | 'unlimited'
+sort: Does the greedy way (always the largest coin) give the best result?
+  Yes: Coins 1, 5, 10, 25 and the amount 30
+  No: Coins 1, 3, 4 and the amount 6 ; Coins 1, 7, 10 and the amount 14
+order: Develop a solution by dynamic programming.
+  Say in words what one sub-problem is
+  Write how it depends on smaller ones
+  Give the smallest cases
+  Choose an order in which the smaller come first
+  Read the answer from the table
+? What must every recursion have? | A case that is solved without calling itself again | A loop that counts how often it has been called | A list in which all of the results are stored | At least two calls of itself in each step, never just one | Otherwise it ends with a RecursionError.
+? Your recursion is right but goes 50,000 deep. What do you do? | Write it as a loop, with your own list as a stack | Leave it, since Python has no limit for the depth | Call the function again whenever it has stopped | Give the function a shorter name to save memory | Python stops at a depth of about 1,000.
+
+= Graphs | Find ways through networks.
+Streets, friendships, links between pages: things connected with each other form a **graph**. In Python, a dictionary from each node to its neighbors is enough.
+```
+graph = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": []}
+```
+py: Write `shortest(graph, start, goal)`: the list of nodes on a shortest way (fewest steps), or `None`. Use **breadth-first search**: a `deque` of nodes to visit, and a dictionary of where you came from.
+  from collections import deque
+  # Your code
+  ---
+  from collections import deque
+
+  def shortest(graph, start, goal):
+      came_from, waiting = {start: None}, deque([start])
+      while waiting:
+          node = waiting.popleft()
+          if node == goal:
+              way = []
+              while node is not None:
+                  way.append(node)
+                  node = came_from[node]
+              return way[::-1]
+          for other in graph[node]:
+              if other not in came_from:
+                  came_from[other] = node
+                  waiting.append(other)
+      return None
+  ---
+  shortest({"A": ["B"], "B": ["C", "A"], "C": []}, "A", "C") == ["A", "B", "C"] :: Finds the way
+  len(shortest({"A": ["B", "D"], "B": ["C"], "C": ["E"], "D": ["E"], "E": []}, "A", "E")) == 3 :: Takes the way with fewer steps
+  shortest({"A": [], "B": []}, "A", "B") is None and shortest({"A": []}, "A", "A") == ["A"] :: No way, and already there
+  shortest({"A": ["B"], "B": ["A"], "C": []}, "A", "C") is None :: Does not run in circles forever
+If the edges have lengths, take the **nearest** node from a heap in place of the oldest from a queue: Dijkstra’s method.
+py: Write `distances(roads, start)` for `roads` such as `{"A": {"B": 5, "C": 1}, ...}`. Return a dictionary with the shortest distance to every node that can be reached. Use `heapq`.
+  import heapq
+  # Your code
+  ---
+  import heapq
+
+  def distances(roads, start):
+      done, heap = {}, [(0, start)]
+      while heap:
+          d, node = heapq.heappop(heap)
+          if node in done:
+              continue
+          done[node] = d
+          for other, length in roads[node].items():
+              if other not in done:
+                  heapq.heappush(heap, (d + length, other))
+      return done
+  ---
+  distances({"A": {"B": 5, "C": 1}, "B": {}, "C": {"B": 2}}, "A") == {"A": 0, "C": 1, "B": 3} :: The way over C is shorter
+  distances({"A": {}, "B": {"A": 1}}, "A") == {"A": 0} :: Nodes that cannot be reached are missing
+match: What are nodes and edges here?
+  a road map = crossings and streets
+  a web site = pages and links
+  a project plan = tasks and “must come before”
+  a maze = squares and open sides
+sort: Which method?
+  Breadth-first search: The fewest changes on the metro ; Friends of friends of friends
+  Dijkstra: The fastest route by car
+  Topological sort: In which order to install packages
+eval:
+  list(graphlib.TopologicalSorter({"b": {"a"}, "c": {"b"}}).static_order()) | ['c', 'b', 'a'] | ['b', 'c', 'a'] | [('a', 'b'), ('b', 'c')]
+  heapq.heappop([1, 5, 3]) | 5 | 3 | [1]
+order: Breadth-first search from A.
+  Put A into the queue
+  Take the oldest node out
+  Add its neighbors that are not known yet
+  Remember where you came from
+  Go on until the goal is taken out
+? What happens if you forget to remember visited nodes? | In a circle, the search never ends | The search finds only the longer ways to the goal | Some of the nodes are left out | The queue is sorted wrongly | The set of known nodes is essential.
+? You use a stack (`pop()`) in place of a queue. What changes? | It goes deep first, and the way found may not be the shortest | Nothing, since both of them hold the same nodes in the end | It becomes Dijkstra’s method and respects the lengths | It can no longer find a way out of a maze at all | That is depth-first search, good for trying things out.
+
+= Project: a route planner in a maze | Combine search, heap and testing.
+py: Write `solve(maze)`. The maze is a list of texts of equal length: `#` is a wall, `S` the start, `G` the goal, a digit is a field that costs this many steps to enter, and a space costs 1 (as do `S` and `G`). You may go up, down, left and right. Return the lowest cost from S to G, or `None`.
+  import heapq
+  # Your code
+  ---
+  import heapq
+
+  def solve(maze):
+      where = {c: (y, x) for y, row in enumerate(maze) for x, c in enumerate(row) if c in "SG"}
+      done, heap = set(), [(0, where["S"])]
+      while heap:
+          cost, (y, x) = heapq.heappop(heap)
+          if (y, x) == where["G"]:
+              return cost
+          if (y, x) in done:
+              continue
+          done.add((y, x))
+          for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+              if 0 <= ny < len(maze) and 0 <= nx < len(maze[0]) and maze[ny][nx] != "#":
+                  field = maze[ny][nx]
+                  heapq.heappush(heap, (cost + (int(field) if field.isdigit() else 1), (ny, nx)))
+      return None
+  ---
+  solve(["S G"]) == 2 :: Two steps in a straight line
+  solve(["S9G", "   "]) == 4 :: Around the expensive field
+  solve(["S2G", "   "]) == 3 :: Through it, if that is cheaper
+  solve(["S#G"]) is None :: No way
+  solve(["S#   ", " # # ", "   #G"]) == 10 :: A longer way around
+play: Watch breadth-first search spread through a maze. The letters show the distance.
+  from collections import deque
+  maze = ["S  #    ", " # # ## ", " #   #  ", " ##### #", "       G"]
+  seen, waiting = {(0, 0): 0}, deque([(0, 0)])
+  while waiting:
+      y, x = waiting.popleft()
+      for ny, nx in ((y+1, x), (y-1, x), (y, x+1), (y, x-1)):
+          if 0 <= ny < len(maze) and 0 <= nx < len(maze[0]) and maze[ny][nx] != "#" and (ny, nx) not in seen:
+              seen[ny, nx] = seen[y, x] + 1
+              waiting.append((ny, nx))
+  for y, row in enumerate(maze):
+      print("".join(chr(97 + seen[y, x]) if (y, x) in seen else c for x, c in enumerate(row)))
+match: Which case does the test cover?
+  ["S#G"] = there is no way
+  ["S9G", "   "] = a detour is cheaper
+  ["SG"] = the smallest maze possible
+  a maze with a circle = the search must end
+sort: Improvement or danger?
+  Improvement: Visit fields that lie toward the goal first (the A* method) ; Stop as soon as the goal is taken from the heap
+  Danger: Stop as soon as the goal is put into the heap ; Leave out the check for the edge of the maze
+order: Go about such a task.
+  Try a small example by hand
+  Choose nodes, neighbors and cost
+  Write the tests
+  Write the search
+  Try a large maze and measure
+eval:
+  [(y, x) for y, r in enumerate(["#S"]) for x, c in enumerate(r) if c == "S"] | [(1, 0)] | [(0, 0)] | ['S']
+  "9".isdigit() and int("9") | '9' | True | False
+? Without an edge check, `maze[-1]` gives no error. Why is this dangerous? | It is the last row, so the search jumps to the other side | Python stops the program without telling you the reason for it | The row is deleted from the maze in this very moment | It gives an empty text, which counts as a wall there | Negative positions count from the end.
+? How do you get the way itself, not only its cost? | Remember for each field where you came from | Add up the costs a second time backward | Run the search from the goal to the start | Print each field that is taken from the heap | Then go back from the goal, as in `shortest`.
+
+= Measure first | Find out where the time goes.
+> Do not guess. Programmers are nearly always wrong about which part is slow.
+play: `timeit` runs a short piece many times. Compare the three ways to build a text.
+  import timeit
+  ways = {
+      "add up": "s = ''\nfor w in words: s += w",
+      "join": "s = ''.join(words)",
+      "f-text": "s = ''\nfor w in words: s = f'{s}{w}'",
+  }
+  for name, code in ways.items():
+      t = min(timeit.repeat(code, "words = ['word'] * 2000", number=20, repeat=3))
+      print(f"{name:8} {t * 1000:8.2f} ms")
+play: A **profiler** shows how often each function runs and how long it takes. Which one should you improve?
+  import cProfile, pstats
+  def clean(word): return word.strip(".,").lower()
+  def unique(words):
+      result = []
+      for w in words:
+          if w not in result: result.append(w)
+      return result
+  def report(text): return unique([clean(w) for w in text.split()])
+  text = " ".join(f"word{i % 1500}" for i in range(6000))
+  p = cProfile.Profile();  p.runcall(report, text)
+  pstats.Stats(p).strip_dirs().sort_stats("tottime").print_stats(4)
+match: What does the column of the profiler mean?
+  ncalls = how often it was called
+  tottime = time in the function itself
+  cumtime = time including everything it calls
+  percall = average for one call
+py: Write `measure(function, *args, repeat=5, clock=None)` that runs the function `repeat` times and returns a tuple of its last result and the **shortest** duration. If no clock is given, use `time.perf_counter`.
+  import time
+  # Your code
+  ---
+  import time
+
+  def measure(function, *args, repeat=5, clock=None):
+      clock = clock or time.perf_counter
+      best = None
+      for _ in range(repeat):
+          start = clock()
+          result = function(*args)
+          duration = clock() - start
+          if best is None or duration < best:
+              best = duration
+      return result, best
+  ---
+  measure(max, 3, 7, repeat=3, clock=ticks([0, 5, 10, 12, 20, 29])) == (7, 2) :: The shortest of 5, 2 and 9
+  measure(len, "abc")[0] == 3 and measure(len, "abc")[1] >= 0 :: Works with the real clock
+  ---
+  def ticks(x):
+      it = iter(x); return lambda: next(it)
+eval:
+  round(1 / (0.95 + 0.05 / 10), 2) | 10.0 | 1.5 | 0.5
+  round(1 / (0.05 + 0.95 / 10), 2) | 10.0 | 9.5 | 1.05
+> The first: a part with 5% of the time becomes ten times faster, and the program gains only 5%. The second: the same for a part with 95%.
+sort: Why is the measurement unreliable?
+  Unreliable: It was run once, while a video was playing ; With ten lines instead of the real million ; The second run used a cache
+  Reliable: The smallest of five runs with real data
+order: Speed up a program.
+  Say how fast it must be
+  Measure with real data
+  Find the slowest part
+  Change this part only
+  Check the result and measure again
+? Why take the shortest of several runs? | Other programs can only make a run slower, never faster | The shortest one is the easiest to write down in a report | The first runs always give a result that is wrong | The shortest one is closest to the average of them all | It is closest to what the code itself needs.
+? The program needs 0.3 seconds and runs once a day. What do you do? | Nothing, it is fast enough | Rewrite it in a faster language | Use four processes for it | Replace all loops with NumPy | Your time is worth more.
+
+= Faster Python | Change the slow part with better tools.
+The order in which to try: 1. a better method, 2. the right collection, 3. built-in functions, 4. NumPy or pandas, 5. several processes or compiled code.
+py: `common(a, b)` returns all items of `a` that are also in `b`, in the order of `a`. It is far too slow for 20,000 items. Make it fast without changing the result.
+  def common(a, b):
+      result = []
+      for x in a:
+          if x in b:
+              result.append(x)
+      return result
+  ---
+  def common(a, b):
+      known = set(b)
+      return [x for x in a if x in known]
+  ---
+  common([3, 1, 2, 1], [1, 3]) == [3, 1, 1] :: The order and repeated items stay
+  steps(common, many(range(1000)), many(range(500, 1500))) < 20_000 :: 1,000 items need a few thousand steps, not half a million
+  ---
+  class Steps(int):
+      n = 0
+      def count(name):
+          def f(self, other): Steps.n += 1; return getattr(int, name)(self, other)
+          return f
+      for k in "__add__ __radd__ __sub__ __rsub__ __eq__ __ne__ __lt__ __le__ __gt__ __ge__".split(): locals()[k] = count(k)
+      __hash__ = int.__hash__
+  def steps(f, *args): Steps.n = 0; f(*args); return Steps.n
+  def many(x): return [Steps(i) for i in x]
+py: `unique(items)` keeps the first of equal items, in order. Make it fast.
+  def unique(items):
+      result = []
+      for x in items:
+          if x not in result:
+              result.append(x)
+      return result
+  ---
+  def unique(items):
+      return list(dict.fromkeys(items))
+  ---
+  unique([3, 1, 3, 2, 1]) == [3, 1, 2] :: The first ones stay, in order
+  steps(unique, many([*range(1000), *range(1000)])) < 40_000 :: 2,000 items need a few thousand steps, not a million
+  ---
+  class Steps(int):
+      n = 0
+      def count(name):
+          def f(self, other): Steps.n += 1; return getattr(int, name)(self, other)
+          return f
+      for k in "__add__ __radd__ __sub__ __rsub__ __eq__ __ne__ __lt__ __le__ __gt__ __ge__".split(): locals()[k] = count(k)
+      __hash__ = int.__hash__
+  def steps(f, *args): Steps.n = 0; f(*args); return Steps.n
+  def many(x): return [Steps(i) for i in x]
+py: Now with NumPy. `distances(points, home)` gets an array with two columns and the coordinates of `home`. Return the array of distances, without a loop.
+  import numpy as np
+
+  def distances(points, home):
+      return np.array([((x - home[0]) ** 2 + (y - home[1]) ** 2) ** 0.5 for x, y in points])
+  ---
+  import numpy as np
+
+  def distances(points, home):
+      return np.hypot(*(points - np.asarray(home)).T)
+  ---
+  distances(np.array([[3, 4], [0, 0]]), (0, 0)).tolist() == [5.0, 0.0] :: The distances are right
+  distances(np.random.default_rng(0).random((400_000, 2)), (0.5, 0.5)).shape == (400_000,) :: Works for many points
+  " for " not in src :: No loop
+match: What makes it faster?
+  x in list, in a loop = turn the list into a set
+  list.pop(0) again and again = use a deque
+  += on a text in a loop = join the parts at the end
+  the same call with the same values = cache it
+  a loop over a million numbers = NumPy
+eval:
+  "".join(["a", "b", "c"]) | 'a b c' | ['abc'] | 'cba'
+  list(dict.fromkeys("banana")) | ['a', 'b', 'n'] | ['b', 'a', 'n', 'a', 'n', 'a'] | {'b', 'a', 'n'}
+sort: What brings more?
+  Much: Replace O(n²) by O(n) ; Read a file once rather than in every pass
+  Hardly anything: Shorter variable names ; x * x in place of x ** 2, in a part that runs ten times
+order: Before you change slow code.
+  Keep the old version
+  Write a test that compares both on random data
+  Change one thing
+  Run the test
+  Measure
+? The fast version is three times as long and hard to read. When do you keep it? | If the program really needs the speed, with a comment and a test | Always, because the computer is more important than any of the readers | Never, because code must always be as short as it can be | If it was much work, so that it does not go to waste | Otherwise choose the simple one.
+? When is a compiled language or Numba worth it? | When a loop that cannot be avoided takes most of the time | As soon as a program has more than a thousand lines of code | When the program mostly waits for answers from the internet | Whenever the program is used by more than one person | First come method, collections and NumPy.
+
+= Memory | Keep large data small.
+play: How much does it take? Compare the ways to store a million numbers.
+  import sys, tracemalloc, array
+  import numpy as np
+  def size(make):
+      tracemalloc.start()
+      x = make()
+      used = tracemalloc.get_traced_memory()[0]
+      tracemalloc.stop()
+      return f"{used / 1e6:6.1f} MB"
+  n = 200_000
+  print("list of floats ", size(lambda: [i / 7 for i in range(n)]))
+  print("array          ", size(lambda: array.array("d", (i / 7 for i in range(n)))))
+  print("numpy float32  ", size(lambda: np.zeros(n, np.float32)))
+  print("generator      ", size(lambda: (i / 7 for i in range(n))))
+match: How much does it need?
+  np.uint8 = 1 byte for each number, 0 to 255
+  np.int32 = 4 bytes, up to about 2 billion
+  np.float64 = 8 bytes, about 16 digits
+  a Python int in a list = 28 bytes and more, plus 8 for the place in the list
+py: Write `sum_column(lines, column)`: the sum of one column of CSV lines (with a header line) without ever holding all lines in memory. `lines` is any iterable. Use `csv.DictReader`.
+  import csv
+  # Your code
+  ---
+  import csv
+
+  def sum_column(lines, column):
+      return sum(float(row[column]) for row in csv.DictReader(lines))
+  ---
+  sum_column(["a,b", "1,2", "3,4.5"], "b") == 6.5 :: Adds up the right column
+  (sum_column(stream(5000), "x"), MOST[0])[1] < 50 :: Never keeps more than a few lines
+  ---
+  import weakref
+  MOST, NOW = [0], [0]
+  class Line(str): pass
+  def gone(): NOW[0] -= 1
+  def stream(n):
+      yield "x,y"
+      for i in range(n):
+          s = Line(f"{i},{i}"); NOW[0] += 1; MOST[0] = max(MOST[0], NOW[0]); weakref.finalize(s, gone); yield s; del s
+eval:
+  np.zeros(1000, np.float32).nbytes | 1000 | 8000 | 32000
+  np.array([300]).astype(np.uint8).tolist() | [300] | [255] | [0]
+  10**6 * 8 // 10**6 | 1 | 80 | 1000
+> 300 does not fit into `uint8`. It starts again at 0, and 44 is left, without a warning.
+sort: Will it fit into 16 GB of memory?
+  Yes: 100 million numbers as float64 ; A CSV file of 200 MB in pandas
+  No: 10 billion numbers as float64 ; A log of 500 GB as a list of lines
+order: Data that is larger than the memory.
+  Read only the columns you need
+  Choose smaller types
+  Work in pieces, line by line or in chunks
+  Let a database do the work
+  Only then rent a larger computer
+? The memory of a service grows by the hour. What is the usual reason? | Something is collected and never removed, such as a cache without a limit | Python never gives back any memory as long as a program is running | The variables of the service get longer and longer names while it keeps running | Each request makes the source code of the service a little longer | `tracemalloc` shows which line the memory comes from.
+? `lines = open(path).readlines()`, then only `for line in lines`. How do you save memory? | `for line in open_file:` reads line by line | `lines = list(open_file)` is far smaller | `del lines` before the loop makes room for each of the lines | `lines.sort()` puts them closer together | With `with open(path) as open_file:` around it.
+
+= Compare honestly | Prove that the new version is right and faster.
+py: Write `same(old, new, make_input, rounds=200)`. Call `make_input(rng)` with `rng = random.Random(0)`, give a **copy** of the input to each function (`copy.deepcopy`), and compare. Return `None` if all are equal, otherwise the first input for which they differ.
+  import copy, random
+  # Your code
+  ---
+  import copy, random
+
+  def same(old, new, make_input, rounds=200):
+      rng = random.Random(0)
+      for _ in range(rounds):
+          x = make_input(rng)
+          if old(copy.deepcopy(x)) != new(copy.deepcopy(x)):
+              return x
+      return None
+  ---
+  same(sorted, sorted, numbers) is None :: Equal functions pass
+  (lambda x: x is not None and len(set(x)) < len(x))(same(sorted, lambda x: sorted(set(x)), numbers)) :: Finds an input with repeated values
+  same(sorted, by_change, numbers) is None :: A function that changes its input does not disturb the comparison
+  ---
+  def numbers(rng): return [rng.randint(0, 5) for _ in range(rng.randint(0, 6))]
+  def by_change(x): x.sort(); return x
+match: Why is the comparison unfair?
+  new version with a warm cache, old one without = different starting conditions
+  only the case where the new one shines = chosen data
+  the old one ran on another computer = different machines
+  the new one leaves out the check for errors = different work
+sort: What belongs in a report on speed?
+  Yes: Size and kind of the data ; Computer and version of Python ; How often it was measured
+  No: “It feels much faster now”
+order: Replace an important function in a running system.
+  Compare both versions with random inputs
+  Compare them with real inputs
+  Let both run side by side and log differences
+  Switch over for a small part
+  Switch over completely, and remove the old one
+eval:
+  round((2.0 - 0.5) / 2.0 * 100) | 400 | 25 | 150
+  2.0 / 0.5 | 0.25 | 1.5 | 1.0
+> From 2.0 to 0.5 seconds: “four times as fast” or “75% less time”. Not “400% faster”.
+play: How the time grows, measured. Which line is `O(n²)`?
+  import time
+  def slow(n):
+      r = []
+      for i in range(n):
+          if i not in r: r.append(i)
+  def quick(n):
+      r = set()
+      for i in range(n):
+          if i not in r: r.add(i)
+  for n in (500, 1000, 2000, 4000):
+      t = []
+      for f in (slow, quick):
+          a = time.perf_counter();  f(n);  t.append((time.perf_counter() - a) * 1000)
+      print(f"{n:5}  {t[0]:8.1f} ms  {t[1]:8.1f} ms")
+? Why random inputs, when there are already ten good tests? | They find cases that nobody has thought of | They are easier to read than tests by hand | They run through the program more quickly | They prove that the function has no mistake | The library **hypothesis** does this very well.
+? Both versions agree on 10,000 random inputs. Is the new one right? | It behaves like the old one, including its mistakes | Yes, since 10,000 inputs are a complete proof of it | No, because random inputs are never valid ones | Yes, as long as it is at least twice as fast | Comparing shows equality, not truth.
+
+= Project: from minutes to milliseconds | Speed up a real report.
+The function finds, for each customer, the orders within 7 days after sign-up. With 3,000 customers and 30,000 orders, it does 90 million comparisons.
+py: Rewrite `report(customers, orders)` so that it gives the same result but goes through each list only once. `customers` is a list of (id, day), `orders` a list of (customer id, day, amount). The result is a dictionary from customer id to the sum of amounts with `day <= order day <= day + 7`. Orders of unknown customers are ignored.
+  def report(customers, orders):
+      result = {}
+      for cid, day in customers:
+          total = 0
+          for who, when, amount in orders:
+              if who == cid and day <= when <= day + 7:
+                  total += amount
+          result[cid] = total
+      return result
+  ---
+  def report(customers, orders):
+      signed_up = dict(customers)
+      result = dict.fromkeys(signed_up, 0)
+      for who, when, amount in orders:
+          if who in signed_up and signed_up[who] <= when <= signed_up[who] + 7:
+              result[who] += amount
+      return result
+  ---
+  report([(1, 10), (2, 20)], [(1, 10, 5), (1, 17, 5), (1, 18, 99), (2, 19, 99), (3, 10, 1)]) == {1: 10, 2: 0} :: The limits are included, unknown customers ignored
+  steps(report, [(Steps(i), i % 50) for i in range(300)], [(Steps(i % 300), i % 90, 1) for i in range(3000)]) < 60_000 :: 300 customers and 3,000 orders need a few thousand steps, not 900,000
+  ---
+  class Steps(int):
+      n = 0
+      def count(name):
+          def f(self, other): Steps.n += 1; return getattr(int, name)(self, other)
+          return f
+      for k in "__add__ __radd__ __sub__ __rsub__ __eq__ __ne__ __lt__ __le__ __gt__ __ge__".split(): locals()[k] = count(k)
+      __hash__ = int.__hash__
+  def steps(f, *args): Steps.n = 0; f(*args); return Steps.n
+prompt: Write a short message to your team about this change: from 48 seconds to 0.02, same result on 500 random cases, more memory: about 1 MB.
+  + Gives both times :: (?=[\s\S]*48)(?=[\s\S]*0\.02)
+  + Says how equality was checked :: 500|random|same result|compared
+  + Mentions the cost :: memory|MB
+  + Explains the idea in a few words :: once|dictionary|look up|lookup|each order
+  = The daily report now takes 0.02 seconds in place of 48. It goes through the orders once and looks up each customer in a dictionary, rather than searching all orders for each customer. Both versions gave the same result on 500 random cases. It needs about 1 MB more memory.
+match: What was the problem, and what the solution?
+  a loop inside a loop = one pass with a dictionary
+  a query to the database for each customer = one query for all, with a join
+  a file opened again for each row = open it once before the loop
+  a regular expression built in every pass = compile it once
+sort: What should you look at next?
+  Look at it: A step that takes 60% of the remaining time
+  Leave it: A step with 2% of the time ; Code that nobody has called for a year
+eval:
+  3000 * 30000 | 33000 | 9000000 | 900000
+  3000 + 30000 | 90000000 | 3000 | 300030000
+order: What you did in this project.
+  You measured and found the loop
+  You recognized the growth: customers times orders
+  You chose a dictionary for the lookup
+  You compared the results
+  You measured again
+? In pandas, what would be the counterpart of your solution? | `orders.merge(customers)`, then filter and `groupby` | A loop over `customers.iterrows()` with a filter inside | `orders.sort_values("day")`, then `head(7)` for each customer | Two tables below each other with `concat`, and then `max` | The same idea: join once, do not search again and again.
+? Your boss wants everything to be this fast. What do you answer? | Let us measure what people really wait for | All of it can be made 2,000 times as fast | Then we must write all of it in C from now on | Speed can only be bought with a new computer | Effort belongs where it is felt.
+
+= A project others can install | Lay out a package.
+```
+wordtools/
+├── pyproject.toml
+├── README.md
+├── LICENSE
+├── src/
+│   └── wordtools/
+│       ├── __init__.py
+│       └── cli.py
+└── tests/
+    └── test_count.py
+```
+The file `pyproject.toml` describes the package:
+```
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wordtools-ana"
+version = "0.1.0"
+description = "Count and compare words"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["rich>=13"]
+
+[project.scripts]
+wordtools = "wordtools.cli:main"
+```
+match: What is each entry for?
+  name = the name with which it is installed
+  dependencies = what is installed along with it
+  requires-python = which versions of Python it works with
+  [project.scripts] = the command that is available after installing
+  [build-system] = the tool that packs it
+py: `tomllib` reads such files. Write `check_project(text)` that returns a list of problems, in this order: `"name"` if the name is missing, `"version"` if the version does not have the form number.number.number, `"requires-python"` if it is missing, and `"pinned"` if a dependency is fixed with `==`.
+  import re, tomllib
+  # Your code
+  ---
+  import re, tomllib
+
+  def check_project(text):
+      p = tomllib.loads(text).get("project", {})
+      problems = []
+      if not p.get("name"):
+          problems.append("name")
+      if not re.fullmatch(r"\d+\.\d+\.\d+", p.get("version", "")):
+          problems.append("version")
+      if "requires-python" not in p:
+          problems.append("requires-python")
+      if any("==" in d for d in p.get("dependencies", [])):
+          problems.append("pinned")
+      return problems
+  ---
+  check_project('[project]\nname = "x"\nversion = "1.0.0"\nrequires-python = ">=3.11"') == [] :: A good project has no problems
+  check_project('[project]\nversion = "1.0"\ndependencies = ["rich==13.0"]') == ["name", "version", "requires-python", "pinned"] :: Finds all four
+sort: In a library that others install, how do you state versions?
+  Good: rich>=13 ; numpy>=2,<3
+  Troublesome: rich==13.7.1 ; numpy, although you need a function from version 2
+> A **library** gives ranges, so that it fits together with others. A **program** you run yourself notes exact versions in a lock file.
+order: Try the package on your computer.
+  Create and activate an environment
+  Install it for development: python -m pip install -e .
+  Run the tests
+  Call the new command
+  Import it in a program in another folder
+eval:
+  tomllib.loads('a = 1\n[b]\nc = "x"') | {'a': 1, 'b.c': 'x'} | {'a': '1', 'b': 'x'} | [('a', 1), ('c', 'x')]
+  bool(re.fullmatch(r"\d+\.\d+\.\d+", "1.10.0")) | False | '1.10.0' | None
+? Why does the code lie in a folder `src`? | Tests then use the installed package and not the folder by chance | Python only finds packages whose folder is called `src` | It hides the source code from everyone who installs the package | Files outside of `src` are deleted as soon as the package is built | So you notice if a file is missing in the package.
+? What must stand in the README at least? | What it does, how to install it, and one example | The complete source code with all of its comments and tests | A list of all the people who have ever used it | Every change that was made since the first day | Someone decides within a minute whether to try it.
+
+= Versions and publishing | Bring out a release.
+**Semantic versions**: `2.4.1` means major.minor.patch.
+- Patch: a mistake was corrected.
+- Minor: something new, and everything old still works.
+- Major: something old no longer works as before.
+py: Write `next_version(version, changes)`. `changes` is a list with `"fix"`, `"feature"` and `"breaking"`. The most serious one decides. The numbers to the right of the raised one become 0. An empty list changes nothing.
+  # Your code
+  ---
+  def next_version(version, changes):
+      major, minor, patch = map(int, version.split("."))
+      if "breaking" in changes:
+          return f"{major + 1}.0.0"
+      if "feature" in changes:
+          return f"{major}.{minor + 1}.0"
+      if "fix" in changes:
+          return f"{major}.{minor}.{patch + 1}"
+      return version
+  ---
+  next_version("1.4.9", ["fix"]) == "1.4.10" :: A correction
+  next_version("1.4.9", ["fix", "feature"]) == "1.5.0" :: Something new
+  next_version("1.4.9", ["feature", "breaking"]) == "2.0.0" :: Something no longer works
+  next_version("1.4.9", []) == "1.4.9" :: No change
+sort: Which number goes up?
+  Patch: A wrong total for empty lists is corrected
+  Minor: A new optional argument ; A new function
+  Major: A function was renamed ; A result is now a tuple and no longer a list
+order: Publish on PyPI, the public collection.
+  Raise the version and write the change log
+  Build: python -m build
+  Try it on TestPyPI
+  Upload: python -m twine upload dist/*
+  Install it in a fresh environment
+match: What is it?
+  a wheel (.whl) = a finished package, ready to install
+  an sdist (.tar.gz) = the source code with instructions for building
+  a change log = what is new, for people
+  a tag in Git = marks exactly the state of a release
+eval:
+  "1.10.0" < "1.9.0" | False | 1.1 | None
+  (1, 10, 0) < (1, 9, 0) | True | 1.1 | None
+> Compared as texts, 1.10 comes before 1.9. Compare versions as tuples of numbers, or with `packaging.version`.
+? You want to remove a function that others use. What is a fair way? | Warn for some releases, name a replacement, then remove it in a major version | Remove it at once, and tell those who ask what they can use in its place now | Leave the name, but let it return a wrong value so that people notice it | Rename the whole package, so that the old one stays as it was before | `warnings.warn(..., DeprecationWarning)` does the warning.
+? You uploaded 1.2.0 with a bad mistake. What now? | Bring out 1.2.1, and mark 1.2.0 as withdrawn (“yanked”) | Upload the corrected files again under the number 1.2.0 | Delete the project, and create it again with the same name | Write to all users that they should correct it themselves | A number can be used only once, so that everybody gets the same.
+? Before installing an unknown package, what do you look at? | The exact name, the source, how old it is and who maintains it | The number of letters in its name and the color of its logo | Only whether it can be installed without an error message | How long its description is, compared to the descriptions of others | Attackers use names that look nearly the same.
+
+= Let machines do the checking | Set up automatic tests.
+With every push, a service such as GitHub Actions runs your checks on a clean computer. This is called **continuous integration** (CI).
+```
+# .github/workflows/test.yml
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check .
+      - run: mypy src
+      - run: pytest
+```
+match: What does it do?
+  on: [push, pull_request] = says when it runs
+  matrix = repeats the job for several versions
+  checkout = brings the code to the computer
+  run = executes a command, and stops if it fails
+  secrets = keys for the job, not visible in the code
+sort: What should stop a change from being merged?
+  Stop it: A test fails ; A key was found in the code ; The type checker reports an error
+  Only a note: One line is 2 characters too long, and the formatter corrects it
+py: Write `pipeline(steps)`. `steps` is a list of (name, function). Run them in order. A step fails if it returns `False` or raises an exception. After the first failure, the remaining ones are not run. Return a list of (name, `"ok"`, `"failed"` or `"skipped"`).
+  # Your code
+  ---
+  def pipeline(steps):
+      result, broken = [], False
+      for name, function in steps:
+          if broken:
+              result.append((name, "skipped"))
+              continue
+          try:
+              good = function() is not False
+          except Exception:
+              good = False
+          result.append((name, "ok" if good else "failed"))
+          broken = not good
+      return result
+  ---
+  pipeline([("lint", lambda: None), ("test", lambda: False), ("release", lambda: 1)]) == [("lint", "ok"), ("test", "failed"), ("release", "skipped")] :: Stops after a failure
+  pipeline([("a", lambda: 1 / 0), ("b", lambda: 1)]) == [("a", "failed"), ("b", "skipped")] :: An exception is a failure
+  pipeline([("a", lambda: 0)]) == [("a", "ok")] :: 0 is not False
+order: From an idea to the users, with CI.
+  Create a branch
+  Write the change and its tests
+  Open a pull request
+  The checks run, and someone reads it
+  Merge
+  A tag starts the release
+eval:
+  0 is not False | False | 0 | None
+  0 == False | False | 0 | None
+? “It works on my computer.” What does CI add? | A clean computer shows what is missing in the project | It corrects the mistakes in the program by itself | It makes the program run faster on all of the other computers | It replaces the tests that you would have to write | Forgotten files and packages come to light.
+? A test fails about once in twenty runs. What do you do? | Find the cause: time, order, chance or network | Start it again until it passes, and then merge | Delete the test, as it was right nineteen times | Run it only at night, when nobody is working | People stop believing tests that flicker, even when they are right.
+
+= Ship programs, not only packages | Choose how others will run it.
+match: Which way for which user?
+  a colleague who uses Python = pip or uv, from the repository
+  a tool for many terminals = pipx or uv tool install
+  someone without Python, on Windows = one file made with PyInstaller
+  a service in the cloud = a container image
+  a small demonstration = a notebook or a web page
+A **container** packs a program with its system and packages:
+```
+FROM python:3.14-slim
+WORKDIR /app
+COPY pyproject.toml .
+COPY src ./src
+RUN pip install --no-cache-dir .
+USER nobody
+CMD ["wordtools", "--serve"]
+```
+order: What happens in this file?
+  Begin with a small image that has Python
+  Copy the project into it
+  Install it
+  Change to a user without special rights
+  Say what runs when it starts
+spot: Find the mistakes in this container file.
+  FROM python:3.14-slim
+  * COPY . /app :: Copies everything, including .env and .git. Name what is needed, or use .dockerignore.
+  * ENV API_KEY=sk-9f2k33 :: Everyone who has the image can read the key. Pass it in at the start.
+  RUN pip install --no-cache-dir /app
+  * USER root :: With full rights, a break-in does far more damage.
+py: Write `read_env(text)` for files such as `.env`: lines `NAME=value`, empty lines and lines with `#` at the start are left out. Spaces around name and value are removed, and so is one pair of equal quotation marks around the value. The value may contain `=`. Return a dictionary.
+  # Your code
+  ---
+  def read_env(text):
+      result = {}
+      for line in text.splitlines():
+          line = line.strip()
+          if not line or line.startswith("#"):
+              continue
+          name, _, value = line.partition("=")
+          value = value.strip()
+          if len(value) > 1 and value[0] == value[-1] and value[0] in "\"'":
+              value = value[1:-1]
+          result[name.strip()] = value
+      return result
+  ---
+  read_env("A=1\n\n# note\nB = two words ") == {"A": "1", "B": "two words"} :: Reads names and values
+  read_env('URL="https://x.org/?a=b"') == {"URL": "https://x.org/?a=b"} :: Keeps = in the value and removes the quotes
+  read_env("X='") == {"X": "'"} :: A single quotation mark stays
+sort: What must not be in an image or a package?
+  Not in it: Passwords ; Your test data with real customers ; The folder .git
+  In it: The license ; The program
+eval:
+  "A=b=c".partition("=") | ['A', 'b', 'c'] | ('A', 'b=c') | ('A=b', '=', 'c')
+  "A=b=c".split("=") | ['A', 'b=c'] | ('A', 'b', 'c') | ['A=b', 'c']
+? Why give the exact version of the base image? | So that the same file builds the same thing next month | Because Docker cannot find images without a version | So that the image becomes smaller by about one half each time | Because Python inside of it would not start otherwise | “latest” is something else tomorrow.
+? Which license lets others use, change and sell your code, as long as your name stays? | MIT | None given | All rights reserved | GPL | Without a license, others may legally do almost nothing with it. GPL demands that changes be passed on under the same terms.
+
+= Project: release a tool | Prepare a complete release.
+py: Write the heart of `wordtools`. `main(argv, text)` returns a tuple (exit code, output). `["count"]` gives the number of words. `["top", "--n", "2"]` gives the most frequent words, one per line, as `the 3`, most frequent first, equal ones in alphabetical order, in lower case (`--n` is 5 if missing). An unknown command gives `(2, "unknown command: x")`, no command `(2, "usage: wordtools count|top")`. Words are found with `re.findall(r"\w+", text)`.
+  import re
+  from collections import Counter
+  # Your code
+  ---
+  import re
+  from collections import Counter
+
+  def main(argv, text):
+      words = re.findall(r"\w+", text.lower())
+      if not argv:
+          return 2, "usage: wordtools count|top"
+      if argv[0] == "count":
+          return 0, str(len(words))
+      if argv[0] == "top":
+          n = int(argv[argv.index("--n") + 1]) if "--n" in argv else 5
+          ranked = sorted(Counter(words).items(), key=lambda p: (-p[1], p[0]))
+          return 0, "\n".join(f"{w} {c}" for w, c in ranked[:n])
+      return 2, f"unknown command: {argv[0]}"
+  ---
+  main(["count"], "One two. Three!") == (0, "3") :: Counts the words
+  main(["top", "--n", "2"], "b a the The B the") == (0, "the 3\nb 2") :: The most frequent come first
+  main(["top"], "b a") == (0, "a 1\nb 1") :: Equal ones in alphabetical order
+  main([], "") == (2, "usage: wordtools count|top") and main(["x"], "") == (2, "unknown command: x") :: Wrong use has its own exit code
+prompt: Write the change log entry for version 1.1.0 of wordtools: a new command “top”, a corrected count for texts with apostrophes, no breaking changes.
+  + Names version and date :: 1\.1\.0[\s\S]*20\d\d
+  + Has a part for new things :: (new|added)[\s\S]*top
+  + Has a part for corrections :: (fix|correct)[\s\S]*apostroph
+  + Is written for users, without file names :: ^(?![\s\S]*\.py)[\s\S]+$
+  = ## 1.1.0 – 2027-05-02\n### Added\n- New command `top` shows the most frequent words.\n### Fixed\n- Words with apostrophes, such as “don’t”, are now counted as one word.
+match: Who needs what?
+  a new user = the README with an example
+  someone who updates = the change log
+  someone who wants to help = instructions for tests and style
+  a company = the license
+sort: Before or after the release?
+  Before: All tests pass on a clean computer ; The version has been raised
+  After: Install it fresh, as a user would ; Watch for reports of errors
+order: A release from start to end.
+  Decide what goes in
+  Raise the version and write the change log
+  Let the checks run
+  Tag it and publish
+  Try it as a user
+  Answer the first questions
+eval:
+  sorted({"b": 1, "a": 1, "c": 2}.items(), key=lambda p: (-p[1], p[0]))[0] | ('a', 1) | ('b', 1) | 'c'
+  re.findall(r"\w+", "don't") | ["don't"] | ['dont'] | ['don', "'", 't']
+> The last one shows the mistake that the change log talks about: `\w+` cuts words at the apostrophe.
+? Someone reports a mistake rudely. How do you answer? | Factually: thank them, ask for an example, and say what happens next | In the same tone, so that they learn how to write to other people | Not at all, and close the report as soon as it has come in | By asking them to correct the mistake themselves within one day | A good example of the mistake is worth a lot.
+? When is a small tool finished? | When it does its job reliably and others can use it | When no idea for a new function is left over | When it has more than a thousand lines of code and a website | When nobody has reported a mistake for a day | “Done” may also mean that nothing more is added.
+
+= Capstone 1: choose and plan | Define your final project.
+The last five lessons belong to **your** project. Choose one that somebody really needs. Some ideas:
+- an evaluation of your own data, as a report each month
+- a service with a database, such as a booking list for a club
+- a tool for the terminal that takes work off your hands
+- a simulation from your field
+prompt: Describe your project: who needs it, what it does, what goes in and comes out, what it will **not** do, and how you can tell that it works.
+  + Names the user :: for (me|my|our|the|a|an)|users?|who
+  + Says what goes in and what comes out :: (?=[\s\S]*(input|read|data|file|enter|goes in))(?=[\s\S]*(output|report|result|show|list|print|comes out|chart))
+  + Sets a limit :: not |without|only|no
+  + Says how success is seen :: works if|success|done when|works when|test|check|works, if
+  = For our running club: a tool that reads the monthly results file (input) and writes a report with a table of best times and a chart (output). It will not take registrations or payments. It works if the report for March matches the one made by hand, and the next one takes under a minute.
+match: What is the risk, and what helps?
+  the project is too large = a smallest version that is already useful
+  unknown data = look at a real file on the first day
+  a technique you have never used = a small trial before the plan
+  nobody uses it = show it early
+sort: First version or later?
+  First version: Read one real file ; Give the most important number
+  Later: Three languages ; A login with roles ; A dark color scheme
+order: Plan the first week.
+  Collect three real examples
+  Write down the result for one of them by hand
+  Set up project, Git and tests
+  Build the shortest way from input to output
+  Show it to someone
+py: Order your ideas. Write `plan(ideas)`: a list of (name, use from 1 to 5, days). Return the names sorted by use for each day, the best first, and for equal values the shorter one first.
+  # Your code
+  ---
+  def plan(ideas):
+      return [name for name, use, days in sorted(ideas, key=lambda i: (-i[1] / i[2], i[2]))]
+  ---
+  plan([("login", 3, 6), ("export", 4, 1), ("chart", 4, 2)]) == ["export", "chart", "login"] :: Much use in little time comes first
+  plan([("a", 4, 2), ("b", 2, 1)]) == ["b", "a"] :: For equal values, the shorter one
+eval:
+  4 / 1 > 4 / 2 > 3 / 6 | False | 4 | (4, 2, 0.5)
+? Why write down what the project will not do? | It protects you from growing without end | It makes the description a little longer | It shows what you are not able to do yet | Users like to read what is missing | You can always decide otherwise later, on purpose.
+? What is a good size for the first version? | Usable after one or two weeks | Complete, with every idea included | One function without input or output | Whatever fits into one evening | Early use tells you what is really missing.
+
+= Capstone 2: build the core | Write the important part first, with tests.
+Separate the **core** (rules and calculations, without files, network or screen) from the **shell** (reading, writing, displaying). The core is easy to test, and the shell stays thin.
+sort: Core or shell?
+  Core: Work out the best time of each runner ; Decide whether a booking is allowed
+  Shell: Read the CSV file ; Print the table ; Ask the web service
+py: An example of a core. Write `best_times(rows)`. `rows` are tuples (name, distance, seconds). Return a dictionary from (name, distance) to the best time. Rows with a time of 0 or less are ignored.
+  # Your code
+  ---
+  def best_times(rows):
+      best = {}
+      for name, distance, seconds in rows:
+          if seconds > 0:
+              best[name, distance] = min(seconds, best.get((name, distance), seconds))
+      return best
+  ---
+  best_times([("Ana", 5, 1500), ("Ana", 5, 1450), ("Ana", 10, 3100)]) == {("Ana", 5): 1450, ("Ana", 10): 3100} :: The best for each person and distance
+  best_times([("Bo", 5, 0)]) == {} :: Impossible times are ignored
+py: Its display. Write `clock(seconds)`: `1450` becomes `24:10`, `3725` becomes `1:02:05`, `59` becomes `0:59`.
+  # Your code
+  ---
+  def clock(seconds):
+      minutes, s = divmod(seconds, 60)
+      h, m = divmod(minutes, 60)
+      return f"{h}:{m:02}:{s:02}" if h else f"{m}:{s:02}"
+  ---
+  [clock(s) for s in (1450, 3725, 59, 3600)] == ["24:10", "1:02:05", "0:59", "1:00:00"] :: All four forms are right
+match: What do you do if ...
+  a function needs the time of day = pass it in as an argument
+  a function reads a file and calculates = split it in two
+  a test needs a long preparation = the design is too tightly knit
+  you copy code for the third time = make a function of it
+order: One round of work.
+  Choose the next small step
+  Write a test for it
+  Write the code
+  Tidy up
+  Commit with a clear message
+eval:
+  divmod(3725, 3600) | (0, 3725) | (1, 2) | 1.03
+  f"{5:02}:{7:02}" | '5:7' | '50:70' | '02:02'
+? You are stuck for two hours. What is the best next step? | Make the smallest example that shows the problem | Begin the whole project again from the first line | Change several places at once and hope for the best | Leave out all the tests until the program works | Then search, ask, or explain it to someone.
+? An AI writes a part of the code for you. What stays your job? | Understand it, test it and answer for it | Nothing, since its code is always correct | Only to give the files their final names | To type it out again by hand line by line | You must be able to explain every line.
+
+= Capstone 3: connect and protect | Add input, output and care for errors.
+Now the shell: files, network, database, screen. Here things go wrong that are not your fault, so this is where to be careful.
+py: Write `load(lines)` that turns lines such as `Ana;5;24:10` into tuples (name, distance as a number, seconds). Return a tuple: the good rows, and a list of messages such as `line 3: 24.10` (line number counted from 1, and the part that does not fit). Empty lines are skipped, but counted. If a line does not have three parts, the message holds the whole line.
+  # Your code
+  ---
+  def load(lines):
+      rows, problems = [], []
+      for n, line in enumerate(lines, 1):
+          line = line.strip()
+          if not line:
+              continue
+          parts = [p.strip() for p in line.split(";")]
+          if len(parts) != 3:
+              problems.append(f"line {n}: {line}")
+              continue
+          name, distance, time = parts
+          part = distance
+          try:
+              km = float(distance)
+              part = time
+              minutes, seconds = time.split(":")
+              rows.append((name, km, int(minutes) * 60 + int(seconds)))
+          except ValueError:
+              problems.append(f"line {n}: {part}")
+      return rows, problems
+  ---
+  load(["Ana;5;24:10", "", "Bo; 10 ;50:00"]) == ([("Ana", 5, 1450), ("Bo", 10, 3000)], []) :: Reads good lines
+  load(["Ana;5;24:10", "", "Bo;10;24.10"])[1] == ["line 3: 24.10"] :: Names the line and the wrong part
+  load(["Ana;five;24:10", "x"])[1] == ["line 1: five", "line 2: x"] :: Goes on after a problem
+match: What should the program do?
+  one line of 5,000 is wrong = skip it, count it, and say so
+  the file is missing = stop with a clear message
+  the disk is full while writing = keep the old file unharmed
+  the service does not answer = try again, then use the last known data and say so
+sort: Is it a good message for the user?
+  Good: line 12: “24.10” is not a time such as 24:10 ; results.csv was not found in C:/club
+  Poor: KeyError: 'nm' ; An error occurred
+order: Write a file so that the old one is never lost.
+  Write to a new file next to it
+  Close it
+  Check that it is complete
+  Replace the old one in a single step with os.replace
+eval:
+  "24:10".split(":") | '24', '10' | ['24:10'] | [24, 10]
+  int("24") * 60 + int("10") | 2410 | 34 | '2410'
+? You try your program with ten strange files. Why? | Users will do it anyway, only later | Strange files make the program faster | Python demands it before a release | To find out which files are pretty | Empty, huge, wrong language, wrong separator, open in Excel.
+? Where do you catch exceptions? | At the edge, where you can do something sensible about them | In every function, so that no error can ever be seen | Only in the tests, never in the program itself | Nowhere, because all of the errors have to be left to the users | Inside the core, let them pass.
+
+= Capstone 4: polish and release | Make it good for others.
+py: A last check before the release. Write `ready(files)`. `files` is a dictionary from path to content. Return the sorted list of what is missing or wrong: `"README.md"`, `"LICENSE"`, `"pyproject.toml"` if such a file is missing or empty; `"tests"` if no path begins with `tests/test_`; and for every file with a line that contains `TODO` its path.
+  # Your code
+  ---
+  def ready(files):
+      problems = {n for n in ("README.md", "LICENSE", "pyproject.toml") if not files.get(n, "").strip()}
+      if not any(p.startswith("tests/test_") for p in files):
+          problems.add("tests")
+      problems |= {p for p, text in files.items() if "TODO" in text}
+      return sorted(problems)
+  ---
+  ready({"README.md": "x", "LICENSE": "MIT", "pyproject.toml": "x", "tests/test_a.py": "x"}) == [] :: Everything is there
+  ready({"README.md": " ", "LICENSE": "MIT", "pyproject.toml": "x", "src/a.py": "# TODO tidy"}) == ["README.md", "src/a.py", "tests"] :: Finds what is missing and what is unfinished
+prompt: Write the beginning of your README: name, one sentence on what it does, for whom, how to install it, and one example of use.
+  + Says what it does :: (is|turns|reads|makes|shows|finds|counts|helps|creates|writes)
+  + Shows how to install it :: pip install|uv |pipx|download|install
+  + Shows an example :: example|usage|\$ |>>>|```|run
+  + Does not promise too much :: ^(?![\s\S]*(best ever|revolutionary|perfect))[\s\S]+$
+  = # clubtimes\nReads the results file of a running club and writes a monthly report with best times.\n\nInstall: `python -m pip install clubtimes`\n\nExample:\n`clubtimes report results.csv --month 2027-03`
+match: What do you learn from watching a user for ten minutes?
+  they do not find the first command = the README begins with the wrong thing
+  they type a date in another form = accept both, or show an example
+  they ask what the number means = a unit or a label is missing
+  they stop halfway = the program asks for too much at once
+sort: Fix before the release, or note for later?
+  Fix: The program deletes a file without asking ; The example in the README does not work
+  Later: The table could have colors
+order: Hand the project over.
+  Run all checks on a clean computer
+  Let someone install it by the README alone
+  Correct what stopped them
+  Publish version 1.0.0
+  Write down three ideas for the next version
+eval:
+  {"a"} | {"b"} == {"a", "b"} | False | {'a', 'b'} | None
+  any(p.startswith("tests/") for p in []) | True | None | []
+? Someone installs your tool by the README and fails at step 2. Whose mistake is it? | The README’s, so improve it | The user’s, for not knowing enough | The computer’s, for being too old | Python’s, for being hard to install | Every question you get is a hint for the text.
+? When do you raise the version to 1.0.0? | When others rely on it and you will not break things lightly | When the program contains no more mistakes at all, however small | After exactly ten versions that begin with a zero | When the program has reached a thousand users | Before that, 0.x says: things may still change.
+
+= Capstone 5: look back and go on | See what you can do, and choose your next step.
+You began with `print("Hello")`. By now you have written tests, services, simulations, asynchronous programs, and your own tools.
+match: Which part of the course do you need?
+  “Our monthly report takes two days” = automating office work, and data analysis
+  “We need a booking page for the club” = web services and databases
+  “How large must the pump be?” = science, engineering and finance
+  “The nightly job takes nine hours” = measuring and algorithms
+  “Nobody dares to change this program” = tests, and small steps
+py: One last program, with ideas from the whole course. Write `streak(days)`: `days` is a list of dates as texts (`2027-03-01`) on which you practiced, in any order, perhaps with repeats. Return the length of the longest unbroken run of days.
+  from datetime import date
+  # Your code
+  ---
+  from datetime import date
+
+  def streak(days):
+      numbers = {date.fromisoformat(d).toordinal() for d in days}
+      best = 0
+      for n in numbers:
+          if n - 1 not in numbers:
+              length = 1
+              while n + length in numbers:
+                  length += 1
+              best = max(best, length)
+      return best
+  ---
+  streak(["2027-03-02", "2027-03-01", "2027-03-02", "2027-03-05"]) == 2 :: Order and repeats do not matter
+  streak(["2028-02-28", "2028-02-29", "2028-03-01"]) == 3 :: Works over the end of February
+  streak([]) == 0 :: No days, no streak
+> Note the test `if n - 1 not in numbers`: each run is counted only from its first day. So the program stays `O(n)`, although it has a loop inside a loop.
+sort: How do you go on learning?
+  Works: Keep a small project alive that you use yourself ; Read the code of a library you like ; Help with an open-source project
+  Works poorly: Watch tutorials without writing anything ; Begin a new language every week
+order: Your first contribution to an open-source project.
+  Use the project
+  Read its guide for contributors
+  Choose a small open issue and say that you will take it
+  Make the change with a test
+  Open a pull request and answer questions
+eval:
+  date.fromisoformat("2027-01-01").toordinal() - date.fromisoformat("2026-12-31").toordinal() | 365 | 0 | 31
+  len({"2027-03-01", "2027-03-01"}) | 2 | 0 | 11
+? Which sentence do experienced programmers say often? | “I do not know. Let us measure it, or look it up.” | “I know all of Python, so I never need to look things up.” | “This does not need a test, because it is quite simple.” | “It works, so nobody should ever touch it again.” | Knowing how to find out is the real skill.
+? How do you stay up to date with Python? | Read “What’s New” once a year, and try what helps you | Learn every new library in the week in which it comes out | Stay with the version you learned with for the rest of your life | Change your programs every month to the newest way of writing | A new version comes out each October.
+? What have you learned in this course? | To solve real problems with programs that others can rely on | To know every function of Python and its libraries by heart | To write programs that never contain a single mistake of any kind | To need no other people for any project from now on | Congratulations. Build something!
