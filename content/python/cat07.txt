@@ -1,0 +1,1178 @@
+= Rename many files | Change hundreds of names in seconds.
+A camera calls its pictures `IMG_0412.JPG`. You want `2027-05-lima-001.jpg`. The recipe: collect the files, work out the new names, **show the plan**, then rename.
+py: Write `new_names(names, prefix)` that returns a list of `(old, new)`. Sort the names, number them from 001, put the ending in lower case: `lima-001.jpg`.
+  from pathlib import Path
+  # Your code
+  ---
+  from pathlib import Path
+
+  def new_names(names, prefix):
+      return [(n, f"{prefix}-{i:03}{Path(n).suffix.lower()}") for i, n in enumerate(sorted(names), start=1)]
+  ---
+  new_names(["b.JPG", "a.png"], "lima") == [("a.png", "lima-001.png"), ("b.JPG", "lima-002.jpg")] :: Sorts, numbers and lowers the ending
+  new_names([], "x") == [] :: Works without files
+py: Write `problems(plan)` for such a list of pairs. Return the sorted new names that appear more than once, or that are also an old name of **another** file.
+  # Your code
+  ---
+  def problems(plan):
+      new = [n for o, n in plan]
+      old = {o for o, n in plan}
+      double = {n for n in new if new.count(n) > 1}
+      clash = {n for o, n in plan if n in old and n != o}
+      return sorted(double | clash)
+  ---
+  problems([("a", "x"), ("b", "x")]) == ["x"] :: Finds a name used twice
+  problems([("a", "b"), ("b", "c")]) == ["b"] :: Finds a name that is still taken
+  problems([("a", "a"), ("b", "c")]) == [] :: A file may keep its name
+order: Rename safely.
+  Copy the folder
+  Work out the plan
+  Look for clashes
+  Show the plan
+  Rename, and write a log of old and new names
+match: What does the log let you do later?
+  old and new name in each line = rename everything back
+  the date of the run = find out when something changed
+  the number of files = notice that one was left out
+  the errors = repeat only what failed
+eval:
+  f"{7:03}" | '7' | '700' | 7
+  sorted(["IMG_10", "IMG_9"]) | ['IMG_9', 'IMG_10'] | ['IMG_10IMG_9'] | 2
+? Why is `IMG_10` sorted before `IMG_9`? | Text is compared character by character, and 1 comes before 9 | Python puts longer names before shorter ones if both begin with IMG | The underscore stops the comparison of the two names | Files with two digits are newer than the others | Numbers with leading zeros sort correctly.
+? What should happen if one of 500 files cannot be renamed? | Note it, go on, and report it at the end | Stop at once and leave the rest undone | Delete the file, so that the others fit | Try it again without end until it works | One open file should not stop the other 499.
+
+= Find duplicates | Compare files by their content.
+The same picture under three names wastes space. Names and dates do not prove anything. A **hash** of the content does: equal content, equal hash.
+```
+import hashlib
+hashlib.sha256(path.read_bytes()).hexdigest()
+```
+py: Write `duplicates(folder)` that returns a list of groups of files with equal content. Each group is a sorted list of names (relative to the folder, as text with `/`), and the groups are sorted too. Search all folders below.
+  import hashlib
+  from pathlib import Path
+  # Your code
+  ---
+  import hashlib
+  from pathlib import Path
+
+  def duplicates(folder):
+      groups = {}
+      for p in Path(folder).rglob("*"):
+          if p.is_file():
+              key = hashlib.sha256(p.read_bytes()).hexdigest()
+              groups.setdefault(key, []).append(p.relative_to(folder).as_posix())
+      return sorted(sorted(g) for g in groups.values() if len(g) > 1)
+  ---
+  duplicates("pics") == [["a.jpg", "old/copy.jpg"], ["x.txt", "y.txt"]] :: Finds both groups
+  ---
+  from pathlib import Path
+  Path("pics/old").mkdir(parents=True)
+  for n, t in {"a.jpg": "sun", "old/copy.jpg": "sun", "b.jpg": "moon", "x.txt": "1", "y.txt": "1"}.items(): Path("pics", n).write_text(t)
+py: Reading 50,000 files takes long. Files of different **size** cannot be equal. Write `candidates(sizes)` for a dictionary from name to size that returns the sorted names of all files that share their size with another one.
+  # Your code
+  ---
+  def candidates(sizes):
+      count = {}
+      for s in sizes.values():
+          count[s] = count.get(s, 0) + 1
+      return sorted(n for n, s in sizes.items() if count[s] > 1)
+  ---
+  candidates({"a": 5, "b": 7, "c": 5}) == ["a", "c"] :: Only these two need to be read
+  candidates({"a": 1, "b": 2}) == [] :: No size appears twice
+sort: Does it prove that two files are the same?
+  Yes: Equal SHA-256 of the content ; A comparison byte by byte
+  No: The same name ; The same size ; The same date
+match: Which file do you keep?
+  one in Photos, one in Downloads = the one in Photos
+  the same picture with 4000 and with 800 pixels = not duplicates, decide by hand
+  two equal invoices in two customer folders = both, they belong there
+  a.jpg and a (1).jpg, equal = a.jpg
+eval:
+  hashlib.sha256(b"a").hexdigest() == hashlib.sha256(b"a").hexdigest() | False | 'a' | None
+  len(hashlib.sha256(b"").hexdigest()) | 0 | 32 | 256
+order: Clean up without regret.
+  Find the groups
+  Show them with size and place
+  Choose what to keep
+  Move the others to a folder “to delete”
+  Empty it after a month
+? Two photos look the same but have different hashes. Why? | One was saved again or edited, so its bytes differ | The hash is worked out by chance for each file | A hash works only for texts and not for pictures | A hash works for texts only, and pictures get a new one each time | A single changed byte gives another hash.
+? Why move the copies instead of deleting them at once? | A mistake in the program can then be undone | Moving frees more space than deleting | Python cannot delete files with equal content | The hash changes when a file is deleted | Deleting is the last step, not the first.
+
+= Join many tables | Merge CSV files from different sources.
+Twelve monthly files become one. In practice the columns differ: `Name`, `name `, `Customer`. Bring them into one form while reading, and note the **source** of each row.
+py: Write `merge(files, names)`. `files` maps file name to a list of row dictionaries. `names` maps variants to the right column name, such as `{"customer": "name"}`. Column names are first cleaned with `.strip().lower()`. Return one list of rows, each with an additional column `source`.
+  # Your code
+  ---
+  def merge(files, names):
+      result = []
+      for source, rows in files.items():
+          for row in rows:
+              clean = {}
+              for column, value in row.items():
+                  c = column.strip().lower()
+                  clean[names.get(c, c)] = value
+              clean["source"] = source
+              result.append(clean)
+      return result
+  ---
+  merge({"a.csv": [{" Name": "Ana"}], "b.csv": [{"Customer": "Bo"}]}, {"customer": "name"}) == [{"name": "Ana", "source": "a.csv"}, {"name": "Bo", "source": "b.csv"}] :: Brings both files into one form
+py: Write `check(files, needed)`. `files` maps file name to its list of column names. Return a dictionary from file name to the sorted list of missing columns, only for files where something is missing.
+  # Your code
+  ---
+  def check(files, needed):
+      result = {}
+      for name, columns in files.items():
+          missing = sorted(set(needed) - set(columns))
+          if missing:
+              result[name] = missing
+      return result
+  ---
+  check({"a": ["x", "y"], "b": ["x"]}, ["x", "y"]) == {"b": ["y"]} :: Names the file with a missing column
+order: Join twelve files.
+  Look into three of them
+  Decide on the names of the columns
+  Check every file before joining
+  Join, and note the source
+  Compare the number of rows with the sum of the files
+match: Which strange number has which cause?
+  one row too many for each file = the header was read as data
+  1.250 is read as 1.25 = a point for thousands, as in many countries
+  03/04 is April in one file and March in another = different date forms
+  names look like GarcÃ­a = the wrong encoding
+sort: What must be decided by a person?
+  Person: Is “Lima Office” the same as “LIM”? ; Which of two different prices is right?
+  Program: Remove spaces around names ; Count the rows
+eval:
+  " Name ".strip().lower() | 'Name' | ' name ' | 'NAME'
+  float("1.250,50".replace(".", "").replace(",", ".")) | 1.2505 | 125050.0 | '1250.50'
+? Why keep a column `source`? | A strange value can be traced back to its file | It is needed to open the file again in Excel | Rows without a source are ignored by the module csv | It makes sorting by date possible | You will be asked “where does this number come from?”.
+? 11 files have 4 columns, one has 5. What do you do? | Look at it before you join anything | Drop its last column without looking | Leave the file out silently | Add an empty column to the other eleven at once | The fifth column may be the important one, or all may be shifted.
+
+= Encodings and archives | Read files from anywhere.
+A file is only bytes. The **encoding** says which letters they stand for. Today it is nearly always `utf-8`. Files from older Windows programs may be `cp1252`, and Excel likes `utf-8-sig`, with a mark at the beginning.
+out: The right bytes, read in the wrong way.
+  data = "café".encode("utf-8")
+  print(data.decode("cp1252"))
+  ---
+  café
+  caf?
+  error
+  why: The é takes two bytes in UTF-8, and cp1252 shows them as two letters.
+py: Write `read_text(data)` that turns bytes into text. Try `utf-8-sig`, then `cp1252`. If both fail, use `utf-8` with `errors="replace"`. Return `(text, encoding)` with the name that worked, or `"damaged"`.
+  # Your code
+  ---
+  def read_text(data):
+      for encoding in ("utf-8-sig", "cp1252"):
+          try:
+              return data.decode(encoding), encoding
+          except UnicodeDecodeError:
+              pass
+      return data.decode("utf-8", errors="replace"), "damaged"
+  ---
+  read_text("café".encode("utf-8")) == ("café", "utf-8-sig") :: Reads UTF-8
+  read_text("café".encode("cp1252")) == ("café", "cp1252") :: Reads an old Windows file
+  read_text(b"\x81\x8d")[1] == "damaged" :: Does not crash with damaged data
+A ZIP file can be read without unpacking it:
+py: Write `csv_names(path)` that returns the sorted names of all files inside a ZIP that end in `.csv` (any capitals), and `total_lines(path)`, the number of lines in all of them together.
+  import zipfile
+  # Your code
+  ---
+  import zipfile
+
+  def csv_names(path):
+      with zipfile.ZipFile(path) as z:
+          return sorted(n for n in z.namelist() if n.lower().endswith(".csv"))
+
+  def total_lines(path):
+      with zipfile.ZipFile(path) as z:
+          return sum(len(z.read(n).splitlines()) for n in csv_names(path))
+  ---
+  csv_names("data.zip") == ["a.csv", "sub/b.CSV"] :: Finds both tables
+  total_lines("data.zip") == 5 :: Counts the lines
+  ---
+  import zipfile
+  with zipfile.ZipFile("data.zip", "w") as z:
+      z.writestr("a.csv", "x\n1\n2\n"); z.writestr("sub/b.CSV", "x\n3\n"); z.writestr("readme.txt", "hi")
+match: What do you see, and what is behind it?
+  CafÃ© = UTF-8 was read as cp1252
+  Caf\ufffd = bytes that do not fit the encoding were replaced
+  ï»¿name in the first column = the mark at the beginning was read as text
+  a wall of strange signs = this is no text file at all
+sort: Text or bytes?
+  Bytes, "rb": A picture ; A ZIP file ; Working out a hash
+  Text, "r": A CSV table ; A log file ; A Python program
+eval:
+  len("é".encode("utf-8")) | 1 | 3 | 'é'
+  "é".encode("cp1252").decode("cp1252") | 'Ã©' | b'\xe9' | 'e'
+? Why can a program not always know the encoding? | The bytes themselves do not say how they are meant | The name of the encoding is stored only in ZIP files | Windows hides it from other programs on purpose | Encodings change when a file is copied | You can try, look at the result, and ask the sender.
+? You unpack a ZIP from a stranger. What do you check? | That no name leads out of the target folder, such as `../../x` | That it contains fewer than ten files | That all names are written in lower case | That all names inside are written in lower case and without any spaces | Recent Python versions also warn about risky archives.
+
+= Project: a yearly archive | Sort, check and pack documents.
+py: Write `archive_plan(names)` for documents such as `2026-03-14_invoice_lux.pdf`. Return a dictionary: `moves` is a list of `(name, folder)` with the folder `2026/invoice`, `unknown` a sorted list of names that do not fit the form date, underscore, kind in small letters, underscore, rest, point, ending. The date must exist.
+  import re
+  from datetime import date
+  # Your code
+  ---
+  import re
+  from datetime import date
+
+  def archive_plan(names):
+      moves, unknown = [], []
+      for name in names:
+          m = re.fullmatch(r"(\d{4}-\d\d-\d\d)_([a-z]+)_.+\.\w+", name)
+          try:
+              day = date.fromisoformat(m[1])
+              moves.append((name, f"{day.year}/{m[2]}"))
+          except (TypeError, ValueError):
+              unknown.append(name)
+      return {"moves": moves, "unknown": sorted(unknown)}
+  ---
+  archive_plan(["2026-03-14_invoice_lux.pdf", "scan1.pdf", "2026-13-01_letter_x.pdf"]) == {"moves": [("2026-03-14_invoice_lux.pdf", "2026/invoice")], "unknown": ["2026-13-01_letter_x.pdf", "scan1.pdf"]} :: Sorts what fits and names the rest
+py: Write `pack(folder, target)` that puts all files of a folder (with those below) into a ZIP file, with names relative to the folder. Then test the archive with `testzip()`, which returns `None` if all is well. Return the number of files packed. Raise a `RuntimeError` if the test fails.
+  import zipfile
+  from pathlib import Path
+  # Your code
+  ---
+  import zipfile
+  from pathlib import Path
+
+  def pack(folder, target):
+      files = sorted(p for p in Path(folder).rglob("*") if p.is_file())
+      with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
+          for p in files:
+              z.write(p, p.relative_to(folder).as_posix())
+      with zipfile.ZipFile(target) as z:
+          if z.testzip() is not None:
+              raise RuntimeError("The archive is damaged")
+      return len(files)
+  ---
+  pack("2026", "2026.zip") == 2 :: Packs two files
+  sorted(zipfile.ZipFile("2026.zip").namelist()) == ["invoice/a.pdf", "letter/b.pdf"] :: Keeps the folders inside
+  ---
+  from pathlib import Path
+  for n in ("invoice/a.pdf", "letter/b.pdf"):
+      Path("2026", n).parent.mkdir(parents=True, exist_ok=True); Path("2026", n).write_text("x")
+order: Move a year into the archive.
+  Sort the documents into folders
+  Look at the unknown ones by hand
+  Pack the folder and test the ZIP
+  Copy it to a second place
+  Only then delete the originals
+match: What does each check protect against?
+  testzip = an archive that cannot be read
+  counting the files = one was forgotten
+  a second copy in another place = a broken disk
+  opening one document from the copy = a backup that exists only on paper
+sort: Should it go into the archive automatically?
+  Yes: Invoices with a complete name
+  No, look first: Documents with a date in the future ; Files without a kind
+eval:
+  bool(re.fullmatch(r"\d{4}", "20265")) | True | '2026' | None
+  "2026-03-14_invoice_lux.pdf".split("_", 2)[1] | '2026-03-14' | 'lux.pdf' | ['invoice']
+? How often should you test a backup? | Regularly, by restoring something from it | Once, when it is made for the first time | Never, since the program reported success | Only after the original has been lost | A backup that nobody has ever restored is a hope.
+? Why are unknown names listed instead of guessed? | A document in the wrong folder is as good as lost | Guessing would make the program much slower | Python cannot guess the kind of a file | Guessing would make the program slower than sorting by hand | Let people decide the unclear cases.
+
+= Make a workbook | Write Excel files with openpyxl.
+CSV has no formats, no formulas and no sheets. `openpyxl` reads and writes real `.xlsx` files, without Excel being installed.
+```
+from openpyxl import Workbook
+wb = Workbook()
+ws = wb.active
+ws.title = "Sales"
+ws.append(["Product", "Count"])      # adds a row
+ws.append(["Lamp", 4])
+ws["D1"] = "made by Python"          # one cell
+wb.save("sales.xlsx")
+```
+play: Write a workbook, read it again, and show its cells.
+  from openpyxl import Workbook, load_workbook
+  wb = Workbook()
+  ws = wb.active
+  ws.append(["Product", "Count"])
+  ws.append(["Lamp", 4])
+  ws.append(["Cup", 12])
+  wb.save("sales.xlsx")
+
+  ws = load_workbook("sales.xlsx").active
+  for row in ws.iter_rows(values_only=True):
+      print(row)
+  print("size:", ws.max_row, "rows,", ws.max_column, "columns")
+match: Name the parts.
+  wb = the whole file, the workbook
+  ws = one sheet
+  ws["B2"] = one cell by its address
+  ws.cell(row=2, column=2) = the same cell by numbers
+  ws.append([...]) = a new row at the end
+py: Write `save_table(path, title, headers, rows)` that makes a workbook with one sheet of this title, the headers in row 1, and the rows below.
+  from openpyxl import Workbook, load_workbook
+  # Your code
+  ---
+  from openpyxl import Workbook, load_workbook
+
+  def save_table(path, title, headers, rows):
+      wb = Workbook()
+      ws = wb.active
+      ws.title = title
+      ws.append(headers)
+      for row in rows:
+          ws.append(row)
+      wb.save(path)
+  ---
+  (save_table("t.xlsx", "Staff", ["Name", "Pay"], [["Ana", 3200], ["Bo", 4100]]), load_workbook("t.xlsx").sheetnames)[1] == ["Staff"] :: The sheet has the right name
+  (save_table("t.xlsx", "Staff", ["Name", "Pay"], [["Ana", 3200]]), [r for r in load_workbook("t.xlsx")["Staff"].iter_rows(values_only=True)])[1] == [("Name", "Pay"), ("Ana", 3200)] :: Headers and rows are in place
+eval: Columns have letters: A is 1, B is 2.
+  ord("D") - ord("A") + 1 | 3 | 68 | 'D'
+  chr(ord("A") + 25) | 'Y' | 90 | 'AZ'
+sort: CSV or Excel file?
+  CSV: Data for another program ; Two million rows
+  Excel: A budget your boss will continue to edit ; Three tables in one file, with formats
+? What does `ws["B2"]` give you? | A cell, and its `.value` holds the content | The text “B2” | The second sheet of the workbook | All cells of the columns up to B2 | `ws["B2"].value` reads it, `ws["B2"] = 5` writes it.
+? The file is open in Excel while your program saves it. What often happens on Windows? | A PermissionError, because the file is locked | The program waits quietly until somebody closes the file in Excel | Excel takes over the new content at once | The program waits until Excel is closed | Catch it, and ask the user to close the file.
+
+= Read a workbook | Take data out of real spreadsheets.
+Real sheets are messy: a title in row 1, headers in row 3, empty rows, a total at the end. Find the headers first, then read what belongs to them.
+py: Write `read_sheet(path)` for a sheet in which the header row is the first row with `Name` in column A. Return a list of dictionaries for the rows below it. Skip empty rows, and stop at a row whose first cell is `Total`.
+  from openpyxl import load_workbook
+  # Your code
+  ---
+  from openpyxl import load_workbook
+
+  def read_sheet(path):
+      rows = list(load_workbook(path, data_only=True).active.iter_rows(values_only=True))
+      start = next(i for i, r in enumerate(rows) if r[0] == "Name")
+      result = []
+      for r in rows[start + 1:]:
+          if r[0] == "Total":
+              break
+          if any(v is not None for v in r):
+              result.append(dict(zip(rows[start], r)))
+      return result
+  ---
+  read_sheet("staff.xlsx") == [{"Name": "Ana", "Pay": 3200}, {"Name": "Bo", "Pay": 4100}] :: Finds the headers, skips the empty row, stops at the total
+  ---
+  from openpyxl import Workbook
+  wb = Workbook(); ws = wb.active
+  for r in (["Staff list 2027"], [], ["Name", "Pay"], ["Ana", 3200], [], ["Bo", 4100], ["Total", 7300], ["Note", 1]): ws.append(r)
+  wb.save("staff.xlsx")
+match: What does openpyxl give you for this cell?
+  a number = int or float
+  a date = datetime
+  an empty cell = None
+  a formula = the text “=SUM(B2:B9)”, or its last result with data_only=True
+  text that looks like a number = str
+py: People write numbers in many ways. Write `to_number(value)`: numbers stay as they are, `None` and empty text give `None`, texts such as `" 1,250.50 "` and `"$40"` become a float. Anything else raises a `ValueError`.
+  # Your code
+
+  def bad(v):
+      try:
+          to_number(v)
+      except ValueError:
+          return True
+  ---
+  def to_number(value):
+      if value is None or isinstance(value, (int, float)):
+          return value
+      text = value.strip().replace(",", "").lstrip("$")
+      return float(text) if text else None
+
+  def bad(v):
+      try:
+          to_number(v)
+      except ValueError:
+          return True
+  ---
+  to_number(" 1,250.50 ") == 1250.5 and to_number("$40") == 40 :: Reads texts
+  to_number(7) == 7 and to_number(None) is None and to_number("  ") is None :: Handles numbers and empty cells
+  bad("n/a") is True :: Refuses other texts
+sort: Easy or hard to read for a program?
+  Easy: One table for each sheet, headers in row 1 ; One value in each cell
+  Hard: Merged cells ; Information given only by color ; “12 (approx.)” in a number column
+eval:
+  dict(zip(("Name", "Pay"), ("Ana", 3200))) | {'Ana': 'Name', 3200: 'Pay'} | [('Name', 'Ana'), ('Pay', 3200)] | {'Name': 3200}
+  any(v is not None for v in (None, None)) | True | None | 2
+order: Read an unknown workbook.
+  List the names of the sheets
+  Print the first ten rows
+  Find the row with the headers
+  Read the data below it
+  Compare your sum with the total in the sheet
+? You load with `data_only=True` and get `None` for a formula. Why? | The file was never calculated and saved by Excel | The formula contains a mistake | openpyxl can read only the first ten formulas | The cell is empty in the original | openpyxl does not calculate. It only reads the last stored result.
+? The total in the sheet differs from your sum by one row. What is likely? | A row was hidden, added later, or is text and not a number | Excel rounds every total up | Python adds numbers in another order | Python adds the numbers in another order than Excel does it | Find that row before you go on.
+
+= Formulas and formats | Write workbooks people like to use.
+Write formulas as text that begins with `=`. Excel works them out when the file is opened, so the sheet stays alive when people change numbers.
+```
+from openpyxl.styles import Font, PatternFill
+ws["C2"] = "=A2*B2"
+ws["C2"].number_format = '#,##0.00'
+ws["A1"].font = Font(bold=True)
+ws.column_dimensions["A"].width = 20
+ws.freeze_panes = "A2"              # the header stays visible
+```
+match: What does each line do for the reader?
+  a bold header = shows where the table begins
+  freeze_panes = keeps the header visible while scrolling
+  number_format = shows 1,250.00 and keeps the number as it is
+  column width = no more ##### in the cells
+py: Write `invoice(path, items)` for a list of `(name, count, price)`. Headers in row 1: `Item`, `Count`, `Price`, `Total`. Column D has formulas such as `=B2*C2`. Below the last item, column A has `Sum` and column D a formula that adds up all totals, such as `=SUM(D2:D3)`. The header is bold.
+  from openpyxl import Workbook, load_workbook
+  from openpyxl.styles import Font
+  # Your code
+
+  def cells(path):
+      return load_workbook(path).active
+  ---
+  from openpyxl import Workbook, load_workbook
+  from openpyxl.styles import Font
+
+  def invoice(path, items):
+      wb = Workbook()
+      ws = wb.active
+      ws.append(["Item", "Count", "Price", "Total"])
+      for cell in ws[1]:
+          cell.font = Font(bold=True)
+      for r, (name, count, price) in enumerate(items, start=2):
+          ws.append([name, count, price, f"=B{r}*C{r}"])
+      last = len(items) + 1
+      ws.append(["Sum", None, None, f"=SUM(D2:D{last})"])
+      wb.save(path)
+
+  def cells(path):
+      return load_workbook(path).active
+  ---
+  (invoice("i.xlsx", [("cup", 2, 5), ("lamp", 1, 40)]), cells("i.xlsx")["D3"].value)[1] == "=B3*C3" :: Each row has its formula
+  (invoice("i.xlsx", [("cup", 2, 5), ("lamp", 1, 40)]), cells("i.xlsx")["A4"].value, cells("i.xlsx")["D4"].value)[1:] == ("Sum", "=SUM(D2:D3)") :: The sum covers all items
+  cells("i.xlsx")["A1"].font.bold is True :: The header is bold
+sort: Formula or finished number?
+  Formula: The reader will change counts and prices ; A plan with “what if” questions
+  Finished number: A report that must never change later ; The result of a long calculation in Python
+eval:
+  f"=B{5}*C{5}" | '=B5C5' | 25 | '=B{5}*C{5}'
+  f"=SUM(D2:D{len(['a', 'b', 'c']) + 1})" | '=SUM(D2:D3)' | '=SUM(D2:D5)' | 9
+order: Make a sheet for your boss.
+  The data in a clean table
+  Formulas for totals
+  Formats for money and dates
+  Widths and a fixed header
+  Open it and look at it like the boss would
+? Why write `=B2*C2` instead of the result? | The total stays right when someone changes the count | Excel files may contain only formulas | A formula takes less space than a number | A formula takes up less space in the file than a number does | Decide by what people will do with the sheet.
+? A price of 0.1 + 0.2 shows as 0.30 in the sheet. Is the stored number changed by the format? | No, only what is shown | Yes, it is rounded to two decimals for good | Yes, but only after saving | No, because formats apply only to text | `number_format` changes the look, `round` the value.
+
+= One workbook from many | Fill sheets and compare them.
+A frequent task: one sheet for each region, and an overview in front.
+py: Write `by_region(path, rows)` for rows such as `{"region": "North", "name": "Ana", "sales": 5}`. Make one sheet for each region, sorted by name, with the headers `name` and `sales`. The first sheet is `Overview` with the headers `region` and `total` and one row for each region with the sum.
+  from openpyxl import Workbook, load_workbook
+  # Your code
+
+  def look(path):
+      return {ws.title: [r for r in ws.iter_rows(values_only=True)] for ws in load_workbook(path)}
+  ---
+  from openpyxl import Workbook, load_workbook
+
+  def by_region(path, rows):
+      groups = {}
+      for r in rows:
+          groups.setdefault(r["region"], []).append(r)
+      wb = Workbook()
+      first = wb.active
+      first.title = "Overview"
+      first.append(["region", "total"])
+      for region in sorted(groups):
+          first.append([region, sum(r["sales"] for r in groups[region])])
+          ws = wb.create_sheet(region)
+          ws.append(["name", "sales"])
+          for r in groups[region]:
+              ws.append([r["name"], r["sales"]])
+      wb.save(path)
+
+  def look(path):
+      return {ws.title: [r for r in ws.iter_rows(values_only=True)] for ws in load_workbook(path)}
+  ---
+  (by_region("r.xlsx", [{"region": "South", "name": "Bo", "sales": 3}, {"region": "North", "name": "Ana", "sales": 5}, {"region": "South", "name": "Cy", "sales": 4}]), look("r.xlsx"))[1] == {"Overview": [("region", "total"), ("North", 5), ("South", 7)], "North": [("name", "sales"), ("Ana", 5)], "South": [("name", "sales"), ("Bo", 3), ("Cy", 4)]} :: Makes the overview and one sheet for each region
+py: What has changed since last month? Write `compare(old, new)`, both dictionaries from name to number. Return a list of `(name, old, new)` for everything that differs, sorted by name, with `None` for a missing side.
+  # Your code
+  ---
+  def compare(old, new):
+      names = sorted(old.keys() | new.keys())
+      return [(n, old.get(n), new.get(n)) for n in names if old.get(n) != new.get(n)]
+  ---
+  compare({"a": 1, "b": 2, "c": 3}, {"a": 1, "b": 5, "d": 4}) == [("b", 2, 5), ("c", 3, None), ("d", None, 4)] :: Finds changed, removed and new entries
+match: What do you use a sheet for?
+  Overview = the numbers that lead to a decision
+  one for each region = the details behind them
+  Notes = where the data comes from, and what was left out
+  Changes = what differs from last month
+sort: Allowed as the name of a sheet in Excel?
+  Allowed: North ; Sales 2027 ; Q1-Q2
+  Not allowed: Sales/Returns ; A name with more than 31 characters, such as this one here ; What?
+eval:
+  sorted({"b": 1}.keys() | {"a": 2}.keys()) | ['b', 'a'] | {'a', 'b'} | [1, 2]
+  "a name with far too many characters"[:31] == "a name with far too many characters" | True | 31 | None
+order: Update a workbook that others have formatted.
+  Make a copy of it
+  Load it with load_workbook
+  Change only the cells with data
+  Save it under a new name
+  Check that charts and formats are still there
+? What can get lost when openpyxl saves an existing workbook? | Some pictures, charts and special features it does not know | All numbers above one million | The names of the sheets | All numbers above one million, because they are stored as text | Test with a copy before you touch an important file.
+? Your colleague adds a column by hand in the generated file every month. What do you do? | Ask what it is for, and let the program make it | Protect the sheet with a password | Delete the column with each run | Send the file as a picture | Manual steps after the program are a sign of a missing feature.
+
+= Project: the monthly workbook | From raw data to a finished Excel file.
+py: Write `monthly(path, rows, month)`. `rows` are dictionaries with `day` (such as `2027-03-04`), `product`, `count` and `price`, the last two possibly as text. Keep rows of this month (`2027-03`). Rows whose count or price is not a number go to a sheet `Problems` with the columns `day`, `product`, `reason`, where the reason is `not a number`. The first sheet is `Summary`: headers `product`, `count`, `revenue`, one row for each product, highest revenue first. Return the number of good rows.
+  from openpyxl import Workbook, load_workbook
+  # Your code
+
+  def look(path):
+      return {ws.title: [r for r in ws.iter_rows(values_only=True)] for ws in load_workbook(path)}
+
+  ROWS = [{"day": "2027-03-04", "product": "cup", "count": "2", "price": "5"}, {"day": "2027-03-09", "product": "lamp", "count": 1, "price": 40.0},
+          {"day": "2027-04-01", "product": "cup", "count": 9, "price": 5}, {"day": "2027-03-10", "product": "cup", "count": "two", "price": 5}]
+  ---
+  from openpyxl import Workbook, load_workbook
+
+  def monthly(path, rows, month):
+      counts, money, problems, good = {}, {}, [], 0
+      for r in rows:
+          if not r["day"].startswith(month):
+              continue
+          try:
+              count, price = float(r["count"]), float(r["price"])
+          except (TypeError, ValueError):
+              problems.append([r["day"], r["product"], "not a number"])
+              continue
+          p = r["product"]
+          counts[p] = counts.get(p, 0) + count
+          money[p] = money.get(p, 0) + count * price
+          good += 1
+      wb = Workbook()
+      ws = wb.active
+      ws.title = "Summary"
+      ws.append(["product", "count", "revenue"])
+      for p in sorted(money, key=money.get, reverse=True):
+          ws.append([p, counts[p], money[p]])
+      ws = wb.create_sheet("Problems")
+      ws.append(["day", "product", "reason"])
+      for row in problems:
+          ws.append(row)
+      wb.save(path)
+      return good
+
+  def look(path):
+      return {ws.title: [r for r in ws.iter_rows(values_only=True)] for ws in load_workbook(path)}
+
+  ROWS = [{"day": "2027-03-04", "product": "cup", "count": "2", "price": "5"}, {"day": "2027-03-09", "product": "lamp", "count": 1, "price": 40.0},
+          {"day": "2027-04-01", "product": "cup", "count": 9, "price": 5}, {"day": "2027-03-10", "product": "cup", "count": "two", "price": 5}]
+  ---
+  monthly("m.xlsx", ROWS, "2027-03") == 2 :: Two rows of March are good
+  look("m.xlsx")["Summary"] == [("product", "count", "revenue"), ("lamp", 1, 40), ("cup", 2, 10)] :: The summary is right
+  look("m.xlsx")["Problems"] == [("day", "product", "reason"), ("2027-03-10", "cup", "not a number")] :: The bad row is reported
+match: Who looks at which part?
+  the boss = Summary
+  the person who enters the data = Problems
+  you, next month = the program and its tests
+  the auditor = the source files, unchanged
+sort: What would you add for the second version?
+  Useful: A comparison with last month ; A chart of revenue by product
+  Not useful: 14 more colors ; All raw rows on the first page
+order: Hand over the program to a colleague.
+  Show it with this month’s real data
+  Let the colleague run it alone
+  Write down what was unclear
+  Agree on who looks at the problems
+eval:
+  "2027-03-04".startswith("2027-03") | False | '2027-03' | None
+  sorted({"cup": 10, "lamp": 40}, key={"cup": 10, "lamp": 40}.get, reverse=True) | ['cup', 'lamp'] | [40, 10] | {'lamp': 40, 'cup': 10}
+? The sheet Problems is empty for months, then has 200 rows. What does that tell you? | Something in the source has changed | The program has become slower with time | There were more sales than usual | Excel has a new version | Look at the first of the 200 rows.
+? Why does the program not repair “two” to 2 by itself? | Guessing changes data without anyone knowing | Python has no words for numbers | Excel would refuse to open a file with a repaired value inside | Excel would not accept the value | Report it, and let the source be corrected.
+
+= Letters from a template | Merge names and numbers into text.
+A **template** has gaps, and your data fills them. `string.Template` is safe and simple:
+```
+from string import Template
+t = Template("Dear $name, your order $order is ready.")
+t.substitute(name="Ana", order=501)
+```
+play: Add a person, then remove `days` from one and see the error.
+  from string import Template
+  letter = Template("Dear $name,\nyour book is $days days late.\n")
+  for person in [{"name": "Ana", "days": 3}, {"name": "Bo", "days": 12}]:
+      print(letter.substitute(person))
+py: Write `letters(template, people)`. `people` is a list of dictionaries. Return `(done, problems)`: `done` is a list of finished texts, `problems` a list of `(position, missing gap)` for people whose data lacks a gap. `substitute` raises a `KeyError` with the name of the gap. Positions count from 1.
+  from string import Template
+  # Your code
+  ---
+  from string import Template
+
+  def letters(template, people):
+      done, problems = [], []
+      for i, person in enumerate(people, start=1):
+          try:
+              done.append(Template(template).substitute(person))
+          except KeyError as e:
+              problems.append((i, e.args[0]))
+      return done, problems
+  ---
+  letters("Hi $name", [{"name": "Ana"}, {"n": 1}]) == (["Hi Ana"], [(2, "name")]) :: Fills the good one and reports the other
+py: Small words must fit the number. Write `days_text(n)` that returns `today` for 0, `1 day`, or `5 days`. Then write `reminder(name, n)`: `Dear Ana, please return your book. It is 5 days late.` For 0 it ends with `It is due today.`
+  # Your code
+  ---
+  def days_text(n):
+      if n == 0:
+          return "today"
+      return "1 day" if n == 1 else f"{n} days"
+
+  def reminder(name, n):
+      end = "It is due today." if n == 0 else f"It is {days_text(n)} late."
+      return f"Dear {name}, please return your book. {end}"
+  ---
+  [days_text(n) for n in (0, 1, 5)] == ["today", "1 day", "5 days"] :: Uses the right form
+  reminder("Ana", 1) == "Dear Ana, please return your book. It is 1 day late." :: A sentence for one day
+  reminder("Bo", 0).endswith("It is due today.") :: A sentence for today
+match: Which tool fits?
+  Template with $name = texts that other people edit
+  f-string = a short text inside the program
+  Jinja2 = pages with loops and conditions in the template
+  a table in the letter = built line by line in Python
+sort: What do you check before 400 letters go out?
+  Check: The longest name ; A person without a first name ; One letter for each kind of case
+  Not needed: Reading all 400 word by word
+eval:
+  "Dear {name}".format(name="Ana") | 'Dear {name}' | 'Dear name' | 'Ana'
+  f"{1} day{'s' if 1 != 1 else ''}" | '1 days' | '1 day s' | 1
+order: Send 400 letters without shame.
+  Make three of them
+  Read them aloud
+  Let a colleague read them
+  Make all, and look at the list of problems
+  Send
+? Why should colleagues get a `Template` and not an f-string to edit? | They can change the text without touching code | A template corrects the spelling mistakes that colleagues make | f-strings cannot contain names | A template checks the spelling | And `$name` cannot run any code.
+? One name is missing. What is worse than an error message? | A letter that begins with “Dear None” | A letter that is printed twice | A list of problems on the screen | A letter that arrives one day later | Errors before sending are cheap.
+
+= Reports as web pages | Build HTML from data.
+An HTML file opens on every device, can be sent, and looks good with a few lines. Your program only has to write text.
+py: Write `table(headers, rows)` that returns an HTML table: `<table><tr><th>a</th></tr><tr><td>1</td></tr></table>`, without line breaks. Every value goes through `html.escape(str(value))`.
+  import html
+  # Your code
+  ---
+  import html
+
+  def table(headers, rows):
+      def row(tag, values):
+          return "<tr>" + "".join(f"<{tag}>{html.escape(str(v))}</{tag}>" for v in values) + "</tr>"
+      return "<table>" + row("th", headers) + "".join(row("td", r) for r in rows) + "</table>"
+  ---
+  table(["a"], [[1], [2]]) == "<table><tr><th>a</th></tr><tr><td>1</td></tr><tr><td>2</td></tr></table>" :: Builds the table
+  "&lt;b&gt;" in table(["x"], [["<b>"]]) :: Special signs become harmless
+> Without `escape`, a customer named `<script>...` could run a program in the reader’s browser. Escape everything that comes from outside.
+py: Write `page(title, parts)` that returns a complete page: `<!DOCTYPE html>`, `<html lang="en">`, a head with `<meta charset="utf-8">` and the title, and a body with an `<h1>` and all parts, joined by line breaks.
+  import html
+  # Your code
+  ---
+  import html
+
+  def page(title, parts):
+      t = html.escape(title)
+      return "\n".join(['<!DOCTYPE html>', '<html lang="en">', "<head>", '<meta charset="utf-8">', f"<title>{t}</title>", "</head>",
+                        "<body>", f"<h1>{t}</h1>", *parts, "</body>", "</html>"])
+  ---
+  page("Sales", ["<p>Hi</p>"]).startswith("<!DOCTYPE html>") :: Begins like an HTML page
+  "<h1>A &amp; B</h1>" in page("A & B", []) and '<meta charset="utf-8">' in page("x", []) :: Has title and charset
+  page("x", ["<p>1</p>", "<p>2</p>"]).index("<p>1</p>") < page("x", ["<p>1</p>", "<p>2</p>"]).index("</body>") :: The parts are in the body
+match: What does the sign become?
+  < = &lt;
+  > = &gt;
+  & = &amp;
+  " = &quot;
+sort: Page, workbook or plain text?
+  Page: A weekly report that twenty people read on their phones
+  Workbook: Numbers that people will continue to work with
+  Plain text: A message from a nightly job to its log
+eval:
+  "a & b".replace("&", "&amp;") | 'a & b' | 'a amp; b' | 'a &amp;amp; b'
+  "".join(f"<td>{v}</td>" for v in [1, 2]) | '<td>12</td>' | ['<td>1</td>', '<td>2</td>'] | '<td>1</td>, <td>2</td>'
+order: Build a report page.
+  The most important number, large
+  One sentence that explains it
+  A chart
+  The table with details
+  The date, the source, and what was left out
+? Why put the date and the source on the page? | Someone will find it in a year and wonder | Browsers refuse pages without a date | It makes the page load more quickly | The table needs it for sorting | A report without a date is a riddle.
+? You need the same page with other data every week. What stays the same? | The program and the layout | The numbers | The title with the date | The conclusions | That is what makes it worth automating.
+
+= Charts from code | Draw figures for your reports.
+`matplotlib` draws charts. On this page they appear below your code. In a program, `plt.savefig("sales.png")` writes them to a file.
+play: Change the colors, the title, and the type to `plt.plot`.
+  import matplotlib.pyplot as plt
+  months = ["Jan", "Feb", "Mar", "Apr"]
+  sales = [120, 135, 90, 160]
+  plt.figure(figsize=(5, 3))
+  plt.bar(months, sales, color="#24479b")
+  plt.title("April was the best month")
+  plt.ylabel("Sales in thousand $")
+  plt.show()
+match: Which chart shows it best?
+  sales of five shops = bars
+  the temperature over a year = a line
+  height and weight of 200 people = points
+  how waiting times are spread = a histogram
+py: Write `draw(names, values)` that draws **horizontal** bars (`plt.barh`), sorted so that the largest is at the top, with the title `Largest: NAME`. The first bar drawn is at the bottom.
+  import matplotlib.pyplot as plt
+  # Your code
+
+  draw(["cup", "lamp", "sofa"], [30, 80, 55])
+  ---
+  import matplotlib.pyplot as plt
+
+  def draw(names, values):
+      pairs = sorted(zip(values, names))
+      plt.figure(figsize=(5, 3))
+      plt.barh([n for v, n in pairs], [v for v, n in pairs])
+      plt.title(f"Largest: {pairs[-1][1]}")
+
+  draw(["cup", "lamp", "sofa"], [30, 80, 55])
+  ---
+  plt.gca().get_title() == "Largest: lamp" :: The title names the largest
+  [p.get_width() for p in plt.gca().patches] == [30, 55, 80] :: The bars are sorted, largest at the top
+sort: Honest or misleading?
+  Honest: Bars that begin at zero ; The unit is written at the axis
+  Misleading: Bars that begin at 95 to make 96 look large ; The bad months are left out ; Two different scales without a note
+sort: Good title?
+  Good: Sales fell by a quarter in March ; Most complaints concern delivery
+  Poor: Chart 3 ; Sales
+eval:
+  sorted(zip([30, 80, 55], ["cup", "lamp", "sofa"]))[-1] | (30, 'cup') | ('lamp', 80) | 80
+  [v / 1000 for v in [120000, 90000]] | [120, 90] | [0.12, 0.09] | 210.0
+order: From question to chart.
+  Which question should it answer?
+  Which numbers show it?
+  Which type fits?
+  Write the answer as a title
+  Remove what distracts
+? Why is a pie with eleven pieces a poor choice? | Angles are hard to compare, sorted bars are easy | Pies can show only ten pieces at most | A pie needs more memory than bars | A pie chart needs far more memory than a chart with eleven bars | Two or three pieces are fine.
+? The chart will be printed in black and white. What do you check? | Whether it can still be read without the colors | Whether the paper is large enough for the title | Whether the numbers are whole | Whether the printer knows Python | Labels at the lines help everybody, color-blind readers too.
+
+= Write emails with Python | Build messages with attachments.
+The module `email` builds a message, `smtplib` hands it to a mail server. Build and look at it first. Send it to yourself before anyone else.
+```
+from email.message import EmailMessage
+m = EmailMessage()
+m["From"], m["To"], m["Subject"] = "me@shop.example", "ana@x.example", "Your invoice"
+m.set_content("Dear Ana, the invoice is attached.")
+m.add_attachment(data, maintype="application", subtype="pdf", filename="invoice.pdf")
+
+with smtplib.SMTP_SSL("mail.shop.example") as server:
+    server.login(user, password)          # from environment variables
+    server.send_message(m)
+```
+py: Write `make_mail(to, name, report)` that returns an `EmailMessage` from `office@shop.example` with the subject `Weekly report`, the text `Dear NAME,\nthe report is attached.\n`, and the bytes `report` as an attachment `report.csv` (maintype `text`, subtype `csv`).
+  from email.message import EmailMessage
+  # Your code
+  ---
+  from email.message import EmailMessage
+
+  def make_mail(to, name, report):
+      m = EmailMessage()
+      m["From"], m["To"], m["Subject"] = "office@shop.example", to, "Weekly report"
+      m.set_content(f"Dear {name},\nthe report is attached.\n")
+      m.add_attachment(report, maintype="text", subtype="csv", filename="report.csv")
+      return m
+  ---
+  (lambda m: (m["To"], m["Subject"]))(make_mail("ana@x.example", "Ana", b"a;b")) == ("ana@x.example", "Weekly report") :: Has recipient and subject
+  [a.get_filename() for a in make_mail("a@x.example", "Ana", b"a;b").iter_attachments()] == ["report.csv"] :: Has the attachment
+  "Dear Ana" in make_mail("a@x.example", "Ana", b"").get_body().get_content() :: Has the text
+py: Write `send_all(mails, send, limit)`. Call `send(mail)` for each, at most `limit` mails. Return `(sent, left)`. If `send` raises an exception, stop there: the failed mail counts as left.
+  # Your code
+  ---
+  def send_all(mails, send, limit):
+      sent = 0
+      for mail in mails[:limit]:
+          try:
+              send(mail)
+          except Exception:
+              break
+          sent += 1
+      return sent, len(mails) - sent
+  ---
+  send_all(["a", "b", "c"], lambda m: None, 2) == (2, 1) :: Respects the limit
+  send_all(["a", "b", "c"], lambda m: 1 / 0 if m == "b" else None, 10) == (1, 2) :: Stops at the first failure
+sort: Is it all right to send?
+  All right: A report to colleagues who asked for it ; An invoice to a customer
+  Not all right: Advertising to addresses collected from websites ; A list where everyone sees all other addresses
+match: What protects you?
+  a test address in place of the real one = nobody gets a half-finished mail
+  a limit for each run = a mistake cannot send 10,000 mails
+  the password from the environment = it is not in the code
+  a list of what was sent = nobody gets two after a restart
+eval:
+  "ana@x.example".split("@")[1] | 'ana' | '@x.example' | ['x.example']
+  len(["a", "b", "c"][:2]) | 3 | 1 | ['a', 'b']
+order: The first real run.
+  Send one mail to yourself
+  Open it on the phone as well
+  Send three to colleagues
+  Send all, with a limit
+  Look at the replies and errors
+? Why put many recipients in blind copy, or send single mails? | They should not see each other’s addresses | The server sends only one mail for each day | The text would otherwise be cut off | Attachments work only with single mails | Showing addresses to strangers may even break the law.
+? Your account needs two-step sign-in, and the program cannot log in. What is usual? | A separate app password, or the provider’s own interface | Switching off the protection for good | Writing the password into the subject line | Switching off the two-step protection for as long as the program exists | Follow the instructions of your provider.
+
+= Project: the weekly report | Combine numbers, chart and page.
+py: Write `weekly(rows, week)`. `rows` have `week`, `product` and `revenue`. Return a dictionary with `total` (this week), `change` (percent compared to the week before, rounded to 1 decimal, `None` if there was nothing), `best` (the product with the highest revenue) and `text`, one sentence: `Week 12: $150, up 50.0% on last week. Best: lamp.` Write `down 10.0%` for a fall and leave out the part about last week if `change` is `None`: `Week 12: $150. Best: lamp.`
+  # Your code
+  ---
+  def weekly(rows, week):
+      now, before = {}, 0
+      for r in rows:
+          if r["week"] == week:
+              now[r["product"]] = now.get(r["product"], 0) + r["revenue"]
+          elif r["week"] == week - 1:
+              before += r["revenue"]
+      total, best = sum(now.values()), max(now, key=now.get)
+      change = round((total - before) / before * 100, 1) if before else None
+      middle = "" if change is None else f", {'up' if change >= 0 else 'down'} {abs(change)}% on last week"
+      return {"total": total, "change": change, "best": best, "text": f"Week {week}: ${total}{middle}. Best: {best}."}
+  ---
+  weekly([{"week": 11, "product": "cup", "revenue": 100}, {"week": 12, "product": "lamp", "revenue": 120}, {"week": 12, "product": "cup", "revenue": 30}], 12) == {"total": 150, "change": 50.0, "best": "lamp", "text": "Week 12: $150, up 50.0% on last week. Best: lamp."} :: Works out everything
+  weekly([{"week": 1, "product": "cup", "revenue": 10}], 1)["text"] == "Week 1: $10. Best: cup." :: Leaves out the comparison
+  "down 10.0%" in weekly([{"week": 1, "product": "a", "revenue": 100}, {"week": 2, "product": "a", "revenue": 90}], 2)["text"] :: Recognizes a fall
+play: The whole report as a chart with a sentence.
+  import matplotlib.pyplot as plt
+  weeks = [8, 9, 10, 11, 12]
+  revenue = [90, 110, 95, 100, 150]
+  fig, ax = plt.subplots(figsize=(5, 3))
+  ax.bar([str(w) for w in weeks], revenue, color=["#b9c4e3"] * 4 + ["#24479b"])
+  for x, v in enumerate(revenue):
+      ax.text(x, v + 2, f"${v}", ha="center")
+  ax.set_title("Week 12: $150, up 50% on last week")
+  ax.set_yticks([])
+  for side in ("top", "right", "left"): ax.spines[side].set_visible(False)
+  plt.show()
+prompt: The report says: revenue up 50%, best product lamp, 12 rows left out. Write the text of the mail in at most four sentences, main point first.
+  + Begins with the result :: ^[^.]*(50|half|rose|up|revenue)
+  + Names the best product :: lamp
+  + Mentions the rows left out :: 12|left out|skipped|missing
+  + Asks for or offers something concrete :: attached|reply|question|please|link|let me know
+  = Revenue rose by 50% this week, to $150. Lamps sold best. 12 rows were left out because the price was missing, so the real total is a little higher. The full table is attached. Please send me the missing prices by Thursday.
+match: Which part answers which question?
+  the sentence at the top = what happened?
+  the chart = is this unusual?
+  the table = what exactly?
+  the note about rows left out = can I trust it?
+sort: Does it belong into the automatic report?
+  Yes: Numbers and comparisons ; A warning if data is missing
+  No, a person adds it: Why revenue rose ; What should be done now
+order: Automate step by step.
+  Make the report by hand once
+  Let the program work out the numbers
+  Let it draw the chart
+  Let it build the page or mail
+  Let it run every Monday
+eval:
+  round((90 - 100) / 100 * 100, 1) | 10.0 | -0.1 | 90.0
+  f"{abs(-10.0)}%" | '-10.0%' | '10%' | 10.0
+? Nobody has opened the report for five weeks. What do you do? | Ask the readers what they need, or stop it | Send it twice a week from now on | Add more charts to it | Write the title in capitals | A report nobody reads is work without use.
+? Revenue rose by 50%, from $2 to $3. What is missing in “up 50%”? | The absolute numbers | The name of the week | A second chart | The word “only” | Small bases make large percentages.
+
+= Start programs by the clock | Run jobs without you.
+Your system can start programs: **cron** on a Mac or Linux, the **Task Scheduler** on Windows. A line for cron has five fields: minute, hour, day of the month, month, weekday.
+|Line|Meaning
+|`0 7 * * *`|every day at 7:00
+|`30 6 * * 1`|every Monday at 6:30
+|`*/15 * * * *`|every 15 minutes
+|`0 0 1 * *`|on the first of each month at midnight
+match: What does the line say?
+  0 9 * * 1-5 = at 9:00 from Monday to Friday
+  0 */2 * * * = every two hours
+  15 8 1 1 * = on January 1 at 8:15
+  0 22 * * 0 = on Sunday at 22:00
+py: Write `runs(field, value)` for one field of cron: `*` is always true, `*/15` means every 15th (`value % 15 == 0`), `1-5` a range, `1,15` a list, `7` a number. Then write `due(line, minute, hour, day, month, weekday)`.
+  # Your code
+  ---
+  def runs(field, value):
+      if field == "*":
+          return True
+      if field.startswith("*/"):
+          return value % int(field[2:]) == 0
+      if "," in field:
+          return any(runs(f, value) for f in field.split(","))
+      if "-" in field:
+          low, high = field.split("-")
+          return int(low) <= value <= int(high)
+      return int(field) == value
+
+  def due(line, minute, hour, day, month, weekday):
+      return all(runs(f, v) for f, v in zip(line.split(), (minute, hour, day, month, weekday)))
+  ---
+  runs("*/15", 30) and not runs("*/15", 31) and runs("1,15", 15) and runs("1-5", 5) and not runs("1-5", 6) :: Understands each kind of field
+  due("30 6 * * 1", 30, 6, 12, 5, 1) is True :: Monday at 6:30
+  due("30 6 * * 1", 30, 6, 12, 5, 2) is False :: Not on Tuesday
+sort: What often goes wrong when a job runs alone?
+  Typical: It starts in another folder and does not find its files ; The environment variables are missing ; Nobody sees its error message
+  Not typical: The program forgets how to add
+eval:
+  45 % 15 == 0 | False | 3 | 15
+  all([True, True, False]) | True | [True, True] | 2
+order: Prepare a job for the scheduler.
+  Use complete paths, not relative ones
+  Write a log
+  Run it by hand from another folder
+  Enter it in the scheduler, once an hour at first
+  Look at the log for some days
+? Why `Path(__file__).parent / "data.csv"` rather than `"data.csv"`? | The scheduler starts programs in some other folder | Python reads a file more quickly if the whole path is known | `data.csv` is not allowed as a name | The file is then found on the internet | `__file__` is the path of the program itself.
+? The computer was off at 7:00. What happens to the cron job? | It is left out, so the next run must catch up | It starts at once when the computer is on again | It runs twice on the next day | The computer turns on by itself | Let the job look for everything not yet done, not only for “today”.
+
+= Run twice without harm | Make jobs repeatable.
+Jobs are started twice, stop halfway, or overlap. A good job can be repeated without damage: it checks what is already done.
+py: Write `to_do(files, done_path)` that returns the names from the list `files` that are not in the text file `done_path` (one name for each line). A missing file means that nothing is done. Write `mark_done(name, done_path)` that adds a line.
+  # Your code
+  ---
+  def to_do(files, done_path):
+      try:
+          with open(done_path, encoding="utf-8") as f:
+              done = set(f.read().splitlines())
+      except FileNotFoundError:
+          done = set()
+      return [n for n in files if n not in done]
+
+  def mark_done(name, done_path):
+      with open(done_path, "a", encoding="utf-8") as f:
+          f.write(name + "\n")
+  ---
+  to_do(["a", "b"], "done.txt") == ["a", "b"] :: At first everything is to do
+  (mark_done("a", "done.txt"), to_do(["a", "b", "c"], "done.txt"))[1] == ["b", "c"] :: Done files are left out
+Two runs must not work at the same time. A **lock file** prevents that: opening with mode `"x"` fails if the file already exists.
+py: Write a context manager `lock(path)`. It creates the file and removes it at the end, also after an error. If the file is already there, it raises a `RuntimeError` with the text `already running` and leaves the file alone.
+  import os
+  from contextlib import contextmanager
+  # Your code
+
+  def attempt(path):
+      try:
+          with lock(path):
+              return os.path.exists(path)
+      except RuntimeError as e:
+          return str(e)
+  ---
+  import os
+  from contextlib import contextmanager
+
+  @contextmanager
+  def lock(path):
+      try:
+          open(path, "x").close()
+      except FileExistsError:
+          raise RuntimeError("already running")
+      try:
+          yield
+      finally:
+          os.remove(path)
+
+  def attempt(path):
+      try:
+          with lock(path):
+              return os.path.exists(path)
+      except RuntimeError as e:
+          return str(e)
+  ---
+  attempt("job.lock") is True and not os.path.exists("job.lock") :: Locks and cleans up
+  (open("b.lock", "w").close(), attempt("b.lock"), os.path.exists("b.lock"))[1:] == ("already running", True) :: Respects a running job
+sort: Can the step be repeated without harm?
+  Without harm: Write the report to report.html again ; Set a status to “sent”
+  Only with a check: Send the mail ; Add $5 ; Append a line to a file
+match: Which trick helps?
+  write to a temporary file, then rename it = readers never see half a file
+  a list of finished items = the job goes on where it stopped
+  a lock file = two runs do not get in each other’s way
+  an ID for each payment = nothing is paid twice
+out: Why the detour over a temporary file?
+  import os
+  with open("r.tmp", "w") as f:
+      f.write("new")
+  os.replace("r.tmp", "r.txt")
+  print(open("r.txt").read(), os.path.exists("r.tmp"))
+  ---
+  new True
+  old False
+  r.tmp False
+  why: os.replace puts the finished file in place in one step.
+? The computer crashed and left the lock file behind. What follows? | The job never starts again, until someone or a rule removes it | Nothing, the file disappears by itself after a crash | Nothing, since the system removes such files when it starts up again | The scheduler creates a new lock with another name | Store the time in the file, and treat very old locks as dead.
+? In which order do you mark and send? | Send, then mark, and expect one double mail in rare cases | Mark all of them first, then begin to send | Mark and send at the same moment, which never fails | Mark and send at the same moment, which can never go wrong in any way | Marking first can lose a mail. Decide which mistake is less bad.
+
+= Run other programs | Start commands from Python.
+`subprocess.run` starts another program, waits, and gives you its output and exit code.
+```
+import subprocess
+r = subprocess.run(["git", "status", "--short"], capture_output=True, text=True)
+r.returncode      # 0
+r.stdout          # the text it printed
+```
+> Your browser cannot start other programs, so this lesson works with a stand-in called `run`.
+match: What does each setting do?
+  capture_output=True = keeps the output for you instead of showing it
+  text=True = gives text instead of raw bytes
+  check=True = raises an error if the program fails
+  timeout=30 = gives up after 30 seconds
+spot: Mark the dangerous line.
+  subprocess.run(["convert", photo, "small.jpg"], check=True)
+  * subprocess.run(f"convert {photo} small.jpg", shell=True) :: A file named “a.jpg; rm -rf ~” would run a second command. Pass a list and leave out shell=True.
+  subprocess.run(["git", "pull"], timeout=60)
+py: Write `convert_all(files, run)`. For each file call `run(["convert", file, target])`, where the target is the name with the ending `.png`. `run` returns an object with `returncode`. Return the list of files that failed (a code other than 0).
+  from pathlib import Path
+  # Your code
+
+  class Result:
+      def __init__(self, returncode):
+          self.returncode = returncode
+  ---
+  from pathlib import Path
+
+  def convert_all(files, run):
+      failed = []
+      for f in files:
+          target = str(Path(f).with_suffix(".png"))
+          if run(["convert", f, target]).returncode != 0:
+              failed.append(f)
+      return failed
+
+  class Result:
+      def __init__(self, returncode):
+          self.returncode = returncode
+  ---
+  convert_all(["a.jpg", "bad.jpg"], lambda c: Result(1 if "bad" in c[1] else 0)) == ["bad.jpg"] :: Reports the file that failed
+  (lambda seen: (convert_all(["x y.jpg"], lambda c: (seen.append(c), Result(0))[1]), seen)[1])([]) == [["convert", "x y.jpg", "x y.png"]] :: Passes a list, so that spaces are no problem
+sort: Python itself, or another program?
+  Python itself: Copy a file ; Read a CSV table ; Make a ZIP file
+  Another program: Turn a video into another format with ffmpeg ; Ask git for the last change
+eval:
+  "convert a.jpg b.png".split() | ['convert a.jpg b.png'] | ('convert', 'a.jpg', 'b.png') | 3
+  __import__("shlex").split('open "my file.txt"') | ['open', '"my', 'file.txt"'] | ['open my file.txt'] | 'my file.txt'
+order: Use an outside program safely.
+  Check that it is installed (shutil.which)
+  Pass the command as a list
+  Set a time limit
+  Look at the exit code
+  Show its error message if it failed
+? Why a list instead of one long text? | Each argument stays whole, even with spaces or special signs | The other program runs about twice as fast with a list as with a text | Texts longer than 80 characters are cut off | The output can be sorted only with a list | And nobody can smuggle in a second command.
+? What happens without `check=True` if the program fails? | Nothing, unless you look at `returncode` | Python repeats the program three times | The whole computer is restarted | Your program ends with the same error | Failures then go unnoticed.
+
+= Notice failure | Retry, report and stay calm.
+A job that fails silently is worse than none, since everybody believes it works. Report failures, and also report **nothing happened**.
+py: Write `run_job(steps, report)`. `steps` is a list of `(name, function)`. Run them in order. If a step fails, try it up to 3 times in all. If it fails 3 times, call `report("NAME failed: MESSAGE")`, stop, and return `False`. If all succeed, call `report("ok")` and return `True`.
+  # Your code
+
+  def flaky(times):
+      state = {"n": 0}
+      def f():
+          state["n"] += 1
+          if state["n"] <= times:
+              raise ValueError("busy")
+      return f
+  ---
+  def run_job(steps, report):
+      for name, function in steps:
+          for attempt in range(1, 4):
+              try:
+                  function()
+                  break
+              except Exception as e:
+                  if attempt == 3:
+                      report(f"{name} failed: {e}")
+                      return False
+      report("ok")
+      return True
+
+  def flaky(times):
+      state = {"n": 0}
+      def f():
+          state["n"] += 1
+          if state["n"] <= times:
+              raise ValueError("busy")
+      return f
+  ---
+  (lambda r: (run_job([("load", flaky(2)), ("save", flaky(0))], r.append), r))([]) == (True, ["ok"]) :: Survives two failures
+  (lambda r: (run_job([("load", flaky(3)), ("save", lambda: r.append("never"))], r.append), r))([]) == (False, ["load failed: busy"]) :: Gives up after three and does not go on
+sort: Try again, or give up at once?
+  Try again: The network was gone for a moment ; The server answered “busy”
+  Give up at once: The password is wrong ; The file has the wrong columns
+py: A job reports each success. Write `silent(last_seen, now, limits)`: `last_seen` maps job names to the hour of the last report, `limits` to the hours it may be silent. Return the sorted names of jobs that have been silent for too long, or were never seen.
+  # Your code
+  ---
+  def silent(last_seen, now, limits):
+      return sorted(j for j, hours in limits.items() if j not in last_seen or now - last_seen[j] > hours)
+  ---
+  silent({"backup": 10, "mail": 47}, 48, {"backup": 24, "mail": 2, "sync": 1}) == ["backup", "sync"] :: Finds the late one and the one never seen
+match: What do you write into the alarm?
+  what = the backup failed
+  since when = last success on Monday, 2:00
+  why = the disk is full
+  what to do = delete old logs, then start it by hand
+order: An alarm at night.
+  See whether data is in danger
+  Look at the last lines of the log
+  Remove the cause
+  Run the job by hand
+  Make sure that it is noticed earlier next time
+eval:
+  48 - 10 > 24 | False | 38 | 24
+  [2 ** n for n in range(3)] | [2, 4, 8] | [0, 1, 4] | [1, 2, 3]
+? Why is a message “all is well” useful? | Its absence shows that the job has not run at all | It proves that every number is right | It keeps the mailbox active | It proves that all of the numbers in the report are right | Someone, or a program, must notice the silence.
+? The team gets 60 alarms a day and ignores them. What is the cure? | Report only what someone must act on | Send each alarm to more people | Write the alarms in red | Switch off all of the alarms for good | One real alarm in a crowd of false ones is lost.
+
+= Project: the nightly job | Build a job that can be trusted.
+Files arrive in a folder overnight. Your job checks them, adds them up, writes a report, and moves the files, even if one is broken.
+py: Write `nightly(inbox, done, bad)` for three folders. For each `.csv` file in `inbox`, sorted by name: each line is `product;amount`. If all amounts are numbers, add them to the totals and move the file to `done`. If one is not, nothing of this file counts and it is moved to `bad`. Return `{"files": n, "bad": [names], "totals": {...}}`, where `files` counts the good ones.
+  import shutil
+  from pathlib import Path
+  # Your code
+  ---
+  import shutil
+  from pathlib import Path
+
+  def nightly(inbox, done, bad):
+      result = {"files": 0, "bad": [], "totals": {}}
+      for p in sorted(Path(inbox).glob("*.csv")):
+          try:
+              rows = []
+              for line in p.read_text(encoding="utf-8").splitlines():
+                  product, amount = line.split(";")
+                  rows.append((product, float(amount)))
+          except ValueError:
+              result["bad"].append(p.name)
+              shutil.move(p, Path(bad) / p.name)
+              continue
+          for product, amount in rows:
+              result["totals"][product] = result["totals"].get(product, 0) + amount
+          result["files"] += 1
+          shutil.move(p, Path(done) / p.name)
+      return result
+  ---
+  nightly("in", "done", "bad") == {"files": 2, "bad": ["b.csv"], "totals": {"cup": 15.0, "pen": 2.0}} :: Adds up the good files and names the bad one
+  nightly("in2", "done", "bad") == {"files": 0, "bad": [], "totals": {}} :: An empty folder is no problem
+  ---
+  from pathlib import Path
+  for f in ("in", "in2", "done", "bad"): Path(f).mkdir()
+  Path("in/a.csv").write_text("cup;10\npen;2\n"); Path("in/b.csv").write_text("cup;99\ncup;x\n"); Path("in/c.csv").write_text("cup;5\n"); Path("in/note.txt").write_text("hi")
+order: What does the job do each night?
+  Take the lock
+  Read and check each file
+  Move it to done or bad
+  Write the report
+  Report success and release the lock
+match: What happens in this case?
+  a file with one wrong line = the whole file goes to bad
+  the job is started twice = the second one stops at the lock
+  the power fails in the middle = finished files are already in done
+  no file arrives = the report says 0 files, which is worth a look
+sort: Which test belongs to this job?
+  Needed: A folder with a good, a bad and an empty file ; Running it twice in a row
+  Not needed: A test that Python can add
+spot: Mark the risky ideas.
+  Files are moved only after they have been read completely.
+  * Bad files are deleted, so that they do not disturb. :: Then nobody can find out what was wrong. Keep them.
+  The report names every bad file.
+  * If the report cannot be written, the job goes on without saying so. :: Then everybody believes that all is well.
+eval:
+  "cup;10".split(";")[1] | 'cup' | 10 | ['10']
+  {"cup": 10.0}.get("cup", 0) + 5 | 5 | '10.05' | 105
+? Why does a file count completely or not at all? | Half a file in the totals can never be corrected later | Python cannot stop in the middle of a file | Files that contain a mistake are always worthless from beginning to end | Files with mistakes are always worthless | “All or nothing” keeps the numbers explainable.
+? What have you built in this category? | Jobs that save hours, and that people can rely on | A replacement for every person in the office | A new version of Excel | Programs that never need attention | Next: finding out what the data says.

@@ -132,7 +132,7 @@ eval:
   round(sum([1, 2]) / len([1, 2]), 1) | 1 | 3.0 | 2
   "é" == "é" | False | None | 'é'
 ? Why test exactly 50 and 49, not 60 and 40? | Mistakes such as `>` for `>=` show only at the edge | Small numbers are easier to compare for the computer | 60 and 40 are too far apart to be tested together | pytest runs only tests that contain the limit | 60 and 40 pass with both signs.
-? 100% of the lines are run by tests. Is the program free of bugs? | No, running a line does not mean checking its result | Yes, that is what 100% coverage means | Yes, unless there are fewer than ten tests | No, since coverage counts only the comments | Coverage shows what is surely untested, no more.
+? 100% of the lines are run by tests. Is the program free of bugs? | No, running a line does not mean checking its result | Yes, since every line has then proven that it works as it should | Yes, unless there are fewer than ten tests | No, since coverage counts only the comments | Coverage shows what is surely untested, no more.
 
 = Many cases, one test | Use parameters, exceptions and tolerance.
 pytest can run one test with many values, and it checks expected errors:
@@ -191,7 +191,7 @@ eval:
   1900 % 4 == 0 and 1900 % 100 != 0 or 1900 % 400 == 0 | True | 0 | 1900
   2000 % 400 == 0 | False | 5 | 0
 ? Why not write ten asserts in one test instead of using parameters? | The first failure hides all the others | pytest allows only three asserts for each test | Ten asserts take ten times as long to read | Asserts after the third are skipped | With parameters, each case is reported on its own.
-? What is wrong with `with pytest.raises(Exception):`? | It is satisfied with any error, even a typing mistake | It stops all of the tests that come after it | It works only for errors you wrote yourself | It needs the text of the error as well | Name the exact error you expect.
+? What is wrong with `with pytest.raises(Exception):`? | It is satisfied with any error, even a typing mistake | It stops all of the tests that come after it | It works only for errors you wrote yourself | It stops all of the tests that stand below it in the same file | Name the exact error you expect.
 
 = Prepare and replace | Use fixtures and stand-ins.
 Many tests need the same start: a filled cart, a temporary folder. In pytest a **fixture** prepares it and hands it over by name.
@@ -406,7 +406,7 @@ out: What does this print?
   why: str of a KeyError shows the key with its quotes.
 `raise NewError("...") from e` keeps the old error visible: “The above exception was the direct cause of ...”.
 ? The crash is in line 3 of `average`, which is clearly correct. What does that suggest? | The wrong data came from the caller | Python has shown the wrong line number | The function must be written in another way | The computer has run out of memory | Follow the data upward.
-? The last call in the traceback is inside a library. Is the library broken? | Hardly ever, look at the last line of your own code | Yes, since the error happened there | Yes, install an older version at once | No, because libraries cannot raise errors | You probably handed it something unexpected.
+? The last call in the traceback is inside a library. Is the library broken? | Hardly ever, look at the last line of your own code | Yes, since the error happened there and not in your own program | Yes, install an older version at once | No, because libraries cannot raise errors | You probably handed it something unexpected.
 
 = Use the debugger | Stop the program and look around.
 `breakpoint()` stops the program at this line and lets you look around. Editors such as Visual Studio Code do the same with a click beside the line number.
@@ -469,8 +469,8 @@ order: Use the debugger well.
   Compare each variable with what you expect
   Find the first difference
   Repair it and keep the input as a test
-? A loop runs 10,000 times and fails only at item 7,312. What is practical? | A conditional stop, such as `if i == 7312: breakpoint()` | Pressing `n` until the right round comes | Removing the first 7,000 items from the program | Printing all the variables in every round | Editors offer conditional stops as well.
-? What is the best first question when debugging? | What did I expect, and what happened instead? | Who has written this line, and when? | Which library could be to blame for it? | How can I rewrite this program quickly? | Without an expectation, you cannot find a difference.
+? A loop runs 10,000 times and fails only at item 7,312. What is practical? | A conditional stop, such as `if i == 7312: breakpoint()` | Removing the first 7,000 items from the list for good, to save time | Removing the first 7,000 items from the program | Printing all the variables in every round | Editors offer conditional stops as well.
+? What is the best first question when debugging? | What did I expect, and what happened instead? | How can I write this whole program again in a better way? | Which library could be to blame for it? | How can I rewrite this program quickly? | Without an expectation, you cannot find a difference.
 
 = Narrow it down | Find faults by halving.
 Is the fault in the first or the second half? Check in the middle, throw away the good half, repeat. 1,000 steps need only about 10 checks.
@@ -528,7 +528,7 @@ order: A fault that appears only sometimes.
   Repeat until it fails reliably
   Then narrow it down
 ? Halving needs one thing above all. Which? | A quick and certain test for good or bad | A computer with two processors | A program with an even number of lines | The help of a second person | If the test itself is unsure, you walk in the wrong direction.
-? “Works on my machine.” What do you compare first? | Versions of Python and packages, settings and data | The size of the two screens | The age of the two computers | The number of lines in the program | Virtual environments exist for this reason.
+? “Works on my machine.” What do you compare first? | Versions of Python and packages, settings and data | The age of the two computers and the size of their screens | The age of the two computers | The number of lines in the program | Virtual environments exist for this reason.
 
 = Handle errors like a professional | Decide where to catch and what to say.
 Catch an error only where you can **do** something about it. Let it rise otherwise. At the top of the program, turn it into a clear message.
@@ -594,7 +594,7 @@ order: From the error to the user.
   float raises a ValueError
   The loader raises a DataError with file and line
   The top of the program prints it and ends with code 1
-? Why a `DataError` of your own rather than letting the `ValueError` through? | The caller learns which file and line, not just “could not convert” | A ValueError cannot be caught outside a function | Your own errors do not stop the program | Python shows only the errors you have written yourself | And with `from e`, the original stays visible.
+? Why a `DataError` of your own rather than letting the `ValueError` through? | The caller learns which file and line, not just “could not convert” | A ValueError cannot be caught outside a function | A ValueError cannot be caught by a caller outside of this function | Python shows only the errors you have written yourself | And with `from e`, the original stays visible.
 ? When is “let it crash” the right choice? | When going on would produce wrong results | When users are used to it | When the program is shorter than 100 lines | When the error message looks good | A crash is honest. Quiet nonsense is not.
 
 = Project: rescue a program | Find and fix five faults.
@@ -722,7 +722,7 @@ py: Git shows changes line by line. Write `changes(old, new)` for two lists of l
   changes(["a", "b", "c"], ["a", "x", "c"]) == ["- b", "+ x"] :: Shows what was removed and added
   changes(["a"], ["a"]) == [] :: No change, no lines
 ? Why small commits with one purpose each? | They can be understood, and undone, one by one | Git refuses commits with more than ten files | Small commits take up less space on the disk | The project then looks more active | “What broke it?” is then easy to answer.
-? A password was committed yesterday. Is it enough to delete the line and commit again? | No, it is still in the history, so change the password | Yes, only the newest version can be seen by others | Yes, if the commit message says that it was removed | No, the whole project must be started again | Treat every published password as stolen.
+? A password was committed yesterday. Is it enough to delete the line and commit again? | No, it is still in the history, so change the password | Yes, only the newest version can be seen by others | Yes, if the commit message says that it was removed | Yes, if the commit message says clearly that the password was removed | Treat every published password as stolen.
 
 = Go back without fear | Undo changes in Git.
 Because every commit is kept, nearly everything can be undone. Which command you need depends on **how far** the change has gone.
@@ -776,7 +776,7 @@ order: You committed to `main` but wanted a branch. Nothing was pushed yet.
 eval:
   ["one", "two", "three"][-1 - 1] | 'three' | 'one' | ['two']
   list(reversed(["a", "b"])) | ['a', 'b'] | 'ba' | ('b', 'a')
-? Why use `revert` for commits that others already have? | History stays the same for everyone, and one commit is added | It deletes the commit from all of the other computers | It is the only command that works without the internet | It asks every colleague for permission first | Rewriting shared history causes trouble for the others.
+? Why use `revert` for commits that others already have? | History stays the same for everyone, and one commit is added | It deletes the commit from all of the other computers | It is the only command that works without the internet | It deletes the commit from the computers of all the other people as well | Rewriting shared history causes trouble for the others.
 ? You want to try something wild. What is the least risky way? | Commit, then make a branch for the experiment | Copy the whole folder under a new name every day | Work without Git until it is finished | Delete the old version first, to have more room | If it fails, you simply go back to `main`.
 
 = Branches and working together | Try ideas and share your work.
@@ -873,7 +873,7 @@ order: Set up someone else’s project.
   Run the tests
   Start changing things
 ? What is a lock file good for? | Everyone gets exactly the same versions | It protects the project with a password | It stops others from changing the code | It keeps a file from being opened twice | Tools such as uv, Poetry or pip-tools create it.
-? A package you use releases version 5 with large changes. Your rule says `<5`. What happens? | Nothing, you keep version 4 until you decide | Your program stops working at once | Version 5 is installed, with a warning | The package is removed from your project | You choose the day of the change.
+? A package you use releases version 5 with large changes. Your rule says `<5`. What happens? | Nothing, you keep version 4 until you decide | Version 5 is installed on every computer, together with a warning | Version 5 is installed, with a warning | The package is removed from your project | You choose the day of the change.
 
 = Project: ready to publish | Prepare a repository others can use.
 py: Write `missing_parts(files)`. `files` maps names to contents. Return the list of problems, in this order: `README` if `README.md` is missing or has fewer than 20 words, `license` if there is no `LICENSE`, `tests` if no name contains `test_`, `secrets` if any content contains `password =` or `api_key =` in any capitals.
@@ -916,7 +916,7 @@ sort: What does the license MIT allow?
 eval:
   len("a b  c".split()) | 4 | 6 | 1
   any("test_" in n for n in ["a.py", "tests/test_a.py"]) | False | 'test_' | None
-? A project without a license is on GitHub. May you use the code? | Not without asking, since all rights stay with the author | Yes, everything on GitHub is free for everyone | Yes, if you name the author in your program | Yes, as long as you do not sell it | A license gives permission. Without one there is none.
+? A project without a license is on GitHub. May you use the code? | Not without asking, since all rights stay with the author | Yes, everything on GitHub is free for everyone | Yes, if you name the author in your program | Yes, as long as you name the author at the beginning of your program | A license gives permission. Without one there is none.
 ? What makes strangers trust your project most? | An example that works at the first try | A long list of planned features | A drawing on the first page | Many commits on a single day | Try your own instructions on a fresh computer.
 
 = Code that reads well | Choose names and structure for people.
@@ -976,7 +976,7 @@ order: Clean up an old function.
   Rename the variables
   Turn nested ifs into early returns
   Take out parts with their own purpose
-? When is a comment better than a clearer name? | When it explains why, which the code cannot show | When the name would be longer than one letter | When the code is hard to read and must stay so | When the reader does not know Python | “What” belongs in the code, “why” in the comment.
+? When is a comment better than a clearer name? | When it explains why, which the code cannot show | When the name would be longer than one letter | When the code is hard to read and must stay so | When the code is hard to read and there is no time to change it | “What” belongs in the code, “why” in the comment.
 ? Your team argues about quotes and spaces. What ends the argument? | A formatter that decides for everybody | A vote every Monday | The oldest member of the team | Leaving each file in its author’s style | Then reviews can be about what matters.
 
 = Type hints | Tell tools and readers what goes in and out.
@@ -1116,7 +1116,7 @@ order: Write documentation for a tool.
   Let somebody try it without your help
   Repair the places where they got stuck
 ? What is the advantage of examples that are run as tests? | Nobody forgets to update them, since they fail | They replace all of the other tests of a project | They make the function itself run faster | Users can no longer copy them | Outdated documentation is worse than none.
-? A docstring says “returns the price”. What is missing for a careful reader? | The currency or unit, and what happens for unknown products | The name of the variable inside the function | The number of lines of the function | A sentence about how important prices are | Cents or dollars? None or an error?
+? A docstring says “returns the price”. What is missing for a careful reader? | The currency or unit, and what happens for unknown products | The name of the variable inside the function | A sentence that says how important prices are for every shop | A sentence about how important prices are | Cents or dollars? None or an error?
 
 = Automatic checks | Let tools find mistakes for you.
 Set up tools once, and they check every change:
@@ -1163,7 +1163,7 @@ sort: What can no tool decide?
 eval:
   len("x" * 160) > 88 | False | 160 | 88
   sorted(["line 3: b", "line 1: a"])[0] | 'line 3: b' | 'a' | 1
-? A linter reports 900 warnings in an old project. What is a sensible start? | Fix the dangerous kinds first, and allow no new ones | Switch the linter off again | Fix all 900 on one afternoon | Hide all of them with a comment | Then the number falls with every change.
+? A linter reports 900 warnings in an old project. What is a sensible start? | Fix the dangerous kinds first, and allow no new ones | Hide all 900 of them with a comment and begin again from zero | Fix all 900 on one afternoon | Hide all of them with a comment | Then the number falls with every change.
 ? Why run the checks on a fresh computer and not only on yours? | Yours has things installed that others lack | Yours is too slow for tests | The fresh one finds more spelling mistakes | Tests may not run twice on the same computer | “Works on my machine” is not enough.
 
 = Project: a tested package | Bring it all together.
@@ -1262,4 +1262,4 @@ eval:
   "5000.0000".rstrip("0").rstrip(".") | '5000.' | '5' | 5000
   round(1 * 0.3048 / 0.0254, 4) | 0.3048 | 0.0833 | 12
 ? The round trip m → unit → m is checked for every unit. What does this catch? | A wrong or missing factor in one direction | A factor that is wrong in the same way both ways | A slow program | A missing README | A factor wrong both ways needs a check against a known value, such as 2.54.
-? What have you reached with Stage 2? | You can write programs that others use and change with confidence | You know every module of the standard library | You no longer make mistakes | You need no help from other programmers | Stage 3 puts it to work in the office, in data, on the web and in science.
+? What have you reached with Stage 2? | You can write programs that others use and change with confidence | You know every module of the standard library | You know every module of the standard library and need no more help | You need no help from other programmers | Stage 3 puts it to work in the office, in data, on the web and in science.
