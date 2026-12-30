@@ -1,0 +1,1196 @@
+= Your first database | Create a table and read from it.
+A file is fine for one program and a few hundred rows. A **database** keeps many tables in order, finds rows quickly, and lets several programs work at once. **SQLite** comes with Python and stores everything in one file.
+```
+import sqlite3
+db = sqlite3.connect("shop.db")          # ":memory:" keeps it in memory only
+db.execute("CREATE TABLE product (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price REAL)")
+db.execute("INSERT INTO product (name, price) VALUES (?, ?)", ("cup", 5))
+db.commit()
+for row in db.execute("SELECT name, price FROM product"):
+    print(row)
+```
+play: Add two more products and print them all.
+  import sqlite3
+  db = sqlite3.connect(":memory:")
+  db.execute("CREATE TABLE product (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price REAL)")
+  db.execute("INSERT INTO product (name, price) VALUES (?, ?)", ("cup", 5))
+  for row in db.execute("SELECT id, name, price FROM product"):
+      print(row)
+match: What does each part do?
+  CREATE TABLE = makes an empty table with named columns
+  INSERT INTO = adds a row
+  SELECT = reads rows
+  PRIMARY KEY = the column that identifies each row
+  NOT NULL = refuses a row in which this value is missing
+py: Write `make_db(products)`. Create a database in memory with the table `product` (columns `id`, `name`, `price`), insert all pairs of the list `products`, and return the connection. `executemany` inserts a whole list.
+  import sqlite3
+  # Your code
+  ---
+  import sqlite3
+
+  def make_db(products):
+      db = sqlite3.connect(":memory:")
+      db.execute("CREATE TABLE product (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price REAL)")
+      db.executemany("INSERT INTO product (name, price) VALUES (?, ?)", products)
+      db.commit()
+      return db
+  ---
+  make_db([("cup", 5), ("lamp", 40)]).execute("SELECT name, price FROM product").fetchall() == [("cup", 5.0), ("lamp", 40.0)] :: Both products are stored
+  make_db([("cup", 5), ("lamp", 40)]).execute("SELECT id FROM product").fetchall() == [(1,), (2,)] :: Each row has its own number
+  make_db([]).execute("SELECT * FROM product").fetchall() == [] :: An empty list gives an empty table
+sort: File or database?
+  File: Settings of one program ; A photo ; A table you send by mail once
+  Database: Orders of a shop, changed by ten people ; Two million readings you search every minute
+eval:
+  sqlite3.connect(":memory:").execute("SELECT 2 + 3").fetchone() | 5 | [5] | '2 + 3'
+  sqlite3.connect(":memory:").execute("SELECT upper('ana')").fetchone()[0] | 'ana' | ('ANA',) | 'Ana'
+? What does `fetchone()` return if no row fits? | `None` | An empty string | An error message from SQLite | A row in which every value is zero | Check for None before you use the row.
+? You insert a row, the program ends, and the row is gone. Why? | `commit()` was missing | SQLite keeps rows for a single day only | A second program has removed the row again | The table had no primary key for the row | Without commit, changes are thrown away.
+
+= Ask questions in SQL | Filter, sort and limit.
+SQL describes **what** you want, not how to find it:
+```
+SELECT name, price
+FROM product
+WHERE price < 50 AND name LIKE 'c%'
+ORDER BY price DESC
+LIMIT 3
+```
+match: What does each part decide?
+  WHERE = which rows
+  ORDER BY = in which order
+  LIMIT = how many at most
+  SELECT = which columns
+  DISTINCT = every value only once
+play: Change the question. Find books after 2000, the oldest book, books with “the” in the title.
+  import sqlite3
+  db = sqlite3.connect("books.db")
+  sql = """
+  SELECT title, year FROM book
+  WHERE year < 1950
+  ORDER BY year
+  """
+  for row in db.execute(sql):
+      print(*row, sep=" | ")
+  ---
+  import os, sqlite3
+  if os.path.exists("books.db"): os.remove("books.db")
+  d = sqlite3.connect("books.db"); d.execute("CREATE TABLE book (id INTEGER PRIMARY KEY, title TEXT, year INT, pages INT)")
+  d.executemany("INSERT INTO book (title, year, pages) VALUES (?,?,?)", [("The Green Lamp", 1923, 210), ("Rivers", 1948, 95), ("A Second Map", 1987, 340), ("Under the Bridge", 2004, 188), ("Salt", 2016, 402), ("The Last Orchard", 2021, 260)]); d.commit(); d.close()
+py: Write `find(db, word, most_pages)` that returns a list of titles that contain `word` and have at most `most_pages` pages, in alphabetical order. For the pattern pass `f"%{word}%"` as a value for `LIKE ?`.
+  # Your code
+  ---
+  def find(db, word, most_pages):
+      rows = db.execute("SELECT title FROM book WHERE title LIKE ? AND pages <= ? ORDER BY title", (f"%{word}%", most_pages))
+      return [title for title, in rows]
+  ---
+  find(DB, "the", 300) == ["The Green Lamp", "Under the Bridge"] :: Finds both, whatever the case of the letters
+  find(DB, "salt", 100) == [] :: Too long a book is left out
+  ---
+  import sqlite3
+  DB = sqlite3.connect(":memory:"); DB.execute("CREATE TABLE book (id INTEGER PRIMARY KEY, title TEXT, year INT, pages INT)")
+  DB.executemany("INSERT INTO book (title, year, pages) VALUES (?,?,?)", [("Under the Bridge", 2004, 188), ("The Green Lamp", 1923, 210), ("Salt", 2016, 402), ("The Long Way", 1999, 900)])
+eval:
+  sqlite3.connect(":memory:").execute("SELECT 'cat' LIKE 'c%'").fetchone()[0] | 0 | 'cat' | 'c%'
+  sqlite3.connect(":memory:").execute("SELECT NULL = NULL").fetchone()[0] | 1 | 0 | True
+  sqlite3.connect(":memory:").execute("SELECT 7 BETWEEN 5 AND 7").fetchone()[0] | 0 | 7 | None
+> `NULL` means “unknown”. Two unknown things are not equal, so `= NULL` is never true. Write `IS NULL`.
+order: Write the parts of a query in the order SQL wants them.
+  SELECT title
+  FROM book
+  WHERE year > 2000
+  ORDER BY year
+  LIMIT 5
+sort: Where is the work better done?
+  In SQL: Choosing 20 of a million rows ; Sorting by date
+  In Python: Turning rows into a chart ; Sending a mail for each row
+? Why not read all rows and filter them in Python? | The database would send a million rows, of which you need twenty | Python cannot compare the texts that come from a database at all | A list in Python can hold only a few thousand rows from a table | SQL would refuse to send more than one table in a single day | Let the database do what it is made for.
+? Which rows does `WHERE pages <> 100` leave out, besides those with 100? | Rows in which `pages` is NULL | Rows in which `pages` is negative | Rows in which `pages` is larger than 1000 | None, all the others are always returned | A comparison with NULL gives neither true nor false.
+
+= Change data safely | Insert, update and delete without accidents.
+```
+db.execute("UPDATE product SET price = ? WHERE id = ?", (6, 1))
+db.execute("DELETE FROM product WHERE id = ?", (3,))
+```
+Without `WHERE`, these change **every** row.
+> Never build SQL by gluing values into the text. Always write `?` and pass the values separately. Then a value can never become a command.
+spot: Which lines are dangerous?
+  db.execute("SELECT * FROM user WHERE name = ?", (name,))
+  * db.execute(f"SELECT * FROM user WHERE name = '{name}'") :: A name such as `' OR 1=1 --` changes the meaning of the command.
+  * db.execute("DELETE FROM user") :: There is no WHERE: all users are gone.
+  db.execute("UPDATE user SET city = ? WHERE id = ?", (city, uid))
+A **transaction** is a group of changes that happen together or not at all. With `with db:`, Python commits at the end, and undoes everything if an error occurs.
+py: Write `transfer(db, sender, receiver, amount)`. Take the amount from one account and add it to the other, in **one** transaction. The table `account` has `name` and `balance`, and the database refuses a balance below 0 with an `sqlite3.IntegrityError`. Return `True` if it worked and `False` if the balance was too low.
+  import sqlite3
+  # Your code
+  ---
+  import sqlite3
+
+  def transfer(db, sender, receiver, amount):
+      try:
+          with db:
+              db.execute("UPDATE account SET balance = balance + ? WHERE name = ?", (amount, receiver))
+              db.execute("UPDATE account SET balance = balance - ? WHERE name = ?", (amount, sender))
+          return True
+      except sqlite3.IntegrityError:
+          return False
+  ---
+  (transfer(new(), "ana", "bo", 30)) is True :: A normal transfer works
+  (lambda d: (transfer(d, "ana", "bo", 30), d.execute("SELECT balance FROM account ORDER BY name").fetchall())[1])(new()) == [(70,), (50,)] :: Both balances change
+  (lambda d: (transfer(d, "ana", "bo", 500), d.execute("SELECT balance FROM account ORDER BY name").fetchall()))(new()) == (False, [(100,), (20,)]) :: If it fails, nothing has changed at all
+  ---
+  import sqlite3
+  def new():
+      d = sqlite3.connect(":memory:"); d.execute("CREATE TABLE account (name TEXT PRIMARY KEY, balance INT CHECK (balance >= 0))")
+      d.executemany("INSERT INTO account VALUES (?,?)", [("ana", 100), ("bo", 20)]); d.commit(); return d
+match: What does the database protect you from?
+  UNIQUE = two users with the same mail address
+  CHECK (price > 0) = a negative price
+  NOT NULL = an order without a customer number
+  REFERENCES customer(id) = an order for a customer who does not exist
+  a transaction = money that was taken but never arrived
+order: Change many rows safely.
+  Make a copy of the database
+  Run a SELECT with the same WHERE and look at the rows
+  Start a transaction and run the UPDATE
+  Check how many rows were changed
+  Commit only if the number is right
+eval:
+  sqlite3.connect(":memory:").execute("SELECT ?", ("x' OR 1=1 --",)).fetchone()[0] | 1 | None | 'x'
+  "SELECT * FROM t WHERE n = '" + "a' OR '1'='1" + "'" | "SELECT * FROM t WHERE n = 'a'" | "SELECT * FROM t WHERE n = '1'" | "SELECT * FROM t WHERE n = ''"
+sort: Together in one transaction, or separately?
+  Together: Save an order and its five items ; Take from one account and add to another
+  Separately: Import a million rows, 1,000 at a time ; Two customers who change their address
+? Why is `cursor.rowcount` useful after an UPDATE? | It tells how many rows were changed | It counts all of the rows in the table | It gives the number of the last row that was read | It shows how many columns were given new values | 0 may mean that the id does not exist.
+? “We check in Python that the mail is new, so UNIQUE is not needed.” What is wrong? | Two requests can check at the same moment, and both find it free | Python cannot compare two mail addresses with one another | UNIQUE is needed to make a column readable by other programs | Nothing is wrong, since one check is always enough for this case | The rule in the database holds for everybody, always.
+
+= Join and count in SQL | Combine tables and summarize.
+A good database says each thing **once**. The customer’s address stands in the table `customer`, and an order only holds the customer’s number.
+```
+SELECT customer.name, COUNT(*) AS orders, SUM(o.amount) AS total
+FROM orders AS o
+JOIN customer ON customer.id = o.customer_id
+GROUP BY customer.id
+HAVING total > 100
+ORDER BY total DESC
+```
+match: What does each part do?
+  JOIN ... ON = connects rows of two tables that belong together
+  LEFT JOIN = also keeps rows without a partner
+  GROUP BY = one result row for each group
+  HAVING = filters groups, after counting
+  WHERE = filters rows, before counting
+play: Which customers have never ordered? Change the query: use `LEFT JOIN` and `WHERE o.id IS NULL`.
+  import sqlite3
+  db = sqlite3.connect("shop.db")
+  sql = """
+  SELECT c.name, COUNT(o.id), SUM(o.amount)
+  FROM customer AS c JOIN orders AS o ON o.customer_id = c.id
+  GROUP BY c.id
+  """
+  for row in db.execute(sql): print(row)
+  ---
+  import os, sqlite3
+  if os.path.exists("shop.db"): os.remove("shop.db")
+  d = sqlite3.connect("shop.db"); d.execute("CREATE TABLE customer (id INTEGER PRIMARY KEY, name TEXT)"); d.execute("CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INT, amount INT)")
+  d.executemany("INSERT INTO customer VALUES (?,?)", [(1, "Ana"), (2, "Bo"), (3, "Cem")]); d.executemany("INSERT INTO orders (customer_id, amount) VALUES (?,?)", [(1, 50), (1, 80), (3, 20)]); d.commit(); d.close()
+py: Write `totals(db)` that returns a list of tuples (name, number of orders, sum) for **every** customer, largest sum first, then by name. Customers without orders get 0 and 0. `COALESCE(x, 0)` turns NULL into 0.
+  # Your code
+  ---
+  def totals(db):
+      return db.execute("""
+          SELECT c.name, COUNT(o.id), COALESCE(SUM(o.amount), 0) AS total
+          FROM customer AS c LEFT JOIN orders AS o ON o.customer_id = c.id
+          GROUP BY c.id ORDER BY total DESC, c.name""").fetchall()
+  ---
+  totals(DB) == [("Ana", 2, 130), ("Cem", 1, 20), ("Bo", 0, 0)] :: Every customer appears with the right numbers
+  ---
+  import sqlite3
+  DB = sqlite3.connect(":memory:"); DB.execute("CREATE TABLE customer (id INTEGER PRIMARY KEY, name TEXT)"); DB.execute("CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INT, amount INT)")
+  DB.executemany("INSERT INTO customer VALUES (?,?)", [(1, "Ana"), (2, "Bo"), (3, "Cem")]); DB.executemany("INSERT INTO orders (customer_id, amount) VALUES (?,?)", [(1, 50), (1, 80), (3, 20)])
+An **index** works like the index of a book: finding rows is much faster, while writing becomes a little slower.
+```
+CREATE INDEX order_customer ON orders (customer_id)
+```
+sort: Is an index worth it?
+  Yes: A column in WHERE for millions of rows ; A column used in joins
+  No: A table with 50 rows ; A column nobody ever searches
+order: Design tables for a school.
+  List the things: pupils, teachers, classes
+  Give each thing a table with an id
+  Put each fact in the table it belongs to
+  Connect them by ids
+  Add a table for “pupil is in class”, since both can have many
+eval:
+  pd.read_sql("SELECT 1 AS a, 2 AS b", sqlite3.connect(":memory:")).columns.tolist() | [1, 2] | ['1', '2'] | ('a', 'b')
+  sqlite3.connect(":memory:").execute("SELECT COALESCE(NULL, 0)").fetchone()[0] | None | 1 | 'NULL'
+> `pd.read_sql(query, db)` gives you the result as a DataFrame. Let SQL choose and join, and pandas analyze and draw.
+? The customer’s address stands in each of her 40 orders. What is the problem? | When she moves, 40 rows must change, and some may be forgotten | A database refuses to store the same text more than ten times | Orders with an address can no longer be sorted by their date | No problem at all, because the orders can be read without a join | An address on the **invoice**, though, should stay as it was then.
+? Which query finds cities with more than ten customers? | `GROUP BY city HAVING COUNT(*) > 10` | `WHERE COUNT(*) > 10 GROUP BY city` | `ORDER BY city LIMIT 10, COUNT(*)` | `SELECT city WHERE customers > 10 AND city` | WHERE cannot count, since it runs before the grouping.
+
+= Project: a small library | Build a complete storage layer.
+Keep all SQL in **one** class. The rest of the program calls methods and never sees a query.
+py: Write the class `Library`. `Library(path)` opens the database and creates the tables if needed (`CREATE TABLE IF NOT EXISTS`). `add(title)` stores a book and returns its id (`cursor.lastrowid`). `lend(book_id, person)` returns `True`, or `False` if the book is unknown or already lent. `give_back(book_id)` ends the loan. `lent()` returns a list of (title, person), sorted by title.
+  import sqlite3
+  # Your code
+  ---
+  import sqlite3
+
+  class Library:
+      def __init__(self, path):
+          self.db = sqlite3.connect(path)
+          self.db.execute("CREATE TABLE IF NOT EXISTS book (id INTEGER PRIMARY KEY, title TEXT NOT NULL, person TEXT)")
+
+      def add(self, title):
+          with self.db:
+              return self.db.execute("INSERT INTO book (title) VALUES (?)", (title,)).lastrowid
+
+      def lend(self, book_id, person):
+          with self.db:
+              c = self.db.execute("UPDATE book SET person = ? WHERE id = ? AND person IS NULL", (person, book_id))
+          return c.rowcount == 1
+
+      def give_back(self, book_id):
+          with self.db:
+              self.db.execute("UPDATE book SET person = NULL WHERE id = ?", (book_id,))
+
+      def lent(self):
+          return self.db.execute("SELECT title, person FROM book WHERE person IS NOT NULL ORDER BY title").fetchall()
+  ---
+  (lambda l: (l.add("Salt"), l.add("Rivers")))(Library(":memory:")) == (1, 2) :: add returns the new id
+  (lambda l: (l.add("Salt"), l.lend(1, "Ana"), l.lend(1, "Bo"), l.lend(9, "Bo"), l.lent()))(Library(":memory:"))[1:] == (True, False, False, [("Salt", "Ana")]) :: A book can be lent only once
+  (lambda l: (l.add("Salt"), l.lend(1, "Ana"), l.give_back(1), l.lend(1, "Bo"), l.lent()))(Library(":memory:"))[3:] == (True, [("Salt", "Bo")]) :: After it comes back, the next person can have it
+  (Library("lib.db").add("Salt"), Library("lib.db").lend(1, "Ana"), Library("lib.db").lent())[2] == [("Salt", "Ana")] :: The data is still there when the file is opened again
+  ---
+  import os
+  if os.path.exists("lib.db"): os.remove("lib.db")
+match: Why was it built this way?
+  UPDATE ... WHERE person IS NULL = checking and lending happen in one step
+  rowcount == 1 = shows whether the book was free
+  IF NOT EXISTS = the program can start again with the same file
+  ":memory:" in the tests = fast, and every test begins empty
+sort: Does it belong in the class Library?
+  Yes: The query for lent books ; Creating the tables
+  No: Printing a list for the screen ; Asking the user for a title
+order: Add a due date later, without losing data.
+  Make a copy of the file
+  Add the column with ALTER TABLE
+  Give old loans a sensible value
+  Change the methods and their tests
+  Release the new version
+eval:
+  sqlite3.connect(":memory:").execute("SELECT date('2027-03-01', '+14 days')").fetchone()[0] | '2027-03-14' | 14 | '2027-04-01'
+  sqlite3.connect(":memory:").execute("SELECT julianday('2027-03-15') - julianday('2027-03-01')").fetchone()[0] | 14 | '14 days' | 15.0
+? Now you also want to know who had the book **before**. What must change? | A table `loan` with one row for each loan, instead of one column | A longer text in the column `person` with all names, comma by comma | A new column for each person who has ever borrowed the book so far | Nothing at all, because SQLite keeps every old value of a row anyway | A loan is a thing of its own, so it gets its own table.
+? When do you move from SQLite to a server such as PostgreSQL? | When several computers must write at the same time | As soon as a table has more than 100 rows in it | When the program is written by two people together | Always, since SQLite was made for practice only | SQLite carries far more than most people think.
+? The program and its tests both use `lib.db`. What will go wrong? | The tests change the real data | The tests can no longer find their tables | SQLite will delete the oldest of the rows | Nothing, as tests only ever read the data | Tests get a database of their own, best in memory.
+
+= How the web talks | Understand requests and responses.
+A program asks a server with a **request** and gets a **response**. Both are text, sent by the rules of HTTP.
+```
+GET /weather?city=Lima&days=2 HTTP/1.1        ← method, path, query
+Host: api.example.com                          ← headers
+Accept: application/json
+
+HTTP/1.1 200 OK                                ← status
+Content-Type: application/json
+
+{"city": "Lima", "days": [19, 21]}             ← body
+```
+match: Which method is meant for what?
+  GET = read something, without changing it
+  POST = create something new
+  PUT = replace something completely
+  PATCH = change a part of something
+  DELETE = remove something
+sort: Who has to act on this status?
+  All is well: 200 OK ; 201 Created
+  You sent something wrong: 400 Bad Request ; 401 Unauthorized ; 404 Not Found
+  The server has a problem: 500 Internal Server Error ; 503 Service Unavailable
+eval:
+  urllib.parse.urlencode({"city": "São Paulo", "days": 2}) | 'city=São Paulo&days=2' | '?city:Sao+Paulo;days:2' | 'São+Paulo&2'
+  urllib.parse.quote("a/b c", safe="") | 'a/b c' | 'a_b_c' | 'a/b%20c'
+  urllib.parse.parse_qs("tag=a&tag=b") | {'tag': 'b'} | {'tag': 'a'} | ['a', 'b']
+  urllib.parse.urlsplit("https://api.example.com/v1/users?page=2").path | 'users' | 'api.example.com' | '/v1/users?page=2'
+py: Write `make_url(base, path, **query)` that joins the base address and the path with exactly one `/` and adds the query, properly encoded. Leave out entries whose value is `None`. Without a query there is no `?`.
+  from urllib.parse import urlencode
+  # Your code
+  ---
+  from urllib.parse import urlencode
+
+  def make_url(base, path, **query):
+      url = base.rstrip("/") + "/" + path.lstrip("/")
+      text = urlencode({k: v for k, v in query.items() if v is not None})
+      return f"{url}?{text}" if text else url
+  ---
+  make_url("https://x.org/", "/users") == "https://x.org/users" :: Exactly one slash
+  make_url("https://x.org", "find", q="tea & milk", page=2) == "https://x.org/find?q=tea+%26+milk&page=2" :: Special characters are encoded
+  make_url("https://x.org", "find", q="a", page=None) == "https://x.org/find?q=a" :: None is left out
+order: What happens when you open an address?
+  The name of the server is looked up
+  A secure connection is made
+  Your program sends the request
+  The server works out an answer
+  Your program reads status, headers and body
+? Why should GET never delete anything? | Browsers and search engines call such addresses again and again | GET requests are too short to hold the number of a row | A server cannot see which address a GET request was for | Deleting works only while the user is looking at the page | A robot following a link “delete” would empty the shop.
+? Why must `&` in a value be encoded? | It would otherwise begin the next entry of the query | A server takes `&` for the end of the whole request | Addresses may contain only letters and whole numbers | It would be shown as a different sign on the page | `urlencode` does this for you.
+? What does https add to http? | Nobody on the way can read or change the content | The server answers in half of the usual time | It proves that everything on the page is true | The address no longer has to be looked up first | It does not make the site itself honest.
+
+= Read JSON answers | Get what you need out of nested data.
+Most services answer in **JSON**. After `json.loads` you have dictionaries and lists, often one inside the other.
+play: Find the path to the name of the second city.
+  import json
+  text = '{"count": 2, "results": [{"city": {"name": "Lima", "geo": [-12, -77]}}, {"city": {"name": "Cusco", "geo": [-13.5, -72]}}]}'
+  data = json.loads(text)
+  print(data["results"][0]["city"]["geo"][1])
+eval:
+  json.loads('{"a": [1, null, true]}') | {'a': [1, 'null', 'true']} | '{"a": [1, null, true]}' | [1, None, True]
+  json.dumps({"ok": True, "x": None}) | "{'ok': True, 'x': None}" | '{"ok": True, "x": None}' | '{"ok": 1, "x": ""}'
+  json.loads('[{"id": 7}]')[0]["id"] | '7' | [7] | {'id': 7}
+py: Write `dig(data, path, default=None)`. `path` is a text such as `results.0.city.name`. Go step by step through dictionaries and lists. Return `default` if a step does not exist.
+  # Your code
+  ---
+  def dig(data, path, default=None):
+      for step in path.split("."):
+          try:
+              data = data[int(step)] if isinstance(data, list) else data[step]
+          except (KeyError, IndexError, ValueError, TypeError):
+              return default
+      return data
+  ---
+  dig({"results": [{"city": {"name": "Lima"}}]}, "results.0.city.name") == "Lima" :: Finds a deep value
+  dig({"a": 1}, "a.b.c", "?") == "?" :: Returns the default if a step is missing
+  dig({"a": [1, 2]}, "a.9") is None :: A position that does not exist gives None
+  dig({"a": {"b": 0}}, "a.b", 5) == 0 :: A 0 that is there is not replaced
+py: Write `flat(users)`. Turn each user, such as `{"id": 1, "name": {"first": "Ana", "last": "Ruiz"}, "address": {"city": "Lima"}}`, into `{"id": 1, "name": "Ana Ruiz", "city": "Lima"}`. `address` may be missing or `None`; then `city` is `None`.
+  # Your code
+  ---
+  def flat(users):
+      return [{"id": u["id"], "name": f"{u['name']['first']} {u['name']['last']}", "city": (u.get("address") or {}).get("city")} for u in users]
+  ---
+  flat([{"id": 1, "name": {"first": "Ana", "last": "Ruiz"}, "address": {"city": "Lima"}}]) == [{"id": 1, "name": "Ana Ruiz", "city": "Lima"}] :: Makes one flat row
+  flat([{"id": 2, "name": {"first": "Bo", "last": "Li"}}, {"id": 3, "name": {"first": "C", "last": "D"}, "address": None}])[0]["city"] is None :: A missing address is no problem
+  flat([{"id": 3, "name": {"first": "C", "last": "D"}, "address": None}])[0]["city"] is None :: null is no problem either
+match: What is it in Python after json.loads?
+  an object in curly brackets = a dictionary
+  an array in square brackets = a list
+  null = None
+  a date such as "2027-03-14" = still a text
+sort: Can JSON store it directly?
+  Yes: A list of numbers ; A text ; True and None
+  No, convert first: A date ; A set ; An object of your own class
+order: Get to know an unknown answer.
+  Print the first part of the text
+  Look at the outermost form: object or list?
+  List the keys
+  Look at a single entry
+  Write the code for all entries
+? `data["user"]["mail"]` stops with `TypeError: 'NoneType' ...`. What has happened? | `user` is there, but its value is null | The key `user` does not exist in the answer | The mail address is written in the wrong form | The text was not valid JSON in the first place | A missing key would give a KeyError.
+? A service returns the price as `"12.50"`, with quotation marks. Why might that be on purpose? | So that no program rounds the amount on the way | Because JSON has no way to write decimal numbers | To make sure that nobody can calculate with it | Since texts can be sent faster than numbers can | Read it with `Decimal("12.50")`.
+
+= Ask a web service | Send requests from Python.
+The usual tool is **requests** (`python -m pip install requests`):
+```
+import requests
+r = requests.get("https://api.example.com/weather", params={"city": "Lima"}, timeout=10)
+r.raise_for_status()          # an exception for 4xx and 5xx
+data = r.json()
+```
+This page has no access to other sites. The practice module `api` behaves like `requests`, with a small weather service behind it.
+play: Ask for Lima, then for a city that does not exist, then leave out the city.
+  import api
+  r = api.get("/weather", params={"city": "Lima"})
+  print(r.status_code)
+  print(r.json())
+  ---
+  open("api.py", "w").write('''import json
+  class HTTPError(Exception): pass
+  class Timeout(Exception): pass
+  class Response:
+      def __init__(self, code, data): self.status_code, self.text, self.headers = code, json.dumps(data), {"Content-Type": "application/json"}
+      ok = property(lambda s: s.status_code < 400)
+      def json(self): return json.loads(self.text)
+      def raise_for_status(self):
+          if not self.ok: raise HTTPError(f"{self.status_code}: {self.json().get('error')}")
+  T = {"Lima": 19, "Quito": 14, "Cusco": 11}
+  def get(path, params=None, headers=None, timeout=None):
+      city = (params or {}).get("city")
+      if path != "/weather": return Response(404, {"error": "no such address"})
+      if not city: return Response(400, {"error": "city is missing"})
+      if city == "Slow": raise Timeout("no answer")
+      return Response(200, {"city": city, "temp": T[city]}) if city in T else Response(404, {"error": "unknown city"})
+  ''')
+py: Write `temperature(city)` that asks `api.get("/weather", params=..., timeout=10)` and returns the temperature. For status 404 return `None`. For other errors let `raise_for_status()` raise the exception.
+  import api
+  # Your code
+  ---
+  import api
+
+  def temperature(city):
+      r = api.get("/weather", params={"city": city}, timeout=10)
+      if r.status_code == 404:
+          return None
+      r.raise_for_status()
+      return r.json()["temp"]
+  ---
+  temperature("Lima") == 19 :: Reads the temperature
+  temperature("Atlantis") is None :: An unknown city gives None
+  raises(lambda: temperature(""), "400") :: Other errors are not hidden
+  CALLS[0][2] == 10 :: A time limit is set
+  ---
+  import sys, types
+  CALLS = []
+  class HTTPError(Exception): pass
+  class Response:
+      def __init__(self, code, data): self.status_code, self.data = code, data
+      def json(self): return self.data
+      def raise_for_status(self):
+          if self.status_code >= 400: raise HTTPError(str(self.status_code))
+  def get(path, params=None, headers=None, timeout=None):
+      CALLS.append((path, params, timeout)); c = (params or {}).get("city"); t = {"Lima": 19, "Quito": 14}
+      return Response(400, {}) if not c else Response(200, {"city": c, "temp": t[c]}) if c in t else Response(404, {})
+  def raises(f, text):
+      try: f()
+      except HTTPError as e: return text in str(e)
+      return False
+  m = types.ModuleType("api"); m.get, m.HTTPError = get, HTTPError; sys.modules["api"] = m
+match: What is each argument for?
+  params = the part after the question mark
+  json = data in the body, sent as JSON
+  headers = extra information, such as the key
+  timeout = the longest time to wait
+spot: Mark the weak lines.
+  import requests
+  * r = requests.get("https://api.example.com/users") :: Without a timeout, the program may wait forever.
+  * data = r.json()["users"] :: The status was not checked. An error page has no “users”.
+  * key = "sk-81hf02hfa" :: A key does not belong in the code. Read it from the environment.
+  names = [u["name"] for u in data]
+order: Use a new web service.
+  Read its documentation and rules
+  Get a key and keep it out of the code
+  Try one request and look at the answer
+  Handle errors
+  Store answers you will need again
+sort: Try again, or stop?
+  Try again later: 503 Service Unavailable ; Timeout ; 429 Too Many Requests
+  Stop and correct: 400 Bad Request ; 401 Unauthorized ; 404 Not Found
+eval:
+  200 <= 204 < 300 | False | 204 | None
+  404 // 100 | 4.04 | 44 | 40
+? `r.json()` stops with an error although the status is 200. What do you look at first? | The first characters of `r.text` | The speed of your own internet connection | The version of Python on the server side | The number of requests sent during this day | Perhaps a web page came back and not JSON.
+? May you read data out of any web page with a program? | First look at the terms, the robots.txt and whether a service exists | Yes, everything that a browser can show is free for all to copy | No, programs are never allowed to open a page of someone else | Yes, as long as the program runs only during the night | And ask slowly, so that you do not burden the site.
+
+= Pages, limits and patience | Get everything without being blocked.
+Long lists come in **pages**. Services also limit how many requests you may send per minute.
+py: Write `all_items(fetch)`. `fetch(page)` returns a dictionary with `items` (a list) and `next` (the next page number, or `None`). Start with page 1 and return a **generator** that gives all items one after the other. Fetch a page only when it is needed.
+  # Your code
+  ---
+  def all_items(fetch):
+      page = 1
+      while page is not None:
+          data = fetch(page)
+          yield from data["items"]
+          page = data["next"]
+  ---
+  list(all_items(fetch)) == [1, 2, 3, 4, 5] :: Gives all items of all pages
+  (SEEN.clear(), next(iter(all_items(fetch))), list(SEEN))[1:] == (1, [1]) :: For the first item, only page 1 is fetched
+  ---
+  SEEN = []
+  def fetch(page):
+      SEEN.append(page); return {1: {"items": [1, 2], "next": 2}, 2: {"items": [3, 4], "next": 3}, 3: {"items": [5], "next": None}}[page]
+Some errors pass by themselves. Then you try again, but wait **longer** each time: 1, 2, 4, 8 seconds.
+py: Write `patient(call, sleep, tries=4)`. Call `call()`, which returns a tuple (status, data). For 200 return the data. For 429 or 503, call `sleep(seconds)` with 1, 2, 4, ... and try again. After `tries` attempts, or with any other status at once, raise a `RuntimeError` with the status in its text. After the last attempt, do not sleep.
+  # Your code
+  ---
+  def patient(call, sleep, tries=4):
+      for i in range(tries):
+          status, data = call()
+          if status == 200:
+              return data
+          if status not in (429, 503) or i == tries - 1:
+              raise RuntimeError(f"failed with status {status}")
+          sleep(2 ** i)
+  ---
+  run([(503, None), (429, None), (200, "ok")]) == ("ok", [1, 2]) :: Waits 1 and 2 seconds, then succeeds
+  run([(404, None), (200, "ok")])[1] == [] and "404" in run([(404, None), (200, "ok")])[0] :: 404 is not tried again
+  run([(503, None)] * 9)[1] == [1, 2, 4] and "503" in run([(503, None)] * 9)[0] :: Gives up after four attempts
+  ---
+  def run(answers):
+      a, slept = iter(answers), []
+      try: return patient(lambda: next(a), slept.append), slept
+      except RuntimeError as e: return str(e), slept
+match: What does the service want to tell you?
+  429 = you are asking too often
+  Retry-After: 30 = come back in 30 seconds
+  "next": null = this was the last page
+  X-RateLimit-Remaining: 3 = three more requests are allowed
+eval:
+  [2 ** i for i in range(5)] | [1, 2, 3, 4, 5] | [2, 4, 8, 16, 32] | [0, 1, 4, 9, 16]
+  sum(2 ** i for i in range(4)) | 16 | 8 | 10
+  math.ceil(1050 / 100) | 10 | 10.5 | 1050
+order: Fetch 10,000 entries politely.
+  Look for a complete download first
+  Ask for the largest page size allowed
+  Wait a little between requests
+  Save each page at once
+  After an interruption, go on with the next page
+sort: Is it safe to send this request twice?
+  Safe: GET /orders/7 ; DELETE /orders/7 ; PUT /orders/7 with all values
+  Not safe: POST /payments ; POST /orders
+? Why wait longer after each failure? | So that a service in trouble is not kept down by everyone asking | Because a server counts only the requests with a longer pause | So that the program can calculate other things during the pause | Since Python needs more time for the second request | Many programs asking at once make it worse.
+? A payment request ends in a timeout. What do you do? | Ask the service whether the payment exists, before sending it again | Send it again at once, since no answer means that nothing happened | Tell the customer that the payment has failed, and start all over | Wait for a minute and then send the same payment two more times | The payment may have worked, only the answer was lost.
+
+= Project: from a service into a database | Collect data regularly.
+A program fetches exchange rates once a day and stores them. If it runs twice on one day, nothing may appear twice.
+```
+INSERT INTO rate (day, code, value) VALUES (?, ?, ?)
+ON CONFLICT (day, code) DO UPDATE SET value = excluded.value
+```
+This is called an **upsert**: insert, or update if the row exists.
+py: Write `store(db, answer)`. `answer` looks like `{"day": "2027-03-14", "rates": {"EUR": 0.9, "PEN": 3.7}}`. Create the table `rate` with the columns `day`, `code`, `value` if needed, with `PRIMARY KEY (day, code)`. Store all rates by upsert, in one transaction. Return the number of rates.
+  import sqlite3
+  # Your code
+  ---
+  import sqlite3
+
+  def store(db, answer):
+      rows = [(answer["day"], code, value) for code, value in answer["rates"].items()]
+      with db:
+          db.execute("CREATE TABLE IF NOT EXISTS rate (day TEXT, code TEXT, value REAL, PRIMARY KEY (day, code))")
+          db.executemany("""INSERT INTO rate (day, code, value) VALUES (?, ?, ?)
+                            ON CONFLICT (day, code) DO UPDATE SET value = excluded.value""", rows)
+      return len(rows)
+  ---
+  store(DB, {"day": "2027-03-14", "rates": {"EUR": 0.9, "PEN": 3.7}}) == 2 :: Returns the number of rates
+  (store(DB, {"day": "2027-03-14", "rates": {"EUR": 0.95, "PEN": 3.7}}), DB.execute("SELECT code, value FROM rate ORDER BY code").fetchall())[1] == [("EUR", 0.95), ("PEN", 3.7)] :: A second run updates and does not double
+  ---
+  import sqlite3
+  DB = sqlite3.connect(":memory:")
+py: Write `missing_days(db, first, last)` that returns a list of the days (texts) from `first` to `last` for which the table `rate` has no row.
+  from datetime import date, timedelta
+  # Your code
+  ---
+  from datetime import date, timedelta
+
+  def missing_days(db, first, last):
+      known = {day for day, in db.execute("SELECT DISTINCT day FROM rate")}
+      day, end, result = date.fromisoformat(first), date.fromisoformat(last), []
+      while day <= end:
+          if day.isoformat() not in known:
+              result.append(day.isoformat())
+          day += timedelta(days=1)
+      return result
+  ---
+  missing_days(DB, "2027-02-27", "2027-03-02") == ["2027-02-28", "2027-03-02"] :: Finds the gaps, over the end of a month
+  missing_days(DB, "2027-03-01", "2027-03-01") == [] :: No gap, empty list
+  ---
+  import sqlite3
+  DB = sqlite3.connect(":memory:"); DB.execute("CREATE TABLE rate (day TEXT, code TEXT, value REAL)")
+  DB.executemany("INSERT INTO rate VALUES (?,?,?)", [("2027-02-27", "EUR", .9), ("2027-02-27", "PEN", 3.7), ("2027-03-01", "EUR", .9)])
+match: Which problem does it solve?
+  PRIMARY KEY (day, code) = the same rate twice
+  one transaction = half a day stored
+  missing_days = days on which the program did not run
+  storing the raw answer as well = a mistake in your own reading, noticed later
+order: One run of the program.
+  Find out which days are missing
+  Fetch each of them, with patience
+  Check that the values make sense
+  Store them in one transaction
+  Write a line to the log
+sort: Should this value be stored?
+  Store it: 0.91 for EUR, yesterday it was 0.90
+  Stop and look: 91.0 for EUR, yesterday it was 0.90 ; 0 for PEN ; No rates in the answer at all
+eval:
+  abs(91.0 / 0.90 - 1) > 0.2 | False | 101.1 | 0.2
+  len({("2027-03-14", "EUR"), ("2027-03-14", "EUR")}) | 2 | 0 | 4
+? What does it mean that a program is **idempotent**? | Running it twice has the same effect as running it once | It always needs the same time for each of its runs | It can be run by several people at the same time only | It never changes any data in the database at all | Then “just run it again” is always a safe answer.
+? How do you notice that the program has not run for a week? | Another program checks the age of the newest row | The program itself writes a mail when it does not run | The database deletes old rows, so the table gets smaller | The users will surely tell you on the very first day | A program that is not running cannot report it.
+= Your own service | Turn requests into answers.
+Now you stand on the other side. A service is, at its heart, a function: request in, response out. A **router** decides which function handles which address.
+play: Add a route `/time` that answers with a fixed time, and ask for it.
+  ROUTES = {}
+
+  def route(method, path):
+      def remember(function):
+          ROUTES[method, path] = function
+          return function
+      return remember
+
+  @route("GET", "/hello")
+  def hello(query):
+      return 200, {"message": f"Hello, {query.get('name', 'you')}!"}
+
+  def handle(method, path, query={}):
+      if (method, path) in ROUTES:
+          return ROUTES[method, path](query)
+      return 404, {"error": "not found"}
+
+  print(handle("GET", "/hello", {"name": "Ana"}))
+  print(handle("GET", "/nothing"))
+match: What does the outside world see, and what does your code do?
+  the address /tasks/7 = the function gets 7 as its argument
+  an exception in your function = status 500, without details
+  no route for the address = status 404
+  the route exists, but not for this method = status 405
+py: Write `match_path(pattern, path)`. `pattern` may hold names in curly brackets: `/users/{id}/orders`. Return a dictionary of the values, or `None` if the path does not fit. A pattern without names that fits gives `{}`.
+  # Your code
+  ---
+  def match_path(pattern, path):
+      a, b = pattern.split("/"), path.split("/")
+      if len(a) != len(b):
+          return None
+      values = {}
+      for x, y in zip(a, b):
+          if x.startswith("{") and x.endswith("}") and y:
+              values[x[1:-1]] = y
+          elif x != y:
+              return None
+      return values
+  ---
+  match_path("/users/{id}/orders", "/users/7/orders") == {"id": "7"} :: Reads the value out of the path
+  match_path("/users/{id}", "/users/7/orders") is None :: A longer path does not fit
+  match_path("/hello", "/hello") == {} :: Fits without names
+  match_path("/users/{id}", "/users/") is None :: An empty value does not fit
+  match_path("/{a}/{b}", "/x/y") == {"a": "x", "b": "y"} :: Works with two names
+sort: Which address is designed well?
+  Good: GET /tasks ; GET /tasks/7 ; POST /tasks ; DELETE /tasks/7
+  Poor: GET /getAllTasks ; GET /deleteTask?id=7 ; POST /tasks/7/delete/now
+> The address names the **thing**, the method says what to do with it. This style is called **REST**.
+order: From click to answer.
+  The browser sends the request
+  The server program receives it
+  The router finds the function
+  The function reads or changes data
+  The answer goes back as JSON with a status
+eval:
+  "/users/7".split("/") | ['users', '7'] | ['/users', '/7'] | ['', 'users', 7]
+  http.HTTPStatus(405).phrase | 'Not Found' | 'Forbidden' | 'METHOD_NOT_ALLOWED'
+? Which status fits after a new task was created? | 201 Created | 202 Task Accepted Later | 301 Moved Permanently | 404 Not Found Before | Best with the new task and its id in the body.
+? Why does the user not see your error text for status 500? | It could show paths, queries or names that help an attacker | Browsers are not able to show more than one line of error text | An error text is longer than an answer is allowed to be | Users would otherwise correct the mistake in the program themselves | Write the details to your own log.
+
+= Check what comes in | Validate input and answer with clear errors.
+Everything from outside may be missing, of the wrong type, too long or hostile. Check it at the **border**, once, and work inside only with checked data.
+py: Write `check_task(data)`. Return a tuple (clean data, errors). Rules: `title` is a text with 1 to 80 characters after `strip()`. `priority` is a whole number from 1 to 5, and 3 if missing. Unknown fields are an error. `errors` is a dictionary from field to message (any text), the clean data is `None` if there are errors. Note that `True` counts as an `int` in Python, but not as a priority.
+  # Your code
+  ---
+  def check_task(data):
+      if not isinstance(data, dict):
+          return None, {"body": "must be an object"}
+      errors = {k: "unknown field" for k in data if k not in ("title", "priority")}
+      title, priority = data.get("title"), data.get("priority", 3)
+      if not isinstance(title, str) or not 1 <= len(title.strip()) <= 80:
+          errors["title"] = "must be a text with 1 to 80 characters"
+      if type(priority) is not int or not 1 <= priority <= 5:
+          errors["priority"] = "must be a whole number from 1 to 5"
+      return (None, errors) if errors else ({"title": title.strip(), "priority": priority}, {})
+  ---
+  check_task({"title": " Call Bo "}) == ({"title": "Call Bo", "priority": 3}, {}) :: Cleans the title and sets the priority
+  set(check_task({"title": "", "priority": 9})[1]) == {"title", "priority"} :: Reports all mistakes at once
+  set(check_task({"title": "a", "admin": True})[1]) == {"admin"} :: Refuses unknown fields
+  set(check_task({"title": "a", "priority": True})[1]) == {"priority"} :: True is not a priority
+  check_task([1, 2])[0] is None and check_task([1, 2])[1] != {} :: Not even an object
+sort: What helps the person who called your service?
+  Helps: priority: must be from 1 to 5 ; end: must be after start
+  Does not help: Invalid input ; Error 17 ; Something went wrong
+match: Which check stops which problem?
+  a largest length = a title with ten million characters
+  a list of allowed values = the state “dnoe”
+  refusing unknown fields = someone sends "is_admin": true
+  checking two fields together = an end before the start
+eval:
+  isinstance(True, int) | False | None | 'bool'
+  type(True) is int | True | 1 | 'int'
+  " ".strip() == "" | False | None | ' '
+order: Handle a POST request.
+  Is the body valid JSON?
+  Are the fields present and of the right type?
+  Do the values make sense?
+  May this user do that?
+  Store it and answer 201
+? The web page already checks the form. Why check again on the server? | Anyone can send requests without using your page | The page checks the form only after it has been stored | Checking twice makes the answer arrive more quickly | Browsers remove most of the values on the way to it | Checks in the browser are a comfort, not a protection.
+? Which status fits data that breaks your rules? | 400 or 422, with a message for each field | 200, with a note that nothing has been stored | 500, because the service was not able to go on | 404, since no such data exists on the server | 4xx means: change your request.
+
+= Create, read, update, delete | Connect the service with a database.
+Most services do four things with their data, in short **CRUD**: create, read, update, delete.
+|Action|Request|Success
+|create|`POST /tasks`|201 and the new task
+|read|`GET /tasks`, `GET /tasks/7`|200
+|update|`PATCH /tasks/7`|200 and the changed task
+|delete|`DELETE /tasks/7`|204, no content
+py: Write `handle(db, method, path, body=None)` for the table `task` (`id`, `title`, `done` as 0 or 1). Return tuples of status and data. `GET /tasks` gives 200 and the list of all tasks by id. `GET /tasks/7` gives 200 and one task. `POST /tasks` with `{"title": ...}` gives 201 and the new task, or 400 without a title. `DELETE /tasks/7` gives 204 and `None`. An unknown id or address gives 404. Every task is a dictionary, with `done` as `True` or `False`.
+  # Your code
+  ---
+  def show(row):
+      return {"id": row[0], "title": row[1], "done": bool(row[2])}
+
+  def handle(db, method, path, body=None):
+      parts = path.strip("/").split("/")
+      if parts == ["tasks"]:
+          if method == "GET":
+              return 200, [show(r) for r in db.execute("SELECT id, title, done FROM task ORDER BY id")]
+          if method == "POST":
+              title = (body or {}).get("title")
+              if not title:
+                  return 400, {"error": "title is missing"}
+              with db:
+                  new = db.execute("INSERT INTO task (title, done) VALUES (?, 0)", (title,)).lastrowid
+              return 201, {"id": new, "title": title, "done": False}
+      if len(parts) == 2 and parts[0] == "tasks" and parts[1].isdigit():
+          row = db.execute("SELECT id, title, done FROM task WHERE id = ?", (int(parts[1]),)).fetchone()
+          if row and method == "GET":
+              return 200, show(row)
+          if row and method == "DELETE":
+              with db:
+                  db.execute("DELETE FROM task WHERE id = ?", (row[0],))
+              return 204, None
+      return 404, {"error": "not found"}
+  ---
+  handle(new(), "GET", "/tasks") == (200, [{"id": 1, "title": "Tea", "done": True}]) :: Lists the tasks
+  handle(new(), "POST", "/tasks", {"title": "Rice"}) == (201, {"id": 2, "title": "Rice", "done": False}) :: Creates a task
+  handle(new(), "POST", "/tasks", {})[0] == 400 :: Refuses a task without a title
+  (lambda d: (handle(d, "DELETE", "/tasks/1"), handle(d, "GET", "/tasks/1")[0]))(new()) == ((204, None), 404) :: Deletes, and then the task is gone
+  handle(new(), "GET", "/tasks/abc")[0] == 404 and handle(new(), "GET", "/x")[0] == 404 :: Unknown addresses give 404
+  ---
+  import sqlite3
+  def new():
+      d = sqlite3.connect(":memory:"); d.execute("CREATE TABLE task (id INTEGER PRIMARY KEY, title TEXT, done INT)"); d.execute("INSERT INTO task (title, done) VALUES ('Tea', 1)"); return d
+match: Which mistake explains it?
+  a new task is gone after a restart = commit is missing
+  two people change a task, one change is lost = the second overwrote the first unseen
+  the list takes 20 seconds = there are no pages and no index
+  done is 1 and not true = the value was not converted for JSON
+order: The layers of a service, from outside to inside.
+  Server program that speaks HTTP
+  Routes
+  Checks of the input
+  Rules of the business
+  Database access
+sort: In which layer does it belong?
+  Route: Answer 404 for a missing task
+  Business rules: A finished task cannot be changed ; An order over $100 ships for free
+  Database access: SELECT id, title FROM task
+eval:
+  bool(0), bool(1) | (0, 1) | (True, False) | (None, True)
+  json.dumps({"done": bool(1)}) | '{"done": 1}' | '{"done": True}' | "{'done': true}"
+? Why keep the business rules out of the routes? | A program for the command line or a test can then use them too | Routes are not allowed to contain more than ten lines of code | The rules would otherwise be visible to every one of the users | A route can call only functions that come from the framework itself | Rules live longer than any framework.
+? `GET /tasks` returns all 200,000 tasks. What do you change? | Give out pages, for example `?limit=50&after=1200` | Answer with status 413, since the answer is too large | Send only the titles, and leave the rest to the user | Refuse to show the list to anyone at all from now on | Set a largest limit, whatever is asked for.
+
+= A real framework | Read and write a service with FastAPI.
+In practice, a framework does the routing, the checks and the JSON. A small service with **FastAPI**:
+```
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+
+app = FastAPI()
+TASKS = {}
+
+class NewTask(BaseModel):
+    title: str = Field(min_length=1, max_length=80)
+    priority: int = Field(default=3, ge=1, le=5)
+
+@app.get("/tasks/{task_id}")
+def read(task_id: int):
+    if task_id not in TASKS:
+        raise HTTPException(status_code=404, detail="no such task")
+    return TASKS[task_id]
+
+@app.post("/tasks", status_code=201)
+def create(task: NewTask):
+    task_id = len(TASKS) + 1
+    TASKS[task_id] = {"id": task_id, **task.model_dump()}
+    return TASKS[task_id]
+```
+On your computer: `python -m pip install "fastapi[standard]"`, then `fastapi dev main.py`. Under `/docs` you find a page on which you can try out every route.
+match: What does FastAPI make of it?
+  @app.get("/tasks/{task_id}") = the function answers GET requests to this address
+  task_id: int = the text is turned into a number, or 422 is returned
+  task: NewTask = the JSON body is checked against the class
+  return a dictionary = JSON with status 200
+  raise HTTPException(404) = an error answer with this status
+blank: Complete the route that deletes a task.
+  @app.[delete]("/tasks/{task_id}", status_code=204) | remove | erase | drop
+  def remove(task_id: [int]): | dict | HTTP | route
+  if task_id not in [TASKS]: | app | FastAPI | task_id
+  raise HTTPException(status_code=[404]) | 204 | 200 | 500
+sort: What does the framework do, and what stays your job?
+  Framework: Turn JSON into objects ; Find the function for an address ; Write the documentation page
+  You: Decide who may delete a task ; Choose good addresses ; Back up the data
+py: Practice the idea behind it. Write `call(function, values)`. Read the type hints with `inspect.signature(function).parameters`. Convert each value (they are texts) to the type of its parameter. Return (200, result), or (422, name of the parameter) if a value is missing without a default or cannot be converted.
+  import inspect
+  # Your code
+  ---
+  import inspect
+
+  def call(function, values):
+      ready = {}
+      for name, p in inspect.signature(function).parameters.items():
+          if name in values:
+              try:
+                  ready[name] = p.annotation(values[name])
+              except ValueError:
+                  return 422, name
+          elif p.default is p.empty:
+              return 422, name
+      return 200, function(**ready)
+  ---
+  call(area, {"width": "3", "height": "2.5"}) == (200, 7.5) :: Converts both values
+  call(area, {"width": "3"}) == (200, 3.0) :: Uses the default value
+  call(area, {"height": "2"}) == (422, "width") :: Names what is missing
+  call(area, {"width": "wide"}) == (422, "width") :: Names what does not fit
+  ---
+  def area(width: int, height: float = 1.0): return width * height
+order: Start a new service on your computer.
+  Create a folder and a virtual environment
+  Install the framework
+  Write one route that answers “ok”
+  Start the server and open the page
+  Add a test, then the next route
+eval:
+  int("7") + 1 | '71' | 8.0 | '8'
+  {"id": 1, **{"title": "a"}} | {'id': 1, 'title': 1} | [1, 'a'] | {1: 'a'}
+? Flask, Django or FastAPI? | Django brings accounts and admin pages, while the other two stay small | FastAPI is the only one of the three that is free of charge | Flask can answer one request each minute, and Django about ten | They differ in name only, because all of them share the same code | All three are good. Choose by the job and by what the team knows.
+? The service runs on your laptop at `127.0.0.1:8000`. Who can open it? | Only programs on this computer | Everyone who knows the address | All computers in the same house | Nobody before it has a real name | 127.0.0.1 always means “this computer”.
+
+= Project: a task service with tests | Build and test a complete service.
+You build the rules and the storage of a task service, without HTTP, and test it as a user would.
+py: Write the class `Tasks` with a database in memory. `add(owner, title)` returns the id. `finish(owner, task_id)` marks a task as done: it returns `"ok"`, `"not found"` (also for tasks of **another** owner) or `"already done"`. `open(owner)` returns the titles of the open tasks of this owner, in the order in which they were added. An empty title raises `ValueError`.
+  import sqlite3
+  # Your code
+  ---
+  import sqlite3
+
+  class Tasks:
+      def __init__(self):
+          self.db = sqlite3.connect(":memory:")
+          self.db.execute("CREATE TABLE task (id INTEGER PRIMARY KEY, owner TEXT NOT NULL, title TEXT NOT NULL, done INT DEFAULT 0)")
+
+      def add(self, owner, title):
+          if not title.strip():
+              raise ValueError("title is empty")
+          with self.db:
+              return self.db.execute("INSERT INTO task (owner, title) VALUES (?, ?)", (owner, title.strip())).lastrowid
+
+      def finish(self, owner, task_id):
+          row = self.db.execute("SELECT done FROM task WHERE id = ? AND owner = ?", (task_id, owner)).fetchone()
+          if row is None:
+              return "not found"
+          if row[0]:
+              return "already done"
+          with self.db:
+              self.db.execute("UPDATE task SET done = 1 WHERE id = ?", (task_id,))
+          return "ok"
+
+      def open(self, owner):
+          return [t for t, in self.db.execute("SELECT title FROM task WHERE owner = ? AND done = 0 ORDER BY id", (owner,))]
+  ---
+  (lambda t: (t.add("ana", "Tea"), t.add("bo", "Rice"), t.open("ana")))(Tasks()) == (1, 2, ["Tea"]) :: Everyone sees only their own tasks
+  (lambda t: (t.add("ana", "Tea"), t.finish("bo", 1), t.finish("ana", 1), t.finish("ana", 1), t.open("ana")))(Tasks())[1:] == ("not found", "ok", "already done", []) :: Nobody can finish another person’s task
+  refuses() :: An empty title is refused
+  ---
+  def refuses():
+      try: Tasks().add("ana", "  ")
+      except ValueError: return True
+      return False
+match: Why this test?
+  bo tries to finish Ana’s task = the most important rule: no access to other people’s data
+  finish twice = a second click must not break anything
+  a title of spaces = it looks filled, but is empty
+  open for an unknown owner = an empty list, not an error
+sort: Test the rule or test the framework?
+  Your rule, test it: Bo cannot see Ana’s tasks ; An empty title is refused
+  Not your job: JSON is written correctly ; SQLite sorts by number
+order: Add “share a task with a friend”.
+  Write down who may do what
+  Add a table for shares
+  Write tests for allowed and for forbidden cases
+  Change the queries
+  Update the documentation
+eval:
+  not "  ".strip() | False | '' | None
+  [t for t, in [("a",), ("b",)]] | [('a',), ('b',)] | 'ab' | ['a,', 'b,']
+? Why does Bo get “not found” and not “forbidden”? | So he does not even learn that the task exists | Because “forbidden” can be used only for whole pages | Since the task is deleted when a stranger opens it | “Forbidden” would mean that Bo has to log in again | Both can be right. This one gives away less.
+? What would you still need for real users? | Login, https, backups, limits and a place to run | Only a nicer page, since the class does all the rest | A second class with the same methods for safety | Nothing more, because a class can be opened in a browser | The next lessons are about exactly this.
+
+= Passwords, keys and secrets | Keep secrets secret.
+A service must never store passwords themselves, only a **hash** made by a slow method meant for passwords, such as Argon2 or bcrypt, from a proven library. Even you cannot read the password then.
+> Do not invent your own way of storing passwords. Better still, let people sign in with an existing account (OAuth), and store no passwords at all.
+play: What makes a hash useful: equal input gives an equal result, and a tiny change gives a completely different one. Why is plain SHA-256 still too fast for passwords?
+  import hashlib, time
+  for text in ("secret", "secret", "secreT"):
+      print(hashlib.sha256(text.encode()).hexdigest()[:32])
+  start = time.perf_counter()
+  for i in range(200_000):
+      hashlib.sha256(str(i).encode()).hexdigest()
+  print("200,000 guesses in", round(time.perf_counter() - start, 2), "seconds")
+match: What is it for?
+  a salt = equal passwords get different hashes
+  a slow hash = an attacker can try only a few passwords per second
+  secrets.token_urlsafe() = random text nobody can guess
+  hmac.compare_digest() = compares without giving hints by its speed
+py: Make links that cannot be forged. Write `sign(user_id, key)` that returns `"<user_id>.<signature>"`, with the signature `hmac.new(key, str(user_id).encode(), hashlib.sha256).hexdigest()`. Write `verify(text, key)` that returns the user id as a number, or `None` if anything was changed.
+  import hashlib, hmac
+  # Your code
+  ---
+  import hashlib, hmac
+
+  def sign(user_id, key):
+      return f"{user_id}.{hmac.new(key, str(user_id).encode(), hashlib.sha256).hexdigest()}"
+
+  def verify(text, key):
+      user_id = text.partition(".")[0]
+      if not user_id.isdigit() or not hmac.compare_digest(sign(int(user_id), key), text):
+          return None
+      return int(user_id)
+  ---
+  verify(sign(7, b"k"), b"k") == 7 :: A real link is accepted
+  verify(sign(7, b"k").replace("7.", "8.", 1), b"k") is None :: A changed number is noticed
+  verify(sign(7, b"k"), b"other") is None :: Another key does not fit
+  verify("nonsense", b"k") is None and verify("", b"k") is None :: Nonsense is refused
+sort: Where may it be?
+  In the code on GitHub: The address of the service ; The number of items on a page
+  Only in the environment or a secret store: The database password ; The key for signing links ; The token of the mail service
+eval:
+  len(hashlib.sha256(b"a").hexdigest()) | 32 | 256 | 1
+  hmac.compare_digest("abc", "abd") | True | 'abc' | 1
+  secrets.token_hex(8) == secrets.token_hex(8) | True | 8 | 16
+order: A key was published on GitHub by mistake.
+  Make the key invalid at once
+  Create a new one and use it
+  Look for misuse in the logs
+  Remove it from the code
+  Set up a check that finds keys before a commit
+? Is it enough to delete the key in the next commit? | No, it is still in the history and may have been copied | Yes, because the newest version is the only one that people can see | Yes, as long as the commit is made within the same hour | No, the whole account on GitHub has to be closed and opened again | Programs search GitHub for keys within seconds.
+? Why `secrets` and not `random` for a reset link? | `random` can be predicted by someone who has seen enough values | `random` is able to make numbers only, while links need letters | `secrets` is much faster when many links are made at once | `random` gives the same value to all of the users on one day | `random` is made for games and simulations.
+
+= Attacks to know about | Recognize and close common holes.
+Two old holes come from the same mistake: **data is treated as code**.
+- **SQL injection**: a value becomes part of the command. Solution: `?` and separate values.
+- **Cross-site scripting (XSS)**: a text from a user becomes part of the page. Solution: escape it on output, which templates such as Jinja do for `.html` pages in Flask.
+eval:
+  html.escape("<b>Hi</b>") | '<b>Hi</b>' | 'Hi' | '(b)Hi(/b)'
+  html.escape('a & "b"') | 'a &amp; "b"' | 'a & b' | 'a \\& \\"b\\"'
+  (pathlib.PurePosixPath("/data") / "/etc/passwd").as_posix() | '/data/etc/passwd' | '/data' | 'etc/passwd'
+> Look at the last one: joining with an absolute path throws away the first part. A file name from outside must be checked.
+py: Write `safe_path(folder, name)`. Return the path `folder/name` as a text if it stays inside the folder, and otherwise `None`. Use `os.path.normpath(os.path.join(...))`.
+  import os
+  # Your code
+  ---
+  import os
+
+  def safe_path(folder, name):
+      base = os.path.normpath(folder)
+      full = os.path.normpath(os.path.join(base, name))
+      return full if full.startswith(base + os.sep) else None
+  ---
+  safe_path("/data", "a/b.txt") == "/data/a/b.txt" :: A normal name is allowed
+  safe_path("/data", "../etc/passwd") is None :: Going up is refused
+  safe_path("/data", "/etc/passwd") is None :: An absolute path is refused
+  safe_path("/data", "../data2/x") is None :: A folder with a similar name is refused
+  safe_path("/data", "a/../b.txt") == "/data/b.txt" :: Going up is fine as long as it stays inside
+py: Write `comment_html(name, text)` that returns `<p><b>NAME</b>: TEXT</p>`, with both values escaped.
+  import html
+  # Your code
+  ---
+  import html
+
+  def comment_html(name, text):
+      return f"<p><b>{html.escape(name)}</b>: {html.escape(text)}</p>"
+  ---
+  comment_html("Ana", "Hi") == "<p><b>Ana</b>: Hi</p>" :: Normal text stays as it is
+  comment_html("<i>", "<script>x</script>") == "<p><b>&lt;i&gt;</b>: &lt;script&gt;x&lt;/script&gt;</p>" :: Tags are shown and not run
+match: Which protection against which attack?
+  separate values in SQL = a command hidden in a name
+  escaping on output = a script inside a comment
+  a limit of attempts = trying out passwords
+  checking the final path = reading other files with ../
+  updating packages = known holes in libraries
+spot: Find the holes.
+  def show(db, uid):
+  * row = db.execute(f"SELECT * FROM note WHERE id = {uid}").fetchone() :: A value is glued into the SQL.
+  if row is None: return 404, "no such note"
+  * return 200, "<h1>" + row["title"] + "</h1>" :: The title is not escaped.
+sort: Is it a protection?
+  Yes: Rights are checked in every route ; Updates every week
+  No, only a feeling: The address is secret ; The button is hidden for normal users
+? `eval(text)` on a text from a user: how bad is it? | The user can run any code on your server | The user can only work out numbers in this way | It is slow, but it does no harm to the server | Python refuses it for texts that come from outside | Never do it. Write a small parser or use `json`.
+? You found a hole in someone else’s service. What do you do? | Tell the owner privately, and do not use it | Publish it at once, so that all users are warned | Try how far you get, to show how serious it is | Offer to keep it secret in return for some money | Many services have an address for this: security.txt.
+
+= Who may do what | Separate login from rights.
+- **Authentication**: who are you? (Status 401 if unknown.)
+- **Authorization**: may you do this? (Status 403 if not.)
+
+Check the rights in **every** request, on the server.
+py: Write `may(user, action, note)`. `user` is `None` or a dictionary with `id` and `role`. `note` has `owner` and `public`. Rules: anyone may `read` public notes, also without login. Owners may `read`, `edit` and `delete` their notes. Role `moderator` may read and delete all. Everything else is forbidden. Return `True` or `False`.
+  # Your code
+  ---
+  def may(user, action, note):
+      if action == "read" and note["public"]:
+          return True
+      if user is None:
+          return False
+      if user["id"] == note["owner"]:
+          return action in ("read", "edit", "delete")
+      return user["role"] == "moderator" and action in ("read", "delete")
+  ---
+  may(None, "read", {"owner": 1, "public": True}) is True :: Public notes are for everyone
+  may(None, "read", {"owner": 1, "public": False}) is False :: Private ones need a login
+  may({"id": 1, "role": "user"}, "edit", {"owner": 1, "public": False}) is True :: Owners may edit
+  may({"id": 2, "role": "user"}, "delete", {"owner": 1, "public": True}) is False :: Others may not delete
+  may({"id": 3, "role": "moderator"}, "edit", {"owner": 1, "public": True}) is False :: Moderators may not edit
+  may({"id": 1, "role": "user"}, "sell", {"owner": 1, "public": False}) is False :: Unknown actions are forbidden
+sort: 401 or 403?
+  401: The session has expired ; No key was sent
+  403: Bo wants to delete Ana’s note ; A normal user opens the page for admins
+match: Which idea is behind it?
+  forbid what is not allowed = a forgotten rule does no harm
+  the least rights needed = a stolen key can do little
+  one function for all rights = one place to check and test
+  a log of who deleted what = questions can be answered later
+order: A login that stays, step by step.
+  The user proves who they are
+  The server makes a random session token
+  The browser keeps it in a cookie that scripts cannot read
+  Every request sends it along
+  The server looks up the user and checks the rights
+eval:
+  None == False | True | None | 'None'
+  "delete" in ("read", "delete") | 'delete' | 1 | False
+py: Rules are best tested as a table. Write `count_allowed(users, actions, note, may)` that returns how many combinations of user and action are allowed.
+  # Your code
+  ---
+  def count_allowed(users, actions, note, may):
+      return sum(may(u, a, note) for u in users for a in actions)
+  ---
+  count_allowed([1, 2], ["r", "w"], None, lambda u, a, n: a == "r") == 2 :: Tries all combinations
+  count_allowed([], ["r"], None, lambda u, a, n: True) == 0 :: No users, nothing allowed
+> If this number changes after an edit, a rule has changed. Was that intended?
+? The address is `/invoices/1041`. What will a curious user try? | `/invoices/1042` | `/invoice/1041.pdf` | `/invoices/abc` | `/pictures/1041` | If it opens, the check of the owner is missing. This is one of the most common holes.
+? What personal data should a service store? | Only what it needs, for as long as it needs it | As much as possible, since it may be useful later on | Everything, as long as the password of the server is long | None at all, because storing data is always forbidden | What you do not have cannot be stolen.
+
+= Put it online | Release, watch and update a service.
+Your service needs a place to run: a hosting service, a rented server, or your own. The steps are alike everywhere.
+order: Release for the first time.
+  All tests pass
+  Settings come from the environment
+  Set up the database and its backup
+  Release to a test address
+  Try it as a user
+  Switch over, and watch the logs
+match: What does each thing tell you?
+  /health answers 200 = the service and its database are alive
+  the log = what happened, and when
+  the 95th percentile of the time = how slow it is for the unlucky ones
+  the rate of 5xx = how often the service itself fails
+  an alarm = you hear of it before the users call
+py: Write `settings(env)`. `env` is a dictionary of texts. Return a dictionary with `port` (number, 8000 if missing), `debug` (`True` only for the text `1` or `true`, whatever the case) and `db`. If `DB_URL` is missing, raise a `RuntimeError` that names it. The names are `PORT`, `DEBUG`, `DB_URL`.
+  # Your code
+  ---
+  def settings(env):
+      if not env.get("DB_URL"):
+          raise RuntimeError("DB_URL is not set")
+      return {"port": int(env.get("PORT", 8000)), "debug": env.get("DEBUG", "").lower() in ("1", "true"), "db": env["DB_URL"]}
+  ---
+  settings({"DB_URL": "x"}) == {"port": 8000, "debug": False, "db": "x"} :: Uses sensible defaults
+  settings({"DB_URL": "x", "PORT": "80", "DEBUG": "True"}) == {"port": 80, "debug": True, "db": "x"} :: Reads all three
+  settings({"DB_URL": "x", "DEBUG": "false"})["debug"] is False :: The text “false” does not switch it on
+  stops() :: Stops at once if DB_URL is missing
+  ---
+  def stops():
+      try: settings({})
+      except RuntimeError as e: return "DB_URL" in str(e)
+      return False
+py: The tables change over time. Write `migrate(db, steps)`. `PRAGMA user_version` holds how many steps have already been done. Run only the missing ones, in order, and store the new number after each (`db.execute(f"PRAGMA user_version = {n}")`). Return how many were run.
+  # Your code
+  ---
+  def migrate(db, steps):
+      done = db.execute("PRAGMA user_version").fetchone()[0]
+      for n, sql in enumerate(steps[done:], done + 1):
+          with db:
+              db.execute(sql)
+              db.execute(f"PRAGMA user_version = {n}")
+      return max(0, len(steps) - done)
+  ---
+  migrate(DB, STEPS[:1]) == 1 :: The first step is run
+  migrate(DB, STEPS) == 1 :: Only the new step is run
+  migrate(DB, STEPS) == 0 :: A third time there is nothing to do
+  DB.execute("SELECT name, age FROM person").fetchall() == [] :: Both columns are there
+  ---
+  import sqlite3
+  DB = sqlite3.connect(":memory:"); STEPS = ["CREATE TABLE person (name TEXT)", "ALTER TABLE person ADD COLUMN age INT"]
+sort: Before or after the release?
+  Before: Test the backup by restoring it ; Plan how to go back
+  After: Watch errors for an hour ; Look at the response times
+eval:
+  bool("false") | False | 'false' | None
+  "True".lower() in ("1", "true") | False | 'true' | 1
+? Why must debug mode be off for real users? | It shows inner details, and may even let strangers run code | It makes all pages look different from what was designed | A service in this mode can be reached only during the day | The hosting service asks for more money if it is switched on | Off should be the default.
+? The new version fails after the release. What is the first step? | Go back to the last good version | Look for the mistake until it is found | Write a longer test for the new version | Ask the users to come back tomorrow | First the users, then the cause.
+
+= Project: a link shortener | Build a service with everything you have learned.
+A short link such as `/s/k3x9` sends people on to a long address and counts the visits.
+py: Write the class `Links`. `Links(make_code)` gets a function that returns a random code. `create(url)` accepts only addresses that begin with `http://` or `https://`, otherwise it raises `ValueError`. It returns a code. The same address gets the same code again. If a new code is already in use, ask for another. `visit(code)` returns the address and counts the visit, or `None`. `stats()` returns a list of (url, visits), most visited first.
+  import sqlite3
+  # Your code
+  ---
+  import sqlite3
+
+  class Links:
+      def __init__(self, make_code):
+          self.make_code = make_code
+          self.db = sqlite3.connect(":memory:")
+          self.db.execute("CREATE TABLE link (code TEXT PRIMARY KEY, url TEXT UNIQUE NOT NULL, visits INT DEFAULT 0)")
+
+      def create(self, url):
+          if not url.startswith(("http://", "https://")):
+              raise ValueError("only http and https")
+          while True:
+              row = self.db.execute("SELECT code FROM link WHERE url = ?", (url,)).fetchone()
+              if row:
+                  return row[0]
+              try:
+                  with self.db:
+                      self.db.execute("INSERT INTO link (code, url) VALUES (?, ?)", (self.make_code(), url))
+              except sqlite3.IntegrityError:
+                  pass
+
+      def visit(self, code):
+          with self.db:
+              self.db.execute("UPDATE link SET visits = visits + 1 WHERE code = ?", (code,))
+          row = self.db.execute("SELECT url FROM link WHERE code = ?", (code,)).fetchone()
+          return row and row[0]
+
+      def stats(self):
+          return self.db.execute("SELECT url, visits FROM link ORDER BY visits DESC, url").fetchall()
+  ---
+  (lambda l: (l.create("https://a.org"), l.create("https://b.org"), l.create("https://a.org")))(new()) == ("k1", "k2", "k1") :: A code that is in use is not given out twice, and equal addresses share one
+  (lambda l: (l.create("https://a.org"), l.visit("k1"), l.visit("zz")))(new())[1:] == ("https://a.org", None) :: Known codes lead to their address
+  (lambda l: (l.create("https://a.org"), l.create("https://b.org"), l.visit("k2"), l.stats()))(new())[3] == [("https://b.org", 1), ("https://a.org", 0)] :: Visits are counted
+  refuses("javascript:alert(1)") and refuses("a.org") :: Other addresses are refused
+  ---
+  def new():
+      codes = iter(["k1", "k1", "k1", "k2", "k3", "k4"]); return Links(lambda: next(codes))
+  def refuses(url):
+      try: new().create(url)
+      except ValueError: return True
+      return False
+match: Which decision has which reason?
+  only http and https = a link must not run a script
+  random codes and not 1, 2, 3 = nobody can walk through all links
+  UNIQUE on url = two requests at once cannot store it twice
+  counting in one UPDATE = no visit is lost if two arrive together
+sort: What must be solved before it goes online?
+  Must: A limit on new links per person ; A way to report bad links
+  Can wait: Charts of visits by hour ; Codes you can choose yourself
+eval:
+  36 ** 4 | 144 | 14776336 | 40
+  "javascript:x".startswith(("http://", "https://")) | True | 'http://' | None
+> With 4 characters from 36 there are about 1.7 million codes. That is few enough to try them all, so private links need longer ones.
+order: Continue on your own computer.
+  Copy the class into a project with a virtual environment
+  Write tests from the checks on this page
+  Add routes with a framework
+  Add login and limits
+  Release it to a test address
+? Which status sends the browser on to another address? | 302 or 307 with the header `Location` | 200 with the new address as the text | 404 with a link to the correct page | 500 with the address in the log | 301 is remembered by browsers, and later visits are not counted.
+? What have you learned in this category? | To store data, fetch it from others and offer it safely | To write a database program such as SQLite by yourself | To run a large company’s servers without any help | To open every page on the web by a program of your own | Next: numbers for science, engineering and finance.

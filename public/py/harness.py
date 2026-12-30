@@ -28,7 +28,7 @@ def run(src, inputs=(), setup='', keep_open=False):
     here, there = os.getcwd(), tempfile.mkdtemp()
     os.chdir(there)
     queue, out, old = list(inputs), _Out(), (sys.stdout, builtins.input)
-    ns, err = {'__name__': '__main__'}, None
+    ns, env0, err = {'__name__': '__main__'}, {'__name__': 'setup'}, None
     def ask(prompt=''):
         out.write(str(prompt))
         if not queue: raise EOFError('no more input')
@@ -36,7 +36,7 @@ def run(src, inputs=(), setup='', keep_open=False):
     if there not in sys.path: sys.path.insert(0, there)
     known = set(sys.modules)
     try:
-        if setup: exec(compile(setup, '<setup>', 'exec'), {'__name__': 'setup'})
+        if setup: exec(compile(setup, '<setup>', 'exec'), env0)
         sys.stdout, builtins.input = out, ask
         exec(compile(src, 'main.py', 'exec'), ns)
     except SystemExit: pass
@@ -50,7 +50,7 @@ def run(src, inputs=(), setup='', keep_open=False):
         sys.stdout, builtins.input = old
         plt = sys.modules.get('matplotlib.pyplot')
         if plt and not keep_open: _keep(plt)
-        ns['__cwd'] = there; os.chdir(here)
+        ns['__cwd'], ns['__setup'] = there, env0; os.chdir(here)
     ns['__clean'] = lambda: (shutil.rmtree(there, True), sys.path.remove(there) if there in sys.path else None, [sys.modules.pop(k) for k in set(sys.modules) - known if getattr(sys.modules[k], '__file__', None) and str(sys.modules[k].__file__).startswith(there)])
     return ns, out.getvalue(), err
 
@@ -77,17 +77,21 @@ def check(src, tests, setup=''):
         if err:
             if plt: plt.close('all')
             results.append({'ok': False, 'msg': 'The program runs without an error', 'got': '', 'err': err, 'out': out}); ns['__clean'](); return
-        env, here, old = {**ns, 'out': out, 'src': src, 'lines': out.strip().splitlines()}, os.getcwd(), sys.stdout
+        # The setup may hold helpers for the checks. They see the learner's names as well.
+        helpers = ns['__setup']; helpers.update({k: v for k, v in ns.items() if not k.startswith('__')})
+        env, here, old = {**helpers, **ns, 'out': out, 'src': src, 'lines': out.strip().splitlines()}, os.getcwd(), sys.stdout
         os.chdir(ns['__cwd']); sys.stdout = io.StringIO()
         try:
             for expr, msg in todo:
                 got = ''
                 try:
-                    ok = bool(eval(expr, env))
-                    if not ok:
-                        t = ast.parse(expr, mode='eval').body
-                        if isinstance(t, ast.Compare) and len(t.ops) == 1 and isinstance(t.ops[0], ast.Eq) and not (isinstance(t.left, ast.Name) and t.left.id == 'src'):
-                            got = show(eval(compile(ast.Expression(t.left), '', 'eval'), env))
+                    t = ast.parse(expr, mode='eval').body
+                    if isinstance(t, ast.Compare) and len(t.ops) == 1 and isinstance(t.ops[0], ast.Eq):
+                        # Each side is worked out once, so that a check may change something.
+                        left, right = (eval(compile(ast.Expression(x), '', 'eval'), env) for x in (t.left, t.comparators[0]))
+                        ok = bool(left == right)
+                        if not ok and not (isinstance(t.left, ast.Name) and t.left.id == 'src'): got = show(left)
+                    else: ok = bool(eval(expr, env))
                 except Exception as e: ok, got = False, f'{type(e).__name__}: {e}'
                 results.append({'ok': ok, 'msg': msg, 'got': got, 'given': list(inputs)})
         finally:

@@ -5,7 +5,7 @@ os.environ['MPLBACKEND'] = 'agg'
 import harness, practice
 try: import numpy  # needed by the later AI lessons
 except ImportError: pass
-MODULES = 'collections copy dataclasses datetime decimal fractions functools hashlib heapq http itertools json math operator os pathlib random re shlex statistics string'.split()
+MODULES = 'collections copy dataclasses datetime decimal fractions functools hashlib heapq http itertools json math operator os pathlib random re shlex statistics string sqlite3 urllib.parse hmac secrets html'.split()
 def before(expr):
     """The imports an expression needs, such as re.sub(...) or np.sqrt(...)."""
     used = [m for m in MODULES if re.search(r'(?<![\w."\'])' + m + r'\.\w', expr)]
