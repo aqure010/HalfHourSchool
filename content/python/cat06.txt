@@ -1,0 +1,1265 @@
+= Tests as functions | Write tests that a tool can run.
+You know `assert`. In real projects each test is a function whose name begins with `test_`. The tool **pytest** finds them, runs them all, and shows what failed. Install it with `python -m pip install pytest`, then type `pytest`.
+```
+from shop import discount
+
+def test_no_discount_below_100():
+    assert discount(99) == 0
+
+def test_ten_percent_from_100():
+    assert discount(100) == 10
+```
+A good test has three parts: **prepare**, **do**, **check**.
+order: Put a test in order.
+  Make a cart with two cups
+  Call cart.remove("cup")
+  Check that the cart is empty
+  Go on to the next test
+py: Here is a tiny pytest. Write `run_tests(tests)`: `tests` maps names to functions. Run each and return a dictionary from name to `ok`, `failed` (for an `AssertionError`) or `error` (any other exception).
+  # Your code
+  ---
+  def run_tests(tests):
+      results = {}
+      for name, test in tests.items():
+          try:
+              test()
+              results[name] = "ok"
+          except AssertionError:
+              results[name] = "failed"
+          except Exception:
+              results[name] = "error"
+      return results
+
+  def bad():
+      assert 1 == 2
+  ---
+  run_tests({"a": lambda: None, "b": lambda: 1 / 0}) == {"a": "ok", "b": "error"} :: Tells ok and error apart
+  run_tests({"c": lambda: (_ for _ in ()).throw(AssertionError())}) == {"c": "failed"} :: Recognizes a failed check
+  run_tests({}) == {} :: Works without tests
+match: What does each name tell you if the test fails?
+  test_empty_cart_costs_nothing = the special case of an empty cart is broken
+  test_1 = nothing at all
+  test_discount_starts_at_100 = the edge of the rule is wrong
+  test_unknown_product_raises_keyerror = the error handling is broken
+sort: Good test or poor test?
+  Good: Checks one behavior ; Gives the same result every time ; Runs in milliseconds
+  Poor: Needs the internet ; Passes only on Mondays ; Checks nothing, but calls the function
+out: Does this test fail?
+  def test_total():
+      sum([1, 2]) == 4
+
+  test_total()
+  print("passed")
+  ---
+  failed
+  3
+  AssertionError
+  why: The word assert is missing. The comparison is worked out and thrown away.
+? What does pytest look for by itself? | Files and functions whose names begin with `test_` | Functions with the word assert in their docstring | All functions that have no parameters | Files that lie in a folder with the name of the program | So the names are part of the system.
+? A test has no `assert`. What can it still find? | Only that the code runs without an exception | Every wrong result, since pytest compares it with the last run | Nothing, because pytest skips such tests | All mistakes in the parameters of the function | That is a start, but a weak test.
+
+= Choose good cases | Find the inputs that break programs.
+Do not test ten ordinary numbers. Test one ordinary case, the **edges**, the **empty** case and **nonsense**.
+|Kind|For “a grade from 0 to 100, passed from 50”
+|ordinary|70
+|edges|49, 50, 0, 100
+|empty or missing|"", None
+|nonsense|-1, 101, "abc"
+py: Your tests are tested! Write `check(passed)` that uses `assert` to test a function `passed(score)`: it must return `True` from 50 and `False` below. Your checks must accept the right version and catch three broken ones.
+  # Your code, for example: assert passed(70) is True
+
+  def catches(version):
+      try:
+          check(version)
+      except AssertionError:
+          return True
+      return False
+  ---
+  def check(passed):
+      assert passed(70) is True
+      assert passed(50) is True
+      assert passed(49) is False
+      assert passed(0) is False
+
+  def catches(version):
+      try:
+          check(version)
+      except AssertionError:
+          return True
+      return False
+  ---
+  catches(lambda s: s >= 50) is False :: Accepts the right version
+  catches(lambda s: s > 50) is True :: Catches a version that fails at exactly 50
+  catches(lambda s: s >= 49) is True :: Catches a version that passes 49
+  catches(lambda s: True) is True :: Catches a version that always says yes
+py: Now test `average(numbers)`, which returns the average, and 0 for an empty list. Write `check(average)`.
+  # Your code
+
+  def catches(version):
+      try:
+          check(version)
+      except Exception:
+          return True
+      return False
+  ---
+  def check(average):
+      assert average([2, 4]) == 3
+      assert average([1, 2]) == 1.5
+      assert average([5]) == 5
+      assert average([]) == 0
+
+  def catches(version):
+      try:
+          check(version)
+      except Exception:
+          return True
+      return False
+  ---
+  catches(lambda n: sum(n) / len(n) if n else 0) is False :: Accepts the right version
+  catches(lambda n: sum(n) / len(n)) is True :: Catches the crash with an empty list
+  catches(lambda n: sum(n) // len(n) if n else 0) is True :: Catches one that cuts off decimals
+  catches(lambda n: n[0] if n else 0) is True :: Catches one that takes the first number
+sort: Parcels up to and including 5 kg cost $9, heavier ones $20. Which value is at the edge?
+  Edge: 5 ; 5.01
+  Ordinary: 2 ; 40
+  Nonsense: -3 ; "heavy"
+match: Which edge is worth a test?
+  a list = empty, one item, several items
+  a date range = the first and the last day
+  a text = empty, only spaces, letters such as é or 你
+  a page number = the first, the last, one after the last
+eval:
+  round(sum([1, 2]) / len([1, 2]), 1) | 1 | 3.0 | 2
+  "é" == "é" | False | None | 'é'
+? Why test exactly 50 and 49, not 60 and 40? | Mistakes such as `>` for `>=` show only at the edge | Small numbers are easier to compare for the computer | 60 and 40 are too far apart to be tested together | pytest runs only tests that contain the limit | 60 and 40 pass with both signs.
+? 100% of the lines are run by tests. Is the program free of bugs? | No, running a line does not mean checking its result | Yes, that is what 100% coverage means | Yes, unless there are fewer than ten tests | No, since coverage counts only the comments | Coverage shows what is surely untested, no more.
+
+= Many cases, one test | Use parameters, exceptions and tolerance.
+pytest can run one test with many values, and it checks expected errors:
+```
+import pytest
+
+@pytest.mark.parametrize("text, expected", [("12", 12), (" 7 ", 7), ("-3", -3)])
+def test_to_number(text, expected):
+    assert to_number(text) == expected
+
+def test_refuses_words():
+    with pytest.raises(ValueError):
+        to_number("ten")
+
+assert total == pytest.approx(0.3)      # for decimals
+```
+match: Which tool for which need?
+  parametrize = the same check with ten inputs
+  pytest.raises = an error is the right answer
+  pytest.approx = decimals that are off by a hair
+  pytest -k price = run only tests with “price” in the name
+py: Build your own `raises`. Write `raises(error, function, *args)` that returns `True` if the call raises exactly this kind of error (or a subclass), `False` if it raises nothing. Other errors pass through.
+  # Your code
+  ---
+  def raises(error, function, *args):
+      try:
+          function(*args)
+      except error:
+          return True
+      return False
+  ---
+  raises(ValueError, int, "ten") is True :: Recognizes the expected error
+  raises(ValueError, int, "10") is False :: Notices when no error comes
+  raises(ZeroDivisionError, lambda: raises(ValueError, lambda: 1 / 0)) is True :: Lets other errors through
+py: Write `cases_for_leap()` that returns a list of `(year, expected)` pairs to test a leap year function. Rule: divisible by 4, but not by 100, unless also by 400. Your cases must catch four broken versions.
+  # Your code
+  ---
+  def cases_for_leap():
+      return [(2024, True), (2023, False), (1900, False), (2000, True)]
+  ---
+  all((y % 4 == 0 and y % 100 != 0 or y % 400 == 0) == e for y, e in cases_for_leap()) :: Your expected answers are right
+  any((y % 4 == 0) != e for y, e in cases_for_leap()) :: Catches “every fourth year”
+  any((y % 4 == 0 and y % 100 != 0) != e for y, e in cases_for_leap()) :: Catches a version without the rule for 400
+  any(True != e for y, e in cases_for_leap()) and any(False != e for y, e in cases_for_leap()) :: Catches “always” and “never”
+out: Why approx?
+  print(0.1 + 0.2 == 0.3, abs(0.1 + 0.2 - 0.3) < 1e-9)
+  ---
+  True True
+  False False
+  True False
+  why: The tiny error makes == fail. Compare with a tolerance.
+sort: Which check fits?
+  ==: The number of rows ; A text
+  approx: An average ; An amount after interest
+eval:
+  1900 % 4 == 0 and 1900 % 100 != 0 or 1900 % 400 == 0 | True | 0 | 1900
+  2000 % 400 == 0 | False | 5 | 0
+? Why not write ten asserts in one test instead of using parameters? | The first failure hides all the others | pytest allows only three asserts for each test | Ten asserts take ten times as long to read | Asserts after the third are skipped | With parameters, each case is reported on its own.
+? What is wrong with `with pytest.raises(Exception):`? | It is satisfied with any error, even a typing mistake | It stops all of the tests that come after it | It works only for errors you wrote yourself | It needs the text of the error as well | Name the exact error you expect.
+
+= Prepare and replace | Use fixtures and stand-ins.
+Many tests need the same start: a filled cart, a temporary folder. In pytest a **fixture** prepares it and hands it over by name.
+```
+@pytest.fixture
+def cart():
+    c = Cart()
+    c.add("cup", 5, 2)
+    return c
+
+def test_total(cart):            # gets a fresh cart
+    assert cart.total == 10
+
+def test_save(tmp_path):         # a ready-made one: an empty folder
+    ...
+```
+Things that are slow, costly or random are replaced by **stand-ins**.
+match: What replaces what in a test?
+  a function that fills a list = the mail server
+  a fixed date = the clock
+  a folder that disappears = your real files
+  a prepared answer = the web service
+py: `notify(users, send, now)` sends `Good morning` before 12 o’clock and `Good day` later to every user, and skips those with `quiet: True`. Write `check(notify)`, which tests it with a stand-in for `send`. It must catch three broken versions.
+  # send(name, text) is called for each user. now is the hour, 0 to 23.
+  # Your code
+
+  def good(users, send, now):
+      for u in users:
+          if not u.get("quiet"):
+              send(u["name"], "Good morning" if now < 12 else "Good day")
+
+  def catches(version):
+      try:
+          check(version)
+      except AssertionError:
+          return True
+      return False
+  ---
+  def check(notify):
+      def run(now):
+          sent = []
+          notify([{"name": "Ana"}, {"name": "Bo", "quiet": True}], lambda n, t: sent.append((n, t)), now)
+          return sent
+
+      assert run(11) == [("Ana", "Good morning")]
+      assert run(12) == [("Ana", "Good day")]
+
+  def good(users, send, now):
+      for u in users:
+          if not u.get("quiet"):
+              send(u["name"], "Good morning" if now < 12 else "Good day")
+
+  def catches(version):
+      try:
+          check(version)
+      except AssertionError:
+          return True
+      return False
+  ---
+  catches(good) is False :: Accepts the right version
+  catches(lambda us, send, now: [send(u["name"], "Good morning" if now < 12 else "Good day") for u in us]) is True :: Catches one that disturbs quiet users
+  catches(lambda us, send, now: [send(u["name"], "Good morning" if now <= 12 else "Good day") for u in us if not u.get("quiet")]) is True :: Catches a mistake at 12 o’clock
+  catches(lambda us, send, now: None) is True :: Catches one that sends nothing
+out: `Mock` from the standard library records calls.
+  from unittest.mock import Mock
+  send = Mock(return_value="ok")
+  answer = send("Ana", text="hi")
+  print(answer, send.call_count)
+  ---
+  Ana 1
+  ok 0
+  hi 2
+  why: It returns what you prepared, and counts how often it was called.
+sort: Real thing or stand-in?
+  Real: Your own rules ; Simple data classes
+  Stand-in: Paying with a credit card ; The weather service ; Waiting for an hour
+order: Test code that reads from a web service.
+  Hand the reading function over as a parameter
+  Save one real answer as an example
+  Test your code with this example
+  Add an example of an error
+  Try the real service now and then, separately
+? Why does every test get a fresh cart from the fixture? | Tests must not influence each other | A used cart takes more memory | pytest cannot store objects between tests | The cart would become slower with time | They must pass alone and in any order.
+? Your tests replace so much that hardly any real code runs. What do they prove? | Little, since they test mostly the stand-ins | Everything, because nothing can go wrong | That the program works without the internet | That the stand-ins are faster than the real thing | Replace the borders of your program, not its heart.
+
+= Project: test first | Build a function by writing its tests first.
+**Test-driven development**: write a small test, see it fail, write just enough code, tidy up, repeat. Let us build `roman(n)`, which turns 1 to 3999 into Roman numerals.
+order: The rhythm.
+  Red: write a test that fails
+  Green: write the simplest code that passes
+  Refactor: improve the code, tests stay green
+  Choose the next small step
+|Step|New test|Idea
+|1|1 → I, 3 → III|repeat I
+|2|5 → V, 6 → VI|take the largest value that fits
+|3|4 → IV, 9 → IX|add IV and IX to the list of values
+|4|1994 → MCMXCIV|the complete list
+py: Write `roman(n)`. Raise a `ValueError` outside 1 to 3999.
+  # Your code
+
+  def refused(n):
+      try:
+          roman(n)
+      except ValueError:
+          return True
+  ---
+  VALUES = [(1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"),
+            (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
+
+  def roman(n):
+      if not 1 <= n <= 3999:
+          raise ValueError("Only 1 to 3999")
+      text = ""
+      for value, sign in VALUES:
+          while n >= value:
+              text += sign
+              n -= value
+      return text
+
+  def refused(n):
+      try:
+          roman(n)
+      except ValueError:
+          return True
+  ---
+  [roman(n) for n in (1, 3, 5, 6)] == ["I", "III", "V", "VI"] :: Steps 1 and 2
+  [roman(n) for n in (4, 9, 14, 40)] == ["IV", "IX", "XIV", "XL"] :: Step 3
+  roman(1994) == "MCMXCIV" and roman(3999) == "MMMCMXCIX" :: Step 4
+  refused(0) and refused(4000) :: Refuses numbers outside the range
+py: A strong kind of test checks a **property** for all inputs. Write `back(text)` that turns a Roman numeral into a number, so that `back(roman(n)) == n` holds for all n. A smaller sign before a larger one is subtracted.
+  # Your code
+  ---
+  def back(text):
+      value = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+      numbers = [value[c] for c in text]
+      total = 0
+      for i, n in enumerate(numbers):
+          if i + 1 < len(numbers) and numbers[i + 1] > n:
+              total -= n
+          else:
+              total += n
+      return total
+  ---
+  back("MCMXCIV") == 1994 :: Reads 1994
+  (lambda R: all(back(R(n)) == n for n in range(1, 4000)))(lambda n: "M" * (n // 1000) + ["", "C", "CC", "CCC", "CD", "D", "DC", "DCC", "DCCC", "CM"][n // 100 % 10] + ["", "X", "XX", "XXX", "XL", "L", "LX", "LXX", "LXXX", "XC"][n // 10 % 10] + ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][n % 10]) :: Right for every number from 1 to 3999
+match: Which property could you test?
+  sorting = the result has the same items, and none is larger than the next
+  saving and loading = you get back what you saved
+  removing duplicates = doing it twice changes nothing more
+  a discount = the price never rises and never falls below zero
+sort: When does writing the test first help most?
+  Helps: The rule is clear and tricky ; You are repairing a bug
+  Helps little: You are trying out what is possible at all ; The look of a page
+eval:
+  sorted(sorted([3, 1, 2])) == sorted([3, 1, 2]) | False | [1, 2, 3] | None
+  "I" * 3 | 'I3' | ['I', 'I', 'I'] | 3
+? Why see the test fail first? | To know that it can notice the missing code at all | To make the test run faster the second time | Because pytest shows only tests that have failed before | To train your patience before the real work | A test that never failed may be checking nothing.
+? What does “the simplest code that passes” protect you from? | Building things nobody has asked for | Writing any code twice | Slow programs | Having to refactor | The next test will ask for more, if it is needed.
+
+= Read a traceback | Follow an error back to its cause.
+A traceback is read from the **bottom**: what happened, then where, then who called it. The cause is often a few steps higher than the crash.
+```
+Traceback (most recent call last):
+  File "main.py", line 14, in <module>
+    print(report("may.csv"))
+  File "main.py", line 9, in report
+    return average(read(path))
+  File "main.py", line 3, in average
+    return sum(numbers) / len(numbers)
+ZeroDivisionError: division by zero
+```
+order: Read it from the crash to the beginning.
+  A division by zero
+  in average, line 3
+  called from report, line 9
+  called from the last line of the program
+match: Which question do you ask next?
+  division by zero = why is the list empty?
+  'NoneType' object is not subscriptable = which function returned None?
+  list index out of range = is the list shorter than expected?
+  could not convert string to float = which text was it?
+py: Write `innermost(text)` that takes a traceback as text and returns `(function, line)` of the **last** entry `File ..., line N, in NAME`.
+  import re
+  # Your code
+  ---
+  import re
+
+  def innermost(text):
+      name, line = None, None
+      for number, function in re.findall(r"line (\d+), in (\S+)", text):
+          name, line = function, int(number)
+      return name, line
+  ---
+  innermost('File "m.py", line 14, in <module>\n  x\nFile "m.py", line 3, in average\n  y\nZeroDivisionError') == ("average", 3) :: Finds the place of the crash
+sort: Where does the mistake probably lie?
+  Where it crashed: A typing error in a name on this line
+  Further up: average gets an empty list ; a function gets None because another found nothing
+out: What does this print?
+  def f():
+      return g()
+  def g():
+      return {}["x"]
+
+  try:
+      f()
+  except KeyError as e:
+      print(type(e).__name__, e)
+  ---
+  KeyError x
+  IndexError 'x'
+  x
+  why: str of a KeyError shows the key with its quotes.
+`raise NewError("...") from e` keeps the old error visible: “The above exception was the direct cause of ...”.
+? The crash is in line 3 of `average`, which is clearly correct. What does that suggest? | The wrong data came from the caller | Python has shown the wrong line number | The function must be written in another way | The computer has run out of memory | Follow the data upward.
+? The last call in the traceback is inside a library. Is the library broken? | Hardly ever, look at the last line of your own code | Yes, since the error happened there | Yes, install an older version at once | No, because libraries cannot raise errors | You probably handed it something unexpected.
+
+= Use the debugger | Stop the program and look around.
+`breakpoint()` stops the program at this line and lets you look around. Editors such as Visual Studio Code do the same with a click beside the line number.
+|Command|Meaning
+|`n`|next line
+|`s`|step into the function
+|`p x`|show x
+|`w`|where am I?
+|`c`|continue
+match: What do you type?
+  see the value of total = p total
+  go to the next line of this function = n
+  look inside the function that is called now = s
+  run on until the next stop = c
+On this page we use a small helper that records each step.
+play: The helper prints the variables after every line. Find the round in which it goes wrong.
+  import sys
+  def watch(f, *args):
+      def trace(frame, event, arg):
+          if frame.f_code is f.__code__ and event in ("line", "return"):
+              print(f"line {frame.f_lineno - f.__code__.co_firstlineno}: {dict(frame.f_locals)}")
+          return trace
+      sys.settrace(trace)
+      try: return f(*args)
+      finally: sys.settrace(None)
+
+  def largest(numbers):
+      best = 0
+      for n in numbers:
+          if n > best:
+              best = n
+      return best
+
+  print("result:", watch(largest, [-5, -2, -9]))
+py: Now repair `largest`, so that it works for negative numbers too. For an empty list it returns `None`.
+  def largest(numbers):
+      best = 0
+      for n in numbers:
+          if n > best:
+              best = n
+      return best
+  ---
+  def largest(numbers):
+      best = None
+      for n in numbers:
+          if best is None or n > best:
+              best = n
+      return best
+  ---
+  largest([-5, -2, -9]) == -2 :: Works for negative numbers
+  largest([3, 8, 1]) == 8 :: Still works for others
+  largest([]) is None :: An empty list gives `None`
+sort: Which tool first?
+  A print: One value in a short script ; A program on a distant server that you cannot stop
+  The debugger: A loop where many variables change ; You do not know the code
+  A test: A case that must never fail again
+order: Use the debugger well.
+  Find an input that shows the fault
+  Set a stop shortly before the suspected place
+  Compare each variable with what you expect
+  Find the first difference
+  Repair it and keep the input as a test
+? A loop runs 10,000 times and fails only at item 7,312. What is practical? | A conditional stop, such as `if i == 7312: breakpoint()` | Pressing `n` until the right round comes | Removing the first 7,000 items from the program | Printing all the variables in every round | Editors offer conditional stops as well.
+? What is the best first question when debugging? | What did I expect, and what happened instead? | Who has written this line, and when? | Which library could be to blame for it? | How can I rewrite this program quickly? | Without an expectation, you cannot find a difference.
+
+= Narrow it down | Find faults by halving.
+Is the fault in the first or the second half? Check in the middle, throw away the good half, repeat. 1,000 steps need only about 10 checks.
+eval:
+  math.ceil(math.log2(1000)) | 500 | 100 | 3
+  1000 // 2 // 2 // 2 | 500 | 167 | 1
+py: Version 1 works and the newest one is broken. Write `first_bad(n, is_bad)` that finds the first broken version from 1 to `n` with as few calls of `is_bad(version)` as possible. All versions after the first bad one are bad too.
+  # Your code
+
+  def count(n, bad):
+      calls = []
+      return first_bad(n, lambda v: (calls.append(v), v >= bad)[1]), len(calls)
+  ---
+  def first_bad(n, is_bad):
+      low, high = 1, n
+      while low < high:
+          middle = (low + high) // 2
+          if is_bad(middle):
+              high = middle
+          else:
+              low = middle + 1
+      return low
+
+  def count(n, bad):
+      calls = []
+      return first_bad(n, lambda v: (calls.append(v), v >= bad)[1]), len(calls)
+  ---
+  all(count(20, b)[0] == b for b in range(2, 21)) :: Finds every possible version
+  count(1000, 637)[0] == 637 and count(1000, 637)[1] <= 11 :: Needs at most 11 checks for 1,000 versions
+> Git does exactly this with `git bisect`.
+py: A file with many lines crashes your program because of **one** line. Write `culprit(lines, works)` that finds this line by halving. `works(part)` says whether the program survives a list of lines.
+  # Your code
+  ---
+  def culprit(lines, works):
+      while len(lines) > 1:
+          half = len(lines) // 2
+          first, second = lines[:half], lines[half:]
+          lines = second if works(first) else first
+      return lines[0]
+  ---
+  culprit(["a", "b", "BAD", "c", "d"], lambda part: "BAD" not in part) == "BAD" :: Finds the line
+  culprit([str(i) for i in range(100)], lambda part: "77" not in part) == "77" :: Finds it among 100
+match: What do you halve?
+  a file that cannot be read = its lines
+  “it worked last month” = the versions since then
+  a page that looks wrong = the style rules, half switched off
+  a long function = with a check in the middle
+sort: Is halving possible?
+  Yes: The fault appears every time with this file ; It began with some change
+  No, first make it repeatable: It fails about once a week ; It fails only on Ana’s computer
+order: A fault that appears only sometimes.
+  Collect what is known about each failure
+  Look for something they have in common
+  Fix the clock, the random numbers and the order
+  Repeat until it fails reliably
+  Then narrow it down
+? Halving needs one thing above all. Which? | A quick and certain test for good or bad | A computer with two processors | A program with an even number of lines | The help of a second person | If the test itself is unsure, you walk in the wrong direction.
+? “Works on my machine.” What do you compare first? | Versions of Python and packages, settings and data | The size of the two screens | The age of the two computers | The number of lines in the program | Virtual environments exist for this reason.
+
+= Handle errors like a professional | Decide where to catch and what to say.
+Catch an error only where you can **do** something about it. Let it rise otherwise. At the top of the program, turn it into a clear message.
+sort: Where is this error best handled?
+  Close to the cause: The network failed, try again ; One row is broken, note it and go on
+  At the top: The settings file is missing, the program cannot start ; Something nobody expected
+  Not at all: A misspelled name in your own code
+spot: Mark the harmful lines.
+  try:
+      data = load(path)
+  * except Exception: pass :: The error vanishes, and the program goes on with nothing. Nobody will find the cause.
+  except FileNotFoundError: data = []
+  * except ValueError: print("Error") :: Which file, which value? Say what happened and what the user can do.
+py: Write `load_prices(path)` that reads lines such as `cup;5`. Raise your own `DataError` with a helpful text: `prices.txt: file not found`, or `prices.txt, line 2: price is not a number: abc`. Use `raise ... from e`. Return a dictionary.
+  class DataError(Exception):
+      pass
+  # Your code
+
+  def message(path):
+      try:
+          return load_prices(path)
+      except DataError as e:
+          return str(e)
+  ---
+  class DataError(Exception):
+      pass
+
+  def load_prices(path):
+      prices = {}
+      try:
+          with open(path, encoding="utf-8") as f:
+              for n, line in enumerate(f, start=1):
+                  name, price = line.strip().split(";")
+                  try:
+                      prices[name] = float(price)
+                  except ValueError as e:
+                      raise DataError(f"{path}, line {n}: price is not a number: {price}") from e
+      except FileNotFoundError as e:
+          raise DataError(f"{path}: file not found") from e
+      return prices
+
+  def message(path):
+      try:
+          return load_prices(path)
+      except DataError as e:
+          return str(e)
+  ---
+  message("good.txt") == {"cup": 5.0, "pen": 2.5} :: Reads a good file
+  message("bad.txt") == "bad.txt, line 2: price is not a number: abc" :: Names file, line and value
+  message("gone.txt") == "gone.txt: file not found" :: Names the missing file
+  ---
+  open("good.txt", "w").write("cup;5\npen;2.5\n"); open("bad.txt", "w").write("cup;5\npen;abc\n")
+match: What should the message contain?
+  what happened = the price is not a number
+  where = prices.txt, line 2
+  what was found = abc
+  what to do = correct the line and start again
+eval:
+  "cup;5".split(";") | ['cup;5'] | ('cup', '5') | {'cup': '5'}
+  isinstance(FileNotFoundError(), OSError) | False | OSError | None
+order: From the error to the user.
+  A line contains “abc” where a price should be
+  float raises a ValueError
+  The loader raises a DataError with file and line
+  The top of the program prints it and ends with code 1
+? Why a `DataError` of your own rather than letting the `ValueError` through? | The caller learns which file and line, not just “could not convert” | A ValueError cannot be caught outside a function | Your own errors do not stop the program | Python shows only the errors you have written yourself | And with `from e`, the original stays visible.
+? When is “let it crash” the right choice? | When going on would produce wrong results | When users are used to it | When the program is shorter than 100 lines | When the error message looks good | A crash is honest. Quiet nonsense is not.
+
+= Project: rescue a program | Find and fix five faults.
+This program should read orders and print the revenue per customer. It has five faults. Work like a professional: find a small input, read the error, test one idea at a time.
+play: Run it and look at the errors one after another.
+  def read(text):
+      orders = []
+      for line in text.split("\n"):
+          customer, amount = line.split(",")
+          orders.append((customer, amount))
+      return orders
+
+  def revenue(orders):
+      total = {}
+      for customer, amount in orders:
+          total[customer] = total[customer] + amount
+      return total
+
+  def report(total):
+      lines = []
+      for customer in sorted(total, key=total.get):
+          lines.append(f"{customer}: {total[customer]:.2f}")
+          return lines
+
+  text = "Ana,10.50\nBo,20\n\nana ,5\n"
+  print("\n".join(report(revenue(read(text)))))
+py: Repair it. Empty lines are skipped. `ana ` and `Ana` are the same customer (spaces removed, `.title()`). The largest revenue comes first.
+  def read(text):
+      orders = []
+      for line in text.split("\n"):
+          customer, amount = line.split(",")
+          orders.append((customer, amount))
+      return orders
+
+  def revenue(orders):
+      total = {}
+      for customer, amount in orders:
+          total[customer] = total[customer] + amount
+      return total
+
+  def report(total):
+      lines = []
+      for customer in sorted(total, key=total.get):
+          lines.append(f"{customer}: {total[customer]:.2f}")
+          return lines
+  ---
+  def read(text):
+      orders = []
+      for line in text.split("\n"):
+          if not line.strip():
+              continue
+          customer, amount = line.split(",")
+          orders.append((customer.strip().title(), float(amount)))
+      return orders
+
+  def revenue(orders):
+      total = {}
+      for customer, amount in orders:
+          total[customer] = total.get(customer, 0) + amount
+      return total
+
+  def report(total):
+      lines = []
+      for customer in sorted(total, key=total.get, reverse=True):
+          lines.append(f"{customer}: {total[customer]:.2f}")
+      return lines
+  ---
+  read("Ana,1\n\nana ,5\n") == [("Ana", 1.0), ("Ana", 5.0)] :: Reads, cleans and converts
+  revenue([("Ana", 1.0), ("Bo", 2.0), ("Ana", 5.0)]) == {"Ana": 6.0, "Bo": 2.0} :: Adds up for each customer
+  report({"Ana": 15.5, "Bo": 20.0}) == ["Bo: 20.00", "Ana: 15.50"] :: Lists everyone, largest first
+  report({}) == [] :: Works without customers
+match: Which fault caused which sign?
+  not enough values to unpack = an empty line was not skipped
+  KeyError: 'Ana' = the first order of a customer has no total yet
+  only one line in the report = return stands inside the loop
+  amounts are glued together = the text was never turned into a number
+order: How did you work?
+  Took a text with two lines
+  Fixed the first error
+  Ran it again and met the next one
+  Added the strange cases
+  Kept the inputs as tests
+sort: Fault in the code or in the data?
+  Code: return inside the loop ; The order of the report
+  Data, but the code must cope: An empty line ; “ana ” with a space
+eval:
+  "ana ".strip().title() | 'ana' | 'ANA' | 'Ana '
+  "10.50" + "5" | 15.5 | '15.50' | 15
+? Why did the five faults not all show at once? | The program stops at the first one it meets | Python reports only one error for each file and day | The others were created by your repairs | Faults further down are less important | So test again after each repair.
+? All repaired. What is the last step? | Write a test for each fault that you found | Delete the example text | Add three new functions while you are here | Write the program again, with other names | Then none of them can return unnoticed.
+
+= Keep the history: Git | Save versions of your work.
+**Git** remembers every saved state of a project. You can see what changed, go back, and try something without fear.
+```
+git init                      # once, in the project folder
+git add report.py             # choose what belongs to the next version
+git commit -m "Skip empty lines when reading orders"
+git log --oneline             # the list of versions
+git diff                      # what has changed since the last one
+```
+match: What does each command do?
+  git status = shows which files have changed
+  git add = puts a change on the list for the next commit
+  git commit = saves a version with a message
+  git diff = shows the changed lines
+  git log = lists the earlier versions
+order: Save one piece of work.
+  Change the code
+  Run the tests
+  git status, git diff: look at it
+  git add
+  git commit with a message
+sort: Good commit message?
+  Good: Fix rounding of totals below one cent ; Add option --json to wordtool
+  Poor: changes ; fixed stuff ; asdf
+sort: Does the file belong in Git?
+  Yes: The program ; The tests ; A README
+  No, into .gitignore: .env with passwords ; The folder .venv ; __pycache__
+py: Git shows changes line by line. Write `changes(old, new)` for two lists of lines. Return a list with `- line` for lines that are only in the old version, then `+ line` for lines that are only in the new one, each in its order.
+  # Your code
+  ---
+  def changes(old, new):
+      return [f"- {x}" for x in old if x not in new] + [f"+ {x}" for x in new if x not in old]
+  ---
+  changes(["a", "b", "c"], ["a", "x", "c"]) == ["- b", "+ x"] :: Shows what was removed and added
+  changes(["a"], ["a"]) == [] :: No change, no lines
+? Why small commits with one purpose each? | They can be understood, and undone, one by one | Git refuses commits with more than ten files | Small commits take up less space on the disk | The project then looks more active | “What broke it?” is then easy to answer.
+? A password was committed yesterday. Is it enough to delete the line and commit again? | No, it is still in the history, so change the password | Yes, only the newest version can be seen by others | Yes, if the commit message says that it was removed | No, the whole project must be started again | Treat every published password as stolen.
+
+= Go back without fear | Undo changes in Git.
+Because every commit is kept, nearly everything can be undone. Which command you need depends on **how far** the change has gone.
+|Situation|Command
+|changed, not yet added|`git restore file.py`
+|added by mistake|`git restore --staged file.py`
+|the last message has a typing error, not yet pushed|`git commit --amend`
+|a commit was a mistake and is already pushed|`git revert COMMIT`
+match: Which command fits the situation?
+  throw away today’s experiment in one file = git restore file.py
+  undo a published commit by a new, opposite one = git revert
+  put half-finished work aside for a moment = git stash
+  find who last changed a line, and why = git blame
+sort: Safe, or careful?
+  Safe: git status ; git log ; git revert
+  Careful, work can get lost: git reset --hard ; git push --force ; git restore on a file with new work
+py: A model of Git in a few lines. Write a class `Repo` with `commit(files, message)`, which stores a **copy** of the dictionary `files`, `log()`, which returns the messages, newest first, and `checkout(back)`, which returns a copy of the files `back` commits before the newest one (0 is the newest).
+  # Your code
+  ---
+  class Repo:
+      def __init__(self):
+          self._commits = []
+
+      def commit(self, files, message):
+          self._commits.append((dict(files), message))
+
+      def log(self):
+          return [m for f, m in reversed(self._commits)]
+
+      def checkout(self, back=0):
+          return dict(self._commits[-1 - back][0])
+  ---
+  (lambda r, f: (r.commit(f, "one"), f.update(a="2"), r.commit(f, "two"), r.checkout(1), r.checkout(0), r.log())[3:])(Repo(), {"a": "1"}) == ({"a": "1"}, {"a": "2"}, ["two", "one"]) :: Every version is kept as it was
+  (lambda r: (r.commit({"a": "1"}, "x"), r.checkout().update(a="9"), r.checkout())[2])(Repo()) == {"a": "1"} :: Nobody can change an old version
+out: What would happen without the copy?
+  history, files = [], {"a": "1"}
+  history.append(files)
+  files["a"] = "2"
+  history.append(files)
+  print(history)
+  ---
+  [{'a': '1'}, {'a': '2'}]
+  [{'a': '2'}]
+  [{'a': '1'}, {'a': '1'}]
+  why: Both entries are the same dictionary, so the old state is lost.
+order: You committed to `main` but wanted a branch. Nothing was pushed yet.
+  Make the branch here: git branch my-idea
+  Look at the log to be sure it holds your commit
+  Set main back by one: git reset --hard HEAD~1
+  Go to the branch: git switch my-idea
+eval:
+  ["one", "two", "three"][-1 - 1] | 'three' | 'one' | ['two']
+  list(reversed(["a", "b"])) | ['a', 'b'] | 'ba' | ('b', 'a')
+? Why use `revert` for commits that others already have? | History stays the same for everyone, and one commit is added | It deletes the commit from all of the other computers | It is the only command that works without the internet | It asks every colleague for permission first | Rewriting shared history causes trouble for the others.
+? You want to try something wild. What is the least risky way? | Commit, then make a branch for the experiment | Copy the whole folder under a new name every day | Work without Git until it is finished | Delete the old version first, to have more room | If it fails, you simply go back to `main`.
+
+= Branches and working together | Try ideas and share your work.
+A **branch** is a separate line of work. Try something there, and join it with the main line when it is ready.
+```
+git switch -c faster-search       # make a branch and go there
+...work and commit...
+git switch main
+git merge faster-search           # bring the work in
+git push                          # send it to GitHub
+```
+order: The usual way in a team.
+  Make a branch
+  Commit your work there
+  Push it and open a pull request
+  Others read it, and the tests run
+  Merge it into main
+match: What do the words mean?
+  repository = the project with its whole history
+  branch = a separate line of commits
+  merge = join two lines of work
+  pull request = “please look at my change before it is taken over”
+  conflict = both sides changed the same lines
+py: A conflict looks like this: `<<<<<<<`, your lines, `=======`, their lines, `>>>>>>>`. Write `both_sides(text)` that returns `(yours, theirs)` as two lists of lines for a text with exactly one conflict.
+  # Your code
+  ---
+  def both_sides(text):
+      yours, theirs, side = [], [], None
+      for line in text.splitlines():
+          if line.startswith("<<<<<<<"):
+              side = yours
+          elif line.startswith("=======") and side is yours:
+              side = theirs
+          elif line.startswith(">>>>>>>"):
+              side = None
+          elif side is not None:
+              side.append(line)
+      return yours, theirs
+  ---
+  both_sides("a\n<<<<<<< HEAD\nprice = 5\n=======\nprice = 6\ntax = 1\n>>>>>>> new\nb") == (["price = 5"], ["price = 6", "tax = 1"]) :: Separates the two versions
+sort: What helps to avoid conflicts?
+  Helps: Merge often ; Small changes ; Talk about who works on what
+  Does not: Work alone for six weeks ; Reformat all files while doing something else
+sort: Good comment in a review?
+  Good: What happens here if the list is empty? ; Could this name say that it is in cents?
+  Poor: I would never write it like that ; Wrong
+eval:
+  "<<<<<<< HEAD".startswith("<<<<<<<") | False | 'HEAD' | 7
+  "a\nb\n".splitlines() | ['a', 'b', ''] | 'a b' | ['a\nb']
+? You want to go back to yesterday’s version of one file. What do you use? | `git restore --source=HEAD~1 file.py` | Delete the project and write it again | `git push` | Rename the file | `HEAD~1` is the version before the last one.
+? Why let the tests run automatically for every pull request? | Nobody can forget them, and all see the result | GitHub accepts only projects with tests | The tests are then written by GitHub | It makes the program itself run faster | This is called continuous integration, CI.
+
+= Environments and packages | Make your project run elsewhere.
+Write down what your project needs, with versions. Today this is done in `pyproject.toml`:
+```
+[project]
+name = "shop-report"
+version = "1.2.0"
+requires-python = ">=3.12"
+dependencies = ["requests>=2.32", "openpyxl>=3.1,<4"]
+```
+A new computer then needs: a virtual environment, and `python -m pip install .`
+match: Read the version rule.
+  requests>=2.32 = this version or a newer one
+  openpyxl>=3.1,<4 = from 3.1, but before the next large change
+  rich==13.7.1 = exactly this one
+  1.2.0 to 1.3.0 = new features, nothing should break
+  1.3.0 to 2.0.0 = something may break
+py: Write `is_newer(a, b)` that says whether version text `a` is newer than `b`. `1.10.0` is newer than `1.9.3`.
+  # Your code
+  ---
+  def is_newer(a, b):
+      def parts(v):
+          return [int(x) for x in v.split(".")]
+      return parts(a) > parts(b)
+  ---
+  is_newer("1.10.0", "1.9.3") is True :: Compares numbers, not letters
+  is_newer("2.0", "2.0") is False :: The same version is not newer
+  is_newer("1.2.3", "1.3.0") is False :: Compares from the left
+out: Why not compare the texts?
+  print("1.10.0" > "1.9.3")
+  ---
+  True
+  1.10.0
+  error
+  why: As text, the 1 of 10 comes before the 9.
+sort: Before you add a package, what speaks for it?
+  For it: Thousands use it, and it was updated this year ; It solves something difficult, such as reading PDF files
+  Against it: It replaces three lines of your own ; Its last change was eight years ago ; The name is one letter off a famous one
+order: Set up someone else’s project.
+  git clone
+  Make a virtual environment and switch it on
+  Install the project with its packages
+  Run the tests
+  Start changing things
+? What is a lock file good for? | Everyone gets exactly the same versions | It protects the project with a password | It stops others from changing the code | It keeps a file from being opened twice | Tools such as uv, Poetry or pip-tools create it.
+? A package you use releases version 5 with large changes. Your rule says `<5`. What happens? | Nothing, you keep version 4 until you decide | Your program stops working at once | Version 5 is installed, with a warning | The package is removed from your project | You choose the day of the change.
+
+= Project: ready to publish | Prepare a repository others can use.
+py: Write `missing_parts(files)`. `files` maps names to contents. Return the list of problems, in this order: `README` if `README.md` is missing or has fewer than 20 words, `license` if there is no `LICENSE`, `tests` if no name contains `test_`, `secrets` if any content contains `password =` or `api_key =` in any capitals.
+  # Your code
+  ---
+  def missing_parts(files):
+      problems = []
+      if len(files.get("README.md", "").split()) < 20:
+          problems.append("README")
+      if "LICENSE" not in files:
+          problems.append("license")
+      if not any("test_" in name for name in files):
+          problems.append("tests")
+      if any(s in text.lower() for text in files.values() for s in ("password =", "api_key =")):
+          problems.append("secrets")
+      return problems
+  ---
+  missing_parts({"README.md": "word " * 30, "LICENSE": "MIT", "tests/test_a.py": "x", "a.py": "print(1)"}) == [] :: A good repository
+  missing_parts({"a.py": "API_KEY = 'x'"}) == ["README", "license", "tests", "secrets"] :: Finds all four problems
+order: A good README.
+  What it does, in one sentence
+  How to install it
+  One example that can be copied
+  Where to get help
+  The license
+match: Which question does the file answer?
+  README.md = what is it, and how do I start?
+  LICENSE = what am I allowed to do with it?
+  CHANGELOG.md = what is new in this version?
+  CONTRIBUTING.md = how can I help?
+prompt: Write the first sentences of a README for `wordtool`, a command that counts the most frequent words in text files.
+  + Says what it does :: count|frequent|words
+  + Shows how to install it :: install|pip|clone
+  + Shows an example call :: wordtool .+|python .+
+  + Says what comes out :: prints|shows|output|result|lists
+  = wordtool counts the most frequent words in text files. Install it with `python -m pip install .` in this folder. Example: `wordtool letter.txt --top 5` prints the five most frequent words with their numbers. Add `--json` to get the result as JSON.
+sort: What does the license MIT allow?
+  Allowed: Use it in a product you sell ; Change it
+  Condition: Keep the notice with the names of the authors
+eval:
+  len("a b  c".split()) | 4 | 6 | 1
+  any("test_" in n for n in ["a.py", "tests/test_a.py"]) | False | 'test_' | None
+? A project without a license is on GitHub. May you use the code? | Not without asking, since all rights stay with the author | Yes, everything on GitHub is free for everyone | Yes, if you name the author in your program | Yes, as long as you do not sell it | A license gives permission. Without one there is none.
+? What makes strangers trust your project most? | An example that works at the first try | A long list of planned features | A drawing on the first page | Many commits on a single day | Try your own instructions on a fresh computer.
+
+= Code that reads well | Choose names and structure for people.
+Code is read far more often than it is written. Python has a common style, **PEP 8**. Tools such as **Ruff** check and format it for you.
+match: Which style fits which kind of name?
+  total_price = variable or function
+  ShoppingCart = class
+  MAX_RETRIES = a value that never changes
+  _helper = internal, for this module only
+sort: Better name?
+  Clear: days_until_due ; is_paid ; customers_by_city
+  Unclear: d2 ; flag ; data_new_final ; process
+play: The same function twice. Which one would you like to repair at midnight?
+  def f(l, x):
+      r = []
+      for i in l:
+          if i[2] > x and i[3] == False: r.append(i[0])
+      return r
+
+  def overdue_customers(invoices, max_days):
+      return [inv["customer"] for inv in invoices
+              if inv["days_open"] > max_days and not inv["paid"]]
+
+  print(f([("Ana", 1, 40, False)], 30), overdue_customers([{"customer": "Ana", "days_open": 40, "paid": False}], 30))
+py: Improve this function without changing what it does: clear names, `early return` in place of nested ifs. It must be called `ticket_price` and keep its two parameters.
+  def ticket_price(a, m):
+      if a >= 0:
+          if a < 6:
+              r = 0
+          else:
+              if m == True:
+                  r = 8
+              else:
+                  r = 12
+          return r
+      else:
+          raise ValueError("age")
+  ---
+  def ticket_price(age, is_member):
+      if age < 0:
+          raise ValueError(f"Age must not be negative: {age}")
+      if age < 6:
+          return 0
+      return 8 if is_member else 12
+  ---
+  [ticket_price(a, m) for a, m in ((3, False), (6, False), (30, True), (5, True))] == [0, 12, 8, 0] :: The prices are the same as before
+  "== True" not in src and src.count("else:") == 0 :: No `== True` and no nested else
+sort: Useful comment?
+  Useful: # The bank closes at 16:00, so later payments count for the next day ; # Workaround until version 3 of the library
+  Useless: # add 1 to i ; # loop over the customers
+eval:
+  (lambda paid: "ok" if not paid else "no")(False) | 'no' | False | True
+  "ShoppingCart".isidentifier() | False | 'ShoppingCart' | None
+order: Clean up an old function.
+  Have a test
+  Give it a name that says what it does
+  Rename the variables
+  Turn nested ifs into early returns
+  Take out parts with their own purpose
+? When is a comment better than a clearer name? | When it explains why, which the code cannot show | When the name would be longer than one letter | When the code is hard to read and must stay so | When the reader does not know Python | “What” belongs in the code, “why” in the comment.
+? Your team argues about quotes and spaces. What ends the argument? | A formatter that decides for everybody | A vote every Monday | The oldest member of the team | Leaving each file in its author’s style | Then reviews can be about what matters.
+
+= Type hints | Tell tools and readers what goes in and out.
+Type hints describe which types a function expects and returns. Python ignores them when it runs. Tools such as **mypy** or your editor use them to find mistakes **before** the program runs.
+```
+def total(prices: list[float], tax: float = 0.08) -> float:
+    return sum(prices) * (1 + tax)
+
+def find(name: str) -> dict | None:      # a dictionary, or nothing
+    ...
+```
+match: Read the hint.
+  list[str] = a list of texts
+  dict[str, int] = texts as keys, whole numbers as values
+  tuple[int, int] = exactly two whole numbers
+  str | None = a text or nothing
+  Callable[[int], str] = a function that takes a number and gives a text
+sort: What would a type checker say about this call? `def area(w: float, h: float) -> float`
+  Fine: area(2.0, 3.5) ; area(2, 3)
+  Mistake: area("2", 3) ; area(2) ; area(2, 3).upper()
+py: Write `average_by_name(rows)` with hints: it takes a `list[tuple[str, float]]` and returns a `dict[str, float]` with the average for each name.
+  # Your code
+  ---
+  def average_by_name(rows: list[tuple[str, float]]) -> dict[str, float]:
+      groups: dict[str, list[float]] = {}
+      for name, value in rows:
+          groups.setdefault(name, []).append(value)
+      return {name: sum(v) / len(v) for name, v in groups.items()}
+  ---
+  average_by_name([("a", 1), ("a", 3), ("b", 5)]) == {"a": 2, "b": 5} :: Works out the averages
+  average_by_name.__annotations__["return"] == dict[str, float] :: Has a hint for the result
+  len(average_by_name.__annotations__) == 2 :: Has a hint for the parameter
+py: Build a tiny checker. Write `check_call(function, *args)` that compares the arguments with the hints in `function.__annotations__` (only simple types such as `int` and `str`), in the order of the parameters. Return the names of the parameters that do not fit. The order is in `inspect.signature(function).parameters`.
+  import inspect
+  # Your code
+
+  def repeat(text: str, times: int) -> str:
+      return text * times
+  ---
+  import inspect
+
+  def check_call(function, *args):
+      hints = function.__annotations__
+      names = list(inspect.signature(function).parameters)
+      return [n for n, a in zip(names, args) if n in hints and not isinstance(a, hints[n])]
+
+  def repeat(text: str, times: int) -> str:
+      return text * times
+  ---
+  check_call(repeat, "ab", 2) == [] :: A good call
+  check_call(repeat, 5, "x") == ["text", "times"] :: Finds both wrong arguments
+out: Does Python check it?
+  def double(n: int) -> int:
+      return n * 2
+
+  print(double("ab"))
+  ---
+  error
+  4
+  None
+  why: Hints do nothing while the program runs. A checker would warn you.
+? What is the greatest gain of `-> str | None`? | The caller is reminded that nothing may come back | The function runs faster with it | Python then returns an empty text for nothing | It prevents the function from raising errors | Forgotten `None` is one of the most common crashes.
+? Where do you begin with hints in an old project? | With the functions that many others call | With every variable in every file at once | With the tests | With the shortest functions | The gain is greatest at the borders between parts.
+
+= Explain it: docstrings and examples | Write documentation that stays true.
+A docstring tells what a function does, what it needs, and what can go wrong. An example says more than three sentences. With **doctest**, Python checks the examples:
+```
+def initials(name):
+    """Return the initials of a name, with points.
+
+    >>> initials("Ana Lopez")
+    'A.L.'
+    """
+```
+`python -m doctest names.py` runs every example and compares the result.
+play: The example in the docstring is wrong. Run it, read the report, then correct the example.
+  import doctest
+
+  def initials(name):
+      """Return the initials of a name, with points.
+
+      >>> initials("Ana Lopez")
+      'A.L'
+      """
+      return "".join(w[0] + "." for w in name.split())
+
+  result = doctest.run_docstring_examples(initials, {"initials": initials})
+  print("finished")
+py: Write `shorten(text, limit)` with a docstring that contains at least two examples in the form of `>>>`. It returns the text unchanged if it has at most `limit` characters, otherwise the first `limit - 1` characters and `…`. The examples are run and must be true.
+  import doctest
+  # Your code
+
+  def examples():
+      finder = doctest.DocTestFinder().find(shorten, "shorten", globs={"shorten": shorten})
+      runner = doctest.DocTestRunner(verbose=False)
+      for test in finder:
+          runner.run(test, out=lambda text: None)
+      return runner.tries, runner.failures
+  ---
+  import doctest
+
+  def shorten(text, limit):
+      """Return text, cut to at most limit characters.
+
+      >>> shorten("tea", 5)
+      'tea'
+      >>> shorten("chocolate", 5)
+      'choc…'
+      """
+      return text if len(text) <= limit else text[:limit - 1] + "…"
+
+  def examples():
+      finder = doctest.DocTestFinder().find(shorten, "shorten", globs={"shorten": shorten})
+      runner = doctest.DocTestRunner(verbose=False)
+      for test in finder:
+          runner.run(test, out=lambda text: None)
+      return runner.tries, runner.failures
+  ---
+  shorten("tea", 3) == "tea" and shorten("chocolate", 5) == "choc…" :: Cuts long texts only
+  examples()[0] >= 2 :: The docstring has at least two examples
+  examples()[1] == 0 :: All the examples are true
+match: Which reader needs which text?
+  a new user = a tutorial that leads through one task
+  someone with a concrete problem = a short recipe
+  someone who looks up a parameter = the reference, made from docstrings
+  someone who asks why it was built like this = a page about the design
+sort: What belongs in a docstring?
+  Belongs: What it returns ; Which errors it raises ; The unit of a number, such as seconds
+  Does not: How the loop works inside ; Who wrote it, and when
+eval:
+  (lambda f: f.__doc__)(len) is None | True | None | ''
+  "chocolate"[:4] + "…" | 'choco…' | 'chocolate…' | 'choc'
+order: Write documentation for a tool.
+  Note what new users ask you
+  Write the shortest example that works
+  Explain the most important options
+  Let somebody try it without your help
+  Repair the places where they got stuck
+? What is the advantage of examples that are run as tests? | Nobody forgets to update them, since they fail | They replace all of the other tests of a project | They make the function itself run faster | Users can no longer copy them | Outdated documentation is worse than none.
+? A docstring says “returns the price”. What is missing for a careful reader? | The currency or unit, and what happens for unknown products | The name of the variable inside the function | The number of lines of the function | A sentence about how important prices are | Cents or dollars? None or an error?
+
+= Automatic checks | Let tools find mistakes for you.
+Set up tools once, and they check every change:
+|Tool|Finds
+|a formatter (ruff format, black)|nothing, it makes the code look the same everywhere
+|a linter (ruff)|unused names, risky habits
+|a type checker (mypy, pyright)|wrong types
+|tests (pytest)|wrong behavior
+match: Which tool finds it first?
+  a variable that is never used = the linter
+  a number is passed where a text is expected = the type checker
+  the discount begins at 101 rather than 100 = the tests
+  lines with 160 characters = the formatter
+py: Build a small linter with the module `ast`, which reads Python code as a tree. Write `lint(code)` that returns sorted warnings: `line 3: bare except` for `except:` without a kind, and `line 1: list as default` for a parameter whose default is a list. Hints: `ast.walk(ast.parse(code))`, `ast.ExceptHandler` with `type is None`, `ast.FunctionDef` with `args.defaults`, `ast.List`.
+  import ast
+  # Your code
+  ---
+  import ast
+
+  def lint(code):
+      found = []
+      for node in ast.walk(ast.parse(code)):
+          if isinstance(node, ast.ExceptHandler) and node.type is None:
+              found.append(f"line {node.lineno}: bare except")
+          if isinstance(node, ast.FunctionDef):
+              for d in node.args.defaults:
+                  if isinstance(d, ast.List):
+                      found.append(f"line {node.lineno}: list as default")
+      return sorted(found)
+  ---
+  lint("def f(a, b=[]):\n    pass") == ["line 1: list as default"] :: Finds a list as default
+  lint("try:\n    x = 1\nexcept:\n    pass") == ["line 3: bare except"] :: Finds a bare except
+  lint("try:\n    x = 1\nexcept ValueError:\n    pass") == [] :: Leaves good code alone
+order: What runs when you push a change?
+  A fresh computer is prepared
+  The project and its packages are installed
+  Formatter and linter check the style
+  The type checker runs
+  The tests run
+  Green or red appears next to your change
+sort: What can no tool decide?
+  A tool can: Is this import used? ; Do the types fit?
+  Only people can: Is this the feature the customer needs? ; Is this name understandable?
+eval:
+  len("x" * 160) > 88 | False | 160 | 88
+  sorted(["line 3: b", "line 1: a"])[0] | 'line 3: b' | 'a' | 1
+? A linter reports 900 warnings in an old project. What is a sensible start? | Fix the dangerous kinds first, and allow no new ones | Switch the linter off again | Fix all 900 on one afternoon | Hide all of them with a comment | Then the number falls with every change.
+? Why run the checks on a fresh computer and not only on yours? | Yours has things installed that others lack | Yours is too slow for tests | The fresh one finds more spelling mistakes | Tests may not run twice on the same computer | “Works on my machine” is not enough.
+
+= Project: a tested package | Bring it all together.
+You build a small library, `units`, that others can rely on.
+py: Write `convert(value: float, source: str, target: str) -> float` for lengths `mm`, `cm`, `m`, `km`, `in` (0.0254 m) and `ft` (0.3048 m). Unknown units raise a `UnitError` (your own class, built on `ValueError`) with the text `Unknown unit: yard`. Then write `convert_text(text)` that understands `5 km in m` (spaces as shown) and returns text such as `5000 m`, with at most 4 decimals and no needless zeros (`f"{x:.4f}".rstrip("0").rstrip(".")`).
+  # Your code
+
+  def message(*args):
+      try:
+          convert(*args)
+      except ValueError as e:
+          return type(e).__name__, str(e)
+  ---
+  METERS = {"mm": 0.001, "cm": 0.01, "m": 1, "km": 1000, "in": 0.0254, "ft": 0.3048}
+
+  class UnitError(ValueError):
+      """The unit is not known."""
+
+  def convert(value: float, source: str, target: str) -> float:
+      for unit in (source, target):
+          if unit not in METERS:
+              raise UnitError(f"Unknown unit: {unit}")
+      return value * METERS[source] / METERS[target]
+
+  def convert_text(text: str) -> str:
+      value, source, word, target = text.split()
+      result = f"{convert(float(value), source, target):.4f}".rstrip("0").rstrip(".")
+      return f"{result} {target}"
+
+  def message(*args):
+      try:
+          convert(*args)
+      except ValueError as e:
+          return type(e).__name__, str(e)
+  ---
+  abs(convert(1, "in", "cm") - 2.54) < 1e-9 and convert(5, "km", "m") == 5000 :: Converts lengths
+  message(1, "yard", "m") == ("UnitError", "Unknown unit: yard") :: Reports an unknown unit
+  convert_text("5 km in m") == "5000 m" and convert_text("1 ft in in") == "12 in" :: Understands texts
+  convert_text("1 mm in ft") == "0.0033 ft" :: Rounds to 4 decimals
+  convert.__annotations__.get("return") is float :: Has type hints
+py: Now test it. Write `check(convert)` with asserts that accepts the right version and catches four broken ones.
+  M = {"mm": 0.001, "cm": 0.01, "m": 1, "km": 1000, "in": 0.0254, "ft": 0.3048}
+  def good(v, a, b):
+      return v * M[a] / M[b]
+  # Your code
+
+  def catches(version):
+      try:
+          check(version)
+      except Exception:
+          return True
+      return False
+  ---
+  M = {"mm": 0.001, "cm": 0.01, "m": 1, "km": 1000, "in": 0.0254, "ft": 0.3048}
+  def good(v, a, b):
+      return v * M[a] / M[b]
+
+  def check(convert):
+      def near(a, b):
+          return abs(a - b) < 1e-6
+      assert near(convert(2, "km", "m"), 2000)
+      assert near(convert(1, "in", "cm"), 2.54)
+      assert near(convert(3, "ft", "ft"), 3)
+      assert near(convert(-1, "m", "cm"), -100)
+      for unit in M:
+          assert near(convert(convert(7, "m", unit), unit, "m"), 7)
+
+  def catches(version):
+      try:
+          check(version)
+      except Exception:
+          return True
+      return False
+  ---
+  catches(good) is False :: Accepts the right version
+  catches(lambda v, a, b: v * M[b] / M[a]) is True :: Catches one that turns the direction around
+  catches(lambda v, a, b: int(v * M[a] / M[b])) is True :: Catches one that cuts off decimals
+  catches(lambda v, a, b: abs(v) * M[a] / M[b]) is True :: Catches one that loses the minus sign
+  catches(lambda v, a, b: v * M[a] / M[b] if a != "mm" else v) is True :: Catches one that forgets the millimeters
+match: Which step gives which safety?
+  type hints = callers see what goes in and out
+  tests = a later change cannot break it unnoticed
+  a version number = users know when something changes
+  a README with an example = people can start
+order: Release version 1.0.0.
+  All checks are green
+  README and CHANGELOG are up to date
+  Set the version number
+  Commit and tag it
+  Publish, and try the installation yourself
+sort: Which change raises which number, coming from 1.4.2?
+  1.4.3: A wrong factor for ft is repaired
+  1.5.0: Miles are added
+  2.0.0: convert is renamed, and old calls no longer work
+eval:
+  "5000.0000".rstrip("0").rstrip(".") | '5000.' | '5' | 5000
+  round(1 * 0.3048 / 0.0254, 4) | 0.3048 | 0.0833 | 12
+? The round trip m → unit → m is checked for every unit. What does this catch? | A wrong or missing factor in one direction | A factor that is wrong in the same way both ways | A slow program | A missing README | A factor wrong both ways needs a check against a known value, such as 2.54.
+? What have you reached with Stage 2? | You can write programs that others use and change with confidence | You know every module of the standard library | You no longer make mistakes | You need no help from other programmers | Stage 3 puts it to work in the office, in data, on the web and in science.

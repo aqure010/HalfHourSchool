@@ -41,7 +41,7 @@ In this course, nothing after category 3 opens until the reading fluency gate is
 | Part | Status |
 |---|---|
 | Stage 1, Foundations (categories 1–3): 60 lessons, 316 activities. Enough for the AI course | Ready |
-| Stage 2, Writing good programs (categories 4–6). Needs Stage 1 | Planned |
+| Stage 2, Writing good programs (categories 4–6): 60 lessons on the standard library, classes, testing and tools. Needs Stage 1 | Ready |
 | Stage 3, Python at work (categories 7–10). Needs Stage 2 | Planned |
 | Stage 4, Advanced Python (categories 11–12). Needs Stage 2 and a Stage 3 category | Planned |
 
