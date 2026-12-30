@@ -1,0 +1,1417 @@
+= Iterators | Understand what a for loop really does.
+A `for` loop asks an object for an **iterator** with `iter()`, then calls `next()` again and again, until `StopIteration` comes.
+play: The loop, written out by hand. Then try the same with a text and with a dictionary.
+  numbers = [10, 20]
+  it = iter(numbers)
+  while True:
+      try:
+          x = next(it)
+      except StopIteration:
+          break
+      print(x)
+eval:
+  next(iter("abc")) | 'abc' | ['a'] | 'c'
+  next(iter([]), "nothing") | None | [] | ''
+  list(zip(*[iter("abcdef")] * 2)) | ['ab', 'cd', 'ef'] | [('a', 'a'), ('b', 'b')] | [('a', 'd'), ('b', 'e')]
+  iter([1]) is iter([1]) | True | [1] | None
+match: What is what?
+  iterable = can be asked for an iterator, such as a list
+  iterator = gives the next value each time, and remembers its place
+  StopIteration = the sign that nothing is left
+  __iter__ = the method that returns the iterator
+py: Write the class `Countdown(n)` so that `for x in Countdown(3)` gives 3, 2, 1, and that it can be used **more than once**. Do not store a list. `__iter__` must return a fresh iterator each time.
+  # Your code
+  ---
+  class Countdown:
+      def __init__(self, n):
+          self.n = n
+
+      def __iter__(self):
+          return iter(range(self.n, 0, -1))
+  ---
+  list(Countdown(3)) == [3, 2, 1] :: Counts down
+  (lambda c: (list(c), list(c)))(Countdown(2)) == ([2, 1], [2, 1]) :: A second loop begins again
+  list(Countdown(0)) == [] :: Zero gives nothing
+out: What is printed?
+  it = iter([1, 2, 3, 4])
+  for x in it:
+      print(x, next(it))
+  ---
+  1 1⏎2 2⏎3 3⏎4 4
+  1 2⏎2 3⏎3 4
+  1⏎2⏎3⏎4
+  why: The loop and `next` share one iterator, so each takes the value after the last one taken.
+sort: Can you loop over it twice?
+  Twice: A list ; range(5) ; A dictionary
+  Only once: An open file ; map(str, x) ; zip(a, b)
+order: What happens in `for line in file`?
+  iter(file) returns the file itself
+  next reads one line
+  The body of the loop runs
+  next raises StopIteration at the end
+  The loop ends quietly
+? `squares = map(square, x)`, then `max(squares)` works, but `min(squares)` fails afterwards. Why? | The iterator was used up by `max` | `min` cannot compare numbers from a map | `map` can only find the largest of the values | The numbers were sorted in between by `max` | Make a list if you need the values twice.
+? Why does an iterator also have `__iter__`? | So that it can be used in a for loop itself | So that it can begin again from the start | So that Python can work out its length first | So that it can be stored inside a dictionary | It simply returns `self`.
+
+= Generators | Produce values one by one.
+A function with `yield` is a **generator**. Calling it runs nothing yet. Each `next` runs it to the next `yield`, where it pauses and keeps all its variables.
+out: In which order do the lines appear?
+  def numbers():
+      print("start")
+      yield 1
+      print("again")
+      yield 2
+
+  g = numbers()
+  print("ready")
+  print(next(g))
+  print(next(g))
+  ---
+  start⏎ready⏎1⏎again⏎2
+  ready⏎start⏎again⏎1⏎2
+  start⏎again⏎ready⏎1⏎2
+  why: The call only creates the generator. Its first line runs with the first next.
+py: Write the generator `fibonacci()` that gives 1, 1, 2, 3, 5, 8, ... without end.
+  # Your code
+  ---
+  def fibonacci():
+      a, b = 1, 1
+      while True:
+          yield a
+          a, b = b, a + b
+  ---
+  [x for x, _ in zip(fibonacci(), range(7))] == [1, 1, 2, 3, 5, 8, 13] :: The first seven are right
+  (lambda g: [next(g) for _ in range(100)][-1])(fibonacci()) == 354224848179261915075 :: Also the hundredth
+py: Write `chunks(items, n)` that gives lists of `n` items each, the last one perhaps shorter. `items` may be **any** iterable, also a generator without a length.
+  # Your code
+  ---
+  def chunks(items, n):
+      part = []
+      for x in items:
+          part.append(x)
+          if len(part) == n:
+              yield part
+              part = []
+      if part:
+          yield part
+  ---
+  list(chunks([1, 2, 3, 4, 5], 2)) == [[1, 2], [3, 4], [5]] :: Cuts a list
+  list(chunks((x for x in "abcd"), 2)) == [["a", "b"], ["c", "d"]] :: Works with a generator
+  next(chunks(iter(int, 1), 3)) == [0, 0, 0] :: Works even without an end
+match: What does it do in a generator?
+  yield x = hands out a value and pauses
+  return = ends it
+  yield from other = hands out everything the other one gives
+  (x * 2 for x in y) = a generator in one line
+eval:
+  type(x for x in []).__name__ | 'list' | 'tuple' | 'function'
+  sum(x * x for x in range(4)) | 30 | [0, 1, 4, 9] | 6
+  sys.getsizeof(range(10**9)) < 100 | False | 10**9 | None
+sort: List or generator?
+  Generator: A log file of 40 GB ; Search until the first hit ; Values without end
+  List: You need the length ; You go through it five times
+order: What happens with `for n in numbers():` if the function has two yields?
+  The generator is created
+  Its code runs to the first yield
+  The body of the loop runs with this value
+  Its code goes on after the first yield
+  It reaches its end, and the loop stops
+? A generator contains a mistake, but calling it raises no error. Why? | Nothing has been run yet | Generators hide all errors | The mistake was corrected by Python | Errors in generators are only warnings | The error comes with the first `next`.
+? What does a generator need in memory for a billion values? | About as much as for ten | About eight billion bytes | One byte for each of the values | Twice as much as a list of them | Only its variables and its place are kept.
+
+= Pipelines | Connect generators like tubes.
+Each step takes values from the step before and hands on its own. Only one line at a time is in memory.
+```
+lines = read("server.log")
+errors = (l for l in lines if " 500 " in l)
+paths = (l.split()[1] for l in errors)
+print(Counter(paths).most_common(3))
+```
+py: Build three generators. `clean(lines)` gives each line without spaces at the ends and leaves out empty lines and those beginning with `#`. `numbers(lines)` gives each line as a `float`, and leaves out what is not a number. `running_mean(values)` gives the average of all values so far, after each value.
+  # Your code
+  ---
+  def clean(lines):
+      for line in lines:
+          line = line.strip()
+          if line and not line.startswith("#"):
+              yield line
+
+  def numbers(lines):
+      for line in lines:
+          try:
+              yield float(line)
+          except ValueError:
+              pass
+
+  def running_mean(values):
+      total = 0
+      for n, value in enumerate(values, 1):
+          total += value
+          yield total / n
+  ---
+  list(clean([" 5 ", "", "# note", "x"])) == ["5", "x"] :: Cleans the lines
+  list(numbers(["5", "x", "1.5"])) == [5.0, 1.5] :: Leaves out what is not a number
+  list(running_mean([2, 4, 6])) == [2, 3, 4] :: The average so far
+  list(running_mean(numbers(clean(["2", "#", " 4", "?"])))) == [2, 3] :: All three work together
+  next(running_mean(forever())) == 1 :: Nothing waits for the end of the input
+  ---
+  def forever():
+      while True: yield 1
+out: What is printed? Watch who asks whom.
+  def give():
+      for x in (1, 2):
+          print("give", x)
+          yield x
+
+  def double(values):
+      for x in values:
+          print("double", x)
+          yield x * 2
+
+  for y in double(give()):
+      print("got", y)
+  ---
+  give 1⏎give 2⏎double 1⏎double 2⏎got 2⏎got 4
+  give 1⏎give 2⏎double 1⏎got 2⏎double 2⏎got 4
+  double 1⏎give 1⏎got 2⏎double 2⏎give 2⏎got 4
+  why: Each value travels through the whole pipeline before the next one starts.
+match: What is it called?
+  a value is made only when someone asks for it = lazy
+  all values are made at once = eager
+  the last step that asks for values = consumer
+  a step that needs all values before it can begin = a bottleneck, such as sorting
+sort: Can this step work value by value?
+  Yes: Leaving out empty lines ; Changing units ; A running total
+  No, it needs everything: Sorting ; The median ; Reversing the order
+eval:
+  any(x > 2 for x in [1, 5, 1 / 1]) | 5 | [False, True] | None
+  list(x for x in [3, 1] if x > 5) | None | [3] | (3, 1)
+  next((x for x in [4, 7, 9] if x % 2), None) | 4 | [7, 9] | None
+> `next((x for x in items if ok(x)), None)` is the short form of “the first that fits, or None”. It stops searching at once.
+order: Find out why a pipeline gives nothing.
+  Turn the first step into a list and look at it
+  Add the next step and look again
+  Find the step after which it is empty
+  Test this step alone with a small list
+  Put the pipeline together again
+? `with open(path) as f: return (line for line in f)`. What goes wrong? | The file is closed before the first line is read | The file is read twice, once by each of the lines | A generator cannot read any lines from a file | The lines come out in the reverse order | Put the `with` inside a generator function.
+? Why does printing `list(pipeline)` for a test break the program after it? | The values are used up and nothing is left | `list` changes the values into texts | Printing closes all the open files as well | The pipeline remembers only its last value | Use it only while testing.
+
+= The tools of itertools | Combine ready-made building blocks.
+eval:
+  list(itertools.chain([1, 2], [3])) | [[1, 2], [3]] | [1, 2, [3]] | [6]
+  list(itertools.islice(itertools.count(10), 3)) | [10, 20, 30] | [3, 4, 5] | [0, 1, 2]
+  list(itertools.pairwise([1, 4, 9])) | [(1, 4, 9)] | [(1, 4)] | [(4, 1), (9, 4)]
+  list(itertools.accumulate([1, 2, 3])) | [6] | [1, 2, 3] | [1, 2, 6]
+  [k + str(len(list(g))) for k, g in itertools.groupby("aabaaa")] | ['a5', 'b1'] | ['a2', 'b1', 'a2'] | ['aa', 'b', 'aaa']
+> `groupby` only groups **neighbors**. Sort first if equal values are spread out.
+py: Write `longest_run(values)` that returns a tuple of the value that appears most often **in a row** and how often. For equal lengths take the first.
+  from itertools import groupby
+  # Your code
+  ---
+  from itertools import groupby
+
+  def longest_run(values):
+      return max(((k, len(list(g))) for k, g in groupby(values)), key=lambda p: p[1])
+  ---
+  longest_run([1, 1, 2, 2, 2, 1]) == (2, 3) :: Finds the longest run
+  longest_run("hello") == ("l", 2) :: Works with texts
+  longest_run([3, 3, 4, 4]) == (3, 2) :: Takes the first of equal ones
+py: Write `rising(values)` that returns `True` if every value is larger than the one before, using `pairwise` and `all`.
+  from itertools import pairwise
+  # Your code
+  ---
+  from itertools import pairwise
+
+  def rising(values):
+      return all(a < b for a, b in pairwise(values))
+  ---
+  rising([1, 2, 5]) is True and rising([1, 1, 2]) is False :: Compares neighbors
+  rising([]) is True and rising([7]) is True :: Empty and single lists are rising
+match: Which tool for which job?
+  product("ab", [1, 2]) = every combination of two lists
+  combinations(team, 2) = every pair, without order
+  permutations(cities) = every order of visiting
+  zip_longest(a, b) = pairs, filled up where one is shorter
+  takewhile(ok, x) = everything until the first that does not fit
+sort: How many are there?
+  8: product([0, 1], repeat=3)
+  6: permutations("abc") ; combinations("abcd", 2)
+  3: combinations("abc", 2)
+order: Count visits per day in a sorted log, with groupby.
+  Make sure that the lines are sorted by day
+  Write a key function that returns the day
+  Call groupby with it
+  Count each group before asking for the next one
+? `groups = list(groupby(x))`, and later all groups are empty. Why? | Each group is valid only until the next one is asked for | `groupby` finds groups only in lists with equal lengths | The key function was missing, so nothing was put into groups | A list cannot hold groups that contain more than one value | Turn each group into a list at once.
+? You need all orders of 15 cities. What happens? | There are over a trillion, so another way is needed | Python stops with an error after the first million | `permutations` returns only the shortest of all orders | The list becomes about as long as 15 times 15 | 15! = 1,307,674,368,000.
+
+= Project: watch a log as it grows | Build a pipeline for endless data.
+py: Write the generator `alarms(events, limit, window)`. `events` gives tuples (time in seconds, ok) without end, in order. Give the time of an event as soon as at least `limit` errors (`ok` is `False`) lie within the last `window` seconds, including this one: errors with `time > now - window` count. After an alarm, forget the errors counted so far, so that the next alarm needs `limit` new ones. Keep only what you need (`collections.deque`).
+  from collections import deque
+  # Your code
+  ---
+  from collections import deque
+
+  def alarms(events, limit, window):
+      errors = deque()
+      for time, ok in events:
+          if ok:
+              continue
+          errors.append(time)
+          while errors[0] <= time - window:
+              errors.popleft()
+          if len(errors) >= limit:
+              yield time
+              errors.clear()
+  ---
+  list(alarms([(1, False), (2, True), (3, False), (4, False)], 3, 10)) == [4] :: The third error within ten seconds raises an alarm
+  list(alarms([(1, False), (20, False), (40, False)], 2, 10)) == [] :: Errors far apart do not count together
+  list(alarms([(t, False) for t in range(6)], 3, 10)) == [2, 5] :: After an alarm, counting starts again
+  next(alarms(((t, False) for t in forever()), 2, 5)) == 1 :: Works with an endless stream
+  ---
+  from itertools import count as forever
+match: Why was this chosen?
+  deque and not list = removing at the front is quick
+  yield and not return = the alarm comes at once, not at the end
+  clear after an alarm = not a hundred messages for one problem
+  events as an argument = in tests, a list replaces the real log
+sort: What belongs in the pipeline, what after it?
+  In the pipeline: Reading a line ; Splitting it into its parts ; Recognizing the alarm
+  After it: Sending the message ; Deciding who is on duty
+order: What happens to one line of the log?
+  It is read
+  It is split into time and status
+  Old errors are dropped from the window
+  The errors that are left are counted
+  Perhaps an alarm is given out
+eval:
+  collections.deque([1, 2, 3], maxlen=2) | deque([1, 2], maxlen=2) | deque([1, 2, 3], maxlen=2) | [2, 3]
+  [x for x in [1, 5, 12] if x > 12 - 10] | [1, 5, 12] | [12] | [2, 5, 12]
+? What stays in memory after a million events? | At most the errors of the last window | All of the events, since the log is kept | Only the very last event that was read | One entry for each hour of the day | That is why it can run for years.
+? How do you test a program that never ends? | Give it a short list as input, or take the first few results | Let it run for a night and look at it in the morning | Not at all, since an endless program has no result | Stop it by force and read what was printed so far | `islice` takes the first results.
+
+= Functions are values | Pass functions on, and build new ones.
+A function can be stored, passed on and returned. A function that remembers variables from where it was made is a **closure**.
+```
+def multiplier(factor):
+    def multiply(x):
+        return x * factor      # factor is remembered
+    return multiply
+
+double = multiplier(2)
+double(21)                     # 42
+```
+py: Write `compose(*functions)` that returns a new function applying all of them from left to right: `compose(f, g)(x)` is `g(f(x))`. Without functions, `x` comes back unchanged.
+  # Your code
+  ---
+  def compose(*functions):
+      def all_of_them(x):
+          for f in functions:
+              x = f(x)
+          return x
+      return all_of_them
+  ---
+  compose(str.strip, str.upper, len)("  abc ") == 3 :: Applies them in order
+  compose(str.strip, str.upper)("  abc ") == "ABC" :: Hands each result on
+  compose()(5) == 5 :: Nothing to do
+py: Write `counter()` that returns a function. Each call returns 1, 2, 3, ... Two counters must not influence each other. You need `nonlocal`.
+  # Your code
+  ---
+  def counter():
+      n = 0
+      def count():
+          nonlocal n
+          n += 1
+          return n
+      return count
+  ---
+  (lambda a, b: (a(), a(), b(), a()))(counter(), counter()) == (1, 2, 1, 3) :: Each counter has its own number
+out: A well-known trap. What is printed?
+  functions = []
+  for i in range(3):
+      functions.append(lambda: i)
+  print([f() for f in functions])
+  ---
+  [0, 1, 2]
+  [0, 0, 0]
+  [3, 3, 3]
+  why: All three look up `i` when they are **called**, and by then it is 2. `lambda i=i: i` stores the value at once.
+match: What does each word mean?
+  first-class = functions can be used like other values
+  higher-order function = takes or returns functions
+  closure = a function with remembered variables
+  callback = a function someone else will call later
+eval:
+  (lambda f: f(f(3)))(lambda x: x * 2) | 6 | 9 | 24
+  sorted(["bb", "a"], key=len) | ['bb', 'a'] | [1, 2] | ['a']
+  functools.partial(int, base=2)("101") | 101 | '5' | 2
+  functools.reduce(operator.mul, [2, 3, 4]) | 9 | [6, 24] | 234
+sort: Function or class?
+  Function with a closure: Remember one setting ; A small callback
+  Class: Five values that belong together ; Several methods on the same data
+order: What happens in `double = multiplier(2)` and then `double(21)`?
+  multiplier is called with 2
+  The inner function is created
+  It is returned, and remembers factor
+  double(21) runs the inner function
+  factor is looked up, and the result is 42
+? Why does `n += 1` fail in the inner function without `nonlocal`? | The assignment makes `n` a local variable without a value | Inner functions are not allowed to see variables outside | A number cannot be changed after it was stored once | `n` was already deleted when the outer function ended | Reading works without it. Assigning needs `nonlocal`.
+? `buttons["save"] = save_file()` runs at once instead of on a click. What is wrong? | The brackets call the function, so leave them out | The dictionary must be filled after the first click | The function needs a return value to be stored here | Functions cannot be stored in a dictionary at all | `save_file` is the function, `save_file()` its result.
+
+= Decorators | Wrap functions with extra behavior.
+A **decorator** takes a function and returns a changed one. `@name` above a function is only a short form of `function = name(function)`.
+```
+import functools
+
+def logged(function):
+    @functools.wraps(function)
+    def wrapper(*args, **kwargs):
+        print("calling", function.__name__)
+        return function(*args, **kwargs)
+    return wrapper
+
+@logged
+def add(a, b):
+    return a + b
+```
+py: Write the decorator `counted`. The decorated function works as before, and its attribute `calls` holds the number of calls so far, beginning at 0. Keep name and help text with `functools.wraps`.
+  import functools
+  # Your code
+  ---
+  import functools
+
+  def counted(function):
+      @functools.wraps(function)
+      def wrapper(*args, **kwargs):
+          wrapper.calls += 1
+          return function(*args, **kwargs)
+      wrapper.calls = 0
+      return wrapper
+  ---
+  (lambda f: (f(2, b=3), f(1, 1), f.calls))(counted(add)) == (5, 2, 2) :: Works as before and counts
+  counted(add).calls == 0 and counted(add).__name__ == "add" :: Starts at 0 and keeps the name
+  ---
+  def add(a, b): return a + b
+out: In which order?
+  def loud(f):
+      print("decorating")
+      def wrapper():
+          print("before")
+          f()
+      return wrapper
+
+  @loud
+  def hello():
+      print("hello")
+
+  print("start")
+  hello()
+  ---
+  start⏎decorating⏎before⏎hello
+  start⏎before⏎hello⏎decorating
+  decorating⏎before⏎hello⏎start
+  why: Decorating happens once, when the function is defined. The wrapper runs with each call.
+py: Write the decorator `remember` that stores results: called again with the same arguments (positional ones only), the function is not run again.
+  import functools
+  # Your code
+  ---
+  import functools
+
+  def remember(function):
+      known = {}
+      @functools.wraps(function)
+      def wrapper(*args):
+          if args not in known:
+              known[args] = function(*args)
+          return known[args]
+      return wrapper
+  ---
+  (lambda f: (f(3), f(3), f(4), list(RUNS)))(remember(slow)) == (9, 9, 16, [3, 4]) :: Runs once for each argument
+  (RUNS.clear(), (lambda f: (f(None), f(None)))(remember(nothing)), list(RUNS))[2] == [None] :: A result of None is remembered too
+  ---
+  RUNS = []
+  def slow(x): RUNS.append(x); return x * x
+  def nothing(x): RUNS.append(x)
+match: Which ready-made decorator does it?
+  @functools.cache = remembers results
+  @property = a method that is read like a value
+  @staticmethod = a function in a class, without self
+  @dataclass = writes __init__ and __repr__ for you
+eval: Think of `functools.wraps`.
+  functools.wraps(len)(lambda x: 0).__name__ | '<lambda>' | 'wraps' | 'x'
+  functools.cache(abs)(-3) | -3 | {-3: 3} | None
+sort: A good use of a decorator?
+  Good: Measure the time ; Check the login before a route ; Try again after an error
+  Not good: Work out the tax of one invoice ; Used in one place only, and hard to follow
+order: Write a decorator.
+  Write what should happen around one function, by hand
+  Put it into a wrapper with *args and **kwargs
+  Return the result of the function
+  Return the wrapper
+  Add functools.wraps
+? After decorating, `add(2, 3)` returns `None`. What was forgotten? | `return` in front of the call inside the wrapper | The brackets behind the name of the decorator | A second decorator that brings back the result | `functools.wraps`, which copies the result as well | The wrapper must hand on the result.
+? Two decorators: `@a` above `@b`. What is it equal to? | `f = a(b(f))` | `f = b(a(f))` | `f = a(f) + b(f)` | `f = a(f, b)` | The one nearest to the function comes first.
+
+= Decorators with settings | Write `@retry(times=3)`.
+`@retry(times=3)` first calls `retry(times=3)`, and this must **return a decorator**. So there are three levels: settings, function, call.
+py: Write `retry(times, errors=(Exception,))`. The function is tried up to `times` times if it raises one of these errors. After the last attempt, the error is passed on. Other errors are passed on at once.
+  import functools
+  # Your code
+  ---
+  import functools
+
+  def retry(times, errors=(Exception,)):
+      def decorate(function):
+          @functools.wraps(function)
+          def wrapper(*args, **kwargs):
+              for attempt in range(1, times + 1):
+                  try:
+                      return function(*args, **kwargs)
+                  except errors:
+                      if attempt == times:
+                          raise
+          return wrapper
+      return decorate
+  ---
+  use(retry(3), 2) == ("ok", 3) :: Succeeds on the third try
+  use(retry(2), 5) == ("OSError", 2) :: Passes the error on after two tries
+  use(retry(5, (ValueError,)), 1) == ("OSError", 1) :: Another error is passed on at once
+  ---
+  def use(decorator, failures):
+      n = 0
+      @decorator
+      def f():
+          nonlocal n; n += 1
+          if n <= failures: raise OSError("no answer")
+          return "ok"
+      try: return f(), n
+      except Exception as e: return type(e).__name__, n
+py: Write `checked(**types)`: `@checked(name=str, age=int)` raises a `TypeError` naming the argument if one of them has the wrong type. Use `inspect.signature(function).bind(*args, **kwargs).arguments`, a dictionary from name to value.
+  import functools, inspect
+  # Your code
+  ---
+  import functools, inspect
+
+  def checked(**types):
+      def decorate(function):
+          signature = inspect.signature(function)
+          @functools.wraps(function)
+          def wrapper(*args, **kwargs):
+              for name, value in signature.bind(*args, **kwargs).arguments.items():
+                  if name in types and not isinstance(value, types[name]):
+                      raise TypeError(f"{name} must be {types[name].__name__}")
+              return function(*args, **kwargs)
+          return wrapper
+      return decorate
+  ---
+  checked(name=str, age=int)(person)("Ana", 30) == "Ana 30" :: Correct types pass
+  "age" in message(lambda: checked(age=int)(person)("Ana", "30")) :: Names the argument that is wrong
+  "name" in message(lambda: checked(name=str)(person)(age=3, name=5)) :: Checks named arguments as well
+  ---
+  def person(name, age): return f"{name} {age}"
+  def message(f):
+      try: f()
+      except TypeError as e: return str(e)
+      return ""
+match: Which level does what?
+  retry(3) = stores the settings and returns the decorator
+  decorate(function) = runs once, when the function is defined
+  wrapper(*args) = runs with each call
+  function(*args) = the real work
+eval:
+  functools.lru_cache(maxsize=2)(abs)(-4) | -4 | 2 | [4]
+  (lambda n: (lambda f: (lambda x: f(x) * n)))(3)(len)("ab") | 2 | 3 | 'ababab'
+> `functools.singledispatch` chooses a function by the type of its first argument. Look at it when you find yourself writing `if isinstance(...)` again and again.
+sort: At which moment is it decided?
+  When the function is defined: How many attempts there are ; Which types are checked
+  With each call: Which arguments arrive ; Whether an error is raised
+order: Read a stack of decorators above a function.
+  Begin with the function itself
+  Apply the decorator nearest to it
+  Go up, line by line
+  When it is called, the topmost wrapper runs first
+? `@retry` without brackets, though it needs a number. What happens? | `retry` gets the function in place of the number | Python uses 1 as the number of attempts by itself | The decorator is left out, and the function stays the same | Python asks for the number when it is called first | Calling it then fails in a strange way. Write `@retry(3)`.
+? `@functools.cache` is put on a function that reads the current stock price. What is wrong? | The first price is returned forever | Decimal numbers cannot be stored in a cache | The function is called twice as often as before | The cache works only for functions without arguments | Cache only what does not change.
+
+= Context managers | Clean up, whatever happens.
+`with` guarantees that something is done at the end: a file closed, a lock opened, a transaction ended. The quickest way to write one is a generator with a single `yield`.
+```
+from contextlib import contextmanager
+
+@contextmanager
+def section(name):
+    print("begin", name)
+    try:
+        yield
+    finally:
+        print("end", name)
+```
+out: What is printed?
+  from contextlib import contextmanager
+  @contextmanager
+  def section(name):
+      print("begin", name)
+      try:
+          yield
+      finally:
+          print("end", name)
+  try:
+      with section("A"):
+          print("work")
+          1 / 0
+          print("done")
+  except ZeroDivisionError:
+      print("error")
+  ---
+  begin A⏎work⏎error⏎end A
+  begin A⏎work⏎error
+  begin A⏎work⏎done⏎end A⏎error
+  why: `finally` runs before the error leaves the with block.
+py: Write the context manager `changed(dictionary, **values)` that sets the values for the time of the block and afterwards restores the **old state exactly**: keys that were not there before are removed again, even after an error.
+  from contextlib import contextmanager
+  # Your code
+  ---
+  from contextlib import contextmanager
+
+  @contextmanager
+  def changed(dictionary, **values):
+      old = dict(dictionary)
+      dictionary.update(values)
+      try:
+          yield dictionary
+      finally:
+          dictionary.clear()
+          dictionary.update(old)
+  ---
+  test({"a": 1}, a=5, b=2) == ({"a": 5, "b": 2}, {"a": 1}) :: Changed inside, restored outside
+  test({"a": 1}, True, a=5) == ({"a": 5}, {"a": 1}) :: Restored after an error too
+  ---
+  def test(d, fail=False, **v):
+      try:
+          with changed(d, **v):
+              inside = dict(d)
+              if fail: raise ValueError
+      except ValueError: pass
+      return inside, d
+py: Now as a class. Write `Timer` with `__enter__` (returns itself, remembers the start) and `__exit__` (stores the duration in `seconds`). It must not swallow errors. The clock is passed in: `Timer(clock)`.
+  # Your code
+  ---
+  class Timer:
+      def __init__(self, clock):
+          self.clock = clock
+
+      def __enter__(self):
+          self.start = self.clock()
+          return self
+
+      def __exit__(self, kind, error, trace):
+          self.seconds = self.clock() - self.start
+          return False
+  ---
+  measure() == 5 :: Measures the time between begin and end
+  measure(True) == ("error", 5) :: Errors pass through, and the time is stored
+  ---
+  def measure(fail=False):
+      c = iter([10, 15]); t = Timer(lambda: next(c))
+      try:
+          with t as x:
+              assert x is t
+              if fail: raise ValueError
+      except ValueError: return "error", t.seconds
+      return t.seconds
+match: What does it take care of?
+  with open(path) as f = closes the file
+  with lock = releases the lock
+  with suppress(FileNotFoundError) = ignores this error only
+  with TemporaryDirectory() as d = deletes the folder at the end
+sort: What does `__exit__` cause?
+  The error goes on: return False ; no return at all
+  The error is swallowed: return True
+order: The course of `with Timer(clock) as t:`.
+  Timer(clock) creates the object
+  __enter__ is called
+  Its result is stored in t
+  The block runs
+  __exit__ is called
+eval:
+  contextlib.nullcontext(5).__enter__() | None | 0 | [5]
+  hasattr(open, "__enter__") | True | None | 'open'
+? Why not simply call `close()` in the last line? | An error before it would skip this line | `close()` works only inside of a with block | The file would then be closed twice in a row | Python forbids calling it outside of functions | `with` and `finally` always run.
+? A function sometimes needs a file and sometimes nothing. How do you avoid writing the block twice? | `with (open(p) if p else nullcontext()) as f:` | `with open(p) or nothing as f:` | `if p: with open(p) as f, else: with f:` | `with p and open(p) if p as f:` | `nullcontext` does nothing at all.
+
+= Project: a small toolkit | Combine what you know about functions.
+py: Write `limited(calls, seconds, clock)`: a decorator that allows at most `calls` calls within any `seconds` seconds. One call too many raises a `RuntimeError` with the text `wait X` (X = seconds until the next call is allowed), and is not counted. `clock()` returns the time. A call made exactly `seconds` ago no longer counts.
+  import functools
+  from collections import deque
+  # Your code
+  ---
+  import functools
+  from collections import deque
+
+  def limited(calls, seconds, clock):
+      def decorate(function):
+          times = deque()
+          @functools.wraps(function)
+          def wrapper(*args, **kwargs):
+              now = clock()
+              while times and times[0] <= now - seconds:
+                  times.popleft()
+              if len(times) >= calls:
+                  raise RuntimeError(f"wait {times[0] + seconds - now}")
+              times.append(now)
+              return function(*args, **kwargs)
+          return wrapper
+      return decorate
+  ---
+  use(2, 10, [0, 1, 2]) == ["ok", "ok", "wait 8"] :: The third call is too much
+  use(2, 10, [0, 1, 10]) == ["ok", "ok", "ok"] :: After ten seconds the first no longer counts
+  use(1, 5, [0, 1, 4, 5]) == ["ok", "wait 4", "wait 1", "ok"] :: Refused calls do not count
+  ---
+  def use(calls, seconds, times):
+      now, result = [0], []
+      f = limited(calls, seconds, lambda: now[0])(lambda: "ok")
+      for t in times:
+          now[0] = t
+          try: result.append(f())
+          except RuntimeError as e: result.append(str(e))
+      return result
+match: Which tool do you take?
+  the same calculation is repeated = cache
+  a service fails now and then = retry
+  a service allows ten calls a minute = limited
+  something must be put back at the end = context manager
+  a function needs one fixed setting = partial
+sort: Which order of decorators makes sense for a call to a service?
+  Sensible: cache outside, so that known answers cost no call ; limited inside, so that repeated attempts count as well
+  Not sensible: cache inside retry inside another cache
+order: Make a decorator testable.
+  Pass the clock in, and do not call time.time()
+  Use a clock in the test that you move yourself
+  Test the normal case
+  Test the edge: exactly at the limit
+  Test that errors pass through
+eval:
+  functools.partial(max, 5)(3) | 3 | [5, 3] | 8
+  (lambda *a, **k: (a, k))(1, b=2) | (1, 2) | ([1], ['b']) | {'a': 1, 'b': 2}
+? Why does `limited` get the clock as an argument? | A test can then run through an hour in a moment | The computer’s own clock is not exact enough | `time.time()` cannot be called in a decorator | Each function needs a clock of its own to work | What comes from outside can be replaced.
+? Two functions are decorated with `@limited(10, 60, clock)`. Do they share the limit? | No, each gets its own `times` when it is decorated | Yes, because the settings are the same for both of them | Yes, as long as both are defined in the same file | No, since the second replaces the first one | For a shared limit, create one decorator and use it twice.
+
+= Attributes and properties | Control reading and writing.
+When you read `obj.x`, Python looks in the object, then in its class, then in the classes above. A **property** runs code for it.
+play: Follow the search. What happens after `del a.color`?
+  class Car:
+      color = "gray"
+  a, b = Car(), Car()
+  a.color = "red"
+  print(a.color, b.color, a.__dict__, b.__dict__)
+  Car.color = "blue"
+  print(a.color, b.color)
+py: Write the class `Account(owner)` with the property `balance`, which starts at 0 and can only be **read**, the methods `deposit(amount)` and `withdraw(amount)`, and a property `owner` that can be changed, but not to an empty text (`ValueError`). `withdraw` raises `ValueError` if there is not enough.
+  # Your code
+  ---
+  class Account:
+      def __init__(self, owner):
+          self.owner = owner
+          self._balance = 0
+
+      @property
+      def balance(self):
+          return self._balance
+
+      @property
+      def owner(self):
+          return self._owner
+
+      @owner.setter
+      def owner(self, name):
+          if not name.strip():
+              raise ValueError("owner is empty")
+          self._owner = name
+
+      def deposit(self, amount):
+          self._balance += amount
+
+      def withdraw(self, amount):
+          if amount > self._balance:
+              raise ValueError("not enough")
+          self._balance -= amount
+  ---
+  (lambda a: (a.deposit(50), a.withdraw(20), a.balance))(Account("Ana"))[2] == 30 :: Deposits and withdrawals work
+  error(lambda: setattr(Account("Ana"), "balance", 5)) == "AttributeError" :: The balance cannot be set
+  error(lambda: Account(" ")) == "ValueError" :: The check applies when the object is created, too
+  error(lambda: Account("Ana").withdraw(1)) == "ValueError" :: No negative balance
+  ---
+  def error(f):
+      try: f()
+      except Exception as e: return type(e).__name__
+match: What does the underscore tell you?
+  _name = internal, please do not use from outside
+  __name = is renamed, to avoid clashes in subclasses
+  __init__ = a special method of Python
+  name_ = avoids a clash with a word of Python, such as class_
+out: What is printed?
+  class Team:
+      members = []
+      def add(self, name):
+          self.members.append(name)
+  a, b = Team(), Team()
+  a.add("Ana")
+  print(b.members)
+  ---
+  []
+  None
+  ['Ana', 'Ana']
+  why: The list belongs to the class, so all teams share it. Create it in __init__.
+eval:
+  getattr("abc", "size", 0) | 3 | 'size' | None
+  hasattr([], "append") | 'append' | [] | False
+  type("abc").__name__ | 'abc' | 'text' | 'type'
+sort: Property or method?
+  Property: The area of a rectangle ; The full name
+  Method: Send a mail ; Load data from the internet ; A calculation that takes minutes
+order: How does Python find `a.color`?
+  Is there a property of this name in the class?
+  Is it stored in the object itself?
+  Is it in the class?
+  Is it in a class above?
+  Otherwise: AttributeError
+? A plain attribute `price` now needs a check. What must users of the class change? | Nothing, since a property is used in the same way | They must write `price()` with brackets from now on | They must create all of their objects a second time | They must call a method `set_price` before reading it | So begin with plain attributes.
+? What does `__slots__ = ("x", "y")` do? | Objects need less memory and accept only these attributes | The attributes x and y can no longer be changed by anyone | The class can create only two objects, called x and y | x and y are shared by all of the objects of this class | Useful with millions of small objects.
+
+= Objects that feel built in | Implement special methods.
+`a + b` calls `a.__add__(b)`, `len(a)` calls `a.__len__()`, `x in a` calls `a.__contains__(x)`. So your own classes can behave like built-in ones.
+py: Write the class `Vector(x, y)` with `+` (`__add__`), multiplication by a number from both sides (`__mul__`, `__rmul__`), `==` (`__eq__`), `abs()` for the length (`__abs__`) and a `__repr__` such as `Vector(3, 4)`. For operands that do not fit, return `NotImplemented`.
+  # Your code
+  ---
+  class Vector:
+      def __init__(self, x, y):
+          self.x, self.y = x, y
+
+      def __add__(self, other):
+          if not isinstance(other, Vector):
+              return NotImplemented
+          return Vector(self.x + other.x, self.y + other.y)
+
+      def __mul__(self, factor):
+          if not isinstance(factor, (int, float)):
+              return NotImplemented
+          return Vector(self.x * factor, self.y * factor)
+
+      __rmul__ = __mul__
+
+      def __eq__(self, other):
+          if not isinstance(other, Vector):
+              return NotImplemented
+          return (self.x, self.y) == (other.x, other.y)
+
+      def __abs__(self):
+          return (self.x**2 + self.y**2) ** 0.5
+
+      def __repr__(self):
+          return f"Vector({self.x}, {self.y})"
+  ---
+  Vector(1, 2) + Vector(3, 4) == Vector(4, 6) :: Adds
+  Vector(1, 2) * 3 == Vector(3, 6) and 3 * Vector(1, 2) == Vector(3, 6) :: Multiplies from both sides
+  abs(Vector(3, 4)) == 5 and repr(Vector(3, 4)) == "Vector(3, 4)" :: Length and text
+  (Vector(1, 2) == 5) is False :: Comparing with something else is no error
+  type_error(lambda: Vector(1, 2) + 5) :: Adding a number is a TypeError
+  ---
+  def type_error(f):
+      try: f()
+      except TypeError: return True
+      return False
+match: Which special method is called?
+  len(x) = __len__
+  x[3] = __getitem__
+  x() = __call__
+  for a in x = __iter__
+  print(x) = __str__, or __repr__ if it is missing
+py: Write the class `Playlist(songs)` with `len()`, access by position including slices (a slice gives a new `Playlist`), and `in`, which ignores upper and lower case.
+  # Your code
+  ---
+  class Playlist:
+      def __init__(self, songs):
+          self.songs = list(songs)
+
+      def __len__(self):
+          return len(self.songs)
+
+      def __getitem__(self, i):
+          return Playlist(self.songs[i]) if isinstance(i, slice) else self.songs[i]
+
+      def __contains__(self, song):
+          return song.lower() in (s.lower() for s in self.songs)
+  ---
+  len(Playlist(["Rain", "Sun"])) == 2 and Playlist(["Rain", "Sun"])[-1] == "Sun" :: Length and position
+  isinstance(Playlist("abc")[1:], Playlist) and list(Playlist("abc")[1:]) == ["b", "c"] :: A slice is a playlist too
+  "rain" in Playlist(["Rain"]) and "x" not in Playlist(["Rain"]) :: Ignores the case
+> `list(playlist)` worked, though you never wrote `__iter__`: Python tries positions 0, 1, 2, ... if `__getitem__` exists.
+eval:
+  (3).__add__(4) | 34 | '7' | (3, 4)
+  bool([]) or len([1]) | True | [] | 0
+  operator.itemgetter(1)([5, 6, 7]) | 5 | [6] | 7
+sort: Does the operator surprise the reader?
+  Expected: vector + vector ; money < money ; path / "file.txt"
+  Surprising: user + user ; mail * 3
+order: What happens in `3 * v`?
+  Python asks 3 whether it can multiply with v
+  int returns NotImplemented
+  Python asks v with __rmul__
+  v returns a new Vector
+? You define `__eq__`, and suddenly the objects no longer work in a set. Why? | Python then removes `__hash__`, so define it as well | Sets only accept objects that have no methods at all | Sets compare by the address in the memory and not by `==` | `__eq__` must return a number for objects in a set | Equal objects need equal hashes, and must not change.
+? What is the difference between `__repr__` and `__str__`? | `__repr__` is for developers, `__str__` for users | `__repr__` is the newer name for the same method | `__str__` is for texts, `__repr__` for numbers only | `__repr__` prints, while `__str__` returns the text | If you write only one, write `__repr__`.
+
+= Types in depth | Describe interfaces with type hints.
+Type hints are not checked when the program runs. Tools such as **mypy** or **pyright** read them and find mistakes before that.
+```
+from collections.abc import Callable, Iterable
+from typing import Protocol
+
+def first[T](items: Iterable[T], ok: Callable[[T], bool]) -> T | None: ...
+
+class HasArea(Protocol):
+    def area(self) -> float: ...
+```
+match: What does the hint say?
+  list[int] = a list of whole numbers
+  str | None = a text, or None
+  Callable[[int], str] = a function that takes an int and returns a str
+  Iterable[str] = anything you can loop over to get texts
+  Literal["asc", "desc"] = exactly one of these two texts
+> `T` stands for “some type, the same everywhere here”. If you pass in a list of `Book`, a `Book` comes back.
+sort: What would a type checker report?
+  An error: first_name.upper() where first_name may be None ; add("2", 3) for add(a: int, b: int) ; return "none" in a function -> int
+  Nothing: A list[int] passed where Iterable[int] is wanted ; An int passed where float is wanted
+A **Protocol** describes what an object must be able to do. A class fits without naming it: “if it has `area()`, it will do”.
+py: Write the function `total_area(shapes: Iterable[HasArea]) -> float` with complete hints, the protocol `HasArea`, and two classes `Square(side)` and `Circle(radius)` that do **not** inherit from it.
+  import math
+  from collections.abc import Iterable
+  from typing import Protocol
+  # Your code
+  ---
+  import math
+  from collections.abc import Iterable
+  from typing import Protocol
+
+  class HasArea(Protocol):
+      def area(self) -> float: ...
+
+  class Square:
+      def __init__(self, side: float) -> None:
+          self.side = side
+
+      def area(self) -> float:
+          return self.side**2
+
+  class Circle:
+      def __init__(self, radius: float) -> None:
+          self.radius = radius
+
+      def area(self) -> float:
+          return math.pi * self.radius**2
+
+  def total_area(shapes: Iterable[HasArea]) -> float:
+      return sum(s.area() for s in shapes)
+  ---
+  round(total_area([Square(2), Circle(1)]), 4) == 7.1416 :: Adds different shapes
+  total_area.__annotations__["return"] is float and "shapes" in total_area.__annotations__ :: The function has hints
+  Square.__bases__ == (object,) and Circle.__bases__ == (object,) :: The classes do not inherit from the protocol
+  getattr(HasArea, "_is_protocol", False) :: HasArea is a protocol
+eval:
+  (lambda f: f.__annotations__)(type("X", (), {"m": lambda self: 0}).m) | None | {'return': int} | []
+  isinstance([1], collections.abc.Iterable) | False | [1] | None
+  isinstance(5, int | str) | False | (int, str) | 5
+order: Add hints to an old program.
+  Begin with the functions that others call
+  Run the checker and look at the messages
+  Correct the real mistakes it finds
+  Go on module by module
+  Let the checker run with every change
+? A function has the hint `age: int`, and you pass `"30"`. What happens when it runs? | Nothing special, since hints are not checked | Python turns the text into the number 30 | A TypeError before the first line of it | The argument is replaced by None | Pydantic and others check when the program runs.
+? Take `Iterable[str]` or `list[str]` for an argument you only loop over? | `Iterable[str]`, so that tuples, sets and generators fit too | `list[str]`, since it is the only one that is really checked | `list[str]`, because loops work only with lists of texts | `Iterable[str]`, since a list is not allowed to be empty | Ask for little, and promise precisely what you return.
+
+= Classes that make classes easier | Use hooks instead of magic.
+`__init_subclass__` runs whenever a class inherits from yours. So classes can **register** themselves.
+play: Add a class `Excel` with the ending `xlsx`. Nothing else has to change.
+  class Reader:
+      known = {}
+      def __init_subclass__(cls, ending, **kwargs):
+          super().__init_subclass__(**kwargs)
+          Reader.known[ending] = cls
+
+  class Csv(Reader, ending="csv"):
+      def read(self, name): return f"reading {name} as a table"
+
+  class Json(Reader, ending="json"):
+      def read(self, name): return f"reading {name} as JSON"
+
+  def read(name):
+      return Reader.known[name.rpartition(".")[2]]().read(name)
+
+  print(Reader.known)
+  print(read("prices.csv"))
+A **descriptor** is an object in a class that controls an attribute. Properties, methods and the columns of database libraries work in this way.
+py: Write the descriptor `Between(low, high)`. In `class Student: grade = Between(1, 6)`, setting a value outside the limits raises a `ValueError` that contains the name of the attribute. Store the value in `obj.__dict__`. You need `__set_name__(self, owner, name)`, `__get__(self, obj, owner=None)` and `__set__(self, obj, value)`.
+  # Your code
+  ---
+  class Between:
+      def __init__(self, low, high):
+          self.low, self.high = low, high
+
+      def __set_name__(self, owner, name):
+          self.name = name
+
+      def __get__(self, obj, owner=None):
+          return self if obj is None else obj.__dict__[self.name]
+
+      def __set__(self, obj, value):
+          if not self.low <= value <= self.high:
+              raise ValueError(f"{self.name} must be between {self.low} and {self.high}")
+          obj.__dict__[self.name] = value
+  ---
+  test(3, 90) == (3, 90) :: Allowed values are stored, each under its own name
+  "grade" in test(9, 90) and "score" in test(3, -1) :: The error names the attribute
+  two() == (1, 2) :: Two objects do not disturb each other
+  ---
+  def make():
+      class Student:
+          grade = Between(1, 6)
+          score = Between(0, 100)
+      return Student
+  def test(g, s):
+      x = make()()
+      try: x.grade = g; x.score = s
+      except ValueError as e: return str(e)
+      return x.grade, x.score
+  def two():
+      S = make(); a, b = S(), S(); a.grade, b.grade = 1, 2; return a.grade, b.grade
+match: Which hook runs when?
+  __init_subclass__ = a class inherits from this one
+  __set_name__ = the class body is finished, and the object learns its name
+  __init__ = an object is created
+  __getattr__ = an attribute was not found in the usual way
+eval:
+  type("Dog", (), {"legs": 4}).legs | 'Dog' | None | {'legs': 4}
+  type(type(5)).__name__ | 'int' | 'object' | '5'
+  [c.__name__ for c in bool.__mro__] | ['bool'] | ['object', 'int', 'bool'] | ['bool', 'object']
+sort: How much magic does the job need?
+  A plain function or dictionary will do: Three kinds of files ; One checked attribute
+  A hook is worth it: A library in which others add 50 kinds of their own
+order: Before you use such a hook.
+  Write it in the simplest way
+  See whether the repetition really hurts
+  Choose the smallest tool that removes it
+  Explain in a comment what happens behind the scenes
+? What is a **metaclass**? | The class of a class, which decides how classes are made | A class that contains more than ten methods of its own | A class with nothing but comments and type hints in it | The first class of a program, from which all others inherit | You will rarely need one. `__init_subclass__` is enough in most cases.
+? `class C(A, B)`: both have `save()`. Which one is used? | The one in A, since A stands first | The one in B, since it comes later | Both, one after the other, first B | None, as Python reports an error here | `C.__mro__` shows the order.
+
+= Project: a tiny data model | Build a mini version of dataclass and pydantic.
+py: Write the class `Model`. A subclass lists its fields by type hints, some with a default: `class User(Model): name: str; age: int = 18`. `User(name="Ana")` sets all fields. Missing fields without a default, unknown fields and wrong types raise a `ValueError` that contains the name of the field. `to_dict()` returns the fields as a dictionary, and `__repr__` gives `User(name='Ana', age=18)`. The fields are in `cls.__annotations__`, a default is found with `hasattr(cls, name)`.
+  # Your code
+  ---
+  class Model:
+      def __init__(self, **values):
+          fields = type(self).__annotations__
+          for name in values:
+              if name not in fields:
+                  raise ValueError(f"{name}: unknown field")
+          for name, kind in fields.items():
+              if name not in values and not hasattr(type(self), name):
+                  raise ValueError(f"{name}: is missing")
+              value = values.get(name, getattr(type(self), name, None))
+              if not isinstance(value, kind):
+                  raise ValueError(f"{name}: must be {kind.__name__}")
+              setattr(self, name, value)
+
+      def to_dict(self):
+          return {name: getattr(self, name) for name in type(self).__annotations__}
+
+      def __repr__(self):
+          return f"{type(self).__name__}({', '.join(f'{k}={v!r}' for k, v in self.to_dict().items())})"
+  ---
+  user()(name="Ana").to_dict() == {"name": "Ana", "age": 18} :: Uses the default
+  repr(user()(name="Bo", age=30)) == "User(name='Bo', age=30)" :: Shows itself clearly
+  "name" in wrong(age=3) and "age" in wrong(name="A", age="3") and "x" in wrong(name="A", x=1) :: Names each wrong field
+  ---
+  def user():
+      class User(Model):
+          name: str
+          age: int = 18
+      return User
+  def wrong(**v):
+      try: user()(**v)
+      except ValueError as e: return str(e)
+      return ""
+match: What do the real libraries offer in addition?
+  dataclass = comparing, sorting and frozen objects, without checks
+  pydantic = checks, conversion and JSON
+  attrs = more settings than dataclass, and checks on request
+  NamedTuple = a tuple whose places have names
+sort: What does your Model not do yet?
+  Missing: Lists of models inside a model ; Fields inherited from a class above ; list[int] as a type
+  Contained: A default value ; An error for unknown fields
+order: What happens in `User(name="Ana")`?
+  Python creates an empty object
+  __init__ gets the values
+  Unknown names are refused
+  Each field is filled and checked
+  The finished object is returned
+eval:
+  isinstance(3, float) | True | 3.0 | None
+  [f.name for f in dataclasses.fields(dataclasses.make_dataclass("P", ["x", "y"]))] | ['P'] | ['x: int', 'y: int'] | {'x': None, 'y': None}
+  f"{'Ana'!r}" | 'Ana' | '!r' | '"Ana!r"'
+? Should you use your own Model in your next project? | No, use dataclass or pydantic, and understand them better now | Yes, since code of your own is always the safest choice | Yes, because libraries are too slow for models of data | No, since classes should never check the values they get | Rebuilding is for learning, libraries are for working.
+? Field `tags: list = []` in your Model. What is the danger? | All objects share the same list | A list cannot be a type for a field | The list is deleted after the first use | Python turns the list into a tuple | A real dataclass refuses this and wants `field(default_factory=list)`.
+
+= Threads and processes | Choose how to do several things at once.
+A program can **wait** for several things at once, or **calculate** several things at once. These are different problems.
+|Tool|Good for|Works by
+|`asyncio`|thousands of waits|one thread that changes over at each `await`
+|threads|some dozens of waits|the operating system switches
+|processes|heavy calculation|several cores, each with its own Python
+
+In the usual Python, a lock called the **GIL** lets only one thread run Python code at a time. Threads therefore help while waiting, not while calculating. Since 3.13 there are also versions without the GIL.
+sort: What does it mostly do?
+  Wait: Load 200 pages ; Ask a database ; Read from a slow disk
+  Calculate: Search for prime numbers ; Change 5,000 pictures ; Compress a film
+```
+from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
+
+with ThreadPoolExecutor(max_workers=10) as pool:
+    pages = list(pool.map(load, addresses))      # the order stays the same
+```
+> Threads and processes cannot run on this page, only on your computer. The outputs below come from real Python.
+out: What is printed?
+  from concurrent.futures import ThreadPoolExecutor
+  import time
+  def work(x):
+      time.sleep(0.05 * (3 - x))
+      return x * 10
+  with ThreadPoolExecutor() as pool:
+      print(list(pool.map(work, [0, 1, 2])))
+  ---
+  [20, 10, 0]
+  [0, 1, 2]
+  30
+  why: The last one is ready first, but `map` returns the results in the order of the input.
+match: What limits the gain?
+  a part that cannot be divided = the total time never falls below it
+  starting a process = tiny jobs become slower, not faster
+  copying data to the processes = large tables cost time
+  the service on the other side = it refuses 500 requests at once
+py: The law of Amdahl: with the share `p` that can be divided among `n` workers, the gain is `1 / ((1 - p) + p / n)`. Write `gain(p, n)`, rounded to 2 decimals, and `limit(p)`: the largest possible gain with endless workers, rounded to 2 decimals.
+  # Your code
+  ---
+  def gain(p, n):
+      return round(1 / ((1 - p) + p / n), 2)
+
+  def limit(p):
+      return round(1 / (1 - p), 2)
+  ---
+  gain(0.9, 4) == 3.08 :: 90% can be divided, 4 workers
+  gain(0, 8) == 1.0 :: If nothing can be divided, nothing is gained
+  limit(0.9) == 10.0 :: Never more than ten times as fast
+eval:
+  round(200 * 0.5 / 20, 1) | 100.0 | 10.0 | 50.0
+  round(1 / (0.5 + 0.5 / 1000), 1) | 1000.0 | 500.0 | 1.0
+order: Before you add threads or processes.
+  Measure where the time goes
+  Improve the method first
+  Decide: waiting or calculating?
+  Choose the tool that fits
+  Measure again
+? A calculation runs in 4 threads and is no faster. Why? | Only one thread at a time runs Python code | Four threads need four different programs to run | The computer has no more than one core for Python | Threads only begin after the first one has finished | Take processes, or NumPy, which releases the lock.
+? Processes do not see changes to each other’s variables. Why? | Each has its own memory | They run at different times | Variables are locked after the start | Python deletes them when it starts | Send data as arguments and results, or through a queue.
+
+= Asynchronous programs | Wait for many things with asyncio.
+`async def` makes a **coroutine**. `await` says: “I am waiting here, let others go on.” `asyncio.gather` starts several and collects the results.
+play: Three waits at the same time. What changes if you `await` them one after the other instead?
+  import asyncio, time
+
+  async def fetch(name, seconds):
+      print("start", name)
+      await asyncio.sleep(seconds)      # stands for a slow answer
+      print("done ", name)
+      return name.upper()
+
+  async def main():
+      begin = time.perf_counter()
+      results = await asyncio.gather(fetch("a", 0.6), fetch("b", 0.4), fetch("c", 0.2))
+      print(results, f"{time.perf_counter() - begin:.1f} s")
+
+  asyncio.run(main())
+out: What is printed?
+  import asyncio
+  async def step(name):
+      print(name, 1)
+      await asyncio.sleep(0)
+      print(name, 2)
+  async def main():
+      await asyncio.gather(step("a"), step("b"))
+  asyncio.run(main())
+  ---
+  a 1⏎a 2⏎b 1⏎b 2
+  a 1⏎b 1⏎b 2⏎a 2
+  b 1⏎a 1⏎b 2⏎a 2
+  why: At `await`, a gives way, and b has its turn. Between two awaits, nobody else can run.
+py: Write `async def load_all(fetch, names)` that starts `await fetch(name)` for **all** names at the same time and returns a dictionary from name to result.
+  import asyncio
+  # Your code
+  ---
+  import asyncio
+
+  async def load_all(fetch, names):
+      results = await asyncio.gather(*(fetch(n) for n in names))
+      return dict(zip(names, results))
+  ---
+  asyncio.run(load_all(fetch, ["a", "bb"])) == {"a": 1, "bb": 2} :: Returns all results
+  (asyncio.run(load_all(fetch, ["a", "b", "c", "d"])), MOST[0])[1] == 4 :: All four run at the same time
+  asyncio.run(load_all(fetch, [])) == {} :: Nothing to do
+  ---
+  import asyncio
+  MOST, NOW = [0], [0]
+  async def fetch(name):
+      NOW[0] += 1; MOST[0] = max(MOST[0], NOW[0]); await asyncio.sleep(0.02); NOW[0] -= 1; return len(name)
+match: What does each part do?
+  async def = the call returns a coroutine and runs nothing yet
+  await x = waits for x and lets others run
+  asyncio.create_task(x) = starts x in the background
+  asyncio.run(main()) = starts the event loop and waits for the end
+  asyncio.TaskGroup() = waits for all, and cancels the others if one fails
+sort: Does it block the whole program?
+  Blocks everything: time.sleep(5) ; A calculation of ten seconds ; requests.get(...)
+  Lets others run: await asyncio.sleep(5) ; await client.get(...)
+eval:
+  asyncio.run(asyncio.sleep(0, "done")) | None | 0 | 'sleep'
+  asyncio.iscoroutinefunction(asyncio.sleep) | False | 0 | None
+order: What does the event loop do?
+  Take a task that is ready
+  Run it to the next await
+  Note what it is waiting for
+  Take the next task that is ready
+  Go on until all are finished
+? You write `fetch("a")` without `await`. What happens? | Nothing runs, and Python warns that it was never awaited | It runs in the background, and the result is lost at the end | It runs at once, only more slowly than with an await | Python adds the missing `await` by itself in this case | A coroutine is only a plan until someone awaits it.
+? 1,000 pages should be loaded. Why not with 1,000 threads? | Threads need much more memory and switching than tasks | Python allows no more than 100 threads for one program | Threads cannot open connections to other computers | 1,000 threads would always return the pages in a wrong order | asyncio handles them in a single thread.
+
+= Limits and cancellation | Keep parallel work under control.
+py: Write `async def load_some(fetch, names, limit)` like the last one, but with at most `limit` running at the same time. Use `asyncio.Semaphore(limit)` with `async with`.
+  import asyncio
+  # Your code
+  ---
+  import asyncio
+
+  async def load_some(fetch, names, limit):
+      gate = asyncio.Semaphore(limit)
+      async def one(name):
+          async with gate:
+              return await fetch(name)
+      results = await asyncio.gather(*(one(n) for n in names))
+      return dict(zip(names, results))
+  ---
+  asyncio.run(load_some(fetch, ["a", "bb", "ccc"], 2)) == {"a": 1, "bb": 2, "ccc": 3} :: Returns all results
+  (MOST.clear(), asyncio.run(load_some(fetch, list("abcdef"), 3)), max(MOST))[2] == 3 :: Never more than three at a time
+  ---
+  import asyncio
+  MOST, NOW = [], [0]
+  async def fetch(name):
+      NOW[0] += 1; MOST.append(NOW[0]); await asyncio.sleep(0.01); NOW[0] -= 1; return len(name)
+py: Write `async def with_limit(work, seconds, fallback)` that returns the result of `await work`, or `fallback` if it takes longer than `seconds`. Use `asyncio.timeout(seconds)` and catch `TimeoutError`.
+  import asyncio
+  # Your code
+  ---
+  import asyncio
+
+  async def with_limit(work, seconds, fallback):
+      try:
+          async with asyncio.timeout(seconds):
+              return await work
+      except TimeoutError:
+          return fallback
+  ---
+  asyncio.run(with_limit(job(0.01), 1, "late")) == "ok" :: A quick job returns its result
+  asyncio.run(with_limit(job(3), 0.05, "late")) == "late" :: A slow one is given up
+  STOPPED == ["stopped"] :: The slow job was cancelled and could clean up
+  ---
+  import asyncio
+  STOPPED = []
+  async def job(s):
+      try: await asyncio.sleep(s); return "ok"
+      except asyncio.CancelledError: STOPPED.append("stopped"); raise
+play: One of three fails. `gather(..., return_exceptions=True)` collects errors like results. Remove the setting and see what happens.
+  import asyncio
+  async def job(n):
+      await asyncio.sleep(0.1 * n)
+      if n == 2: raise ValueError("no answer from 2")
+      return n
+  async def main():
+      for r in await asyncio.gather(job(1), job(2), job(3), return_exceptions=True):
+          print("failed:" if isinstance(r, Exception) else "result:", r)
+  asyncio.run(main())
+match: Which tool for which wish?
+  at most 5 at a time = Semaphore
+  not longer than 10 seconds = timeout
+  hand over work from one part to another = Queue
+  show each result as soon as it is ready = as_completed
+  all or none = TaskGroup
+sort: What should happen if one of them fails?
+  Cancel the others: Three parts of one page, all needed
+  Go on with the rest: 500 pictures to load ; Prices from ten shops
+order: Producer and consumers with a queue.
+  Create a queue with a largest size
+  Start three consumers that take from it
+  The producer puts jobs in, and waits if it is full
+  Wait until all jobs are done
+  Stop the consumers
+eval:
+  asyncio.Semaphore(3).locked() | True | 3 | None
+  asyncio.Queue(maxsize=2).empty() | False | 2 | 0
+? Why must a job not swallow `CancelledError`? | It could then no longer be stopped | The result would be returned twice | Python would close the whole program | Other jobs would be stopped in its place | Clean up, then pass it on with `raise`.
+? Why a queue with a **largest size**? | A fast producer would otherwise fill up the memory | A queue without a size returns the jobs in any order | The consumers need to know how many jobs will come | Each of the consumers may take only one job at a time | The producer waits until there is room. This is called backpressure.
+
+= Races | Find mistakes that appear only sometimes.
+Two workers read the balance 100, both add 10, and both write 110. One deposit is lost. Such a **race** depends on the exact moment and can stay hidden for months.
+play: The race in asyncio. Between reading and writing there is an `await`. Repair it with the lock.
+  import asyncio
+  balance = 0
+  lock = asyncio.Lock()
+  async def deposit():
+      global balance
+      # async with lock:            <- indent the next three lines below it
+      seen = balance
+      await asyncio.sleep(0)
+      balance = seen + 10
+  async def main():
+      await asyncio.gather(*(deposit() for _ in range(100)))
+      print(balance, "and it should be 1000")
+  asyncio.run(main())
+py: Play the scheduler yourself. Each worker is a generator that pauses at every `yield`. Write `run(workers, order)`: `order` is a list of numbers. For each, let this worker take one step (`next`), ignoring workers that have ended.
+  # Your code
+  ---
+  def run(workers, order):
+      for i in order:
+          next(workers[i], None)
+  ---
+  play([0, 0, 0, 1, 1, 1]) == 120 :: One after the other, both deposits count
+  play([0, 1, 0, 1, 0, 1]) == 110 :: Mixed, one deposit is lost
+  play([0, 0, 0, 0, 1, 1, 1]) == 120 :: Ended workers are ignored
+  ---
+  def play(order):
+      box = {"balance": 100}
+      def deposit():
+          seen = box["balance"]; yield
+          box["balance"] = seen + 10; yield
+      w = [deposit(), deposit()]; run(w, order); return box["balance"]
+> You have just made a rare mistake **repeatable**, by choosing the order yourself. This is how such mistakes are studied.
+py: Write `lost_orders(steps)`: go through **all** orders in which two workers with `steps` steps each can be mixed, and return for how many of them `play(order)` is not 120. `play` is given. Use `itertools.combinations` for the places of worker 0.
+  from itertools import combinations
+
+  def play(order):
+      balance, seen, step = 100, [0, 0], [0, 0]
+      for w in order:
+          if step[w] == 0:
+              seen[w] = balance
+          elif step[w] == 1:
+              balance = seen[w] + 10
+          step[w] += 1
+      return balance
+
+  # Your code
+  ---
+  from itertools import combinations
+
+  def lost_orders(steps):
+      lost = 0
+      for places in combinations(range(2 * steps), steps):
+          order = [0 if i in places else 1 for i in range(2 * steps)]
+          lost += play(order) != 120
+      return lost
+
+  def play(order):
+      balance, seen, step = 100, [0, 0], [0, 0]
+      for w in order:
+          if step[w] == 0:
+              seen[w] = balance
+          elif step[w] == 1:
+              balance = seen[w] + 10
+          step[w] += 1
+      return balance
+  ---
+  lost_orders(2) == 4 :: In 4 of 6 orders, money is lost
+match: What is it called?
+  the result depends on who is faster = race condition
+  a part only one may enter at a time = critical section
+  two wait for each other forever = deadlock
+  one never gets a turn = starvation
+sort: Is it safe without a lock?
+  Safe: Many workers read the same table ; Each worker has its own list
+  Not safe: counter += 1 in several threads ; If the file is missing, create it
+order: How two workers block each other.
+  A takes lock 1
+  B takes lock 2
+  A waits for lock 2
+  B waits for lock 1
+  Nobody goes on
+eval:
+  math.comb(4, 2) | 8 | 4 | 16
+  100 + 10 + 10 == 120 | 110 | False | None
+? How do you prevent two workers from blocking each other? | All take the locks in the same order | Each worker gets a lock with another name | Every lock is opened again after one second | All of them take as many locks as they can | Or use one lock, or a queue and no locks at all.
+? The best protection against races is ... | not to share data that changes | to use the fastest computer available | to let every worker wait a little first | to run each test exactly once | Send messages and results in place of sharing variables.
+
+= Project: check a hundred links | Write a robust asynchronous program.
+py: Write `async def check_links(get, links, limit=5, seconds=1)`. `await get(link)` returns a status or raises an exception. At most `limit` run at the same time, each for at most `seconds`. Return a dictionary from link to `"ok"` (status below 400), `"broken"` (400 or more), `"slow"` (time ran out) or `"error"` (any other exception). Each link is asked only once, even if it appears twice.
+  import asyncio
+  # Your code
+  ---
+  import asyncio
+
+  async def check_links(get, links, limit=5, seconds=1):
+      gate = asyncio.Semaphore(limit)
+
+      async def check(link):
+          async with gate:
+              try:
+                  async with asyncio.timeout(seconds):
+                      return "ok" if await get(link) < 400 else "broken"
+              except TimeoutError:
+                  return "slow"
+              except Exception:
+                  return "error"
+
+      unique = list(dict.fromkeys(links))
+      return dict(zip(unique, await asyncio.gather(*map(check, unique))))
+  ---
+  go(["/a", "/404", "/slow", "/down"]) == {"/a": "ok", "/404": "broken", "/slow": "slow", "/down": "error"} :: Recognizes all four cases
+  (ASKED.clear(), go(["/a", "/a", "/b"]), sorted(ASKED))[2] == ["/a", "/b"] :: Each link is asked once
+  (MOST.clear(), go([f"/{i}" for i in range(12)]), max(MOST))[2] == 5 :: Never more than five at a time
+  ---
+  import asyncio
+  ASKED, MOST, NOW = [], [], [0]
+  async def get(link):
+      ASKED.append(link); NOW[0] += 1; MOST.append(NOW[0])
+      try:
+          await asyncio.sleep(2 if link == "/slow" else 0.01)
+          if link == "/down": raise ConnectionError("no answer")
+          return 404 if link == "/404" else 200
+      finally: NOW[0] -= 1
+  def go(links): return asyncio.run(check_links(get, links, seconds=0.2))
+match: Which part of the program solves it?
+  the server should not be flooded = Semaphore
+  one hanging page must not stop everything = timeout
+  one failure must not cancel the rest = catching errors in each check
+  twelve links to the same page = dict.fromkeys
+sort: Which result would you check again later?
+  Again later: slow ; error
+  Report at once: broken with status 404
+order: Extend it to a whole website.
+  Begin with the first page
+  Read the links it contains
+  Keep only new links of the same site
+  Check them within the limits
+  Go on until no new links appear
+eval:
+  list(dict.fromkeys(["b", "a", "b"])) | ['a', 'b'] | ['b', 'a', 'b'] | {'b': None}
+  issubclass(TimeoutError, Exception) | False | 'Exception' | None
+> `TimeoutError` must be caught before `Exception`, since the first branch that fits is taken.
+? Why is `get` passed in as an argument? | Tests can use a version without the internet | A function can only be awaited as an argument | asyncio does not allow global functions at all | The program then needs only half of the time | You did the same with the clock.
+? What have you learned in this category? | How Python’s own tools are built, and when to use them | That every program should use decorators and asyncio | That classes should be avoided in all larger programs | How to change the source code of Python itself | Next: algorithms, speed and release.

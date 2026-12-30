@@ -18,6 +18,26 @@ HINTS = {
 }
 LIMIT = 4000
 
+def _async_in_the_page():
+    """A page has no sockets or threads, so asyncio.run gets a small loop of its own that only waits."""
+    import asyncio, time
+    from asyncio import events
+    class Waiting:
+        def select(self, timeout):
+            if timeout: time.sleep(timeout)
+            return []
+    class Loop(asyncio.BaseEventLoop):
+        def __init__(self): super().__init__(); self._selector = Waiting()
+        def _process_events(self, found): pass
+        def _write_to_self(self): pass
+    def run(main, *, debug=None, loop_factory=None):
+        before = events._get_running_loop(); events._set_running_loop(None)
+        try:
+            with asyncio.Runner(debug=debug, loop_factory=Loop) as r: return r.run(main)
+        finally: events._set_running_loop(before)
+    asyncio.run = run
+if sys.platform == 'emscripten': _async_in_the_page()
+
 class _Out(io.StringIO):
     def write(self, s):
         if self.tell() > LIMIT: raise RuntimeError('The program printed too much. Is a loop running without end?')
