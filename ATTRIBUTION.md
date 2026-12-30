@@ -14,4 +14,4 @@
 
 `public/py/314/` is an unchanged copy of [Pyodide](https://github.com/pyodide/pyodide) 314.0.8, licensed under the Mozilla Public License 2.0. It includes CPython and its standard library, under the Python Software Foundation License.
 
-The same folder holds an unchanged copy of the [NumPy](https://numpy.org) 2.6.0 wheel for Pyodide, under the BSD 3-Clause license. The license files are inside the wheel.
+The same folder holds unchanged packages from the same Pyodide release: NumPy, pandas, Matplotlib and the packages they need (contourpy, cycler, fonttools, kiwisolver, packaging, Pillow, pyparsing, python-dateutil, pytz, six), and openpyxl with et_xmlfile from PyPI. Each is under its own open-source license, included in its wheel.

@@ -1,6 +1,7 @@
 """Works out the answers to code questions and proves that every exercise can be solved."""
 import json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'public', 'py'))
+os.environ['MPLBACKEND'] = 'agg'
 import harness, practice
 try: import numpy  # needed by the later AI lessons
 except ImportError: pass
@@ -8,7 +9,7 @@ MODULES = 'collections copy dataclasses datetime decimal fractions functools has
 def before(expr):
     """The imports an expression needs, such as re.sub(...) or np.sqrt(...)."""
     used = [m for m in MODULES if re.search(r'(?<![\w."\'])' + m + r'\.\w', expr)]
-    return ''.join(f'import {m}\n' for m in used) + ('import numpy as np\n' if 'np.' in expr else '')
+    return ''.join(f'import {m}\n' for m in used) + ('import numpy as np\n' if 'np.' in expr else '') + ('import pandas as pd\n' if 'pd.' in expr else '')
 def one(j):
     if 'eval' in j:
         ns, out, err = harness.run(before(j['eval']) + '__v = repr(' + j['eval'] + ')'); ns['__clean'](); return err['kind'] if err else ns['__v']

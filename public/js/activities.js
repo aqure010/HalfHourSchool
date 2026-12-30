@@ -28,7 +28,7 @@ export const bind = {
   play(el, b, done) { const c = code(el, b), go = $('.run', el).onclick; $('.run', el).onclick = async () => { const r = await go(); if (r && !r.err) done(); }; },
   py(el, b, done) {
     const { t, box } = code(el, b); $('.model', el).onclick = () => { box.hidden = false; box.innerHTML = `<p class="small">One way to do it. Close it and write your own.</p><pre class="code"><code>${esc(b.sol)}</code></pre>`; };
-    $('.check', el).onclick = async () => { const r = await runInto(box, { src: t.value, tests: b.tests, setup: b.setup }, $('.check', el)); if (!r) return; const ok = r.tests.every(x => x.ok); box.innerHTML = `<p><strong>${ok ? 'It works.' : 'Not yet.'}</strong></p>${testsHtml(r.tests)}`; if (ok) done(); };
+    $('.check', el).onclick = async () => { const r = await runInto(box, { src: t.value, tests: b.tests, setup: b.setup }, $('.check', el)); if (!r) return; const ok = r.tests.every(x => x.ok); box.innerHTML = `<p><strong>${ok ? 'It works.' : 'Not yet.'}</strong></p>${testsHtml(r.tests, r.pics)}`; if (ok) done(); };
   },
   sort(el, b, done) {
     const ans = Array(b.x.length).fill(-1);

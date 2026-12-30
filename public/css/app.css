@@ -94,3 +94,4 @@ code{font:.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
 @media(max-width:600px){.editor textarea{font-size:16px!important}.editor .nums{font-size:16px}}
 :not(pre)>code{overflow-wrap:anywhere}
 .pyout{white-space:pre-wrap;overflow-wrap:anywhere}
+.pyfig{max-width:100%;height:auto;border-radius:8px;background:#fff;margin:0 0 10px;display:block}

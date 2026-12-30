@@ -23,7 +23,7 @@ class _Out(io.StringIO):
         if self.tell() > LIMIT: raise RuntimeError('The program printed too much. Is a loop running without end?')
         return super().write(s)
 
-def run(src, inputs=(), setup=''):
+def run(src, inputs=(), setup='', keep_open=False):
     """Runs src in a fresh folder and namespace. Returns (namespace, printed text, error or None)."""
     here, there = os.getcwd(), tempfile.mkdtemp()
     os.chdir(there)
@@ -48,9 +48,22 @@ def run(src, inputs=(), setup=''):
         err = {'kind': kind, 'text': text or '', 'line': line, 'hint': next((HINTS[c.__name__] for c in type(e).__mro__ if c.__name__ in HINTS), '')}
     finally:
         sys.stdout, builtins.input = old
+        plt = sys.modules.get('matplotlib.pyplot')
+        if plt and not keep_open: _keep(plt)
         ns['__cwd'] = there; os.chdir(here)
     ns['__clean'] = lambda: (shutil.rmtree(there, True), sys.path.remove(there) if there in sys.path else None, [sys.modules.pop(k) for k in set(sys.modules) - known if getattr(sys.modules[k], '__file__', None) and str(sys.modules[k].__file__).startswith(there)])
     return ns, out.getvalue(), err
+
+PICS = []
+def pictures():
+    """The charts drawn since the last call, as PNG images in base64."""
+    out, PICS[:] = PICS[:], []
+    return out
+def _keep(plt):
+    import base64
+    for n in plt.get_fignums()[:4]:
+        b = io.BytesIO(); plt.figure(n).savefig(b, format='png', dpi=110, bbox_inches='tight'); PICS.append(base64.b64encode(b.getvalue()).decode())
+    plt.close('all')
 
 def show(v):
     r = repr(v); return r if len(r) < 120 else r[:117] + '...'
@@ -60,8 +73,10 @@ def check(src, tests, setup=''):
     results, todo, inputs = [], [], ()
     def group():
         if not todo: return
-        ns, out, err = run(src, inputs, setup)
-        if err: results.append({'ok': False, 'msg': 'The program runs without an error', 'got': '', 'err': err, 'out': out}); ns['__clean'](); return
+        PICS.clear(); ns, out, err = run(src, inputs, setup, True); plt = sys.modules.get('matplotlib.pyplot')
+        if err:
+            if plt: plt.close('all')
+            results.append({'ok': False, 'msg': 'The program runs without an error', 'got': '', 'err': err, 'out': out}); ns['__clean'](); return
         env, here, old = {**ns, 'out': out, 'src': src, 'lines': out.strip().splitlines()}, os.getcwd(), sys.stdout
         os.chdir(ns['__cwd']); sys.stdout = io.StringIO()
         try:
@@ -75,7 +90,9 @@ def check(src, tests, setup=''):
                             got = show(eval(compile(ast.Expression(t.left), '', 'eval'), env))
                 except Exception as e: ok, got = False, f'{type(e).__name__}: {e}'
                 results.append({'ok': ok, 'msg': msg, 'got': got, 'given': list(inputs)})
-        finally: sys.stdout = old; os.chdir(here); ns['__clean']()
+        finally:
+            if plt: _keep(plt)
+            sys.stdout = old; os.chdir(here); ns['__clean']()
     for t in tests:
         if t.startswith('in:'): group(); todo = []; inputs = [x.strip() for x in t[3:].split(' ; ')]
         else: e, _, m = t.rpartition(' :: '); todo.append((e, m))

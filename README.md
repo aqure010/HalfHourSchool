@@ -53,7 +53,7 @@ HTML, Java, Urdu, Turkish, Spanish, Japanese, Italian, Chinese, Korean, French, 
 
 ### Writing a course
 
-A course is a folder in `content/` with a `course.mjs` (stages, skills, weekly plan) and one plain text file per category. Every lesson must have at least one activity: `sort`, `match`, `order`, `spot`, `blank`, `prompt` or `lab`, and in programming courses `eval`, `out`, `play` or `py`. Activities also feed the tests. Building the programming lessons needs `python3` with `numpy`. Run `npm run build:courses`, then `npm test`.
+A course is a folder in `content/` with a `course.mjs` (stages, skills, weekly plan) and one plain text file per category. Every lesson must have at least one activity: `sort`, `match`, `order`, `spot`, `blank`, `prompt` or `lab`, and in programming courses `eval`, `out`, `play` or `py`. Activities also feed the tests. Building the programming lessons needs `python3` with `numpy`, `pandas`, `matplotlib` and `openpyxl`. Run `npm run build:courses`, then `npm test`.
 
 ## Put it online
 
