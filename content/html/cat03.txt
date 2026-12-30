@@ -1,0 +1,1162 @@
+= Your first style | Change the look with CSS.
+HTML says what something is. **CSS** says how it looks:
+```
+h1 {
+  color: navy;
+  text-align: center;
+}
+```
+`h1` is the **selector**: it chooses the elements. `color: navy;` is a **declaration** with a property and a value. Both together, in curly brackets, are a **rule**.
+page: Change the colors, and add a rule for `p`.
+  <style>
+    h1 { color: navy; text-align: center; }
+  </style>
+  <h1>Mill Bakery</h1>
+  <p>Fresh bread every day.</p>
+match: Look at `p { color: green; }`.
+  p = the selector
+  color = the property
+  green = the value
+  color: green; = a declaration
+web: Make the heading `darkgreen` and center it. Make the paragraph `gray`.
+  <style>
+
+  </style>
+  <h1>My garden</h1>
+  <p>Tomatoes and mint.</p>
+  ---
+  <style>
+    h1 { color: darkgreen; text-align: center; }
+    p { color: gray; }
+  </style>
+  <h1>My garden</h1>
+  <p>Tomatoes and mint.</p>
+  ---
+  css("h1", "color") === "rgb(0, 100, 0)" :: The heading is dark green
+  css("h1", "text-align") === "center" :: The heading is centered
+  css("p", "color") === "rgb(128, 128, 128)" :: The paragraph is gray
+  !/style=/.test(src) :: The styles stand in the style element
+CSS can stand in three places: in a file of its own (best), in `<style>` in the head, or in the attribute `style` (only for exceptions). On this page you use `<style>`. A real site has a file:
+```
+<link rel="stylesheet" href="style.css">
+```
+sort: What is it a job for?
+  HTML: Mark a heading ; Name the language
+  CSS: Make headings blue ; Put more space between paragraphs
+spot: Which rules do not work?
+  p { color: green; }
+  * p { color = green; } :: A colon stands between property and value.
+  * p { colour: green; } :: The property is spelled color.
+  * p  color: green; :: The curly brackets are missing.
+? What is the advantage of a file for CSS? | One change is seen on all pages of the site | It lets you use many more colors than before | The browser reads the file only once a year | Visitors are unable to see the file in any way | And the browser loads it only once.
+? What happens to a declaration that the browser does not understand? | It is skipped, and the rest still works | The whole page stays white and empty | The browser asks the visitor what to do | It is shown as text on the page itself | So nothing tells you about a typing mistake. The developer tools do.
+
+= Choose elements | Use classes and combinations.
+|Selector|chooses
+|`p`|all paragraphs
+|`.price`|everything with `class="price"`
+|`#menu`|the element with `id="menu"`
+|`nav a`|all links somewhere inside a nav
+|`ul > li`|items directly in a ul
+|`h2, h3`|both kinds
+match: What does it choose?
+  .card = elements with the class card
+  .card p = paragraphs inside a card
+  p.card = paragraphs that have the class card themselves
+  .card > p = paragraphs directly in a card, not deeper
+  h1 + p = the paragraph right after a main heading
+web: Only with CSS: links in the `nav` are `white`, elements with the class `price` are bold (`font-weight: bold`), and the paragraph right after the `h1` is `gray`. Do not change the HTML.
+  <style>
+    nav { background: navy; padding: 10px; }
+
+  </style>
+  <nav><a href="/">Home</a></nav>
+  <h1>Breads</h1>
+  <p>Baked today.</p>
+  <p>Rye <span class="price">$4</span>, <a href="/rye">more</a></p>
+  ---
+  <style>
+    nav { background: navy; padding: 10px; }
+    nav a { color: white; }
+    .price { font-weight: bold; }
+    h1 + p { color: gray; }
+  </style>
+  <nav><a href="/">Home</a></nav>
+  <h1>Breads</h1>
+  <p>Baked today.</p>
+  <p>Rye <span class="price">$4</span>, <a href="/rye">more</a></p>
+  ---
+  css("nav a", "color") === "rgb(255, 255, 255)" :: The link in the nav is white
+  css("p a", "color") !== "rgb(255, 255, 255)" :: The other link is not
+  css(".price", "font-weight") === "700" :: The price is bold
+  css($$("p")[0], "color") === "rgb(128, 128, 128)" && css($$("p")[1], "color") !== "rgb(128, 128, 128)" :: Only the first paragraph is gray
+  !/class="(?!price)|style=/.test(src) :: The HTML is unchanged
+sort: Class or id?
+  class: The look of all warnings ; Cards in a list
+  id: The target of a link ; The field to which a label belongs
+sort: Does `.card` find it?
+  Yes: class="card" ; class="card new" ; class="new card"
+  No: class="card-new" ; id="card"
+> `class="card new"` are two classes, `class="card-new"` is one. `.card` finds only the first element.
+order: From the general to the special.
+  body for the whole page
+  h1, h2 and p for all headings and texts
+  .card for one kind of box
+  .card .price for a part of this box
+? Why style by class and not by id? | A class can be used again, and is easier to override | A class makes the page load faster than an id is able to | Ids do not work in every browser that people use | A class makes the page load faster than an id does | Keep ids for links, labels and scripts.
+? `.card .price` or `.card.price`: what is the difference? | The space: “inside a card”, without it “both classes at once” | There is none, since a space means nothing in a selector | The second one is an old way to write the first one | The first is for text, the second is only for pictures | One character changes the meaning.
+
+= Colors | Name colors and keep them readable.
+```
+color: tomato;
+color: #24479b;            /* red, green, blue as 24, 47, 9b */
+color: rgb(36 71 155);
+color: hsl(222 62% 37%);   /* color wheel, strength, brightness */
+color: rgb(0 0 0 / 50%);   /* half transparent */
+```
+page: Turn the first number of `hsl` from 0 to 360, then change the brightness.
+  <style>
+    .a { background: hsl(222 60% 90%); }
+    .b { background: hsl(222 60% 60%); }
+    .c { background: hsl(222 60% 30%); color: white; }
+    p { padding: 10px; margin: 0; }
+  </style>
+  <p class="a">light</p> <p class="b">medium</p> <p class="c">dark</p>
+eval: The two digits after # are a number in base 16.
+  parseInt("ff", 16) | 16 | 32 | 1515
+  parseInt("80", 16) | 80 | 8 | 256
+  (36).toString(16) | '36' | '2' | '1c'
+match: Which color is it?
+  #000000 = black
+  #ffffff = white
+  #ff0000 = red
+  #888888 = a medium gray
+  hsl(120 100% 25%) = a dark green
+**Contrast** decides whether people can read. For normal text it should be at least 4.5 to 1, for large text 3 to 1.
+web: The gray text can hardly be read. Choose a darker text color, so that the contrast to the white ground is at least 4.5. (Hint: every channel at most 118, for example `#555`.)
+  <style>
+    body { background: white; }
+    p { color: #aaa; }
+  </style>
+  <p>We are closed on public holidays.</p>
+  ---
+  <style>
+    body { background: white; }
+    p { color: #555; }
+  </style>
+  <p>We are closed on public holidays.</p>
+  ---
+  (c => { const l = c.map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 1.05 / (0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] + 0.05) >= 4.5; })(css("p", "color").match(/\d+/g).slice(0, 3).map(Number)) :: The contrast is at least 4.5
+  css("body", "background-color") === "rgb(255, 255, 255)" :: The ground stays white
+sort: Easy to read?
+  Yes: Dark blue on white ; White on dark green
+  No: Yellow on white ; Light gray on white ; Red on green
+order: Find colors for a site.
+  Choose one main color
+  Add dark and light shades of it
+  Choose one accent for what is important
+  Use grays for text and lines
+  Check the contrast of all pairs
+? How many different colors does a small site need? | One main color, one accent and some grays | A color of its own for every single page | At least twelve, so that it looks cheerful | Only black, since colors slow down a page | Restraint looks more professional.
+? Errors are shown in red and successes in green. What is missing? | A sign or a word, for people who cannot tell them apart | A third color, for messages that are neither of the two | A sound that is played together with each of the colors | Nothing, since everybody knows what red and green mean | About one man in twelve has trouble with red and green.
+
+= Backgrounds | Fill areas with colors, gradients and pictures.
+```
+background-color: #eef2fa;
+background-image: linear-gradient(to right, navy, teal);
+background: url("pics/mountain.svg") center / cover no-repeat;
+```
+page: The picture covers the whole area. Try `contain` in place of `cover`, and `top` in place of `center`.
+  <style>
+    .hero {
+      height: 180px;
+      background: url("pics/mountain.svg") center / cover no-repeat;
+    }
+    h1 { color: white; text-align: center; padding-top: 60px; margin: 0; text-shadow: 0 1px 6px black; }
+  </style>
+  <div class="hero"><h1>Into the hills</h1></div>
+match: What does the value do?
+  cover = fills the area, even if something is cut off
+  contain = shows the whole picture, even if gaps remain
+  no-repeat = the picture is shown only once
+  center = the middle of the picture stays visible
+web: Give the box a gradient from `navy` to `teal`, from the top to the bottom, with white text.
+  <style>
+    .box { padding: 30px; }
+  </style>
+  <div class="box">Good morning</div>
+  ---
+  <style>
+    .box { padding: 30px; background: linear-gradient(to bottom, navy, teal); color: white; }
+  </style>
+  <div class="box">Good morning</div>
+  ---
+  /linear-gradient\((to bottom, |180deg, )?rgb\(0, 0, 128\)( 0%)?, rgb\(0, 128, 128\)( 100%)?\)/.test(css(".box", "background-image")) :: The gradient goes from navy to teal
+  css(".box", "color") === "rgb(255, 255, 255)" :: The text is white
+sort: <img> or background?
+  <img>: The photo of a product ; A map
+  Background: A pattern behind the page ; A decorative wave
+spot: Where will the text be hard to read?
+  White text on a dark blue area
+  * White text on a photo of clouds :: Put a dark, half transparent layer between them.
+  * Black text on a gradient from white to black :: At one end nothing can be read any more.
+  Dark text on a very light gray
+order: Text on a photo that can be read.
+  Choose a calm part of the photo
+  Put a dark layer over it, with rgb(0 0 0 / 50%)
+  Write in white
+  Give the area a dark color as well, in case the photo does not load
+? Why set a background color in addition to the picture? | It is there while the picture loads, or if it is missing | Without a color, a picture cannot be used as a background | The color makes the picture stronger and sharper to look at | It is needed for the page to be printed on white paper | White text on white would otherwise be invisible.
+? What may a background picture never carry? | Information that the visitor needs | Colors that are lighter than the text | A file name that has a hyphen in it | More than one kind of plant or animal | Screen readers and search engines do not see it.
+
+= Project: dress up a page | Give a page its first look.
+web: Style this page without changing the HTML inside the body: a light background color for the whole page (not white), the header dark with white text, the links in the header white, the class `price` in an accent color of your choice (different from the normal text), and the first paragraph in `main` larger than the others.
+  <style>
+
+  </style>
+  <header>
+    <p>Mill Bakery</p>
+    <nav><a href="/">Home</a> <a href="/shop">Shop</a></nav>
+  </header>
+  <main>
+    <h1>Today</h1>
+    <p>Fresh from the oven at seven.</p>
+    <p>Rye <span class="price">$4</span></p>
+    <p>Wheat <span class="price">$3</span></p>
+  </main>
+  ---
+  <style>
+    body { background: #f7f3ec; color: #222; }
+    header { background: #3b2412; color: white; padding: 10px; }
+    header a { color: white; }
+    h1 + p { font-size: 1.3em; }
+    .price { color: #a33b10; font-weight: bold; }
+  </style>
+  <header>
+    <p>Mill Bakery</p>
+    <nav><a href="/">Home</a> <a href="/shop">Shop</a></nav>
+  </header>
+  <main>
+    <h1>Today</h1>
+    <p>Fresh from the oven at seven.</p>
+    <p>Rye <span class="price">$4</span></p>
+    <p>Wheat <span class="price">$3</span></p>
+  </main>
+  ---
+  !["rgba(0, 0, 0, 0)", "rgb(255, 255, 255)"].includes(css("body", "background-color")) && css("body", "background-color").match(/\d+/g).slice(0, 3).every(v => v > 200) :: The page has a light color
+  css("header", "background-color").match(/\d+/g).slice(0, 3).reduce((a, b) => a + +b, 0) < 330 && css("header", "background-color") !== "rgba(0, 0, 0, 0)" :: The header is dark
+  css("header a", "color") === "rgb(255, 255, 255)" && css("header p", "color") === "rgb(255, 255, 255)" :: Text and links in the header are white
+  css(".price", "color") !== css("main p", "color") :: The prices have an accent color
+  parseFloat(css($$("main p")[0], "font-size")) > parseFloat(css($$("main p")[1], "font-size")) :: The first paragraph is larger
+  !/style="/.test(src) :: No style attributes
+match: Which selector was needed?
+  the whole page = body
+  all links in the header = header a
+  every price = .price
+  only the first paragraph after the heading = h1 + p
+sort: Does the design help the reader?
+  Helps: One accent color for prices ; Dark text on a light ground
+  Disturbs: Seven colors in one menu ; Text in capital letters over three lines
+order: Look for the reason when a rule has no effect.
+  Is the file or the style element loaded?
+  Is there a typing mistake?
+  Does the selector find the element?
+  Is another rule stronger?
+? How do you find out which rule gives an element its color? | Right-click it, “Inspect”, and look at the list of styles | Delete all of the rules one by one until the color is gone | Ask the validator, as it knows the author of every rule | Print the page and compare the color with a color chart | Rules that lost are shown crossed out.
+? What should you decide before the first line of CSS? | What the visitor should see first | Which browser the visitor should install | How many lines the CSS may have | Whether the page needs a mouse | Design is about order, not about decoration.
+? You try a color in the developer tools and it fits. What then? | Write it into your file, since a reload loses it | Nothing, since the tools have saved it on the server | Send the visitors a message about the new color | Leave the tools open, so that the color stays | They are a playground, not an editor.
+
+= Fonts | Choose typefaces that load and fit.
+```
+body {
+  font-family: "Source Sans 3", Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+```
+The browser takes the first font it has. At the end stands a general family: `serif`, `sans-serif` or `monospace`.
+page: Compare the families. Then give the paragraph `line-height: 1` and see how tight it gets.
+  <style>
+    .a { font-family: Georgia, serif; }
+    .b { font-family: Arial, sans-serif; }
+    .c { font-family: "Courier New", monospace; }
+    p { line-height: 1.6; }
+  </style>
+  <p class="a">Serif: letters with little feet, as in books and newspapers.</p>
+  <p class="b">Sans serif: letters without feet, clear and plain on screens.</p>
+  <p class="c">Monospace: every letter has the same width, for code.</p>
+web: The whole page in Georgia with `serif` as the last choice, a line height of 1.6, and headings in Arial with `sans-serif`.
+  <style>
+
+  </style>
+  <h1>A walk in the hills</h1>
+  <p>We left at six, when the town was still asleep.</p>
+  ---
+  <style>
+    body { font-family: Georgia, serif; line-height: 1.6; }
+    h1 { font-family: Arial, sans-serif; }
+  </style>
+  <h1>A walk in the hills</h1>
+  <p>We left at six, when the town was still asleep.</p>
+  ---
+  /^Georgia,.*serif$/.test(css("p", "font-family")) :: The text is in Georgia, and serif is the last choice
+  /^Arial,.*sans-serif$/.test(css("h1", "font-family")) :: The heading is in Arial, then sans-serif
+  near(parseFloat(css("p", "line-height")) / parseFloat(css("p", "font-size")), 1.6, 0.05) :: The line height is 1.6
+match: What does it change?
+  font-weight = how bold it is
+  font-style = slanted or not
+  line-height = the distance between the lines
+  letter-spacing = the distance between the letters
+  font-family = the typeface
+Fonts of your own are loaded with `@font-face`:
+```
+@font-face {
+  font-family: "Lora";
+  src: url("/fonts/lora.woff2") format("woff2");
+  font-display: swap;
+}
+```
+sort: Good idea or not?
+  Good: Two typefaces for the whole site ; A list of fonts with a general family at the end
+  Not good: Six typefaces on one page ; Long texts in a decorative script
+order: What happens with `font-display: swap`?
+  The page loads
+  The text appears at once in a system font
+  The font file arrives
+  The text changes to the new font
+? Why put `Arial, sans-serif` after your own font? | So that there is something similar if your font is missing | So that the browser mixes the letters of all three of them | Because each rule for fonts must have at least three names | So that visitors can choose the one they like the best | The text must be readable in any case.
+? What does each font file cost? | Loading time, before the text has its final look | Nothing at all, since fonts are a part of every HTML page | Memory on the server for each letter read | Nothing at all, since fonts are part of HTML | Two weights are often enough.
+? Where should fonts lie? | On your own server, if the license allows it | In the folder of the operating system only | On as many different servers as possible | In the HTML, written as ordinary text | It is faster, and no other company sees your visitors.
+
+= Sizes and units | Choose units that adapt.
+|Unit|means
+|`px`|a fixed size
+|`rem`|relative to the base size of the page, mostly 16 px
+|`em`|relative to the font size of the element itself
+|`%`|relative to the parent
+|`vw`, `vh`|a hundredth of the width or height of the window
+|`ch`|about the width of a zero
+eval: The base size is 16 pixels.
+  1.5 * 16 | 1.5 | 17.5 | 32
+  20 / 16 | 320 | 0.8 | 4
+  0.5 * 390 | 390 | 50 | 19.5
+web: Use `rem` for the sizes: the text has 1.125rem, the heading 2.25rem and the small print 0.875rem.
+  <style>
+
+  </style>
+  <h1>Terms</h1>
+  <p>You can return everything within 30 days.</p>
+  <small>Except bread.</small>
+  ---
+  <style>
+    p { font-size: 1.125rem; }
+    h1 { font-size: 2.25rem; }
+    small { font-size: 0.875rem; }
+  </style>
+  <h1>Terms</h1>
+  <p>You can return everything within 30 days.</p>
+  <small>Except bread.</small>
+  ---
+  css("p", "font-size") === "18px" :: The text has 18 pixels
+  css("h1", "font-size") === "36px" :: The heading has 36 pixels
+  css("small", "font-size") === "14px" :: The small print has 14 pixels
+  /rem/.test(src) && !/font-size:\s*[\d.]+px/.test(src) :: The sizes are given in rem
+> If someone sets larger letters in the browser, everything in `rem` grows. Sizes in `px` stay small.
+match: Which unit fits?
+  font sizes = rem
+  a thin line = px
+  the longest line of a text = ch
+  a picture that fills its container = %
+page: `clamp(smallest, preferred, largest)` lets a size grow with the window. Look at both widths.
+  w: 320 ; 900
+  <style>
+    h1 { font-size: clamp(1.75rem, 1rem + 4vw, 3.5rem); margin: 0; }
+  </style>
+  <h1>Summer in the hills</h1>
+  <p>From May to September.</p>
+sort: Too small, or fine?
+  Fine: 1rem for normal text ; 0.875rem for a note
+  Too small: 10px for normal text ; 0.5rem for the terms
+order: From small to large, with a base size of 16 px.
+  10px
+  0.75rem
+  1rem
+  20px
+  2rem
+? `em` inside of `em`: the list has 0.8em, and the list inside it too. How large is the inner one? | 0.64 of the normal size | 0.8 of the normal size | 1.6 of the normal size | Exactly the normal size | It multiplies. With `rem` this does not happen.
+? How do you test whether your page respects larger letters? | Set a larger font size in the browser settings | Move nearer to the screen of the computer | Change every single number in your CSS by hand and look again | Change every number in your CSS by hand | Also zoom to 200 percent.
+
+= Readable text | Set lines people like to read.
+match: What makes long texts pleasant?
+  max-width: 65ch = lines of about 65 letters
+  line-height: 1.6 = enough room between the lines
+  margin between paragraphs = the eye sees where a thought ends
+  text-align: left = the beginning of each line is easy to find
+page: The same text, before and after. Remove the rules one by one.
+  w: 900 ; 360
+  <style>
+    .good { max-width: 65ch; line-height: 1.6; font-size: 1.125rem; }
+    .bad { font-size: 12px; line-height: 1.1; }
+  </style>
+  <p class="bad">Whoever wants to write for the screen should know that people first look around and only then read. They look for words they know, for headings, for lists. Long lines tire them, because the eye loses its place on the way back to the left edge.</p>
+  <p class="good">Whoever wants to write for the screen should know that people first look around and only then read. They look for words they know, for headings, for lists. Long lines tire them, because the eye loses its place on the way back to the left edge.</p>
+web: Make the article readable: lines of at most 65 characters, the line height 1.6, and the article in the middle of a wide window (`margin-inline: auto`).
+  <style>
+
+  </style>
+  <article>
+    <p>We left at six, when the town was still asleep. The road climbed slowly through gardens and small fields, and by seven the first sun lay on the hills in front of us.</p>
+  </article>
+  ---
+  <style>
+    article { max-width: 65ch; line-height: 1.6; margin-inline: auto; }
+  </style>
+  <article>
+    <p>We left at six, when the town was still asleep. The road climbed slowly through gardens and small fields, and by seven the first sun lay on the hills in front of us.</p>
+  </article>
+  ---
+  w: 1000
+  box("article").width < 700 && box("article").width > 400 :: The lines are not too long
+  near(box("article").left, innerWidth - box("article").right, 20) :: The article stands in the middle
+  near(parseFloat(css("p", "line-height")) / parseFloat(css("p", "font-size")), 1.6, 0.05) :: The line height is 1.6
+  w: 340
+  document.documentElement.scrollWidth <= innerWidth :: On a phone nothing sticks out
+sort: Which text may be centered?
+  Yes: A heading of three words ; A short quotation
+  Better not: A paragraph of eight lines ; A list
+spot: What disturbs reading?
+  max-width: 65ch
+  * text-align: justify on a phone :: Large gaps appear between the words.
+  * text-transform: uppercase for whole paragraphs :: Words lose their shape and are harder to recognize.
+  * line-height: 1 :: The lines nearly touch.
+order: The size of things on a page, from large to small.
+  h1
+  h2
+  h3
+  Normal text
+  Notes
+? Why does text need a largest width on wide screens? | The eye loses the line on its long way back | The browser can show only 80 letters in a line | Long lines need more electricity than short ones | Search engines read only the first half of a line | Books have about 60 to 70 letters in a line for the same reason.
+? What do you use to make a text stand out calmly? | Size, weight and space, before color | A blinking frame around the sentence | Three exclamation marks and capitals | A different typeface for each sentence | Good type is noticed only when it is missing.
+
+= Links and states | Show what can be clicked.
+```
+a { color: #24479b; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid orange; }
+a:visited { color: #6b3fa0; }
+```
+A **pseudo-class** such as `:hover` describes a state.
+match: When does it apply?
+  :hover = the mouse is over it
+  :focus-visible = the keyboard has reached it
+  :active = it is being pressed at this moment
+  :visited = the visitor has already been there
+  :disabled = the button cannot be used
+page: Go through the page with the Tab key, then use the mouse. Change the color of the frame.
+  <style>
+    a, button { font-size: 1.1rem; }
+    button { background: #24479b; color: white; border: 0; padding: 10px 18px; border-radius: 8px; }
+    button:hover { background: #1a3576; }
+    :focus-visible { outline: 3px solid orange; outline-offset: 2px; }
+  </style>
+  <p><a href="/menu">Menu</a> <a href="/contact">Contact</a></p>
+  <button>Order</button>
+web: Give links the color `darkgreen`. When the keyboard reaches them, a frame of 3 pixels appears: `outline: 3px solid orange`. Do not take away the underline.
+  <style>
+
+  </style>
+  <p>See the <a href="/menu">menu</a>.</p>
+  ---
+  <style>
+    a { color: darkgreen; }
+    a:focus-visible { outline: 3px solid orange; }
+  </style>
+  <p>See the <a href="/menu">menu</a>.</p>
+  ---
+  css("a", "color") === "rgb(0, 100, 0)" :: The link is dark green
+  css("a", "text-decoration-line") === "underline" :: It is still underlined
+  [...document.styleSheets].flatMap(s => [...s.cssRules]).some(r => /:focus(-visible)?$/.test(r.selectorText) && /3px/.test(r.style.outline) && /orange/.test(r.style.outline)) :: There is a rule for the keyboard focus with an orange frame
+spot: Which rules cause trouble?
+  a:hover { color: navy; }
+  * *:focus { outline: none; } :: People who use the keyboard no longer see where they are.
+  * a { text-decoration: none; color: inherit; } in running text :: Nobody can see that it is a link.
+  button:disabled { opacity: 0.5; }
+sort: Does it work on a phone?
+  Works: :active ; :focus-visible
+  Do not rely on it: :hover
+> A finger cannot hover. Never hide anything important behind `:hover`.
+order: The usual order of link rules.
+  a:link
+  a:visited
+  a:hover
+  a:active
+web: Make the button react: the background is `rgb(36, 71, 155)`, white text, and `cursor: pointer`. If it is `disabled`, it is half transparent (`opacity: 0.5`).
+  <style>
+    button { font-size: 1rem; padding: 10px 18px; }
+  </style>
+  <button id="a">Send</button>
+  <button id="b" disabled>Send</button>
+  ---
+  <style>
+    button { font-size: 1rem; padding: 10px 18px; background: rgb(36, 71, 155); color: white; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: default; }
+  </style>
+  <button id="a">Send</button>
+  <button id="b" disabled>Send</button>
+  ---
+  css("#a", "background-color") === "rgb(36, 71, 155)" && css("#a", "color") === "rgb(255, 255, 255)" :: The colors are right
+  css("#a", "cursor") === "pointer" && css("#a", "opacity") === "1" :: The normal button shows a hand and is solid
+  css("#b", "opacity") === "0.5" :: The disabled one is half transparent
+? How do you recognize a link in running text best? | By underline and color together | By a color that is slightly darker | By the hand, when the mouse is over it | By its position at the end of a line | Color alone is not enough for everyone.
+? Why should visited links look different? | One sees what one has already read | The browser needs this to go back | The page then loads them only once | They are then removed after a week | Helpful in long lists.
+
+= Project: a type system | Set the type of a whole site.
+web: Set up the type for this article: body in a serif family with a line height between 1.5 and 1.7; `h1` at least twice as large as the text, `h2` between the two; lines at most 70 characters; links with underline and your own color; the note (`.note`) smaller than the text, but at least 14 pixels.
+  <style>
+
+  </style>
+  <article>
+    <h1>Bread and time</h1>
+    <p>A dough that rests for a night tastes better. <a href="/why">Why?</a></p>
+    <h2>In the evening</h2>
+    <p>Mix flour, water, salt and very little yeast.</p>
+    <p class="note">For one loaf of 800 grams.</p>
+  </article>
+  ---
+  <style>
+    body { font-family: Georgia, serif; font-size: 1.125rem; line-height: 1.6; color: #222; }
+    article { max-width: 65ch; margin-inline: auto; }
+    h1 { font-size: 2.5rem; line-height: 1.15; }
+    h2 { font-size: 1.6rem; line-height: 1.2; }
+    a { color: #8a3b12; }
+    .note { font-size: 0.95rem; color: #555; }
+  </style>
+  <article>
+    <h1>Bread and time</h1>
+    <p>A dough that rests for a night tastes better. <a href="/why">Why?</a></p>
+    <h2>In the evening</h2>
+    <p>Mix flour, water, salt and very little yeast.</p>
+    <p class="note">For one loaf of 800 grams.</p>
+  </article>
+  ---
+  w: 1000
+  /serif$/.test(css("p", "font-family")) && !/sans-serif$/.test(css("p", "font-family")) && css("p", "font-family").includes(",") :: The text has a serif family with a last choice
+  (r => r >= 1.5 && r <= 1.7)(parseFloat(css("p", "line-height")) / parseFloat(css("p", "font-size"))) :: The line height is between 1.5 and 1.7
+  parseFloat(css("h1", "font-size")) >= 2 * parseFloat(css("p", "font-size")) :: The h1 is at least twice as large as the text
+  parseFloat(css("h1", "font-size")) > parseFloat(css("h2", "font-size")) && parseFloat(css("h2", "font-size")) > parseFloat(css("p", "font-size")) :: The h2 lies between them
+  box("article").width < 800 :: The lines are not too long
+  css("a", "text-decoration-line") === "underline" && css("a", "color") !== "rgb(0, 0, 238)" :: Links are underlined and have their own color
+  parseFloat(css(".note", "font-size")) < parseFloat(css("p", "font-size")) && parseFloat(css(".note", "font-size")) >= 14 :: The note is smaller, but readable
+match: Why does it look this way?
+  headings with a line height of 1.15 = large letters need less room between lines
+  h2 between h1 and text = the order can be seen at a glance
+  text in #222 rather than #000 = a little softer on a white screen
+  one accent color for links = everyone knows what can be clicked
+sort: Which decision belongs to `body`, which to a class?
+  body: The typeface ; The normal text size
+  A class: The small print under a table ; The large first sentence
+order: Set up the type of a site.
+  Choose the typeface and size of the normal text
+  Set line height and longest line
+  Choose the sizes of the headings
+  Style links and notes
+  Test it with a real, long text
+eval: A scale: each step is 1.25 times larger.
+  Math.round(18 * 1.25) | 19 | 25 | 36
+  Math.round(18 * 1.25 ** 3) | 68 | 28 | 54
+? Why test with real text and not with “Lorem ipsum”? | Real headings are longer, and real texts have odd parts | Because Latin is forbidden on websites in many countries | Real text needs less time to load than any other text | Since a browser cannot show words that it does not know | The design must fit the content.
+? What do you do with a heading that has twelve words? | Make it shorter, or let it wrap well | Cut it off at the right edge | Set it in such small letters that it fits | Turn it by 90 degrees | `text-wrap: balance` makes the lines equally long.
+
+= The box model | Understand space inside and outside.
+Every element is a box: the content, around it the `padding`, then the `border`, and outside the `margin`.
+page: Change one number at a time and watch what grows.
+  <style>
+    .box { background: #dfe8f5; padding: 20px; border: 4px solid #24479b; margin: 30px; }
+  </style>
+  <div class="box">I am the content.</div>
+  <div class="box">And I am the neighbor.</div>
+match: Where is it?
+  padding = between the content and the border
+  border = the line around the box
+  margin = the distance to the neighbors
+  width = how wide the box is
+eval: With `box-sizing: content-box`, padding and border are added to the width. With `border-box` they are included.
+  300 + 2 * 20 + 2 * 5 | 300 | 325 | 370
+  300 - 2 * 20 - 2 * 5 | 300 | 350 | 275
+> Nearly every site begins with this rule, so that `width` means the visible width:
+```
+*, *::before, *::after { box-sizing: border-box; }
+```
+web: The card should be exactly 300 pixels wide **including** 20 pixels of padding and a border of 2 pixels in `gray`. Below it stay 24 pixels free.
+  <style>
+
+  </style>
+  <div class="card">Rye bread</div>
+  <p>Next</p>
+  ---
+  <style>
+    * { box-sizing: border-box; }
+    .card { width: 300px; padding: 20px; border: 2px solid gray; margin-bottom: 24px; }
+  </style>
+  <div class="card">Rye bread</div>
+  <p>Next</p>
+  ---
+  near(box(".card").width, 300, 0.5) :: The card is 300 pixels wide
+  css(".card", "padding-left") === "20px" && css(".card", "padding-top") === "20px" :: 20 pixels of padding on all sides
+  css(".card", "border-top-width") === "2px" && css(".card", "border-top-style") === "solid" && css(".card", "border-top-color") === "rgb(128, 128, 128)" :: A gray line of 2 pixels
+  css(".card", "margin-bottom") === "24px" :: 24 pixels below it
+match: Which sides?
+  padding: 10px = all four
+  padding: 10px 20px = top and bottom 10, left and right 20
+  padding: 1px 2px 3px 4px = top, right, bottom, left
+  margin-inline: auto = left and right in equal parts
+sort: Padding or margin?
+  padding: The text is too close to the edge of a colored box ; A button should be larger to tap
+  margin: Two cards are too close to each other
+? Two paragraphs have a margin of 20 pixels each. How far apart are they? | 20 pixels, since vertical margins collapse | 40 pixels, since both margins are added up | 10 pixels, since each of them gives half | 0 pixels, since margins only work sideways | The larger one counts.
+? A box has `width: 100%`, `padding: 20px`, and sticks out of its parent. What is missing? | `box-sizing: border-box` | `margin: -20px` on both sides | `display: none` for the padding | `width: 200%` for the parent | Now the padding is part of the width.
+
+= Borders, corners and shadows | Shape boxes.
+page: A card with soft edges. Try `border-radius: 50%` on the picture.
+  <style>
+    .card { width: 260px; padding: 20px; border: 1px solid #d5dbe6; border-radius: 14px; box-shadow: 0 4px 14px rgb(0 0 0 / 12%); }
+    img { width: 100%; border-radius: 8px; display: block; }
+  </style>
+  <div class="card">
+    <img src="pics/bread.svg" alt="A round loaf">
+    <h2>Rye</h2>
+    <p>Dark and dense.</p>
+  </div>
+match: Look at `box-shadow: 2px 4px 12px rgb(0 0 0 / 20%)`.
+  2px = moved to the right
+  4px = moved down
+  12px = how soft the edge is
+  rgb(0 0 0 / 20%) = a light black
+web: Give the box a line of 1 pixel in `lightgray`, corners with a radius of 12 pixels, and a shadow of your choice. Only at the top is the line 4 pixels thick and `navy`.
+  <style>
+    .card { padding: 20px; }
+  </style>
+  <div class="card">Offer of the week</div>
+  ---
+  <style>
+    .card { padding: 20px; border: 1px solid lightgray; border-top: 4px solid navy; border-radius: 12px; box-shadow: 0 4px 12px rgb(0 0 0 / 10%); }
+  </style>
+  <div class="card">Offer of the week</div>
+  ---
+  css(".card", "border-left-width") === "1px" && css(".card", "border-left-color") === "rgb(211, 211, 211)" :: A thin light gray line
+  css(".card", "border-top-width") === "4px" && css(".card", "border-top-color") === "rgb(0, 0, 128)" :: The top is thick and navy
+  css(".card", "border-top-left-radius") === "12px" :: Round corners
+  css(".card", "box-shadow") !== "none" :: There is a shadow
+sort: Shadow or no shadow?
+  Shadow: A window that lies above the page ; A menu that is open
+  Better without: Every single paragraph ; All rows of a table
+spot: Which order of rules does not give what was planned?
+  border: 1px solid gray; border-top: 4px solid navy;
+  * border-top: 4px solid navy; border: 1px solid gray; :: The second one overwrites all four sides.
+  * border-radius: 12px; on the card, but the picture at the top has square corners :: Add `overflow: hidden` to the card.
+order: The layers of a box, from outside to inside.
+  margin
+  border
+  padding
+  content
+? How do you make a round picture of a person? | A square picture with `border-radius: 50%` | A picture with `shape: circle` in its tag | Four round pictures that lie on each other | A picture with `width: round` in its style | With `object-fit: cover`, the picture need not be square.
+? What does `outline` do differently from `border`? | It takes no room and moves nothing | It can only be shown in one color | It is drawn between text and padding | It can be seen only when printing | This is why it suits the keyboard focus.
+? Which is the more modest way to separate parts of a page? | Space, before lines and boxes | Thick black lines around each | A different color for each part | A shadow below each word | Space costs nothing and looks calm.
+
+= Width, height and overflow | Keep content inside.
+```
+max-width: 600px;     /* never wider, but narrower if needed */
+min-height: 100px;    /* at least this high, grows with the text */
+overflow: auto;       /* scroll if it does not fit */
+```
+page: The box has a fixed height, and the text runs out of it. Replace `height` by `min-height`.
+  <style>
+    .box { width: 200px; height: 60px; background: #dfe8f5; padding: 10px; }
+  </style>
+  <div class="box">This text is longer than the box was meant for, and that happens sooner than you think.</div>
+  <p>The text below.</p>
+web: Repair the card: it may grow with its text, is at most 320 pixels wide, and narrower on a small screen. The picture never sticks out.
+  <style>
+    .card { width: 500px; height: 100px; background: #eee; padding: 16px; }
+  </style>
+  <div class="card">
+    <img src="pics/mountain.svg" alt="Hills" width="400" height="240">
+    <p>Three days in the hills, with a guide and all meals.</p>
+  </div>
+  ---
+  <style>
+    .card { box-sizing: border-box; max-width: 320px; background: #eee; padding: 16px; }
+    img { max-width: 100%; height: auto; }
+  </style>
+  <div class="card">
+    <img src="pics/mountain.svg" alt="Hills" width="400" height="240">
+    <p>Three days in the hills, with a guide and all meals.</p>
+  </div>
+  ---
+  w: 700
+  box(".card").width <= 352 && box(".card").width > 250 :: The card is at most 320 pixels wide, plus padding
+  box("p").bottom <= box(".card").bottom + 1 :: The text stays in the card
+  box("img").right <= box(".card").right :: The picture stays in the card
+  near(box("img").width / box("img").height, 400 / 240, 0.05) :: The picture is not squeezed
+  w: 260
+  document.documentElement.scrollWidth <= innerWidth :: It fits on a very small screen
+match: What does it do?
+  overflow: hidden = cuts off what does not fit
+  overflow: auto = shows a scroll bar if needed
+  overflow-wrap: anywhere = breaks very long words
+  object-fit: cover = lets a picture fill its box without squeezing it
+sort: Fixed, or flexible?
+  Fixed is fine: The size of an icon ; The thickness of a line
+  Flexible is better: The height of a box with text ; The width of the main part
+order: Something sticks out on a phone. Find it.
+  Make the window narrow
+  Go through the elements in the developer tools
+  Look for a fixed width, a long word or a picture
+  Replace width by max-width
+  Check again
+? Why is `height` for boxes with text nearly always wrong? | Text can become longer or larger | A height can only be given in rem | Browsers leave out the height of boxes | Boxes with text need no background | Other languages, larger letters, more content.
+? `width: 600px` or `max-width: 600px` for the main part? | `max-width`, so that it can shrink on a phone | `width`, as every screen has 600 pixels or more | `width`, since max-width works only for pictures | `max-width`, since it makes the text larger | Then it takes the room it gets, up to 600.
+? An address such as `https://example.com/a/very/long/path` breaks the layout. What helps? | `overflow-wrap: anywhere` | `font-size: 0` for all links | `white-space: nowrap` | `text-align: justify` | Long addresses and words may then break at any place.
+
+= Block, inline and hidden | Change how boxes behave.
+|`display`|the box
+|`block`|takes a line of its own, and has width and height
+|`inline`|flows in the line, without width and height
+|`inline-block`|flows in the line, but has width and height
+|`none`|is not there at all
+page: Give the links in the menu `display: inline-block` and `padding: 10px 16px`. Then try `block`.
+  <style>
+    a { background: #dfe8f5; }
+  </style>
+  <nav><a href="/">Home</a> <a href="/shop">Shop</a> <a href="/contact">Contact</a></nav>
+web: Make the links large areas to tap: at least 44 pixels high, next to each other, with a background.
+  <style>
+
+  </style>
+  <nav><a href="/">Home</a> <a href="/shop">Shop</a></nav>
+  ---
+  <style>
+    a { display: inline-block; padding: 14px 18px; background: #dfe8f5; }
+  </style>
+  <nav><a href="/">Home</a> <a href="/shop">Shop</a></nav>
+  ---
+  $$("a").every(a => box(a).height >= 44) :: Both are at least 44 pixels high
+  near(box($$("a")[0]).top, box($$("a")[1]).top) && box($$("a")[1]).left > box($$("a")[0]).right :: They stand next to each other
+  box("nav").height >= 44 :: The nav has room for them
+  css("a", "background-color") !== "rgba(0, 0, 0, 0)" :: They have a background
+match: What is hidden from whom?
+  display: none = from everyone, also from screen readers
+  visibility: hidden = from everyone, but the place stays empty
+  opacity: 0 = only from the eyes, it can still be clicked
+  a class that moves it out of sight = from the eyes, but it is read aloud
+sort: Can you give it a width with `width`?
+  Yes: <div> ; <p> ; a link with display: inline-block
+  No: <span> ; <strong>
+eval:
+  44 >= 24 && 44 >= 44 | false | 44 | 24
+  Math.ceil((44 - 20) / 2) | 24 | 32 | 22
+> The second: a line of 20 pixels needs 12 pixels of padding at the top and bottom to be 44 high.
+order: From “not there” to “fully visible”.
+  display: none
+  visibility: hidden
+  opacity: 0.5
+  opacity: 1
+spot: Which hiding is a mistake?
+  A closed part of a menu with display: none
+  * The label of a field with display: none, because the design has no room :: Screen readers then say nothing. Hide it only from the eyes.
+  * An error message with opacity: 0 that never appears :: Nobody learns what went wrong.
+  An empty result list with display: none
+? How large should an area for a finger be? | About 44 pixels in both directions | About 10 pixels, like a mouse pointer | As large as a third of the screen | The size does not matter for a finger | Too small targets are among the most common complaints.
+? Why does `margin-top` do nothing on a `<span>`? | Inline boxes ignore margins at the top and bottom | A span may not have any CSS rules of its own | Margins at the top work only for the first element | The browser needs a color before it can move it | Use inline-block, or another element.
+
+= Project: a product card | Combine type, color and box.
+web: Build the card: `.card` at most 300 pixels wide in total (border-box), white, with round corners and a shadow; the picture fills the whole width of the card up to the edge, and its upper corners are round as well; the text has 16 to 24 pixels of distance to the edge; the button is at least 44 pixels high and fills the width; `.price` is bold and larger than the text.
+  <style>
+    body { background: #eef1f6; font-family: Arial, sans-serif; }
+
+  </style>
+  <article class="card">
+    <img src="pics/bread.svg" alt="A round loaf with three cuts">
+    <div class="text">
+      <h2>Rye bread</h2>
+      <p>Dark, dense, and good for a week.</p>
+      <p class="price">$4.50</p>
+      <button>Add to the basket</button>
+    </div>
+  </article>
+  ---
+  <style>
+    body { background: #eef1f6; font-family: Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    .card { max-width: 300px; background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 16px rgb(0 0 0 / 12%); }
+    .card img { display: block; width: 100%; }
+    .text { padding: 20px; }
+    h2 { margin: 0 0 8px; }
+    p { margin: 0 0 12px; line-height: 1.5; }
+    .price { font-weight: bold; font-size: 1.4rem; }
+    button { width: 100%; min-height: 46px; border: 0; border-radius: 10px; background: #24479b; color: white; font: inherit; font-weight: bold; }
+  </style>
+  <article class="card">
+    <img src="pics/bread.svg" alt="A round loaf with three cuts">
+    <div class="text">
+      <h2>Rye bread</h2>
+      <p>Dark, dense, and good for a week.</p>
+      <p class="price">$4.50</p>
+      <button>Add to the basket</button>
+    </div>
+  </article>
+  ---
+  w: 600
+  box(".card").width <= 300.5 && box(".card").width > 200 :: The card is at most 300 pixels wide
+  css(".card", "background-color") === "rgb(255, 255, 255)" && parseFloat(css(".card", "border-top-left-radius")) > 0 && css(".card", "box-shadow") !== "none" :: White, round corners, a shadow
+  near(box("img").width, box(".card").width, 4) && (css(".card", "overflow") !== "visible" || parseFloat(css("img", "border-top-left-radius")) > 0) :: The picture fills the width and has round corners at the top
+  (d => d >= 16 && d <= 26)(box("h2").left - box(".card").left) :: The text keeps its distance from the edge
+  box("button").height >= 44 && box("button").width > box(".card").width * 0.75 :: The button is high and fills the width
+  parseFloat(css(".price", "font-size")) > parseFloat(css($$("p")[0], "font-size")) && +css(".price", "font-weight") >= 600 :: The price stands out
+match: Which line solves the problem?
+  a gap of a few pixels under the picture = display: block for the img
+  the picture hides the round corners = overflow: hidden for the card
+  the button has another font than the page = font: inherit
+  the card is wider than 300 = box-sizing: border-box
+sort: What should catch the eye first?
+  First: The picture ; The name
+  Later: The button for sharing ; The number of the article
+order: Build a card.
+  Write the HTML without any CSS
+  Set width and background
+  Place the picture
+  Give the text room
+  Style the button and the states
+spot: What would a tester say?
+  The price is easy to find
+  * The name “Whole grain bread with sunflower seeds” runs out of the card :: Allow several lines, and test with long names.
+  * With the Tab key I cannot see the button :: The focus frame is missing.
+  On my phone the card fits
+? Why build the card first with long text and without a picture? | Real content is uneven, and the card must bear it | Because pictures can only be added at the very end | Since long texts always look better than short ones | So that the page needs fewer rules than before | Test the extremes, not only the pretty case.
+? Two kinds of cards, one with a red edge. How do you write this? | `.card` for both, and `.card-sale` in addition for the edge | Two complete classes, each of them with all of the rules copied in | An id for the card with the red edge, with all the rules | The red edge as a style attribute in each card on the page | What they share stands only once.
+
+= Which rule wins? | Understand the cascade.
+Several rules can apply to the same element. The browser decides in this order:
+1. Rules with `!important`
+2. The **more specific** selector
+3. For equal ones, the **later** rule
+Count the ids, the classes and the element names in a selector. One class beats any number of element names, and one id beats any number of classes.
+sort: Which one wins?
+  .note: .note or main p ; p or .note
+  #top p: .note or #top p ; main .note or #top p
+match: How specific is it? Counted as ids, classes, elements.
+  p = 0, 0, 1
+  .note = 0, 1, 0
+  nav a:hover = 0, 1, 2
+  #menu .item = 1, 1, 0
+web: The note should be red, but it stays blue. Repair it **without** `!important` and without changing the HTML or the first rule.
+  <style>
+    main p { color: blue; }
+    p { color: red; }
+  </style>
+  <main>
+    <p>Normal text</p>
+    <p class="note">Closed on Monday</p>
+  </main>
+  ---
+  <style>
+    main p { color: blue; }
+    .note { color: red; }
+  </style>
+  <main>
+    <p>Normal text</p>
+    <p class="note">Closed on Monday</p>
+  </main>
+  ---
+  css(".note", "color") === "rgb(255, 0, 0)" :: The note is red
+  css($$("p")[0], "color") === "rgb(0, 0, 255)" :: The normal text stays blue
+  !/!important|style="/.test(src) :: Without !important and style attributes
+sort: Which rule wins against `.card p`?
+  Stronger: #offer p ; .page .card p
+  Weaker: p ; main article p
+page: Three rules for one word. Which color will it have? Think first, then run it. Then change the order.
+  <style>
+    .word { color: green; }
+    span { color: red; }
+    p span { color: orange; }
+  </style>
+  <p>Which <span class="word">color</span> is it?</p>
+order: From weak to strong.
+  h2
+  article h2
+  .title
+  .card .title
+  #offer .title
+? Why avoid `!important`? | To beat it, one needs yet another `!important` | It may be used only once in each of the files of a site | It works only in some of the common browsers | It may be used only once in each of the files | The way out is a simpler selector.
+? Two rules with the selector `.note` give different colors. Which one counts? | The one that comes later in the CSS | The one that comes first in the CSS | The one with the darker color | Neither, the text becomes black | So the order of your files matters, too.
+? What is the best strategy for few surprises? | Mostly single classes, seldom ids and long chains | Long chains of at least five names for each rule | An id for every element that needs a rule | `!important` for all rules, so that all are equal | Then all rules are about equally strong.
+
+= Inheritance and defaults | Know what passes on to children.
+Some properties are **inherited**: a child takes them from its parent, such as color and font. Others are not, such as border and margin.
+page: The color set on the article reaches the heading and the text. The border does not. Give `h2` a color of its own.
+  <style>
+    article { color: darkgreen; font-family: Georgia, serif; border: 2px solid darkgreen; padding: 10px; }
+  </style>
+  <article>
+    <h2>Mint</h2>
+    <p>Grows <strong>everywhere</strong>. <a href="/mint">More</a></p>
+    <button>Buy</button>
+  </article>
+sort: Is it inherited?
+  Inherited: color ; font-family ; line-height
+  Not inherited: border ; padding ; background-color
+match: What does the word do?
+  inherit = take the value of the parent
+  initial = the value from the standard
+  currentColor = the color of the text at this place
+  revert = the value the browser would have used
+web: The button and the link should look as if they belonged: the button takes over the font of the page (`font: inherit`), and the link takes the color of its text (`color: inherit`), but stays underlined.
+  <style>
+    body { font-family: Georgia, serif; font-size: 20px; color: darkgreen; }
+  </style>
+  <p>Fresh mint. <a href="/mint">More</a></p>
+  <button>Buy</button>
+  ---
+  <style>
+    body { font-family: Georgia, serif; font-size: 20px; color: darkgreen; }
+    button { font: inherit; }
+    a { color: inherit; }
+  </style>
+  <p>Fresh mint. <a href="/mint">More</a></p>
+  <button>Buy</button>
+  ---
+  css("button", "font-size") === "20px" && /Georgia/.test(css("button", "font-family")) :: The button has the font of the page
+  css("a", "color") === "rgb(0, 100, 0)" :: The link has the color of the text
+  css("a", "text-decoration-line") === "underline" :: And is still underlined
+Browsers bring their own rules: headings are bold, lists have bullets, the body has a margin of 8 pixels. Many sites begin with a small **reset**:
+```
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+img { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; }
+```
+match: What does the reset prevent?
+  margin: 0 for the body = a white edge around the page
+  max-width: 100% for pictures = pictures that stick out
+  font: inherit for fields = tiny letters in forms
+  box-sizing: border-box = boxes that are wider than planned
+order: Where does the color of a word come from?
+  Is there a rule for the word itself?
+  Otherwise: does its parent have a color?
+  Otherwise: does the parent of the parent have one?
+  Otherwise: the browser takes black
+? A link inside a white-on-blue header is still dark blue. Why? | The browser has its own rule for links, and it beats inheritance | Links are not able to have the color white in any browser | The header must stand after the link in the HTML of the page | Colors can only be inherited by paragraphs and by headings | Any rule for the element itself is stronger than an inherited value.
+? Where do you set the typeface for the whole site? | On `body`, since it is inherited | On every single element | On `head`, as it comes first | On `title`, at the top of the page | One line is enough.
+? What is `currentColor` good for? | A border in the color of the text, whatever it is | Printing the name of the color in the console of the browser | Making a color a little lighter than it is now | Printing the color in the console of the browser | Change the text color, and the border follows.
+
+= Variables | Store values in one place.
+```
+:root {
+  --main: #24479b;
+  --space: 16px;
+}
+.card { padding: var(--space); border-top: 4px solid var(--main); }
+```
+A **custom property** begins with two hyphens. `:root` is the whole page.
+page: Change the two values at the top and see how everything follows.
+  <style>
+    :root { --main: #24479b; --space: 16px; }
+    h1 { color: var(--main); }
+    .card { border: 2px solid var(--main); padding: var(--space); margin-bottom: var(--space); }
+    button { background: var(--main); color: white; padding: calc(var(--space) / 2) var(--space); border: 0; }
+  </style>
+  <h1>Breads</h1>
+  <div class="card">Rye <button>Buy</button></div>
+  <div class="card">Wheat <button>Buy</button></div>
+web: The color `#8a3b12` appears three times. Store it as `--accent` in `:root` and use it in all three places. The color itself then stands only once in the code.
+  <style>
+    h1 { color: #8a3b12; }
+    a { color: #8a3b12; }
+    button { background: #8a3b12; color: white; }
+  </style>
+  <h1>Pottery</h1>
+  <p><a href="/bowls">Bowls</a></p>
+  <button>Buy</button>
+  ---
+  <style>
+    :root { --accent: #8a3b12; }
+    h1 { color: var(--accent); }
+    a { color: var(--accent); }
+    button { background: var(--accent); color: white; }
+  </style>
+  <h1>Pottery</h1>
+  <p><a href="/bowls">Bowls</a></p>
+  <button>Buy</button>
+  ---
+  (src.match(/#8a3b12/gi) || []).length === 1 :: The color stands only once in the code
+  css(document.documentElement, "--accent").trim().toLowerCase() === "#8a3b12" :: --accent is set on :root
+  css("h1", "color") === "rgb(138, 59, 18)" && css("a", "color") === "rgb(138, 59, 18)" && css("button", "background-color") === "rgb(138, 59, 18)" :: All three still have the color
+Variables make a dark version easy:
+```
+@media (prefers-color-scheme: dark) {
+  :root { --ground: #14181f; --text: #e8ebf0; }
+}
+```
+web: The area `.night` should be dark, without new rules for `p` and `a`: change only the variables inside `.night` (`--ground` to `black`, `--text` to `white`).
+  <style>
+    :root { --ground: white; --text: black; }
+    div { background: var(--ground); color: var(--text); padding: 12px; }
+    a { color: var(--text); }
+
+  </style>
+  <div><p>Day <a href="/d">link</a></p></div>
+  <div class="night"><p>Night <a href="/n">link</a></p></div>
+  ---
+  <style>
+    :root { --ground: white; --text: black; }
+    div { background: var(--ground); color: var(--text); padding: 12px; }
+    a { color: var(--text); }
+    .night { --ground: black; --text: white; }
+  </style>
+  <div><p>Day <a href="/d">link</a></p></div>
+  <div class="night"><p>Night <a href="/n">link</a></p></div>
+  ---
+  css(".night", "background-color") === "rgb(0, 0, 0)" && css(".night a", "color") === "rgb(255, 255, 255)" :: The night is dark with a white link
+  css("div", "background-color") === "rgb(255, 255, 255)" && css("a", "color") === "rgb(0, 0, 0)" :: The day is unchanged
+  !/\.night\s*{[^}]*(background|[^-]color)\s*:/.test(src) :: Only variables are changed in .night
+sort: A good name for a variable?
+  Good: --accent ; --space-large ; --text-soft
+  Poor: --blue ; --x1
+match: What does the function do?
+  var(--main) = takes the stored value
+  var(--main, navy) = takes navy if nothing is stored
+  calc(100% - 40px) = calculates with different units
+  min(100%, 600px) = takes the smaller of the two
+? Why `--accent` and not `--blue`? | If the color becomes red one day, the name still fits | Because `blue` is a word that CSS has already reserved | Since names of colors cannot stand after two hyphens | So that nobody can find out which color was really meant | Name the job, not the value.
+order: Add a dark version to a site.
+  Replace all colors by variables
+  Choose dark values for each
+  Set them in @media (prefers-color-scheme: dark)
+  Check contrast and pictures
+? How does a page know that someone wants it dark? | The system tells the browser, and `prefers-color-scheme` asks for it | The page measures how bright the room is with the camera | It looks at the clock and takes the dark version from six on | The visitor must write a message to the owner of the website | An extra switch on the page is friendly, too.
+
+= Find mistakes in CSS | Debug step by step.
+order: “My rule does nothing.” Check in this order.
+  Is the element selected at all?
+  Is the declaration crossed out in the tools? Then another rule wins
+  Is there a warning sign next to it? Then it is misspelled
+  Does the property fit this kind of box?
+  Is it the parent that sets the limits?
+spot: Find the mistakes.
+  .card { padding: 20px }
+  * .card { padding: 20 px; } :: There must be no space between number and unit.
+  * .card { padding: 20; } :: The unit is missing. Only 0 needs none.
+  * .card { margin: 10px, 20px; } :: Values are separated by spaces, not by commas.
+  * card { color: red; } :: The dot in front of the class is missing.
+web: Five mistakes, one per rule. Repair them so that all rules work.
+  <style>
+    h1 { color: darkgreen: }
+    .note { font-size: 14 px; }
+    price { font-weight: bold; }
+    p { line-hight: 1.6; }
+    a { text-decoration: underline wavy; color; navy }
+  </style>
+  <h1>Tea</h1>
+  <p>Green <span class="price">$5</span> <a href="/g">more</a></p>
+  <small class="note">per 100 g</small>
+  ---
+  <style>
+    h1 { color: darkgreen; }
+    .note { font-size: 14px; }
+    .price { font-weight: bold; }
+    p { line-height: 1.6; }
+    a { text-decoration: underline wavy; color: navy; }
+  </style>
+  <h1>Tea</h1>
+  <p>Green <span class="price">$5</span> <a href="/g">more</a></p>
+  <small class="note">per 100 g</small>
+  ---
+  css("h1", "color") === "rgb(0, 100, 0)" :: The heading is dark green
+  css(".note", "font-size") === "14px" :: The note has 14 pixels
+  css(".price", "font-weight") === "700" :: The price is bold
+  near(parseFloat(css("p", "line-height")) / parseFloat(css("p", "font-size")), 1.6, 0.05) :: The line height works
+  css("a", "color") === "rgb(0, 0, 128)" :: The link is navy
+page: A trick for finding boxes: outline everything. Which element sticks out?
+  w: 340
+  <style>
+    * { outline: 1px solid red; }
+    pre { width: 420px; }
+  </style>
+  <h1>Prices</h1>
+  <p>All prices include tax.</p>
+  <pre>Rye    4.50</pre>
+match: What do the developer tools tell you?
+  a crossed-out line = another rule has won
+  a yellow warning sign = the browser does not understand it
+  the colored box drawing = margin, border and padding of the element
+  “Computed” = the final value, whoever set it
+sort: Why does it not work?
+  Wrong kind of box: width on a <span> ; margin-top on a link
+  Wrong spelling: colour: red ; font-wieght: bold
+? `height: 50%` has no effect. What is the most common reason? | The parent has no height of its own | Percent signs are not allowed in CSS | 50 percent is too small for the browser | The element has no text in it so far | Half of “unknown” is unknown.
+? What is the fastest way to find out which of 300 rules breaks the page? | Turn them off in halves in the tools, and halve again | Read them all aloud from the first line to the last | Delete the file, and write the whole of it once more | Wait for the next version of the browser to appear on your computer | The same method finds mistakes in programs.
+? What helps to avoid such mistakes from the beginning? | An editor that colors and completes, and small steps | A very large screen with a dark background behind it | Writing all rules first, and looking at the page last | Rules in a single line, so that the file gets short | Look at the page after each change.
+
+= Project: a style for a small site | Finish the category.
+web: Give this page a complete look. Needed: a reset (`box-sizing: border-box` for all, no margin on the body); at least three variables in `:root`, used at least four times; a header with a dark background and light links; the main part at most 70ch wide and centered; cards with padding, border or shadow, and round corners; a visible `:focus-visible`; and nothing that sticks out at 320 pixels.
+  <style>
+
+  </style>
+  <header><nav><a href="/">Home</a> <a href="/tours">Tours</a></nav></header>
+  <main>
+    <h1>City walks</h1>
+    <p>Small groups, long stories.</p>
+    <article class="card"><h2>Old town</h2><p>Two hours, every Saturday.</p></article>
+    <article class="card"><h2>Harbor</h2><p>Three hours, every Sunday.</p></article>
+  </main>
+  ---
+  <style>
+    :root { --dark: #1f2d3d; --ground: #f6f7f9; --line: #d5dbe3; --space: 20px; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--ground); color: var(--dark); font-family: Arial, sans-serif; line-height: 1.6; }
+    header { background: var(--dark); padding: var(--space); }
+    header a { color: white; margin-right: var(--space); }
+    main { max-width: 70ch; margin-inline: auto; padding: var(--space); }
+    .card { background: white; border: 1px solid var(--line); border-radius: 12px; padding: var(--space); margin-bottom: var(--space); }
+    h2 { margin-top: 0; }
+    :focus-visible { outline: 3px solid orange; outline-offset: 2px; }
+  </style>
+  <header><nav><a href="/">Home</a> <a href="/tours">Tours</a></nav></header>
+  <main>
+    <h1>City walks</h1>
+    <p>Small groups, long stories.</p>
+    <article class="card"><h2>Old town</h2><p>Two hours, every Saturday.</p></article>
+    <article class="card"><h2>Harbor</h2><p>Three hours, every Sunday.</p></article>
+  </main>
+  ---
+  w: 1100
+  css("p", "box-sizing") === "border-box" && css("body", "margin-top") === "0px" :: The reset is there
+  (src.match(/--[\w-]+\s*:/g) || []).length >= 3 && (src.match(/var\(/g) || []).length >= 4 :: At least three variables, used at least four times
+  css("header", "background-color").match(/\d+/g).slice(0, 3).reduce((a, b) => a + +b, 0) < 330 && css("header a", "color").match(/\d+/g).slice(0, 3).every(v => v > 180) :: Dark header with light links
+  box("main").width < 900 && near(box("main").left, innerWidth - box("main").right, 20) :: The main part is limited and centered
+  parseFloat(css(".card", "padding-left")) >= 12 && parseFloat(css(".card", "border-top-left-radius")) > 0 && (css(".card", "box-shadow") !== "none" || parseFloat(css(".card", "border-left-width")) > 0) :: The cards have room, an edge and round corners
+  /:focus-visible/.test(src) :: The keyboard focus is visible
+  w: 320
+  document.documentElement.scrollWidth <= innerWidth :: Nothing sticks out on a phone
+match: Which decision has which gain?
+  variables for colors = one change for the whole site
+  a longest width = lines that can be read
+  a reset = the same start in every browser
+  classes and not ids = rules that can be used again
+sort: What is still missing for a modern site?
+  Next category: Cards next to each other ; A menu that adapts to the phone
+  Already there: Colors and type ; Space and borders
+order: How you style a page from now on.
+  Clean HTML
+  Reset and variables
+  Type for the whole page
+  Space and boxes
+  Colors and states
+  Check it narrow, wide and by keyboard
+spot: A friend asks for advice. What do you point out?
+  body { font-family: Georgia, serif; }
+  * h1 { margin-left: 137px; } :: A number found by trying. It will be wrong on other screens.
+  * .red-text { color: green; } :: The name no longer fits. Name the job, such as .warning.
+  * p { font-size: 11px; } :: Too small to read, and it does not grow with the settings of the visitor.
+? Two people style the same page differently. Who is right? | Whoever makes it easier for the visitors | Whoever has used more properties of CSS | Whoever has needed fewer lines for it | Whoever has needed fewer lines and less time for it | Watch people use both versions.
+? What have you learned in this category? | To give a page color, type and space with clear rules | To arrange a page in columns that adapt to the window | To write small programs that run when a page is loaded | To draw logos and pictures with a program for graphics | Next: layouts.

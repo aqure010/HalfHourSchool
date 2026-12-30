@@ -29,7 +29,7 @@
     const Run = (async () => {}).constructor, names = Object.keys(help), value = x => new Run(...names, `return (${x})`)(...Object.values(help)), results = [];
     for (const t of tests) {
       const i = t.lastIndexOf(' :: '), expr = t.slice(0, i), r = { ok: false, msg: t.slice(i + 4), got: '' }, at = expr.lastIndexOf(' === '), even = x => ['()', '[]', '{}'].every(([a, b]) => x.split(a).length === x.split(b).length), cut = at > 0 && !/&&|\|\||=>.*=>/.test(expr) && even(expr.slice(0, at)) && even(expr.slice(at)) ? at : -1;
-      try { if (cut > 0) { const a = await value(expr.slice(0, cut)); r.ok = a === await value(expr.slice(cut + 5)); if (!r.ok) r.got = a === '' ? 'nothing' : show(a).slice(0, 120); } else r.ok = !!await value(expr); } catch (x) { r.why = String(x.message); }
+      try { if (cut > 0) { const a = await value(expr.slice(0, cut)); r.ok = a === await value(expr.slice(cut + 5)); if (!r.ok) r.got = a === '' || a == null ? 'nothing' : show(a).slice(0, 120); } else r.ok = !!await value(expr); } catch (x) { r.why = String(x.message); }
       results.push(r);
     }
     const high = () => Math.max(document.body?.scrollHeight ?? 0, document.body ? document.body.getBoundingClientRect().bottom + 8 : 0);
