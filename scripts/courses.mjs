@@ -61,7 +61,7 @@ const parts = b => b.raw.join('\n').trimEnd().split(/\n?^---$\n?/m), typed = b =
 Object.assign(activity, {
   eval(b, l, bad) { // "  expression | wrong | wrong | wrong"
     const r = { t: 'eval', ask: b.ask, x: [] };
-    b.lines.forEach((z, k) => { const [c, ...w] = cut(z); if (w.length < 2) bad('eval needs two wrong values'); const q = { f: 'eval', q: `What is the value of \`${c}\`?`, o: null }; l.qs.push(q); jobs.push([{ eval: c }, v => { if (w.includes(v)) bad(`"${c}" really is ${v}`); q.o = [v, ...w].map(x => `\`${x}\``); r.x[k] = [c, v, shuffle([v, ...w])]; }]); }); return r; },
+    b.lines.forEach((z, k) => { const [c, ...w] = cut(z); if (w.length < 2) bad('eval needs two wrong values'); const need = importsOf(c), q = { f: 'eval', q: `${need ? `After \`${need}\`: what` : 'What'} is the value of \`${c}\`?`, o: null }; if (need && !b.lines.slice(0, k).some(y => importsOf(cut(y)[0]) === need) && !/import/.test(b.ask)) r.ask = (r.ask || 'What is the value of each line?') + ` First \`${need}\`.`, r.ask = r.ask.replace(/`\. First `/g, "`, `"); l.qs.push(q); jobs.push([{ eval: c }, v => { if (w.includes(v)) bad(`"${c}" really is ${v}`); q.o = [v, ...w].map(x => `\`${x}\``); r.x[k] = [c, v, shuffle([v, ...w])]; }]); }); return r; },
   out(b, l, bad) { // code --- wrong lines, and "why: ..."
     const [code, rest] = parts(b), w = rest?.split('\n') ?? [], why = w.find(x => x.startsWith('why: '))?.slice(5), wrong = w.filter(x => x && !x.startsWith('why: ')).map(x => x.replaceAll('⏎', '\n')); if (wrong.length < 2) bad('out needs two wrong answers');
     const r = { t: 'out', ask: b.ask, code, why }, q = { f: 'out', q: b.ask || 'What does this program print?', code, o: null, why }; l.qs.push(q);
@@ -73,6 +73,8 @@ Object.assign(activity, {
     l.qs.push({ k: 'py', f: 'py', q: b.ask, b: { code, sol, tests: r.tests, setup, inputs } });
     jobs.push([{ src: code, sol, tests: r.tests, setup }, v => { if (v.sol) bad(`the solution fails: ${v.sol}`); if (v.start) bad('the starter already passes'); }]); return r; },
 });
+const MODULES = 'collections copy dataclasses datetime decimal fractions functools hashlib heapq http itertools json math operator os pathlib random re shlex statistics string'.split(' ');
+function importsOf(c) { return [...MODULES.filter(m => new RegExp(`(?<![\\w."'])${m}\\.\\w`).test(c)).map(m => `import ${m}`), ...(/\bnp\./.test(c) ? ['import numpy as np'] : [])].join(', ').replace(/, import (?=\w+(,|$))/g, ', '); }
 function solve() { if (!jobs.length) return; const r = JSON.parse(execFileSync('python3', [new URL('solve.py', import.meta.url).pathname], { input: JSON.stringify(jobs.map(x => x[0])), maxBuffer: 1e8 })), errs = []; r.forEach((v, i) => { try { jobs[i][1](v); } catch (e) { errs.push(e.message); } }); jobs.length = 0; if (errs.length) throw new Error('\n' + errs.join('\n')); }
 const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play']);
 

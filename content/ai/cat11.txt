@@ -273,7 +273,7 @@ match: What are special tokens for?
   a token for the start = the first real token has a context too
 eval:
   len("low low lower") - len(["low", " ", "low", " ", "low", "e", "r"]) | 7 | 13 | 5
-  __import__("json").loads(__import__("json").dumps([("a", "b")])) | [('a', 'b')] | '[["a", "b"]]' | ['a', 'b']
+  json.loads(json.dumps([("a", "b")])) | [('a', 'b')] | '[["a", "b"]]' | ['a', 'b']
 order: A person sends a text to a model.
   The tokenizer turns the text into numbers
   The model gives a score for every token of the vocabulary

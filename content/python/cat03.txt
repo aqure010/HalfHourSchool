@@ -882,10 +882,10 @@ match: Which function does the job?
   json.loads(text) = turns text into Python data
   json.dump(data, f) = writes Python data to an open file
   json.load(f) = reads Python data from an open file
-eval: First `import json`. These are the results.
-  __import__("json").loads("[1, 2]")[0] | '1' | [1, 2] | '['
-  __import__("json").loads('{"ok": true}') | {'ok': 'true'} | '{"ok": true}' | {'ok': 1}
-  __import__("json").dumps({"a": None}) | '{"a": None}' | {'a': None} | '{"a": 0}'
+eval:
+  json.loads("[1, 2]")[0] | '1' | [1, 2] | '['
+  json.loads('{"ok": true}') | {'ok': 'true'} | '{"ok": true}' | {'ok': 1}
+  json.dumps({"a": None}) | '{"a": None}' | {'a': None} | '{"a": 0}'
 > The last letter helps you remember: the **s** in `dumps` and `loads` stands for string.
 py: A weather service answered with this text. Store the city in `city` and the highest temperature in `hottest`.
   import json
@@ -932,12 +932,12 @@ math.sqrt(16)                  # 4.0
 from random import choice      # take one name out
 import statistics as st        # give it a shorter name
 ```
-eval: Say what each gives, after the import.
-  __import__("math").sqrt(81) | 9 | 81.0 | 6561.0
-  __import__("math").ceil(4.1) | 4 | 4.1 | 5.0
-  __import__("math").floor(4.9) | 5 | 4.9 | 4.0
-  __import__("statistics").median([1, 9, 2]) | 4 | 9 | 1
-  __import__("string").digits | [0, 1, 2] | 10 | '123456789'
+eval:
+  math.sqrt(81) | 9 | 81.0 | 6561.0
+  math.ceil(4.1) | 4 | 4.1 | 5.0
+  math.floor(4.9) | 5 | 4.9 | 4.0
+  statistics.median([1, 9, 2]) | 4 | 9 | 1
+  string.digits | [0, 1, 2] | 10 | '123456789'
 match: Which module helps with the task?
   random = roll a die or pick a winner
   datetime = count the days until a deadline
@@ -1087,9 +1087,9 @@ sort: Which tool?
   random: Shuffle quiz questions ; Simulate waiting times
   secrets: Make a password ; Make a link that nobody can guess
 eval:
-  len(__import__("random").sample(range(100), 5)) | 100 | 1 | 95
-  __import__("random").randint(3, 3) | 0 | 1 | 6
-  0 <= __import__("random").random() < 1 | False | 0.5 | 1
+  len(random.sample(range(100), 5)) | 100 | 1 | 95
+  random.randint(3, 3) | 0 | 1 | 6
+  0 <= random.random() < 1 | False | 0.5 | 1
 ? Two runs of a simulation give 16.1% and 17.2%. Why? | Chance varies, more rounds narrow it | The program has a bug | The dice are unfair | Python rounds differently each time | With 100 times as many rounds, the variation is about 10 times smaller.
 ? What does `items = random.shuffle(items)` do wrong? | `items` becomes `None` | It shuffles twice | It removes an item | Nothing is wrong | `shuffle` changes the list itself and returns nothing.
 

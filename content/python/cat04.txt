@@ -1,0 +1,1150 @@
+= Find patterns in text | Meet regular expressions.
+`in` finds exact text. A **regular expression** finds a *pattern*: “three digits”, “a word that ends in -ing”. Write it as a raw string, `r"..."`, so that backslashes stay as they are.
+|Pattern|Matches
+|`\d`, `\w`, `\s`|a digit, a letter/digit/_, a space
+|`.`|any character
+|`[abc]`, `[a-z]`|one of these characters
+|`+`, `*`, `?`|one or more, any number, maybe one
+|`{3}`, `{2,4}`|exactly 3, from 2 to 4
+play: Change the pattern to find only the prices, such as `$12`.
+  import re
+  text = "2 lamps for $12 and 10 cups for $5"
+  print(re.findall(r"\d+", text))
+eval: After `import re`.
+  re.findall(r"\d", "a1b22") | ['1', '22'] | ['a', 'b'] | 3
+  re.findall(r"\d+", "a1b22") | ['1', '2', '2'] | [1, 22] | ['a1', 'b22']
+  re.findall(r"[aeiou]", "tree") | ['t', 'r'] | ['ee'] | ['e']
+  re.findall(r"\w+", "Hi, you!") | ['Hi,', 'you!'] | ['H', 'i'] | ['Hi you']
+match: What does the pattern describe?
+  \d{4} = a year such as 2027
+  \w+@\w+ = a very rough mail address
+  [A-Z]{2}\d{3} = a code such as AB123
+  colou?r = color, or colour
+py: Write `hashtags(text)` that returns all hashtags such as `#sale2027`, with the `#`, in order.
+  import re
+  # Your code
+  ---
+  import re
+
+  def hashtags(text):
+      return re.findall(r"#\w+", text)
+  ---
+  hashtags("New #lamps and #sale2027!") == ["#lamps", "#sale2027"] :: Finds both hashtags
+  hashtags("nothing") == [] :: Finds nothing where there is nothing
+? Why write `r"\d"` with an r in front? | Backslashes then keep their meaning for the pattern | The pattern is then read from right to left | It makes the search ignore capital letters | The r tells Python to search for the pattern again and again | Without it, Python itself might interpret some backslash codes.
+? What does `.` match in a pattern? | Any single character except a line break | Only a full stop at the end of a sentence | Any number of characters up to the next space | Nothing at all, it separates two patterns | To match a real point, write `\.`.
+
+= Groups | Take the pieces out of a match.
+Round brackets mark the parts you want. `re.search` finds the first match, or gives `None`.
+```
+m = re.search(r"(\d+) x (\w+)", "order: 3 x lamp")
+m.group(0)     # '3 x lamp'   the whole match
+m.group(1)     # '3'
+m.group(2)     # 'lamp'
+```
+out: What does this print?
+  import re
+  m = re.search(r"(\w+)@(\w+)", "write to ana@shop today")
+  print(m.group(2))
+  ---
+  ana
+  ana@shop
+  today
+  why: The second pair of brackets holds the part after the @.
+py: Write `parse_order(text)` that finds a text such as `3 x lamp` anywhere and returns `(3, "lamp")`, or `None` when there is none.
+  import re
+  # Your code
+  ---
+  import re
+
+  def parse_order(text):
+      m = re.search(r"(\d+) x (\w+)", text)
+      if m is None:
+          return None
+      return int(m.group(1)), m.group(2)
+  ---
+  parse_order("please send 3 x lamp") == (3, "lamp") :: Finds number and product
+  parse_order("12 x cup") == (12, "cup") :: Works with two digits
+  parse_order("hello") is None :: Returns `None` without a match
+With groups, `findall` returns only the groups. Named groups, `(?P<year>\d{4})`, are easier to read: `m["year"]`.
+eval:
+  re.findall(r"(\w)(\d)", "a1 b2") | ['a1', 'b2'] | ['a', '1', 'b', '2'] | [('a', 'b')]
+  re.search(r"x", "abc") | '' | False | -1
+  bool(re.search(r"b", "abc")) | False | 'b' | 1
+match: Choose the function.
+  re.search = the first match anywhere
+  re.fullmatch = the whole text must fit
+  re.findall = a list of all matches
+  re.finditer = all matches with their positions
+? What happens with `re.search(...).group(1)` when nothing was found? | An error, because `None` has no groups | It returns an empty string | It returns the whole text unchanged | It searches again without the brackets | Check for `None` first.
+? Which function checks that an input is **only** a five-digit code? | `re.fullmatch(r"\d{5}", s)` | `re.search(r"\d{5}", s)` | `re.findall(r"\d{5}", s)` | `re.split(r"\d{5}", s)` | `search` would also accept `abc12345xyz`.
+
+= Replace and split | Change text by pattern.
+`re.sub(pattern, new, text)` replaces every match. In the new text, `\1` stands for the first group. `re.split` cuts at a pattern.
+eval:
+  re.sub(r"\d", "#", "a1b2") | '#a#b' | 'a#b2' | 'ab'
+  re.sub(r"\s+", " ", "a   b  c") | 'abc' | 'a   b  c' | 'a  b c'
+  re.split(r"[,;]\s*", "a, b;c") | ['a, b', 'c'] | ['a', ' b', 'c'] | 'a b c'
+  re.sub(r"(\d+)-(\d+)", r"\2-\1", "3-7") | '3-7' | '7' | '37'
+py: Write `iso(text)` that turns dates such as `31.12.2027` into `2027-12-31`, wherever they stand in the text.
+  import re
+  # Your code
+  ---
+  import re
+
+  def iso(text):
+      return re.sub(r"(\d{2})\.(\d{2})\.(\d{4})", r"\3-\2-\1", text)
+  ---
+  iso("due 31.12.2027!") == "due 2027-12-31!" :: Turns the date around
+  iso("01.02.2027 to 03.04.2027") == "2027-02-01 to 2027-04-03" :: Changes every date
+  iso("v1.2.3") == "v1.2.3" :: Leaves other text alone
+py: Write `slug(title)`: lower case, every run of characters that are not `a-z` or `0-9` becomes one `-`, and no `-` at the ends.
+  import re
+  # Your code
+  ---
+  import re
+
+  def slug(title):
+      return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+  ---
+  slug("Hello,  World!") == "hello-world" :: Spaces and signs become one dash
+  slug("  10 Tips & Tricks ") == "10-tips-tricks" :: No dash at the ends
+match: What does it describe?
+  [^0-9] = any character that is not a digit
+  \s+ = one or more spaces or line breaks
+  ^Total = Total at the beginning
+  end\.$ = “end.” at the end
+sort: String method or regular expression?
+  String method: Replace every comma by a point ; Check whether a name begins with “Dr.”
+  Regular expression: Remove everything in brackets ; Find all times such as 14:30
+? What does `[^,]+` match? | A run of characters without a comma | A comma at the beginning | One comma or more | Any text that ends in a comma | Inside square brackets, `^` at the start means “not”.
+? A pattern has become 80 characters long and nobody understands it. What is the best step? | Split the work into several small steps in Python | Add another pattern that explains the first | Remove all of the groups to make it shorter | Remove all of the groups, because they make a pattern longer | `re.VERBOSE` also allows spaces and comments in a pattern.
+
+= Greedy or not | Control how much a pattern takes.
+`+` and `*` take as much as they can: they are **greedy**. A `?` behind them makes them take as little as possible.
+out: What does this print?
+  import re
+  text = "<b>one</b> and <b>two</b>"
+  print(re.findall(r"<b>(.*?)</b>", text))
+  ---
+  ['one</b> and <b>two']
+  ['one']
+  []
+  why: With .*? each match ends at the first closing tag. Without the ? it would run to the last one.
+py: Write `quoted(text)` that returns all texts between double quotes, without the quotes.
+  import re
+  # Your code
+  ---
+  import re
+
+  def quoted(text):
+      return re.findall(r'"(.*?)"', text)
+  ---
+  quoted('He said "yes" and "no".') == ["yes", "no"] :: Finds both texts
+  quoted('""') == [""] :: Finds an empty one too
+Useful switches: `re.IGNORECASE` ignores capitals, `re.MULTILINE` lets `^` and `$` match at every line.
+py: Write `errors(log)` that returns the message of every line that begins with `ERROR: ` in any capitals.
+  import re
+  # Your code
+  ---
+  import re
+
+  def errors(log):
+      return re.findall(r"^error: (.*)$", log, re.IGNORECASE | re.MULTILINE)
+  ---
+  errors("INFO: ok\nERROR: disk full\nerror: no net") == ["disk full", "no net"] :: Finds both lines
+  errors("no ERROR: here") == [] :: Only at the beginning of a line
+eval:
+  re.findall(r"a+", "caaat") | ['a', 'a', 'a'] | ['caaat'] | 3
+  re.findall(r"a+?", "caaat") | ['aaa'] | ['aa', 'a'] | []
+  len(re.findall(r"the", "The other the")) | 3 | 1 | 0
+sort: Does `r"\d{3}"` with `re.search` find something?
+  Yes: Room 1204 ; call 555 ; x100y
+  No: 12 34 ; abc ; 1 2 3
+match: Say it in words.
+  \bcat\b = cat as a whole word
+  cat|dog = cat or dog
+  (?:ab)+ = ab, once or several times, without a group
+  \$\d+ = a dollar sign and digits
+? Should you read whole web pages with regular expressions? | No, use a parser made for HTML | Yes, that is what they were invented for | Yes, if the page has fewer than 100 lines | No, since web pages contain no patterns | Nested tags defeat simple patterns.
+? Why is `\$` needed for a dollar sign? | `$` alone means the end of the text | `$` is not allowed in Python strings | The dollar sign has to be counted twice | It makes the search faster | The same holds for `. * + ? ( ) [ ] { } | ^ \`.
+
+= Project: read a log file | Turn lines of text into a report.
+py: Each line looks like `2027-03-01 14:05:09 ERROR db: timeout after 30s`. Write `parse(line)` that returns a dictionary with `date`, `time`, `level`, `source` and `message`, or `None` for a line in another form.
+  import re
+  # Your code
+  ---
+  import re
+
+  LINE = re.compile(r"(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d) ([A-Z]+) (\w+): (.*)")
+
+  def parse(line):
+      m = LINE.fullmatch(line.strip())
+      if not m:
+          return None
+      return dict(zip(["date", "time", "level", "source", "message"], m.groups()))
+  ---
+  parse("2027-03-01 14:05:09 ERROR db: timeout after 30s\n") == {"date": "2027-03-01", "time": "14:05:09", "level": "ERROR", "source": "db", "message": "timeout after 30s"} :: Takes the line apart
+  parse("--- restarted ---") is None :: Returns `None` for other lines
+py: Read `app.log` and store in `per_source` how many `ERROR` lines each source has, and in `skipped` the number of lines that could not be read. `parse` is given in `logs.py`.
+  from logs import parse
+  # Your code
+  print(per_source, skipped)
+  ---
+  from logs import parse
+  per_source, skipped = {}, 0
+  with open("app.log", encoding="utf-8") as f:
+      for line in f:
+          entry = parse(line)
+          if entry is None:
+              skipped += 1
+          elif entry["level"] == "ERROR":
+              per_source[entry["source"]] = per_source.get(entry["source"], 0) + 1
+  print(per_source, skipped)
+  ---
+  per_source == {"db": 2, "web": 1} :: Counts the errors of each source
+  skipped == 1 :: One line has another form
+  ---
+  open("app.log", "w").write("2027-03-01 14:05:09 ERROR db: timeout\n2027-03-01 14:06:00 INFO web: ok\n--- restarted ---\n2027-03-01 14:07:00 ERROR web: 500\n2027-03-01 15:00:00 ERROR db: lost\n")
+  open("logs.py", "w").write('''import re
+  LINE = re.compile(r"(\\d{4}-\\d\\d-\\d\\d) (\\d\\d:\\d\\d:\\d\\d) ([A-Z]+) (\\w+): (.*)")
+  def parse(line):
+      m = LINE.fullmatch(line.strip())
+      return dict(zip(["date", "time", "level", "source", "message"], m.groups())) if m else None
+  '''.replace("\n  ", "\n"))
+order: Build a pattern for a new kind of line.
+  Copy three real lines
+  Write the pattern for the first part and test it
+  Add the next part and test again
+  Try lines that must not match
+  Count the lines that are not recognized
+match: Which part of the pattern reads which part of the line?
+  \d{4}-\d\d-\d\d = 2027-03-01
+  [A-Z]+ = ERROR
+  (\w+): = the source and its colon
+  (.*) = the rest, the message
+eval:
+  dict(zip(["a", "b"], ("1", "2"))) | {'1': 'a', '2': 'b'} | [('a', '1'), ('b', '2')] | {'a': '12'}
+  "ERROR db: x: y".partition(": ")[2] | 'y' | 'x' | 'ERROR db'
+sort: What belongs in the report?
+  Yes: How many lines were read and skipped ; Errors per source ; The period of the log
+  No: Every single line ; The pattern that was used
+? Why count the skipped lines? | A sudden rise shows that the format has changed | Skipped lines are usually the most important ones | Python needs the number to close the file | It makes the program run faster | Silently ignored lines make reports wrong without a sign.
+? What does `re.compile` give you? | A ready pattern that can be used many times | A list of all the places in the file where the pattern matches | A program that runs without Python | A list of all matches in the file | It also gives the pattern a name.
+
+= Paths | Work with files and folders on any system.
+Windows writes `C:\data\a.txt`, a Mac or Linux `/data/a.txt`. `pathlib` handles both.
+```
+from pathlib import Path
+p = Path("reports") / "2027" / "may.csv"
+p.name        # 'may.csv'
+p.stem        # 'may'
+p.suffix      # '.csv'
+p.parent      # Path('reports/2027')
+p.exists()    # True or False
+```
+eval: A `PurePosixPath` only handles the text of a path. It behaves like `Path` on a Mac or Linux.
+  pathlib.PurePosixPath("a/b/c.txt").name | 'c' | 'a/b' | '.txt'
+  pathlib.PurePosixPath("a/b/c.txt").stem | 'c.txt' | 'a' | 'txt'
+  pathlib.PurePosixPath("a/b.tar.gz").suffix | '.tar.gz' | 'gz' | '.tar'
+  str(pathlib.PurePosixPath("a") / "b" / "c.txt") | 'a b c.txt' | 'abc.txt' | 'a.b.c.txt'
+py: Write `backup_name(path)` that returns a `Path` in the same folder with `_backup` before the ending: `docs/plan.txt` becomes `docs/plan_backup.txt`. Use `with_name`.
+  from pathlib import Path
+  # Your code
+  ---
+  from pathlib import Path
+
+  def backup_name(path):
+      path = Path(path)
+      return path.with_name(f"{path.stem}_backup{path.suffix}")
+  ---
+  backup_name("docs/plan.txt") == Path("docs/plan_backup.txt") :: Adds _backup before the ending
+  backup_name("notes") == Path("notes_backup") :: Works without an ending
+match: What does each line do?
+  p.read_text(encoding="utf-8") = gives the whole file as text
+  p.write_text("hi", encoding="utf-8") = replaces the content of the file
+  p.mkdir(parents=True, exist_ok=True) = makes the folder, if it is missing
+  p.with_suffix(".pdf") = gives the same path with another ending
+py: Create the folder `out/2027`, write `done` into the file `status.txt` inside it, and store its size in bytes in `size` (`p.stat().st_size`).
+  from pathlib import Path
+  # Your code
+  print(size)
+  ---
+  from pathlib import Path
+  folder = Path("out") / "2027"
+  folder.mkdir(parents=True, exist_ok=True)
+  p = folder / "status.txt"
+  p.write_text("done", encoding="utf-8")
+  size = p.stat().st_size
+  print(size)
+  ---
+  open("out/2027/status.txt").read() == "done" :: The file is in the right folder
+  size == 4 :: `size` is 4
+? What does `/` do between a Path and a text? | It joins them to a longer path | It divides the path into two parts | It deletes the last folder of the path | It checks whether the file exists | A clever use of the division sign.
+? Why not write `"C:\new\test.txt"` as an ordinary string? | `\n` and `\t` would turn into a line break and a tab | Windows does not accept capital letters in paths | Strings may contain only one backslash | Windows accepts only paths that are written with capital letters | Use `Path`, forward slashes, or a raw string.
+
+= Go through folders | Find and count files.
+`glob` finds files by pattern: `*.csv` in this folder, `**/*.csv` in all folders below.
+```
+for p in Path("photos").glob("*.jpg"):
+    print(p.name)
+sorted(Path("photos").rglob("*.jpg"))    # below too, in order
+```
+play: Find all text files, then only those in the main folder.
+  from pathlib import Path
+  for p in sorted(Path("docs").rglob("*.txt")):
+      print(p, p.stat().st_size)
+  ---
+  from pathlib import Path
+  Path("docs/old").mkdir(parents=True)
+  for name, text in {"docs/a.txt": "hello", "docs/b.md": "x", "docs/old/c.txt": "bye"}.items(): Path(name).write_text(text)
+py: Write `count_types(folder)` that returns a dictionary from ending (lower case) to the number of files, all folders below included. Folders themselves do not count (`p.is_file()`).
+  from pathlib import Path
+  # Your code
+  ---
+  from pathlib import Path
+
+  def count_types(folder):
+      counts = {}
+      for p in Path(folder).rglob("*"):
+          if p.is_file():
+              ending = p.suffix.lower()
+              counts[ending] = counts.get(ending, 0) + 1
+      return counts
+  ---
+  count_types("docs") == {".txt": 2, ".md": 1, ".jpg": 2} :: Counts files in all folders
+  ---
+  from pathlib import Path
+  Path("docs/old").mkdir(parents=True)
+  for n in ("a.txt", "b.md", "old/c.txt", "old/p.JPG", "q.jpg"): Path("docs", n).write_text("x")
+py: Write `newest(folder)` that returns the name of the file changed last (`p.stat().st_mtime`), or `None` for a folder without files.
+  from pathlib import Path
+  # Your code
+  ---
+  from pathlib import Path
+
+  def newest(folder):
+      files = [p for p in Path(folder).iterdir() if p.is_file()]
+      if not files:
+          return None
+      return max(files, key=lambda p: p.stat().st_mtime).name
+  ---
+  newest("box") == "new.txt" :: Finds the file changed last
+  newest("empty") is None :: Handles an empty folder
+  ---
+  import os
+  from pathlib import Path
+  Path("box").mkdir(); Path("empty").mkdir()
+  for n, t in (("old.txt", 1000), ("new.txt", 9000), ("mid.txt", 5000)):
+      Path("box", n).write_text("x"); os.utime(Path("box", n), (t, t))
+match: Which pattern finds it?
+  *.csv = CSV files directly in the folder
+  **/*.csv = CSV files at any depth
+  report_* = everything that begins with report_
+  data_202?.csv = data_2020.csv to data_2029.csv
+sort: What does `Path("docs").glob("*.txt")` find?
+  Found: docs/a.txt ; docs/plan.final.txt
+  Not found: docs/old/c.txt ; docs/a.txt.zip ; a.txt
+eval:
+  pathlib.PurePosixPath("docs/a.txt").match("*.txt") | False | 'a.txt' | None
+  sorted(["b10", "b9"]) | ['b9', 'b10'] | ['b10b9'] | [9, 10]
+? In which order does `glob` give its files? | Do not rely on any, use `sorted` | Always alphabetical, on every system | Always from the oldest to the newest | Always from the smallest to the largest | It depends on the system.
+? You are about to rename 3,000 files in a loop. What do you do first? | Print the old and new names without renaming | Rename all of them and look at the result later | Delete the files that have strange names | Move the folder to another computer | A dry run costs a minute and may save your data.
+
+= Copy, move and pack | Handle files safely with shutil.
+```
+import shutil
+shutil.copy2("a.txt", "backup/a.txt")      # copy with its date
+shutil.move("a.txt", "done/a.txt")
+shutil.make_archive("may", "zip", "reports")   # makes may.zip
+Path("a.txt").unlink()                      # delete for good, no trash
+```
+match: What does each line do?
+  shutil.copy2 = copies the file and keeps its date
+  shutil.move = the file is afterwards only in the new place
+  shutil.rmtree = deletes a folder with everything in it
+  p.unlink() = deletes one file, without a trash bin
+py: Write `sort_files(folder)`. Move each file directly in the folder into a subfolder named after its ending without the point, such as `pdf`. Files without an ending go to `other`.
+  import shutil
+  from pathlib import Path
+  # Your code
+  ---
+  import shutil
+  from pathlib import Path
+
+  def sort_files(folder):
+      for p in list(Path(folder).iterdir()):
+          if p.is_file():
+              target = Path(folder) / (p.suffix[1:].lower() or "other")
+              target.mkdir(exist_ok=True)
+              shutil.move(p, target / p.name)
+  ---
+  (sort_files("in"), sorted(str(p).replace("\\", "/") for p in Path("in").rglob("*") if p.is_file()))[1] == ["in/other/README", "in/pdf/a.pdf", "in/pdf/b.PDF", "in/txt/c.txt"] :: Every file is in the right subfolder
+  ---
+  from pathlib import Path
+  Path("in").mkdir()
+  for n in ("a.pdf", "b.PDF", "c.txt", "README"): Path("in", n).write_text("x")
+py: Never overwrite by accident. Write `free_name(path)`: return the path if nothing is there, otherwise the first free one of `name_1.ending`, `name_2.ending`, ...
+  from pathlib import Path
+  # Your code
+  ---
+  from pathlib import Path
+
+  def free_name(path):
+      path = Path(path)
+      candidate, n = path, 0
+      while candidate.exists():
+          n += 1
+          candidate = path.with_name(f"{path.stem}_{n}{path.suffix}")
+      return candidate
+  ---
+  free_name("new.txt") == Path("new.txt") :: A free name stays
+  free_name("a.txt") == Path("a_2.txt") :: Finds the first free number
+  ---
+  open("a.txt", "w").close(); open("a_1.txt", "w").close()
+order: Clean up an important folder.
+  Make a copy of the whole folder
+  Print what the program would do
+  Try it on ten files
+  Run it on everything
+  Check the number of files before and after
+sort: Can it be undone easily?
+  Yes: Copy a file ; Move a file to another folder, with a log
+  No: p.unlink() ; shutil.rmtree(folder) ; Write over an existing file
+eval:
+  pathlib.PurePosixPath("b.PDF").suffix[1:].lower() | '.pdf' | 'PDF' | 'b'
+  "" or "other" | '' | True | None
+? Why `list(...)` around `iterdir()` when you move files? | The folder changes while you go through it | A list needs less memory than a folder | `iterdir` returns the files only once a day | Moving works only with lists of names | First fix the list of files, then change things.
+? Your program fails halfway through moving 500 files. What helps most? | A log of what has been moved from where to where | Starting the program again with a new folder | Starting the program again with a new and empty folder for the rest | Deleting the files that were already moved | Then you can continue, or go back.
+
+= Time spans and time zones | Work with dates and times precisely.
+You know `date`. A `datetime` has the time of day as well. Two rules save trouble: store times in **UTC**, and show them in the zone of the reader.
+```
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+now = datetime.now(timezone.utc)
+now.astimezone(ZoneInfo("America/Bogota"))
+datetime.strptime("05/03/2027 14:30", "%d/%m/%Y %H:%M")    # from text
+```
+match: What does each code stand for?
+  %Y = the year with four digits
+  %m = the month as a number
+  %H = the hour from 00 to 23
+  %A = the name of the weekday
+eval:
+  datetime.datetime(2027, 3, 5, 14, 30).strftime("%H:%M") | '02:30' | '14.30' | '2027-03-05'
+  datetime.timedelta(hours=36).days | 36 | 1.5 | 2
+  datetime.timedelta(minutes=90).total_seconds() | 90 | 1.5 | 540.0
+py: Write `duration(start, end)` for texts such as `2027-03-05 22:15`. Return the time between them as `7h 05m`.
+  from datetime import datetime
+  # Your code
+  ---
+  from datetime import datetime
+
+  def duration(start, end):
+      form = "%Y-%m-%d %H:%M"
+      seconds = (datetime.strptime(end, form) - datetime.strptime(start, form)).total_seconds()
+      minutes = int(seconds // 60)
+      return f"{minutes // 60}h {minutes % 60:02}m"
+  ---
+  duration("2027-03-05 22:15", "2027-03-06 05:20") == "7h 05m" :: Works across midnight
+  duration("2027-03-05 08:00", "2027-03-05 08:45") == "0h 45m" :: Works for less than an hour
+py: A meeting is at `2027-06-01 15:00` UTC. Store the local time in a zone 5 hours and 30 minutes ahead of UTC as text such as `20:30` in `local`. Use `timezone(timedelta(hours=5, minutes=30))`.
+  from datetime import datetime, timedelta, timezone
+  meeting = datetime(2027, 6, 1, 15, 0, tzinfo=timezone.utc)
+  # Your code
+  print(local)
+  ---
+  from datetime import datetime, timedelta, timezone
+  meeting = datetime(2027, 6, 1, 15, 0, tzinfo=timezone.utc)
+  local = meeting.astimezone(timezone(timedelta(hours=5, minutes=30))).strftime("%H:%M")
+  print(local)
+  ---
+  local == "20:30" :: `local` is 20:30
+  "astimezone" in src or "timedelta" in src :: Works it out from the meeting time
+sort: With or without a time zone?
+  With: A flight from Lima to Madrid ; The moment an order arrived
+  Without: A birthday ; “The shop opens at 9 every day”
+? What goes wrong if you compare a time with a zone to one without? | Python stops with a TypeError | The earlier one is always taken as UTC | Both are silently treated as local time | The result is always `False` | Python refuses to guess, which protects you.
+? In many places a night in spring has only 23 hours. What follows? | “The same time tomorrow” is not always 24 hours later | Python skips the whole day in all calculations | Python leaves out the whole day in every calculation with dates | Every spring date must be entered twice | `zoneinfo` knows these rules for each region.
+
+= Project: tidy the downloads | Combine paths, dates and patterns.
+py: Write `plan(files, today)`. `files` is a list of `(name, date)`, dates as `date` objects. Return a list of `(name, target)`. Pictures (`.jpg`, `.png`, any capitals) go to `pictures/2027-03` by year and month. Files older than 365 days go to `old`. This rule comes **first**. All others go to `files`.
+  from datetime import date
+  from pathlib import Path
+  # Your code
+  ---
+  from datetime import date
+  from pathlib import Path
+
+  def plan(files, today):
+      result = []
+      for name, day in files:
+          if (today - day).days > 365:
+              target = "old"
+          elif Path(name).suffix.lower() in (".jpg", ".png"):
+              target = f"pictures/{day:%Y-%m}"
+          else:
+              target = "files"
+          result.append((name, target))
+      return result
+  ---
+  plan([("a.JPG", date(2027, 3, 5)), ("b.pdf", date(2027, 3, 1)), ("c.png", date(2025, 1, 1))], date(2027, 4, 1)) == [("a.JPG", "pictures/2027-03"), ("b.pdf", "files"), ("c.png", "old")] :: Finds the right folder for each file
+  plan([], date(2027, 1, 1)) == [] :: Works for an empty list
+py: Now carry it out. Write `carry_out(folder, moves, dry=True)`. For each `(name, target)`, return a line `name -> target/name`. Only if `dry` is `False`, make the folder and move the file.
+  import shutil
+  from pathlib import Path
+  # Your code
+  ---
+  import shutil
+  from pathlib import Path
+
+  def carry_out(folder, moves, dry=True):
+      lines = []
+      for name, target in moves:
+          lines.append(f"{name} -> {target}/{name}")
+          if not dry:
+              goal = Path(folder) / target
+              goal.mkdir(parents=True, exist_ok=True)
+              shutil.move(Path(folder) / name, goal / name)
+      return lines
+  ---
+  (carry_out("dl", [("a.txt", "files")]), Path("dl/a.txt").exists()) == (["a.txt -> files/a.txt"], True) :: A dry run moves nothing
+  (carry_out("dl", [("a.txt", "x/y")], dry=False), Path("dl/x/y/a.txt").exists())[1] is True :: The real run moves the file
+  ---
+  from pathlib import Path
+  Path("dl").mkdir(); Path("dl/a.txt").write_text("x")
+match: Why is the program built like this?
+  plan and action are separate = the plan can be tested without files
+  today is a parameter = tests give the same result every day
+  dry is True unless you say otherwise = a mistake does no harm at first
+  it returns lines = you can read or store what happened
+sort: Which test cases are worth writing?
+  Worth it: A file exactly 365 days old ; A name with two points ; An empty folder
+  Not needed: Ten more ordinary pictures
+order: Use it for the first time.
+  Make a backup
+  Run it dry and read the list
+  Run it for real
+  Look into the new folders
+eval:
+  f"{datetime.date(2027, 3, 5):%Y-%m}" | '2027-3' | '03-2027' | '2027-03-05'
+  (datetime.date(2027, 3, 1) - datetime.date(2026, 3, 1)).days | 366 | 12 | 1
+? Why does the rule about old files come first? | An old picture should go to `old`, not to `pictures` | Old files are the largest and should be moved before all others | Python checks the last rule first | Pictures cannot be older than one year | The order of the branches is part of the rules.
+? Two files in different places have the same name. What must your real program add? | A check for a free name before it moves | A second copy of both files | A rule that deletes the older one at once | A warning after the files were overwritten | You wrote `free_name` for this.
+
+= Count with Counter | Use a dictionary made for counting.
+```
+from collections import Counter
+c = Counter(["red", "blue", "red"])
+c["red"]            # 2
+c["green"]          # 0, no error
+c.most_common(1)    # [('red', 2)]
+```
+eval:
+  collections.Counter("banana")["a"] | 1 | 2 | 6
+  collections.Counter("abc")["z"] | None | 1 | 'z'
+  collections.Counter("banana").most_common(1) | [('b', 1)] | ('a', 3) | 'a'
+  sum(collections.Counter("aab").values()) | 2 | 5 | 1
+py: Write `top_words(text, n)` that returns the `n` most frequent words as a list of `(word, count)`. Ignore capitals. Words are found by `re.findall(r"[a-z']+", ...)`.
+  import re
+  from collections import Counter
+  # Your code
+  ---
+  import re
+  from collections import Counter
+
+  def top_words(text, n):
+      return Counter(re.findall(r"[a-z']+", text.lower())).most_common(n)
+  ---
+  top_words("The cat. The dog! the end", 1) == [("the", 3)] :: Finds the most frequent word
+  top_words("a b a", 5) == [("a", 2), ("b", 1)] :: Works if there are fewer words
+Counters can be added and subtracted: `Counter(a=3) - Counter(a=1, b=2)` gives `Counter({'a': 2})`. Results of 0 or less disappear.
+py: Write `can_build(word, letters)` that says whether the word can be laid with these letters, each used once.
+  from collections import Counter
+  # Your code
+  ---
+  from collections import Counter
+
+  def can_build(word, letters):
+      return not Counter(word) - Counter(letters)
+  ---
+  can_build("tree", "eetrx") is True :: Enough letters
+  can_build("tree", "ter") is False :: One e is missing
+match: What does each give for a Counter `c`?
+  c.most_common(3) = the three most frequent with their numbers
+  c.update(more) = adds further items to the count
+  c.total() = the sum of all counts
+  c - other = what is left, without zeros
+sort: Is a Counter the right tool?
+  Yes: Votes per candidate ; Most frequent error messages
+  No: The phone number of each person ; The order in which people arrived
+? What does a Counter return for something it has never seen? | 0 | A KeyError | `None` | An empty list | So you need no `get(x, 0)`.
+? How do you compare two texts for the same letters in another order? | `Counter(a) == Counter(b)` | `a == b` | `set(a) == set(b)` | `len(a) == len(b)` | A set would forget how often each letter appears.
+
+= defaultdict and namedtuple | Group and name your data.
+A `defaultdict` creates a missing value by itself. A `namedtuple` gives names to the places of a tuple.
+```
+from collections import defaultdict, namedtuple
+groups = defaultdict(list)
+groups["a"].append("ant")          # no setdefault needed
+
+Point = namedtuple("Point", ["x", "y"])
+p = Point(3, 5)
+p.x                                # 3
+```
+py: Write `by_class(students)` for a list of `(name, class)` pairs. Return an ordinary dictionary from class to a sorted list of names.
+  from collections import defaultdict
+  # Your code
+  ---
+  from collections import defaultdict
+
+  def by_class(students):
+      groups = defaultdict(list)
+      for name, room in students:
+          groups[room].append(name)
+      return {room: sorted(names) for room, names in groups.items()}
+  ---
+  by_class([("Zoe", "3a"), ("Ali", "3a"), ("Bo", "3b")]) == {"3a": ["Ali", "Zoe"], "3b": ["Bo"]} :: Groups and sorts the names
+  type(by_class([])) is dict :: Returns an ordinary dictionary
+out: A trap with defaultdict.
+  from collections import defaultdict
+  d = defaultdict(int)
+  if d["x"] == 0:
+      print(len(d))
+  ---
+  0
+  None
+  x
+  why: Just looking at d["x"] creates the key. Use "x" in d to ask without creating.
+py: Make a namedtuple `Item` with `name`, `price` and `count`. Write `total(items)` that adds up price times count, using the names.
+  from collections import namedtuple
+  # Your code
+  ---
+  from collections import namedtuple
+
+  Item = namedtuple("Item", ["name", "price", "count"])
+
+  def total(items):
+      return sum(i.price * i.count for i in items)
+  ---
+  Item("pen", 2, 3).price == 2 :: An item has a price
+  total([Item("pen", 2, 3), Item("cup", 5, 1)]) == 11 :: Adds up the items
+match: Which starting value fits which task?
+  defaultdict(int) = counting and adding up
+  defaultdict(list) = collecting in groups
+  defaultdict(set) = collecting without repeats
+  defaultdict(dict) = a table inside a table
+eval:
+  collections.defaultdict(int)["new"] | None | '' | []
+  collections.namedtuple("P", "x y")(3, 5)[1] | 3 | 'y' | (3, 5)
+sort: Tuple or namedtuple?
+  Tuple: Swap two values ; Return a minimum and a maximum
+  Namedtuple: A row with eight columns ; A record used in ten places
+? Why is `row.price` better than `row[4]`? | The reader sees what it is, and a new column breaks nothing | It uses less memory than a number in brackets | Numbers in brackets work with lists only and not with tuples or rows | It changes the price in the original table | Names survive changes in the order.
+? Can you change a field of a namedtuple with `p.x = 9`? | No, but `p._replace(x=9)` gives a changed copy | Yes, like any other variable | Yes, but only if the new value is larger | No, a new class must be written for each change | It is still a tuple.
+
+= Queues and heaps | Take things in the right order.
+A list is slow when you take from the **front**: everything moves up. A `deque` is fast at both ends. A **heap** always gives you the smallest item first.
+```
+from collections import deque
+line = deque(["Ana", "Ben"])
+line.append("Cem");  line.popleft()        # 'Ana'
+
+import heapq
+jobs = []
+heapq.heappush(jobs, (2, "report"));  heapq.heappush(jobs, (1, "fire"))
+heapq.heappop(jobs)                        # (1, 'fire')
+```
+out: What does this print?
+  from collections import deque
+  d = deque(maxlen=3)
+  for n in range(6):
+      d.append(n)
+  print(list(d))
+  ---
+  [0, 1, 2]
+  [0, 1, 2, 3, 4, 5]
+  [5, 4, 3]
+  why: With maxlen, the oldest item falls out when a new one comes in.
+py: Write `moving_average(values, n)` that returns the average of the last `n` values (or fewer at the start) for every position, rounded to 2 decimals. Use a `deque` with `maxlen`.
+  from collections import deque
+  # Your code
+  ---
+  from collections import deque
+
+  def moving_average(values, n):
+      last, result = deque(maxlen=n), []
+      for v in values:
+          last.append(v)
+          result.append(round(sum(last) / len(last), 2))
+      return result
+  ---
+  moving_average([2, 4, 6, 8], 2) == [2.0, 3.0, 5.0, 7.0] :: Averages of the last two
+  moving_average([], 3) == [] :: Works for an empty list
+py: Write `work_order(jobs)` for a list of `(priority, name)`, where 1 is the most urgent. Return the names in the order in which a heap gives them.
+  import heapq
+  # Your code
+  ---
+  import heapq
+
+  def work_order(jobs):
+      heap = list(jobs)
+      heapq.heapify(heap)
+      return [heapq.heappop(heap)[1] for _ in range(len(heap))]
+  ---
+  work_order([(3, "sweep"), (1, "fire"), (2, "call")]) == ["fire", "call", "sweep"] :: The most urgent comes first
+  work_order([]) == [] :: Works without jobs
+sort: Which structure?
+  deque: People waiting in line ; The last 100 log lines
+  heap: Emergency room, by urgency ; The next alarm to ring
+  list: Items on a page ; Results to sort once at the end
+match: Who comes out first?
+  queue: append, popleft = who came first
+  stack: append, pop = who came last
+  heap: heappush, heappop = the smallest
+  random.choice = anyone
+eval:
+  heapq.nlargest(2, [5, 1, 9, 7]) | [1, 5] | [5, 1] | 9
+  heapq.nsmallest(1, [5, 1, 9]) | 1 | [9] | [5]
+? You need the ten largest of a million numbers. What is a good way? | `heapq.nlargest(10, numbers)` | Sort all of them and print the first line | Go through the list ten times with `max` and `remove` | Turn the numbers into a set first | It keeps only ten candidates while it reads.
+? Undo in a text editor: which structure fits? | A stack, the last action is undone first | A queue, the first action is undone first | A heap, the largest action is undone first | A set, since order does not matter | `append` and `pop` on a list are enough.
+
+= Helpers for loops | Use itertools.
+`itertools` has ready building blocks for loops.
+match: What does each produce?
+  chain([1, 2], [3]) = 1, 2, 3 in one go
+  product("ab", [1, 2]) = every pair of both
+  combinations("abc", 2) = every pair without repeats
+  accumulate([1, 2, 3]) = running totals: 1, 3, 6
+eval:
+  list(itertools.combinations([1, 2, 3], 2)) | [(1, 2), (2, 3)] | [(1, 1), (2, 2), (3, 3)] | 3
+  len(list(itertools.product("ab", repeat=3))) | 6 | 5 | 9
+  list(itertools.accumulate([5, 5, 5])) | [15] | [5, 5, 5] | [5, 25, 125]
+  list(itertools.chain("ab", [1])) | ['ab', 1] | [('a', 1)] | ['a', 'b', '1']
+py: `groupby` joins **neighbors** with the same key, so sort first. Write `per_month(sales)` for a list of `(date text, amount)`. Return a list of `(month, total)` in order, such as `("2027-03", 30)`.
+  from itertools import groupby
+  # Your code
+  ---
+  from itertools import groupby
+
+  def per_month(sales):
+      month = lambda s: s[0][:7]
+      return [(m, sum(a for d, a in group)) for m, group in groupby(sorted(sales), key=month)]
+  ---
+  per_month([("2027-04-01", 5), ("2027-03-02", 10), ("2027-03-30", 20)]) == [("2027-03", 30), ("2027-04", 5)] :: Adds up each month, in order
+  per_month([]) == [] :: Works without sales
+py: Write `pairs(people)` that returns every possible team of two as text such as `Ana & Ben`.
+  from itertools import combinations
+  # Your code
+  ---
+  from itertools import combinations
+
+  def pairs(people):
+      return [f"{a} & {b}" for a, b in combinations(people, 2)]
+  ---
+  pairs(["Ana", "Ben", "Cem"]) == ["Ana & Ben", "Ana & Cem", "Ben & Cem"] :: Lists the three teams
+  pairs(["Ana"]) == [] :: One person makes no team
+out: What does groupby do without sorting?
+  from itertools import groupby
+  print([(k, len(list(g))) for k, g in groupby("aabba")])
+  ---
+  [('a', 3), ('b', 2)]
+  [('a', 5)]
+  [('b', 2), ('a', 3)]
+  why: Only neighbors are joined. The last a starts a new group.
+sort: Combinations or product?
+  combinations: Matches in a tournament ; Teams of two
+  product: All sizes in all colors ; All codes of a lock with three wheels
+? What does `itertools.count(1)` give? | 1, 2, 3 and so on without end | The number of ones in a list | A list with exactly one item | The first item of every group | Use it in `zip` or with a `break`.
+? Eight teams, each plays each once. How many matches? | 28 | 64 | 56 | 16 | `len(list(combinations(range(8), 2)))`, or 8 times 7 divided by 2.
+
+= Project: a shop report | Use the right collection for each question.
+py: Write `report(orders)`. Each order is a dictionary with `customer`, `day` (such as `2027-03-01`) and `items`, a list of `(product, count, price)`. Return a dictionary with: `top`, the two products sold most often by count, as `(product, count)`. `revenue`, a dictionary from day to money. `loyal`, the sorted customers with at least 2 orders.
+  from collections import Counter, defaultdict
+  # Your code
+  ---
+  from collections import Counter, defaultdict
+
+  def report(orders):
+      sold, revenue, customers = Counter(), defaultdict(float), Counter()
+      for o in orders:
+          customers[o["customer"]] += 1
+          for product, count, price in o["items"]:
+              sold[product] += count
+              revenue[o["day"]] += count * price
+      return {"top": sold.most_common(2), "revenue": dict(revenue), "loyal": sorted(c for c, n in customers.items() if n >= 2)}
+  ---
+  report([{"customer": "Ana", "day": "d1", "items": [("cup", 3, 2.0), ("lamp", 1, 40.0)]}, {"customer": "Ben", "day": "d1", "items": [("cup", 1, 2.0)]}, {"customer": "Ana", "day": "d2", "items": [("lamp", 1, 40.0), ("pen", 1, 1.0)]}]) == {"top": [("cup", 4), ("lamp", 2)], "revenue": {"d1": 48.0, "d2": 41.0}, "loyal": ["Ana"]} :: The whole report is right
+  report([]) == {"top": [], "revenue": {}, "loyal": []} :: Works without orders
+match: Which tool answers which question?
+  Counter = what is sold most often?
+  defaultdict(float) = how much money came in each day?
+  set = which different customers were there?
+  sorted with a key = who spent the most?
+order: Answer a new question with data.
+  Say the question in one sentence
+  Decide what to count or add up, and by what
+  Choose the collection
+  Work out a tiny example by hand
+  Write the code and compare
+py: The boss also wants products often bought **together**. Write `together(orders)` that returns the most frequent pair of products in one order as a sorted tuple, or `None`. An order lists each product once.
+  from collections import Counter
+  from itertools import combinations
+  # Your code
+  ---
+  from collections import Counter
+  from itertools import combinations
+
+  def together(orders):
+      pairs = Counter()
+      for o in orders:
+          names = sorted(p for p, count, price in o["items"])
+          pairs.update(combinations(names, 2))
+      return pairs.most_common(1)[0][0] if pairs else None
+  ---
+  together([{"items": [("tea", 1, 1), ("cup", 1, 1)]}, {"items": [("cup", 1, 1), ("tea", 1, 1), ("pen", 1, 1)]}]) == ("cup", "tea") :: Finds the pair, whatever the order
+  together([{"items": [("tea", 1, 1)]}]) is None :: No pair, no answer
+sort: What would you check before you believe the result?
+  Check: Do the daily sums add up to the total? ; Is one order counted twice?
+  No need: Is the dictionary sorted by day?
+eval:
+  sorted(["tea", "cup"]) | ['tea', 'cup'] | ('cup', 'tea') | 'cuptea'
+  dict([("d1", 48.0)]) | [('d1', 48.0)] | {'d1': '48.0'} | {48.0: 'd1'}
+? Why sort the names before making pairs? | So that (tea, cup) and (cup, tea) count as the same pair | Because `combinations` accepts only sorted lists | Because `combinations` stops with an error if a list is not sorted | It removes products that were bought twice | Without it, one pair would be counted under two names.
+? “Lamp and bulb” were bought together 40 times. Is that a lot? | It depends on how often each is bought alone | Yes, 40 is above the usual limit of 30 | Yes, any number above 10 proves a connection | No, only pairs above 100 count | If 5,000 lamps were sold, 40 pairs are few.
+
+= Arguments from the terminal | Let users steer your program.
+Programs started in the terminal get their settings as **arguments**: `python resize.py photo.jpg --width 800`. They arrive in the list `sys.argv`. The module `argparse` reads them, checks them and writes the help text.
+```
+import argparse
+parser = argparse.ArgumentParser(description="Make a photo smaller")
+parser.add_argument("file")
+parser.add_argument("--width", type=int, default=800)
+args = parser.parse_args()
+print(args.file, args.width)
+```
+play: On this page there is no terminal, so the arguments are given as a list. Change them. Then try `["--help"]`, or a width that is not a number.
+  import argparse
+  parser = argparse.ArgumentParser(prog="resize.py", description="Make a photo smaller")
+  parser.add_argument("file")
+  parser.add_argument("--width", type=int, default=800)
+  parser.add_argument("--gray", action="store_true")
+  args = parser.parse_args(["photo.jpg", "--width", "400"])
+  print(args.file, args.width, args.gray)
+match: What does it mean in a command?
+  photo.jpg = a required argument, known by its place
+  --width 400 = an option with a value
+  --gray = a switch, on or off
+  -w 400 = the short form of an option
+py: Write `read(args)` with `argparse` that accepts a `name`, an option `--times` (whole number, usually 1) and a switch `--loud`. Return the text `Hi {name}!` repeated `times` times with spaces between, in capitals if `--loud` is given. `args` is a list of texts.
+  import argparse
+  # Your code
+  ---
+  import argparse
+
+  def read(args):
+      parser = argparse.ArgumentParser()
+      parser.add_argument("name")
+      parser.add_argument("--times", type=int, default=1)
+      parser.add_argument("--loud", action="store_true")
+      a = parser.parse_args(args)
+      text = " ".join([f"Hi {a.name}!"] * a.times)
+      return text.upper() if a.loud else text
+  ---
+  read(["Ana"]) == "Hi Ana!" :: Uses the usual values
+  read(["Ana", "--times", "2"]) == "Hi Ana! Hi Ana!" :: Repeats the text
+  read(["--loud", "Bo"]) == "HI BO!" :: Accepts the switch before the name
+out: What is in `sys.argv` for `python tool.py a.txt 5`?
+  argv = "tool.py a.txt 5".split()
+  print(argv[1:], type(argv[2]).__name__)
+  ---
+  ['tool.py', 'a.txt', '5'] str
+  ['a.txt', 5] int
+  ['a.txt', '5'] int
+  why: The first entry is the program itself, and everything arrives as text.
+sort: Argument, option or built into the program?
+  Required argument: The file to work on
+  Option with a usual value: The width ; The language of the report
+  Not as an argument: The password, which others could see in the list of running programs
+? What does `argparse` do when someone types `--width abc`? | It explains the mistake and ends the program | It takes the usual value of 800 and shows a small warning | It passes on the text “abc” as the width | It asks for the number again until it fits | You get this check from `type=int`.
+? Why give your tool a `--dry-run` option? | People can see what would happen before it does | It makes the program faster for large folders | It is required by `argparse` | It hides errors from the user | The habit from your file programs.
+
+= Exit codes and streams | Behave well in the terminal.
+A program tells the system how it ended: exit code **0** means success, everything else failure. Results go to *standard output*, messages for people to *standard error*, so that others can work with the results.
+```
+import sys
+print("42")                               # the result
+print("3 lines skipped", file=sys.stderr) # a message
+sys.exit(1)                               # end with a failure
+```
+match: What does each command do?
+  python a.py > out.txt = writes the results to a file, messages stay on the screen
+  python a.py | sort = sends the results to the next program
+  python a.py < in.txt = reads its input from a file
+  echo $? = shows the exit code of the last program on a Mac or Linux
+sort: Which stream?
+  Standard output: The sorted lines ; The number that was asked for
+  Standard error: “File not found” ; “Line 12 skipped” ; Progress in percent
+py: Write `main(args)` that returns an exit code. Without exactly one argument, print `usage: count.py FILE` to standard error and return 2. If the file is missing, print `not found: NAME` to standard error and return 1. Otherwise print the number of lines and return 0.
+  import sys
+  # Your code
+  ---
+  import sys
+
+  def main(args):
+      if len(args) != 1:
+          print("usage: count.py FILE", file=sys.stderr)
+          return 2
+      try:
+          with open(args[0], encoding="utf-8") as f:
+              print(sum(1 for line in f))
+      except FileNotFoundError:
+          print(f"not found: {args[0]}", file=sys.stderr)
+          return 1
+      return 0
+
+  code = main(["a.txt"])
+  ---
+  main([]) == 2 and main(["a", "b"]) == 2 :: Returns 2 for a wrong call
+  main(["gone.txt"]) == 1 :: Returns 1 for a missing file
+  main(["a.txt"]) == 0 :: Returns 0 when all is well
+  ---
+  open("a.txt", "w").write("1\n2\n3\n")
+order: The usual frame of a script.
+  Imports
+  Functions that do the work
+  main, which reads the arguments and calls them
+  if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
+out: What does this print?
+  import sys
+  try:
+      sys.exit(3)
+  except SystemExit as e:
+      print(e.code)
+  ---
+  0
+  SystemExit
+  None
+  why: sys.exit raises a special error that carries the code.
+eval:
+  bool(0) | True | None | 0
+  sum(1 for line in "a\nb\nc".splitlines()) | 5 | 'abc' | 1
+? A nightly job runs your script and must notice failures. What does it look at? | The exit code | The length of the output | The time it took | The name of the script | Always return something other than 0 when it failed.
+? Why should progress messages not go to standard output? | They would be mixed with the results in files and pipes | Standard output is limited to ten lines | Messages must always be written in red | Standard output shows only the last ten lines that a program prints | `python a.py > out.txt` should give a clean file.
+
+= Settings and secrets | Configure without changing code.
+Settings that differ from computer to computer do not belong in the code. Use a settings file (TOML or JSON) for ordinary ones and **environment variables** for secrets.
+```
+# settings.toml
+[report]
+title = "Sales"
+days = 30
+```
+py: `tomllib` reads TOML. Write `load(path)` that returns the settings with these defaults: `title` is `Report`, `days` is 7. Values from the section `report` replace them. A missing file gives the defaults.
+  import tomllib
+  # Your code
+  ---
+  import tomllib
+
+  def load(path):
+      settings = {"title": "Report", "days": 7}
+      try:
+          with open(path, "rb") as f:
+              settings.update(tomllib.load(f).get("report", {}))
+      except FileNotFoundError:
+          pass
+      return settings
+  ---
+  load("settings.toml") == {"title": "Sales", "days": 7} :: The file replaces the title only
+  load("gone.toml") == {"title": "Report", "days": 7} :: A missing file gives the defaults
+  ---
+  open("settings.toml", "w").write('[report]\ntitle = "Sales"\n')
+order: Which one wins? From weakest to strongest.
+  The default in the code
+  The settings file
+  The environment variable
+  The option in the command
+sort: Where does it belong?
+  Settings file: The title of the report ; The folder for results
+  Environment variable: The password of the database ; An API key
+  Code: The number of days in a week
+py: Write `as_bool(text)` for values from the environment, which are always text: `1`, `true`, `yes` and `on` give `True`; `0`, `false`, `no`, `off` and an empty text give `False`. Ignore capitals and spaces at the ends. Everything else raises a `ValueError`.
+  # Your code
+
+  def bad(text):
+      try:
+          as_bool(text)
+      except ValueError:
+          return True
+  ---
+  def as_bool(text):
+      t = text.strip().lower()
+      if t in ("1", "true", "yes", "on"):
+          return True
+      if t in ("0", "false", "no", "off", ""):
+          return False
+      raise ValueError(f"Not a yes or no: {text}")
+
+  def bad(text):
+      try:
+          as_bool(text)
+      except ValueError:
+          return True
+  ---
+  as_bool(" Yes") is True and as_bool("0") is False :: Understands the usual words
+  as_bool("") is False :: An empty text means no
+  bad("maybe") is True :: Refuses anything else
+out: A classic mistake.
+  value = "False"
+  if value:
+      print("on")
+  else:
+      print("off")
+  ---
+  off
+  False
+  True
+  why: Any text that is not empty counts as true, even the word False.
+match: Which file type is it?
+  title = "Sales" = TOML
+  {"title": "Sales"} = JSON
+  title,days = CSV
+  AI_KEY=abc = a file with environment variables, .env
+? Why should the real settings file with secrets not be in the repository? | Everyone who can read the code could read the secrets | Git changes the order of the lines, and the settings no longer work | The file would be too large for the server | Settings change the behavior of git itself | Publish an example file without real values.
+? What is good about defaults? | The program runs at once, and users change only what they need | They protect the program from every wrong value that a user may enter | They make the settings file longer | They protect the program from all errors | Choose the most harmless value.
+
+= Tell what happens: logging | Record events with levels.
+`print` is fine for small scripts. For programs that run alone, use `logging`: every message has a time and a **level**, and you choose what is kept.
+```
+import logging
+logging.basicConfig(filename="app.log", level=logging.INFO,
+                    format="%(asctime)s %(levelname)s %(message)s")
+logging.info("Started with %s files", 12)
+logging.error("Could not read %s", name)
+```
+order: From harmless to serious.
+  DEBUG
+  INFO
+  WARNING
+  ERROR
+  CRITICAL
+sort: Which level?
+  INFO: Backup finished, 312 files
+  WARNING: The disk is 85% full ; One line skipped
+  ERROR: The report could not be sent
+  DEBUG: x = 17, y = 4
+out: Level WARNING is set. What appears?
+  levels = {"DEBUG": 10, "INFO": 20, "WARNING": 30, "ERROR": 40}
+  for level in ("DEBUG", "INFO", "WARNING", "ERROR"):
+      if levels[level] >= levels["WARNING"]:
+          print(level)
+  ---
+  DEBUG⏎INFO
+  WARNING
+  DEBUG⏎INFO⏎WARNING⏎ERROR
+  why: The set level and everything more serious gets through.
+py: Write `process(lines, log)`. `log` is a logger with `info` and `warning`. Add up the lines that are whole numbers. For each other line call `log.warning("skipped: ...")` with the line. At the end call `log.info("done: 3 of 4")` with the numbers of good lines and all lines. Return the sum.
+  # Your code
+
+  class FakeLog:
+      def __init__(self):
+          self.entries = []
+      def info(self, text):
+          self.entries.append("INFO " + text)
+      def warning(self, text):
+          self.entries.append("WARNING " + text)
+  ---
+  def process(lines, log):
+      total = good = 0
+      for line in lines:
+          try:
+              total += int(line)
+              good += 1
+          except ValueError:
+              log.warning(f"skipped: {line}")
+      log.info(f"done: {good} of {len(lines)}")
+      return total
+
+  class FakeLog:
+      def __init__(self):
+          self.entries = []
+      def info(self, text):
+          self.entries.append("INFO " + text)
+      def warning(self, text):
+          self.entries.append("WARNING " + text)
+  ---
+  process(["5", "x", "7"], FakeLog()) == 12 :: Adds up the good lines
+  (lambda g: (process(["5", "x", "7"], g), g.entries)[1])(FakeLog()) == ["WARNING skipped: x", "INFO done: 2 of 3"] :: Writes both messages
+match: Which question does the log answer?
+  the time of each message = when did it stop working?
+  the level = what must I look at first?
+  the name of the file in the message = which input caused it?
+  “done” at the end = did it finish at all?
+? What does `logging.exception("...")` add inside an `except` block? | The full trace of the error | A second try of the same line | A mail to the programmer | The solution to the problem | Very useful for programs that run at night.
+? What must never be in a log? | Passwords and private data | The time of day | The names of functions | Messages about success | Logs are copied, sent and read by many.
+
+= Project: a command-line tool | Build a tool from arguments to exit code.
+You build `wordtool`, which counts words in files. It has options, handles missing files, and can be tested.
+py: Write `run(args, out)`. Accept one or more `files`, the option `--top` (whole number, usually 3) and the switch `--json`. Count all words of all files together (`re.findall(r"[a-z']+", text.lower())`). `out(line)` prints a line. For missing files call `out("missing: NAME")` and go on. Then print the top words, one line each as `word count`, or with `--json` one line of JSON such as `{"the": 3}`. Return 1 if a file was missing, otherwise 0.
+  import argparse, json, re
+  from collections import Counter
+  # Your code
+
+  def test(*args):
+      lines = []
+      return run(list(args), lines.append), lines
+  ---
+  import argparse, json, re
+  from collections import Counter
+
+  def run(args, out):
+      parser = argparse.ArgumentParser(prog="wordtool")
+      parser.add_argument("files", nargs="+")
+      parser.add_argument("--top", type=int, default=3)
+      parser.add_argument("--json", action="store_true")
+      a = parser.parse_args(args)
+      words, code = Counter(), 0
+      for name in a.files:
+          try:
+              with open(name, encoding="utf-8") as f:
+                  words.update(re.findall(r"[a-z']+", f.read().lower()))
+          except FileNotFoundError:
+              out(f"missing: {name}")
+              code = 1
+      top = words.most_common(a.top)
+      if a.json:
+          out(json.dumps(dict(top)))
+      else:
+          for word, count in top:
+              out(f"{word} {count}")
+      return code
+
+  def test(*args):
+      lines = []
+      return run(list(args), lines.append), lines
+  ---
+  test("a.txt", "--top", "1") == (0, ["the 2"]) :: Prints the most frequent word
+  test("a.txt", "b.txt", "--top", "2") == (0, ["the 3", "cat 2"]) :: Counts both files together
+  test("gone.txt", "b.txt", "--top", "1") == (1, ["missing: gone.txt", "the 1"]) :: Reports a missing file and goes on
+  test("b.txt", "--json", "--top", "1") == (0, ['{"the": 1}']) :: Writes JSON
+  ---
+  open("a.txt", "w").write("The cat and the dog"); open("b.txt", "w").write("The cat.")
+match: Which decision has which reason?
+  run gets the arguments as a list = it can be tested without a terminal
+  output goes through out = a test can collect the lines
+  a missing file does not stop the rest = ten good files are still counted
+  exit code 1 = other programs notice that something was missing
+order: Give your tool to a colleague.
+  Write a help text and one example
+  Try it on your colleague’s computer
+  Fix what was unclear
+  Give it a version number
+sort: Good name for an option?
+  Good: --output ; --dry-run ; --since 2027-01-01
+  Poor: --x2 ; --doItFast ; --option3
+eval:
+  json.dumps({"the": 3}) | {'the': 3} | "{'the': 3}" | 'the: 3'
+  "a-b_c".replace("-", " ").split() | ['a', 'b', 'c'] | ['a-b_c'] | 'a b_c'
+? Your tool should be easy to combine with others. What helps most? | Plain output on standard output, without decoration | Colors and boxes around every line | A question to the user after each step | A question to the user after each step, so that nothing goes wrong | `--json` serves programs, plain lines serve people and pipes.
+? What have you gained in this category? | Tools for text, files, dates, counting and scripts, without installing anything | A faster version of Python that reads files, dates and patterns by itself | A faster version of Python | Programs that no longer need tests | Next: larger programs with classes.

@@ -1,0 +1,1526 @@
+= Your own types | Create a class.
+A dictionary can describe a bank account, but any typing error creates a new key, and the rules live somewhere else. A **class** keeps data and the functions that belong to it together.
+```
+class Account:
+    def __init__(self, owner):
+        self.owner = owner
+        self.balance = 0
+
+    def deposit(self, amount):
+        self.balance += amount
+
+a = Account("Ana")
+a.deposit(50)
+print(a.owner, a.balance)      # Ana 50
+```
+match: Name the parts.
+  class Account = the plan for all accounts
+  a = Account("Ana") = one object made from the plan
+  __init__ = prepares a new object
+  self = the object that is being worked with
+  a.balance = an attribute, data of this object
+play: Make a second account and see that each has its own balance.
+  class Account:
+      def __init__(self, owner):
+          self.owner = owner
+          self.balance = 0
+
+      def deposit(self, amount):
+          self.balance += amount
+
+  a = Account("Ana")
+  a.deposit(50)
+  print(a.owner, a.balance)
+py: Write a class `Lamp` with the attribute `on`, `False` at the start, and a method `switch()` that turns it on if it is off, and off if it is on.
+  # Your code
+  ---
+  class Lamp:
+      def __init__(self):
+          self.on = False
+
+      def switch(self):
+          self.on = not self.on
+  ---
+  Lamp().on is False :: A new lamp is off
+  (lambda l: (l.switch(), l.on)[1])(Lamp()) is True :: Switching turns it on
+  (lambda l: (l.switch(), l.switch(), l.on)[2])(Lamp()) is False :: Switching twice turns it off
+out: Two names, how many accounts?
+  class Box:
+      def __init__(self):
+          self.items = []
+
+  a = Box()
+  b = a
+  b.items.append("pen")
+  print(len(a.items))
+  ---
+  0
+  2
+  pen
+  why: b = a gives the same object a second name.
+sort: Class or something simpler?
+  Class: An account with rules for withdrawing ; A game character that can move and be hurt
+  Simpler: A single function that converts units ; A fixed pair of numbers
+? What is `self`? | The object on which the method was called | A copy of the class that is kept as a backup | The first argument that the user types in | A word that makes the method run by itself | `a.deposit(50)` is the same as `Account.deposit(a, 50)`.
+? You forget `self.` and write `balance = 0` in `__init__`. What happens? | The value is lost when `__init__` ends | Python adds the missing `self.` when the program starts | All objects share this one balance | The class can no longer be created | It is only a local variable.
+
+= Methods that keep rules | Protect the data of an object.
+Methods can refuse what makes no sense. An object that checks itself never gets into an impossible state. A leading underscore, `_balance`, tells others: internal, please do not touch.
+py: Write a class `Account` with `owner`, `balance` (0 at the start), `deposit(amount)` and `withdraw(amount)`. Both raise a `ValueError` for amounts of 0 or less. `withdraw` also raises one if there is not enough money. Then the balance stays the same.
+  # Your code
+
+  def refused(action, amount):
+      try:
+          action(amount)
+      except ValueError:
+          return True
+      return False
+  ---
+  class Account:
+      def __init__(self, owner):
+          self.owner = owner
+          self.balance = 0
+
+      def _check(self, amount):
+          if amount <= 0:
+              raise ValueError("The amount must be above zero")
+
+      def deposit(self, amount):
+          self._check(amount)
+          self.balance += amount
+
+      def withdraw(self, amount):
+          self._check(amount)
+          if amount > self.balance:
+              raise ValueError("Not enough money")
+          self.balance -= amount
+
+  def refused(action, amount):
+      try:
+          action(amount)
+      except ValueError:
+          return True
+      return False
+  ---
+  (lambda a: (a.deposit(50), a.withdraw(20), a.balance)[2])(Account("Ana")) == 30 :: Deposits and withdraws
+  refused(Account("Ana").deposit, -5) and refused(Account("Ana").withdraw, 0) :: Refuses amounts of 0 or less
+  (lambda a: (a.deposit(10), refused(a.withdraw, 11), a.balance)[1:])(Account("Ana")) == (True, 10) :: Refuses too much and keeps the balance
+A **property** looks like data but is worked out each time:
+```
+class Order:
+    def __init__(self, price, count):
+        self.price, self.count = price, count
+
+    @property
+    def total(self):
+        return self.price * self.count
+
+Order(5, 3).total       # 15, without brackets
+```
+py: Write a class `Rectangle(width, height)` with the properties `area` and `is_square`.
+  # Your code
+  ---
+  class Rectangle:
+      def __init__(self, width, height):
+          self.width, self.height = width, height
+
+      @property
+      def area(self):
+          return self.width * self.height
+
+      @property
+      def is_square(self):
+          return self.width == self.height
+  ---
+  Rectangle(3, 4).area == 12 :: The area is worked out
+  (lambda r: (setattr(r, "width", 4), r.area, r.is_square)[1:])(Rectangle(3, 4)) == (16, True) :: It stays right when the width changes
+sort: Attribute, property or method?
+  Attribute: The name of a customer
+  Property: The age, worked out from the date of birth ; The number of items in a basket
+  Method: Send a reminder ; Add an item with a check
+match: What does the name tell you?
+  balance = you may read it
+  _balance = internal, do not touch from outside
+  withdraw() = does something and may refuse
+  __init__ = Python calls it by itself
+eval:
+  hasattr("abc", "upper") | False | 'ABC' | None
+  type(3.5).__name__ | 'number' | float | '3.5'
+? Does Python stop you from changing `account._balance` from outside? | No, the underscore is only an agreement | Yes, it raises an error in every case | Yes, unless you know the owner’s name | Yes, unless the change is made in the same file as the class | People who ignore it must expect surprises.
+? Why work out `total` as a property instead of storing it? | It can never disagree with price and count | Properties take up less space on the screen | Stored numbers are rounded by Python | It can then be changed more easily from outside | Data stored twice will differ one day.
+
+= Data of the class | Tell shared values from own values.
+What stands directly in the class belongs to **all** objects. What is set with `self.` belongs to one.
+```
+class Ticket:
+    tax = 0.08               # shared by all
+    def __init__(self, price):
+        self.price = price   # each has its own
+```
+out: What does this print?
+  class Dog:
+      legs = 4
+
+  a, b = Dog(), Dog()
+  a.legs = 3
+  print(a.legs, b.legs)
+  ---
+  3 3
+  4 4
+  4 3
+  why: a gets its own value. The shared one stays 4 for b.
+out: The famous trap.
+  class Bag:
+      items = []
+      def add(self, x):
+          self.items.append(x)
+
+  a, b = Bag(), Bag()
+  a.add("pen")
+  print(b.items)
+  ---
+  []
+  None
+  error
+  why: There is only one list, shared by both. Create lists in __init__.
+A `@classmethod` gets the class and is often a second way to create objects:
+py: Write a class `Point(x, y)` with a class method `from_text(text)` that turns `"3,5"` into a `Point` with the whole numbers 3 and 5.
+  # Your code
+  ---
+  class Point:
+      def __init__(self, x, y):
+          self.x, self.y = x, y
+
+      @classmethod
+      def from_text(cls, text):
+          x, y = text.split(",")
+          return cls(int(x), int(y))
+  ---
+  (lambda p: (p.x, p.y))(Point.from_text("3,5")) == (3, 5) :: Makes a point from text
+  (lambda p: (p.x, p.y))(Point(1, 2)) == (1, 2) :: The usual way still works
+py: Give every object its own number. Write a class `Member(name)` whose attribute `number` is 1 for the first member, 2 for the second, and so on. Keep the counter in the class.
+  # Your code
+  ---
+  class Member:
+      count = 0
+
+      def __init__(self, name):
+          Member.count += 1
+          self.name, self.number = name, Member.count
+  ---
+  [Member(n).number for n in ("a", "b", "c")] == [1, 2, 3] :: Numbers rise by one
+match: How is it called, and with what?
+  a.deposit(5) = method, gets the object
+  Point.from_text("3,5") = class method, gets the class
+  @staticmethod = an ordinary function that lives in the class
+  Ticket.tax = shared data, read through the class
+sort: Shared by all or own?
+  Shared: The tax rate ; The name of the bank
+  Own: The balance ; The list of things in a bag
+? Where should an empty list for each object be created? | In `__init__`, with `self.items = []` | Directly in the class, before `__init__` | In the method that reads it for the first time | Outside the class, as a global variable | Then each object gets a new one.
+? Why does `from_text` use `cls(...)` rather than `Point(...)`? | It then also works for classes built on Point | `cls` is faster than writing out the name | The name Point is not known inside the class | The name Point is not yet known while the class is being used | You will meet such classes under inheritance.
+
+= Objects that speak | Print and compare your objects.
+Names with two underscores on each side are called by Python itself. `__repr__` gives the text for programmers, `__str__` the text for users, `__eq__` decides about `==`.
+out: Without these methods.
+  class P:
+      def __init__(self, x):
+          self.x = x
+
+  print(P(1) == P(1))
+  ---
+  True
+  1
+  error
+  why: Without __eq__, two objects are equal only if they are the same object.
+py: Write a class `Money(cents)` with `__repr__` giving `Money(1250)`, `__str__` giving `$12.50`, `__eq__` comparing the cents, `__add__` for the sum of two `Money` objects, and `__lt__` for `<`.
+  # Your code
+  ---
+  class Money:
+      def __init__(self, cents):
+          self.cents = cents
+
+      def __repr__(self):
+          return f"Money({self.cents})"
+
+      def __str__(self):
+          return f"${self.cents / 100:.2f}"
+
+      def __eq__(self, other):
+          return isinstance(other, Money) and self.cents == other.cents
+
+      def __add__(self, other):
+          return Money(self.cents + other.cents)
+
+      def __lt__(self, other):
+          return self.cents < other.cents
+  ---
+  repr(Money(1250)) == "Money(1250)" and str(Money(1250)) == "$12.50" :: Both texts are right
+  Money(100) + Money(250) == Money(350) :: Adds and compares
+  sorted([Money(5), Money(1), Money(3)]) == [Money(1), Money(3), Money(5)] :: Can be sorted
+  (Money(1) == 1) is False :: Is not equal to a plain number
+match: What does Python call?
+  len(x) = __len__
+  x[3] = __getitem__
+  x == y = __eq__
+  y in x = __contains__
+  x + y = __add__
+py: Write a class `Playlist` with `add(song)`, `len(playlist)`, `playlist[i]` and `song in playlist`. Use a list inside.
+  # Your code
+  ---
+  class Playlist:
+      def __init__(self):
+          self._songs = []
+
+      def add(self, song):
+          self._songs.append(song)
+
+      def __len__(self):
+          return len(self._songs)
+
+      def __getitem__(self, i):
+          return self._songs[i]
+
+      def __contains__(self, song):
+          return song in self._songs
+  ---
+  (lambda p: (p.add("a"), p.add("b"), len(p), p[1], "a" in p, "z" in p)[2:])(Playlist()) == (2, "b", True, False) :: Length, position and search work
+  (lambda p: (p.add("a"), p.add("b"), list(p))[2])(Playlist()) == ["a", "b"] :: It even works in a loop
+sort: Where is each text used?
+  __str__: print(x) ; f"{x}"
+  __repr__: The value of x in a list that is printed ; Error messages and debugging
+? What should `__repr__` ideally look like? | Like the code that creates the object | Like a full sentence for the user | Like a long list of all methods | Like the address in the computer’s memory | `Money(1250)` tells you everything at a glance.
+? Why does `__eq__` first check `isinstance(other, Money)`? | Otherwise `Money(1) == "x"` would crash | Otherwise two equal amounts would not be found | It makes the comparison run in parallel | It turns the other value into Money | Comparing with something foreign should simply be False.
+
+= Project: a shopping cart | Join rules, properties and special methods.
+py: Write a class `Cart`. `add(name, price, count=1)` adds to what is there; it raises a `ValueError` for a count below 1 or a negative price. `remove(name)` takes the product out completely, and raises a `KeyError` if it is not there. The property `total` is the sum, with 10% off from 100 up, rounded to 2 decimals. `len(cart)` is the number of pieces.
+  # Your code
+
+  def error(f, *args):
+      try:
+          f(*args)
+      except Exception as e:
+          return type(e).__name__
+  ---
+  class Cart:
+      def __init__(self):
+          self._lines = {}
+
+      def add(self, name, price, count=1):
+          if count < 1 or price < 0:
+              raise ValueError("Count or price makes no sense")
+          old = self._lines.get(name, (price, 0))
+          self._lines[name] = (price, old[1] + count)
+
+      def remove(self, name):
+          del self._lines[name]
+
+      @property
+      def total(self):
+          s = sum(p * n for p, n in self._lines.values())
+          return round(s * 0.9 if s >= 100 else s, 2)
+
+      def __len__(self):
+          return sum(n for p, n in self._lines.values())
+
+  def error(f, *args):
+      try:
+          f(*args)
+      except Exception as e:
+          return type(e).__name__
+  ---
+  (lambda c: (c.add("cup", 5, 2), c.add("cup", 5), len(c), c.total)[2:])(Cart()) == (3, 15) :: The same product is added up
+  (lambda c: (c.add("sofa", 100), c.total)[1])(Cart()) == 90 :: 10% off from exactly 100
+  (lambda c: (c.add("a", 99.99), c.total)[1])(Cart()) == 99.99 :: No discount just below
+  error(Cart().add, "x", 5, 0) == "ValueError" and error(Cart().add, "x", -1) == "ValueError" :: Refuses nonsense
+  error(Cart().remove, "x") == "KeyError" :: Reports a product that is not there
+  (Cart().total, len(Cart())) == (0, 0) :: An empty cart works
+match: Which test checks which rule?
+  a total of exactly 100 = the edge of the discount
+  adding the same thing twice = pieces are added up
+  a count of 0 = nonsense is refused
+  two carts at once = they do not share a list
+order: Design a class.
+  Say in one sentence what it stands for
+  Write how you would like to use it
+  Decide which data it needs
+  Write the methods and their rules
+  Test the edges
+sort: Whose job is it?
+  Cart: Adding up the total ; Refusing a count of 0
+  Someone else: Printing the receipt ; Charging the credit card ; Saving to a file
+spot: Mark the weak points in this cart.
+  self._lines = {}
+  * self.total = 0, and every method must remember to update it :: Work it out as a property, then it is always right.
+  * def add(self, name, price, count=1, print_receipt=False): :: Adding and printing are two jobs.
+  raise ValueError("The count must be at least 1")
+eval:
+  round(100 * 0.9, 2) | 100.0 | 9.0 | 90
+  {"cup": (5, 3)}["cup"][1] | 5 | 'cup' | (5, 3)
+? Why does the cart not print anything itself? | It can then be used in a shop, a test or a website alike | Classes are not allowed to use `print` | Classes are not allowed to use `print` or to read from the keyboard | The user must never see the total | Keep the work and the display apart.
+? The same product is added with another price. What does the solution above do? | It takes the new price for all pieces | It keeps the old price for all pieces | It stores two separate lines | It raises an error | Whether that is right is a question for the shop. Ask, then write a test.
+
+= Data classes | Save yourself the repetitive parts.
+For classes that mainly hold data, `@dataclass` writes `__init__`, `__repr__` and `__eq__` for you.
+```
+from dataclasses import dataclass, field
+
+@dataclass
+class Book:
+    title: str
+    pages: int
+    tags: list = field(default_factory=list)
+
+Book("Emma", 474)     # Book(title='Emma', pages=474, tags=[])
+```
+The part after the colon is a **type hint**. It informs readers and tools. Python does not enforce it.
+py: Write a data class `Product` with `name`, `price` and `stock` (0 if not given), and a method `available()` that says whether the stock is above 0.
+  from dataclasses import dataclass
+  # Your code
+  ---
+  from dataclasses import dataclass
+
+  @dataclass
+  class Product:
+      name: str
+      price: float
+      stock: int = 0
+
+      def available(self):
+          return self.stock > 0
+  ---
+  Product("pen", 2) == Product("pen", 2, 0) :: Two equal products are equal
+  repr(Product("pen", 2)) == "Product(name='pen', price=2, stock=0)" :: Has a readable text
+  Product("pen", 2, 5).available() is True :: Knows whether it is available
+match: What does each option do?
+  frozen=True = the object cannot be changed after it was made
+  order=True = objects can be compared with < and sorted
+  field(default_factory=list) = every object gets its own new list
+  slots=True = saves memory and refuses unknown attributes
+py: Write a frozen data class `Temperature` with `degrees`, and a method `warmer(n)` that returns a **new** object with `n` more degrees. Use `dataclasses.replace`.
+  from dataclasses import dataclass, replace
+  # Your code
+
+  def can_change(t):
+      try:
+          t.degrees = 99
+      except Exception:
+          return False
+      return True
+  ---
+  from dataclasses import dataclass, replace
+
+  @dataclass(frozen=True)
+  class Temperature:
+      degrees: float
+
+      def warmer(self, n):
+          return replace(self, degrees=self.degrees + n)
+
+  def can_change(t):
+      try:
+          t.degrees = 99
+      except Exception:
+          return False
+      return True
+  ---
+  Temperature(20).warmer(5) == Temperature(25) :: Returns a warmer one
+  (lambda t: (t.warmer(5), t.degrees)[1])(Temperature(20)) == 20 :: The old object stays the same
+  can_change(Temperature(20)) is False :: It cannot be changed
+out: Does Python check the hint?
+  from dataclasses import dataclass
+
+  @dataclass
+  class Age:
+      years: int
+
+  print(Age("ten"))
+  ---
+  Age(years=10)
+  error
+  Age(years=None)
+  why: Hints are not enforced. A type checker would warn you before the program runs.
+sort: Data class or ordinary class?
+  Data class: A row of a table ; Settings with five fields
+  Ordinary class: An account that protects its balance ; A connection to a server
+? Why is `tags: list = []` refused in a data class? | All objects would share the same list | Lists cannot be used as type hints | An empty list has no type | The list would be sorted by title | Python stops you here from the trap you met before.
+? What is the benefit of objects that cannot change? | Nobody can alter them by surprise, and they can be dictionary keys | They are stored on disk by themselves | They are saved to the disk by themselves when the program comes to its end | They are always equal to each other | A change means a new object.
+
+= Check data as it comes in | Validate and convert data classes.
+`__post_init__` runs right after the new object has been filled. It is the place for checks and small repairs. `asdict` turns an object into a dictionary, for example for JSON.
+```
+@dataclass
+class Guest:
+    name: str
+    age: int
+
+    def __post_init__(self):
+        self.name = self.name.strip()
+        if self.age < 0:
+            raise ValueError("age must not be negative")
+```
+py: Write a data class `Event` with `title`, `day` and `seats` (20 if not given). Afterwards `title` has no spaces at the ends, and `day`, if it is given as text such as `2027-05-01`, has become a `date`. Raise a `ValueError` for an empty title or fewer than 1 seat.
+  from dataclasses import dataclass
+  from datetime import date
+  # Your code
+
+  def refused(*args):
+      try:
+          Event(*args)
+      except ValueError:
+          return True
+      return False
+  ---
+  from dataclasses import dataclass
+  from datetime import date
+
+  @dataclass
+  class Event:
+      title: str
+      day: date
+      seats: int = 20
+
+      def __post_init__(self):
+          self.title = self.title.strip()
+          if isinstance(self.day, str):
+              self.day = date.fromisoformat(self.day)
+          if not self.title or self.seats < 1:
+              raise ValueError("An event needs a title and at least one seat")
+
+  def refused(*args):
+      try:
+          Event(*args)
+      except ValueError:
+          return True
+      return False
+  ---
+  Event(" Party ", "2027-05-01") == Event("Party", date(2027, 5, 1), 20) :: Cleans the title and converts the day
+  refused(" ", "2027-05-01") and refused("Party", "2027-05-01", 0) :: Refuses an empty title and 0 seats
+  refused("Party", "2027-13-01") :: Refuses a day that does not exist
+py: Write `save(events)` that returns JSON text for a list of `Task` objects, and `load(text)` that makes the objects again. Use `asdict` and `Task(**row)`.
+  import json
+  from dataclasses import dataclass, asdict
+
+  @dataclass
+  class Task:
+      name: str
+      done: bool = False
+  # Your code
+  ---
+  import json
+  from dataclasses import dataclass, asdict
+
+  @dataclass
+  class Task:
+      name: str
+      done: bool = False
+
+  def save(events):
+      return json.dumps([asdict(e) for e in events])
+
+  def load(text):
+      return [Task(**row) for row in json.loads(text)]
+  ---
+  load(save([Task("a"), Task("b", True)])) == [Task("a"), Task("b", True)] :: There and back gives equal objects
+  json.loads(save([Task("a")])) == [{"name": "a", "done": False}] :: The JSON holds plain data
+match: What is each one for?
+  __post_init__ = checks and repairs after filling
+  asdict(x) = an object as a dictionary
+  Task(**row) = an object from a dictionary
+  field(repr=False) = keep a field out of the printed text
+sort: Where should the check happen?
+  When the object is created: A price is negative ; The end lies before the start
+  Elsewhere: The room is already taken by another event ; The user may not see this event
+out: What happens with a field nobody knows?
+  from dataclasses import dataclass
+
+  @dataclass
+  class T:
+      name: str
+
+  print(T(**{"name": "a", "color": "red"}))
+  ---
+  T(name='a')
+  T(name='a', color='red')
+  a
+  why: Unknown fields cause a TypeError. That shows you early that the data has changed.
+? Why check data when the object is created? | Every other part can then rely on it | It is the only place where errors can be raised | It makes the objects smaller in memory | Later checks are ignored by Python | An impossible object never comes into being.
+? A date cannot be written to JSON directly. What is the usual way? | Store it as text such as 2027-05-01 | Leave the date out of the file | Store the number of the weekday | Write the date with quotes around each digit | `day.isoformat()` on the way out, `date.fromisoformat` on the way in.
+
+= Fixed choices: Enum | Name the possible values.
+Is the status `"open"`, `"Open"` or `"opened"`? An **Enum** lists the allowed values once.
+```
+from enum import Enum
+
+class Status(Enum):
+    OPEN = "open"
+    PAID = "paid"
+    SENT = "sent"
+
+Status("paid")        # Status.PAID, from text
+Status.PAID.value     # 'paid'
+```
+eval: After the class `Status` above, imagine these. Here with `http.HTTPStatus`, a real Enum.
+  http.HTTPStatus(404).name | '404' | 404 | 'Not Found'
+  http.HTTPStatus.OK.value | 'OK' | '200' | True
+  http.HTTPStatus(200) is http.HTTPStatus.OK | False | 200 | None
+py: Write the Enum `Status` with `OPEN`, `PAID` and `SENT` (values in lower case) and a function `advance(status)` that returns the next one: OPEN, PAID, SENT. For `SENT`, raise a `ValueError`.
+  from enum import Enum
+  # Your code
+
+  def fails(s):
+      try:
+          advance(s)
+      except ValueError:
+          return True
+  ---
+  from enum import Enum
+
+  class Status(Enum):
+      OPEN = "open"
+      PAID = "paid"
+      SENT = "sent"
+
+  def advance(status):
+      steps = list(Status)
+      i = steps.index(status)
+      if i == len(steps) - 1:
+          raise ValueError(f"Nothing comes after {status.value}")
+      return steps[i + 1]
+
+  def fails(s):
+      try:
+          advance(s)
+      except ValueError:
+          return True
+  ---
+  advance(Status.OPEN) is Status.PAID and advance(Status("paid")) is Status.SENT :: Goes to the next step
+  fails(Status.SENT) is True :: Nothing comes after SENT
+sort: Would you use an Enum?
+  Yes: Suits of cards ; States of an order ; Directions: north, east, south, west
+  No: Names of customers ; Prices
+`match` compares a value with several patterns:
+out: What does this print?
+  def answer(command):
+      match command.split():
+          case ["go", place]:
+              return f"to {place}"
+          case ["stop"]:
+              return "halt"
+          case _:
+              return "what?"
+
+  print(answer("go home"), answer("stop now"))
+  ---
+  to home halt
+  go what?
+  what? halt
+  why: “stop now” has two words, so it fits neither pattern, only the underscore.
+py: Write `area(shape)` with `match` for tuples: `("circle", r)` gives 3 * r * r, `("rect", w, h)` gives w * h, anything else `None`.
+  # Your code
+  ---
+  def area(shape):
+      match shape:
+          case ("circle", r):
+              return 3 * r * r
+          case ("rect", w, h):
+              return w * h
+          case _:
+              return None
+  ---
+  area(("circle", 2)) == 12 and area(("rect", 2, 5)) == 10 :: Works out both shapes
+  area(("line", 3)) is None :: Returns `None` for others
+match: What does the pattern match?
+  case ["go", place] = a list of two, the first is go
+  case {"type": "text"} = a dictionary with at least this pair
+  case int() = any whole number
+  case _ = everything else
+? What happens with `Status("opend")`? | A ValueError at once, at the place of the mistake | A new status is created silently | The most similar status is chosen | The value `None` is returned | With plain texts, the typing error would travel on.
+? What is `case _:` for? | It catches everything that no other case has caught | It repeats the case before it | It repeats the case before it if that one has raised an error | It matches only an underscore | Leave it out, and unknown values are silently ignored.
+
+= Equality, copies and hashing | Understand how objects behave in collections.
+`==` asks “same content?”, `is` asks “same object?”. A `copy` makes a new outer object. A `deepcopy` copies everything inside as well.
+out: What does this print?
+  import copy
+  a = {"tags": ["x"]}
+  b = copy.copy(a)
+  b["tags"].append("y")
+  print(a["tags"])
+  ---
+  ['x']
+  ['y']
+  []
+  why: The outer dictionary was copied, but both point to the same inner list.
+py: Write `with_tag(record, tag)` that returns a new record with the tag added to its list `tags`, and leaves the old record completely unchanged.
+  # Your code
+  ---
+  def with_tag(record, tag):
+      return {**record, "tags": record["tags"] + [tag]}
+  ---
+  with_tag({"n": 1, "tags": ["x"]}, "y") == {"n": 1, "tags": ["x", "y"]} :: The new record has both tags
+  (lambda r: (with_tag(r, "y"), r)[1])({"n": 1, "tags": ["x"]}) == {"n": 1, "tags": ["x"]} :: The old one is unchanged
+Dictionary keys and set members need a `__hash__`, a number worked out from the content. Rule: equal objects must have the same hash. A frozen data class does this for you.
+py: Write a frozen data class `Seat` with `row` and `number`. Then write `free(all_seats, taken)` that returns the set of seats that are not taken.
+  from dataclasses import dataclass
+  # Your code
+  ---
+  from dataclasses import dataclass
+
+  @dataclass(frozen=True)
+  class Seat:
+      row: str
+      number: int
+
+  def free(all_seats, taken):
+      return set(all_seats) - set(taken)
+  ---
+  free([Seat("A", 1), Seat("A", 2)], [Seat("A", 1)]) == {Seat("A", 2)} :: Finds the free seat
+  len({Seat("A", 1), Seat("A", 1)}) == 1 :: Two equal seats count once
+eval:
+  [1, 2] == [1, 2] | False | None | [1, 2]
+  [1, 2] is [1, 2] | True | None | [True, True]
+  hash("a") == hash("a") | False | 'a' | None
+sort: Can it be a dictionary key?
+  Yes: "text" ; (1, 2) ; 3.5
+  No: [1, 2] ; {"a": 1} ; {1, 2}
+match: Pick the right tool.
+  x is None = the correct test for None
+  a == b = the same content
+  list(a) = a new outer list, the same items inside
+  copy.deepcopy(a) = nothing is shared any more
+? Why `x is None` rather than `x == None`? | A class could define `==` in a strange way, `is` cannot be tricked | `is` also finds empty lists, empty texts and zeros, which `==` does not find | `is` also finds empty lists and zeros | It is a matter of taste without any difference | There is exactly one None in Python.
+? Why may a list not be a key? | It could change, and then nobody would find it again | Lists are too long for a dictionary | Keys must consist of letters | Lists have no fixed length, and a dictionary needs keys of equal length | The hash would no longer fit the content.
+
+= Project: a deck of cards | Combine Enum, data class and special methods.
+py: Write the frozen data class `Card` with `rank` (2 to 14) and `suit` (text). Its text (`str`) is `10 of hearts`, and for 11 to 14 `Jack`, `Queen`, `King`, `Ace`. Write a class `Deck` with all 52 cards, `len(deck)`, `shuffle(seed)` using `random.Random(seed)`, and `deal(n)` that takes `n` cards from the top and returns them as a list. If too few are left, raise a `ValueError`.
+  import random
+  from dataclasses import dataclass
+  SUITS = ["clubs", "diamonds", "hearts", "spades"]
+  # Your code
+
+  def too_many(deck, n):
+      try:
+          deck.deal(n)
+      except ValueError:
+          return True
+  ---
+  import random
+  from dataclasses import dataclass
+  SUITS = ["clubs", "diamonds", "hearts", "spades"]
+
+  @dataclass(frozen=True)
+  class Card:
+      rank: int
+      suit: str
+
+      def __str__(self):
+          name = {11: "Jack", 12: "Queen", 13: "King", 14: "Ace"}.get(self.rank, self.rank)
+          return f"{name} of {self.suit}"
+
+  class Deck:
+      def __init__(self):
+          self._cards = [Card(r, s) for s in SUITS for r in range(2, 15)]
+
+      def __len__(self):
+          return len(self._cards)
+
+      def shuffle(self, seed=None):
+          random.Random(seed).shuffle(self._cards)
+
+      def deal(self, n):
+          if n > len(self):
+              raise ValueError(f"Only {len(self)} cards left")
+          hand, self._cards = self._cards[:n], self._cards[n:]
+          return hand
+
+  def too_many(deck, n):
+      try:
+          deck.deal(n)
+      except ValueError:
+          return True
+  ---
+  str(Card(14, "spades")) == "Ace of spades" and str(Card(10, "hearts")) == "10 of hearts" :: Cards have readable names
+  len(Deck()) == 52 and len(set(Deck().deal(52))) == 52 :: 52 different cards
+  (lambda d: (d.shuffle(1), d.deal(5), len(d))[2])(Deck()) == 47 :: Dealt cards are gone from the deck
+  (lambda d: (d.deal(50), too_many(d, 3), len(d))[1:])(Deck()) == (True, 2) :: Refuses to deal too many
+py: Write `is_pair(hand)` and `is_flush(hand)`. A hand is a list of objects with `rank` and `suit`. A pair: at least two cards with the same rank. A flush: all the same suit.
+  # Your code
+
+  class C:
+      def __init__(self, rank, suit):
+          self.rank, self.suit = rank, suit
+  ---
+  def is_pair(hand):
+      return len({c.rank for c in hand}) < len(hand)
+
+  def is_flush(hand):
+      return len({c.suit for c in hand}) == 1
+
+  class C:
+      def __init__(self, rank, suit):
+          self.rank, self.suit = rank, suit
+  ---
+  is_pair([C(5, "a"), C(5, "b"), C(9, "a")]) is True and is_pair([C(1, "a"), C(2, "a")]) is False :: Finds a pair
+  is_flush([C(1, "a"), C(2, "a")]) is True and is_flush([C(1, "a"), C(2, "b")]) is False :: Finds a flush
+match: Which feature is used for what?
+  frozen data class = a card never changes
+  __len__ = len(deck) works as with a list
+  _cards = others should use deal instead
+  a seed = a test can repeat the same shuffle
+sort: Where does the function belong?
+  In Card: The name of the card
+  In Deck: Shuffle ; Deal
+  Outside: Decide who wins the round
+order: Build a small game.
+  Write the cards
+  Write the deck and test it
+  Write the rules for a hand
+  Write one round
+  Add the display last
+eval:
+  len([(r, s) for s in "abcd" for r in range(2, 15)]) | 56 | 48 | 13
+  {11: "Jack"}.get(7, 7) | 'Jack' | None | '7'
+? Why does `Deck` use `random.Random(seed)` rather than `random.shuffle`? | A given seed makes a shuffle repeatable for tests | It mixes the cards more thoroughly | Only this version can handle 52 cards | It mixes the cards more thoroughly than the usual shuffle does | Without a seed, it is as random as usual.
+? The game later needs jokers. What does good design give you? | You change one class, and the rest goes on working | The tests for the old cards can be deleted without looking at them | The whole game must be written again | You must add jokers to every test by hand | That is the reward for clear borders.
+
+= Has a, or is a | Build objects from other objects.
+**Composition**: an object *has* other objects. An order has a customer and lines. This is the normal way to build larger things.
+```
+class Order:
+    def __init__(self, customer):
+        self.customer = customer
+        self.lines = []
+```
+sort: “Has a” or “is a”?
+  has a: Car and engine ; Order and customer ; Library and books
+  is a: Dog and animal ; Savings account and account ; Square and shape
+py: Write `Song(title, seconds)` and `Album(title)`. An album has `add(song)`, the property `length` (sum of the seconds) and `longest()`, which returns the title of the longest song, or `None` if it is empty.
+  # Your code
+  ---
+  class Song:
+      def __init__(self, title, seconds):
+          self.title, self.seconds = title, seconds
+
+  class Album:
+      def __init__(self, title):
+          self.title, self.songs = title, []
+
+      def add(self, song):
+          self.songs.append(song)
+
+      @property
+      def length(self):
+          return sum(s.seconds for s in self.songs)
+
+      def longest(self):
+          if not self.songs:
+              return None
+          return max(self.songs, key=lambda s: s.seconds).title
+  ---
+  (lambda a: (a.add(Song("x", 100)), a.add(Song("y", 200)), a.length, a.longest())[2:])(Album("t")) == (300, "y") :: Adds up and finds the longest
+  Album("t").longest() is None and Album("t").length == 0 :: An empty album works
+out: Who does the work?
+  class Engine:
+      def start(self):
+          return "brumm"
+
+  class Car:
+      def __init__(self):
+          self.engine = Engine()
+      def start(self):
+          return self.engine.start().upper()
+
+  print(Car().start())
+  ---
+  brumm
+  Engine
+  start
+  why: The car passes the call on to its engine and changes the result.
+match: Which design fits?
+  a report that can be sent by mail or printed = it gets an object that knows how to send
+  a robot with exchangeable arms = the arm is an attribute
+  a player with a list of cards = the player has cards
+  a circle and a square with an area = both are shapes
+order: Find classes in a description: “A member borrows books. Each loan has a due date.”
+  Mark the nouns
+  Drop those that are only data, such as the date
+  Decide what each class must know and do
+  Connect them: a loan has a member and a book
+? A class `Car` receives its engine as an argument instead of creating it. What is the gain? | A test can hand it a simple stand-in | The car then has more power | The engine is created only once for all cars | Python requires it for every attribute | It also makes electric engines possible without changing Car.
+? Why prefer “has a” in case of doubt? | Parts can be exchanged, and changes stay local | Objects that contain others take up less memory than single ones | Python runs it many times faster | It avoids the use of methods | Deep family trees of classes are hard to change.
+
+= Inheritance | Extend an existing class.
+A class can build on another. It inherits everything and changes only what is different. `super()` calls the version of the parent.
+```
+class Animal:
+    def __init__(self, name):
+        self.name = name
+    def speak(self):
+        return "..."
+
+class Dog(Animal):
+    def speak(self):
+        return f"{self.name}: woof"
+```
+out: What does this print?
+  class A:
+      def hi(self):
+          return "A"
+      def twice(self):
+          return self.hi() * 2
+
+  class B(A):
+      def hi(self):
+          return "B"
+
+  print(B().twice())
+  ---
+  AA
+  AB
+  B
+  why: twice comes from A, but self is a B, so its own hi is used.
+py: `Account` is given. Write `SavingsAccount(owner, rate)` that builds on it, uses `super().__init__`, and has a method `add_interest()` that deposits balance times rate.
+  class Account:
+      def __init__(self, owner):
+          self.owner, self.balance = owner, 0
+      def deposit(self, amount):
+          self.balance += amount
+  # Your code
+  ---
+  class Account:
+      def __init__(self, owner):
+          self.owner, self.balance = owner, 0
+      def deposit(self, amount):
+          self.balance += amount
+
+  class SavingsAccount(Account):
+      def __init__(self, owner, rate):
+          super().__init__(owner)
+          self.rate = rate
+
+      def add_interest(self):
+          self.deposit(self.balance * self.rate)
+  ---
+  (lambda a: (a.deposit(200), a.add_interest(), a.balance, a.owner)[2:])(SavingsAccount("Ana", 0.05)) == (210, "Ana") :: Adds the interest
+  isinstance(SavingsAccount("Ana", 0.05), Account) :: A savings account is an account
+eval:
+  isinstance(True, int) | False | 1 | 'int'
+  issubclass(KeyError, Exception) | False | KeyError | None
+  isinstance([], (list, tuple)) | False | [] | None
+py: Your own errors are classes too. Write `ShopError(Exception)` and `OutOfStock(ShopError)`. Write `buy(stock, name)` that lowers the count, and raises `OutOfStock` with the text `lamp is sold out` (with the name) if none is left or the product is unknown.
+  # Your code
+
+  def attempt(stock, name):
+      try:
+          buy(stock, name)
+          return stock
+      except ShopError as e:
+          return str(e)
+  ---
+  class ShopError(Exception):
+      pass
+
+  class OutOfStock(ShopError):
+      pass
+
+  def buy(stock, name):
+      if stock.get(name, 0) < 1:
+          raise OutOfStock(f"{name} is sold out")
+      stock[name] -= 1
+
+  def attempt(stock, name):
+      try:
+          buy(stock, name)
+          return stock
+      except ShopError as e:
+          return str(e)
+  ---
+  attempt({"lamp": 2}, "lamp") == {"lamp": 1} :: Lowers the count
+  attempt({"lamp": 0}, "lamp") == "lamp is sold out" :: Reports a product that is sold out
+  issubclass(OutOfStock, ShopError) :: The error belongs to the shop errors
+match: What do the words mean?
+  parent class = the class that others build on
+  subclass = the class that builds on it
+  override = write a method again in the subclass
+  super() = the way to the parent’s version
+sort: Does the rule “wherever the parent works, the subclass must work too” hold?
+  Holds: A savings account can do everything an account can
+  Broken: A penguin class that raises an error in fly() of Bird ; A read-only list that refuses append()
+? You forget `super().__init__(owner)` in the subclass. What is the result? | The attributes of the parent are missing | Python calls it for you at the end | The parent class is changed for good | Both classes share the same owner | Then `self.balance` causes an AttributeError.
+? Why catch `ShopError` instead of `Exception` in the shop program? | Mistakes in the code, such as a wrong name, are not hidden | `Exception` does not catch errors that belong to a class written by yourself | `Exception` does not catch errors in subclasses | A shop has no other errors | Your own family of errors lets others react precisely.
+
+= One question, many answers | Use objects through what they can do.
+A function that calls `shape.area()` need not know which shape it has. Anything with an `area` method will do. Python calls this **duck typing**: if it walks like a duck and quacks like a duck, treat it as a duck.
+py: Write `Circle(r)` and `Square(side)`, each with a method `area()` (use `math.pi`), and `total_area(shapes)`. No `if` about the kind of shape.
+  import math
+  # Your code
+
+  class Triangle:
+      def area(self):
+          return 10
+  ---
+  import math
+
+  class Circle:
+      def __init__(self, r):
+          self.r = r
+      def area(self):
+          return math.pi * self.r ** 2
+
+  class Square:
+      def __init__(self, side):
+          self.side = side
+      def area(self):
+          return self.side ** 2
+
+  def total_area(shapes):
+      return sum(s.area() for s in shapes)
+
+  class Triangle:
+      def area(self):
+          return 10
+  ---
+  round(total_area([Circle(1), Square(2)]), 2) == 7.14 :: Adds up different shapes
+  total_area([Triangle(), Square(1)]) == 11 :: Works with a shape it has never met
+  "isinstance" not in src and "type(" not in src :: Does not ask for the kind
+An **abstract base class** writes down what every kind must be able to do:
+```
+from abc import ABC, abstractmethod
+
+class Sender(ABC):
+    @abstractmethod
+    def send(self, to, text): ...
+```
+py: Write `Sender` as above, and `ListSender`, which appends `(to, text)` to its list `sent`. Then write `remind(people, sender)` that sends `Hello NAME` to everyone.
+  from abc import ABC, abstractmethod
+  # Your code
+
+  def can_create(cls):
+      try:
+          cls()
+          return True
+      except TypeError:
+          return False
+  ---
+  from abc import ABC, abstractmethod
+
+  class Sender(ABC):
+      @abstractmethod
+      def send(self, to, text): ...
+
+  class ListSender(Sender):
+      def __init__(self):
+          self.sent = []
+      def send(self, to, text):
+          self.sent.append((to, text))
+
+  def remind(people, sender):
+      for p in people:
+          sender.send(p, f"Hello {p}")
+
+  def can_create(cls):
+      try:
+          cls()
+          return True
+      except TypeError:
+          return False
+  ---
+  (lambda s: (remind(["Ana", "Bo"], s), s.sent)[1])(ListSender()) == [("Ana", "Hello Ana"), ("Bo", "Hello Bo")] :: Sends to everyone
+  can_create(Sender) is False :: The plan itself cannot be used
+match: Which one do you hand over, and where?
+  a sender that writes mails = in daily use
+  a sender that fills a list = in tests
+  a sender that only prints = while trying things out
+  a sender that asks first = for risky messages
+sort: Which code will be harder to extend?
+  Harder: if kind == "circle": ... elif kind == "square": ... in ten places
+  Easier: Every shape has its own area() ; A dictionary from kind to function
+out: What works with len?
+  class Bus:
+      def __len__(self):
+          return 40
+
+  print([len(x) for x in ("abc", [1, 2], Bus())])
+  ---
+  [3, 2]
+  error
+  [3, 2, 0]
+  why: len works with anything that has __len__.
+? What does an abstract class give you beyond duck typing? | A clear list of required methods, checked when an object is created | Faster programs, since the methods are known | Protection from every kind of mistake that a programmer can make in a method | The ability to use two classes at once | Forget `send`, and Python tells you at once.
+? A new kind of shape is needed. What must change in `total_area`? | Nothing | A new `elif` for the new shape | The name of the function | The order of the shapes in the list | That is the point of the design.
+
+= Work with files as objects | Use and write context managers.
+`with` guarantees that something is cleaned up: a file closed, a connection ended. You can write your own, with a class or, more simply, with `contextmanager`.
+```
+from contextlib import contextmanager
+
+@contextmanager
+def timer(name):
+    start = time.perf_counter()
+    yield                                 # here the block runs
+    print(name, time.perf_counter() - start)
+```
+order: What happens in `with open("a.txt") as f:`?
+  The file is opened
+  f stands for the open file
+  The block runs
+  The file is closed, even after an error
+py: Write `changed(settings, **new)` with `contextmanager`: inside the block the dictionary has the new values, afterwards the old ones, also after an error. Use `try` and `finally`.
+  from contextlib import contextmanager
+  # Your code
+
+  def test(fail):
+      s, seen = {"color": "red"}, []
+      try:
+          with changed(s, color="blue", size=5):
+              seen.append(dict(s))
+              if fail:
+                  raise ValueError
+      except ValueError:
+          pass
+      return seen, s
+  ---
+  from contextlib import contextmanager
+
+  @contextmanager
+  def changed(settings, **new):
+      old = dict(settings)
+      settings.update(new)
+      try:
+          yield settings
+      finally:
+          settings.clear()
+          settings.update(old)
+
+  def test(fail):
+      s, seen = {"color": "red"}, []
+      try:
+          with changed(s, color="blue", size=5):
+              seen.append(dict(s))
+              if fail:
+                  raise ValueError
+      except ValueError:
+          pass
+      return seen, s
+  ---
+  test(False) == ([{"color": "blue", "size": 5}], {"color": "red"}) :: New inside, old afterwards
+  test(True)[1] == {"color": "red"} :: Restored after an error too
+py: As a class: write `Door` with a list `log`. `__enter__` appends `open` and returns the door, `__exit__` appends `closed`.
+  # Your code
+  ---
+  class Door:
+      def __init__(self):
+          self.log = []
+      def __enter__(self):
+          self.log.append("open")
+          return self
+      def __exit__(self, kind, error, trace):
+          self.log.append("closed")
+
+  d = Door()
+  with d as door:
+      door.log.append("walk")
+  ---
+  d.log == ["open", "walk", "closed"] :: Opens, lets you walk, closes
+match: What is cleaned up?
+  open(...) = the file is closed
+  tempfile.TemporaryDirectory() = the folder is deleted
+  lock = the lock is released
+  a database connection = the change is confirmed or undone
+sort: Is `with` worth it?
+  Yes: A file ; A lock that others wait for ; A setting that must be reset
+  No: Adding two numbers ; A list of names
+out: What does this print?
+  import os, tempfile
+  with tempfile.TemporaryDirectory() as folder:
+      inside = os.path.exists(folder)
+  print(inside, os.path.exists(folder))
+  ---
+  True True
+  False False
+  False True
+  why: The folder exists only inside the block.
+? What does `yield` do in a `contextmanager` function? | It hands over to the block and continues afterwards | It ends the function for good | It repeats the function until the block is finished | It returns a list of all the results | The part after it is the cleaning up.
+? Why `finally` around the cleaning up? | It must also happen when the block raises an error | It makes the block run a second time | Python does not allow `yield` without it | Python does not allow the word `yield` in a function without `finally` | Otherwise the error would skip it.
+
+= Project: shapes on a page | Design with composition and shared behavior.
+py: Write `Text(content)` with `render()` returning the content. `Box(child)` renders its child with a frame: a line of `-` as long as the content, the content, the same line again, joined by `\n`. `Column(*children)` renders all children, one below the other. A child can be **any** object with `render()`. A `Box` frames content with several lines too: the frame is as long as the longest line.
+  # Your code
+  ---
+  class Text:
+      def __init__(self, content):
+          self.content = content
+      def render(self):
+          return self.content
+
+  class Box:
+      def __init__(self, child):
+          self.child = child
+      def render(self):
+          inside = self.child.render()
+          line = "-" * max(len(x) for x in inside.split("\n"))
+          return f"{line}\n{inside}\n{line}"
+
+  class Column:
+      def __init__(self, *children):
+          self.children = children
+      def render(self):
+          return "\n".join(c.render() for c in self.children)
+
+  print(Box(Column(Text("Hello"), Box(Text("hi")))).render())
+  ---
+  Text("hi").render() == "hi" :: Text gives its content
+  Box(Text("abc")).render() == "---\nabc\n---" :: A box draws a frame
+  Column(Text("a"), Text("b")).render() == "a\nb" :: A column puts things below each other
+  Box(Column(Text("a"), Text("long"))).render() == "----\na\nlong\n----" :: The frame fits the longest line
+match: Which idea makes it work?
+  every part has render() = one question, many answers
+  a box holds a child = composition
+  a column inside a box inside a column = parts can be nested without end
+  no isinstance anywhere = new parts need no change elsewhere
+py: Add a new part without touching the old ones: `Upper(child)`, which renders its child in capital letters, and `Repeat(child, n)`, which renders it `n` times below each other.
+  class Text:
+      def __init__(self, content):
+          self.content = content
+      def render(self):
+          return self.content
+  # Your code
+  ---
+  class Text:
+      def __init__(self, content):
+          self.content = content
+      def render(self):
+          return self.content
+
+  class Upper:
+      def __init__(self, child):
+          self.child = child
+      def render(self):
+          return self.child.render().upper()
+
+  class Repeat:
+      def __init__(self, child, n):
+          self.child, self.n = child, n
+      def render(self):
+          return "\n".join([self.child.render()] * self.n)
+  ---
+  Upper(Text("hi")).render() == "HI" :: Renders in capitals
+  Repeat(Upper(Text("a")), 3).render() == "A\nA\nA" :: Parts can be combined
+sort: Which change is easy in this design?
+  Easy: A new part called Quote ; A box with stars for a frame
+  Hard: Every part suddenly needs to know its position on the page
+order: How is `Box(Column(Text("a"), Text("b")))` rendered?
+  Box asks its child
+  Column asks each of its children
+  The texts answer
+  Column joins the answers
+  Box draws the frame
+eval:
+  "-" * max(len(x) for x in "a\nlong".split("\n")) | '-' | '------' | 4
+  "\n".join(["A"] * 3) | 'AAA' | ['A', 'A', 'A'] | 'A\nA'
+? Where will you meet this design again? | In HTML, where elements contain other elements | In spreadsheets, where every cell is a number | In passwords, where every letter hides another one behind it | In passwords, where letters are hidden | Websites, windows and drawings are built like this.
+? A part must know how wide the page is. What is a good way? | Hand the width to `render(width)` | Let every part read a global variable | Create one class for every possible width | Let each part guess the width | What a method needs, it should be given.
+
+= Split a program into modules | Organize files and folders.
+When a file grows beyond a few hundred lines, split it by **subject**. A folder with modules is a **package**.
+```
+shop/
+    __init__.py
+    models.py       # Product, Order
+    storage.py      # load and save
+    report.py       # texts for people
+    __main__.py     # runs with: python -m shop
+tests/
+    test_models.py
+```
+match: Where does it belong?
+  class Order = models.py
+  read_orders(path) = storage.py
+  format_total(cents) = report.py
+  reading the arguments = __main__.py
+sort: Good reason to split?
+  Good: Two parts change for different reasons ; You want to test the rules without files
+  Poor: Every function should have its own file ; The file has more than 50 lines
+Arrows of import should point in **one** direction: `report` imports `models`, but `models` knows nothing about `report`. Two modules that import each other cause trouble.
+order: From the inside to the outside. Each may import only what stands above it.
+  models: the things and their rules
+  storage: loading and saving them
+  report: texts and tables
+  __main__: arguments, and joining the parts
+py: A module that is already there: `prices.py` has `PRICES` and `price_of(name)`. Import the function, and write `total(names)` that adds up the prices.
+  # Your code
+  ---
+  from prices import price_of
+
+  def total(names):
+      return sum(price_of(n) for n in names)
+  ---
+  total(["pen", "cup", "pen"]) == 9 :: Adds up the prices from the module
+  "import" in src and "PRICES =" not in src :: Uses the module
+  ---
+  open("prices.py", "w").write('PRICES = {"pen": 2, "cup": 5}\ndef price_of(name):\n    return PRICES[name]\n')
+out: What is `__name__` when a module is imported?
+  import json
+  print(json.__name__, __name__)
+  ---
+  __main__ json
+  json json
+  main json
+  why: An imported module has its own name. The file you start is called __main__.
+eval:
+  "shop.models".split(".")[-1] | 'shop' | '.models' | ['shop', 'models']
+  os.path.__name__ | 'os.path' | 'path' | None
+? What does `python -m shop` do? | Runs `__main__.py` in the package shop | Installs the package shop from the internet | Shows a list of all modules in the folder | Creates the package if it is missing | Imports then work as they do for other users of the package.
+? Two modules import each other. What is a good cure? | Move what both need into a third module | Put both of them into one very large file | Import everything twice | Rename one of the modules | Or ask whether one of them really needs the other.
+
+= Keep the parts loose | Hand over what a function needs.
+A function that opens its own database, reads the clock and sends mails cannot be tested. **Give** it these things instead. This is called **dependency injection**.
+spot: Mark what makes this function hard to test.
+  def remind_late(loans):
+  *     today = date.today() :: The result changes every day. Take today as a parameter.
+      late = [x for x in loans if x.due < today]
+  *     server = MailServer("mail.example") :: The test would send real mails. Take the sender as a parameter.
+      for x in late: server.send(x.mail, "Please return the book")
+py: Write it well: `remind_late(loans, today, send)`. `loans` is a list of dictionaries with `mail` and `due` (dates as text, year first). Call `send(mail, "Please return the book")` for each loan with a due date before `today`, and return how many were sent.
+  # Your code
+  ---
+  def remind_late(loans, today, send):
+      late = [x for x in loans if x["due"] < today]
+      for x in late:
+          send(x["mail"], "Please return the book")
+      return len(late)
+  ---
+  (lambda out: (remind_late([{"mail": "a", "due": "2027-01-01"}, {"mail": "b", "due": "2027-02-01"}], "2027-01-15", lambda m, t: out.append(m)), out))([]) == (1, ["a"]) :: Reminds only the late one
+  remind_late([{"mail": "a", "due": "2027-01-01"}], "2027-01-01", lambda m, t: 1 / 0) == 0 :: Due today is not late
+match: What do you hand over in a test?
+  the clock = a fixed date
+  the mail server = a function that fills a list
+  the random generator = one with a fixed seed
+  the file = a temporary one, or a list of lines
+sort: How tightly are the parts connected?
+  Loose: The report gets a list of orders ; The game gets a function that asks the player
+  Tight: The report opens orders.csv itself ; The class prints its results and nothing else
+eval:
+  "2027-01-01" < "2027-01-15" | False | None | '2027-01-01'
+  (lambda x, f: f(x))(3, str) | 3 | 'x' | str
+order: Make old code testable, in small steps.
+  Write a rough test for what it does now
+  Move the clock and the server into parameters
+  Give them defaults, so that old calls still work
+  Test the rules one by one
+? Why are defaults such as `send=real_send` useful? | Daily use stays short, and a test can still replace it | They make the function run without arguments of any kind | A default is always faster than an argument | Python needs a default for every function | Two needs, one function.
+? How do you notice that a class does too much? | Its tests need five stand-ins, and its name contains “and” | It has more than one method | It is used in several places | It is used in more than two different places of the same program | One reason to change for each class is a good rule.
+
+= Read a design | Recognize good and bad structure.
+match: Name the problem.
+  the same rule stands in five places = duplication
+  a class with 60 methods = it does too much
+  a function with nine parameters = some of them belong together in an object
+  changing one line breaks three other files = tight coupling
+play: The same program twice. Which one would you rather change, if the discount rule changes?
+  # version 1
+  def total1(items): 
+      s = sum(p for p in items)
+      return s * 0.9 if s >= 100 else s
+  def message1(items):
+      s = sum(p for p in items)
+      return "10% off!" if s >= 100 else "No discount"
+
+  # version 2
+  def discount(s): return 0.1 if s >= 100 else 0
+  def total2(items):
+      s = sum(items)
+      return s * (1 - discount(s))
+  def message2(items):
+      d = discount(sum(items))
+      return f"{d:.0%} off!" if d else "No discount"
+
+  print(total1([60, 50]), message1([60, 50]), "|", total2([60, 50]), message2([60, 50]))
+py: Refactor: change the structure, not the result. The shipping rule stands in both functions. Write `shipping(country, weight)` and use it in both.
+  def price_text(country, weight):
+      cost = 5 if country == "US" else 15
+      if weight > 10:
+          cost = cost + 10
+      return f"Shipping: ${cost}"
+
+  def total(country, weight, goods):
+      cost = 5 if country == "US" else 15
+      if weight > 10:
+          cost = cost + 10
+      return goods + cost
+  ---
+  def shipping(country, weight):
+      return (5 if country == "US" else 15) + (10 if weight > 10 else 0)
+
+  def price_text(country, weight):
+      return f"Shipping: ${shipping(country, weight)}"
+
+  def total(country, weight, goods):
+      return goods + shipping(country, weight)
+  ---
+  shipping("US", 5) == 5 and shipping("PE", 11) == 25 :: The rule has its own function
+  price_text("US", 11) == "Shipping: $15" and total("PE", 2, 100) == 115 :: Both functions work as before
+  src.count("weight > 10") == 1 :: The rule stands in one place only
+order: Refactor safely.
+  Have tests that pass
+  Make one small change to the structure
+  Run the tests
+  Save this state
+  Make the next small change
+sort: Worth an abstraction?
+  Yes: The third place needs the same rule ; Two kinds of senders exist, a third is planned
+  Not yet: It might be needed one day ; Two lines look similar by chance
+? What does “refactoring” mean? | Improving the structure while the behavior stays the same | Adding features and removing old ones together | Writing the program again in another language | Writing the program again in a newer version of the same language | Without tests you cannot know that it stayed the same.
+? Two pieces of code look the same but follow different rules. Should you join them? | No, they will change for different reasons | Yes, no line may ever appear twice | Yes, the shorter program is always better | No, because functions cost time | Wrong abstractions are harder to undo than duplication.
+
+= Plan before you code | Turn a wish into a design.
+“We need something for our library.” Ask, list, sketch, and begin with the smallest useful part.
+order: From wish to code.
+  Ask what people do today, and what annoys them
+  Write down three or four typical stories
+  Mark the things and the rules
+  Decide what the first version leaves out
+  Build and show it
+match: What does the story tell you? “As a member I want to extend a loan, unless somebody else is waiting.”
+  member = who uses it
+  extend a loan = an action, so a method
+  unless somebody is waiting = a rule, and a test
+  loan = a thing, so a class
+py: Write the rules first, without files or screens. `Library` has `add_book(title)`, `lend(title, member)`, `give_back(title)` and `reserve(title, member)`. Lending raises a `ValueError` if the book is unknown, is lent, or is reserved by someone else (only the **first** in the queue may borrow it, and then leaves the queue).
+  # Your code
+
+  def refused(f, *args):
+      try:
+          f(*args)
+      except ValueError:
+          return True
+      return False
+  ---
+  class Library:
+      def __init__(self):
+          self.lent, self.queue = {}, {}
+
+      def add_book(self, title):
+          self.lent[title], self.queue[title] = None, []
+
+      def lend(self, title, member):
+          if title not in self.lent:
+              raise ValueError("Unknown book")
+          if self.lent[title] is not None:
+              raise ValueError("Already lent")
+          waiting = self.queue[title]
+          if waiting and waiting[0] != member:
+              raise ValueError("Reserved for someone else")
+          if waiting:
+              waiting.pop(0)
+          self.lent[title] = member
+
+      def give_back(self, title):
+          self.lent[title] = None
+
+      def reserve(self, title, member):
+          self.queue[title].append(member)
+
+  def refused(f, *args):
+      try:
+          f(*args)
+      except ValueError:
+          return True
+      return False
+  ---
+  (lambda l: (l.add_book("Emma"), l.lend("Emma", "Ana"), refused(l.lend, "Emma", "Bo"))[2])(Library()) is True :: A lent book cannot be lent again
+  refused(Library().lend, "Gone", "Ana") is True :: An unknown book cannot be lent
+  (lambda l: (l.add_book("E"), l.lend("E", "Ana"), l.reserve("E", "Bo"), l.reserve("E", "Cem"), l.give_back("E"), refused(l.lend, "E", "Cem"), refused(l.lend, "E", "Bo"), l.give_back("E"), refused(l.lend, "E", "Cem")))(Library())[5::3] == (True, True) or (lambda l: (l.add_book("E"), l.lend("E", "Ana"), l.reserve("E", "Bo"), l.reserve("E", "Cem"), l.give_back("E"), refused(l.lend, "E", "Cem"), refused(l.lend, "E", "Bo"), l.give_back("E"), refused(l.lend, "E", "Cem")))(Library())[5:] == (True, False, None, False) :: Reservations are served in order
+sort: First version or later?
+  First version: Lend and give back ; See who has a book
+  Later: Suggestions for the next book ; Reminders in five languages
+eval:
+  (lambda q: (q.pop(0), q))(["Bo", "Cem"]) | ('Cem', ['Bo']) | ('Bo', ['Bo', 'Cem']) | ['Cem']
+  [None, "Ana"][0] is None | False | None | 'Ana'
+? Why write the rules before files and screens? | They can be tested at once and will outlive every screen | Files are more difficult to program than rules | Users never see the rules, so nobody will ask for changes to them later | Screens are not needed in most programs | The core stays, the surface changes.
+? The customer wants 30 features. What do you suggest? | The three that solve the main problem, then a look together | All 30, delivered at once after a year | None, until the list is complete | All thirty, delivered together at the end of a year of quiet work | After the first use, people want other things than they thought.
+
+= Project: a small bank | Build a complete program from parts.
+py: Write `Account(number, owner)` with `balance` and `history`, a list of `(kind, amount)`. Write `Bank` with `open(owner)`, which returns a new number (1, 2, 3, ...), `account(number)`, which raises a `KeyError` for unknown numbers, `deposit(number, amount)`, `transfer(a, b, amount)` and `total`, a property with all balances added up. A transfer must happen completely or not at all, and raises a `ValueError` for amounts of 0 or less, too little money, or the same account twice.
+  # Your code
+
+  def error(f, *args):
+      try:
+          f(*args)
+      except Exception as e:
+          return type(e).__name__
+
+  def two():
+      b = Bank()
+      b.open("Ana"), b.open("Bo"), b.deposit(1, 100)
+      return b
+  ---
+  class Account:
+      def __init__(self, number, owner):
+          self.number, self.owner = number, owner
+          self.balance, self.history = 0, []
+
+      def book(self, kind, amount):
+          self.balance += amount
+          self.history.append((kind, amount))
+
+  class Bank:
+      def __init__(self):
+          self._accounts = {}
+
+      def open(self, owner):
+          number = len(self._accounts) + 1
+          self._accounts[number] = Account(number, owner)
+          return number
+
+      def account(self, number):
+          return self._accounts[number]
+
+      def deposit(self, number, amount):
+          if amount <= 0:
+              raise ValueError("The amount must be above zero")
+          self.account(number).book("deposit", amount)
+
+      def transfer(self, a, b, amount):
+          sender, receiver = self.account(a), self.account(b)
+          if a == b or amount <= 0 or sender.balance < amount:
+              raise ValueError("This transfer is not possible")
+          sender.book("out", -amount)
+          receiver.book("in", amount)
+
+      @property
+      def total(self):
+          return sum(x.balance for x in self._accounts.values())
+
+  def error(f, *args):
+      try:
+          f(*args)
+      except Exception as e:
+          return type(e).__name__
+
+  def two():
+      b = Bank()
+      b.open("Ana"), b.open("Bo"), b.deposit(1, 100)
+      return b
+  ---
+  (lambda b: (b.transfer(1, 2, 30), b.account(1).balance, b.account(2).balance)[1:])(two()) == (70, 30) :: Moves the money
+  (lambda b: (error(b.transfer, 1, 9, 30), b.account(1).balance))(two()) == ("KeyError", 100) :: An unknown receiver changes nothing
+  (lambda b: (error(b.transfer, 1, 2, 101), error(b.transfer, 1, 1, 5), error(b.transfer, 1, 2, -5), b.total))(two()) == ("ValueError", "ValueError", "ValueError", 100) :: Refuses impossible transfers
+  (lambda b: (b.transfer(1, 2, 30), b.account(1).history)[1])(two()) == [("deposit", 100), ("out", -30)] :: Keeps a history
+match: Which promise is kept by which part?
+  no money appears or disappears = total stays the same in a transfer
+  all or nothing = both accounts are looked up before anything is booked
+  every change can be explained = the history
+  no account has the same number = the bank gives out the numbers
+order: Extend the bank without breaking it.
+  Write a test for the new rule
+  See it fail
+  Add the rule in one place
+  Run all tests
+  Tidy up the structure
+sort: Where does the new wish belong?
+  Account: A credit limit for each account
+  Bank: Interest for all accounts at the end of the year
+  Neither: A page that shows the balance in the browser
+? In `transfer`, both accounts are looked up first. Why? | If one is missing, nothing has been changed yet | Python can look up only two things in a row without a mistake | Python looks up only two things in a row | The receiver must agree to the transfer | First check everything, then change.
+? What is still missing for a real bank? | Safe storage, access rights, tests by others, and many laws | Nothing, since every test passes and no money appears or disappears by itself | Nothing, since all of the tests pass | A second class with the same methods | Know what a model leaves out.
