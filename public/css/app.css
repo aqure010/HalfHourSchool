@@ -93,3 +93,4 @@ code{font:.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
 .act .evals p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;line-height:1.5;margin:0;padding:8px 0;border-bottom:1px solid var(--line);max-width:none}.evals code{overflow-wrap:anywhere;white-space:pre-wrap}.evals select{max-width:46vw}.opt code,.miss code,.chip code{white-space:pre-wrap;background:none;padding:0}.miss code{background:var(--soft);display:inline-block;padding:2px 6px}.outs{margin-top:12px}
 @media(max-width:600px){.editor textarea{font-size:16px!important}.editor .nums{font-size:16px}}
 :not(pre)>code{overflow-wrap:anywhere}
+.pyout{white-space:pre-wrap;overflow-wrap:anywhere}

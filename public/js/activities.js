@@ -25,7 +25,7 @@ const code = (el, b) => { const t = bindEditor(el), d = drafts(b), box = $('.pyb
 export const bind = {
   eval(el, b, done) { bind.blank(el, { x: b.x.map(([c, a]) => ['', a]) }, done); },
   out(el, b, done) { $$('.chip', el).forEach(c => c.onclick = () => { const ok = +c.dataset.i === b.a; $$('.chip', el).forEach(x => x.setAttribute('aria-pressed', x === c)); say(el, ok, ok ? `<strong>Right.</strong>${b.why ? ` ${rich(b.why)}` : ''}` : 'Not that. Go through it line by line, as Python does.'); if (ok) done(); }); },
-  play(el, b, done) { const c = code(el, b), go = $('.run', el).onclick; $('.run', el).onclick = async () => { if (await go()) done(); }; },
+  play(el, b, done) { const c = code(el, b), go = $('.run', el).onclick; $('.run', el).onclick = async () => { const r = await go(); if (r && !r.err) done(); }; },
   py(el, b, done) {
     const { t, box } = code(el, b); $('.model', el).onclick = () => { box.hidden = false; box.innerHTML = `<p class="small">One way to do it. Close it and write your own.</p><pre class="code"><code>${esc(b.sol)}</code></pre>`; };
     $('.check', el).onclick = async () => { const r = await runInto(box, { src: t.value, tests: b.tests, setup: b.setup }, $('.check', el)); if (!r) return; const ok = r.tests.every(x => x.ok); box.innerHTML = `<p><strong>${ok ? 'It works.' : 'Not yet.'}</strong></p>${testsHtml(r.tests)}`; if (ok) done(); };
