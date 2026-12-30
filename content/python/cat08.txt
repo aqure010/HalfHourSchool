@@ -1,0 +1,1028 @@
+= Tables with pandas | Load a table and look at it.
+**pandas** is the standard library for tables in Python. A table is a `DataFrame`, a column is a `Series`. On this page it loads by itself; on your computer: `python -m pip install pandas`.
+play: Get to know a table. Try `df.tail(2)`, `df["price"].max()` and `df.describe()`.
+  import pandas as pd
+  df = pd.read_csv("flats.csv")
+  print(df.head())
+  print(df.shape)
+  print(df.dtypes)
+  ---
+  open("flats.csv", "w").write("city,rooms,area,price\nLima,2,60,420\nQuito,3,85,510\nLima,1,35,300\nCusco,4,110,480\nQuito,2,58,390\n")
+match: What does each line tell you?
+  df.head() = the first five rows
+  df.shape = the number of rows and columns
+  df.dtypes = the type of each column
+  df.describe() = count, mean, spread and quartiles of the numbers
+  df.columns = the names of the columns
+py: Read `flats.csv`. Store the number of rows in `n`, the average price in `average` and the names of the columns as a list in `names`.
+  import pandas as pd
+  # Your code
+  ---
+  import pandas as pd
+  df = pd.read_csv("flats.csv")
+  n = len(df)
+  average = df["price"].mean()
+  names = list(df.columns)
+  ---
+  n == 4 :: There are 4 rows
+  average == 400 :: The average price is 400
+  names == ["city", "rooms", "price"] :: The names are right
+  ---
+  open("flats.csv", "w").write("city,rooms,price\nLima,2,420\nQuito,3,500\nLima,1,300\nCusco,4,380\n")
+sort: What do you look at first in a new table?
+  First: How many rows are there? ; What does one row stand for? ; Which values are missing?
+  Later: Which color suits the chart?
+eval:
+  pd.DataFrame({"a": [1, 2], "b": [3, 4]}).shape | (4,) | 4 | (2, 1)
+  int(pd.Series([3, 9, 6]).max()) | 3 | 18 | 6
+  pd.Series([1, 2, 3]).mul(2).tolist() | [1, 2, 3, 1, 2, 3] | [3, 4, 5] | 12
+? What does one column of a DataFrame give you? | A Series, values with an index | A list of texts, whatever is in the column | A new DataFrame with one row for each value | The name of the column and its position | `df["price"]` is a Series, `df[["price"]]` a table with one column.
+? `df.dtypes` shows `str` for the column price. What does it mean? | At least one value could not be read as a number | The prices are too large for a number column | pandas reads every column from a CSV file as text | The column has no name in the first line | Perhaps “n/a” or “$420” stands in one row.
+
+= Choose rows and columns | Filter with conditions.
+```
+df["price"]                              # one column
+df[["city", "price"]]                    # several
+df[df["price"] < 400]                    # rows that fit
+df[(df["rooms"] >= 2) & (df["city"] == "Lima")]
+df.loc[df["price"] > 500, "city"]        # rows and a column together
+```
+Use `&` for and, `|` for or, `~` for not, and put **brackets** around each condition.
+py: Write `cheap(df, city, limit)` that returns the rows of this city with a price below the limit, cheapest first (`sort_values("price")`).
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"city": ["Lima", "Quito", "Lima", "Lima"], "price": [420, 300, 310, 900]})
+  ---
+  import pandas as pd
+
+  def cheap(df, city, limit):
+      return df[(df["city"] == city) & (df["price"] < limit)].sort_values("price")
+
+  df = pd.DataFrame({"city": ["Lima", "Quito", "Lima", "Lima"], "price": [420, 300, 310, 900]})
+  ---
+  cheap(df, "Lima", 500)["price"].tolist() == [310, 420] :: Finds and sorts the right rows
+  len(cheap(df, "Cusco", 500)) == 0 :: Finds nothing for another city
+match: What do you get?
+  df["price"] < 400 = a column of True and False
+  df[df["price"] < 400] = the rows for which it is True
+  (df["price"] < 400).sum() = how many rows fit
+  (df["price"] < 400).mean() = the share of rows that fit
+eval:
+  (pd.Series([1, 5, 9]) > 4).tolist() | [5, 9] | 2 | [0, 1, 1]
+  int((pd.Series([1, 5, 9]) > 4).sum()) | 14 | 3 | 1
+  pd.Series(["a", "b", "c"]).isin(["a", "c"]).tolist() | ['a', 'c'] | [True, True] | 2
+spot: Which lines cause an error or a wrong result?
+  df[(df["rooms"] > 2) & (df["price"] < 500)]
+  * df[df["rooms"] > 2 and df["price"] < 500] :: `and` cannot compare whole columns. Use & and brackets.
+  * df[df["city"] = "Lima"] :: One = stores, two == compare.
+  df[~df["city"].isin(["Lima", "Quito"])]
+py: Store the share of flats that cost more than the average price in `share`, rounded to 2 decimals.
+  import pandas as pd
+  df = pd.DataFrame({"price": [100, 200, 300, 1000]})
+  # Your code
+  ---
+  import pandas as pd
+  df = pd.DataFrame({"price": [100, 200, 300, 1000]})
+  share = round((df["price"] > df["price"].mean()).mean(), 2)
+  ---
+  share == 0.25 :: One of four is above the average
+? What is the difference between `loc` and `iloc`? | `loc` uses names, `iloc` uses positions | `loc` is for rows only, `iloc` is for columns only | `iloc` changes the table and `loc` only reads it | `loc` works with numbers, `iloc` works with texts | `df.iloc[0]` is the first row, whatever its label.
+? After filtering, the row labels are 0, 3, 7. Why? | The rows keep their old labels | Three rows were lost by mistake while filtering | pandas numbers only every third row of a table | The table was sorted by its largest numbers | `reset_index(drop=True)` numbers them again.
+
+= New columns | Calculate with whole columns.
+You calculate with columns as with numbers. No loop is needed.
+```
+df["per_m2"] = df["price"] / df["area"]
+df["large"] = df["area"] >= 80
+df["size"] = np.where(df["area"] >= 80, "large", "small")
+```
+py: Write `add_total(df)` for a table with `price`, `count` and `member` (True or False). Return a **new** table with the column `total`: price times count, with 10% off for members, rounded to 2 decimals. The old table must stay as it is (`df.assign(...)` or `df.copy()`).
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"price": [10.0, 5.0], "count": [2, 3], "member": [True, False]})
+  ---
+  import pandas as pd
+
+  def add_total(df):
+      new = df.copy()
+      new["total"] = (new["price"] * new["count"]).where(~new["member"], new["price"] * new["count"] * 0.9).round(2)
+      return new
+
+  df = pd.DataFrame({"price": [10.0, 5.0], "count": [2, 3], "member": [True, False]})
+  ---
+  add_total(df)["total"].tolist() == [18.0, 15.0] :: Works out the totals
+  (add_total(df), list(df.columns))[1] == ["price", "count", "member"] :: The old table is unchanged
+Text columns have `.str`, date columns have `.dt`:
+eval:
+  pd.Series([" Ana", "BO "]).str.strip().str.lower().tolist() | [' ana', 'bo '] | ['Ana', 'BO'] | 'ana bo'
+  pd.to_datetime(pd.Series(["2027-03-14"])).dt.day_name().tolist() | ['2027-03-14'] | ['Monday'] | [14]
+  pd.Series(["a-1", "b-22"]).str.split("-").str[1].tolist() | ['a', 'b'] | [1, 22] | [['a', '1'], ['b', '22']]
+py: Add to the table a column `month` such as `2027-03` and a column `domain`, the part of the mail after the `@`.
+  import pandas as pd
+  df = pd.DataFrame({"day": ["2027-03-14", "2027-11-02"], "mail": ["ana@x.org", "bo@y.com"]})
+  # Your code
+  print(df)
+  ---
+  import pandas as pd
+  df = pd.DataFrame({"day": ["2027-03-14", "2027-11-02"], "mail": ["ana@x.org", "bo@y.com"]})
+  df["month"] = pd.to_datetime(df["day"]).dt.strftime("%Y-%m")
+  df["domain"] = df["mail"].str.split("@").str[1]
+  print(df)
+  ---
+  df["month"].tolist() == ["2027-03", "2027-11"] :: The months are right
+  df["domain"].tolist() == ["x.org", "y.com"] :: The domains are right
+match: Which tool for which job?
+  .str.contains("x") = find text in a column
+  .map({"m": "male"}) = replace values by a table
+  np.where(condition, a, b) = one of two values for each row
+  pd.cut(x, bins) = put numbers into classes
+sort: Good or slow way to work out a column?
+  Good: df["a"] * df["b"] ; df["name"].str.upper()
+  Slow, avoid: for i in range(len(df)): df.loc[i, "c"] = ...
+? Why does pandas need no loop? | It works on the whole column at once in fast code | It uses only the first row and copies the result | A DataFrame can never hold more than 1,000 rows | It uses only the first row and copies its result to the others | You write what should happen, not each step.
+? `price` is text such as `"1,250"`. What happens with `df["price"] * 2`? | The text is doubled: `"1,2501,250"` | pandas turns it into the number 2500 | The column becomes empty for these rows | The comma is read as a decimal point | Convert first, with `.str.replace(",", "").astype(float)`.
+
+= Sort and count | Find the largest, the most frequent, the unique.
+match: Which question does the line answer?
+  df.sort_values("price", ascending=False).head(3) = which three cost most?
+  df.nlargest(3, "price") = the same, in a shorter form
+  df["city"].value_counts() = how often does each city appear?
+  df["city"].nunique() = how many different cities are there?
+  df["city"].unique() = which cities are there?
+eval:
+  pd.Series(["a", "b", "a"]).value_counts().to_dict() | {'a': 1, 'b': 1} | ['a', 'b'] | {'b': 2, 'a': 1}
+  pd.Series(["a", "b", "a"]).nunique() | 3 | 1 | ['a', 'b']
+  pd.Series([3, 1, 2]).sort_values().index.tolist() | [1, 2, 3] | [2, 0, 1] | [0, 1, 2]
+py: Write `top_products(df, n)`. The table has one row for each sale with `product` and `amount`. Return a list with the names of the `n` products with the highest **sum** of amounts.
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"product": ["cup", "lamp", "cup", "sofa"], "amount": [5, 40, 5, 25]})
+  ---
+  import pandas as pd
+
+  def top_products(df, n):
+      return df.groupby("product")["amount"].sum().nlargest(n).index.tolist()
+
+  df = pd.DataFrame({"product": ["cup", "lamp", "cup", "sofa"], "amount": [5, 40, 5, 25]})
+  ---
+  top_products(df, 2) == ["lamp", "sofa"] :: Finds the two best
+  top_products(df, 1) == ["lamp"] :: Works for one
+py: Write `rare(df, column, least)` that returns the rows whose value in this column appears fewer than `least` times.
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"city": ["Lima", "Lima", "Quito"], "n": [1, 2, 3]})
+  ---
+  import pandas as pd
+
+  def rare(df, column, least):
+      counts = df[column].map(df[column].value_counts())
+      return df[counts < least]
+
+  df = pd.DataFrame({"city": ["Lima", "Lima", "Quito"], "n": [1, 2, 3]})
+  ---
+  rare(df, "city", 2)["n"].tolist() == [3] :: Finds the rare value
+  len(rare(df, "city", 1)) == 0 :: Nothing appears less than once
+sort: What could a value that appears only once mean?
+  Look closer: “Lmia” among 900 times “Lima” ; A customer with 14 digits in the postcode
+  Normal: An order number ; A mail address
+order: Answer “Which product should we stop selling?”
+  Decide what counts: revenue, profit or number of sales
+  Add it up for each product
+  Sort from the bottom
+  Look at how long each has been on sale
+  Suggest, with the numbers next to it
+? What does `value_counts(normalize=True)` give? | Shares instead of counts | The counts in alphabetical order | Only the values that are normal | The counts without the largest value | 0.67 is easier to compare than 2 of 3.
+? The best product has one sale of $90,000, the others hundreds of small ones. What do you do? | Show the number of sales as well, and look at that one sale | Delete the large sale, since it does not fit in with all of the others | Delete the large sale, since it does not fit | Use the average, which is not influenced by it | A single row can rule a sum.
+
+= Project: get to know a data set | Describe unknown data.
+py: Write `overview(df)` that returns a new DataFrame with one row for each column of `df`, with the columns `column`, `missing` (number), `unique` (number of different values) and `example` (the first value that is not missing, as text).
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"name": ["Ana", None, "Bo"], "age": [30, 41, 41]})
+  ---
+  import pandas as pd
+
+  def overview(df):
+      return pd.DataFrame([{"column": c, "missing": int(df[c].isna().sum()), "unique": df[c].nunique(),
+                            "example": str(df[c].dropna().iloc[0])} for c in df.columns])
+
+  df = pd.DataFrame({"name": ["Ana", None, "Bo"], "age": [30, 41, 41]})
+  print(overview(df))
+  ---
+  overview(df)["missing"].tolist() == [1, 0] :: Counts the gaps
+  overview(df)["unique"].tolist() == [2, 2] :: Counts different values
+  overview(df)["example"].tolist() == ["Ana", "30"] :: Shows an example
+play: 300 bike rides. Find out at least three things: how long is a typical ride, when do people ride, who rides longer?
+  import pandas as pd
+  df = pd.read_csv("rides.csv")
+  print(df.head(3))
+  print(df.describe().round(1))
+  print(df["member"].value_counts())
+  ---
+  import random
+  random.seed(3)
+  with open("rides.csv", "w") as f:
+      f.write("hour,minutes,member\n")
+      for i in range(300):
+          m = random.random() < .7
+          f.write(f"{random.choice([7,8,8,9,12,17,17,18,18,20])},{round(random.gauss(12 if m else 28, 4),1)},{'yes' if m else 'no'}\n")
+match: What does the number tell you?
+  mean far above the median = a few very large values
+  minimum below zero = impossible for a duration, look closer
+  unique = 1 = the column says the same everywhere
+  unique = number of rows = probably an ID
+sort: Fact, or already an interpretation?
+  Fact: Members ride 12 minutes on average ; 70% of rides are by members
+  Interpretation: Members use the bikes to go to work ; Visitors enjoy the ride
+order: The first hour with a new data set.
+  Read how it was collected
+  Shape, types, gaps
+  Smallest and largest values
+  Count the categories
+  Write down questions and strange things
+eval:
+  int(pd.Series([1, None, 3]).isna().sum()) | 2 | 0 | 3
+  float(pd.Series([1, None, 3]).mean()) | 1.33 | None | 4.0
+? How does pandas treat gaps in `mean()`? | It leaves them out | It counts them as zero | It stops with an error message | It replaces them by the median first | So always report how many values were there.
+? What must you know before you interpret “rides per hour”? | Whether all hours were recorded for the same number of days | Which computer was used, and how long the whole calculation has taken | Whether the bikes were red or blue in these weeks | Which computer was used for the calculation | Otherwise you compare unequal things.
+
+= Missing values | Decide what to do with gaps.
+py: Write `gaps(df)` that returns a dictionary from column to the **share** of missing values, rounded to 2 decimals, only for columns with gaps.
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"a": [1, None, 3, None], "b": [1, 2, 3, 4], "c": ["x", None, "y", "z"]})
+  ---
+  import pandas as pd
+
+  def gaps(df):
+      share = df.isna().mean().round(2)
+      return share[share > 0].to_dict()
+
+  df = pd.DataFrame({"a": [1, None, 3, None], "b": [1, 2, 3, 4], "c": ["x", None, "y", "z"]})
+  ---
+  gaps(df) == {"a": 0.5, "c": 0.25} :: Finds both columns with their shares
+  gaps(df[["b"]]) == {} :: No gaps, no entries
+match: What does each line do?
+  df.dropna(subset=["age"]) = leave out rows without an age
+  df["age"].fillna(df["age"].median()) = fill with the middle value
+  df["price"].ffill() = take over the last known value
+  df["age"].isna() = mark the gaps
+py: Write `fill_by_group(df, group, column)` that returns a copy in which gaps in `column` are filled with the median of the **same group**. Use `groupby(group)[column].transform("median")`.
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"kind": ["cat", "cat", "dog", "dog", "cat"], "weight": [4.0, None, 20.0, None, 6.0]})
+  ---
+  import pandas as pd
+
+  def fill_by_group(df, group, column):
+      new = df.copy()
+      new[column] = new[column].fillna(new.groupby(group)[column].transform("median"))
+      return new
+
+  df = pd.DataFrame({"kind": ["cat", "cat", "dog", "dog", "cat"], "weight": [4.0, None, 20.0, None, 6.0]})
+  ---
+  fill_by_group(df, "kind", "weight")["weight"].tolist() == [4.0, 5.0, 20.0, 20.0, 6.0] :: Cats get 5, dogs get 20
+  int((fill_by_group(df, "kind", "weight"), df["weight"].isna().sum())[1]) == 2 :: The original keeps its gaps
+sort: What fits best?
+  Leave the rows out: 0.1% have no value, for no visible reason
+  Fill: The temperature is missing for one hour, before and after it was 20
+  Keep “missing” as information: “Date of cancellation” is empty for most customers
+eval:
+  pd.Series([1.0, None, 3.0]).fillna(0).tolist() | [1.0, 3.0] | [1.0, 2.0, 3.0] | [1.0, None, 3.0]
+  pd.Series([1.0, None, 3.0]).dropna().tolist() | [1.0, 0.0, 3.0] | [None] | 2
+order: Deal with gaps.
+  Count them for each column
+  Ask why they are missing
+  Choose a rule and write it down
+  Apply it
+  See how much the result changes with another rule
+? Why is filling all gaps with the mean risky? | It hides the uncertainty and makes groups look alike | The mean cannot be worked out if there are gaps | It changes the values that were already there | pandas allows it only for whole numbers and not for decimals | And if the high earners left the question out, the mean is wrong.
+? The result changes completely with another rule for the gaps. What do you do? | Report both, since the data does not settle the question | Choose the rule that gives the nicer result | Take the average of the two results | Choose the rule whose result fits better to what everybody has expected | An honest “we cannot tell” is a result.
+
+= Types and dates | Bring columns into the right form.
+`pd.to_numeric` and `pd.to_datetime` convert columns. With `errors="coerce"`, everything that does not fit becomes a gap, which you can then count and look at.
+py: Write `to_number(column)` for a text column with values such as `"$1,250"`, `" 300 "` and `"n/a"`. Return a tuple: the converted column, and the list of original texts that could not be converted.
+  import pandas as pd
+  # Your code
+  ---
+  import pandas as pd
+
+  def to_number(column):
+      clean = column.str.strip().str.replace("$", "", regex=False).str.replace(",", "", regex=False)
+      numbers = pd.to_numeric(clean, errors="coerce")
+      return numbers, column[numbers.isna()].tolist()
+  ---
+  to_number(pd.Series(["$1,250", " 300 "]))[0].tolist() == [1250.0, 300.0] :: Converts both
+  to_number(pd.Series(["5", "n/a"]))[1] == ["n/a"] :: Names what did not fit
+py: Write `days_open(df)` for a table with the text columns `start` and `end` (dates, `end` may be missing). Return a list with the number of days between them. Missing ends count until `2027-06-01`.
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"start": ["2027-05-01", "2027-05-20"], "end": ["2027-05-11", None]})
+  ---
+  import pandas as pd
+
+  def days_open(df):
+      start = pd.to_datetime(df["start"])
+      end = pd.to_datetime(df["end"]).fillna(pd.Timestamp("2027-06-01"))
+      return (end - start).dt.days.tolist()
+
+  df = pd.DataFrame({"start": ["2027-05-01", "2027-05-20"], "end": ["2027-05-11", None]})
+  ---
+  days_open(df) == [10, 12] :: Works out both durations
+match: What goes wrong with the wrong type?
+  numbers as text = 10 is sorted before 9
+  dates as text = no difference in days can be worked out
+  postcodes as numbers = 01234 becomes 1234
+  yes and no as text = no share can be worked out directly
+eval:
+  pd.to_numeric(pd.Series(["1", "x"]), errors="coerce").isna().tolist() | [True, False] | [1, 'x'] | 1
+  pd.Series(["10", "9"]).sort_values().tolist() | ['9', '10'] | [9, 10] | ['109']
+  (pd.Timestamp("2027-03-01") - pd.Timestamp("2027-02-27")).days | 3 | 1 | 28
+sort: Keep as text, or convert?
+  Text: Postcode ; Phone number ; Customer number with leading zeros
+  Convert: Price ; Date ; Number of children
+? `03/04/2027` is in the file. What must you know? | Whether the day or the month comes first | Whether the year is a leap year | Whether pandas can read slashes at all | On which weekday the file was saved | Pass it: `format="%d/%m/%Y"`.
+? After converting with `coerce`, 30% of the values are missing. What now? | Look at the texts that did not fit before going on | Fill them with zero, so that no gap is left | Go on, because 70% of the values are a clear majority of the data | Convert again with another name for the column | One unexpected form may explain all of them.
+
+= Duplicates and strange values | Clean without destroying.
+py: Write `clean(df)`. Bring `name` into one form (`.str.strip().str.title()`), remove rows that are equal in `name` and `day` (keep the **last**), and remove rows with a `score` outside 0 to 100. Return the result with rows numbered from 0.
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"name": ["ana ", "Ana", "Bo", "Cem"], "day": [1, 1, 1, 2], "score": [50, 60, 70, 400]})
+  ---
+  import pandas as pd
+
+  def clean(df):
+      new = df.assign(name=df["name"].str.strip().str.title())
+      new = new.drop_duplicates(["name", "day"], keep="last")
+      return new[new["score"].between(0, 100)].reset_index(drop=True)
+
+  df = pd.DataFrame({"name": ["ana ", "Ana", "Bo", "Cem"], "day": [1, 1, 1, 2], "score": [50, 60, 70, 400]})
+  ---
+  clean(df)["name"].tolist() == ["Ana", "Bo"] and clean(df)["score"].tolist() == [60, 70] :: Keeps the right two rows
+  clean(df).index.tolist() == [0, 1] :: Rows are numbered again
+A common rule for unusual values uses quartiles: below `Q1 - 1.5 * IQR` or above `Q3 + 1.5 * IQR`, with `IQR = Q3 - Q1`.
+py: Write `unusual(column)` that returns a list of the values outside these limits. `column.quantile(0.25)` gives Q1.
+  import pandas as pd
+  # Your code
+  ---
+  import pandas as pd
+
+  def unusual(column):
+      q1, q3 = column.quantile(0.25), column.quantile(0.75)
+      width = 1.5 * (q3 - q1)
+      return column[(column < q1 - width) | (column > q3 + width)].tolist()
+  ---
+  unusual(pd.Series([10, 11, 12, 13, 14, 90])) == [90] :: Finds the extreme value
+  unusual(pd.Series([1, 2, 3, 4])) == [] :: Finds nothing unusual here
+match: What could be behind it?
+  a height of 1.75 among values like 175 = another unit
+  a price exactly 100 times too high = cents instead of dollars
+  many values of exactly 999 = a sign for “unknown”
+  a single very large order = perhaps real, so ask
+sort: May you remove it?
+  Yes, with a note: A temperature of 900 degrees in a bedroom ; The same row, sent twice by the system
+  No: The richest customer, because the average looks odd ; Results that do not fit your idea
+order: Clean with a trail.
+  Count the rows
+  Apply one rule
+  Count again and note the difference
+  Look at some of the removed rows
+  Go on with the next rule
+eval:
+  pd.Series([1, 1, 2]).drop_duplicates().tolist() | [2] | [1, 1, 2] | 2
+  pd.Series([5, 500]).between(0, 100).tolist() | [5] | [False, True] | 1
+? Two rows have the same name and the same day. Are they duplicates? | Only if a row stands for one person on one day | Yes, two equal values always mean the same row | Yes, if their scores differ | No, since duplicates have the same row number | Two people can share a name. Know what a row means.
+? Why keep the removed rows in a separate table? | Others can check whether the rule was right | pandas needs them for later calculations | The file becomes smaller in this way | They will be put back at the end of the year | Cleaning is a decision, and decisions should be visible.
+
+= Join tables | Combine data with merge.
+Orders have a customer number, and the names stand in another table. `merge` joins them on a common column.
+|How|Which rows remain
+|`inner`|only those found on both sides
+|`left`|all from the left, gaps where nothing fits
+|`outer`|everything
+play: Compare `how="inner"` and `how="left"`. Which order gets lost?
+  import pandas as pd
+  orders = pd.DataFrame({"order": [1, 2, 3], "customer": [7, 8, 9]})
+  customers = pd.DataFrame({"customer": [7, 8], "name": ["Ana", "Bo"]})
+  print(orders.merge(customers, on="customer", how="inner"))
+py: Write `with_names(orders, customers)`. Join on `customer` so that **no order is lost**. Orders without a known customer get the name `unknown`. The result must have exactly as many rows as `orders`; check this with `validate="many_to_one"`.
+  import pandas as pd
+  # Your code
+
+  orders = pd.DataFrame({"order": [1, 2, 3], "customer": [7, 9, 7]})
+  customers = pd.DataFrame({"customer": [7, 8], "name": ["Ana", "Bo"]})
+  ---
+  import pandas as pd
+
+  def with_names(orders, customers):
+      new = orders.merge(customers, on="customer", how="left", validate="many_to_one")
+      new["name"] = new["name"].fillna("unknown")
+      return new
+
+  orders = pd.DataFrame({"order": [1, 2, 3], "customer": [7, 9, 7]})
+  customers = pd.DataFrame({"customer": [7, 8], "name": ["Ana", "Bo"]})
+  ---
+  with_names(orders, customers)["name"].tolist() == ["Ana", "unknown", "Ana"] :: Every order has a name
+  len(with_names(orders, customers)) == 3 :: No order is lost
+match: What happened to the number of rows?
+  1,000 orders become 940 = 60 had no partner in an inner join
+  1,000 orders become 1,150 = some customers appear twice in the other table
+  1,000 stay 1,000, with 60 gaps = a left join, and 60 have no partner
+  1,000 become 0 = the numbers are text on one side
+sort: Which way of joining?
+  left: All orders, with names where known
+  inner: Only customers who also answered the survey
+  outer: Compare two price lists and see what is missing on each side
+eval:
+  len(pd.DataFrame({"k": [1, 2]}).merge(pd.DataFrame({"k": [2, 2, 3]}), on="k")) | 3 | 1 | 5
+  len(pd.concat([pd.DataFrame({"a": [1]}), pd.DataFrame({"a": [2, 3]})])) | 2 | 1 | 6
+order: Join without surprises.
+  Look at the key on both sides: type and form
+  Check that it is unique on one side
+  Join
+  Compare the number of rows before and after
+  Look at rows without a partner
+? What is the difference between `merge` and `concat`? | `merge` joins by a key, `concat` puts tables below each other | `concat` is the newer name for the same function | `merge` works with two tables, `concat` with only one | `concat` sorts the rows, while `merge` leaves them as they are | Twelve monthly files: `concat`. Orders and customers: `merge`.
+? Revenue rose by 15% after a join. What do you suspect first? | Rows were doubled, because a key is not unique | The customers have really bought more | The customers have really bought more than in the month before | The join has added the tax to each order | `validate=` catches exactly this.
+
+= Project: clean a messy export | Prepare data others can use.
+py: Write `prepare(raw)`. The columns are `Date` (day first, such as `05/03/2027`), ` Product `, `Amount` (text such as `$1,200.50`, or `-`). Return a table with the columns `date` (dates), `product` (lower case, no spaces at the ends) and `amount` (numbers). Rows without a valid amount or date are left out. Equal rows appear once. Sort by date, number from 0. Clean the column names with `.str.strip().str.lower()`.
+  import pandas as pd
+  # Your code
+
+  raw = pd.DataFrame({"Date": ["05/03/2027", "01/03/2027", "01/03/2027", "31/02/2027", "06/03/2027"],
+                      " Product ": ["Lamp ", "cup", "Cup", "cup", "sofa"], "Amount": ["$1,200.50", "5", "5", "7", "-"]})
+  ---
+  import pandas as pd
+
+  def prepare(raw):
+      df = raw.copy()
+      df.columns = df.columns.str.strip().str.lower()
+      df["date"] = pd.to_datetime(df["date"], format="%d/%m/%Y", errors="coerce")
+      df["product"] = df["product"].str.strip().str.lower()
+      df["amount"] = pd.to_numeric(df["amount"].str.replace(r"[$,]", "", regex=True), errors="coerce")
+      return df.dropna().drop_duplicates().sort_values("date").reset_index(drop=True)
+
+  raw = pd.DataFrame({"Date": ["05/03/2027", "01/03/2027", "01/03/2027", "31/02/2027", "06/03/2027"],
+                      " Product ": ["Lamp ", "cup", "Cup", "cup", "sofa"], "Amount": ["$1,200.50", "5", "5", "7", "-"]})
+  print(prepare(raw))
+  ---
+  list(prepare(raw).columns) == ["date", "product", "amount"] :: The names are clean
+  prepare(raw)["product"].tolist() == ["cup", "lamp"] :: The right rows remain, in order
+  prepare(raw)["amount"].tolist() == [5.0, 1200.5] :: The amounts are numbers
+  prepare(raw)["date"].dt.day.tolist() == [1, 5] :: The day comes first in the dates
+py: Write `report(raw, clean)` that returns a dictionary with `before`, `after` (numbers of rows) and `kept` (percent, 1 decimal).
+  # Your code
+  ---
+  def report(raw, clean):
+      return {"before": len(raw), "after": len(clean), "kept": round(len(clean) / len(raw) * 100, 1)}
+  ---
+  report([1, 2, 3], [1, 2]) == {"before": 3, "after": 2, "kept": 66.7} :: Reports what remains
+match: Which row was left out, and why?
+  31/02/2027 = this day does not exist
+  the amount “-” = no number
+  cup and Cup on the same day for the same price = equal after cleaning
+  the first line of the file = it holds the names of the columns
+sort: What would you ask the person who sent the file?
+  Ask: Does “-” mean zero or unknown? ; Can two equal sales happen on one day?
+  Decide yourself: Lower or upper case for the products
+order: Give clean data to others.
+  Save it under a new name
+  Keep the raw file untouched
+  Describe each column with its unit
+  List the rules and the number of rows removed
+eval:
+  "$1,200.50".replace("$", "").replace(",", "") | '$1200.50' | 1200.5 | '1,200.50'
+  pd.to_datetime("31/02/2027", format="%d/%m/%Y", errors="coerce") is pd.NaT | False | None | '2027-03-03'
+? “Equal rows appear once.” When is this rule wrong? | When two customers really bought the same thing on the same day | When the table has more than three columns | When the two rows stand far away from each other in the raw file | When the amounts are decimal numbers | An order number would settle it. Ask for one.
+? Why is the cleaning a function and not a series of commands typed once? | Next month’s file goes through the same steps | Functions make the data more exact | pandas can clean only inside of functions | The commands would be deleted by Python | And a test can check it.
+
+= Group and summarize | Answer “for each” questions.
+“Average **for each** city” means `groupby`: split into groups, work something out in each, and put the results together.
+```
+df.groupby("city")["price"].mean()
+df.groupby("city").agg(flats=("price", "size"), average=("price", "mean"))
+df.groupby(["city", "rooms"])["price"].median()
+```
+order: What does groupby do?
+  Split the rows into groups by their value
+  Work out a number in each group
+  Put the results into a new table
+  Sort the table by what matters
+py: Write `per_city(df)` that returns a table with the columns `city`, `flats` (number), `average` (mean price, rounded to whole numbers) and `cheapest`, sorted by `average`, highest first, rows numbered from 0.
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"city": ["Lima", "Quito", "Lima"], "price": [400, 900, 601]})
+  ---
+  import pandas as pd
+
+  def per_city(df):
+      return (df.groupby("city", as_index=False)
+                .agg(flats=("price", "size"), average=("price", "mean"), cheapest=("price", "min"))
+                .round({"average": 0})
+                .sort_values("average", ascending=False)
+                .reset_index(drop=True))
+
+  df = pd.DataFrame({"city": ["Lima", "Quito", "Lima"], "price": [400, 900, 601]})
+  print(per_city(df))
+  ---
+  per_city(df)["city"].tolist() == ["Quito", "Lima"] :: The most expensive city comes first
+  per_city(df)["flats"].tolist() == [1, 2] and per_city(df)["cheapest"].tolist() == [900, 400] :: Counts and finds the cheapest
+  per_city(df)["average"].tolist() == [900, 500] :: The averages are rounded
+py: Each person’s share of the team. Write `add_share(df)` that returns a copy with the column `share`: `sales` divided by the sum of the person’s `team`, rounded to 2 decimals. Use `transform("sum")`.
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"team": ["a", "a", "b"], "sales": [30, 10, 5]})
+  ---
+  import pandas as pd
+
+  def add_share(df):
+      return df.assign(share=(df["sales"] / df.groupby("team")["sales"].transform("sum")).round(2))
+
+  df = pd.DataFrame({"team": ["a", "a", "b"], "sales": [30, 10, 5]})
+  ---
+  add_share(df)["share"].tolist() == [0.75, 0.25, 1.0] :: The shares add up to 1 in each team
+match: Which one do you need?
+  one row for each group = agg
+  a group value next to every single row = transform
+  only groups with at least 10 rows = filter
+  the best row of each group = sort, then groupby(...).head(1)
+eval:
+  pd.DataFrame({"g": ["a", "b", "a"], "x": [1, 5, 3]}).groupby("g")["x"].sum().to_dict() | {'a': 1, 'b': 5} | {'a': 2, 'b': 5} | [4, 5]
+  pd.DataFrame({"g": ["a", "b", "a"], "x": [1, 5, 3]}).groupby("g")["x"].transform("max").tolist() | [3, 5] | [1, 5, 3] | [5, 5, 5]
+sort: Which question needs groupby?
+  Yes: Average delay for each airline ; Best student in each class
+  No: Average delay of all flights ; The most expensive flat
+? The average for Cusco is based on a single flat. What do you do? | Show the number of flats, and be careful with the comparison | Leave out the average for all of the cities | Count this flat twice, to make it fairer | Count this one flat twice, so that the comparison becomes a little fairer | Always show the size of the group.
+? What happens to rows whose group value is missing? | They are left out, unless you say `dropna=False` | They form a group with the name “missing” | They are added to the largest group | groupby stops with an error | Then the groups no longer add up to the total.
+
+= Reshape tables | Turn long tables into wide ones and back.
+A **long** table has one row for each observation: good for computing. A **wide** one has a column for each month: good for people.
+play: Turn sales into a table with one row for each shop and one column for each month.
+  import pandas as pd
+  df = pd.DataFrame({"shop": ["A", "A", "B", "B"], "month": ["Jan", "Feb", "Jan", "Feb"], "sales": [10, 12, 7, 9]})
+  wide = df.pivot_table(index="shop", columns="month", values="sales", aggfunc="sum")
+  print(wide)
+  print(wide.reset_index().melt(id_vars="shop", value_name="sales"))
+py: Write `cross(df)` for a table with `day`, `hour` and `visitors`. Return a table with one row for each `day`, one column for each `hour`, and the **average** visitors, with 0 where there is no data (`fill_value=0`).
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"day": ["Mon", "Mon", "Mon", "Tue"], "hour": [9, 9, 10, 10], "visitors": [4, 6, 8, 3]})
+  ---
+  import pandas as pd
+
+  def cross(df):
+      return df.pivot_table(index="day", columns="hour", values="visitors", aggfunc="mean", fill_value=0)
+
+  df = pd.DataFrame({"day": ["Mon", "Mon", "Mon", "Tue"], "hour": [9, 9, 10, 10], "visitors": [4, 6, 8, 3]})
+  ---
+  cross(df).loc["Mon", 9] == 5 and cross(df).loc["Mon", 10] == 8 :: Averages are right
+  cross(df).loc["Tue", 9] == 0 :: Empty places are 0
+  cross(df).shape == (2, 2) :: Two days, two hours
+py: Write `to_long(df)` for a table with `country` and one column for each year (`"2025"`, `"2026"`). Return a table with `country`, `year` as a whole number, and `value`, sorted by country and year, numbered from 0.
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"country": ["Peru", "Chile"], "2025": [1, 3], "2026": [2, 4]})
+  ---
+  import pandas as pd
+
+  def to_long(df):
+      new = df.melt(id_vars="country", var_name="year", value_name="value")
+      new["year"] = new["year"].astype(int)
+      return new.sort_values(["country", "year"]).reset_index(drop=True)
+
+  df = pd.DataFrame({"country": ["Peru", "Chile"], "2025": [1, 3], "2026": [2, 4]})
+  ---
+  to_long(df)["value"].tolist() == [3, 4, 1, 2] :: One row for each country and year, in order
+  to_long(df)["year"].tolist() == [2025, 2026, 2025, 2026] :: The years are numbers
+match: What do the words mean?
+  pivot_table = long to wide, with a calculation
+  melt = wide to long
+  index = what stands at the left of each row
+  columns = what becomes a column of its own
+sort: Long or wide?
+  Long: Input for groupby and charts ; New months only add rows
+  Wide: A table for a printed page ; Comparing twelve months at a glance
+eval:
+  pd.DataFrame({"c": ["x"], "a": [1], "b": [2]}).melt(id_vars="c").shape | (1, 3) | (3, 2) | (2, 2)
+  pd.crosstab(pd.Series(["m", "f", "m"]), pd.Series(["y", "y", "n"])).loc["m", "n"].item() | 2 | 0 | 3
+? Is 0 always right where a pivot table has no data? | No, “no visitors” and “not counted” are different | Yes, because an average needs a number in every place of the table | Yes, because averages need a number everywhere | No, pandas forbids zeros in pivot tables | Leave a gap if you do not know.
+? A file has the columns Jan, Feb, ... Dec. Why turn it into a long table? | One rule then works for all months at once | Long tables take up less space on the disk | pandas can read at most ten columns | The months are then sorted by their length | Filtering, grouping and drawing by month become easy.
+
+= Look at data over time | Work with time series.
+play: Daily sales jump around. A moving average shows the direction.
+  import pandas as pd, numpy as np, matplotlib.pyplot as plt
+  rng = np.random.default_rng(1)
+  days = pd.date_range("2027-01-01", periods=120)
+  sales = pd.Series(100 + np.arange(120) * 0.5 + 25 * np.sin(np.arange(120) * 2 * np.pi / 7) + rng.normal(0, 8, 120), index=days)
+  plt.figure(figsize=(6, 3))
+  plt.plot(sales, color="#c3cbe6", label="each day")
+  plt.plot(sales.rolling(7).mean(), color="#24479b", label="average of 7 days")
+  plt.legend()
+  plt.title("Sales grow by about half a unit each day")
+  plt.show()
+match: What does each line do?
+  s.resample("W").sum() = one number for each week
+  s.rolling(7).mean() = the average of the last seven days
+  s.pct_change() = the change from the value before, as a share
+  s.shift(1) = moves everything one step later, to compare with yesterday
+py: Write `monthly(df)` for a table with `day` (text) and `amount`. Return a dictionary from month (`2027-01`) to a tuple of the sum and the change against the month before in percent, rounded to 1 decimal, with `None` for the first month.
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"day": ["2027-01-05", "2027-01-20", "2027-02-03", "2027-03-01"], "amount": [100, 100, 250, 200]})
+  ---
+  import pandas as pd
+
+  def monthly(df):
+      sums = df.groupby(df["day"].str[:7])["amount"].sum()
+      change = (sums.pct_change() * 100).round(1)
+      return {m: (int(sums[m]), None if pd.isna(change[m]) else float(change[m])) for m in sums.index}
+
+  df = pd.DataFrame({"day": ["2027-01-05", "2027-01-20", "2027-02-03", "2027-03-01"], "amount": [100, 100, 250, 200]})
+  ---
+  monthly(df) == {"2027-01": (200, None), "2027-02": (250, 25.0), "2027-03": (200, -20.0)} :: Sums and changes are right
+sort: Fair comparison?
+  Fair: March 2027 with March 2026 ; The first ten days of both months
+  Unfair: A finished month with one that is half over ; December with January in a toy shop
+eval:
+  pd.Series([1, 3, 5]).rolling(2).mean().dropna().tolist() | [1.0, 2.0, 4.0] | [3.0] | [4, 8]
+  pd.Series([100, 150]).pct_change().iloc[1].item() | 50.0 | 1.5 | 0.33
+  len(pd.date_range("2027-02-01", "2027-02-28")) | 27 | 29 | 2
+order: Look at a series over time.
+  Draw the raw values
+  Look for gaps and jumps
+  Compare weekdays and seasons
+  Smooth it
+  Only then talk about a direction
+? Sales are always low on Sundays. Which comparison is sound? | This Sunday with the Sunday before | Sunday with Saturday | Sunday with the best day of the month | Sunday with the average of all days | Compare equal days, or whole weeks.
+? A series ends with a sharp drop on the last day. What do you check first? | Whether this day is complete | Whether the axis begins at zero | Whether the drop is worth a headline | Whether the line has the right color | Data from today is nearly always unfinished.
+
+= Charts that explain | Choose and polish a chart.
+play: The same numbers twice. What does the second chart do better?
+  import matplotlib.pyplot as plt
+  names = ["Search", "Friends", "Ads", "Press", "Other"]
+  share = [18, 41, 9, 25, 7]
+  fig, (a, b) = plt.subplots(1, 2, figsize=(8, 3))
+  a.pie(share, labels=names);  a.set_title("Sources")
+  order = sorted(zip(share, names))
+  b.barh([n for s, n in order], [s for s, n in order], color=["#c3cbe6"] * 4 + ["#24479b"])
+  b.set_title("Most customers come through friends")
+  for i, (s, n) in enumerate(order): b.text(s + 1, i, f"{s}%", va="center")
+  b.set_xticks([]);  b.spines[["top", "right", "bottom"]].set_visible(False)
+  fig.tight_layout();  plt.show()
+match: Which chart fits?
+  how prices are spread = histogram
+  size and price of 300 flats = scatter plot
+  price range in five cities = box plot
+  unemployment over 20 years = line
+  parts of a whole, two or three = stacked bar or pie
+py: Write `draw(df)` for a table with `area` and `price`: a scatter plot with labels at both axes (`Area in m²`, `Price in $`) and the correlation in the title, such as `r = 0.95`. Use `df["area"].corr(df["price"])`.
+  import pandas as pd
+  import matplotlib.pyplot as plt
+  # Your code
+
+  draw(pd.DataFrame({"area": [40, 60, 80, 100], "price": [300, 380, 420, 560]}))
+  ---
+  import pandas as pd
+  import matplotlib.pyplot as plt
+
+  def draw(df):
+      r = df["area"].corr(df["price"])
+      plt.figure(figsize=(5, 3))
+      plt.scatter(df["area"], df["price"])
+      plt.xlabel("Area in m²")
+      plt.ylabel("Price in $")
+      plt.title(f"r = {r:.2f}")
+
+  draw(pd.DataFrame({"area": [40, 60, 80, 100], "price": [300, 380, 420, 560]}))
+  ---
+  (plt.gca().get_xlabel(), plt.gca().get_ylabel()) == ("Area in m²", "Price in $") :: Both axes have labels
+  plt.gca().get_title() == "r = 0.97" :: The title shows the correlation
+  len(plt.gca().collections[0].get_offsets()) == 4 :: Shows four points
+sort: Keep or remove?
+  Keep: The unit at the axis ; A title that says what to see
+  Remove: Shadows and 3D effects ; Grid lines at every number ; A legend for a single line
+order: Polish a chart.
+  Choose the type that fits the question
+  Sort the bars
+  Write the finding as the title
+  Give the important part a color, the rest gray
+  Look at it in small size
+eval:
+  round(float(pd.Series([1, 2, 3]).corr(pd.Series([2, 4, 6]))), 2) | 0.0 | 2.0 | 0.5
+  round(float(pd.Series([1, 2, 3]).corr(pd.Series([3, 2, 1]))), 2) | 1.0 | 0.0 | -3.0
+? r = 0.9 between ice cream sales and swimming accidents. What does it show? | Both rise together, perhaps because of the heat | Ice cream makes swimming more dangerous | 90% of the accidents are caused by ice cream | About 90% of all the accidents are caused by eating ice cream | Correlation is a hint, never a proof of a cause.
+? Two variables have r = 0. Is there no connection? | There is no straight-line connection, but there may be a curve | None at all between the two, because this is exactly what zero means | One of the two variables is constant in this case | The sample was too small to work it out | Draw it: a perfect U shape has r = 0.
+
+= Project: from question to finding | Answer three questions about a café.
+play: Get to know the data: 90 days of a café.
+  import pandas as pd
+  df = pd.read_csv("cafe.csv", parse_dates=["day"])
+  print(df.head())
+  print(df.describe().round(1))
+  ---
+  import numpy as np, pandas as pd
+  r = np.random.default_rng(5); d = pd.date_range("2027-03-01", periods=90)
+  t = np.round(12 + 8 * np.sin(np.arange(90) / 30) + r.normal(0, 3, 90), 1); w = d.dayofweek >= 5; rain = r.random(90) < .3
+  pd.DataFrame({"day": d, "temp": t, "rain": np.where(rain, "yes", "no"), "coffee": (120 + 40 * w - 1.5 * t + r.normal(0, 8, 90)).round().astype(int), "icecream": np.maximum(0, 4 * t - 25 * rain + 15 * w + r.normal(0, 8, 90)).round().astype(int)}).to_csv("cafe.csv", index=False)
+py: Write `answers(df)` that returns a dictionary: `weekend`, by how many percent more coffee is sold on Saturdays and Sundays than on other days, comparing averages, rounded to whole numbers. `rain`, the average of `icecream` on rainy days minus that on dry days, rounded to 1 decimal. `best`, the weekday name with the highest average of coffee.
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"day": pd.to_datetime(["2027-03-06", "2027-03-07", "2027-03-08", "2027-03-09"]), "rain": ["no", "yes", "no", "yes"], "coffee": [150, 170, 100, 100], "icecream": [30, 10, 20, 5]})
+  ---
+  import pandas as pd
+
+  def answers(df):
+      free = df["day"].dt.dayofweek >= 5
+      a, b = df.loc[free, "coffee"].mean(), df.loc[~free, "coffee"].mean()
+      ice = df.groupby("rain")["icecream"].mean()
+      best = df.groupby(df["day"].dt.day_name())["coffee"].mean().idxmax()
+      return {"weekend": round((a / b - 1) * 100), "rain": round(float(ice["yes"] - ice["no"]), 1), "best": best}
+
+  df = pd.DataFrame({"day": pd.to_datetime(["2027-03-06", "2027-03-07", "2027-03-08", "2027-03-09"]), "rain": ["no", "yes", "no", "yes"], "coffee": [150, 170, 100, 100], "icecream": [30, 10, 20, 5]})
+  print(answers(df))
+  ---
+  answers(df) == {"weekend": 60, "rain": -17.5, "best": "Sunday"} :: All three answers are right
+prompt: Write the finding about the weekend for the owner of the café in two sentences: 34% more coffee on weekends, 90 days in spring, one possible action.
+  + Gives the number :: 34 ?%|a third
+  + Says what the data covers :: 90 days|spring|march|three months
+  + Suggests an action :: staff|order|buy|open|plan|try|bake
+  + Does not overstate :: ^(?![\s\S]*(always|proves|definitely))[\s\S]+$
+  = On weekends the café sold about 34% more coffee than on other days (90 days, March to May). A second person at the counter on Saturday and Sunday could be worth a try.
+match: Which trap is it?
+  ice cream sells better on weekends, but those were also warmer = two causes are mixed
+  90 days of spring = nothing is known about winter
+  the average of three rainy Sundays = too few cases
+  the café was closed on Easter = zeros that are not zero demand
+sort: What would you do next?
+  Good step: Compare warm weekdays with warm weekends ; Look at the hours of the day
+  Poor step: Raise prices, because coffee sells well ; Leave out all rainy days
+order: From question to finding.
+  Ask a question that leads to a decision
+  Choose the numbers that answer it
+  Work them out and draw them
+  Look for other explanations
+  Write the finding with its limits
+eval:
+  round((160 / 100 - 1) * 100) | 160 | 1 | 40
+  pd.Series({"Mon": 5, "Sun": 9}).idxmax() | 9 | 'Mon' | 1
+? The owner asks: “Does rain cost me money?” What can you say with this data? | Ice cream sells less on rainy days, but the total effect needs prices too | Yes, exactly 17.5 dollars for each rainy day of the year | No, because coffee is sold on rainy days just as often as on all of the others | The question cannot be answered with any kind of data | Say what you know and what is missing.
+? Why look for other explanations before you write the finding? | Because the first explanation often feels right and is wrong | Because a finding needs at least three explanations | To make the report longer, so that it looks more scientific to the owner | Since pandas can give several answers to a question | Warmth, weekend and rain change together.
+
+= Samples and uncertainty | Say how sure a number is.
+Your data is mostly a **sample**. Another sample would give another average. How different? Draw many samples from your own data, with repetition, and see how the average moves: the **bootstrap**.
+play: 40 waiting times. In which range does the average probably lie?
+  import numpy as np, matplotlib.pyplot as plt
+  rng = np.random.default_rng(0)
+  waits = rng.exponential(8, 40).round(1)
+  averages = [rng.choice(waits, len(waits)).mean() for _ in range(5000)]
+  low, high = np.percentile(averages, [2.5, 97.5])
+  print(f"average {waits.mean():.1f} minutes, 95% range {low:.1f} to {high:.1f}")
+  plt.figure(figsize=(5, 2.5));  plt.hist(averages, 40, color="#8fa3d6");  plt.axvline(low);  plt.axvline(high);  plt.show()
+py: Write `interval(values, statistic, rounds=2000)`. Use `rng = np.random.default_rng(0)`, draw `rounds` samples of the same size with `rng.choice(values, len(values))`, apply `statistic` to each, and return the 2.5% and 97.5% points as a tuple of floats.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def interval(values, statistic, rounds=2000):
+      rng = np.random.default_rng(0)
+      results = [statistic(rng.choice(values, len(values))) for _ in range(rounds)]
+      low, high = np.percentile(results, [2.5, 97.5])
+      return float(low), float(high)
+  ---
+  (lambda r: r[0] < 50 < r[1] and 2 < r[1] - r[0] < 8)(interval(np.random.default_rng(1).normal(50, 10, 60), np.mean)) :: The range contains the true value and is about 5 wide
+  interval(np.array([7, 7, 7]), np.mean) == (7.0, 7.0) :: Equal values have no spread
+  interval(np.arange(100), np.median)[0] < interval(np.arange(100), np.median)[1] :: Works for the median too
+match: What makes the range narrower or wider?
+  four times as many cases = half as wide
+  values that differ strongly from each other = wider, since every sample looks different
+  a biased sample = just as narrow, but in the wrong place
+  asking for 99% rather than 95% = wider, since you want to be more certain
+sort: Is the sample fair for this question?
+  Fair: Every tenth customer of the week was asked
+  Not fair: Only people who called to complain ; Friends of the owner ; Visitors on one sunny Sunday
+eval:
+  round(1 / 400 ** 0.5, 2) | 0.0 | 0.5 | 20.0
+  float(np.percentile([1, 2, 3, 4, 5], 50)) | 2.5 | 50.0 | 5.0
+order: Report a number honestly.
+  The number
+  Its range
+  How many cases, and which
+  Who or what is missing
+  What follows from it
+? “Satisfaction rose from 7.8 to 7.9”, with ranges of ±0.3. What do you report? | No clear change | A rise by 0.1, which is good news | A fall, because the range is wide | That the survey must have contained mistakes | The ranges overlap almost completely.
+? Does a sample of 1,000 people suffice for a country of 100 million? | Yes, if they are chosen at random | No, at least 1% of the people are needed | Yes, whoever they are | No, only a full count gives a useful number | The way of choosing matters more than the share.
+
+= Compare groups fairly | Avoid being fooled by averages.
+play: Which clinic is better? Look at the total, then at each group.
+  import pandas as pd
+  df = pd.DataFrame({"clinic": ["A", "A", "B", "B"], "case": ["light", "severe", "light", "severe"],
+                     "patients": [100, 900, 900, 100], "healed": [95, 630, 810, 60]})
+  total = df.groupby("clinic")[["patients", "healed"]].sum()
+  print((total["healed"] / total["patients"]).round(2))
+  df["rate"] = (df["healed"] / df["patients"]).round(2)
+  print(df)
+> A is better in **both** groups, but worse in total, because it treats more severe cases. This is **Simpson’s paradox**.
+py: Write `rates(df, by)` for a table with `patients` and `healed`. Return a dictionary from group (or tuple of groups) to the rate, rounded to 2 decimals: the sum of `healed` divided by the sum of `patients`.
+  import pandas as pd
+  # Your code
+
+  df = pd.DataFrame({"clinic": ["A", "A", "B", "B"], "case": ["light", "severe", "light", "severe"], "patients": [100, 900, 900, 100], "healed": [95, 630, 810, 60]})
+  ---
+  import pandas as pd
+
+  def rates(df, by):
+      s = df.groupby(by)[["patients", "healed"]].sum()
+      return (s["healed"] / s["patients"]).round(2).to_dict()
+
+  df = pd.DataFrame({"clinic": ["A", "A", "B", "B"], "case": ["light", "severe", "light", "severe"], "patients": [100, 900, 900, 100], "healed": [95, 630, 810, 60]})
+  ---
+  rates(df, "clinic") == {"A": 0.72, "B": 0.87} :: In total, B looks better
+  rates(df, ["clinic", "case"])[("A", "light")] == 0.95 and rates(df, ["clinic", "case"])[("B", "light")] == 0.9 :: For light cases, A is better
+  rates(df, ["clinic", "case"])[("A", "severe")] == 0.7 and rates(df, ["clinic", "case"])[("B", "severe")] == 0.6 :: For severe cases too
+match: What makes the comparison unfair?
+  one hospital treats the severe cases = different patients
+  salaries of men and women in all jobs together = different jobs
+  only customers who stayed were asked = those who left are missing
+  the average of averages = small groups count as much as large ones
+eval:
+  (95 + 630) / (100 + 900) | 0.825 | 0.95 | 725.0
+  round((0.95 + 0.7) / 2, 3) | 0.725 | 1.65 | 0.72
+sort: Comparing amounts, what do you divide by?
+  By the number of people: Accidents in a city and in a village
+  By the number of days: Sales in February and March
+  By nothing: The temperature in two rooms
+order: Check a surprising comparison.
+  Ask who or what is in each group
+  Look at the sizes
+  Split by the most likely other cause
+  See whether the result holds in each part
+  Then decide what to report
+? City X has twice as many accidents as town Y. Is X more dangerous? | You need the number of people or the traffic to compare | Yes, twice as many accidents mean twice the danger | Yes, since twice as many accidents always mean twice as much danger | Only if the accidents happened on the same day | Compare rates, not totals.
+? Which comparison comes closest to showing a cause? | People were put into the groups by chance | The groups are very large | The difference is larger than 10% | Both groups come from the same city | Chance spreads all other causes evenly.
+
+= Work in notebooks | Use notebooks well and share results.
+Many analysts work in **Jupyter notebooks**: text, code and charts in one page, run cell by cell. Install them with `python -m pip install jupyterlab`, or use a free service in the browser.
+match: What is each kind of cell for?
+  a text cell = the question and the finding
+  a code cell = a calculation
+  the output = tables and charts
+  the first cell = imports and the date of the data
+The great trap: cells can be run in any **order**. The page then shows results that nobody can repeat.
+out: The cells were run in the order 1, 3, 2. What does the notebook show for x?
+  x = 10          # cell 1
+  x = x * 2       # cell 3
+  x = x + 1       # cell 2
+  print(x)
+  ---
+  22
+  20
+  11
+  why: From top to bottom it would be (10 + 1) * 2 = 22. The page looks the same, but shows 21.
+sort: Notebook or program?
+  Notebook: Trying out charts ; Explaining an analysis to colleagues
+  Program: A job that runs every night ; Functions used in five projects
+py: Write `check_order(counts)`. `counts` holds the run number of each code cell from top to bottom, `None` for cells never run. Return `True` only if every cell was run and the numbers rise from top to bottom.
+  # Your code
+  ---
+  def check_order(counts):
+      return None not in counts and counts == sorted(set(counts))
+  ---
+  check_order([1, 2, 5]) is True :: Rising numbers are fine
+  check_order([1, 3, 2]) is False :: Finds a wrong order
+  check_order([1, None, 2]) is False :: Finds a cell that was never run
+order: Before you share a notebook.
+  Restart it and run everything from the top
+  Remove experiments that led nowhere
+  Put the finding at the top
+  Hide or remove private data
+  Say which data and which versions were used
+spot: Mark what will cause trouble.
+  import pandas as pd
+  * df = pd.read_csv("C:/Users/ana/Desktop/final2.csv") :: Works only on Ana’s computer. Use a path inside the project.
+  df = df[df["price"] > 0]
+  * # I removed three rows by hand in Excel before :: Nobody can repeat that. Do it in code, with a reason.
+eval:
+  (10 + 1) * 2 | 21 | 31 | 20
+  sorted(set([1, 3, 2])) == [1, 3, 2] | True | [1, 2, 3] | None
+? “Restart and run all” fails in cell 7. What does it tell you? | The notebook depended on something that is no longer there | The data has changed since yesterday, so the old results were wrong | The data has changed since yesterday | The computer is too slow for a full run | Better to find out now than when your boss opens it.
+? Why move finished functions from the notebook into a module? | They can then be tested and used elsewhere | Notebooks cannot contain functions | Modules can draw better charts | The notebook would otherwise be deleted | The notebook then shows the story, not the machinery.
+
+= Present your findings | Tell the story of the data.
+People remember one sentence, not twelve tables. Begin with the finding, show the proof, name the limits, and suggest a step.
+order: One page for a busy reader.
+  The finding in one sentence
+  One chart that shows it
+  Two or three numbers with their ranges
+  What the data cannot tell
+  What you suggest
+prompt: Turn this into a finding: “Average delivery 4.2 days in the north (n = 310) and 6.9 in the south (n = 95). The south has used another carrier since May.” Write three sentences.
+  + Compares both numbers :: (?=[\s\S]*4\.2)(?=[\s\S]*6\.9)
+  + Names the possible cause carefully :: may|might|could|possibl|perhaps|probably|since may
+  + Suggests a check or step :: test|compare|check|try|before|suggest|ask
+  + Avoids certainty about the cause :: ^(?![\s\S]*(because of the carrier|proves|clearly caused))[\s\S]+$
+  = Deliveries take 6.9 days in the south and 4.2 in the north. The new carrier used there since May may be a reason, but we have not compared it with the time before. I suggest looking at the southern deliveries of April before we decide.
+sort: For whom is it written?
+  For the boss: Deliveries in the south take three days longer
+  For the analyst: Median 6.5, left join on carrier_id, 12 rows without a date
+match: How do you react?
+  “That cannot be right!” = show a few real cases
+  “What about the winter?” = say that the data covers only the summer
+  “So the carrier is to blame?” = explain what would have to be tested
+  “Can you make the number look better?” = no, but you can explain it better
+py: Write `headline(name_a, a, name_b, b, unit)` that returns the larger one compared with the smaller: `South: 64% more days than North (6.9 vs 4.2)`. Percent rounded to whole numbers. If both are equal: `South and North: the same (5 days)`, in the order given.
+  # Your code
+  ---
+  def headline(name_a, a, name_b, b, unit):
+      if a == b:
+          return f"{name_a} and {name_b}: the same ({a} {unit})"
+      if b > a:
+          name_a, a, name_b, b = name_b, b, name_a, a
+      return f"{name_a}: {round((a / b - 1) * 100)}% more {unit} than {name_b} ({a} vs {b})"
+  ---
+  headline("North", 4.2, "South", 6.9, "days") == "South: 64% more days than North (6.9 vs 4.2)" :: The larger comes first
+  headline("South", 5, "North", 5, "days") == "South and North: the same (5 days)" :: Recognizes equal values
+eval:
+  round((6.9 / 4.2 - 1) * 100) | 164 | 39 | 2.7
+  round((1 - 4.2 / 6.9) * 100) | 64 | 61 | 27
+> Both are right: the south is 64% slower than the north, and the north is 39% faster than the south. Say clearly what you compare with.
+? Twelve charts are ready. How many do you show? | The one or two that carry the finding | All twelve, since they were a lot of work | None, because numbers are more exact | Six, so that everybody finds something | Keep the rest in an appendix.
+? Your finding turns out to be wrong a week later. What do you do? | Say so openly, and explain what changes | Hope that nobody notices it | Quietly replace the file and hope that only a few have read it | Wait for the next report to correct it | People forgive mistakes, not hidden ones.
+
+= Project: a complete analysis | Carry out an analysis from raw data to advice.
+A hostel wants to know why guests cancel. You get the raw bookings.
+play: Look at the raw data first.
+  import pandas as pd
+  df = pd.read_csv("bookings.csv")
+  print(df.head(8))
+  print(df.isna().sum())
+  print(df["channel"].value_counts())
+  ---
+  import numpy as np, pandas as pd
+  r = np.random.default_rng(11); n = 600
+  lead = r.integers(0, 200, n); ch = r.choice(["Web", "web ", "Agency", "Phone"], n, p=[.45, .15, .3, .1]); dep = r.random(n) < .3
+  p = 1 / (1 + np.exp(-(-2.2 + .014 * lead - 1.4 * dep + .5 * (ch == "Agency"))))
+  d = pd.DataFrame({"lead_days": lead, "channel": ch, "deposit": np.where(dep, "yes", "no"), "nights": r.integers(1, 8, n).astype(float), "canceled": np.where(r.random(n) < p, "yes", "no")})
+  d.loc[r.choice(n, 15, replace=False), "nights"] = np.nan; d.loc[5, "nights"] = 400; d.to_csv("bookings.csv", index=False)
+py: Write `analyze(path)`. Read the file. Clean `channel` (no spaces at the ends, lower case). Make groups for `lead_days`: up to 30 `short`, 31 to 90 `medium`, more `long` (`pd.cut` with the bins -1, 30, 90, 10000). Return a dictionary with `rate` (share canceled, 2 decimals), `by_lead` (group to rate, 2 decimals), `by_deposit` (`yes`/`no` to rate, 2 decimals) and `channels`, the sorted list of channels.
+  import pandas as pd
+  # Your code
+  ---
+  import pandas as pd
+
+  def analyze(path):
+      df = pd.read_csv(path)
+      df["channel"] = df["channel"].str.strip().str.lower()
+      df["gone"] = df["canceled"] == "yes"
+      df["lead"] = pd.cut(df["lead_days"], [-1, 30, 90, 10000], labels=["short", "medium", "long"]).astype(str)
+      share = lambda by: df.groupby(by)["gone"].mean().round(2).to_dict()
+      return {"rate": round(float(df["gone"].mean()), 2), "by_lead": share("lead"), "by_deposit": share("deposit"),
+              "channels": sorted(df["channel"].unique())}
+
+  print(analyze("b.csv"))
+  ---
+  analyze("b.csv")["rate"] == 0.5 :: Half of the bookings were canceled
+  analyze("b.csv")["by_lead"] == {"long": 1.0, "medium": 0.5, "short": 0.0} :: Early bookings are canceled more often
+  analyze("b.csv")["by_deposit"] == {"no": 0.75, "yes": 0.0} :: With a deposit, fewer are canceled
+  analyze("b.csv")["channels"] == ["agency", "web"] :: The channels are clean
+  ---
+  open("b.csv", "w").write("lead_days,channel,deposit,nights,canceled\n10,Web,no,2,no\n31,web ,no,1,yes\n90,Agency,yes,3,no\n91,agency,no,2,yes\n200,Web,no,4,yes\n30,Agency,yes,,no\n")
+prompt: The result: 24% of all bookings are canceled, 8% with a deposit and 31% without; 38% of bookings made more than 90 days ahead. Write the advice to the hostel in four sentences.
+  + States the main finding with numbers :: (?=[\s\S]*8 ?%)(?=[\s\S]*31 ?%)
+  + Names the early bookings :: 90 days|early|ahead|38
+  + Suggests something concrete :: deposit|reminder|ask|offer
+  + Suggests a test or names a doubt :: test|try|half|compare|not (sure|certain|know)|may|might
+  = About one booking in four is canceled: 31% without a deposit, but only 8% with one. Bookings made more than 90 days ahead are canceled most often (38%). I suggest asking for a small deposit for these early bookings. Because guests who pay a deposit may simply be more certain anyway, try it with half of them first and compare.
+match: What is the objection?
+  guests who pay a deposit are more certain anyway = the deposit may not be the cause
+  400 nights = a typing error that ruins the average
+  bookings from last week are not canceled yet = they had less time to be
+  channel “web ” and “Web” = one group was counted as two
+sort: What would you add with one more week?
+  Worth it: Two years instead of one summer ; What cancellations cost in empty nights
+  Not worth it: A fifth color in the chart ; The rate with six decimals
+order: Your analysis from start to end.
+  Agree on the decision it should support
+  Look at the raw data and clean it in code
+  Work out rates for groups
+  Look for other explanations
+  Write the finding and suggest a test
+? Why suggest a test with half of the guests? | Only then do you see whether the deposit itself makes the difference | Because half of the guests cannot pay a deposit | To lose only half of the bookings in the worst case | A deposit from everybody would be too much work for the people at the desk | A comparison by chance answers the question the data leaves open.
+? What have you learned in this category? | To get from raw data to advice you can defend | To prove any statement with the right chart | To use every function that pandas has | To replace people who know the business | Next: services and databases, where data comes from.
