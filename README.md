@@ -57,7 +57,7 @@ A course is a folder in `content/` with a `course.mjs` (stages, skills, weekly p
 
 ## Put it online
 
-1. **GitHub.** The code lives at https://github.com/aqure010/OpenLisan. To run your own copy, fork it.
+1. **GitHub.** The code lives at https://github.com/aqure010/HalfHourSchool. To run your own copy, fork it.
 2. **Cloudflare.** In the dashboard, create a Worker by importing that repository. Leave the build command empty and use `npx wrangler deploy` as the deploy command. The first deploy creates the D1 database, and the Worker creates its own tables. The Worker's name must be `halfhourschool`, to match `wrangler.jsonc`.
 3. **Google sign-in.** On the [Clients page](https://console.cloud.google.com/auth/clients) of Google Cloud, create a client of type **Web application**. Under **Authorized JavaScript origins**, add your site's address, such as `https://halfhourschool.YOUR-NAME.workers.dev`. Copy the client ID into `GOOGLE_CLIENT_ID` in `wrangler.jsonc` and push. The ID is public. There is no secret to store. If the app is in testing mode on Google's Audience page, publish it so that other people can sign in.
 
