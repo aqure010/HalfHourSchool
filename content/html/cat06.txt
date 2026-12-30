@@ -1,0 +1,1476 @@
+= Find elements | Reach into the page with JavaScript.
+The browser turns your HTML into a tree of objects, the **DOM**. `document` is the whole page.
+```
+const title = document.querySelector("h1");        // the first that fits
+const items = document.querySelectorAll("li");     // all, as a list
+title.textContent = "Good morning";
+```
+The selectors are the same as in CSS.
+page: Change the text of the heading. Then print the text of the last item.
+  <h1>Hello</h1>
+  <ul><li>Rye</li><li>Wheat</li><li>Oat</li></ul>
+  <script>
+    const title = document.querySelector("h1");
+    title.textContent = "Our breads";
+    const items = document.querySelectorAll("li");
+    console.log(items.length, items[0].textContent);
+  </script>
+> The `<script>` stands at the end, so that the elements above it exist already. In a file of its own, write `<script src="app.js" defer></script>`.
+match: What does it find?
+  document.querySelector(".card") = the first element with the class card
+  document.querySelectorAll(".card") = all elements with the class card
+  card.querySelector("h2") = the first h2 inside this card
+  document.getElementById("menu") = the element with the id menu
+web: With JavaScript only: the heading becomes `3 breads`, where the number is counted from the list, and the last item becomes `Oat (sold out)`.
+  <h1>Breads</h1>
+  <ul><li>Rye</li><li>Wheat</li><li>Oat</li></ul>
+  <script>
+    // Your code
+  </script>
+  ---
+  <h1>Breads</h1>
+  <ul><li>Rye</li><li>Wheat</li><li>Oat</li></ul>
+  <script>
+    const items = document.querySelectorAll("li");
+    document.querySelector("h1").textContent = `${items.length} breads`;
+    items[items.length - 1].textContent += " (sold out)";
+  </script>
+  ---
+  text("h1") === "3 breads" :: The heading shows the number
+  text($$("li")[2]) === "Oat (sold out)" :: The last item is sold out
+  text($$("li")[0]) === "Rye" :: The others stay the same
+  !/<h1>3/.test(src) && !/["'`]3 /.test(src) :: The number is counted
+sort: What do you get if nothing fits?
+  null: document.querySelector(".x") ; document.getElementById("x")
+  An empty list: document.querySelectorAll(".x")
+order: What happens when a page with a script is loaded?
+  The browser reads the HTML from top to bottom
+  It builds the objects of the elements
+  It reaches the script and runs it
+  The script changes the objects
+  The visitor sees the changed page
+spot: Which lines fail?
+  document.querySelector("h1").textContent = "Hi";
+  * document.querySelector("card"); :: For a class, the dot is missing.
+  * document.querySelectorAll("li").textContent = "x"; :: A list has no text. Go through it.
+  * document.querySelector(".gone").remove(); if there is no such element :: It is null, and null has no methods.
+? “Cannot set properties of null”. What is the most common reason? | The element is not there, or not yet | The text is too long for the element | JavaScript has been turned off | The element has no class of its own | Misspelled, or the script runs too early.
+? What does `defer` do? | Runs the script after the HTML has been read | Runs the script only after the first click | Loads the script again after each change | Loads the script again each time after the page has changed | It is the best choice for scripts in files.
+= Change the page | Texts, classes, attributes and styles.
+```
+box.textContent = "New";
+box.classList.add("open");
+box.classList.toggle("open");
+link.href = "/menu";
+box.hidden = true;
+```
+page: The class decides on the look, the script only switches it. Use `toggle` and `remove` too.
+  <style>.done { text-decoration: line-through; color: gray; }</style>
+  <ul><li>Buy flour</li><li>Bake</li></ul>
+  <script>
+    const first = document.querySelector("li");
+    first.classList.add("done");
+    console.log(first.className, first.classList.contains("done"));
+  </script>
+match: What does it do?
+  classList.add("open") = gives the class to the element
+  classList.toggle("open") = adds it if missing, removes it if present
+  setAttribute("aria-expanded", "true") = sets an attribute
+  hidden = true = hides the element from everyone
+  dataset.id = reads the attribute data-id
+web: `stock` holds the number of loaves of each bread. Give every item whose `data-id` has 0 loaves the class `out`, and write `sold out` into its `span`. Into the others write the number.
+  <style>.out { color: gray; }</style>
+  <ul>
+    <li data-id="rye">Rye: <span></span></li>
+    <li data-id="oat">Oat: <span></span></li>
+    <li data-id="spelt">Spelt: <span></span></li>
+  </ul>
+  <script>
+    const stock = { rye: 4, oat: 0, spelt: 1 };
+    // Your code
+  </script>
+  ---
+  <style>.out { color: gray; }</style>
+  <ul>
+    <li data-id="rye">Rye: <span></span></li>
+    <li data-id="oat">Oat: <span></span></li>
+    <li data-id="spelt">Spelt: <span></span></li>
+  </ul>
+  <script>
+    const stock = { rye: 4, oat: 0, spelt: 1 };
+    for (const li of document.querySelectorAll("li")) {
+      const n = stock[li.dataset.id];
+      li.classList.toggle("out", n === 0);
+      li.querySelector("span").textContent = n === 0 ? "sold out" : n;
+    }
+  </script>
+  ---
+  $$("span").map(text).join() === "4,sold out,1" :: The numbers and “sold out” are right
+  $$("li").map(l => l.classList.contains("out")).join() === "false,true,false" :: Only oat has the class out
+sort: Script or CSS?
+  CSS: How “done” looks ; The color on hover
+  Script: Whether something is done ; How many are done
+web: Turn all links that lead to another site (their `href` begins with `http`) into links that open in a new tab: `target` is `_blank`, and ` (new tab)` is added to the text.
+  <p><a href="/menu">Menu</a> <a href="https://example.com/map">Map</a> <a href="https://example.org">Partner</a></p>
+  <script>
+    // Your code
+  </script>
+  ---
+  <p><a href="/menu">Menu</a> <a href="https://example.com/map">Map</a> <a href="https://example.org">Partner</a></p>
+  <script>
+    for (const a of document.querySelectorAll('a[href^="http"]')) {
+      a.target = "_blank";
+      a.textContent += " (new tab)";
+    }
+  </script>
+  ---
+  $$("a").map(text).join("; ") === "Menu; Map (new tab); Partner (new tab)" :: Only the outside links have the addition
+  $$("a").map(a => a.target).join() === ",_blank,_blank" :: And only they open in a new tab
+spot: What is not a good way?
+  li.classList.add("done");
+  * li.style.color = "gray"; li.style.textDecoration = "line-through"; :: Put the look into a CSS class.
+  * li.className = "done"; if the item has other classes :: It overwrites all of them.
+  li.hidden = true;
+? `textContent` or `innerHTML` for a name typed by a visitor? | `textContent`, since tags in it stay plain text | `innerHTML`, since it is able to show every letter | `innerHTML`, because it is newer and much shorter | Either one, as both of them do exactly the same | With `innerHTML`, a stranger could bring code into your page.
+? How do you read the attribute `data-price="4"` as a number? | `Number(el.dataset.price)` | `el.data.price` | `el.price * "4"` | `el.dataset["data-price"]` | Attributes are always texts.
+order: Mark the current page in a menu by script.
+  Find all links in the nav
+  Compare each address with the address of the page
+  Set aria-current on the one that fits
+  Let CSS style a[aria-current]
+= Create and remove elements | Build parts of the page.
+```
+const li = document.createElement("li");
+li.textContent = "Spelt";
+document.querySelector("ul").append(li);
+li.remove();
+```
+page: Each run adds two items. Put one at the front with `prepend`.
+  <ul><li>Rye</li></ul>
+  <script>
+    const list = document.querySelector("ul");
+    for (const name of ["Wheat", "Oat"]) {
+      const li = document.createElement("li");
+      li.textContent = name;
+      list.append(li);
+    }
+  </script>
+match: Where does it go?
+  list.append(x) = inside, at the end
+  list.prepend(x) = inside, at the beginning
+  item.before(x) = in front of the item
+  item.after(x) = behind the item
+  list.replaceChildren() = the list is empty afterwards
+web: Build the list from the data: for each tour an `li` with a link. The text is the name, the address `/tours/` plus the id.
+  <h1>Tours</h1>
+  <ul></ul>
+  <script>
+    const tours = [{ id: "old-town", name: "Old town" }, { id: "harbor", name: "Harbor" }, { id: "night", name: "Night" }];
+    // Your code
+  </script>
+  ---
+  <h1>Tours</h1>
+  <ul></ul>
+  <script>
+    const tours = [{ id: "old-town", name: "Old town" }, { id: "harbor", name: "Harbor" }, { id: "night", name: "Night" }];
+    for (const t of tours) {
+      const li = document.createElement("li"), a = document.createElement("a");
+      a.textContent = t.name;
+      a.href = `/tours/${t.id}`;
+      li.append(a);
+      document.querySelector("ul").append(li);
+    }
+  </script>
+  ---
+  $$("ul > li > a").map(text).join() === "Old town,Harbor,Night" :: Three links in the list
+  $$("ul a").map(a => a.getAttribute("href")).join() === "/tours/old-town,/tours/harbor,/tours/night" :: The addresses are right
+web: Write the function `el(tag, text, ...children)` that creates an element, sets its text and adds the children. Use it to add an `article` with an `h2` (`Rye`) and a `p` (`$4`) to `main`.
+  <main></main>
+  <script>
+    // Your code
+  </script>
+  ---
+  <main></main>
+  <script>
+    function el(tag, text = "", ...children) {
+      const x = document.createElement(tag);
+      x.textContent = text;
+      x.append(...children);
+      return x;
+    }
+    document.querySelector("main").append(el("article", "", el("h2", "Rye"), el("p", "$4")));
+  </script>
+  ---
+  text("main > article > h2") === "Rye" && text("main > article > p") === "$4" :: The article is complete
+  el("b", "x").tagName === "B" && el("b", "x").textContent === "x" :: el creates any element
+  el("div", "", el("i", "1"), el("i", "2")).children.length === 2 :: el takes several children
+sort: What can the visitor see?
+  Visible: An element that was added with append
+  Not visible: An element that was only created ; An element after remove()
+order: Add a comment to a page.
+  Create the element
+  Set its text
+  Give it a class
+  Add it to the page
+? A function draws the list, and each call doubles the entries. What is missing? | Emptying the list first, with `replaceChildren()` | A second `ul` that takes over the new entries | A longer pause between the calls of the function that draws | A longer pause between the calls of the function | Draw anew means: empty, then fill.
+? Why is one `append(...all)` better than 1,000 single ones? | The page is changed only once | The elements then come in order | The browser allows only 100 calls | The elements need no text then | For small lists you will not notice it.
+? `<template>` in HTML: what is it good for? | A piece of page that is copied by script and not shown itself | A page that is used when the visitor has no JavaScript at all | A picture that is shown until the real one has been loaded | A list of the colors and fonts that the whole site has to use | `template.content.cloneNode(true)` gives a copy.
+? What happens if you `append` an element that is already on the page? | It moves to the new place | It appears at both places | An error stops the script | The old one becomes empty | An element can be in one place only.
+= Read from forms | Get what people typed.
+```
+const name = document.querySelector("#name").value;     // always a text
+const yes = document.querySelector("#news").checked;    // true or false
+const data = new FormData(form);                        // all fields by name
+data.get("city");
+```
+page: Change the values on the page, then press the button again.
+  <form>
+    <label>Name <input name="name" value="Ana"></label>
+    <label><input type="checkbox" name="news" checked> News</label>
+    <button type="button">Show</button>
+  </form>
+  <script>
+    document.querySelector("button").addEventListener("click", () => {
+      const data = new FormData(document.querySelector("form"));
+      console.log(data.get("name"), data.get("news"));
+    });
+  </script>
+match: How do you read it?
+  a text field = field.value
+  a checkbox = field.checked
+  the chosen radio button = form.querySelector(":checked").value
+  a number field, as a number = field.valueAsNumber
+  the whole form = new FormData(form)
+web: Write the function `price()`: it reads the number of tickets and whether “student” is checked. A ticket is $12, for students $7. Write the result into `output`, such as `$24`, and call the function once at the start.
+  <label>Tickets <input id="n" type="number" value="2" min="1"></label>
+  <label><input id="s" type="checkbox"> Student</label>
+  <p>Total: <output></output></p>
+  <script>
+    // Your code
+  </script>
+  ---
+  <label>Tickets <input id="n" type="number" value="2" min="1"></label>
+  <label><input id="s" type="checkbox"> Student</label>
+  <p>Total: <output></output></p>
+  <script>
+    function price() {
+      const count = Number(document.querySelector("#n").value);
+      const each = document.querySelector("#s").checked ? 7 : 12;
+      document.querySelector("output").textContent = `$${count * each}`;
+    }
+    price();
+  </script>
+  ---
+  text("output") === "$24" :: Two tickets cost $24 at the start
+  ($("#n").value = "3", price(), text("output")) === "$36" :: Three tickets cost $36
+  ($("#s").checked = true, price(), text("output")) === "$21" :: Three students pay $21
+eval:
+  "2" + "3" | 5 | '5' | 23
+  Number("2") + Number("3") | '23' | '5' | 23
+  Number("") | NaN | '' | undefined
+  Number("2,5") | 2.5 | 25 | '2,5'
+sort: Text, or true and false?
+  A text: input.value ; select.value
+  True or false: checkbox.checked ; option.selected
+order: Use an input safely.
+  Read the value
+  Remove spaces at the ends
+  Turn it into a number, if it should be one
+  Check whether it makes sense
+  Calculate with it
+? `field.value + 1` gives “51” for the input 5. Why? | The value is a text, so the 1 is attached | The field holds the number 50 in secret | Input fields count from 1 and not from 0 | The browser has rounded the value twice | Use `Number(field.value) + 1`.
+? What is `<output>`? | An element made for results of a form | A field in which one is able to type | The place for the messages of the console | A button that sends the results | Screen readers announce changes in it.
+? A radio button is not chosen, and `querySelector(":checked").value` fails. What helps? | Choose one from the start, or use `?.value` | Give all of the radio buttons another name | Use a different method for each of the buttons | Call the function twice, one after the other | Nothing chosen means null.
+= Project: a page built from data | Draw a list from objects.
+web: Draw the cards from `breads`. Write `draw(list)`: it empties `#cards` and adds for each bread an `article` with the class `card`, an `h2` with the name, and a `p` with the price as `$4.00`. Cards with `isNew` also get a `span` with the class `badge` and the text `New`. For an empty list, `#cards` shows the paragraph `Nothing here today.` Call `draw(breads)`.
+  <div id="cards"></div>
+  <script>
+    const breads = [{ name: "Rye", price: 4 }, { name: "Spelt", price: 5.5, isNew: true }];
+    // Your code
+  </script>
+  ---
+  <div id="cards"></div>
+  <script>
+    const breads = [{ name: "Rye", price: 4 }, { name: "Spelt", price: 5.5, isNew: true }];
+    function make(tag, text, className) {
+      const x = document.createElement(tag);
+      x.textContent = text;
+      if (className) x.className = className;
+      return x;
+    }
+    function card(b) {
+      const c = make("article", "", "card");
+      c.append(make("h2", b.name), make("p", `$${b.price.toFixed(2)}`));
+      if (b.isNew) c.append(make("span", "New", "badge"));
+      return c;
+    }
+    function draw(list) {
+      const box = document.querySelector("#cards");
+      box.replaceChildren(...list.map(card));
+      if (!list.length) box.append(make("p", "Nothing here today."));
+    }
+    draw(breads);
+  </script>
+  ---
+  $$("#cards .card h2").map(text).join() === "Rye,Spelt" :: Two cards with their names
+  $$(".card p").map(text).join() === "$4.00,$5.50" :: The prices have two decimals
+  $$(".badge").length === 1 && $$(".card")[1].contains($(".badge")) :: Only the new one has the badge
+  (draw([{ name: "Oat", price: 3 }]), $$(".card").length) === 1 :: Drawing again replaces the old cards
+  (draw([]), text("#cards")) === "Nothing here today." :: An empty list has its own text
+  (draw([{ name: "<b>x</b>", price: 1 }]), text(".card h2")) === "<b>x</b>" :: Tags in a name are shown as text
+match: Which function has which job?
+  make = one element with text and class
+  card = the element for one bread
+  draw = the whole list on the page
+  breads = the data, without any HTML
+sort: Data or display?
+  Data: price: 5.5 ; isNew: true
+  Display: “$5.50” ; The badge “New”
+order: From the data to the picture.
+  A list of objects
+  A function that turns one object into an element
+  map makes elements of all
+  replaceChildren puts them on the page
+spot: What will cause trouble?
+  box.replaceChildren(...list.map(card));
+  * box.innerHTML += `<h2>${b.name}</h2>`; :: Dangerous for names from strangers, and slow.
+  * const price = "$5.50"; in the data :: One cannot calculate or sort with it.
+  * draw(breads.sort(...)) where the original order is still needed :: sort changes the list itself.
+eval:
+  (5.5).toFixed(2) | '5.5' | 5.5 | '6.00'
+  [1, 2].map(n => `<li>${n}</li>`).join("") | '<li>12</li>' | ['<li>1</li>'] | '<li>1</li>, <li>2</li>'
+? Why an own text for an empty list? | Visitors otherwise think that the page is broken | A list without any entries is not valid in HTML | Search engines count pages that have no text twice over | Search engines count pages with no text twice | Every list is empty one day.
+? The data comes from a server later. What must change in `draw`? | Nothing at all | Every single line of it | The names of all classes | The order of the parameters | This is the gain of keeping data and display apart.
+= React to clicks | Listen for events.
+```
+button.addEventListener("click", () => {
+  count++;
+  output.textContent = count;
+});
+```
+You hand over a function, and the browser calls it at each click.
+page: Add a second button that sets the counter back to 0.
+  <button>Click me</button> <output>0</output>
+  <script>
+    let count = 0;
+    const output = document.querySelector("output");
+    document.querySelector("button").addEventListener("click", () => {
+      count++;
+      output.textContent = count;
+    });
+  </script>
+match: When does the event happen?
+  click = with the mouse, a finger, or Enter on a button
+  input = with every change in a field
+  change = when a choice is made or a field is left
+  submit = when a form is sent
+  keydown = when a key is pressed
+web: A button opens and closes the menu. The `nav` begins hidden. With each click, `hidden` and `aria-expanded` (`true` or `false`) change, and the text of the button changes between `Menu` and `Close`.
+  <button aria-expanded="false">Menu</button>
+  <nav hidden><a href="/">Home</a> <a href="/tours">Tours</a></nav>
+  <script>
+    // Your code
+  </script>
+  ---
+  <button aria-expanded="false">Menu</button>
+  <nav hidden><a href="/">Home</a> <a href="/tours">Tours</a></nav>
+  <script>
+    const button = document.querySelector("button"), nav = document.querySelector("nav");
+    button.addEventListener("click", () => {
+      nav.hidden = !nav.hidden;
+      button.setAttribute("aria-expanded", !nav.hidden);
+      button.textContent = nav.hidden ? "Menu" : "Close";
+    });
+  </script>
+  ---
+  $("nav").hidden === true :: The menu is closed at first
+  (await click("button"), $("nav").hidden === false && $("button").getAttribute("aria-expanded") === "true" && text("button") === "Close") === true :: A click opens it
+  (await click("button"), $("nav").hidden === true && $("button").getAttribute("aria-expanded") === "false" && text("button") === "Menu") === true :: A second click closes it
+spot: Which lines do not do what they should?
+  button.addEventListener("click", save);
+  * button.addEventListener("click", save()); :: save is called at once, and not on a click.
+  * button.addEventListener("onclick", save); :: The event is named click.
+  * document.querySelectorAll("button").addEventListener("click", save); :: A list has no such method. Go through it.
+sort: Is `click` the right event?
+  Yes: Open a menu ; Play a sound with a button
+  No, another one: Count letters while typing ; Send a form
+order: What happens with a click?
+  The visitor presses the button
+  The browser creates an event object
+  It calls your function with it
+  Your function changes the page
+? What does `event.target` tell you? | On which element the event began | At which time the event took place | How often the button was pressed | Which function will be called next | `event.currentTarget` is the element you are listening on.
+? Why listen on a `<button>` and not on a `<div>`? | A button also reacts to the keyboard | A div is not able to have any events | Clicks on a div count twice | A button is always faster to draw | And it is announced as a button.
+? The function runs twice for each click. What is a common reason? | `addEventListener` was called twice | The visitor clicked too slowly | The button is too large | The page was opened in two tabs | Perhaps inside a function that draws the page anew.
+= Fields that answer at once | Listen while people type.
+web: Filter the list while typing: only entries that contain the typed text stay visible (use `hidden`), no matter whether capital or small letters. Below it stands how many there are: `2 found`.
+  <label>Search <input type="search"></label>
+  <ul><li>Rye bread</li><li>Wheat rolls</li><li>Oat bread</li><li>Croissant</li></ul>
+  <p id="count">4 found</p>
+  <script>
+    // Your code
+  </script>
+  ---
+  <label>Search <input type="search"></label>
+  <ul><li>Rye bread</li><li>Wheat rolls</li><li>Oat bread</li><li>Croissant</li></ul>
+  <p id="count">4 found</p>
+  <script>
+    const items = [...document.querySelectorAll("li")];
+    document.querySelector("input").addEventListener("input", e => {
+      const word = e.target.value.trim().toLowerCase();
+      for (const li of items) li.hidden = !li.textContent.toLowerCase().includes(word);
+      document.querySelector("#count").textContent = `${items.filter(li => !li.hidden).length} found`;
+    });
+  </script>
+  ---
+  (await type("input", "bread"), $$("li").filter(l => !l.hidden).map(text).join()) === "Rye bread,Oat bread" :: “bread” finds two
+  text("#count") === "2 found" :: The number is right
+  (await type("input", "OAT"), $$("li").filter(l => !l.hidden).length) === 1 :: Capital letters make no difference
+  (await type("input", ""), $$("li").filter(l => !l.hidden).length) === 4 :: An empty field shows all again
+web: Count down: below the text area stands how many of 100 characters are left. From 10 on, the paragraph gets the class `few`. More than 100 cannot be typed (`maxlength`).
+  <label>Message<br><textarea rows="3" maxlength="100"></textarea></label>
+  <p id="left">100 left</p>
+  <script>
+    // Your code
+  </script>
+  ---
+  <label>Message<br><textarea rows="3" maxlength="100"></textarea></label>
+  <p id="left">100 left</p>
+  <script>
+    const left = document.querySelector("#left");
+    document.querySelector("textarea").addEventListener("input", e => {
+      const n = 100 - e.target.value.length;
+      left.textContent = `${n} left`;
+      left.classList.toggle("few", n <= 10);
+    });
+  </script>
+  ---
+  (await type("textarea", "Hello"), text("#left")) === "95 left" :: Five letters leave 95
+  $("#left").classList.contains("few") === false :: There is still enough room
+  (await type("textarea", "x".repeat(90)), text("#left") === "10 left" && $("#left").classList.contains("few")) === true :: With 10 left, it gets the class few
+match: Which event do you take?
+  a counter below a text = input
+  a menu for the country = change
+  the end of the input, to check a field = blur
+  the keyboard reaches a field = focus
+sort: Tell at once, or only later?
+  At once: How many characters are left ; The filtered list
+  When leaving the field: “This is not a mail address” ; “The password is too short”
+order: A search field for 5,000 entries that does not stutter.
+  Listen to input
+  Wait 200 milliseconds after the last key
+  Filter the data, not the elements
+  Draw only the first 50
+  Say how many there are
+page: Waiting for a pause in typing is called **debounce**. Type quickly and watch the console.
+  <input aria-label="Search">
+  <script>
+    let timer;
+    document.querySelector("input").addEventListener("input", e => {
+      clearTimeout(timer);
+      timer = setTimeout(() => console.log("search for", e.target.value), 400);
+    });
+  </script>
+eval:
+  "Oat Bread".toLowerCase().includes("bread") | false | 'bread' | 4
+  "Rye".includes("") | false | 0 | undefined
+? The second one is `true`. Why is this useful for a search? | An empty field shows everything, without a special case | An empty field hides everything until someone has typed | It shows that there was a mistake in the search word | It makes the search twice as fast for all long lists | The empty text is part of every text.
+? Why is an error message with the first letter annoying? | Nobody can have finished typing yet | The message covers the letters | Browsers show it in two places | Browsers show it in two different places at once | Check when the field is left.
+= Keyboard and event objects | React to keys and stop defaults.
+```
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") close();
+});
+form.addEventListener("submit", event => {
+  event.preventDefault();       // do not load a new page
+});
+```
+page: Click on the page and press some keys. What are the arrow keys called?
+  <p>Press a key: <strong id="k">–</strong></p>
+  <script>
+    document.addEventListener("keydown", e => {
+      document.querySelector("#k").textContent = e.key;
+      console.log(e.key, e.shiftKey);
+    });
+  </script>
+match: What does it hold or do?
+  event.key = the key, such as "Enter" or "a"
+  event.shiftKey = whether Shift is held down
+  event.preventDefault() = stops what the browser would do by itself
+  event.target = the element on which it happened
+web: The box can be closed with the button **and** with Escape. When it closes, the cursor goes back to the button `Open` (`focus()`). When it opens, the close button gets the focus.
+  <button id="open">Open</button>
+  <div id="box" hidden><p>Newsletter?</p><button id="close">Close</button></div>
+  <script>
+    // Your code
+  </script>
+  ---
+  <button id="open">Open</button>
+  <div id="box" hidden><p>Newsletter?</p><button id="close">Close</button></div>
+  <script>
+    const get = id => document.getElementById(id);
+    function show(yes) {
+      get("box").hidden = !yes;
+      get(yes ? "close" : "open").focus();
+    }
+    get("open").addEventListener("click", () => show(true));
+    get("close").addEventListener("click", () => show(false));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !get("box").hidden) show(false);
+    });
+  </script>
+  ---
+  (await click("#open"), $("#box").hidden === false && document.activeElement === $("#close")) === true :: It opens, and the close button has the focus
+  (await click("#close"), $("#box").hidden === true && document.activeElement === $("#open")) === true :: The button closes it, and the focus goes back
+  (await click("#open"), await press("#close", "Escape"), $("#box").hidden) === true :: Escape closes it too
+> The element `<dialog>` can do much of this by itself: `dialog.showModal()` opens it, keeps the focus inside, and closes with Escape.
+web: Use a real dialog: the button opens it with `showModal()`. The form in it has `method="dialog"`, so that its button closes it without any script.
+  <button id="open">Delete</button>
+  <script>
+    // Your code
+  </script>
+  ---
+  <button id="open">Delete</button>
+  <dialog>
+    <form method="dialog"><p>Really delete it?</p><button>Cancel</button></form>
+  </dialog>
+  <script>
+    const dialog = document.querySelector("dialog");
+    document.querySelector("#open").addEventListener("click", () => dialog.showModal());
+  </script>
+  ---
+  !!$("dialog") && !$("dialog").open :: There is a dialog, closed at first
+  (await click("#open"), $("dialog").open) === true :: The button opens it
+  (await click("dialog button"), $("dialog").open) === false :: Its own button closes it
+  $("dialog form")?.getAttribute("method") === "dialog" :: The form uses the method dialog
+sort: When do you need `preventDefault`?
+  Needed: Handle a form with your own script ; Arrow keys should move a figure and not the page
+  Not needed: A click on a normal button outside a form ; Counting letters
+order: A window that everyone can use.
+  Open it
+  Move the focus into it
+  Keep the focus inside
+  Close it with Escape or a button
+  Give the focus back to where it was
+? A game uses the keys W, A, S, D. What do you have to think of? | People on phones have no keys, so offer buttons too | Letters may only be used by the browser and not by you | The keys work only as long as Shift is being held down | Every key has to be registered on a server beforehand | And on a French keyboard they lie elsewhere.
+? You catch the space bar everywhere with `preventDefault`. What breaks? | Typing spaces in fields, and pressing buttons | The mouse can no longer be moved on the page | All letters appear twice in every one of the fields | Nothing, since nobody uses this key on the web | Check first where the key was pressed.
+= One listener for many | Use event delegation.
+An event **bubbles**: from the button to its parent, and on to the page. So one listener on the list hears all clicks inside it, also on items that are added later.
+```
+list.addEventListener("click", event => {
+  const button = event.target.closest("button.delete");
+  if (!button) return;
+  button.closest("li").remove();
+});
+```
+page: Add items and delete them. There is only one listener on the list.
+  <ul><li>Rye <button class="delete">Delete</button></li></ul>
+  <button id="add">Add</button>
+  <script>
+    const list = document.querySelector("ul");
+    let n = 1;
+    document.querySelector("#add").addEventListener("click", () => {
+      list.insertAdjacentHTML("beforeend", `<li>Bread ${++n} <button class="delete">Delete</button></li>`);
+    });
+    list.addEventListener("click", e => {
+      const b = e.target.closest(".delete");
+      if (b) b.closest("li").remove();
+    });
+  </script>
+match: What does it give?
+  event.target = the innermost element that was clicked
+  event.currentTarget = the element on which you are listening
+  x.closest("li") = x itself or the nearest li around it
+  event.stopPropagation() = the event does not go any further up
+web: One listener on the `ul`: a click on `+` raises the number in the same row by one, a click on `−` lowers it, but never below 0.
+  <ul>
+    <li>Rye <button data-step="-1">−</button> <span>1</span> <button data-step="1">+</button></li>
+    <li>Oat <button data-step="-1">−</button> <span>0</span> <button data-step="1">+</button></li>
+  </ul>
+  <script>
+    // Your code
+  </script>
+  ---
+  <ul>
+    <li>Rye <button data-step="-1">−</button> <span>1</span> <button data-step="1">+</button></li>
+    <li>Oat <button data-step="-1">−</button> <span>0</span> <button data-step="1">+</button></li>
+  </ul>
+  <script>
+    document.querySelector("ul").addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const span = b.closest("li").querySelector("span");
+      span.textContent = Math.max(0, Number(span.textContent) + Number(b.dataset.step));
+    });
+  </script>
+  ---
+  (await click($$("[data-step='1']")[0]), $$("span").map(text).join()) === "2,0" :: Plus raises only its own row
+  (await click($$("[data-step='-1']")[1]), $$("span").map(text).join()) === "2,0" :: It never goes below 0
+  (await click($$("[data-step='-1']")[0]), $$("span").map(text).join()) === "1,0" :: Minus lowers it
+  ($("ul").insertAdjacentHTML("beforeend", "<li>New <button data-step='1'>+</button> <span>5</span></li>"), await click($$("li")[2].querySelector("button")), text($$("span")[2])) === "6" :: It works for rows added later
+  (src.match(/addEventListener/g) || []).length === 1 :: There is only one listener
+out: A click on the button. What appears?
+  // <div> listens, <button> inside it listens as well
+  const steps = [];
+  const button = () => steps.push("button");
+  const div = () => steps.push("div");
+  button(); div();
+  console.log(steps.join(" "));
+  ---
+  div button
+  div
+  button
+  why: The innermost element comes first, then the event goes up to its parents.
+sort: Where do you listen?
+  On the container: 200 rows with a delete button each ; Entries that come and go
+  On the element itself: One single button “Send”
+order: The way of a click on `<li><button>x</button></li>` in a list.
+  button
+  li
+  ul
+  body
+  document
+? Why `closest("button")` and not simply `event.target`? | The click may hit an icon inside the button | `event.target` is known only for the first click | `closest` is the only way to read the text | The target changes while the function is running | `closest` looks upward until it finds the button.
+? A click on a card opens it. A click on “Delete” in the card opens it as well. What do you do? | In the listener of the card, leave out clicks on buttons | Make the button so small that nobody can hit the card | Put the button outside of the page, where no one sees it | Let the visitor click twice on the card to have it open | `if (e.target.closest("button")) return;`
+= Project: a to-do list | Combine events and data.
+web: Write a to-do list. The state is a list `todos` of `{ id, text, done }`, and `draw()` draws it into the `ul`: one `li` for each with a checkbox, the text in a `span`, and a button `Delete`. Sending the form adds an entry (no empty ones), empties the field, and does not load a new page. Checking the box gives the `li` the class `done`. `#left` shows how many are open: `1 open`.
+  <form><label>Task <input name="task"></label> <button>Add</button></form>
+  <ul></ul>
+  <p id="left">0 open</p>
+  <script>
+    let todos = [];
+
+  </script>
+  ---
+  <form><label>Task <input name="task"></label> <button>Add</button></form>
+  <ul></ul>
+  <p id="left">0 open</p>
+  <script>
+    let todos = [];
+    let nextId = 1;
+    const form = document.querySelector("form"), list = document.querySelector("ul");
+
+    function draw() {
+      list.replaceChildren(...todos.map(t => {
+        const li = document.createElement("li"), box = document.createElement("input"), span = document.createElement("span"), del = document.createElement("button");
+        li.dataset.id = t.id;
+        li.className = t.done ? "done" : "";
+        box.type = "checkbox";
+        box.checked = t.done;
+        box.setAttribute("aria-label", `Done: ${t.text}`);
+        span.textContent = t.text;
+        del.textContent = "Delete";
+        li.append(box, " ", span, " ", del);
+        return li;
+      }));
+      document.querySelector("#left").textContent = `${todos.filter(t => !t.done).length} open`;
+    }
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const text = form.task.value.trim();
+      if (!text) return;
+      todos = [...todos, { id: nextId++, text, done: false }];
+      form.reset();
+      draw();
+    });
+    list.addEventListener("click", e => {
+      const id = Number(e.target.closest("li")?.dataset.id);
+      if (e.target.matches("button")) todos = todos.filter(t => t.id !== id);
+      else if (e.target.matches("input")) todos = todos.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      else return;
+      draw();
+    });
+    draw();
+  </script>
+  ---
+  (await type("[name=task]", "Buy flour"), await submit("form"), $$("li span").map(text).join()) === "Buy flour" :: Sending adds a task
+  $("[name=task]").value === "" :: The field is empty again
+  (await type("[name=task]", "   "), await submit("form"), $$("li").length) === 1 :: Empty tasks are not added
+  (await type("[name=task]", "Bake"), await submit("form"), text("#left")) === "2 open" :: Two are open
+  (await click($$("li input")[0]), $$("li")[0].classList.contains("done") && text("#left") === "1 open") === true :: Checking marks it as done
+  (await click($$("li button")[0]), $$("li span").map(text).join() === "Bake" && text("#left") === "1 open") === true :: Delete removes the right one
+match: Which part does which job?
+  todos = the state, the only truth
+  draw = shows the state on the page
+  the listener for submit = changes the state and calls draw
+  data-id = says which entry a row belongs to
+sort: State or something worked out?
+  State: The text of a task ; Whether it is done
+  Worked out: How many are open ; Whether “Nothing to do” is shown
+order: The round that every app goes through.
+  Something happens
+  The state is changed
+  The page is drawn from the state
+  The app waits for the next event
+spot: Where does this get out of step?
+  todos = todos.filter(t => t.id !== id); draw();
+  * li.remove(); without changing todos :: At the next draw, the task is back.
+  * openCount--; in five places :: One is forgotten. Count from the list.
+  * todos.push(task); without draw() :: The page does not show it.
+? Why an `id` and not the position in the list? | Positions change when something is deleted or sorted | Numbers above 9 cannot be used as a position | A position is known only to the server of the page | The id makes the entry shorter than its position does | The id stays with the entry.
+? The list is gone after a reload. What is missing? | Storing the state, such as in localStorage | A second `ul` with the same content | A longer text in the title of the page | A second `ul` on the page that holds the same content | That comes in the next category.
+= Draw from a state | Keep page and data in step.
+Whoever changes the page here and there soon loses track. The rule of all large tools (React, Vue, Svelte) is: **the page is a function of the state**.
+```
+let state = { filter: "all", items: [...] };
+function set(change) { state = { ...state, ...change }; draw(); }
+```
+web: Three buttons filter a list. The state is `{ filter }`. Write `set(change)` and `draw()`: the active button has `aria-pressed="true"`, the others `"false"`, and only fitting items are drawn (`all`, `open`, `done`).
+  <button data-f="all">All</button> <button data-f="open">Open</button> <button data-f="done">Done</button>
+  <ul></ul>
+  <script>
+    let state = { filter: "all", items: [{ text: "Flour", done: true }, { text: "Bake", done: false }, { text: "Clean", done: false }] };
+
+  </script>
+  ---
+  <button data-f="all">All</button> <button data-f="open">Open</button> <button data-f="done">Done</button>
+  <ul></ul>
+  <script>
+    let state = { filter: "all", items: [{ text: "Flour", done: true }, { text: "Bake", done: false }, { text: "Clean", done: false }] };
+    const fits = { all: () => true, open: i => !i.done, done: i => i.done };
+
+    function set(change) {
+      state = { ...state, ...change };
+      draw();
+    }
+    function draw() {
+      for (const b of document.querySelectorAll("[data-f]")) b.setAttribute("aria-pressed", b.dataset.f === state.filter);
+      document.querySelector("ul").replaceChildren(...state.items.filter(fits[state.filter]).map(i => {
+        const li = document.createElement("li");
+        li.textContent = i.text;
+        return li;
+      }));
+    }
+    document.addEventListener("click", e => {
+      if (e.target.dataset.f) set({ filter: e.target.dataset.f });
+    });
+    draw();
+  </script>
+  ---
+  $$("li").length === 3 && $("[data-f=all]").getAttribute("aria-pressed") === "true" :: All are shown at first
+  (await click("[data-f=open]"), $$("li").map(text).join()) === "Bake,Clean" :: Open shows two
+  $$("[data-f]").map(b => b.getAttribute("aria-pressed")).join() === "false,true,false" :: Only the active button is pressed
+  (set({ filter: "done" }), $$("li").map(text).join()) === "Flour" :: set changes the state and draws
+match: What belongs into the state?
+  the chosen filter = yes, everything on the page depends on it
+  the number of open tasks = no, it can be counted
+  whether the menu is open = yes, if it should be drawn
+  the color of a button = no, it follows from the state
+page: The whole program in a few lines. Add a button that doubles the number.
+  <button data-d="-1">−</button> <output></output> <button data-d="1">+</button>
+  <p id="msg"></p>
+  <script>
+    let state = { n: 0 };
+    const set = change => { state = { ...state, ...change }; draw(); };
+    function draw() {
+      document.querySelector("output").textContent = state.n;
+      document.querySelector("#msg").textContent = state.n > 5 ? "That is a lot." : "";
+    }
+    document.addEventListener("click", e => { if (e.target.dataset.d) set({ n: state.n + Number(e.target.dataset.d) }); });
+    draw();
+  </script>
+sort: Where does the line belong?
+  In the listener: set({ filter: "open" })
+  In draw: li.textContent = i.text ; button.setAttribute("aria-pressed", ...)
+eval:
+  ({ ...{ a: 1, b: 2 }, ...{ b: 5 } }) | {a: 1, b: 2} | {b: 5} | {a: 1, b: 7}
+  ["all", "open"].map(f => f === "open") | ['open'] | true | [true, false]
+order: Find a mistake in such a program.
+  Print the state after the event
+  Is it wrong? Then look into the listener
+  Is it right? Then look into draw
+  Repair the one place
+? What do you gain if `draw` always draws everything? | The page can never disagree with the state | The page needs less memory than before | Nobody has to write any more CSS for the page than before | The visitor can no longer make mistakes | For very large pages, tools draw only what has changed.
+? A text field is drawn anew with every letter. What annoys the visitor? | The cursor jumps out of the field | The letters appear in another color | The keyboard becomes smaller | The page scrolls to the right | Do not replace the field itself, only what depends on it.
+? When is a tool such as React worth it? | With many parts that depend on each other | For every page that has at least one button | As soon as a page has more than one color | When a page should work without JavaScript | You already know its basic idea.
+= Numbers and dates for people | Show values the way readers expect.
+A price, a date and a large number look different from country to country. `Intl` knows the rules:
+```
+new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(1234.5);   // $1,234.50
+new Intl.NumberFormat("de-DE").format(1234.5);                                           // 1.234,5
+new Date("2027-03-14T12:00").toLocaleDateString("en-US", { dateStyle: "medium" });       // Mar 14, 2027
+```
+page: Try `es-PE` with `PEN`, `ja-JP` with `JPY`, and `ur-PK`.
+  <ul></ul>
+  <script>
+    for (const [land, money] of [["en-US", "USD"], ["de-DE", "EUR"], ["en-IN", "INR"]]) {
+      const li = document.createElement("li");
+      li.textContent = `${land}: ${new Intl.NumberFormat(land, { style: "currency", currency: money }).format(1234567.5)}, ${new Date(2027, 2, 14).toLocaleDateString(land)}`;
+      document.querySelector("ul").append(li);
+    }
+  </script>
+eval:
+  new Date(2027, 0, 31).getMonth() | 1 | 'January' | 31
+  new Date(2027, 2, 14).getDay() | 14 | 'Sunday' | 2
+  (1234.5).toLocaleString("en-US") | '1234.5' | '1.234,5' | 1234.5
+  new Date("nonsense").getTime() | 0 | null | 'nonsense'
+> Months are counted from 0, so 0 is January. Days of the week begin with Sunday as 0. Days of the month begin with 1. Nobody loves this.
+match: Which result do you get in "en-US"?
+  { style: "percent" } for 0.42 = 42%
+  { style: "currency", currency: "USD" } for 5 = $5.00
+  { notation: "compact" } for 1200000 = 1.2M
+  { maximumFractionDigits: 0 } for 2.7 = 3
+web: Fill the table by script: the price as US dollars (`$1,250.00`), and the date as `Mar 14, 2027` (`dateStyle: "medium"`, `en-US`). The values stand in `data-price` and `data-date`.
+  <table>
+    <tr><td data-price="1250"></td><td data-date="2027-03-14T12:00"></td></tr>
+    <tr><td data-price="9.5"></td><td data-date="2027-11-02T12:00"></td></tr>
+  </table>
+  <script>
+    // Your code
+  </script>
+  ---
+  <table>
+    <tr><td data-price="1250"></td><td data-date="2027-03-14T12:00"></td></tr>
+    <tr><td data-price="9.5"></td><td data-date="2027-11-02T12:00"></td></tr>
+  </table>
+  <script>
+    const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+    for (const td of document.querySelectorAll("[data-price]")) td.textContent = money.format(td.dataset.price);
+    for (const td of document.querySelectorAll("[data-date]")) td.textContent = new Date(td.dataset.date).toLocaleDateString("en-US", { dateStyle: "medium" });
+  </script>
+  ---
+  $$("[data-price]").map(text).join("; ") === "$1,250.00; $9.50" :: The prices are written as dollars
+  $$("[data-date]").map(text).join("; ") === "Mar 14, 2027; Nov 2, 2027" :: The dates can be read
+js: Write `daysUntil(from, to)` for two dates such as `"2027-02-27"` and `"2027-03-02"`: the number of days between them. A day has 86,400,000 milliseconds. Dates in this form count from midnight in world time, so no summer time gets in the way.
+  // Your code
+  ---
+  const daysUntil = (from, to) => Math.round((new Date(to) - new Date(from)) / 86_400_000);
+  ---
+  daysUntil("2027-02-27", "2027-03-02") === 3 :: Three days over the end of February
+  daysUntil("2027-03-01", "2027-11-30") === 274 :: Over the change to winter time as well
+  daysUntil("2027-05-05", "2027-05-05") === 0 :: The same day is 0
+sort: Store it, or only show it?
+  Store: 2027-03-14 ; 1250 as cents or a number
+  Only show: Mar 14, 2027 ; $1,250.00
+order: Show an event to visitors all over the world.
+  Store the moment in world time
+  Send it to the page unchanged
+  Let the browser turn it into local time
+  Write the time zone next to it
+? Why not build “$” + price yourself? | Sign, dots and commas differ from country to country | The dollar sign cannot be written in a JavaScript text | A number has to be turned into a date before it is shown | The browser adds a second dollar sign to it by itself | `Intl` also knows that the yen has no cents.
+? `new Date()` on the visitor’s phone is wrong by a day. What follows? | For deadlines, the server’s clock decides | The page has to be translated for the phone | JavaScript cannot be used for dates at all | The visitor has to load the page again | Never trust a clock that others can change.
+= Sort and search a table | Make data easy to explore.
+web: A click on a column heading sorts the table by it, and a second click turns the order around. The button in the active heading’s `th` gets `aria-sort` `ascending` or `descending`, the other `th` has none. Numbers are sorted as numbers.
+  <table>
+    <thead><tr><th><button data-key="name">Name</button></th><th><button data-key="price">Price</button></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <script>
+    const rows = [{ name: "Rye", price: 10 }, { name: "Apple", price: 9 }, { name: "Oat", price: 100 }];
+    // Your code
+  </script>
+  ---
+  <table>
+    <thead><tr><th><button data-key="name">Name</button></th><th><button data-key="price">Price</button></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <script>
+    const rows = [{ name: "Rye", price: 10 }, { name: "Apple", price: 9 }, { name: "Oat", price: 100 }];
+    let state = { key: null, up: true };
+    const compare = (a, b) => typeof a === "number" ? a - b : a.localeCompare(b);
+
+    function draw() {
+      const sorted = state.key ? [...rows].sort((a, b) => compare(a[state.key], b[state.key]) * (state.up ? 1 : -1)) : rows;
+      document.querySelector("tbody").replaceChildren(...sorted.map(r => {
+        const tr = document.createElement("tr");
+        for (const v of [r.name, r.price]) tr.insertCell().textContent = v;
+        return tr;
+      }));
+      for (const b of document.querySelectorAll("th button")) {
+        const th = b.closest("th");
+        if (b.dataset.key === state.key) th.setAttribute("aria-sort", state.up ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+      }
+    }
+    document.querySelector("thead").addEventListener("click", e => {
+      const key = e.target.dataset.key;
+      if (!key) return;
+      state = { key, up: state.key === key ? !state.up : true };
+      draw();
+    });
+    draw();
+  </script>
+  ---
+  $$("tbody tr").map(r => text(r.cells[0])).join() === "Rye,Apple,Oat" :: At first the rows stand as in the data
+  (await click("[data-key=name]"), $$("tbody tr").map(r => text(r.cells[0])).join()) === "Apple,Oat,Rye" :: A click sorts by name
+  (await click("[data-key=price]"), $$("tbody tr").map(r => text(r.cells[1])).join()) === "9,10,100" :: Prices are sorted as numbers
+  $$("th").map(t => t.getAttribute("aria-sort") ?? "-").join() === "-,ascending" :: Only the active column is marked
+  (await click("[data-key=price]"), $$("tbody tr").map(r => text(r.cells[1])).join()) === "100,10,9" :: A second click turns the order around
+match: Which comparison sorts in this way?
+  (a, b) => a - b = numbers, the smallest first
+  (a, b) => b - a = numbers, the largest first
+  (a, b) => a.localeCompare(b) = words, from A to Z
+  (a, b) => a.age - b.age = objects, by age
+eval:
+  [10, 9, 100].sort() | [9, 10, 100] | [100, 10, 9] | [10, 9, 100]
+  ["b", "A"].sort() | ['b', 'A'] | ['a', 'b'] | ['A']
+  ["é", "f", "e"].sort((a, b) => a.localeCompare(b)) | ['e', 'f', 'é'] | ['é', 'e', 'f'] | ['f', 'e', 'é']
+page: A search over several columns, and only 3 rows a page. Add a button “Back”.
+  <input type="search" aria-label="Search"> <button>Next</button>
+  <ul></ul>
+  <script>
+    const data = ["Rye, Lima", "Oat, Quito", "Wheat, Lima", "Spelt, Cusco", "Corn, Lima", "Barley, Quito", "Millet, Lima"];
+    let state = { word: "", page: 0 };
+    const draw = () => {
+      const hits = data.filter(d => d.toLowerCase().includes(state.word));
+      document.querySelector("ul").innerHTML = hits.slice(state.page * 3, state.page * 3 + 3).map(d => `<li>${d}</li>`).join("");
+      console.log(`page ${state.page + 1} of ${Math.ceil(hits.length / 3)}`);
+    };
+    document.querySelector("input").oninput = e => { state = { word: e.target.value.toLowerCase(), page: 0 }; draw(); };
+    document.querySelector("button").onclick = () => { state = { ...state, page: state.page + 1 }; draw(); };
+    draw();
+  </script>
+sort: What happens in which order: search, sort or cut into pages?
+  First: Filter by the search word
+  Then: Sort the hits
+  Last: Take the ten for this page
+order: The visitor types a new search word on page 5.
+  The word is stored in the state
+  The page is set back to 1
+  The data is filtered
+  The first hits are drawn
+  The number of hits is announced
+? Why does the search set the page back to 1? | The new list may not have five pages at all | Page numbers are deleted by typing in a field | The first page can be drawn faster than the others | So that the visitor has to look for it once again | Otherwise one sees an empty list.
+? When should sorting be left to the server? | When the page holds only a part of the data | When the names begin with a capital letter | When there are more than ten rows in a table | When two of the columns have the same name | Sorting 50 of 100,000 rows would be misleading.
+= Sound, pictures and drawing | Use what the browser can do.
+page: Draw on a **canvas**. Change the numbers, and draw a face.
+  <canvas width="300" height="160" style="border: 1px solid #aaa"></canvas>
+  <script>
+    const pen = document.querySelector("canvas").getContext("2d");
+    pen.fillStyle = "#dfe8f5";
+    pen.fillRect(0, 0, 300, 160);
+    pen.fillStyle = "tomato";
+    pen.beginPath();
+    pen.arc(150, 80, 40, 0, 2 * Math.PI);
+    pen.fill();
+    pen.font = "20px Arial";
+    pen.fillText("Hello", 20, 30);
+  </script>
+match: Look at `pen.arc(150, 80, 40, 0, 2 * Math.PI)`.
+  150 = the middle, counted from the left
+  80 = the middle, counted from the top
+  40 = the radius
+  2 * Math.PI = the full circle
+web: Draw a bar chart with SVG: for each number in `data`, a `rect` with the width 30, 10 pixels apart, whose **height** is the number and which stands on the bottom line (`y = 120 - number`).
+  <svg width="300" height="120" role="img" aria-label="Loaves sold per day"></svg>
+  <script>
+    const data = [40, 80, 60, 110];
+    // Your code. SVG elements are created with createElementNS("http://www.w3.org/2000/svg", "rect")
+  </script>
+  ---
+  <svg width="300" height="120" role="img" aria-label="Loaves sold per day"></svg>
+  <script>
+    const data = [40, 80, 60, 110];
+    const svg = document.querySelector("svg");
+    data.forEach((n, i) => {
+      const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      const values = { x: i * 40, y: 120 - n, width: 30, height: n, fill: "#24479b" };
+      for (const k in values) r.setAttribute(k, values[k]);
+      svg.append(r);
+    });
+  </script>
+  ---
+  $$("svg rect").length === 4 :: Four bars
+  $$("rect").map(r => r.getAttribute("height")).join() === "40,80,60,110" :: The heights are right
+  $$("rect").every(r => +r.getAttribute("y") + +r.getAttribute("height") === 120) :: All stand on the bottom line
+  $$("rect").map(r => +r.getAttribute("x")).join() === "0,40,80,120" :: They stand 40 pixels apart
+  box("rect").width > 20 :: The bars can be seen
+sort: canvas or SVG?
+  <canvas>: A game with hundreds of moving points ; Work on a photo
+  <svg>: A chart whose bars can be clicked ; A logo
+eval: From a value to a height: the largest should be 100 pixels high.
+  50 / 80 * 100 | 40 | 50 | 160
+  [20, 80].map(v => v / 80 * 100) | [20, 80] | [0.25, 1] | [25, 80]
+order: Draw a chart by script.
+  Find the largest value
+  Turn each value into a height
+  Create a bar for each
+  Write the values and names next to them
+  Describe the finding in words for screen readers
+page: An animation frame by frame. Let the ball turn around at the edge.
+  <canvas width="300" height="80" style="border: 1px solid #aaa"></canvas>
+  <script>
+    const pen = document.querySelector("canvas").getContext("2d");
+    let x = 20;
+    function frame() {
+      pen.clearRect(0, 0, 300, 80);
+      pen.beginPath(); pen.arc(x, 40, 12, 0, 7); pen.fill();
+      x += 1.5;
+      if (x < 330) requestAnimationFrame(frame);
+    }
+    frame();
+  </script>
+? What does a screen reader hear of a drawing on a canvas? | Nothing, unless you describe it in words | The colors of all the parts, one by one | The commands with which it was drawn | A short melody for each of the shapes | Write a text or a table next to it.
+? Why `clearRect` at the beginning of each frame? | Otherwise the old picture remains below the new one | Otherwise the canvas becomes larger with each frame | It sets the speed at which the pictures are shown | It tells the browser that the drawing is finished | Without it, the ball leaves a trail.
+? What must happen before a page may play sound? | The visitor has clicked or pressed something | The page has been open for a full minute | The volume is above 50 percent at that time | The page has been open in the browser for a full minute | Browsers protect people from sudden noise.
+= Project: a product finder | Combine search, filters and sorting.
+web: Build a finder. The state holds the search word, the category and the order. `draw()` shows the fitting products as `li` (`Name – $Price`), and `#info` says `2 of 4`. The search looks at the name (any letter case). The select `cat` filters (empty = all). The select `order` sorts by `name` or `price`. If nothing fits, `#info` says `Nothing found`.
+  <input id="q" type="search" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All</option><option>bread</option><option>cake</option></select>
+  <select id="order" aria-label="Order"><option>name</option><option>price</option></select>
+  <p id="info" role="status"></p>
+  <ul></ul>
+  <script>
+    const products = [
+      { name: "Rye", cat: "bread", price: 5 }, { name: "Cheesecake", cat: "cake", price: 4 },
+      { name: "Apple cake", cat: "cake", price: 9 }, { name: "Baguette", cat: "bread", price: 2 },
+    ];
+
+  </script>
+  ---
+  <input id="q" type="search" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All</option><option>bread</option><option>cake</option></select>
+  <select id="order" aria-label="Order"><option>name</option><option>price</option></select>
+  <p id="info" role="status"></p>
+  <ul></ul>
+  <script>
+    const products = [
+      { name: "Rye", cat: "bread", price: 5 }, { name: "Cheesecake", cat: "cake", price: 4 },
+      { name: "Apple cake", cat: "cake", price: 9 }, { name: "Baguette", cat: "bread", price: 2 },
+    ];
+    let state = { q: "", cat: "", order: "name" };
+
+    function visible({ q, cat, order }) {
+      return products
+        .filter(p => p.name.toLowerCase().includes(q.trim().toLowerCase()) && (!cat || p.cat === cat))
+        .sort((a, b) => order === "price" ? a.price - b.price : a.name.localeCompare(b.name));
+    }
+    function draw() {
+      const list = visible(state);
+      document.querySelector("#info").textContent = list.length ? `${list.length} of ${products.length}` : "Nothing found";
+      document.querySelector("ul").replaceChildren(...list.map(p => {
+        const li = document.createElement("li");
+        li.textContent = `${p.name} – $${p.price}`;
+        return li;
+      }));
+    }
+    document.addEventListener("input", e => {
+      if (e.target.id in state) {
+        state = { ...state, [e.target.id]: e.target.value };
+        draw();
+      }
+    });
+    draw();
+  </script>
+  ---
+  $$("li").map(text).join("; ") === "Apple cake – $9; Baguette – $2; Cheesecake – $4; Rye – $5" :: At first all are shown, sorted by name
+  (await type("#order", "price"), text($$("li")[0])) === "Baguette – $2" :: Sorting by price begins with the cheapest
+  (await type("#cat", "cake"), text("#info")) === "2 of 4" :: The category leaves two of four
+  (await type("#q", "APPLE"), $$("li").map(text).join()) === "Apple cake – $9" :: The search works together with the category
+  (await type("#q", "xyz"), text("#info") === "Nothing found" && $$("li").length === 0) === true :: Without hits, it says so
+match: What does the visitor do, and what changes in the state?
+  types “rye” = q
+  chooses “cake” = cat
+  chooses “price” = order
+  scrolls down = nothing
+sort: Where does it belong?
+  In visible, which only calculates: Filter by category ; Sort by price
+  In draw, which changes the page: Write “2 of 4” ; Create the li elements
+order: Add a filter “only new products”.
+  Add a checkbox to the HTML
+  Add onlyNew: false to the state
+  Listen to the checkbox
+  Add a condition to visible
+  Test it together with the search
+eval:
+  [3, 1, 2].filter(n => n > 1).sort((a, b) => a - b) | [1, 2, 3] | [3, 2] | [1]
+  "q" in { q: "", cat: "" } | false | '' | 'q'
+  ({ ["ca" + "t"]: 1 }) | {ca: 't'} | 1 | ['cat']
+spot: What do you find in a review?
+  const list = visible(state);
+  * products.sort(...) directly on the data :: It changes the original order for good. Sort a copy, or the list that filter returns.
+  * draw() calls set(), and set() calls draw() :: That never ends.
+  * if (state.q == false) :: An unclear comparison. Write state.q === "".
+? A visitor wants to send the search to a friend. What must happen? | The state has to appear in the address of the page | The friend has to be shown all of the products first | The page has to be sent as a picture by mail to them | The search word has to be stored on the visitor’s phone | You will learn this in the next category.
+? What makes this finder easy to test? | `visible` gets everything it needs and returns a list | All of the lines stand inside of one large function | It reads the search word directly from the page itself | It has fewer than a hundred lines and no comments | It needs neither page nor clicks.
+= Time and movement | Work with timers.
+```
+setTimeout(() => alert("Tea is ready"), 180000);    // once, after 3 minutes
+const id = setInterval(tick, 1000);                 // every second
+clearInterval(id);                                  // stop
+```
+page: A clock. Make it show the seconds as well, and stop it with a button.
+  <output style="font-size: 2rem"></output>
+  <script>
+    const show = () => document.querySelector("output").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    show();
+    const id = setInterval(show, 1000);
+  </script>
+web: Write a timer. `format(seconds)` turns 65 into `1:05`. The button `Start` counts down from the number of seconds in the field, once every 20 milliseconds (so that you can test it quickly). At 0 it stops, and `output` shows `Done`.
+  <label>Seconds <input type="number" value="3"></label>
+  <button>Start</button>
+  <output>0:03</output>
+  <script>
+    // Your code
+  </script>
+  ---
+  <label>Seconds <input type="number" value="3"></label>
+  <button>Start</button>
+  <output>0:03</output>
+  <script>
+    const format = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    const output = document.querySelector("output");
+    let id;
+    document.querySelector("button").addEventListener("click", () => {
+      clearInterval(id);
+      let left = Number(document.querySelector("input").value);
+      output.textContent = format(left);
+      id = setInterval(() => {
+        left--;
+        output.textContent = left > 0 ? format(left) : "Done";
+        if (left <= 0) clearInterval(id);
+      }, 20);
+    });
+  </script>
+  ---
+  format(65) === "1:05" && format(5) === "0:05" :: The time has the right form
+  ($("input").value = "100", await click("button"), await wait(60), /^1:\d\d$/.test(text("output"))) === true :: It counts down from 100
+  ($("input").value = "3", await click("button"), await wait(250), text("output")) === "Done" :: At 0 it shows Done
+  (await wait(80), text("output")) === "Done" :: And it stays there
+out: In which order?
+  console.log("one");
+  setTimeout(() => console.log("two"), 0);
+  console.log("three");
+  ---
+  one⏎two⏎three
+  two⏎one⏎three
+  three⏎one⏎two
+  why: Even with 0 milliseconds, the function waits until the running program is finished.
+match: What do you take?
+  show a message for 3 seconds = setTimeout
+  a clock = setInterval
+  a movement in a game = requestAnimationFrame
+  stop a repeated call = clearInterval
+eval:
+  String(5).padStart(2, "0") | 5 | '50' | '5'
+  Math.floor(125 / 60) + ":" + 125 % 60 | '2:05' | '2.08' | 7
+  3 * 60 * 1000 | 180 | 3000 | 63000
+sort: Exact, or only roughly?
+  Exact: The time that Date gives
+  Only roughly: The pause of setTimeout ; The beat of setInterval
+> For a real timer, note the time at which it ends, and work out what is left from the clock. A tab in the background counts more slowly.
+order: A message “Saved” that disappears.
+  Show the message
+  Start a timer for 3 seconds
+  Is there an older timer? Stop it first next time
+  Hide the message
+? A click on Start starts a second interval next to the first. What do you see? | The time runs down twice as fast | The time stands still until the end | The second click has no effect | The page is loaded once again | Call `clearInterval(id)` first.
+? What is wrong with a news ticker that changes every 2 seconds? | Many people cannot read so fast, and cannot stop it | The browser allows only one change in every 5 seconds | The visitor has to load the page again for each of them | News may not be shown by means of a script | Offer a button for pausing.
+= Check forms with care | Give clear messages.
+web: Check the form on sending. Name: must not be empty. Mail: must contain an `@`. For each wrong field, its message goes into the `small` below it, the field gets `aria-invalid="true"`, and the first wrong field gets the focus. If all is well, the form disappears (`hidden`) and `#ok` shows `Thank you, NAME!`.
+  <form novalidate>
+    <p><label>Name <input name="name" aria-describedby="e1"></label><br><small id="e1"></small></p>
+    <p><label>Mail <input name="mail" aria-describedby="e2"></label><br><small id="e2"></small></p>
+    <button>Send</button>
+  </form>
+  <p id="ok" role="status"></p>
+  <script>
+    // Your code
+  </script>
+  ---
+  <form novalidate>
+    <p><label>Name <input name="name" aria-describedby="e1"></label><br><small id="e1"></small></p>
+    <p><label>Mail <input name="mail" aria-describedby="e2"></label><br><small id="e2"></small></p>
+    <button>Send</button>
+  </form>
+  <p id="ok" role="status"></p>
+  <script>
+    const form = document.querySelector("form");
+    const checks = {
+      name: v => v ? "" : "Please enter your name.",
+      mail: v => v.includes("@") ? "" : "Please enter an address with an @, such as ana@example.com.",
+    };
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      let first = null;
+      for (const [name, check] of Object.entries(checks)) {
+        const field = form.elements[name], message = check(field.value.trim());
+        document.getElementById(field.getAttribute("aria-describedby")).textContent = message;
+        field.setAttribute("aria-invalid", message !== "");
+        if (message && !first) first = field;
+      }
+      if (first) return first.focus();
+      form.hidden = true;
+      document.querySelector("#ok").textContent = `Thank you, ${form.elements.name.value.trim()}!`;
+    });
+  </script>
+  ---
+  (await submit("form"), text("#e1").length > 5 && text("#e2").length > 5) === true :: Both messages appear
+  document.activeElement === $("[name=name]") && $("[name=name]").getAttribute("aria-invalid") === "true" :: The first wrong field has the focus
+  (await type("[name=name]", "Ana"), await submit("form"), text("#e1") === "" && document.activeElement === $("[name=mail]")) === true :: A corrected field loses its message
+  (await type("[name=mail]", "ana@x.org"), await submit("form"), $("form").hidden && text("#ok") === "Thank you, Ana!") === true :: In the end, the thanks appear
+match: What is it for?
+  novalidate = turns off the messages of the browser, since you show your own
+  aria-invalid = tells screen readers that the field is wrong
+  aria-describedby = reads the message along with the field
+  role="status" = the text is announced when it changes
+sort: A good message?
+  Good: Please enter a date after today ; This name is taken. Try ana.ruiz
+  Poor: Error! ; Input not valid ; You did it wrong
+order: The visitor presses “Send”.
+  Stop the normal sending
+  Check all fields
+  Show the messages next to the fields
+  Move the focus to the first wrong one
+  If all is well, send and say thank you
+page: The browser can do much by itself. `:user-invalid` colors a field only after someone has been there.
+  <style>input:user-invalid { border: 2px solid crimson; }</style>
+  <form><label>Mail <input type="email" required></label> <button>Send</button></form>
+  <script>
+    const field = document.querySelector("input");
+    field.addEventListener("invalid", () => field.setCustomValidity(field.value ? "Something is missing, perhaps the @?" : "We need your address to answer."));
+    field.addEventListener("input", () => field.setCustomValidity(""));
+    document.querySelector("form").addEventListener("submit", e => { e.preventDefault(); console.log("sent"); });
+  </script>
+spot: What makes the form unfriendly?
+  Every message stands next to its field
+  * After a mistake, all fields are empty :: Keep what was typed.
+  * The button “Send” is gray and nobody says why :: Let people press it, and then explain.
+  * The messages are only red :: Add words and a sign.
+? Why check again on the server? | Anyone can send data without this page | The browser forgets the result of the check | The server knows more letters than a browser | So that the visitor has to wait a little longer | You heard it in Stage 1, and it stays true.
+? Someone presses “Send” twice quickly. What helps? | Disable the button while it is being sent | Make the button smaller after the first click | Ask on the next page whether it was meant | Send the form only every second time | And the server should notice doubles.
+= Tabs and folding parts | Build controls that everybody can use.
+Some controls do not exist in HTML. Then you build them, together with the roles and keys people expect.
+```
+<div role="tablist">
+  <button role="tab" aria-selected="true" aria-controls="p1" id="t1">Tours</button>
+  <button role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Prices</button>
+</div>
+<div role="tabpanel" id="p1" aria-labelledby="t1">...</div>
+<div role="tabpanel" id="p2" aria-labelledby="t2" hidden>...</div>
+```
+match: What does it tell a screen reader?
+  role="tab" = this button chooses a part
+  aria-selected="true" = this one is chosen
+  aria-controls="p1" = which part belongs to it
+  role="tabpanel" = here is the part itself
+web: Bring the tabs to life. A click chooses a tab: `aria-selected` is `true` only for it, only its part is visible, and only it has `tabindex="0"` (the others `-1`). The arrow keys right and left choose the next or previous one, from the last to the first and back, and move the focus.
+  <div role="tablist">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true" tabindex="0">Tours</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Prices</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Contact</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1">Three tours</div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>From $12</div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>Call us</div>
+  <script>
+    // Your code
+  </script>
+  ---
+  <div role="tablist">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true" tabindex="0">Tours</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Prices</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Contact</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1">Three tours</div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>From $12</div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>Call us</div>
+  <script>
+    const tabs = [...document.querySelectorAll("[role=tab]")];
+    function choose(tab) {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      }
+      tab.focus();
+    }
+    const list = document.querySelector("[role=tablist]");
+    list.addEventListener("click", e => {
+      if (tabs.includes(e.target)) choose(e.target);
+    });
+    list.addEventListener("keydown", e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const at = tabs.findIndex(t => t.getAttribute("aria-selected") === "true");
+      choose(tabs[(at + step + tabs.length) % tabs.length]);
+    });
+  </script>
+  ---
+  (await click("#t2"), $$("[role=tabpanel]").map(p => p.hidden).join()) === "true,false,true" :: A click shows only its part
+  $$("[role=tab]").map(t => t.getAttribute("aria-selected") + t.tabIndex).join() === "false-1,true0,false-1" :: Only this tab is selected and reached by Tab
+  (await press("#t2", "ArrowRight"), $("#p3").hidden === false && document.activeElement === $("#t3")) === true :: The right arrow goes on, with the focus
+  (await press("#t3", "ArrowRight"), $("#p1").hidden) === false :: After the last comes the first
+  (await press("#t1", "ArrowLeft"), $("#p3").hidden) === false :: The left arrow goes back to the last
+eval: The trick with `%` for going around in a circle of 3:
+  (2 + 1 + 3) % 3 | 3 | 6 | 1
+  (0 - 1 + 3) % 3 | -1 | 3 | 0
+sort: Is there an element that does it already?
+  Yes, use it: Open and close a text (details) ; A window above the page (dialog) ; Suggestions while typing (datalist)
+  No, build it: Tabs ; A tree of folders
+order: Build a control that HTML does not have.
+  Look whether HTML has it after all
+  Read how it should behave (ARIA Authoring Practices)
+  Begin with HTML that works without a script
+  Add roles, states and keys
+  Test with keyboard and screen reader
+page: Folding questions with `details`, of which only one is open: they share the same `name`. No script is needed.
+  <details name="faq"><summary>Do you deliver?</summary><p>Yes, on weekdays.</p></details>
+  <details name="faq"><summary>Can I pay by card?</summary><p>Yes.</p></details>
+  <details name="faq"><summary>Is there parking?</summary><p>Behind the house.</p></details>
+? Why does only the chosen tab have `tabindex="0"`? | Tab leads into the group once, and the arrows move within it | The browser does not allow more than one such element on a page | The other tabs would be shown in another color otherwise | It makes the chosen tab larger than all of the others | With ten tabs, one would press Tab ten times to get past them.
+? A slideshow changes its picture every three seconds. What does it need at least? | A button to stop it, and buttons for each picture | A loud sound with each change of the picture | Pictures that all show the same thing in new colors | A second slideshow, for people who read slowly | Better still: do not let it start by itself.
+= Project: a memory game | Build a small game.
+web: Build the core of a memory game. `cards` holds the pairs, already mixed. Draw a button for each card, which shows `?`. A click turns it over (shows the sign and gets the class `open`). If two open ones are equal, both get the class `found`. If they differ, both turn back after 50 milliseconds. Meanwhile, further clicks do nothing. `#tries` counts the pairs that were turned over: `1 tries`.
+  <div id="game"></div>
+  <p id="tries">0 tries</p>
+  <script>
+    const cards = ["A", "B", "B", "A"];
+
+  </script>
+  ---
+  <div id="game"></div>
+  <p id="tries">0 tries</p>
+  <script>
+    const cards = ["A", "B", "B", "A"];
+    const game = document.querySelector("#game");
+    let open = [], tries = 0, busy = false;
+    for (const c of cards) {
+      const b = document.createElement("button");
+      b.textContent = "?";
+      b.dataset.sign = c;
+      game.append(b);
+    }
+    game.addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b || busy || b.classList.contains("open") || b.classList.contains("found")) return;
+      b.classList.add("open");
+      b.textContent = b.dataset.sign;
+      open.push(b);
+      if (open.length < 2) return;
+      document.querySelector("#tries").textContent = `${++tries} tries`;
+      const [x, y] = open;
+      open = [];
+      if (x.dataset.sign === y.dataset.sign) {
+        for (const c of [x, y]) c.classList.replace("open", "found");
+        return;
+      }
+      busy = true;
+      setTimeout(() => {
+        for (const c of [x, y]) {
+          c.classList.remove("open");
+          c.textContent = "?";
+        }
+        busy = false;
+      }, 50);
+    });
+  </script>
+  ---
+  $$("#game button").map(text).join() === "?,?,?,?" :: Four cards lie face down
+  (await click($$("#game button")[0]), text($$("#game button")[0]) === "A" && $$("#game button")[0].classList.contains("open")) === true :: A click turns a card over
+  (await click($$("#game button")[1]), await click($$("#game button")[2]), text($$("#game button")[2])) === "?" :: While two are open, a third click does nothing
+  (await wait(120), $$("#game button").map(text).join()) === "?,?,?,?" :: Different cards turn back
+  (await click($$("#game button")[0]), await click($$("#game button")[3]), await wait(120), $$(".found").length === 2 && text($$("#game button")[0]) === "A") === true :: Equal cards stay open
+  text("#tries") === "2 tries" :: Two tries were counted
+match: What is stored where?
+  open = the cards turned over at the moment
+  busy = whether the game is waiting
+  tries = how many pairs were turned over
+  data-sign = which sign lies under the card
+sort: A rule of the game, or the display?
+  Rule: Two equal cards stay open ; A try is a pair
+  Display: Cards turn with a movement ; Found cards are green
+order: Build a game in small steps.
+  Draw the cards
+  Turn one over with a click
+  Compare two
+  Turn them back after a pause
+  Count and notice the end
+spot: What mistakes did testers find?
+  Two different cards turn back
+  * Clicking the same card twice counts as a pair :: Leave out cards that are already open.
+  * With quick clicks, three cards lie open :: Lock the game during the pause.
+  * The sign can be read in the developer tools :: For a memory game with friends that is fine, for a contest it is not.
+eval:
+  ["A", "B"].flatMap(c => [c, c]) | ['A', 'B'] | [['A', 'A'], ['B', 'B']] | ['A', 'B', 'A', 'B']
+  [true, true].every(Boolean) | [true, true] | 2 | false
+? How do you notice the end of the game? | All cards have been found | The time is over | Two cards are open at the same time | The visitor closes the page | `cards.every(...)`, or count the pairs.
+? How do blind people play this? | Each card says its place and its sign when opened | Not at all, since memory is a game for the eyes only | They ask someone else to turn over the cards for them | With larger cards that have strong colors | `aria-label="Card 3, closed"` makes it possible.
+= Project: a budget with a chart | Finish the category.
+web: Build a small budget app. The form adds an entry with text and amount (amounts below 0 are expenses). `draw()` shows all entries as `li`, the balance in `#balance` (such as `$150.00`, negative as `-$20.00`), and the balance gets the class `minus` below 0. Each entry has a button `Remove`. Entries without a text or with an amount of 0 are not added.
+  <form>
+    <label>Text <input name="text"></label>
+    <label>Amount <input name="amount" type="number" step="0.01"></label>
+    <button>Add</button>
+  </form>
+  <ul></ul>
+  <p>Balance: <strong id="balance">$0.00</strong></p>
+  <script>
+    let entries = [];
+
+  </script>
+  ---
+  <form>
+    <label>Text <input name="text"></label>
+    <label>Amount <input name="amount" type="number" step="0.01"></label>
+    <button>Add</button>
+  </form>
+  <ul></ul>
+  <p>Balance: <strong id="balance">$0.00</strong></p>
+  <script>
+    let entries = [];
+    let nextId = 1;
+    const form = document.querySelector("form"), list = document.querySelector("ul"), balance = document.querySelector("#balance");
+    const money = cents => `${cents < 0 ? "-" : ""}$${(Math.abs(cents) / 100).toFixed(2)}`;
+
+    function draw() {
+      list.replaceChildren(...entries.map(e => {
+        const li = document.createElement("li"), b = document.createElement("button");
+        b.textContent = "Remove";
+        b.dataset.id = e.id;
+        li.append(`${e.text}: ${money(e.cents)} `, b);
+        return li;
+      }));
+      const sum = entries.reduce((s, e) => s + e.cents, 0);
+      balance.textContent = money(sum);
+      balance.classList.toggle("minus", sum < 0);
+    }
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const text = form.elements.text.value.trim(), cents = Math.round(Number(form.elements.amount.value) * 100);
+      if (!text || !cents) return;
+      entries = [...entries, { id: nextId++, text, cents }];
+      form.reset();
+      draw();
+    });
+    list.addEventListener("click", e => {
+      if (!e.target.dataset.id) return;
+      entries = entries.filter(x => x.id !== Number(e.target.dataset.id));
+      draw();
+    });
+  </script>
+  ---
+  (await type("[name=text]", "Salary"), await type("[name=amount]", "200"), await submit("form"), text("#balance")) === "$200.00" :: An income raises the balance
+  (await type("[name=text]", "Shoes"), await type("[name=amount]", "-49.9"), await submit("form"), text("#balance")) === "$150.10" :: An expense lowers it
+  (await type("[name=text]", ""), await type("[name=amount]", "5"), await submit("form"), $$("li").length) === 2 :: Without a text, nothing is added
+  (await click($$("li button")[0]), text("#balance")) === "-$49.90" :: Removing an entry corrects the balance
+  $("#balance").classList.contains("minus") === true && $$("li").length === 1 :: Below 0, it has the class minus
+match: Which decision has which reason?
+  amounts in cents = no rounding errors when adding up
+  the balance is never stored = it is always added up from the entries
+  textContent and append with texts = no foreign code can get in
+  form.reset() = ready for the next entry
+eval:
+  0.1 * 3 | 0.3 | 0.03 | '0.3'
+  Math.round(49.9 * 100) | 49 | 499 | 50
+  (Math.abs(-4990) / 100).toFixed(2) | '-49.90' | 49.9 | '4990.00'
+sort: What would you add next?
+  Useful: Store the entries ; Categories with a chart
+  Can wait: Confetti when saving ; Twelve color schemes
+order: From an idea to an app.
+  Write down what one should be able to do
+  Decide on the state
+  Write draw for a given state
+  Add the events, one by one
+  Store the state
+  Try it with other people
+spot: A look at the code of a friend.
+  entries = entries.filter(x => x.id !== id);
+  * let balance = 0; and then changed at five places :: Work it out from the entries.
+  * li.innerHTML = text; :: Dangerous. Use textContent.
+  * document.querySelector("#balance").textContent.slice(1) as the current sum :: Never read data from the page. Read the state.
+? What is the most important idea of this category? | State, draw, events: one round for everything | Each click should change as many elements as it can | The page itself is the best place to store the data | Every element needs its own function and its own file | It carries small games and large apps alike.
+? What can you do after Stage 3? | Build pages and small apps that react | Run a server for millions of visitors | Build apps for a phone’s app store | Store the data of all visitors safely | Next: loading data, storing it, and access for everyone.

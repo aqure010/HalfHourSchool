@@ -4,6 +4,9 @@ from playwright.async_api import async_playwright
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
+    def end_headers(self):
+        if self.path == '/frame': self.send_header('Content-Security-Policy', re.search(r'\n/frame\n.*?\n  Content-Security-Policy: ([^\n]*)', open(os.path.join(ROOT, '_headers')).read(), re.S)[1])
+        super().end_headers()
     def translate_path(self, path): return super().translate_path('/frame.html' if path == '/frame' else path)  # as Cloudflare does
 JS = """async j => { const { runWeb } = await import('/js/web.js'), view = document.body.appendChild(document.createElement('div')); view.style.width = '760px';
   const run = async (src, tests) => { const r = await runWeb(view, { src, tests, setup: j.setup, width: j.width, js: j.js }); if (r.stopped) throw new Error('stopped, a loop never ends'); return r; };
@@ -26,12 +29,14 @@ async def main(jobs):
     if rest:
         s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=ROOT)); threading.Thread(target=s.serve_forever, daemon=True).start()
         async with async_playwright() as p:
-            b = await p.chromium.launch(executable_path=shutil.which('google-chrome'), args=['--no-sandbox'])
+            b = await p.chromium.launch(executable_path=shutil.which('google-chrome'), args=['--no-sandbox', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows'])
             async def work():
                 pg = await b.new_page(); await pg.goto(f'http://127.0.0.1:{s.server_port}/js/config.js')
                 while rest:
                     i = rest.pop(0)
-                    try: answers[i] = await pg.evaluate(JS, jobs[i])
+                    try:
+                        answers[i] = await pg.evaluate(JS, jobs[i])
+                        if 'sol' in jobs[i] and answers[i]['sol']: await asyncio.sleep(1); answers[i] = await pg.evaluate(JS, jobs[i])  # once more: a picture may have come late
                     except Exception as e: answers[i] = {'sol': str(e)[:300], 'start': False} if 'sol' in jobs[i] else str(e)[:300]
             await asyncio.gather(*(work() for _ in range(8))); await b.close()
     print(json.dumps(answers))

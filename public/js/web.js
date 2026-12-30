@@ -1,6 +1,6 @@
 // Runs a learner's web page in a sandboxed frame, and brings back what it printed and how the checks went.
 const once = (place, job, width) => new Promise((ok, no) => {
-  const f = document.createElement('iframe'); f.className = 'webframe'; f.title = 'Your page'; f.setAttribute('sandbox', 'allow-scripts allow-forms'); if (width) { f.style.width = width + 'px'; f.style.boxSizing = 'content-box'; }
+  const f = document.createElement('iframe'); f.className = 'webframe'; f.title = 'Your page'; f.setAttribute('sandbox', 'allow-scripts allow-forms'); f.allow = 'focus-without-user-activation *'; if (width) { f.style.width = width + 'px'; f.style.boxSizing = 'content-box'; }
   const end = () => { removeEventListener('message', hear); clearTimeout(timer); }, timer = setTimeout(() => { end(); f.remove(); ok({ stopped: 10 }); }, 10000);
   const hear = ({ source, data }) => { if (source !== f.contentWindow) return;
     if (data.stopped) { end(); f.remove(); ok({ stopped: data.stopped }); } else if (data.ready) f.contentWindow.postMessage({ hhs: 1, ...job }, '*');
