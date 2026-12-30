@@ -1,0 +1,1057 @@
+= What happens when code calls a model | See the request and the reply.
+A chat window hides a simple exchange. Your program sends a **request** over the internet, and the service sends a **reply**. This is called an **API**: an agreed way for programs to talk to each other.
+```
+from anthropic import Anthropic
+client = Anthropic()                      # finds your key in the environment
+reply = client.messages.create(
+    model="MODEL_NAME",
+    max_tokens=500,
+    messages=[{"role": "user", "content": "Name three uses of salt."}],
+)
+```
+Real calls cost money and give a different answer each time. In these lessons you use a **practice model** with prepared replies. It is free, and it lets your program be tested. Professionals test in the same way.
+play: Ask the practice model. Then print the whole `reply` to see what else came back.
+  from practice import Model
+  model = Model(["Seasoning, preserving food, melting ice."])
+
+  reply = model.ask([{"role": "user", "content": "Name three uses of salt."}])
+  print(reply["text"])
+match: What does each part of a request do?
+  model = says which model should answer
+  max_tokens = sets the longest reply you accept
+  messages = holds the conversation so far
+  the API key = proves who is asking, and who pays
+order: Follow one call from start to end.
+  Your program builds a list of messages
+  The request travels to the service
+  The model writes its reply token by token
+  The service sends the reply back
+  Your program reads the text and uses it
+py: Write `ask(model, question)` that sends the question as one user message and returns only the text of the reply.
+  from practice import Model
+  # Your code
+  ---
+  from practice import Model
+
+  def ask(model, question):
+      reply = model.ask([{"role": "user", "content": question}])
+      return reply["text"]
+  ---
+  ask(Model(["Paris"]), "Capital of France?") == "Paris" :: Returns the text of the reply
+  (lambda m: (ask(m, "Hi"), m.calls[0]["messages"][0]["content"])[1])(Model(["x"])) == "Hi" :: Sends your question in the message
+? What is an API key like? | A password tied to a bill | A setting that decides how the model answers | The name of a model | A setting for the tone | Anyone who has it can spend your money.
+? Why practice with prepared replies? | The program can be tested the same way every time | The prepared replies are better than those of a real model | Real models cannot be called from code | It hides mistakes in the program | When the logic works, you swap in the real service.
+
+= Keep your key safe | Store secrets outside the code.
+People publish code with keys in it every day, and automated scanners find them within minutes. Never type a key into a program. Put it in an **environment variable**, a setting that lives on the computer, and read it from there.
+```
+import os
+key = os.environ["AI_KEY"]      # stops with a KeyError if it is missing
+```
+sort: Safe place for a key?
+  Safe: An environment variable ; The secrets page of your hosting service ; A password manager
+  Not safe: The first line of the program ; A public repository ; A screenshot in a team chat ; JavaScript that runs in the visitor’s browser
+py: Write `load_key(env)` that takes a dictionary of settings and returns the value of `AI_KEY` without spaces at the ends. If it is missing or empty, raise a `ValueError` whose message names `AI_KEY`.
+  # Your code
+
+  def message(env):
+      try:
+          load_key(env)
+      except ValueError as e:
+          return str(e)
+  ---
+  def load_key(env):
+      key = env.get("AI_KEY", "").strip()
+      if not key:
+          raise ValueError("Set AI_KEY before you start the program")
+      return key
+
+  def message(env):
+      try:
+          load_key(env)
+      except ValueError as e:
+          return str(e)
+  ---
+  load_key({"AI_KEY": " abc "}) == "abc" :: Returns a clean key
+  "AI_KEY" in (message({}) or "") :: A missing key gives a helpful error
+  "AI_KEY" in (message({"AI_KEY": "  "}) or "") :: An empty key does too
+order: Your key was published by mistake. What do you do, and in which order?
+  Cancel the key on the provider’s website
+  Create a new key
+  Put the new key in the environment
+  Remove the old key from the code
+  Check the bill for use that was not yours
+py: Logs must never show a full key. Write `mask(key)` that returns the last 4 characters with `...` in front, such as `...9f2c`.
+  # Your code
+  ---
+  def mask(key):
+      return "..." + key[-4:]
+  ---
+  mask("sk-abcdef9f2c") == "...9f2c" :: Shows only the last four characters
+  "abcdef" not in mask("sk-abcdef9f2c") :: Hides the rest
+match: Which protection does what?
+  a spending limit = caps the damage when a key leaks
+  one key per project = lets you cancel one without breaking the others
+  a .gitignore file = keeps the local settings file out of the repository
+  a server between browser and model = keeps the key away from visitors
+? You deleted the key from the code but it was public for an hour. Is it safe now? | No, cancel it | Yes, it is gone from the file | Yes, if nobody told you otherwise | Only if the repository is small | The history still holds it, and copies may exist.
+? Why must a public web page not call the model with your key? | Visitors can read everything the page sends | Browsers cannot reach the internet | The page would have to wait too long for the answer | The model refuses web pages | Let your own server make the call.
+
+= Conversations are lists | Give the model its memory.
+A model remembers **nothing** between calls. To continue a conversation, you send the whole list of messages again, with the new one at the end.
+```
+messages = [
+    {"role": "user", "content": "My name is Ana."},
+    {"role": "assistant", "content": "Nice to meet you, Ana."},
+    {"role": "user", "content": "What is my name?"},
+]
+```
+play: This practice model answers from what it is given. Remove the first two messages and run it again.
+  from practice import Model
+  def answer(messages):
+      text = " ".join(m["content"] for m in messages)
+      return "Your name is Ana." if "Ana" in text else "You have not told me your name."
+
+  model = Model(answer)
+  messages = [
+      {"role": "user", "content": "My name is Ana."},
+      {"role": "assistant", "content": "Nice to meet you, Ana."},
+      {"role": "user", "content": "What is my name?"},
+  ]
+  print(model.ask(messages)["text"])
+sort: Which role does the message have?
+  user: A question typed by a customer ; A document that you add for the model to read
+  assistant: The model’s earlier reply ; An example answer that you wrote for the model
+py: Write `chat(model, history, text)`. It adds the user’s text to the list `history`, asks the model with the whole list, adds the reply as an assistant message, and returns the reply text.
+  from practice import Model
+  # Your code
+  ---
+  from practice import Model
+
+  def chat(model, history, text):
+      history.append({"role": "user", "content": text})
+      reply = model.ask(history)
+      history.append({"role": "assistant", "content": reply["text"]})
+      return reply["text"]
+  ---
+  (lambda m, h: (chat(m, h, "Hi"), chat(m, h, "Bye")))(Model(["Hello", "See you"]), []) == ("Hello", "See you") :: Returns each reply
+  (lambda m, h: (chat(m, h, "Hi"), chat(m, h, "Bye"), [x["role"] for x in h])[2])(Model(["a", "b"]), []) == ["user", "assistant", "user", "assistant"] :: The history holds both sides, in order
+  (lambda m, h: (chat(m, h, "Hi"), chat(m, h, "Bye"), len(m.calls[1]["messages"]))[2])(Model(["a", "b"]), []) == 3 :: The second call sends all three messages
+out: How many messages are sent in the third round of a chat?
+  history = []
+  for turn in range(3):
+      history.append("user")
+      sent = len(history)
+      history.append("assistant")
+  print(sent)
+  ---
+  3
+  6
+  1
+  why: Rounds one and two added four messages. The new question makes five.
+match: What goes wrong in the list?
+  the assistant messages are missing = the model does not know what it said before
+  the newest question is missing = the model answers the old one again
+  two customers share one list = one person sees the other’s details
+  the list is never shortened = every round costs more than the last
+? Where is the memory of a chat program? | In the list that your program keeps | Inside the model | Inside the model, which learns from every chat | In the user’s keyboard | The service may store logs, but the model starts fresh on every call.
+? Why does a long chat get more expensive with each round? | The whole history is sent again | The model gets tired | Later answers are better | Later answers need more computing power per word | You pay for all tokens that go in, each time.
+
+= Give standing instructions | Set the role and the rules with a system prompt.
+The **system prompt** holds what is true for every message: who the assistant is, what it may do, which tone it uses. The user’s messages hold the task of the moment.
+```
+reply = client.messages.create(
+    model="MODEL_NAME", max_tokens=300,
+    system="You answer questions about our bakery. If you do not know, say so and give the phone number.",
+    messages=messages,
+)
+```
+sort: Where does it belong?
+  System prompt: Answer in two sentences at most ; You help customers of a bakery ; Never promise a refund
+  User message: Do you have rye bread today? ; Here is my order number, 4417
+py: Write `make_system(shop, rules)` that returns a text starting with `You help customers of {shop}.`, then each rule on its own line with `- ` in front.
+  # Your code
+  ---
+  def make_system(shop, rules):
+      lines = [f"You help customers of {shop}."]
+      for rule in rules:
+          lines.append("- " + rule)
+      return "\n".join(lines)
+  ---
+  make_system("Sun Bakery", ["Be brief", "No refunds"]) == "You help customers of Sun Bakery.\n- Be brief\n- No refunds" :: Builds the whole text
+  make_system("X", []) == "You help customers of X." :: Works without rules
+prompt: Write a system prompt for an assistant that answers questions from tenants of an apartment building. It must name its job, its limits, and what to do when it does not know.
+  + Names the job :: tenant|resident|building|apartment
+  + Sets a limit :: never|do not|don.t|only|must not
+  + Says what to do when unsure :: (not know|unsure|not sure|cannot answer|no answer|don.t know)
+  + Gives the length or tone :: brief|short|sentences?|polite|friendly|plain
+  = You answer questions from tenants of the Lake Street apartment building. Use only the house rules below. Never promise repairs on a date. If you do not know, say so and give the office number. Two short, friendly sentences.
+play: See what the service receives. Change the system prompt.
+  from practice import Model
+  model = Model(["We open at 7."])
+  model.ask([{"role": "user", "content": "When do you open?"}],
+            system="You help customers of Sun Bakery. Two sentences at most.")
+  print(model.calls[0]["system"])
+match: Which sentence of a system prompt does which job?
+  “You help tenants of one building.” = gives the role
+  “Use only the house rules below.” = limits the sources
+  “If you do not know, say so.” = plans for missing knowledge
+  “Answer in plain English, two sentences.” = sets the style
+> A system prompt steers the model. It is **not a lock**. A determined user can sometimes talk a model out of its rules, so real limits belong in your code.
+? A rule must never be broken, such as “no refund above $50”. Where must it be enforced? | In your code | In the system prompt, in capitals | In the user’s message | In the reply, as a warning | Prompts are followed most of the time. Code is followed every time.
+? What should not be in a system prompt? | Secrets that users must never see | The name of the shop | The opening hours, because they may change later | The opening hours | Assume that users can get a model to reveal it.
+
+= Settings that change the answer | Choose length, variety and an ending.
+|Setting|What it does
+|`max_tokens`|Hard stop for the length. The text is simply cut off.
+|`temperature`|Variety. Low gives steady answers, high gives varied ones. Some newer models no longer accept it.
+|`stop_sequences`|End as soon as this text appears.
+Every reply says **why** it ended. If the reason is the length limit, the answer is incomplete.
+play: Set `max_tokens` to 100 and compare `stop`.
+  from practice import Model
+  model = Model(["Water the plants twice a week, more often in hot weather, and never at noon."])
+  reply = model.ask([{"role": "user", "content": "How do I water plants?"}], max_tokens=5)
+  print(reply["text"])
+  print("Ended because:", reply["stop"])
+py: Write `complete(model, question)` that asks with `max_tokens=20`. If the reply ended because of the length (`"length"`), ask once more with `max_tokens=200`. Return the text.
+  from practice import Model
+  # Your code
+  ---
+  from practice import Model
+
+  def complete(model, question):
+      messages = [{"role": "user", "content": question}]
+      reply = model.ask(messages, max_tokens=20)
+      if reply["stop"] == "length":
+          reply = model.ask(messages, max_tokens=200)
+      return reply["text"]
+  ---
+  complete(Model(["Short."]), "Hi") == "Short." :: A short answer is returned at once
+  len(complete(Model(["x" * 300, "x" * 300]), "Hi")) == 300 :: A long answer is asked for again
+  (lambda m: (complete(m, "Hi"), len(m.calls))[1])(Model(["Short.", "never"])) == 1 :: A short answer needs one call only
+sort: Low or high variety?
+  Low: Sort tickets into five groups ; Read the total from an invoice ; Answer a policy question
+  High: Suggest twenty names for a café ; Write three different openings for a story
+match: What does the reason for stopping tell you?
+  end of turn = the model finished what it wanted to say
+  max tokens = the answer was cut off by your limit
+  stop sequence = the text you named has appeared
+  tool use = the model wants your program to do something first
+out: Does a limit make the model write shorter?
+  answer = "one two three four five six"
+  limit = 3
+  print(" ".join(answer.split()[:limit]))
+  ---
+  one two three four five six
+  a short summary
+  one, two and three.
+  why: A limit cuts. To get a short answer, ask for one in the prompt.
+? You want an answer of two sentences. What is the right way? | Ask for two sentences, and set a limit a bit above that | Set `max_tokens` to 40, since the model will plan for it | Set the temperature to 0 | Cut the answer after 20 letters | The prompt shapes the length. The limit only protects you.
+? Does temperature 0 make the answers correct? | No, only steadier | Yes, because no chance is involved | Yes, for numbers | Only in English | A wrong answer can be repeated very steadily.
+
+= Ask for data, not prose | Get JSON that a program can use.
+A program cannot use “The total seems to be around forty dollars”. It needs data. Tell the model the exact **shape**: the field names, the type of each, and what to write when something is missing.
+```
+Return only JSON with these fields:
+  name: text
+  total: number, without a currency sign
+  due: date as YYYY-MM-DD, or null if the letter gives none
+```
+order: Turn a letter into data.
+  Describe the fields and their types
+  Add the letter to the prompt
+  Ask the model
+  Read the reply as JSON
+  Check every value before you use it
+py: Write `extract(model, letter)` that asks the model and returns the reply as a Python dictionary. The prompt must contain the word `JSON` and the letter itself.
+  import json
+  from practice import Model
+  # Your code
+  ---
+  import json
+  from practice import Model
+
+  def extract(model, letter):
+      prompt = f"Return only JSON with the fields name and total.\n\nLetter:\n{letter}"
+      reply = model.ask([{"role": "user", "content": prompt}])
+      return json.loads(reply["text"])
+  ---
+  extract(Model(['{"name": "Ana", "total": 40.5}']), "Dear Ana ...") == {"name": "Ana", "total": 40.5} :: Returns a dictionary
+  (lambda m: (extract(m, "Dear Bo"), m.calls[0]["messages"][0]["content"])[1])(Model(["{}"])).count("Dear Bo") == 1 :: The prompt contains the letter
+  "JSON" in (lambda m: (extract(m, "x"), m.calls[0]["messages"][0]["content"])[1])(Model(["{}"])) :: The prompt asks for JSON
+sort: Is the field description clear enough for a program?
+  Clear: total: number, without a currency sign ; due: date as YYYY-MM-DD, or null ; urgent: true or false
+  Unclear: total: the amount ; date: when it is due ; mood: how they feel
+match: Which value belongs in which type of field?
+  40.5 = a number
+  "2027-03-15" = a date as text in a fixed form
+  null = nothing was found
+  ["roof", "door"] = a list of several items
+prompt: Write a prompt that reads a restaurant review and returns JSON with a rating from 1 to 5, the dish that was mentioned, and whether the person will come back.
+  + Asks for JSON :: json
+  + Names the rating with its range :: 1 (to|-|–) 5|one to five
+  + Names the dish :: dish|food|meal
+  + Has a yes or no field :: true or false|true/false|yes or no|boolean
+  + Says what to do when something is missing :: null|missing|not mentioned|unknown
+  = Return only JSON with: rating, a whole number 1 to 5; dish, the dish that is mentioned, or null if none; returns, true or false, or null if the review does not say.
+? Why allow `null` for a missing date? | So the model need not invent one | JSON requires one null | It makes the reply shorter | JSON files must contain at least one null | Without a way out, a model tends to fill the gap.
+? Many services offer “structured output” with a schema. What does it guarantee? | The shape of the reply | That every value is true | That the reply is free | That the letter was read | The form is right. The content still needs checking.
+
+= When the JSON is broken | Read replies that are almost right.
+Without a schema feature, models sometimes wrap JSON in a sentence or in a code fence. Clean it, read it, and have a plan for when that fails.
+out: What does this print?
+  import json
+  text = 'Here you go: {"a": 1}'
+  start, end = text.find("{"), text.rfind("}")
+  print(json.loads(text[start:end + 1])["a"])
+  ---
+  {"a": 1}
+  Here you go
+  error
+  why: Only the part from the first to the last curly bracket is read.
+py: Write `read_json(text)` that returns the data between the first `{` and the last `}`. Return `None` when there are no brackets or the text between them is not valid JSON.
+  import json
+  # Your code
+  ---
+  import json
+
+  def read_json(text):
+      start, end = text.find("{"), text.rfind("}")
+      if start < 0 or end < start:
+          return None
+      try:
+          return json.loads(text[start:end + 1])
+      except ValueError:
+          return None
+  ---
+  read_json('{"a": 1}') == {"a": 1} :: Reads clean JSON
+  read_json('Sure! ```json\n{"a": 1}\n```') == {"a": 1} :: Reads JSON with text and a fence around it
+  read_json("Sorry, I cannot help") is None :: Gives `None` when there is none
+  read_json('{"a": 1,}') is None :: Gives `None` for broken JSON
+py: Write `ask_json(model, prompt, tries=3)`. It asks, reads the reply with `read_json`, and returns the data. If reading fails, it asks again, up to `tries` times in all. Then it raises a `ValueError`.
+  import json
+  from practice import Model
+
+  def read_json(text):
+      try:
+          return json.loads(text)
+      except ValueError:
+          return None
+
+  # Your code
+
+  def gives_up(model):
+      try:
+          ask_json(model, "x")
+      except ValueError:
+          return len(model.calls)
+  ---
+  import json
+  from practice import Model
+
+  def read_json(text):
+      try:
+          return json.loads(text)
+      except ValueError:
+          return None
+
+  def ask_json(model, prompt, tries=3):
+      for attempt in range(tries):
+          reply = model.ask([{"role": "user", "content": prompt}])
+          data = read_json(reply["text"])
+          if data is not None:
+              return data
+      raise ValueError("No valid JSON after several tries")
+
+  def gives_up(model):
+      try:
+          ask_json(model, "x")
+      except ValueError:
+          return len(model.calls)
+  ---
+  ask_json(Model(['{"a": 1}']), "x") == {"a": 1} :: A good reply is used at once
+  ask_json(Model(["oops", '{"a": 2}']), "x") == {"a": 2} :: A bad reply is asked for again
+  gives_up(Model(["no", "no", "no", "no"])) == 3 :: Gives up after three tries with a `ValueError`
+sort: What is wrong with the reply?
+  Not valid JSON: {'a': 1} ; {"a": 1,} ; {"a": None} ; {a: 1}
+  Valid JSON: {"a": null} ; {"a": [1, 2]} ; {"a": true}
+match: Pick the best answer to each problem.
+  text around the JSON = cut out the part between the brackets
+  a missing comma = ask again, and show the error message
+  the reply was cut off = raise the length limit
+  the service has a schema feature = use it, and most of this goes away
+? You ask again after broken JSON. What helps the second try most? | Send the error message along | Send the same prompt in capitals | Lower the length limit | Wait an hour | “Your reply was not valid JSON: line 3 ...” shows what to fix.
+? Why limit the number of tries? | A program must not ask, and pay, forever | After three tries the model starts to give worse answers | JSON allows only three tries | More tries give worse answers | Then report the problem or give it to a person.
+
+= Check the values | Trust the form, verify the content.
+Valid JSON can still be wrong: a total of -5, a date in 2207, a category that does not exist. **Validate** each value as you would check a form filled in by a stranger.
+py: Write `problems(order)` that returns a list of texts. Add `bad total` if `total` is not a number above 0, `bad category` if `category` is not `food`, `travel` or `other`, and `no name` if `name` is missing or empty. A good order gives an empty list.
+  # Your code
+  ---
+  def problems(order):
+      found = []
+      total = order.get("total")
+      if not isinstance(total, (int, float)) or total <= 0:
+          found.append("bad total")
+      if order.get("category") not in ("food", "travel", "other"):
+          found.append("bad category")
+      if not order.get("name"):
+          found.append("no name")
+      return found
+  ---
+  problems({"name": "Ana", "total": 12.5, "category": "food"}) == [] :: A good order has no problems
+  problems({"name": "Ana", "total": -5, "category": "food"}) == ["bad total"] :: Finds a negative total
+  problems({"name": "Ana", "total": "12", "category": "food"}) == ["bad total"] :: Finds a total that is text
+  sorted(problems({})) == ["bad category", "bad total", "no name"] :: Finds everything that is missing
+`isinstance(x, (int, float))` asks whether a value is a number.
+eval:
+  isinstance(5, int) | False | 5 | 'int'
+  isinstance("5", (int, float)) | True | 5 | '5'
+  isinstance(None, str) | True | None | ''
+  {"a": 1}.get("b") is None | False | 'b' | 1
+sort: Can code check it, or does it need a person or a source?
+  Code can check: The total is above zero ; The date exists ; The category is on the list ; The items add up to the total
+  Needs a source or a person: The customer really lives there ; The summary is fair ; The quoted law still applies
+match: Which check catches which mistake?
+  sum of the items equals the total = a number was misread
+  the quote appears word for word in the letter = a quote was made up
+  the ID exists in the database = an ID was invented
+  the date is not in the future = day and month were swapped
+py: A model must quote the sentence it relies on. Write `quote_is_real(quote, source)` that returns `True` if the quote appears in the source, ignoring capitals and extra spaces or line breaks.
+  # Your code
+  ---
+  def quote_is_real(quote, source):
+      def tidy(text):
+          return " ".join(text.lower().split())
+      return bool(tidy(quote)) and tidy(quote) in tidy(source)
+  ---
+  quote_is_real("The fee is $20", "Note: the  fee\nis $20 per month.") is True :: Finds the quote in spite of spaces and capitals
+  quote_is_real("The fee is $25", "The fee is $20.") is False :: Finds a changed number
+  quote_is_real("", "Anything") is False :: An empty quote does not count
+? What should happen to an order that fails the check? | It goes to a person, with the reason | The wrong value is set to zero and stored | It is deleted without a word | The total is set to zero | The machine handles the clear cases, people the rest.
+? Why check a reply that followed your schema exactly? | A schema does not know what is true | Schemas are often ignored | It makes the program faster | Schemas are only a hint that models often ignore | `-5` is a perfectly valid number.
+
+= Sort texts into groups | Build a classifier with a model.
+Sorting is one of the most useful jobs for a model: tickets by topic, mails by urgency, reviews by mood. Give a **closed list** of labels, a line about each, and a label for “none of these”.
+prompt: Write a prompt that sorts customer messages into billing, delivery, product, or other. Explain at least two labels and demand only the label as an answer.
+  + Lists all four labels :: (?=[\s\S]*billing)(?=[\s\S]*delivery)(?=[\s\S]*product)(?=[\s\S]*other)
+  + Explains labels :: billing\s*[:=(-]|delivery\s*[:=(-]|billing (is|means|covers)
+  + Asks for the label only :: only the label|one word|label only|just the label|only one label
+  + Covers unclear messages :: unclear|none|not fit|does not|if unsure|several
+  = Sort the message into one label. billing: payments, invoices, refunds. delivery: late or lost parcels. product: faults or questions about an item. other: everything else, or if it is unclear. Answer with only the label.
+py: Write `classify(model, message, labels)`. Ask the model, clean the reply (spaces, capitals, a point at the end), and return it if it is in `labels`. Otherwise return `"other"`.
+  from practice import Model
+  # Your code
+  ---
+  from practice import Model
+
+  def classify(model, message, labels):
+      prompt = f"Sort the message into one of: {', '.join(labels)}, other.\nAnswer with only the label.\n\nMessage: {message}"
+      label = model.ask([{"role": "user", "content": prompt}])["text"]
+      label = label.strip().lower().strip(".")
+      return label if label in labels else "other"
+  ---
+  classify(Model(["billing"]), "x", ["billing", "delivery"]) == "billing" :: Returns a clean label
+  classify(Model([" Delivery.\n"]), "x", ["billing", "delivery"]) == "delivery" :: Cleans the label first
+  classify(Model(["I think it is about money"]), "x", ["billing", "delivery"]) == "other" :: Anything else becomes `other`
+  "late parcel" in (lambda m: (classify(m, "late parcel", ["billing"]), m.calls[0]["messages"][0]["content"])[1])(Model(["billing"])) :: The prompt contains the message
+sort: Good label list or not?
+  Good: billing, delivery, product, other ; urgent, this week, no hurry
+  Poor: good, bad, nice, excellent ; money, payments, invoices ; topic 1, topic 2, topic 3
+match: What is the cure?
+  two labels are mixed up all the time = describe the difference, with an example of each
+  everything lands in other = a label is missing from the list
+  the model invents new labels = allow only labels from the list, in code
+  one message fits two labels = return a list, or a rule for which one wins
+out: Count the results.
+  labels = ["billing", "other", "billing", "delivery"]
+  counts = {}
+  for x in labels:
+      counts[x] = counts.get(x, 0) + 1
+  print(max(counts, key=counts.get))
+  ---
+  2
+  delivery
+  other
+  why: billing appears twice.
+? Why does “other” belong in the list? | Unclear messages need an honest place | The list must have four labels | It is the most common label | It becomes the most common label, which saves money | Without it, every odd message gets a wrong label.
+? You get 10,000 messages a day. Which model do you try first? | The smallest one that passes your test | The largest one available | The largest one available, to be on the safe side | None, it cannot be done | Sorting is often easy enough for a small, cheap model.
+
+= Project: read invoices | Join prompting, parsing and checking.
+A shop receives invoices as mails. You build the step that turns a mail into a checked record, or into a note for a person.
+order: The path of one mail.
+  Ask the model for the fields as JSON
+  Read the JSON
+  Check the values
+  Store a good record
+  Send a doubtful one to a person with the reason
+py: Write `process(model, mail)`. Ask for JSON with `vendor`, `items` (a list of prices) and `total`. Return `("ok", data)` when `vendor` is given and the items add up to the total within 0.01. Otherwise return `("review", reason)`: `not JSON`, `no vendor` or `sum is wrong`.
+  import json
+  from practice import Model
+  # Your code
+  ---
+  import json
+  from practice import Model
+
+  def process(model, mail):
+      prompt = ("Read the invoice. Return only JSON with vendor (text or null), "
+                "items (list of prices as numbers) and total (number).\n\n" + mail)
+      reply = model.ask([{"role": "user", "content": prompt}])
+      try:
+          data = json.loads(reply["text"])
+      except ValueError:
+          return ("review", "not JSON")
+      if not data.get("vendor"):
+          return ("review", "no vendor")
+      if abs(sum(data["items"]) - data["total"]) > 0.01:
+          return ("review", "sum is wrong")
+      return ("ok", data)
+  ---
+  process(Model(['{"vendor": "Lux", "items": [10, 5.5], "total": 15.5}']), "m") == ("ok", {"vendor": "Lux", "items": [10, 5.5], "total": 15.5}) :: A good invoice is accepted
+  process(Model(['{"vendor": "Lux", "items": [10, 5.5], "total": 51.5}']), "m") == ("review", "sum is wrong") :: A wrong sum goes to a person
+  process(Model(['{"vendor": null, "items": [1], "total": 1}']), "m") == ("review", "no vendor") :: A missing vendor goes to a person
+  process(Model(["Sorry"]), "m") == ("review", "not JSON") :: Prose goes to a person
+  process(Model(['{"vendor": "A", "items": [0.1, 0.2], "total": 0.3}']), "m")[0] == "ok" :: Tiny rounding differences are fine
+sort: Accept it, or send it to a person?
+  Accept: All fields present and the sum fits ; Known vendor, usual amount, sum fits
+  Person: The sum is off by 9 dollars ; The bank account differs from last month ; Two totals on one page
+spot: A colleague wrote this list of rules. Mark the risky ones.
+  Check that the items add up to the total.
+  * If the sum is wrong, change the total so that it fits. :: That hides the error. A person must look.
+  Keep the original mail next to the record.
+  * Pay automatically when the mail says “urgent”. :: Urgent wording is a classic sign of fraud.
+  * If the vendor is unknown, use the most similar name. :: Money may go to the wrong company.
+match: Name what each part protects against.
+  json.loads inside try = a reply that is not data
+  comparing the sum = a misread number
+  keeping the original = arguments about what the invoice said
+  a person for unknown vendors = invented or fraudulent invoices
+? Why compare with a tolerance of 0.01 instead of `==`? | Decimals carry tiny errors | The model rounds on purpose | `==` works only for text | It is faster | 0.1 + 0.2 is not exactly 0.3 in binary.
+? 95 of 100 invoices pass by themselves. What do you do with the other 5? | Let a person handle them, and look for a pattern | Loosen the checks until all pass | Loosen the checks step by step until all of them pass | Stop using the system | The reasons you log show what to improve next.
+
+= When the call fails | Tell temporary problems from mistakes.
+Networks fail and services get busy. The error code tells you what to do.
+|Code|Meaning|Try again?
+|400|The request is wrong|No, fix it
+|401|The key is wrong|No, fix it
+|429|Too many requests|Yes, after a pause
+|500, 529 and similar|Trouble on their side|Yes, after a pause
+sort: Try again, or fix something?
+  Try again: 429, too many requests ; 503, service busy ; The connection timed out
+  Fix something: 401, invalid key ; 400, messages must be a list ; 404, model not found
+Wait longer after each failure: 1 second, then 2, then 4. This is called **exponential backoff**. It gives the service time to recover.
+out: Which waits does this produce?
+  waits = [2 ** n for n in range(4)]
+  print(waits)
+  ---
+  [2, 4, 6, 8]
+  [0, 1, 2, 3]
+  [1, 2, 3, 4]
+  why: 2 to the power of 0 is 1, and each wait doubles.
+py: Write `ask_with_retry(model, messages, wait)`. On a `RateLimitError` or `ServerError`, call `wait(seconds)` with 1, then 2, then 4, and ask again. After four failed tries, raise the error. Other errors must not be caught.
+  from practice import Model, RateLimitError, ServerError, BadRequestError
+  # Your code
+
+  def trial(replies):
+      waits = []
+      try:
+          text = ask_with_retry(Model(replies), [{"role": "user", "content": "x"}], waits.append)["text"]
+      except Exception as e:
+          text = type(e).__name__
+      return text, waits
+  ---
+  from practice import Model, RateLimitError, ServerError, BadRequestError
+
+  def ask_with_retry(model, messages, wait):
+      for attempt in range(4):
+          try:
+              return model.ask(messages)
+          except (RateLimitError, ServerError):
+              if attempt == 3:
+                  raise
+              wait(2 ** attempt)
+
+  def trial(replies):
+      waits = []
+      try:
+          text = ask_with_retry(Model(replies), [{"role": "user", "content": "x"}], waits.append)["text"]
+      except Exception as e:
+          text = type(e).__name__
+      return text, waits
+  ---
+  trial(["fine"]) == ("fine", []) :: No wait when it works
+  trial([RateLimitError(), ServerError(), "fine"]) == ("fine", [1, 2]) :: Waits 1, then 2 seconds
+  trial([ServerError()] * 5) == ("ServerError", [1, 2, 4]) :: Gives up after four tries
+  trial([BadRequestError("bad"), "fine"]) == ("BadRequestError", []) :: Does not repeat a wrong request
+> Real libraries, the official ones included, often retry by themselves. Check that before you add your own, or you get retries of retries.
+match: Say what each idea is for.
+  backoff = give a busy service time to recover
+  jitter, a random extra wait = keep a thousand programs from retrying in the same second
+  a time limit = do not hang forever on one call
+  a maximum number of tries = stop paying for a hopeless case
+? Why not retry a 400 error? | The same wrong request will fail again | The service would block your key for a whole day | The service bans you at once | It would take too long to send | Read the message and fix the request.
+? Your program sends an email after each call. What is the danger of retries? | The email may go out twice | The email gets longer | The key expires | The model forgets the email | Put actions outside the part that is repeated, or remember what was done.
+
+= What a call costs | Count tokens and estimate the bill.
+You pay per token, and usually **more for output than for input**. Prices change, so look them up on the provider’s page. The arithmetic stays the same.
+Example prices: $2 per million tokens in, $10 per million tokens out. A call with 3,000 in and 500 out costs 0.006 + 0.005 = $0.011.
+eval: Use the example prices.
+  1_000_000 / 1_000_000 * 2 | 2000000.0 | 2 | 20.0
+  round(3000 * 2 / 1e6 + 500 * 10 / 1e6, 4) | 0.11 | 0.0065 | 11
+  round(0.011 * 10_000) | 11 | 1100 | 0
+py: Write `cost(tokens_in, tokens_out, price_in, price_out)` in dollars, with prices per million tokens. Then store in `month` the cost of 2,000 calls a day for 30 days, each with 1,500 tokens in and 300 out, at $2 and $10.
+  # Your code
+  print(month)
+  ---
+  def cost(tokens_in, tokens_out, price_in, price_out):
+      return (tokens_in * price_in + tokens_out * price_out) / 1_000_000
+
+  month = 2000 * 30 * cost(1500, 300, 2, 10)
+  print(month)
+  ---
+  round(cost(1_000_000, 0, 2, 10), 6) == 2 :: A million tokens in cost $2
+  round(cost(0, 1000, 2, 10), 6) == 0.01 :: A thousand tokens out cost one cent
+  round(month, 2) == 360 :: The month costs $360
+play: Which change saves more? Try shorter answers, a shorter prompt, and a cheaper model.
+  def cost(tokens_in, tokens_out, price_in, price_out):
+      return (tokens_in * price_in + tokens_out * price_out) / 1_000_000
+
+  calls = 60_000
+  print("now:            ", calls * cost(1500, 300, 2, 10))
+  print("half the prompt:", calls * cost(750, 300, 2, 10))
+  print("half the answer:", calls * cost(1500, 150, 2, 10))
+sort: Does it lower the bill?
+  Lowers it: Ask for shorter answers ; Use a small model for easy cases ; Send only the relevant pages ; Reuse a stored answer for the same question
+  Raises it: Send the whole history each time ; Ask for three drafts ; Let the model think at length on easy tasks
+match: What do these ways of saving do?
+  prompt caching = charges less for a beginning that is the same in every call
+  batch processing = gives a discount if you can wait for hours
+  routing = sends easy cases to a small model and hard ones to a large one
+  a spending limit = stops the program before the bill surprises you
+? Which is usually more expensive per token? | Output | Input | Both cost the same | The system prompt | So a short answer saves more than a short question of equal length.
+? Your bill doubled but the number of calls did not. Where do you look first? | At the tokens per call | At the number of users | At the internet connection | At the weather | Perhaps the history or the documents have grown.
+
+= Keep the history short | Fit long conversations into the budget.
+A chat that sends everything grows without end. Three remedies: keep only the **last** messages, **summarize** the old ones, or store facts and look them up when needed.
+py: Write `trim(messages, limit)` that returns the newest messages whose `count_tokens` of `content` add up to at most `limit`, in the original order.
+  from practice import count_tokens
+  # Your code
+  ---
+  from practice import count_tokens
+
+  def trim(messages, limit):
+      kept, total = [], 0
+      for m in reversed(messages):
+          total += count_tokens(m["content"])
+          if total > limit:
+              break
+          kept.append(m)
+      kept.reverse()
+      return kept
+  ---
+  [m["content"] for m in trim([{"content": "a" * 40}, {"content": "b" * 40}, {"content": "c" * 40}], 25)] == ["b" * 40, "c" * 40] :: Keeps the newest that fit, in order
+  trim([{"content": "a" * 40}], 100) == [{"content": "a" * 40}] :: Keeps everything when there is room
+  trim([{"content": "a" * 400}], 10) == [] :: Keeps nothing when even the last one is too long
+> Many services require the first message to come from the user. After trimming, drop an assistant message that has landed in front.
+sort: Keep it word for word, or is a summary enough?
+  Word for word: The customer’s order number ; The last few messages ; An agreed price
+  Summary: Small talk from an hour ago ; Five attempts that did not work
+py: Write `compress(model, messages, keep=2)`. If there are more than `keep` messages, ask the model to summarize the older ones, and return one user message `Summary so far: ...` followed by the last `keep` messages. Otherwise return the list as it is.
+  from practice import Model
+  # Your code
+  ---
+  from practice import Model
+
+  def compress(model, messages, keep=2):
+      if len(messages) <= keep:
+          return messages
+      old = "\n".join(f"{m['role']}: {m['content']}" for m in messages[:-keep])
+      reply = model.ask([{"role": "user", "content": "Summarize this conversation. Keep names, numbers and decisions.\n\n" + old}])
+      return [{"role": "user", "content": "Summary so far: " + reply["text"]}] + messages[-keep:]
+  ---
+  len(compress(Model(["short"]), [{"role": "user", "content": str(i)} for i in range(6)])) == 3 :: One summary and the last two remain
+  compress(Model(["short"]), [{"role": "user", "content": str(i)} for i in range(6)])[0]["content"] == "Summary so far: short" :: The summary comes first
+  compress(Model([]), [{"role": "user", "content": "a"}]) == [{"role": "user", "content": "a"}] :: A short chat stays as it is
+match: What is the price of each remedy?
+  keep only the last messages = early facts are forgotten
+  summarize the old ones = details may get lost or bent
+  store facts and look them up = more code, and the search can miss
+  send everything = cost and time grow with every round
+out: The messages have these token counts, oldest first. The limit is 100.
+  sizes = [50, 60, 30, 20]
+  total = kept = 0
+  for s in reversed(sizes):
+      if total + s > 100:
+          break
+      total += s
+      kept += 1
+  print(kept, total)
+  ---
+  3 110
+  4 160
+  2 80
+  why: 20 and 30 make 50. Adding 60 would make 110, which is too much.
+? What must a summary of a support chat never lose? | Order numbers and promises made | The exact time and length of each message | The exact time of each message | The customer’s jokes | Say so in the prompt: “keep names, numbers and decisions”.
+? A long context window holds a whole book. Why shorten anyway? | Cost, speed and focus | The model forbids long texts | Books are private | Short texts are always truer | Models can also overlook facts buried in the middle.
+
+= Faster answers | Stream, cache and work side by side.
+Users feel the wait. **Streaming** shows the text as it is written. The total time is the same, but the first words appear at once.
+```
+with client.messages.stream(model="MODEL_NAME", max_tokens=500, messages=messages) as stream:
+    for piece in stream.text_stream:
+        print(piece, end="", flush=True)
+```
+play: This imitates a stream. Pieces arrive one after another and are joined at the end.
+  def stream(text):
+      words = text.split(" ")
+      return [w + " " for w in words]
+
+  answer = ""
+  for piece in stream("The shop opens at seven in the morning."):
+      answer += piece
+      print(piece, end="|")
+  print()
+  print(answer)
+A **cache** keeps answers to questions that were already asked.
+py: Write `cached_ask(model, question, cache)`. If the question, without extra spaces and capitals, is in the dictionary `cache`, return the stored answer. Otherwise ask, store and return it.
+  from practice import Model
+  # Your code
+  ---
+  from practice import Model
+
+  def cached_ask(model, question, cache):
+      key = " ".join(question.lower().split())
+      if key not in cache:
+          cache[key] = model.ask([{"role": "user", "content": question}])["text"]
+      return cache[key]
+  ---
+  (lambda m, c: (cached_ask(m, "Open today?", c), cached_ask(m, " open  TODAY?", c), len(m.calls)))(Model(["Yes", "again"]), {}) == ("Yes", "Yes", 1) :: The same question is asked only once
+  (lambda m, c: (cached_ask(m, "A?", c), cached_ask(m, "B?", c)))(Model(["1", "2"]), {}) == ("1", "2") :: Different questions get their own answers
+sort: Safe to store and reuse the answer?
+  Safe: What are your opening hours? ; How do I reset the lamp?
+  Not safe: Where is my parcel? ; What is my balance? ; What is the news today?
+Many separate calls can run **at the same time**, for example with `ThreadPoolExecutor`. Twenty reviews then take about as long as the slowest of them, as long as you stay under the rate limit.
+eval: 20 calls take 3 seconds each.
+  20 * 3 | 23 | 6.67 | 3
+  20 / 5 * 3 | 60.0 | 4.0 | 75.0
+match: Which remedy fits which complaint?
+  “It takes ages until I see anything” = streaming
+  “The same question is slow every time” = a cache
+  “A thousand reviews take all night” = calls side by side
+  “Simple questions are slow too” = a smaller model for easy cases
+? What does streaming change? | When the first words appear | The number of tokens you pay for | The quality of the answer | The number of tokens | People can start reading at once.
+? You stream an answer that must be valid JSON. When can you read the JSON? | When the last piece has arrived | After the first piece | After half the text | Never | Before that, the brackets are not closed.
+
+= Project: a sturdy helper | Combine retry, cache, limits and a log.
+Real programs put all calls behind **one function**. Then cost, errors and logs are handled in one place, and you can change the provider there.
+order: What should the one function do, in order?
+  Look in the cache
+  Check that the budget is not used up
+  Ask, and retry temporary errors
+  Record tokens and cost
+  Store the answer and return it
+py: Write `helper(model, question, state)`. `state` is a dictionary with `cache` (dictionary), `spent` and `budget` (tokens) and `log` (list). Return a stored answer if there is one. If `spent` has reached `budget`, raise a `RuntimeError`. Otherwise ask, retrying a `ServerError` once. Then add the tokens in and out to `spent`, append the question to `log`, store the answer and return it.
+  from practice import Model, ServerError
+  # Your code
+
+  def new(budget=1000):
+      return {"cache": {}, "spent": 0, "budget": budget, "log": []}
+
+  def error(f):
+      try:
+          f()
+      except Exception as e:
+          return type(e).__name__
+  ---
+  from practice import Model, ServerError
+
+  def helper(model, question, state):
+      if question in state["cache"]:
+          return state["cache"][question]
+      if state["spent"] >= state["budget"]:
+          raise RuntimeError("The budget is used up")
+      messages = [{"role": "user", "content": question}]
+      try:
+          reply = model.ask(messages)
+      except ServerError:
+          reply = model.ask(messages)
+      state["spent"] += reply["tokens_in"] + reply["tokens_out"]
+      state["log"].append(question)
+      state["cache"][question] = reply["text"]
+      return reply["text"]
+
+  def new(budget=1000):
+      return {"cache": {}, "spent": 0, "budget": budget, "log": []}
+
+  def error(f):
+      try:
+          f()
+      except Exception as e:
+          return type(e).__name__
+  ---
+  helper(Model(["Yes"]), "Open?", new()) == "Yes" :: Answers a question
+  (lambda m, s: (helper(m, "Open?", s), helper(m, "Open?", s), len(m.calls))[2])(Model(["Yes", "No"]), new()) == 1 :: Uses the cache the second time
+  helper(Model([ServerError(), "Yes"]), "Open?", new()) == "Yes" :: Tries again after a server error
+  error(lambda: helper(Model(["Yes"]), "Open?", new(0))) == "RuntimeError" :: Stops when the budget is used up
+  (lambda s: (helper(Model(["Yes"]), "Open?", s), s["spent"] > 0 and s["log"] == ["Open?"])[1])(new()) :: Records tokens and the question
+sort: What belongs in the log?
+  Log it: Time and duration ; Tokens in and out ; The error, if there was one ; The version of the prompt
+  Leave it out: The API key ; A customer’s card number
+match: Which question does which record answer?
+  tokens per call = why did the bill go up?
+  the prompt version = since when are the answers worse?
+  the duration = are the users waiting too long?
+  the reason for stopping = how many answers were cut off?
+spot: Mark the mistakes in this design.
+  All calls go through one function.
+  * The key is written into every log line, to help with debugging. :: Logs are read by many people. Never log secrets.
+  * Every error is retried without a limit. :: Limit the tries, and do not repeat wrong requests.
+  Answers about a customer’s own account are never cached.
+  * When the budget is used up, the program goes on with a larger model. :: A budget is there to stop spending.
+? What is the main benefit of one function for all calls? | Cost, errors and logs are handled in one place | It makes the model smarter | The model gives better answers if it is called from one place | It avoids the internet | Changing the provider is then a change in one place too.
+? What should a user see when the service is down? | A clear message and another way to get help | The full error text | The full error text, so that they can report it exactly | An invented answer | “Please try again in a few minutes, or call ...”
+
+= You cannot improve what you do not measure | Build a test set.
+“It feels better now” is not a result. An **evaluation**, or eval, is a list of inputs with the right answers and a program that counts how many are met.
+order: Build your first evaluation.
+  Collect real examples, with private details removed
+  Write down the right answer for each
+  Run the prompt on all of them
+  Count the right answers
+  Look at each wrong one
+py: Write `accuracy(classify, cases)` where `cases` is a list of pairs `(text, label)`. Return the share of cases for which `classify(text)` gives the right label, from 0 to 1. No cases give 0.
+  # Your code
+  ---
+  def accuracy(classify, cases):
+      if not cases:
+          return 0
+      right = 0
+      for text, label in cases:
+          if classify(text) == label:
+              right += 1
+      return right / len(cases)
+  ---
+  accuracy(lambda t: "a", [("x", "a"), ("y", "b"), ("z", "a"), ("w", "a")]) == 0.75 :: Three of four are right
+  accuracy(str.upper, [("x", "X")]) == 1 :: Works with any function
+  accuracy(str.upper, []) == 0 :: No cases give 0
+sort: Good for the test set?
+  Good: Real messages from last month ; Rare but serious cases ; Messages with typing errors ; Cases that went wrong before
+  Poor: Only the easy ones ; The examples that are already in the prompt
+match: What does each term mean?
+  test set = inputs with known right answers
+  accuracy = the share of right answers
+  baseline = the result of the simplest method, to compare with
+  regression = something that worked before and now fails
+out: 90 of 100 messages are “other”. What accuracy does this lazy classifier reach?
+  labels = ["other"] * 90 + ["fraud"] * 10
+  right = sum(1 for x in labels if x == "other")
+  print(right / len(labels))
+  ---
+  0.1
+  0.5
+  1.0
+  why: 90 percent, without finding a single case of fraud. Accuracy alone can mislead.
+? Why keep the examples from your prompt out of the test? | The model has already seen the answers | Examples in a prompt are usually wrong | They cost too much | They are often wrong | It would be like testing students with the solved example.
+? How many cases do you need to begin? | Twenty to fifty real ones are a good start | At least a million | At least a thousand, or the result means nothing | None, wait for complaints | Begin small, and add every failure you find.
+
+= Look at the mistakes | Count what kind of errors you make.
+Two kinds of mistake rarely cost the same. For a fraud filter: a **false alarm** annoys a customer, a **miss** loses money.
+|Measure|Question
+|Precision|Of everything I flagged, how much was right?
+|Recall|Of everything I should have flagged, how much did I find?
+eval: A filter flags 20 mails. 15 of them are fraud. There were 30 fraud mails in all.
+  15 / 20 | 0.5 | 1.33 | 0.67
+  15 / 30 | 0.75 | 2.0 | 0.67
+  30 - 15 | 5 | 10 | 45
+py: Write `scores(guesses, truths)`, two lists of `True` and `False`. Return a tuple of precision and recall. If nothing was flagged, precision is 0. If there was nothing to find, recall is 0.
+  # Your code
+  ---
+  def scores(guesses, truths):
+      hits = sum(1 for g, t in zip(guesses, truths) if g and t)
+      flagged = sum(guesses)
+      real = sum(truths)
+      precision = hits / flagged if flagged else 0
+      recall = hits / real if real else 0
+      return precision, recall
+  ---
+  scores([True, True, False, False], [True, False, True, False]) == (0.5, 0.5) :: One hit, one false alarm, one miss
+  scores([True] * 4, [True, False, False, False]) == (0.25, 1.0) :: Flagging everything finds all, with many false alarms
+  scores([False, False], [True, False]) == (0, 0) :: Flagging nothing finds nothing
+sort: Which mistake is worse?
+  A miss is worse: Finding a dangerous product fault ; Spotting a message from someone in danger
+  A false alarm is worse: Deleting mails as spam ; Blocking a customer’s card on holiday
+match: Read the result.
+  high precision, low recall = careful, but it misses many
+  low precision, high recall = finds nearly all, with many false alarms
+  both high = works well on this test set
+  both low = start again with the prompt or the labels
+play: See which labels get mixed up.
+  truth = ["bill", "bill", "ship", "ship", "ship", "other"]
+  guess = ["bill", "ship", "ship", "bill", "ship", "other"]
+  table = {}
+  for t, g in zip(truth, guess):
+      table[(t, g)] = table.get((t, g), 0) + 1
+  for (t, g), n in sorted(table.items()):
+      print(f"{t:<6} read as {g:<6} {n}")
+? Half of the errors confuse “billing” with “refund”. What do you try first? | Explain the difference in the prompt, with examples | Use a larger model at once | Remove the unclear cases from the test set, since they distort it | Raise the temperature | If people mix them up too, merge the two labels.
+? A colleague reports 98% accuracy on rare fraud. What do you ask? | What is the recall? | Which font was used? | How long is the prompt? | Is it version 2? | Saying “no fraud” every time could reach 98% as well.
+
+= Grade answers in free text | Use rules, people and a second model.
+“Is this summary good?” has no single right answer. Split the question into checks. Use **code** for what code can check, a **second model** with a clear scoring guide for the rest, and **people** to test whether that second model can be trusted.
+sort: Who should check it?
+  Code: At most 50 words ; Contains the order number ; Valid JSON
+  A model with a guide: Polite tone ; Answers the question that was asked ; No claim that the source does not support
+  A person: Whether the grading model agrees with experts ; New kinds of failure nobody expected
+prompt: Write a grading prompt. It gets a question, a source text and an answer, and decides whether every claim in the answer is supported by the source.
+  + Names the three inputs :: (?=[\s\S]*question)(?=[\s\S]*source)(?=[\s\S]*answer)
+  + Defines the test :: support|stated in|found in|based on
+  + Asks for reasons first :: (list|quote|explain|reason|first)
+  + Fixes the form of the verdict :: pass or fail|pass\/fail|yes or no|PASS|only one word
+  = You get a question, a source and an answer. First list each claim in the answer and quote the sentence of the source that supports it. Then write PASS if every claim is supported, otherwise FAIL.
+py: Write `check_reply(text, order_id)` that returns a list of failed rules: `too long` for more than 50 words, `no order number` if `order_id` is missing, and `promise` if the text contains `guarantee` or `promise` in any capitals.
+  # Your code
+  ---
+  def check_reply(text, order_id):
+      failed = []
+      if len(text.split()) > 50:
+          failed.append("too long")
+      if order_id not in text:
+          failed.append("no order number")
+      if "guarantee" in text.lower() or "promise" in text.lower():
+          failed.append("promise")
+      return failed
+  ---
+  check_reply("Order 4417 is on its way.", "4417") == [] :: A good reply passes
+  check_reply("We Guarantee it.", "4417") == ["no order number", "promise"] :: Finds two failures
+  check_reply("4417 " + "word " * 60, "4417") == ["too long"] :: Finds a reply that is too long
+match: What goes wrong with a grading model?
+  it prefers longer answers = compare answers of similar length, or say that length does not count
+  it prefers the first of two answers = grade both orders and compare
+  its scores drift between 6 and 7 = use pass or fail, with clear rules
+  it agrees with everything = give it bad answers on purpose and see
+out: Two people and a model graded ten answers. How often does the model agree with the people?
+  people = "PPFPFPPFPP"
+  model  = "PPFPPPPFPF"
+  print(sum(a == b for a, b in zip(people, model)) / len(people))
+  ---
+  0.9
+  0.7
+  1.0
+  why: Positions five and ten differ, so 8 of 10 agree.
+? Why ask the grading model for reasons before the verdict? | The verdict then rests on what it wrote out | Reasons are cheaper | It avoids JSON | It makes the answer shorter | You can also read why something failed.
+? When may you trust a grading model? | When it agrees with careful people on a sample | When it is the newest model | When its grades are high | When it gives high grades to most of the answers | Repeat the comparison when you change model or guide.
+
+= Compare two versions fairly | Decide with numbers and with sense.
+You changed the prompt. Is version B better? Run **both** on the **same** cases, and look at the cases that changed.
+py: Write `compare(a, b)`, two lists of `True` and `False` for the same cases. Return a dictionary with `a` and `b`, the shares right, `fixed`, the number of cases only B got right, and `broken`, the number only A got right.
+  # Your code
+  ---
+  def compare(a, b):
+      return {
+          "a": sum(a) / len(a),
+          "b": sum(b) / len(b),
+          "fixed": sum(1 for x, y in zip(a, b) if y and not x),
+          "broken": sum(1 for x, y in zip(a, b) if x and not y),
+      }
+  ---
+  compare([True, False, False, True], [True, True, True, False]) == {"a": 0.5, "b": 0.75, "fixed": 2, "broken": 1} :: Counts what was fixed and what broke
+  compare([True], [True]) == {"a": 1.0, "b": 1.0, "fixed": 0, "broken": 0} :: No difference gives zeros
+play: Two versions are **equally good**, 80% each. How often does one look 10 points better on just 20 cases, by luck alone? Then try 200 cases.
+  import random
+  random.seed(4)
+  cases, rounds, lucky = 20, 5000, 0
+  for i in range(rounds):
+      a = sum(random.random() < 0.8 for _ in range(cases)) / cases
+      b = sum(random.random() < 0.8 for _ in range(cases)) / cases
+      if abs(a - b) > 0.0999:
+          lucky += 1
+  print(f"{lucky / rounds:.0%} of the time")
+sort: Is this a fair comparison?
+  Fair: Same cases, same settings, only the prompt changed ; Both versions run on last month’s mails
+  Not fair: B was tested on easier mails ; B got a larger model as well as a new prompt ; Cases were removed after the result was seen
+order: Release a change with care.
+  Compare both versions on the test set
+  Read the cases that B broke
+  Give B to a small share of the users
+  Watch the results for some days
+  Give it to everyone, and keep A ready
+match: What do you decide?
+  B fixes 12 and breaks 1 = take B, and look at the one it broke
+  B fixes 3 and breaks 3 = no real gain, keep the simpler version
+  B is a little better but costs five times as much = ask whether the gain is worth it
+  B breaks the only fraud case = do not take B, whatever the total says
+? B is right in 17 of 20 cases, A in 15. Is B better? | Too few cases to tell | Yes, by exactly ten percentage points | No, A is better | Yes, by exactly 10% | Two cases can easily be luck. Test more.
+? Why change only one thing at a time? | You know what caused the difference | It is cheaper to type | The model allows one change | Two changes cancel each other | Otherwise you may keep a harmful change that a good one hides.
+
+= Project: a tested ticket sorter | Build, measure, improve.
+You bring the category together: a classifier with checks, a test set, a report, and a decision.
+order: The whole project.
+  Agree on the labels with the people who use them
+  Label fifty real tickets by hand
+  Write the first prompt and measure it
+  Fix the most common kind of mistake
+  Measure again on tickets the prompt has never seen
+py: Write `evaluate(model, cases)`. For each `(text, label)`, ask the model and clean the reply (spaces, capitals). Return a dictionary with `accuracy`, `tokens` (all tokens in and out), and `mistakes`, a list of `(text, label, guess)`.
+  from practice import Model
+
+  def replies(messages):
+      text = messages[-1]["content"].lower()
+      if "refund" in text or "invoice" in text:
+          return "Billing"
+      return " delivery "
+
+  cases = [
+      ("Where is my parcel?", "delivery"),
+      ("The invoice is wrong", "billing"),
+      ("I was charged twice", "billing"),
+      ("The refund has not come", "billing"),
+  ]
+  # Your code
+  ---
+  from practice import Model
+
+  def replies(messages):
+      text = messages[-1]["content"].lower()
+      if "refund" in text or "invoice" in text:
+          return "Billing"
+      return " delivery "
+
+  cases = [
+      ("Where is my parcel?", "delivery"),
+      ("The invoice is wrong", "billing"),
+      ("I was charged twice", "billing"),
+      ("The refund has not come", "billing"),
+  ]
+
+  def evaluate(model, cases):
+      mistakes, tokens = [], 0
+      for text, label in cases:
+          reply = model.ask([{"role": "user", "content": "Sort into billing or delivery. " + text}])
+          tokens += reply["tokens_in"] + reply["tokens_out"]
+          guess = reply["text"].strip().lower()
+          if guess != label:
+              mistakes.append((text, label, guess))
+      return {"accuracy": 1 - len(mistakes) / len(cases), "tokens": tokens, "mistakes": mistakes}
+
+  print(evaluate(Model(replies), cases))
+  ---
+  evaluate(Model(replies), cases)["accuracy"] == 0.75 :: Three of four are right
+  evaluate(Model(replies), cases)["mistakes"] == [("I was charged twice", "billing", "delivery")] :: Lists the one mistake
+  evaluate(Model(replies), cases)["tokens"] > 20 :: Counts the tokens
+prompt: The sorter reads “I was charged twice” as delivery. Improve the prompt so that such cases are covered, without copying the test sentence.
+  + Names both labels :: (?=[\s\S]*billing)(?=[\s\S]*delivery)
+  + Describes billing more widely :: payment|paid|money|charge|refund|invoice|card
+  + Gives an example that is not the test sentence :: example|for instance|such as|e\.g\.|“|"
+  + Asks for one label only :: only|one word|just the label
+  = Sort the message into one label. billing: anything about money, such as payments, refunds, invoices or a wrong charge. delivery: where a parcel is, late or damaged parcels. Example: “My card shows a payment I did not make” is billing. Answer with only the label.
+lab: live | Try your own sorting prompt on a real model. This needs your own key and costs a fraction of a cent. You can skip it.
+sort: Ready for release?
+  Ready: Accuracy measured on unseen tickets ; Unclear tickets go to a person ; A way to switch it off
+  Not ready: It worked in the demo ; Tested on the same tickets the prompt was tuned on ; Nobody knows who watches it
+match: Which number do you show to whom?
+  the head of support = share sorted correctly, and hours saved
+  the finance team = cost per thousand tickets
+  the support agents = which tickets still come to them
+  the developers = the list of mistakes by type
+? Why measure on tickets the prompt has never seen? | You tuned the prompt to the old ones | New tickets are easier | The old ones are deleted | It costs less | Only new cases show how it will do tomorrow.
+? The sorter is right in 92% of cases, people in 90%. What still speaks for keeping people involved? | The mistakes may be of a worse kind | People are always right | 92% is not a number | Nothing at all | Look at which cases fail, not only how many.

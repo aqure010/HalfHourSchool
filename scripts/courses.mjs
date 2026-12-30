@@ -86,7 +86,7 @@ for (const c of catalog) {
   for (const [i, p] of def.categories.entries()) {
     const id = i + 1, f = `content/${c.id}/cat${String(id).padStart(2, '0')}.txt`; if (!existsSync(at(f))) { meta.categories.push({ id, ...p, ready: false }); continue; }
     if (n !== i) throw new Error(`${f} is written before the category before it`);
-    coding = !!def.code; const { lessons } = parse(`skill: ${p.skill}\n` + readFileSync(at(f), 'utf8'), f, def.skills), pool = {}; solve();
+    coding = !!(def.code || p.code); const { lessons } = parse(`skill: ${p.skill}\n` + readFileSync(at(f), 'utf8'), f, def.skills), pool = {}; solve();
     if (lessons.length !== 20) throw new Error(`${f} has ${lessons.length} lessons`);
     const L = lessons.map((l, k) => {
       const lid = `${id}-${k + 1}`, seen = new Set(), play = l.body.filter(b => PLAY.has(b.t)).length; acts += play;

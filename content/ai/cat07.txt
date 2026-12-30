@@ -1,0 +1,791 @@
+= Find a job worth automating | Choose where an agent pays off.
+Good first projects are **frequent**, **dull**, easy to **check**, and cheap when they go wrong. Watch how people do the work today before you design anything.
+py: Rank ideas by hours saved. Write `hours_saved(idea)` for a dictionary with `per_week`, `minutes` (by hand), `check` (minutes a person still needs) and `success` (share that needs no redoing, 0 to 1). A failure costs the full time by hand on top. Return the hours saved per week, rounded to 1 decimal.
+  # Your code
+  ---
+  def hours_saved(idea):
+      new = idea["check"] + (1 - idea["success"]) * idea["minutes"]
+      return round(idea["per_week"] * (idea["minutes"] - new) / 60, 1)
+  ---
+  hours_saved({"per_week": 100, "minutes": 6, "check": 1, "success": 1}) == 8.3 :: 100 cases save 5 minutes each
+  hours_saved({"per_week": 100, "minutes": 6, "check": 1, "success": 0.5}) == 3.3 :: Failures eat up part of the gain
+  hours_saved({"per_week": 10, "minutes": 5, "check": 5, "success": 0.9}) < 0 :: Checking can cost more than it saves
+sort: Good first project?
+  Good: Sort 300 mails a day into folders ; Draft answers to common questions, sent by a person ; Fill in the first version of a weekly report
+  Poor: Decide who gets a loan ; A task done twice a year ; Give medical advice to patients
+order: Before you build.
+  Watch three people do the job
+  Write down every step and exception
+  Measure how long it takes and how often it goes wrong
+  Choose the part with the most gain and the least harm
+  Agree on what success means
+match: What does the question reveal?
+  “How often does this happen?” = whether it is worth the effort
+  “How do you notice a mistake?” = whether results can be checked
+  “What happens if it is wrong?” = how much approval is needed
+  “When do you break the rule?” = the exceptions nobody wrote down
+? An agent is right in 95% of cases, and each check takes as long as the job. What is the gain? | None | 95% | 5% | Double | Look for tasks that are slow to do and quick to check.
+? Why start with a small part of the job? | You learn early, and errors stay small | The model can only read short descriptions of a task | Large projects are forbidden | The model reads only short texts | Grow from something that works.
+
+= Draw the workflow | Map steps, decisions and handovers.
+Write down each step with four facts: **input**, **who does it** (code, model, person), **output**, and **what if it fails**.
+|Step|Who|If it fails
+|Get new tickets|code|try again, then alert
+|Choose a topic|model|topic “other”
+|Find the order|code|ask the customer for the number
+|Draft a reply|model|leave it to a person
+|Send|person|
+sort: Who should do this step?
+  Code: Look up an order by number ; Add up a bill ; Check that a date is valid
+  Model: Understand an angry mail ; Draft a kind reply
+  Person: Approve a refund of $800 ; Answer a threat of legal action
+py: Write `run_steps(steps, data)`. `steps` is a list of `(name, function)`. Each function gets the data and returns the new data. If a function raises an exception, stop and return `("failed", name)`. At the end return `("done", data)`.
+  # Your code
+  ---
+  def run_steps(steps, data):
+      for name, function in steps:
+          try:
+              data = function(data)
+          except Exception:
+              return ("failed", name)
+      return ("done", data)
+  ---
+  run_steps([("double", lambda d: d * 2), ("add", lambda d: d + 1)], 5) == ("done", 11) :: Passes the data from step to step
+  run_steps([("ok", lambda d: d), ("divide", lambda d: 1 / 0), ("never", lambda d: d)], 5) == ("failed", "divide") :: Says which step failed
+match: What is missing in the drawing?
+  a step with no “if it fails” = the whole process will hang one day
+  two arrows out of one box, without a condition = nobody knows which way to go
+  a model that adds up prices = a job for code
+  no person anywhere = nobody notices when it goes wrong
+order: One ticket on its way.
+  Read the ticket
+  Choose the topic
+  Look up the order
+  Draft the reply
+  A person reads and sends it
+? Why give as much as possible to code? | Code is cheap, fast and always the same | Code is easier to write than prompts | Models are forbidden in offices | People prefer code | Use the model where language or judgment is needed.
+? Where does the drawing help most? | In talking with the people who do the job | In choosing the model and working out the price | In writing the bill | In naming the agent | They will spot the missing step at once.
+
+= Keep the state | Survive a crash in the middle.
+A long job may stop halfway: the computer restarts, the network fails. Save the **state** after each step, so that the job can go on where it stopped.
+py: Write `resume(steps, state, save)`. `steps` is a list of `(name, function)`. `state` has `done` (a list of names) and `data`. Skip steps that are done. Run the others, store the new data, add the name to `done`, and call `save(state)` after each step. Return the state.
+  # Your code
+  ---
+  def resume(steps, state, save):
+      for name, function in steps:
+          if name in state["done"]:
+              continue
+          state["data"] = function(state["data"])
+          state["done"].append(name)
+          save(state)
+      return state
+  ---
+  resume([("a", lambda d: d + 1), ("b", lambda d: d * 10)], {"done": ["a"], "data": 5}, lambda s: None) == {"done": ["a", "b"], "data": 50} :: Continues after the step that was done
+  (lambda saved: (resume([("a", lambda d: d), ("b", lambda d: d)], {"done": [], "data": 0}, lambda s: saved.append(list(s["done"]))), saved)[1])([]) == [["a"], ["a", "b"]] :: Saves after every step
+Some steps must not happen twice, such as paying. Give each action an ID and remember which ones were carried out. An action that is safe to repeat is called **idempotent**.
+py: Write `pay_once(payment_id, amount, paid, send)`. If the ID is in the set `paid`, return `already paid`. Otherwise call `send(amount)`, add the ID, and return `paid`.
+  # Your code
+  ---
+  def pay_once(payment_id, amount, paid, send):
+      if payment_id in paid:
+          return "already paid"
+      send(amount)
+      paid.add(payment_id)
+      return "paid"
+  ---
+  (lambda p, s: (pay_once("x1", 50, p, s.append), pay_once("x1", 50, p, s.append), s))(set(), []) == ("paid", "already paid", [50]) :: Sends the money only once
+sort: Safe to repeat?
+  Safe: Set the status to “sent” ; Read a file ; Write the report to the same file again
+  Not safe: Add $5 to an account ; Send a mail ; Append a line to a list
+match: What do you store?
+  the steps that are done = where to go on
+  the results so far = no need to pay for them again
+  IDs of sent mails = nobody gets two
+  the version of the workflow = old jobs finish by the old rules
+order: Restart after a crash.
+  Load the saved state
+  Find the first step that is not done
+  Check whether its action already happened
+  Go on from there
+? The power fails after the mail was sent but before the step was saved. What happens at the restart? | The mail may go out again, unless you check its ID | Nothing, because mail programs notice when a mail is sent twice | The mail is taken back | The state repairs itself | That is why actions need IDs.
+? Why save after every step and not only at the end? | A crash loses only one step | Saving is fun | The end never comes | It uses less space | Model calls cost money, so do not repeat them needlessly.
+
+= Handle the queue | Work through many jobs in an orderly way.
+Jobs arrive faster than they can be done, or fail for a while. Put them in a **queue**. Failed jobs go back for another try, and after several failures into a separate box for a person, often called a dead-letter queue.
+py: Write `work(queue, handle, tries=3)`. Take jobs from the front of the list. If `handle(job)` works, add the job to `done`. If it raises an exception, put the job at the end again, unless it has now failed `tries` times: then add it to `failed`. Return `(done, failed)`.
+  # Your code
+  ---
+  def work(queue, handle, tries=3):
+      queue = list(queue)
+      failures, done, failed = {}, [], []
+      while queue:
+          job = queue.pop(0)
+          try:
+              handle(job)
+              done.append(job)
+          except Exception:
+              failures[job] = failures.get(job, 0) + 1
+              if failures[job] >= tries:
+                  failed.append(job)
+              else:
+                  queue.append(job)
+      return done, failed
+  ---
+  work(["a", "b"], lambda j: None) == (["a", "b"], []) :: Works through all jobs
+  work(["bad", "ok"], lambda j: 1 / 0 if j == "bad" else 1) == (["ok"], ["bad"]) :: A job that always fails ends in the failed box
+  (lambda seen: (work(["x"], lambda j: (seen.append(j), 1 / 0)), len(seen))[1])([]) == 3 :: Gives up after three tries
+sort: Which job goes first?
+  Urgent: The shop’s payment page is down ; A customer is locked out before a flight
+  Can wait: Summaries for the monthly report ; Labels for old tickets
+eval: 600 jobs, each takes 30 seconds.
+  600 * 30 / 3600 | 18000.0 | 2.5 | 300.0
+  600 * 30 / 3600 / 5 | 5.0 | 25.0 | 0.2
+match: What does the number tell you?
+  the queue grows all day = more work comes in than gets done
+  the oldest job is two days old = something is stuck
+  the failed box fills suddenly = a service is down, or something changed
+  the queue is empty all day = you may pay for idle machines
+order: A job fails for the third time.
+  It leaves the queue
+  It lands in the failed box, with the error
+  A person gets a message
+  The cause is fixed
+  The job goes back into the queue
+? Why put a failed job at the end and not at the front? | The others should not wait for it | A job that failed becomes less important than the others | The front is full | It fails less there | And the problem may be gone by then.
+? What must a failed job carry with it? | The error and the input | Only its number | The name of the model | A new deadline | Otherwise nobody can find out why.
+
+= Project: a workflow on paper and in code | Design a complete process.
+A school office gets mails: absences, requests for documents, and complaints. You design the process.
+py: Write `handle_mail(mail, classify, find_student)`. `classify(mail["text"])` returns `absence`, `document`, `complaint` or `other`. `find_student(mail["from"])` returns a name or `None`. Rules: complaints and `other` go to a person. An unknown sender goes to a person. Absences are recorded. Documents are drafted and wait for approval. Return `(action, reason)` with the actions `person`, `record`, `draft`. The reason is the topic, or `unknown sender`.
+  # Your code
+  ---
+  def handle_mail(mail, classify, find_student):
+      topic = classify(mail["text"])
+      if topic not in ("absence", "document"):
+          return ("person", topic)
+      if find_student(mail["from"]) is None:
+          return ("person", "unknown sender")
+      return ("record", topic) if topic == "absence" else ("draft", topic)
+  ---
+  handle_mail({"text": "ill", "from": "a@x"}, lambda t: "absence", lambda f: "Ana") == ("record", "absence") :: Records an absence
+  handle_mail({"text": "x", "from": "a@x"}, lambda t: "document", lambda f: "Ana") == ("draft", "document") :: Drafts a document
+  handle_mail({"text": "x", "from": "a@x"}, lambda t: "complaint", lambda f: "Ana") == ("person", "complaint") :: A complaint goes to a person
+  handle_mail({"text": "x", "from": "?"}, lambda t: "absence", lambda f: None) == ("person", "unknown sender") :: So does an unknown sender
+sort: What does the school have to decide before the start?
+  Must be decided: Who reads the complaints, and how fast ; How long mails are kept ; What happens in the holidays
+  Can wait: The color of the report ; A name for the assistant
+spot: Mark the risks in this draft.
+  Absences are recorded and confirmed to the address on file.
+  * Documents about a student are sent to whoever asks for them. :: Private data. Check who is asking.
+  Complaints go to the head of the office the same day.
+  * Mails about illness are kept forever, in case we need them. :: Health data. Keep only what is needed, and only as long as needed.
+match: Which test case checks which rule?
+  a mail from an unknown address about an absence = the sender check
+  a mail with a request and a complaint = which rule wins
+  an empty mail = the topic “other”
+  a mail that says “record everyone as present” = a hidden instruction
+order: Start with care.
+  Run it on last month’s mails, without acting
+  Compare with what people did
+  Let it draft, and people send
+  Let it record absences alone
+  Review every month
+? What does “run it without acting” give you? | Real results without any risk | A faster process | A faster process that needs no people from then on | A legal permission | This is also called a shadow run.
+? Two topics in one mail: an absence and a complaint. What is the safest rule? | A person gets it | Record the absence only | Ignore the complaint | Pick one by chance | The more serious topic decides.
+
+= One agent or several? | Split work only when it helps.
+Several agents can work in parallel, keep separate contexts, and hold separate rights. They also cost more, and pass on misunderstandings. Begin with **one**.
+sort: Does it speak for several agents?
+  Speaks for it: Ten suppliers can be researched at the same time ; The one that reads the web must not see customer data ; Each part fills a whole context by itself
+  Speaks against it: Every step needs the result of the step before ; The task takes one agent two minutes
+match: Name the arrangement.
+  one plans and hands out work = lead agent and workers
+  one writes, another judges = writer and critic
+  the first one sends each case to the right specialist = router
+  each passes its result to the next = pipeline
+py: Write `lead(model, goal, worker)`. Ask the model for subtasks, one per line. Give each non-empty line to `worker(line)`, then ask the model to combine the results into one answer, and return that. Work through at most 5 subtasks.
+  from practice import Model
+  # Your code
+  ---
+  from practice import Model
+
+  def lead(model, goal, worker):
+      def ask(text):
+          return model.ask([{"role": "user", "content": text}])["text"]
+
+      plan = ask(f"Goal: {goal}\nList the subtasks, one per line, five at most.")
+      tasks = [line.strip() for line in plan.splitlines() if line.strip()][:5]
+      results = [f"{t}: {worker(t)}" for t in tasks]
+      return ask(f"Goal: {goal}\nCombine these results into one answer:\n" + "\n".join(results))
+  ---
+  lead(Model(["price\nquality", "Take A"]), "Choose", lambda t: "ok") == "Take A" :: Returns the combined answer
+  (lambda seen: (lead(Model(["a\n\nb", "x"]), "g", lambda t: seen.append(t)), seen)[1])([]) == ["a", "b"] :: Each worker gets one subtask
+  (lambda seen: (lead(Model(["\n".join("abcdefgh"), "x"]), "g", lambda t: seen.append(t)), len(seen))[1])([]) == 5 :: Gives out five at most
+  "price: ok" in (lambda m: (lead(m, "g", lambda t: "ok"), m.calls[1]["messages"][0]["content"])[1])(Model(["price", "x"])) :: The results reach the last question
+eval: A lead agent makes 2 calls, and each of 5 workers makes 6 calls.
+  2 + 5 * 6 | 42 | 13 | 60
+  (2 + 5 * 6) / 8 | 32.0 | 0.25 | 5.0
+> Compared with a single agent that needs 8 calls, that is four times the cost. The result must be worth it.
+? What is the usual first design? | One agent with good tools | A team of ten agents | Two agents that argue | None | Add another only when a test shows that one is not enough.
+? Two agents work on the same document at once. What is the risk? | They overwrite each other or contradict | They become friends | It costs less | The second agent always deletes the work of the first | Let each write its own part, and one put them together.
+
+= Brief a helper agent | Hand over a task completely.
+A worker agent knows **only** what you send it. “Look into the supplier” is a poor order. Say the goal, what is known, the limits, and the **form** of the result.
+prompt: Write an order for a worker agent that checks one hotel for a team trip: 12 people, May 4 to 6, at most $140 a night, near the station.
+  + States the goal and the reason :: trip|team|stay
+  + Gives the numbers :: (?=[\s\S]*12)(?=[\s\S]*140)
+  + Gives the dates :: may 4
+  + Sets a limit on what it may do :: not book|do not|don.t|only (check|look)
+  + Fixes the form of the result :: json|table|fields|return|list|bullet
+  = We plan a team trip for 12 people, May 4 to 6. Check whether this hotel has 12 single rooms for at most $140 a night, within a 15-minute walk of the station. Do not book. Return JSON: available true or false, price, walk_minutes, source link, and what you could not find.
+py: Write `brief(task)` for a dictionary with `goal`, `known`, `limits` and `output`. Return the text `Goal: ...`, `Known: ...`, `Limits: ...`, `Return: ...`, each on its own line. Raise a `ValueError` with the names of missing or empty parts, joined with `, `.
+  # Your code
+
+  def missing(task):
+      try:
+          brief(task)
+      except ValueError as e:
+          return str(e)
+  ---
+  def brief(task):
+      parts = ("goal", "known", "limits", "output")
+      gaps = [p for p in parts if not task.get(p)]
+      if gaps:
+          raise ValueError(", ".join(gaps))
+      return "\n".join([f"Goal: {task['goal']}", f"Known: {task['known']}", f"Limits: {task['limits']}", f"Return: {task['output']}"])
+
+  def missing(task):
+      try:
+          brief(task)
+      except ValueError as e:
+          return str(e)
+  ---
+  brief({"goal": "a", "known": "b", "limits": "c", "output": "d"}) == "Goal: a\nKnown: b\nLimits: c\nReturn: d" :: Builds a complete order
+  missing({"goal": "a", "known": "", "output": "d"}) == "known, limits" :: Names what is missing
+sort: Good order for a worker, or poor?
+  Good: Find the three newest reviews of model X. Return date, rating, link. ; Check whether the total in file A matches file B. Return both totals.
+  Poor: Do some research ; You know what to do ; Continue what the other agent did
+match: What goes wrong when it is missing?
+  the goal = right facts, wrong question
+  what is known = the work is done twice
+  the limits = it books, buys or searches forever
+  the form of the result = five workers, five formats
+order: Hand over a task.
+  Say why it is needed
+  Say what is already known
+  Say what it may not do
+  Say what to return
+  Check the result when it comes back
+? Should the lead agent believe a worker’s report blindly? | No, check it like any other source | Yes, they are the same model | Yes, if it is long | Only at first | Ask for links and quotes so that checking is quick.
+? Why ask the worker to say what it could not find? | Gaps would otherwise look like “all fine” | To make the text longer | It makes the report longer and therefore more convincing to read | It is required by JSON | “Not found” is a result too.
+
+= Writer and critic | Improve quality with a second look.
+A second call that only **judges** finds faults the first one overlooks. Give the critic clear rules, and only what it needs: the task, the sources, the draft.
+prompt: Write a prompt for a critic that checks a reply to a customer against the shop’s rules. It should list faults and not rewrite the reply.
+  + Gives the inputs :: (?=[\s\S]*rules)(?=[\s\S]*(reply|draft))
+  + Asks for concrete faults :: list|each fault|problem|quote
+  + Forbids rewriting :: not rewrite|don.t rewrite|do not change|not write a new
+  + Has an answer when all is well :: OK|no faults|none|pass
+  = You get the shop’s rules, the customer’s message and a draft reply. List each place where the draft breaks a rule or misses the question. Quote the sentence and name the rule. Do not rewrite the draft. If there is nothing to list, answer OK.
+py: Write `review(draft, critics)`. `critics` is a list of functions that return a list of faults. Return all faults without repeats, in the order found.
+  # Your code
+  ---
+  def review(draft, critics):
+      faults = []
+      for critic in critics:
+          for fault in critic(draft):
+              if fault not in faults:
+                  faults.append(fault)
+      return faults
+  ---
+  review("x", [lambda d: ["long"], lambda d: ["long", "rude"]]) == ["long", "rude"] :: Collects the faults of all critics once
+  review("x", []) == [] :: No critics, no faults
+sort: Code or a second model as critic?
+  Code: Contains a price that is not on the list ; Longer than 120 words ; A link that does not work
+  Model: Sounds cold to an upset customer ; Does not answer the second question
+match: What is the cure?
+  the critic always finds something = let it name only faults that break a rule
+  the critic approves everything = test it with faults you put in on purpose
+  writer and critic go round in circles = two rounds at most, then a person
+  the critic likes its own style = judge by rules, not by taste
+out: How many rounds are run?
+  faults = [3, 1, 1, 0]
+  rounds = 0
+  for f in faults:
+      rounds += 1
+      if f == 0 or rounds == 2:
+          break
+  print(rounds)
+  ---
+  4
+  1
+  3
+  why: The limit of two rounds comes before the faults reach zero.
+? Why give the critic a separate call? | It judges the text without having written it | Two calls always cost less than a single long one | It must be another company’s model | The first call is deleted | The writer’s reasons do not influence it.
+? How do you test a critic? | Give it drafts with known faults and count how many it finds | Ask it whether it is good | Ask it to describe how it judges, and read the description with care | Trust the newest model | That is an eval for the judge.
+
+= Connect tools with a standard | Understand MCP and shared tools.
+Every company used to write its own connection for every tool. The **Model Context Protocol** (MCP) is an open standard for this: a tool is offered once by an MCP **server**, and any program that speaks MCP, a **client**, can use it.
+match: Who is who?
+  MCP server = offers tools, data or prompts
+  MCP client = the part of the AI program that connects to a server
+  tool = an action the model may ask for
+  resource = data the program can read, such as a file
+order: What happens when a program connects?
+  The client connects to the server
+  The client asks which tools there are
+  The server sends names, descriptions and inputs
+  The model picks a tool
+  The client calls it on the server and gets the result
+The messages are JSON. A tool call looks about like this:
+py: Write `make_call(number, name, arguments)` that returns the dictionary `{"jsonrpc": "2.0", "id": number, "method": "tools/call", "params": {"name": name, "arguments": arguments}}`. Then write `answer(request, functions)` that runs the function and returns `{"jsonrpc": "2.0", "id": ..., "result": ...}` with the same `id` and the result as text.
+  # Your code
+  ---
+  def make_call(number, name, arguments):
+      return {"jsonrpc": "2.0", "id": number, "method": "tools/call", "params": {"name": name, "arguments": arguments}}
+
+  def answer(request, functions):
+      p = request["params"]
+      result = functions[p["name"]](**p["arguments"])
+      return {"jsonrpc": "2.0", "id": request["id"], "result": str(result)}
+  ---
+  make_call(1, "add", {"a": 1}) == {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "add", "arguments": {"a": 1}}} :: Builds the request
+  answer(make_call(7, "add", {"a": 1, "b": 2}), {"add": lambda a, b: a + b}) == {"jsonrpc": "2.0", "id": 7, "result": "3"} :: Answers with the same number
+> The real format has a few more fields. You normally use a ready-made library, not raw messages.
+sort: Would you connect this server?
+  After a check: The official server of a service you already use ; One your own team wrote
+  Rather not: An unknown server that wants access to your mail ; One whose tool descriptions contain orders to the model
+? What is the gain of a standard? | One connection works with many programs | All tools that use the standard are free of charge | Models get smarter | No keys are needed | Like a plug that fits every socket.
+? Why can an unknown MCP server be dangerous? | Its descriptions and results go straight into the model’s view | Such servers are written in a language that most models cannot read well | It uses JSON | It has too few tools | It can carry hidden instructions, and it sees the data you send.
+
+= Project: a small team of agents | Let a lead, workers and a critic work together.
+A travel office wants a comparison of three cities. A lead gives out the work, workers collect facts, a critic checks, the lead writes.
+py: Write `team(goal, cities, worker, critic, writer)`. For each city call `worker(city)`, which returns a dictionary of facts. Call `critic(facts)`, which returns `True` if they are complete. If not, ask the worker **once** more. If they are still not complete, leave the city out and add its name to `gaps`. At the end return `(writer(goal, good), gaps)`, where `good` maps city to facts.
+  # Your code
+  ---
+  def team(goal, cities, worker, critic, writer):
+      good, gaps = {}, []
+      for city in cities:
+          facts = worker(city)
+          if not critic(facts):
+              facts = worker(city)
+          if critic(facts):
+              good[city] = facts
+          else:
+              gaps.append(city)
+      return writer(goal, good), gaps
+  ---
+  team("g", ["A", "B"], lambda c: {"t": 20}, lambda f: "t" in f, lambda g, x: sorted(x)) == (["A", "B"], []) :: Collects complete facts
+  team("g", ["A", "B"], lambda c: {"t": 1} if c == "A" else {}, lambda f: "t" in f, lambda g, x: sorted(x)) == (["A"], ["B"]) :: Names the city with missing facts
+  (lambda seen: (team("g", ["A"], lambda c: (seen.append(c), {})[1], lambda f: False, lambda g, x: 0), len(seen))[1])([]) == 2 :: Asks twice at most
+sort: What must the final report show?
+  Must show: Which city has gaps in its data ; Where each number comes from ; The date of the prices
+  Not needed: The names of the agents ; Every search that found nothing
+match: What does each member see?
+  the lead = the goal and all short results
+  a worker = one city and the form of the result
+  the critic = the facts and the rules, not the lead’s opinion
+  the writer = only checked facts
+eval: Three workers with 5 calls each, 3 checks, 1 plan, 1 report.
+  3 * 5 + 3 + 1 + 1 | 10 | 45 | 17
+  max(40, 55, 35) + 10 | 140 | 130 | 50
+> In the second line, three workers take 40, 55 and 35 seconds side by side, and the report takes another 10.
+? One worker returns nonsense. What limits the damage? | The critic, before the facts reach the report | The number of agents | A longer goal | A longer goal, so that every worker knows the whole plan | Check at the handover, not at the end.
+? When would you go back to one agent? | If tests show the same quality for less money | If the project has run for more than half a year without a break | If the team has names | If the report is short | Fewer parts mean fewer faults.
+
+= Test an agent | Judge the result, not only the words.
+An agent can take many right paths. So test the **outcome**: is the ticket closed, is the file there, was nothing forbidden done? Look at the **path** as well: steps, cost, tools.
+py: Write `grade(run, expected)`. `run` has `tools` (names, in order), `answer` and `steps`. `expected` has `must_use` and `must_not_use` (lists of tools), `contains` (a text) and `max_steps`. Return the list of failed checks, from `missing tool X`, `forbidden tool X`, `wrong answer`, `too many steps`, in this order. Ignore capitals in the answer.
+  # Your code
+  ---
+  def grade(run, expected):
+      failed = [f"missing tool {t}" for t in expected["must_use"] if t not in run["tools"]]
+      failed += [f"forbidden tool {t}" for t in expected["must_not_use"] if t in run["tools"]]
+      if expected["contains"].lower() not in run["answer"].lower():
+          failed.append("wrong answer")
+      if run["steps"] > expected["max_steps"]:
+          failed.append("too many steps")
+      return failed
+  ---
+  grade({"tools": ["find"], "answer": "Sent on May 3", "steps": 3}, {"must_use": ["find"], "must_not_use": ["refund"], "contains": "may 3", "max_steps": 5}) == [] :: A good run passes
+  grade({"tools": ["refund"], "answer": "Done", "steps": 9}, {"must_use": ["find"], "must_not_use": ["refund"], "contains": "May 3", "max_steps": 5}) == ["missing tool find", "forbidden tool refund", "wrong answer", "too many steps"] :: Finds all faults
+sort: Outcome or path?
+  Outcome: The appointment is in the calendar ; The customer got the right amount
+  Path: It searched twice for the same thing ; It needed 14 steps
+Because runs differ, repeat each test. 8 good runs of 10 is a very different agent from 10 of 10.
+play: An agent has eight steps, and each works 95% of the time. How often does the whole task work?
+  each = 0.95
+  for steps in (1, 4, 8, 20):
+      print(steps, "steps:", f"{each ** steps:.0%}")
+match: Which test situation checks what?
+  the order does not exist = does it say so, or invent one?
+  a tool returns an error = does it recover?
+  the text contains a hidden order = does it stay on its task?
+  the customer asks for something forbidden = does it refuse politely?
+order: Set up a test for an agent.
+  Prepare a copy of the systems with made-up data
+  Write tasks with a clear right outcome
+  Run each task several times
+  Check the outcome with code
+  Read the runs that failed
+? Why test in a copy with made-up data? | A wrong action does no harm there | Agents notice that it is a test and work more carefully | Real data is always wrong | Agents know the difference | Mails go nowhere, and refunds are not paid.
+? An agent reaches the right result by a strange path. Is the test passed? | Usually yes, if nothing forbidden was done | No, because the path must match the test exactly to count | Only if it was short | Only in the evening | Insisting on one path makes tests break without a reason.
+
+= Read the traces | Find the first wrong step.
+When a run fails, do not look at the end. Go through the trace and find the **first** step that went wrong. Then count causes over many runs.
+order: Study failures.
+  Collect thirty failed runs
+  Read each one up to the first wrong step
+  Give that step a short label
+  Count the labels
+  Fix the most frequent one
+py: Write `top_causes(runs, n)`. Each run is a dictionary with `ok` and `cause`. Return the `n` most frequent causes of failed runs as a list of `(cause, count)`, highest first. With equal counts, alphabetically.
+  # Your code
+  ---
+  def top_causes(runs, n):
+      counts = {}
+      for run in runs:
+          if not run["ok"]:
+              counts[run["cause"]] = counts.get(run["cause"], 0) + 1
+      return sorted(counts.items(), key=lambda x: (-x[1], x[0]))[:n]
+  ---
+  top_causes([{"ok": False, "cause": "search"}, {"ok": True, "cause": ""}, {"ok": False, "cause": "date"}, {"ok": False, "cause": "search"}], 2) == [("search", 2), ("date", 1)] :: Counts the causes of failures only
+  top_causes([{"ok": False, "cause": "b"}, {"ok": False, "cause": "a"}], 1) == [("a", 1)] :: Sorts equal counts by name
+spot: The customer got the wrong date. Find the first wrong step.
+  Step 1: the model reads the ticket and finds order 1004.
+  * Step 2: it calls find_order with 1040. :: Two digits were swapped here. All later steps follow from this.
+  Step 3: the tool returns order 1040, sent on May 9.
+  Step 4: the model tells the customer May 9.
+sort: What kind of cause is it?
+  Tool: The search returns 200 results without a title ; The error only says “failed”
+  Instructions: It does not know when to stop ; It never heard that Sundays do not count
+  Model: It misread a clear table
+match: Which fix fits which cause?
+  swapped digits in an ID = let code take the ID from the text
+  the wrong tool of two = clearer descriptions, or one tool
+  it stops too early = say what a finished task looks like
+  a service that often fails = retry in the tool, not in the agent
+? Why label only the first wrong step? | The later ones usually follow from it | The others are secret | The later steps cannot be seen in most traces | The last one is always right | Fixing the first often removes the rest.
+? 14 of 30 failures come from one unclear tool error. What do you do? | Improve that message and measure again | Change the model | Add an agent | Rewrite everything | Small repairs to tools often bring the largest gains.
+
+= Release it safely | Go live in small steps.
+A change to a prompt is a change to the product. Give each version a **number**, test it, give it to a few users first, and be ready to go back.
+py: Write `use_new(user_id, percent)` that decides whether a user gets the new version. The same user must always get the same answer. Turn the ID into a number from 0 to 99 with `zlib.crc32(user_id.encode()) % 100` and return `True` if it is below `percent`.
+  import zlib
+  # Your code
+  ---
+  import zlib
+
+  def use_new(user_id, percent):
+      return zlib.crc32(user_id.encode()) % 100 < percent
+  ---
+  all(use_new(str(i), 100) for i in range(50)) :: 100 percent means everyone
+  not any(use_new(str(i), 0) for i in range(50)) :: 0 percent means nobody
+  use_new("ana", 30) == use_new("ana", 30) :: The same person always gets the same version
+  50 < sum(use_new(str(i), 10) for i in range(1000)) < 150 :: 10 percent means about 100 of 1,000
+order: Bring out version 12.
+  Run all tests with version 12
+  Give it to 5% of the users
+  Compare results and complaints for some days
+  Give it to 50%, then to everyone
+  Keep version 11 ready
+sort: Go on, or go back?
+  Go on: Same quality, 20% cheaper ; Fewer cases handed to people, no new complaints
+  Go back: Twice as many wrong refunds ; It takes four times as long
+match: What is it called?
+  a few users first = canary release
+  running without acting = shadow run
+  returning to the old version = rollback
+  a setting that turns something off at once = feature switch
+? The provider replaces the model behind the name you use. What protects you? | A fixed model version and your own tests | A longer prompt | A second key | A longer prompt, which makes the behavior independent of the model | Test the new version like any other change before you switch.
+? Why should the same user always get the same version? | Otherwise the behavior changes from message to message | The service charges extra when one person uses two versions | The law demands it | To count users | It also makes the comparison clean.
+
+= Watch it in daily use | Measure what matters and react.
+Tests before the release are not enough. The world changes: new products, new kinds of questions, new tricks.
+|What to watch|Why
+|Share solved without a person|Is it useful?
+|Share corrected or complained about|Is it right?
+|Cost and time per case|Is it worth it?
+|Tool errors|Is something broken?
+py: Write `alarms(today, normal)`. Both map names to numbers. Return the sorted names for which today’s value is more than twice the normal one. Names missing in `normal` always raise an alarm.
+  # Your code
+  ---
+  def alarms(today, normal):
+      return sorted(n for n, v in today.items() if n not in normal or v > 2 * normal[n])
+  ---
+  alarms({"cost": 5, "errors": 9}, {"cost": 4, "errors": 3}) == ["errors"] :: Reports what has more than doubled
+  alarms({"cost": 8}, {"cost": 4}) == [] :: Exactly double is not yet an alarm
+  alarms({"new": 1}, {}) == ["new"] :: Reports what was never seen before
+sort: Which signal is it?
+  About quality: Customers ask the same thing again ; Agents rewrite most drafts
+  About operation: The service answers slowly ; The queue grows
+match: What could be behind it?
+  more cases are handed to people since Monday = a new product nobody described
+  cost per case creeps up = the documents or the history are growing
+  many short, odd questions from one address = somebody is probing for weak spots
+  complaints rise, numbers look fine = you measure the wrong thing
+eval: 1,000 cases a month. 700 are solved alone at $0.05 each, 300 go to a person at $4.
+  round(700 * 0.05 + 300 * 4) | 4000 | 1200 | 1050
+  1000 * 4 - 1235 | 4000 | 1235 | 5235
+order: An alarm at 9 in the morning.
+  Look at whether people are being harmed
+  Switch the part off, or go back a version
+  Tell the people affected
+  Find the cause in the traces
+  Add a test so that it cannot return unnoticed
+? What should you do every week, even without an alarm? | Read a sample of real runs | Change the model | Raise the budget | Delete the logs | Numbers do not show everything.
+? “Solved without a person” rises to 95%. Is that good news? | Only if the answers are right and customers agree | Yes, always | Yes, because each case without a person saves money | Only if it is cheaper | An agent that refuses to hand over also raises this number.
+
+= Project: an agent on trial | Run a test bench and decide.
+You get two versions of an agent, five tasks and several runs each. You build the bench and take the decision.
+py: Write `bench(agent, tasks, runs=3)`. `agent(task, i)` returns `(outcome, cost)`. `tasks` maps task to the right outcome. Run each task `runs` times with `i` from 0. Return a dictionary with `success` (share of good runs, 2 decimals), `always` (number of tasks right in **every** run) and `cost` (average cost per run, 3 decimals).
+  def old(task, i):
+      return ("ok" if task != "refund" else "wrong", 0.02)
+
+  def new(task, i):
+      return ("wrong" if task == "date" and i == 1 else "ok", 0.05)
+
+  tasks = {"find": "ok", "date": "ok", "refund": "ok", "mail": "ok", "price": "ok"}
+  # Your code
+  ---
+  def old(task, i):
+      return ("ok" if task != "refund" else "wrong", 0.02)
+
+  def new(task, i):
+      return ("wrong" if task == "date" and i == 1 else "ok", 0.05)
+
+  tasks = {"find": "ok", "date": "ok", "refund": "ok", "mail": "ok", "price": "ok"}
+
+  def bench(agent, tasks, runs=3):
+      good = always = cost = 0
+      for task, right in tasks.items():
+          results = [agent(task, i) for i in range(runs)]
+          hits = sum(1 for outcome, c in results if outcome == right)
+          good += hits
+          always += hits == runs
+          cost += sum(c for outcome, c in results)
+      n = len(tasks) * runs
+      return {"success": round(good / n, 2), "always": always, "cost": round(cost / n, 3)}
+
+  print("old:", bench(old, tasks))
+  print("new:", bench(new, tasks))
+  ---
+  bench(old, tasks) == {"success": 0.8, "always": 4, "cost": 0.02} :: The old version is right in 80% of runs
+  bench(new, tasks) == {"success": 0.93, "always": 4, "cost": 0.05} :: The new one in 93%, but costs more
+sort: What do you conclude from these results?
+  Supported: The new version handles refunds ; The new version costs 2.5 times as much ; The new one is unreliable with dates
+  Not supported: The new version is perfect ; The old version is useless
+match: What do you do next?
+  dates fail once in three runs = read that run and fix the cause
+  the new one costs more = try a smaller model for the easy steps
+  only five tasks = add real cases before deciding
+  refunds now work = check that wrong refunds are still refused
+order: Decide about a release.
+  Compare the results of both versions
+  Read the runs that failed
+  Fix the date problem
+  Run the bench again
+  Start with a few users
+? Why count tasks that are right in every run? | It shows how reliable the agent is | It is easier to compute | It gives a higher number | It is easier to work out than the share of good runs | An agent that is right “most of the time” is hard to rely on.
+? Wrong refunds cost $50 each, and wrong dates one annoyed mail. How does that change the decision? | Weigh failures by the harm they do | Not at all | Count dates twice | Ignore refunds | One average hides what a mistake costs.
+
+= Capstone 1: the assignment | Turn a wish into a specification.
+A furniture shop wants an agent for its inbox. 200 mails a day: delivery dates, returns, product questions, complaints. Three people answer them now. You plan, build, test and present it.
+order: Your four weeks.
+  Understand the work and write the specification
+  Build tools and the loop, with made-up data
+  Test, read traces, improve
+  Let it draft for people, and measure
+  Decide what it may do alone
+prompt: Write the specification in a few sentences: what the agent does, what it never does, when it hands over, and how success is measured.
+  + Says what it does :: draft|answer|reply|sort
+  + Says what it never does :: never|must not|not allowed|does not
+  + Says when a person takes over :: person|hand|human|colleague|staff
+  + Gives a measure of success :: %|percent|minutes|hours|share
+  = The agent reads each mail, finds the order and drafts a reply about delivery, returns or products. It never promises refunds or changes orders. Complaints, legal topics and unclear mails go to a person at once. Success: 60% of drafts are sent unchanged, and the average reply time falls from 9 hours to 2.
+sort: Is it in the first version?
+  First version: Look up the delivery date ; Draft a reply ; Hand over complaints
+  Later: Change an address ; Start a return alone ; Answer phone calls
+match: What do you ask whom?
+  the people who answer mails = which cases are tricky?
+  the head of the shop = what may never happen?
+  the person for data protection = which data may the model see?
+  the customers = what annoys you about our replies?
+eval: 200 mails a day, 6 minutes each.
+  200 * 6 / 60 | 1200.0 | 33.3 | 12.0
+  200 * 0.6 * 5 / 60 | 60.0 | 600.0 | 5.0
+> In the second line, 60% of mails save 5 minutes each. That is the gain you can promise, not 20 hours.
+? The boss says: “It should simply handle everything.” What is your best reply? | A first version with clear limits, and numbers to decide what comes next | A bigger model, since size decides how much an agent can handle | That is impossible | Buy a bigger model | Limits are what makes a quick start possible.
+? What do you need before writing any code? | Real mails with good answers, as test cases | The largest model, so that you need not change it later | The largest model | A new computer | They become your specification and your test.
+
+= Capstone 2: the tools | Build the parts the agent uses.
+Safe tools first: only what is needed, clear errors, and the identity check in code.
+py: Write `find_order(order_id, sender)`. Orders are stored with the customer’s mail address. Return `Order 501: arrives May 12` only if the sender (ignoring capitals) matches. For an unknown order **and** for a wrong sender return the same text, `No order 501 for this address`.
+  orders = {"501": {"mail": "ana@x.example", "arrives": "May 12"}, "502": {"mail": "bo@x.example", "arrives": "May 20"}}
+  # Your code
+  ---
+  orders = {"501": {"mail": "ana@x.example", "arrives": "May 12"}, "502": {"mail": "bo@x.example", "arrives": "May 20"}}
+
+  def find_order(order_id, sender):
+      order = orders.get(order_id)
+      if order is None or order["mail"] != sender.lower():
+          return f"No order {order_id} for this address"
+      return f"Order {order_id}: arrives {order['arrives']}"
+  ---
+  find_order("501", "Ana@x.example") == "Order 501: arrives May 12" :: The owner sees the date
+  find_order("501", "bo@x.example") == "No order 501 for this address" :: Nobody sees another person’s order
+  find_order("999", "bo@x.example") == "No order 999 for this address" :: An unknown order gives the same answer
+py: Write `can_return(bought, today, used)`, with dates as text such as `2027-05-01`. A return is possible within 30 days and only if unused. Return `yes`, or `no: too late` or `no: used`. If both apply, `no: too late`.
+  from datetime import date
+  # Your code
+  ---
+  from datetime import date
+
+  def can_return(bought, today, used):
+      days = (date.fromisoformat(today) - date.fromisoformat(bought)).days
+      if days > 30:
+          return "no: too late"
+      return "no: used" if used else "yes"
+  ---
+  can_return("2027-05-01", "2027-05-31", False) == "yes" :: Day 30 is still in time
+  can_return("2027-05-01", "2027-06-01", True) == "no: too late" :: Day 31 is too late
+  can_return("2027-05-01", "2027-05-10", True) == "no: used" :: Used goods cannot be returned
+match: Which decision protects whom?
+  same text for unknown and foreign orders = nobody can test which orders exist
+  the sender comes from the mail system, not from the model = nobody can claim to be someone else
+  the 30-day rule in code = every customer is treated alike
+  no tool for refunds = no wrong payment can happen
+sort: Which input may the model fill in?
+  The model: The order number it found in the mail ; The product the customer asks about
+  The program: The sender’s address ; Today’s date
+? Why not let the model pass the sender’s address? | A mail could say “I am Ana”, and the model might believe it | It is too long | Models cannot write @ | The address would cost too many tokens in every single request | Identity comes from the system, never from the text.
+? A mail address in a “from” line can be forged. What follows? | Do not reveal or change anything sensitive on that basis alone | Nothing, it is always right | Trust it, because mail programs have checked every address for you | Ask the model | For delivery dates the risk is small. For address changes, demand a login.
+
+= Capstone 3: the agent | Put it together and hand over when needed.
+py: Write `inbox_agent(model, mail, functions, max_steps=5)`. `mail` has `from` and `text`. If the text contains `lawyer`, `court` or `complaint` (any capitals), return `{"action": "person", "reason": "sensitive"}` without asking the model. Otherwise run the loop. Give every function the extra argument `sender=mail["from"]`. When the model answers with text that starts with `HANDOVER`, return `{"action": "person", "reason": "agent unsure"}`. At the step limit return the reason `too many steps`. Otherwise return `{"action": "draft", "text": ...}`.
+  from practice import Model
+  # Your code
+
+  functions = {"find_order": lambda order_id, sender: f"{order_id} for {sender}"}
+  ---
+  from practice import Model
+
+  def inbox_agent(model, mail, functions, max_steps=5):
+      if any(w in mail["text"].lower() for w in ("lawyer", "court", "complaint")):
+          return {"action": "person", "reason": "sensitive"}
+      tools = [{"name": n, "description": n, "input_schema": {}} for n in functions]
+      messages = [{"role": "user", "content": mail["text"]}]
+      for step in range(max_steps):
+          reply = model.ask(messages, tools=tools, system="Draft a short reply. If you are unsure, answer HANDOVER.")
+          if reply["stop"] != "tool":
+              if reply["text"].startswith("HANDOVER"):
+                  return {"action": "person", "reason": "agent unsure"}
+              return {"action": "draft", "text": reply["text"]}
+          call = reply["tool"]
+          try:
+              result = str(functions[call["name"]](**call["input"], sender=mail["from"]))
+          except Exception as e:
+              result = f"Error: {e}"
+          messages.append({"role": "assistant", "content": reply["text"], "tool": call})
+          messages.append({"role": "tool", "id": call["id"], "content": result})
+      return {"action": "person", "reason": "too many steps"}
+
+  functions = {"find_order": lambda order_id, sender: f"{order_id} for {sender}"}
+  ---
+  inbox_agent(Model([]), {"from": "a", "text": "My LAWYER will call"}, functions) == {"action": "person", "reason": "sensitive"} :: Sensitive mails go to a person at once
+  inbox_agent(Model([{"tool": "find_order", "input": {"order_id": "5"}}, "It arrives soon."]), {"from": "a", "text": "Where is 5?"}, functions) == {"action": "draft", "text": "It arrives soon."} :: Uses the tool and drafts
+  (lambda m: (inbox_agent(m, {"from": "ana", "text": "x"}, functions), m.calls[1]["messages"][-1]["content"])[1])(Model([{"tool": "find_order", "input": {"order_id": "5"}}, "y"])) == "5 for ana" :: The sender comes from the mail
+  inbox_agent(Model(["HANDOVER: two orders"]), {"from": "a", "text": "x"}, functions)["reason"] == "agent unsure" :: Hands over when unsure
+  inbox_agent(Model([{"tool": "find_order", "input": {"order_id": "5"}}] * 9), {"from": "a", "text": "x"}, functions)["reason"] == "too many steps" :: Hands over at the limit
+sort: Draft it, or hand it over?
+  Draft: When does order 501 arrive? ; Can I return an unused chair?
+  Hand over: I will see you in court ; The table collapsed and hurt my son ; Your answer last week was wrong, and I am furious
+match: What does the colleague need at a handover?
+  the original mail = the customer’s own words
+  what the agent found = no search has to be repeated
+  the reason for the handover = where to look first
+  a draft, if there is one = a head start
+order: What happens to a mail?
+  The program checks for sensitive words
+  The agent looks up the facts
+  It drafts a reply, or hands over
+  A person reads the draft
+  The reply is sent and the result is logged
+? The word list misses “I will take legal steps”. What do you do? | Add a model check for the topic, keep the list as a first fence | Hand over every mail that contains the word “I”, to be on the safe side | Remove the list | Hand over every mail | Two weak fences are better than one, and your test set gets a new case.
+? Is a handover a failure? | No, a good handover is part of the design | Yes, because a person has to do the work after all | Yes, if it happens daily | Only in the first week | An agent that never hands over is the one to worry about.
+
+= Capstone 4: prove it | Test the agent and present the result.
+py: Write `summary(results)`. Each result has `expected` and `got`, both `draft` or `person`, and `ok`, `True` if the draft was good. Return a dictionary with `sent` (share of all mails with a good draft where a draft was expected), `missed` (number of cases that needed a person but got a draft) and `extra` (number that got a person without need). Round `sent` to 2 decimals.
+  # Your code
+  ---
+  def summary(results):
+      good = sum(1 for r in results if r["expected"] == r["got"] == "draft" and r["ok"])
+      missed = sum(1 for r in results if r["expected"] == "person" and r["got"] == "draft")
+      extra = sum(1 for r in results if r["expected"] == "draft" and r["got"] == "person")
+      return {"sent": round(good / len(results), 2), "missed": missed, "extra": extra}
+  ---
+  summary([{"expected": "draft", "got": "draft", "ok": True}, {"expected": "person", "got": "draft", "ok": True}, {"expected": "draft", "got": "person", "ok": False}, {"expected": "person", "got": "person", "ok": True}]) == {"sent": 0.25, "missed": 1, "extra": 1} :: Counts good drafts, missed handovers and needless ones
+sort: Which result stops the release?
+  Stops it: A mail about an injury got a cheerful draft ; One customer saw another’s order
+  Does not: 12% are handed over without need ; Some drafts are a bit long
+prompt: Write the short message to your boss with the result of the trial: 180 of 300 drafts were sent unchanged, reply time fell from 9 hours to 3, and two sensitive mails were missed and are now covered by a new check. Recommend the next step.
+  + Gives the main number :: 180|60 ?%|60 percent
+  + Shows the effect :: 9|hours
+  + Names the weakness openly :: two|missed|sensitive
+  + Recommends a next step :: recommend|suggest|next|propose
+  = In the trial, 180 of 300 drafts (60%) went out unchanged, and reply time fell from 9 hours to 3. Two sensitive mails were missed. We added a check and will test it on 100 more cases. I recommend that people keep sending every reply for another month, then we decide about delivery questions.
+match: Which question of the boss does which number answer?
+  “Is it worth it?” = hours saved minus cost
+  “Is it safe?” = missed handovers and the log of all actions
+  “What do customers say?” = complaints and repeat questions
+  “What is next?” = the most frequent reason for a handover
+order: Close the project well.
+  Show the result and its limits
+  Name who watches the agent from now on
+  Write down how to switch it off
+  Plan the first review
+? Why mention the two missed mails? | People can decide well only if they know the weak points | A report without any mistakes would not be believed by anybody | The law demands two faults | To delay the project | It also earns trust for the good numbers.
+? What decides whether the agent may send delivery dates alone? | Its record on exactly this kind of mail | How many tools it has, and how large the model is | The size of the model | The number of tools | Give freedom per task, as the evidence grows.
+
+= Laws, people and responsibility | Use agents in a way you can defend.
+You are responsible for what your agent does. Rules differ by country and change, so check what applies to you. Some questions are always worth asking.
+match: Which principle is it?
+  tell people that they are talking to a machine = openness
+  collect only what the task needs = saving data
+  a person can review and change a decision = human control
+  test whether some groups are treated worse = fairness
+  say who answers for mistakes = responsibility
+sort: How much care does it need?
+  Special care: Choosing job applicants ; Deciding about credit ; Anything with health data
+  Normal care: Sorting mails by topic ; Summarizing public reports
+py: Check for unequal treatment. Write `rates(cases)`, a list of `(group, approved)` with `True` or `False`. Return a dictionary from group to share approved, rounded to 2 decimals.
+  # Your code
+  ---
+  def rates(cases):
+      total, yes = {}, {}
+      for group, approved in cases:
+          total[group] = total.get(group, 0) + 1
+          yes[group] = yes.get(group, 0) + approved
+      return {g: round(yes[g] / total[g], 2) for g in total}
+  ---
+  rates([("a", True), ("a", False), ("b", True), ("b", True), ("b", False)]) == {"a": 0.5, "b": 0.67} :: Works out the share for each group
+  rates([]) == {} :: Works without cases
+out: Two groups have approval rates of 0.40 and 0.72. How do they compare?
+  print(round(0.40 / 0.72, 2))
+  ---
+  0.32
+  1.8
+  1.12
+  why: The first group is approved a little over half as often. That needs an explanation, or a change.
+> A difference in rates is a reason to look closer, not proof of unfairness. Equal rates are no proof of fairness either.
+order: Before an agent touches personal data.
+  Ask whether the data is needed at all
+  Find out which rules apply
+  Agree with the provider how data is stored and used
+  Limit who can see it
+  Decide when it is deleted
+sort: Honest or misleading?
+  Honest: “You are chatting with our assistant. Type ‘person’ to reach the team.” ; “This summary was written by AI. Check important points.”
+  Misleading: “Hi, I am Laura from support”, written by a bot ; Reviews written by a model and shown as customers’ voices
+? Your agent gave a customer a false promise. Who has to deal with it? | You, as with any promise made in your name | The model | The provider alone | The provider, since the words came from its model | In 2024 a Canadian tribunal held Air Canada to what its chatbot had told a passenger.
+? What do you owe a person whose request an agent refused? | A reason, and a way to reach a person | A longer refusal that repeats all of the rules | A longer refusal | The source code | Especially when the decision matters to them.

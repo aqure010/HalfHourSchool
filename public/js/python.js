@@ -1,11 +1,11 @@
 // The code editor and the bridge to the Python worker.
 import { $, $$, esc, rich } from './ui.js';
-let w = null, ready = null, n = 0; const wait = new Map(), LIMIT = 8000;
+let w = null, ready = null, n = 0; const wait = new Map(), LIMIT = 8000, LONG = 30000;
 function start() {
   if (w) return ready; w = new Worker('/js/py-worker.js', { type: 'module' });
-  return ready = new Promise((ok, no) => { const fail = m => { w = null; no(new Error(m)); }; w.onerror = () => fail('Python could not start in this browser.'); w.onmessage = ({ data }) => { if (data.ready) return ok(); if (data.failed) return fail('Python could not be loaded. Check your connection.'); const t = wait.get(data.id); if (!t) return; if (data.started) { t.timer = setTimeout(() => { w.terminate(); w = null; wait.delete(data.id); t.ok({ stopped: true }); start(); }, LIMIT); return; } clearTimeout(t.timer); wait.delete(data.id); data.crash ? t.no(new Error(data.crash)) : t.ok(data); }; });
+  return ready = new Promise((ok, no) => { const fail = m => { w = null; no(new Error(m)); }; w.onerror = () => fail('Python could not start in this browser.'); w.onmessage = ({ data }) => { if (data.ready) return ok(); if (data.failed) return fail('Python could not be loaded. Check your connection.'); const t = wait.get(data.id); if (!t) return; if (data.started) { t.timer = setTimeout(() => { w.terminate(); w = null; wait.delete(data.id); t.ok({ stopped: t.limit / 1000 }); start(); }, t.limit); return; } clearTimeout(t.timer); wait.delete(data.id); data.crash ? t.no(new Error(data.crash)) : t.ok(data); }; });
 }
-export async function python(job) { await start(); const id = ++n; return new Promise((ok, no) => { wait.set(id, { ok, no }); w.postMessage({ id, job }); }); }
+export async function python(job) { await start(); const id = ++n; return new Promise((ok, no) => { wait.set(id, { ok, no, limit: /numpy/.test(job.src + (job.setup ?? '')) ? LONG : LIMIT }); w.postMessage({ id, job }); }); }
 export const warm = () => { start().catch(() => {}); };
 
 const errorHtml = e => `<p class="pyerr"><strong>${e.line ? `Line ${e.line}: ` : ''}${esc(e.kind)}</strong>${e.text ? `: ${esc(e.text)}` : ''}</p>${e.hint ? `<p class="small">${esc(e.hint)}</p>` : ''}`;
@@ -22,7 +22,7 @@ export function bindEditor(el) {
 }
 export async function runInto(box, job, btn) {
   btn.disabled = true; box.hidden = false; box.innerHTML = '<p class="dim small">Running… The first run loads Python, about 6 MB.</p>';
-  try { const r = await python(job); return r.stopped ? (box.innerHTML = '<p class="pyerr"><strong>Stopped after 8 seconds.</strong></p><p class="small">The program may have a loop that never ends.</p>', null) : r; }
+  try { const r = await python(job); return r.stopped ? (box.innerHTML = `<p class="pyerr"><strong>Stopped after ${r.stopped} seconds.</strong></p><p class="small">The program may have a loop that never ends.</p>`, null) : r; }
   catch (e) { box.innerHTML = `<p class="pyerr">${esc(e.message)}</p>`; return null; } finally { btn.disabled = false; }
 }
 export const outputHtml = r => `${r.out ? `<pre class="pyout">${esc(r.out)}</pre>` : r.err ? '' : '<p class="dim small">The program ran and printed nothing.</p>'}${r.err ? errorHtml(r.err) : ''}`;

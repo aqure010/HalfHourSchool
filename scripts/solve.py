@@ -1,7 +1,9 @@
 """Works out the answers to code questions and proves that every exercise can be solved."""
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'public', 'py'))
-import harness
+import harness, practice
+try: import numpy  # needed by the later AI lessons
+except ImportError: pass
 def one(j):
     if 'eval' in j:
         ns, out, err = harness.run('__v = repr(' + j['eval'] + ')'); ns['__clean'](); return err['kind'] if err else ns['__v']

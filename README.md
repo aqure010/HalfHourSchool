@@ -32,7 +32,7 @@ In this course, nothing after category 3 opens until the reading fluency gate is
 | Part | Status |
 |---|---|
 | Stage 1, Using AI well (categories 1–3): 60 lessons, 196 activities, no code | Ready |
-| Stage 2, Building with AI (categories 4–7). Needs the Python course, Stage 1 | Planned |
+| Stage 2, Building with AI (categories 4–7): 80 lessons, 379 activities on calling models, search with sources, tools and agents. Needs the Python course, Stage 1 | Ready |
 | Stage 3, How models learn (categories 8–10). Needs the Python course, Stage 1 | Planned |
 | Stage 4, Your own model (categories 11–12). Needs Stage 3 | Planned |
 
@@ -53,7 +53,7 @@ HTML, Java, Urdu, Turkish, Spanish, Japanese, Italian, Chinese, Korean, French, 
 
 ### Writing a course
 
-A course is a folder in `content/` with a `course.mjs` (stages, skills, weekly plan) and one plain text file per category. Every lesson must have at least one activity: `sort`, `match`, `order`, `spot`, `blank`, `prompt` or `lab`, and in programming courses `eval`, `out`, `play` or `py`. Activities also feed the tests. Building the Python course needs `python3`. Run `npm run build:courses`, then `npm test`.
+A course is a folder in `content/` with a `course.mjs` (stages, skills, weekly plan) and one plain text file per category. Every lesson must have at least one activity: `sort`, `match`, `order`, `spot`, `blank`, `prompt` or `lab`, and in programming courses `eval`, `out`, `play` or `py`. Activities also feed the tests. Building the programming lessons needs `python3` with `numpy`. Run `npm run build:courses`, then `npm test`.
 
 ## Put it online
 
