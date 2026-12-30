@@ -1,10 +1,11 @@
 // Interactive practice inside lessons. Each type has a page (html) and a behavior (bind). bind calls done() once it is solved.
-import { $, $$, esc, rich, shuffle } from './ui.js';
+import { $, $$, esc, rich, shuffle, bare, tongueAttr } from './ui.js';
+import { drills } from './words.js';
 import { labs } from './labs.js';
 import { editorHtml, bindEditor, runInto, outputHtml, testsHtml, webOut, warm } from './python.js';
 const say = (el, ok, msg) => { const f = $('.afb', el); f.className = `afb fb ${ok ? 'ok' : 'no'}`; f.innerHTML = msg; f.hidden = false; };
 const shell = (kind, ask, inner) => `<section class="card act" data-act><p class="kind">${kind}</p><h3>${rich(ask)}</h3>${inner}<div class="afb fb" role="status" hidden></div></section>`;
-export const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play']);
+export const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play', 'voc', 'build', 'spell', 'gap']);
 
 const drafts = b => { const k = 'hhs:code:' + b.id; return { get: () => { try { return localStorage.getItem(k); } catch { return null; } }, set: v => { try { localStorage.setItem(k, v); } catch { /* storage is off */ } }, drop: () => { try { localStorage.removeItem(k); } catch { /* storage is off */ } } }; };
 export const html = {
@@ -12,12 +13,15 @@ export const html = {
   out: b => shell('Read the code', b.ask || 'What does this program print?', `<pre class="code"><code>${esc(b.code)}</code></pre><div class="chips outs">${b.o.map((o, i) => `<button class="chip" data-i="${i}" aria-pressed="false"><code>${esc(o)}</code></button>`).join('')}</div>`),
   play: b => shell('Try it', b.ask, `${editorHtml(b.code, { inputs: b.inputs })}${b.widths ? `<div class="chips widths" role="group" aria-label="Width of the preview">${b.widths.map((w, i) => `<button class="chip" data-w="${w}" aria-pressed="${!i}">${w} pixels wide</button>`).join('')}</div>` : ''}<div class="row"><button class="btn small run">Run</button><button class="btn alt small reset">Start over</button></div><div class="pybox" aria-live="polite" hidden></div>`),
   py: b => shell('Write code', b.ask, `${editorHtml(b.code, { inputs: b.inputs })}<div class="row"><button class="btn small check">Check my code</button><button class="btn alt small run">Just run it</button><button class="btn alt small model">Show a solution</button><button class="btn alt small reset">Start over</button></div><div class="pybox" aria-live="polite" hidden></div>`),
-  sort: b => shell('Sort', b.ask, `<div class="sorts">${b.x.map(([t], i) => `<div class="sortrow" data-i="${i}"><span>${rich(t)}</span><div class="chips" role="group" aria-label="${esc(t.replace(/[`*]/g, ""))}">${b.names.map((n, k) => `<button class="chip" data-k="${k}" aria-pressed="false">${rich(n)}</button>`).join('')}</div></div>`).join('')}</div><button class="btn small check">Check</button>`),
+  sort: b => shell('Sort', b.ask, `<div class="sorts">${b.x.map(([t], i) => `<div class="sortrow" data-i="${i}"><span>${rich(t)}</span><div class="chips" role="group" aria-label="${esc(bare(t))}">${b.names.map((n, k) => `<button class="chip" data-k="${k}" aria-pressed="false">${rich(n)}</button>`).join('')}</div></div>`).join('')}</div><button class="btn small check">Check</button>`),
   match: b => shell('Match', b.ask, `<div class="matchrows">${b.x.map(([t], i) => `<label class="matchrow" data-i="${i}"><strong>${rich(t)}</strong><select><option value="">Choose…</option></select></label>`).join('')}</div><button class="btn small check">Check</button>`),
   order: b => shell('Put in order', b.ask, `<p class="small dim">Tap the steps in order. Tap a chosen step to take it back.</p><ol class="picked-steps"></ol><div class="pool"></div><button class="btn small check" disabled>Check</button>`),
   spot: b => shell('Spot it', b.ask, `<div class="spots">${b.x.map(([t], i) => `<button class="spot" data-i="${i}" aria-pressed="false">${rich(t)}</button>`).join('')}</div><button class="btn small check">Check</button>`),
   blank: b => shell('Fill the gap', b.ask || 'Choose the missing word.', `<div class="blanks">${b.x.map(([a, , c, o], i) => `<p data-i="${i}">${rich(a)}<select aria-label="Missing word ${i + 1}"><option value="">…</option>${o.map(x => `<option>${esc(x)}</option>`).join('')}</select>${rich(c)}</p>`).join('')}</div><button class="btn small check">Check</button>`),
   prompt: b => shell('Write a prompt', b.ask, `<textarea rows="6" aria-label="Your prompt" placeholder="Write your prompt here"></textarea><ul class="crit">${b.x.map(([a]) => `<li>${rich(a)}</li>`).join('')}</ul><div class="row"><button class="btn small check">Check my prompt</button><button class="btn alt small model">Show an example</button><button class="btn alt small live">Run it with my own key</button></div><p class="small dim" style="margin-top:10px">The check looks for the parts of a good prompt. It cannot judge the writing.</p><div class="liveout"></div>`),
+  voc: b => shell('New words', b.ask, drills.voc.html(b)),
+  build: b => shell('Build the sentence', b.ask, drills.box), spell: b => shell('Spell the word', b.ask, drills.box),
+  gap: b => shell('Fill the gap', b.ask || 'Choose the word that fits.', `<div class="gaps">${b.x.map(([a, , c, o, en], i) => `<div data-i="${i}"><p class="fl"${tongueAttr()}>${esc(a)}<select aria-label="Missing word ${i + 1}"><option value="">…</option>${o.map(x => `<option>${esc(x)}</option>`).join('')}</select>${esc(c)}</p><p class="small dim">${rich(en)}</p></div>`).join('')}</div><button class="btn small check">Check</button>`),
   lab: b => shell('Lab', labs[b.name].title, `<div class="labbox"></div>`),
 };
 
@@ -36,7 +40,7 @@ export const bind = {
     $('.check', el).onclick = () => { const left = ans.filter(x => x < 0).length; if (left) return say(el, false, `Choose an answer for every line first. ${left} to go.`); let ok = 0; $$('.sortrow', el).forEach((r, i) => { const y = ans[i] === b.x[i][1]; ok += y; r.classList.toggle('good', y); r.classList.toggle('bad', !y); }); if (ok === ans.length) { say(el, true, 'All correct.'); done(); } else say(el, false, `${ok} of ${ans.length} are right. Change the marked ones and check again.`); };
   },
   match(el, b, done) {
-    const order = shuffle(b.x.map((_, i) => i)); $$('select', el).forEach(s => { s.innerHTML += order.map(i => `<option value="${i}">${esc(b.x[i][1].replace(/[`*]/g, ''))}</option>`).join(''); s.onchange = () => s.closest('.matchrow').classList.remove('good', 'bad'); });
+    const order = shuffle(b.x.map((_, i) => i)); const fl = b.x.some(x => x[1].startsWith('{')) && /lang="([^"]+)"/.exec(tongueAttr())?.[1]; $$('select', el).forEach(s => { if (fl) s.lang = fl; s.innerHTML += order.map(i => `<option value="${i}">${esc(bare(b.x[i][1]))}</option>`).join(''); s.onchange = () => s.closest('.matchrow').classList.remove('good', 'bad'); });
     $('.check', el).onclick = () => { let ok = 0; $$('.matchrow', el).forEach((r, i) => { const y = $('select', r).value === String(i); ok += y; r.classList.toggle('good', y); r.classList.toggle('bad', !y); }); if (ok === b.x.length) { say(el, true, 'All matched.'); done(); } else say(el, false, `${ok} of ${b.x.length} are right.`); };
   },
   order(el, b, done) {
@@ -51,6 +55,7 @@ export const bind = {
   blank(el, b, done) {
     $('.check', el).onclick = () => { let ok = 0; $$('select', el).forEach((s, i) => { const y = s.value === b.x[i][1]; ok += y; s.classList.toggle('good', y); s.classList.toggle('bad', !y); }); if (ok === b.x.length) { say(el, true, 'All correct.'); done(); } else say(el, false, `${ok} of ${b.x.length} are right.`); };
   },
+  gap(el, b, done) { bind.blank(el, b, done); }, voc: (el, b, done) => drills.voc.bind(el, b, done), build: (el, b, done) => drills.build(el, b, done), spell: (el, b, done) => drills.spell(el, b, done),
   prompt(el, b, done) {
     const t = $('textarea', el), li = $$('.crit li', el);
     $('.check', el).onclick = () => { const r = b.x.map(([, re]) => new RegExp(re, 'i').test(t.value)); li.forEach((x, i) => { x.classList.toggle('yes', r[i]); x.classList.toggle('no', !r[i]); }); if (r.every(Boolean)) { say(el, true, 'Every part is there. Compare it with the example, or run it.'); done(); } else say(el, false, 'Some parts are missing. Look at the marked lines above.'); };

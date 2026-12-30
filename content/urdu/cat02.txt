@@ -1,0 +1,562 @@
+= This is a book | Name things with یہ and وہ.
+{یہ} points to something near, {وہ} to something farther away. Both also mean he, she, it and they. Urdu has no word for “a” or “the”: {کتاب} is a book or the book.
+voc: Things in a room
+  کرسی | kursī | chair
+  دروازہ | darvāza | door
+  قلم | qalam | pen
+  گھڑی | ghaṛī | clock, watch
+  کپڑا | kapṛā | cloth
+  چیز | chīz | thing
+build: The verb goes last.
+  یہ کرسی ہے۔ | ye kursī hai. | This is a chair.
+  وہ دروازہ ہے۔ | voh darvāza hai. | That is a door.
+  وہ کیا چیز ہے؟ | voh kyā chīz hai? | What is that thing?
+  یہ میز ہے اور وہ کرسی ہے۔ | ye mez hai aur voh kursī hai. | This is a table and that is a chair.
+gap: Near or far?
+  [یہ] قلم ہے۔ | وہ | کیا = This is a pen.
+  [وہ] گھڑی ہے۔ | یہ | آپ = That is a clock.
+order: Build “This is a chair” with its question first.
+  Ask {یہ کیا ہے؟}
+  Hear {یہ} for “this”
+  Hear {کرسی} for “chair”
+  Hear {ہے} for “is”
+? How do you say “the” in Urdu? | You do not, the noun stands alone | With {یہ} before every noun | With {وہ} after every noun | With {ایک} before the noun | Urdu has no article.
+
+= Yes and no questions | Ask with کیا at the front.
+Put {کیا} before a statement and it becomes a yes or no question. Nothing else moves. In speech the voice rises at the end, and many people leave {کیا} out.
+|Statement|{یہ گھر ہے۔}|This is a house.
+|Question|{کیا یہ گھر ہے؟}|Is this a house?
+|Question for a thing|{یہ کیا ہے؟}|What is this?
+voc: Places and answers
+  دفتر | daftar | office
+  مسجد | masjid | mosque
+  یا | yā | or
+  شاید | shāyad | perhaps
+  ضرور | zarūr | certainly
+  شہر | shahr | city
+build: Put the words in order.
+  کیا یہ مسجد ہے؟ | kyā ye masjid hai? | Is this a mosque?
+  کیا وہ دفتر ہے؟ | kyā voh daftar hai? | Is that an office?
+  یہ اسکول ہے یا ہسپتال؟ | ye iskūl hai yā haspatāl? | Is this a school or a hospital?
+  جی ہاں، یہ دفتر ہے۔ | jī hāñ, ye daftar hai. | Yes, this is an office.
+sort: What does {کیا} do here?
+  Asks yes or no: {کیا یہ چائے ہے؟} ; {کیا وہ دکان ہے؟}
+  Asks what: {یہ کیا ہے؟} ; {وہ کیا چیز ہے؟}
+gap: Choose the word that fits.
+  یہ چائے ہے [یا] پانی؟ | شاید | ضرور = Is this tea or water?
+  [شاید] یہ دفتر ہے۔ | یا | کون = Perhaps this is an office.
+? {کیا} stands first in the sentence. What kind of answer is expected? | Yes or no | The name of a thing | A place | A number | At the front it opens a yes or no question.
+
+= It is not | Say what something is not.
+{نہیں} stands just before the verb: {یہ کتاب نہیں ہے۔} “This is not a book.” In speech the verb after {نہیں} is often dropped. A polite no is {جی نہیں}.
+voc: More things
+  اخبار | aḵhbār | newspaper
+  دوا | davā | medicine
+  چینی | chīnī | sugar, Chinese
+  نمک | namak | salt
+  دروازے | darvāze | doors
+  لیکن | lekin | but
+build: Put {نہیں} right before the verb.
+  یہ چینی نہیں ہے۔ | ye chīnī nahīñ hai. | This is not sugar.
+  جی نہیں، یہ نمک ہے۔ | jī nahīñ, ye namak hai. | No, this is salt.
+  یہ دوا نہیں، پانی ہے۔ | ye davā nahīñ, pānī hai. | This is not medicine, it is water.
+  وہ اخبار ہے لیکن آج کا نہیں ہے۔ | voh aḵhbār hai lekin āj kā nahīñ hai. | That is a newspaper, but it is not today’s.
+talk: At breakfast
+  Sara: کیا یہ چینی ہے؟ | kyā ye chīnī hai? | Is this sugar?
+  Umar: جی نہیں، یہ نمک ہے۔ وہ چینی ہے۔ | jī nahīñ, ye namak hai. voh chīnī hai. | No, this is salt. That is sugar.
+  Sara: اچھا، شکریہ! | achchhā, shukriya! | I see, thank you!
+gap: Choose the word that fits.
+  یہ میرا قلم [نہیں] ہے۔ | لیکن | یا = This is not my pen.
+  گھر بڑا ہے [لیکن] دور ہے۔ | یا | نہیں = The house is big but it is far.
+spot: Which sentences deny something?
+  * {یہ نمک نہیں ہے۔} :: {نہیں} stands before {ہے}.
+  {یہ چینی ہے۔}
+  * {جی نہیں، وہ دفتر نہیں ہے۔} :: It denies twice: once as an answer, once in the sentence.
+  {جی ہاں، یہ اخبار ہے۔}
+? Where does {نہیں} usually stand? | Right before the verb | At the very start | After the verb | Before the subject | {یہ کتاب نہیں ہے۔}
+
+= I am, you are | Use all the forms of “to be”.
+|Person|Verb|Meaning
+|{میں}|{ہوں} hūñ|I am
+|{تو}|{ہے} hai|you are, very close
+|{تم}|{ہو} ho|you are, friends
+|{آپ}|{ہیں} haiñ|you are, polite
+|{وہ}, {یہ}|{ہے} hai|he, she, it is
+|{ہم}|{ہیں} haiñ|we are
+|{وہ}, {یہ}|{ہیں} haiñ|they are, or he and she with respect
+Respect uses the plural. Of your teacher you say {وہ استاد ہیں}, “he is a teacher”, with {ہیں}.
+voc: People
+  استاد | ustād | teacher
+  طالب علم | tālib-e ilm | student
+  ڈاکٹر | ḍākṭar | doctor
+  ہو | ho | are, among friends
+  آدمی | ādmī | man, person
+  عورت | aurat | woman
+voc: One question word
+  کہاں | kahāñ | where
+  یہاں | yahāñ | here
+  وہاں | vahāñ | there
+build: Choose the verb with the person in mind.
+  میں طالب علم ہوں۔ | maiñ tālib-e ilm hūñ. | I am a student.
+  آپ استاد ہیں۔ | āp ustād haiñ. | You are a teacher.
+  ہم پاکستان سے ہیں۔ | ham pākistān se haiñ. | We are from Pakistan.
+  تم کون ہو؟ | tum kaun ho? | Who are you?
+gap: Which form of the verb?
+  میں ڈاکٹر [ہوں]۔ | ہیں | ہے = I am a doctor.
+  تم کہاں سے [ہو]؟ | ہوں | ہیں = Where are you from?
+  وہ عورت استاد [ہے]۔ | ہوں | ہو = That woman is a teacher.
+match: Match the person and the verb.
+  {میں} = {ہوں}
+  {تم} = {ہو}
+  {ہم} = {ہیں}
+  {یہ لڑکا} = {ہے}
+? You speak about your grandfather with respect. Which verb do you use? | {ہیں} | {ہے} | {ہو} | {ہوں} | One respected person takes the plural.
+
+= Who is who | Read and hold a short talk about people. | talk
+voc: Family and work
+  بہن | bahn | sister
+  ابو | abbū | dad
+  امی | ammī | mom
+  شوہر | shohar | husband
+  بیوی | bīvī | wife
+  وکیل | vakīl | lawyer
+voc: One new form
+  میری | merī | my, before a feminine word
+  آپ کی | āp kī | your, polite, before a feminine word
+  دونوں | donoñ | both
+talk: A photo on the wall
+  Ali: یہ کون ہیں؟ | ye kaun haiñ? | Who is this?
+  Sara: یہ میری امی ہیں۔ وہ ڈاکٹر ہیں۔ | ye merī ammī haiñ. voh ḍākṭar haiñ. | This is my mom. She is a doctor.
+  Ali: اور وہ آدمی کون ہے؟ | aur voh ādmī kaun hai? | And who is that man?
+  Sara: وہ میرا بھائی عمر ہے۔ وہ وکیل ہے۔ | voh merā bhāī umar hai. voh vakīl hai. | That is my brother Umar. He is a lawyer.
+  Ali: کیا آپ بھی وکیل ہیں؟ | kyā āp bhī vakīl haiñ? | Are you a lawyer too?
+  Sara: جی نہیں، میں طالب علم ہوں۔ | jī nahīñ, maiñ tālib-e ilm hūñ. | No, I am a student.
+sort: What do we learn about each person?
+  Sara’s mother: a doctor ; spoken of with {ہیں}
+  Umar: a lawyer ; spoken of with {ہے}
+build: Put the words in order.
+  میرا بھائی وکیل ہے۔ | merā bhāī vakīl hai. | My brother is a lawyer.
+  کیا وہ ڈاکٹر ہیں؟ | kyā voh ḍākṭar haiñ? | Is he a doctor? (with respect)
+  وہ آدمی کون ہے؟ | voh ādmī kaun hai? | Who is that man?
+? Why does Sara say {ہیں} for her mother and {ہے} for her brother? | She shows respect to her mother | Her mother is two people | Her brother is far away | {ہیں} is for women and {ہے} for men | Respect takes the plural verb.
+
+= Every noun has a gender | Tell masculine and feminine nouns apart.
+Every noun is masculine or feminine, things included. The gender decides the shape of the words around it, so learn it with the noun.
+- Many masculine nouns end in ā: {لڑکا}, {کپڑا}, {کمرہ}, {دروازہ}.
+- Many feminine nouns end in ī: {لڑکی}, {کرسی}, {گھڑی}, {چابی}.
+- The rest you learn one by one: {گھر} is masculine, {کتاب} is feminine.
+> A few break the pattern: {پانی} water and {آدمی} man are masculine. {دوا} medicine is feminine.
+voc: Learn these with their gender
+  سڑک | saṛak | street, road | Feminine
+  درخت | daraḵht | tree | Masculine
+  زبان | zabān | language, tongue | Feminine
+  ملک | mulk | country | Masculine
+  رات | rāt | night | Feminine
+  شام | shām | evening | Feminine
+sort: Masculine or feminine?
+  Masculine: {لڑکا} ; {کمرہ} ; {گھر} ; {پانی}
+  Feminine: {لڑکی} ; {کرسی} ; {کتاب} ; {رات}
+sort: Does it follow the pattern of its ending?
+  Follows: {گھڑی} ; {دروازہ} ; {چابی}
+  Breaks it: {پانی} ; {آدمی} ; {دوا}
+build: Put the words in order.
+  اردو ایک زبان ہے۔ | urdū ek zabān hai. | Urdu is a language.
+  پاکستان ایک ملک ہے۔ | pākistān ek mulk hai. | Pakistan is a country.
+? How should you learn a new noun? | Together with its gender | With its color | Together with its opposite | Without its short vowels | Gender changes the words around it.
+? {پانی} ends in ī. What is its gender? | Masculine | Feminine | Both | It has none | It is one of the common exceptions.
+
+= Big and small | Make adjectives agree.
+An adjective that ends in ā changes with its noun. All others stay as they are.
+|Noun|Ending|Example
+|One masculine|ā|{بڑا گھر} baṛā ghar
+|Several masculine|e|{بڑے گھر} baṛe ghar
+|Feminine, one or several|ī|{بڑی کتاب} baṛī kitāb
+{صاف}, {خوبصورت} and {لال} have no ending to change.
+voc: Describing words
+  چھوٹا | chhoṭā | small
+  نیا | nayā | new
+  پرانا | purānā | old, of things
+  لمبا | lambā | long, tall
+  خوبصورت | ḵhūbsūrat | beautiful
+  بڑی | baṛī | big, feminine
+  نئی | naī | new, feminine
+  پرانی | purānī | old, feminine
+gap: Which form fits the noun?
+  یہ [بڑی] کتاب ہے۔ | بڑا | بڑے = This is a big book.
+  وہ [نیا] گھر ہے۔ | نئی | نئے = That is a new house.
+  یہ گھڑی [پرانی] ہے۔ | پرانا | پرانے = This clock is old.
+sort: Does it change with the noun?
+  Changes: {چھوٹا} ; {نیا} ; {لمبا}
+  Stays the same: {صاف} ; {خوبصورت} ; {لال}
+build: Put the words in order.
+  یہ شہر خوبصورت ہے۔ | ye shahr ḵhūbsūrat hai. | This city is beautiful.
+  میرا کمرہ بڑا نہیں ہے۔ | merā kamra baṛā nahīñ hai. | My room is not big.
+  وہ بڑی مسجد ہے۔ | voh baṛī masjid hai. | That is a big mosque.
+? Which is right for “a small chair”? | {چھوٹی کرسی} | {چھوٹا کرسی} | {چھوٹے کرسی} | {کرسی چھوٹا} | kursī is feminine, and the adjective stands before it.
+
+= More than one, masculine | Make masculine plurals.
+Masculine nouns in ā change ā to e. All other masculine nouns stay the same, and the verb or a number shows the plural.
+|One|Several
+|{لڑکا} laṛkā|{لڑکے} laṛke
+|{کمرہ} kamra|{کمرے} kamre
+|{گھر} ghar|{گھر} ghar
+|{آدمی} ādmī|{آدمی} ādmī
+voc: Plurals and numbers
+  لڑکے | laṛke | boys
+  کمرے | kamre | rooms
+  بچے | bachche | children
+  کپڑے | kapṛe | clothes
+  بڑے | baṛe | big, masculine plural
+  کتنے | kitne | how many, masculine
+gap: Choose the plural.
+  یہ دو [کمرے] ہیں۔ | کمرہ | کمرا = These are two rooms.
+  تین [لڑکے] یہاں ہیں۔ | لڑکا | لڑکی = Three boys are here.
+  [کتنے] آدمی ہیں؟ | کون | کہاں = How many men are there?
+sort: What does the plural look like?
+  Changes to e: {لڑکا} ; {بچہ} ; {کپڑا}
+  Stays the same: {گھر} ; {آدمی} ; {ملک}
+build: Put the words in order.
+  دو بچے یہاں ہیں۔ | do bachche yahāñ haiñ. | Two children are here.
+  یہ کمرے بڑے ہیں۔ | ye kamre baṛe haiñ. | These rooms are big.
+  وہاں کتنے درخت ہیں؟ | vahāñ kitne daraḵht haiñ? | How many trees are there?
+? What shows that {چار گھر} is plural? | The number, since the noun does not change | The ending of the noun | A mark above the word | The position of the noun | Masculine nouns without ā stay the same.
+
+= More than one, feminine | Make feminine plurals.
+Feminine nouns in ī add āñ. All others add eñ.
+|One|Several
+|{لڑکی} laṛkī|{لڑکیاں} laṛkiyāñ
+|{کرسی} kursī|{کرسیاں} kursiyāñ
+|{کتاب} kitāb|{کتابیں} kitābeñ
+|{میز} mez|{میزیں} mezeñ
+The adjective stays in ī: {بڑی کتابیں}, big books.
+voc: Plurals
+  لڑکیاں | laṛkiyāñ | girls
+  کرسیاں | kursiyāñ | chairs
+  کتابیں | kitābeñ | books
+  میزیں | mezeñ | tables
+  چیزیں | chīzeñ | things
+  کتنی | kitnī | how many, how much, feminine
+gap: Choose the plural.
+  یہ تین [کتابیں] ہیں۔ | کتاب | کرسی = These are three books.
+  دو [لڑکیاں] وہاں ہیں۔ | لڑکی | لڑکے = Two girls are there.
+  [کتنی] کرسیاں ہیں؟ | کتنے | کون = How many chairs are there?
+sort: Which ending makes the plural?
+  āñ: {لڑکی} ; {گھڑی} ; {چابی}
+  eñ: {کتاب} ; {سڑک} ; {رات}
+  e: {لڑکا} ; {کمرہ} ; {بچہ}
+build: Put the words in order.
+  یہ کتابیں نئی ہیں۔ | ye kitābeñ naī haiñ. | These books are new.
+  وہاں چار کرسیاں ہیں۔ | vahāñ chār kursiyāñ haiñ. | There are four chairs there.
+  کتنی چیزیں ہیں؟ | kitnī chīzeñ haiñ? | How many things are there?
+spell: Build each plural.
+  کتابیں | kitābeñ | books
+  لڑکیاں | laṛkiyāñ | girls
+  میزیں | mezeñ | tables
+? What is “big books”? | {بڑی کتابیں} | {بڑے کتابیں} | {بڑی کتاب} | {بڑیاں کتابیں} | The feminine adjective keeps ī in the plural.
+
+= A room full of things | Review gender and number in one text. | read
+read: My room
+  یہ میرا کمرہ ہے۔ | ye merā kamra hai. | This is my room.
+  کمرہ چھوٹا ہے لیکن خوبصورت ہے۔ | kamra chhoṭā hai lekin ḵhūbsūrat hai. | The room is small but beautiful.
+  یہاں ایک میز اور دو کرسیاں ہیں۔ | yahāñ ek mez aur do kursiyāñ haiñ. | There is a table here and two chairs.
+  میز نئی ہے، کرسیاں پرانی ہیں۔ | mez naī hai, kursiyāñ purānī haiñ. | The table is new, the chairs are old.
+  وہاں میری کتابیں ہیں۔ | vahāñ merī kitābeñ haiñ. | My books are over there.
+  کھڑکی بڑی ہے اور کمرہ صاف ہے۔ | khiṛkī baṛī hai aur kamra sāf hai. | The window is big and the room is clean.
+sort: What does the text say?
+  True: The room is small. ; The table is new. ; The window is big.
+  False: There are three chairs. ; The chairs are new.
+voc: More for your room
+  بستر | bistar | bed
+  دیوار | dīvār | wall
+  تصویر | tasvīr | picture
+  فرش | farsh | floor
+  بتی | battī | light, lamp
+gap: Make each word agree.
+  دیوار [صاف] ہے۔ | بند | کتنی = The wall is clean.
+  تصویریں [پرانی] ہیں۔ | پرانا | پرانے = The pictures are old.
+  بستر [نیا] ہے۔ | نئی | میری = The bed is new.
+build: Put the words in order.
+  یہاں ایک بڑی تصویر ہے۔ | yahāñ ek baṛī tasvīr hai. | There is a big picture here.
+  میری کتابیں کہاں ہیں؟ | merī kitābeñ kahāñ haiñ? | Where are my books?
+? {بستر نیا ہے}. What is the gender of {بستر}? | Masculine | Feminine | Both | You cannot tell | {نیا} ends in ā.
+
+= My, your, our | Say whose something is.
+Words for “my” and “our” end in ā and change like adjectives. They agree with the thing owned, not with the owner.
+|Owner|Masculine|Plural|Feminine
+|my|{میرا}|{میرے}|{میری}
+|your, friends|{تمہارا}|{تمہارے}|{تمہاری}
+|our|{ہمارا}|{ہمارے}|{ہماری}
+|your, polite|{آپ کا}|{آپ کے}|{آپ کی}
+voc: The words for owners
+  تمہارا | tumhārā | your, among friends
+  ہمارا | hamārā | our
+  میرے | mere | my, before several
+  ہماری | hamārī | our, feminine
+  تمہاری | tumhārī | your, feminine
+  گاڑی | gāṛī | car
+gap: Make the owner’s word agree with the thing.
+  یہ [میری] گاڑی ہے۔ | میرا | میرے = This is my car.
+  [ہمارا] گھر دور ہے۔ | ہماری | میری = Our house is far.
+  [میرے] بچے یہاں ہیں۔ | میرا | میری = My children are here.
+sort: Which form of “my”?
+  {میرا}: {بھائی} ; {کمرہ} ; {دفتر}
+  {میری}: {بہن} ; {کتاب} ; {گاڑی}
+build: Put the words in order.
+  یہ ہماری گاڑی ہے۔ | ye hamārī gāṛī hai. | This is our car.
+  تمہارا گھر کہاں ہے؟ | tumhārā ghar kahāñ hai? | Where is your house?
+  کیا یہ آپ کی گھڑی ہے؟ | kyā ye āp kī ghaṛī hai? | Is this your watch?
+? A man says “my sister”. Which word does he use? | {میری}, since the sister is feminine | {میرا}, since the speaker is a man | {میرے}, since it shows respect to her | Either one, as he likes | It agrees with the thing or person owned.
+
+= Ali’s house | Join two nouns with کا، کے، کی.
+{کا} works like the English ’s: {علی کا گھر}, Ali’s house. It follows the owner and agrees with the thing owned.
+|Thing owned|Word|Example
+|One masculine|{کا}|{علی کا گھر}
+|Several masculine|{کے}|{علی کے بچے}
+|Feminine|{کی}|{علی کی کتاب}
+voc: Words to own
+  کے | ke | of, before several masculine
+  کی | kī | of, before a feminine word
+  فون | fon | telephone
+  دوستی | dostī | friendship
+  رنگ | rang | color
+  قیمت | qīmat | price
+gap: {کا}, {کے} or {کی}?
+  سارہ [کی] کتاب | کا | کے = Sara’s book
+  عمر [کا] فون | کی | کے = Umar’s phone
+  علی [کے] بچے | کا | کی = Ali’s children
+build: The owner comes first.
+  یہ سارہ کا گھر ہے۔ | ye sāra kā ghar hai. | This is Sara’s house.
+  عمر کی گاڑی لال ہے۔ | umar kī gāṛī lāl hai. | Umar’s car is red.
+  گاڑی کا رنگ کیا ہے؟ | gāṛī kā rang kyā hai? | What is the color of the car?
+  چائے کی قیمت کیا ہے؟ | chāe kī qīmat kyā hai? | What is the price of the tea?
+order: Say “the color of Sara’s car” in Urdu order.
+  {سارہ}
+  {کی}
+  {گاڑی}
+  {کا}
+  {رنگ}
+? In {سارہ کا بھائی}, why is it {کا} and not {کی}? | {بھائی} is masculine | {سارہ} is a woman | The brother is far away | {کا} always follows a name | It agrees with the word after it.
+
+= When a word meets کا | Change ā to e before a small word.
+Words such as {کا}, {سے} and {میں} (in) follow the noun. They are called **postpositions**. A masculine noun in ā changes to e in front of them.
+|Alone|With a small word
+|{لڑکا} laṛkā|{لڑکے کا نام} laṛke kā nām, the boy’s name
+|{کمرہ} kamra|{کمرے میں} kamre meñ, in the room
+|{بیٹا} beṭā|{بیٹے کی کتاب} beṭe kī kitāb, the son’s book
+Feminine nouns and masculine nouns without ā do not change in the singular: {لڑکی کا نام}, {گھر میں}.
+voc: Small words that follow
+  پر | par | on, at
+  تک | tak | up to, until
+  کو | ko | to, or marks the person affected
+  بیٹے | beṭe | sons, or son before a small word
+gap: Choose the right form.
+  [لڑکے] کا نام علی ہے۔ | لڑکا | لڑکیاں = The boy’s name is Ali.
+  بچے [کمرے] میں ہیں۔ | کمرہ | گھڑی = The children are in the room.
+  کتاب میز [پر] ہے۔ | کا | تک = The book is on the table.
+sort: Does the noun change before {میں} or {کا}?
+  Changes: {بچہ} ; {دروازہ} ; {راستہ}
+  Stays: {گھر} ; {میز} ; {لڑکی}
+build: Put the words in order.
+  لڑکے کی امی استاد ہیں۔ | laṛke kī ammī ustād haiñ. | The boy’s mom is a teacher.
+  کمرے میں کون ہے؟ | kamre meñ kaun hai? | Who is in the room?
+  چابی دروازے پر ہے۔ | chābī darvāze par hai. | The key is on the door.
+? What is “in the room”? | {کمرے میں} | {کمرہ میں} | {میں کمرہ} | {میں کمرے} | The small word follows, and ā becomes e.
+
+= His and hers | Say his, her and their.
+Before a small word {یہ} and {وہ} change shape: {اس} for one, {ان} for several or for respect. Add {کا}, {کے} or {کی} and you have his, her and their.
+|Meaning|Near|Far
+|his, her, its|{اس کا} is kā|{اس کا} us kā
+|their, or his with respect|{ان کا} in kā|{ان کا} un kā
+The two are spelled alike. Without marks, only the sense tells is from us.
+voc: Owners you speak about
+  اس کا | us kā | his, her
+  ان کا | un kā | their, or his with respect
+  کس کا | kis kā | whose
+  اس | us | him, her, that, before a small word
+  ان | un | them, before a small word
+  کس | kis | whom, which, before a small word
+gap: Choose the owner.
+  [اس کا] نام عمر ہے۔ | میں | وہ = His name is Umar.
+  یہ [کس کا] فون ہے؟ | کون | کیا = Whose phone is this?
+  [ان کا] گھر بڑا ہے۔ | وہ | ہم = Their house is big.
+build: Put the words in order.
+  اس کا نام کیا ہے؟ | us kā nām kyā hai? | What is his name?
+  یہ کس کا قلم ہے؟ | ye kis kā qalam hai? | Whose pen is this?
+  ان کا دفتر لاہور میں ہے۔ | un kā daftar lāhaur meñ hai. | Their office is in Lahore.
+match: Match the word to its form before {کا}.
+  {وہ}, one person = {اس}
+  {وہ}, several people = {ان}
+  {کون} = {کس}
+  {لڑکا} = {لڑکے}
+? How does Urdu show “his” and “her”? | One word for both, that agrees with the thing owned | Two words, one for each owner | One word that never changes | By the gender of the owner | {اس کا گھر} can be his house or her house.
+
+= A family | Read and talk about a family. | talk
+voc: More relatives
+  والد | vālid | father, respectful
+  والدہ | vālida | mother, respectful
+  شادی شدہ | shādī shuda | married
+  نانا | nānā | grandfather, mother’s father
+  نانی | nānī | grandmother, mother’s mother
+  دادی | dādī | grandmother, father’s mother
+> Urdu names each side of the family. {دادا} is your father’s father, {نانا} your mother’s father.
+talk: Two colleagues
+  Ali: آپ کے کتنے بھائی ہیں؟ | āp ke kitne bhāī haiñ? | How many brothers do you have?
+  Sara: میرے دو بھائی ہیں اور ایک بہن ہے۔ | mere do bhāī haiñ aur ek bahn hai. | I have two brothers and one sister.
+  Ali: آپ کی بہن کا نام کیا ہے؟ | āp kī bahn kā nām kyā hai? | What is your sister’s name?
+  Sara: اس کا نام مریم ہے۔ وہ شادی شدہ ہے۔ | us kā nām maryam hai. voh shādī shuda hai. | Her name is Maryam. She is married.
+  Ali: ان کا گھر کہاں ہے؟ | un kā ghar kahāñ hai? | Where is their house?
+  Sara: ان کا گھر کراچی میں ہے۔ | un kā ghar karāchī meñ hai. | Their house is in Karachi.
+> With relatives, “I have” is “mine are”: {میرے دو بھائی ہیں۔}
+sort: Whose parents are they?
+  Father’s side: {دادا} ; {دادی}
+  Mother’s side: {نانا} ; {نانی}
+build: Put the words in order.
+  میری ایک بہن ہے۔ | merī ek bahn hai. | I have one sister.
+  میرے والد شادی شدہ ہیں۔ | mere vālid shādī shuda haiñ. | My father is married.
+  اس کی والدہ ڈاکٹر ہیں۔ | us kī vālida ḍākṭar haiñ. | His mother is a doctor.
+gap: Choose the word that fits.
+  میرے تین [بھائی] ہیں۔ | بہن | امی = I have three brothers.
+  نانا میری [امی] کے والد ہیں۔ | ابو | بیوی = Nana is my mom’s father.
+? Why {میرے والد} and not {میرا والد}? | Respect uses the plural form | A father is always several people | {والد} is a feminine word | {میرا} is only for things | A respected man takes {میرے} and {ہیں}.
+
+= Colors | Describe things by color. | words
+Color words in ā agree with the noun. Others do not change.
+voc: Colors
+  کالا | kālā | black
+  سفید | safed | white
+  نیلا | nīlā | blue
+  پیلا | pīlā | yellow
+  ہرا | harā | green
+  سرخ | surḵh | red, in careful style
+  نیلی | nīlī | blue, feminine
+  کالی | kālī | black, feminine
+sort: Does the color change with the noun?
+  Changes: {کالا} ; {نیلا} ; {پیلا} ; {ہرا}
+  Stays: {سفید} ; {لال} ; {سرخ}
+gap: Make the color agree.
+  اس کی گاڑی [کالی] ہے۔ | کالا | کالے = His car is black.
+  آسمان [نیلا] ہے۔ | نیلی | نیلے = The sky is blue.
+  دروازہ [سفید] ہے۔ | کالی | نیلی = The door is white.
+build: Put the words in order.
+  یہ نیلی کرسی کس کی ہے؟ | ye nīlī kursī kis kī hai? | Whose is this blue chair?
+  گلاب لال ہے۔ | gulāb lāl hai. | The rose is red.
+  میرا نیا فون کالا ہے۔ | merā nayā fon kālā hai. | My new phone is black.
+? What is “a green tree”? | {ہرا درخت} | {ہری درخت} | {ہرے درخت} | {درخت ہرا} | {درخت} is masculine.
+
+= Very, too, enough | Say how much. | words
+{بہت} “very” or “a lot” stands before the word it strengthens. {زیادہ} means more or too much. {کم} means less.
+voc: How much
+  بہت | bahut | very, much
+  زیادہ | zyāda | more, too much
+  کافی | kāfī | enough, quite
+  تھوڑا | thoṛā | a little
+  گرم | garm | hot
+  ٹھنڈا | ṭhanḍā | cold
+  مہنگا | mahngā | expensive
+  سستا | sastā | cheap
+build: Put the words in order.
+  چائے بہت گرم ہے۔ | chāe bahut garm hai. | The tea is very hot.
+  یہ گھر بہت مہنگا ہے۔ | ye ghar bahut mahngā hai. | This house is very expensive.
+  پانی کافی ٹھنڈا ہے۔ | pānī kāfī ṭhanḍā hai. | The water is quite cold.
+  نمک تھوڑا زیادہ ہے۔ | namak thoṛā zyāda hai. | There is a little too much salt.
+match: Match the opposites.
+  {گرم} = {ٹھنڈا}
+  {مہنگا} = {سستا}
+  {بڑا} = {چھوٹا}
+  {نیا} = {پرانا}
+  {زیادہ} = {کم}
+gap: Choose the word that fits.
+  یہ فون مہنگا نہیں، [سستا] ہے۔ | گرم | لمبا = This phone is not expensive, it is cheap.
+  میرا گھر [بہت] دور ہے۔ | کون | یا = My house is very far.
+? Where does {بہت} stand? | Before the word it strengthens | After the verb | Always at the start | After the word it strengthens | {بہت گرم}, very hot.
+
+= Better and best | Compare two things.
+Urdu has no ending like “-er”. You say “from B, A is big”: {علی عمر سے لمبا ہے۔} “Ali is taller than Umar.” For the most of all, say {سب سے}, “from all”: {سب سے لمبا}, the tallest.
+|Meaning|Pattern|Example
+|taller than Umar|{عمر سے لمبا}|{علی عمر سے لمبا ہے۔}
+|even taller|{اور لمبا}|{وہ اور لمبا ہے۔}
+|tallest|{سب سے لمبا}|{عمر سب سے لمبا ہے۔}
+voc: To compare
+  بہتر | behtar | better
+  بہترین | behtarīn | best, excellent
+  برا | burā | bad
+  آسان | āsān | easy
+  مشکل | mushkil | difficult
+  تیز | tez | fast, sharp, strong
+  عمر | umr | age | Spelled like the name Umar, said umr.
+voc: The same word in the feminine
+  ٹھنڈی | ṭhanḍī | cold, feminine
+  چھوٹی | chhoṭī | small, younger, feminine
+  لمبی | lambī | long, tall, feminine
+build: The thing you compare with comes before {سے}.
+  کراچی لاہور سے بڑا ہے۔ | karāchī lāhaur se baṛā hai. | Karachi is bigger than Lahore.
+  یہ کتاب سب سے اچھی ہے۔ | ye kitāb sab se achchhī hai. | This book is the best.
+  اردو مشکل نہیں ہے۔ | urdū mushkil nahīñ hai. | Urdu is not difficult.
+  میری چائے آپ کی چائے سے ٹھنڈی ہے۔ | merī chāe āp kī chāe se ṭhanḍī hai. | My tea is colder than your tea.
+gap: Choose the word that fits.
+  علی عمر [سے] لمبا ہے۔ | کا | پر = Ali is taller than Umar.
+  یہ [سب سے] آسان ہے۔ | بہت سے | زیادہ = This is the easiest.
+order: Say “Karachi is bigger than Lahore”.
+  {کراچی}
+  {لاہور}
+  {سے}
+  {بڑا}
+  {ہے}
+? {سارہ مریم سے چھوٹی ہے۔} Who is younger? | Sara | Maryam | Neither, they are twins | The sentence does not say | {سے} follows the one you compare with.
+
+= What is it like? | Ask about qualities and give your opinion. | talk
+{کیسا}, {کیسے} and {کیسی} ask “what kind of” or “how is”. They agree with the noun.
+voc: Opinions
+  کیسا | kaisā | what kind of, how, masculine
+  موسم | mausam | weather, season
+  کھانا | khānā | food, meal
+  مزیدار | mazedār | tasty
+  تھکا ہوا | thakā huā | tired, of a man
+  خوش | ḵhush | happy
+  رائے | rāe | opinion
+talk: On the phone
+  Umar: لاہور میں موسم کیسا ہے؟ | lāhaur meñ mausam kaisā hai? | How is the weather in Lahore?
+  Sara: آج بہت گرم ہے۔ کراچی کیسا ہے؟ | āj bahut garm hai. karāchī kaisā hai? | It is very hot today. How is Karachi?
+  Umar: کراچی اچھا ہے، اور کھانا بہترین ہے! | karāchī achchhā hai, aur khānā behtarīn hai! | Karachi is good, and the food is excellent!
+  Sara: کیا آپ خوش ہیں؟ | kyā āp ḵhush haiñ? | Are you happy?
+  Umar: جی ہاں، بہت خوش ہوں۔ | jī hāñ, bahut ḵhush hūñ. | Yes, I am very happy.
+gap: Make the question agree.
+  کھانا [کیسا] ہے؟ | کیسی | کون = How is the food?
+  آپ کی گاڑی [کیسی] ہے؟ | کیسا | کیسے = How is your car?
+  موسم [کیسا] ہے؟ | کیسی | کہاں = How is the weather?
+build: Put the words in order.
+  کھانا بہت مزیدار ہے۔ | khānā bahut mazedār hai. | The food is very tasty.
+  آپ کی رائے کیا ہے؟ | āp kī rāe kyā hai? | What is your opinion?
+  میں آج بہت خوش ہوں۔ | maiñ āj bahut ḵhush hūñ. | I am very happy today.
+? {آپ کی رائے کیا ہے؟} What is asked for? | Your opinion | Your address | Your age | Your price | {رائے} is opinion.
+
+= Second reading | Read about a city, then describe your own. | read
+voc: From the text
+  مشہور | mashhūr | famous
+  بادشاہ | bādshāh | king, emperor
+  دنیا | dunyā | world
+  جگہ | jagah | place
+  اچھے | achchhe | good, masculine plural
+read: My city
+  میرا شہر لاہور ہے۔ | merā shahr lāhaur hai. | My city is Lahore.
+  یہ پاکستان کا ایک بڑا اور پرانا شہر ہے۔ | ye pākistān kā ek baṛā aur purānā shahr hai. | It is a big and old city of Pakistan.
+  یہاں کی سب سے مشہور مسجد بادشاہی مسجد ہے۔ | yahāñ kī sab se mashhūr masjid bādshāhī masjid hai. | The most famous mosque here is the Badshahi Mosque.
+  پرانے شہر کے بازار بہت خوبصورت ہیں۔ | purāne shahr ke bāzār bahut ḵhūbsūrat haiñ. | The markets of the old city are very beautiful.
+  کھانا مزیدار ہے اور لوگ اچھے ہیں۔ | khānā mazedār hai aur log achchhe haiñ. | The food is tasty and the people are good.
+  موسم کافی گرم ہے لیکن میں یہاں خوش ہوں۔ | mausam kāfī garm hai lekin maiñ yahāñ ḵhush hūñ. | The weather is quite hot, but I am happy here.
+sort: What does the text say?
+  True: Lahore is old. ; The food is tasty. ; The writer is happy there.
+  False: The weather is cold. ; Lahore is a small city.
+build: Now describe a place yourself.
+  میرا شہر چھوٹا ہے۔ | merā shahr chhoṭā hai. | My city is small.
+  یہ دنیا کی سب سے خوبصورت جگہ ہے۔ | ye dunyā kī sab se ḵhūbsūrat jagah hai. | This is the most beautiful place in the world.
+  یہاں کے لوگ بہت اچھے ہیں۔ | yahāñ ke log bahut achchhe haiñ. | The people here are very good.
+gap: Choose the word that fits.
+  لاہور پاکستان [کا] شہر ہے۔ | کی | کو = Lahore is a city of Pakistan.
+  یہ جگہ بہت [مشہور] ہے۔ | بادشاہ | دنیا = This place is very famous.
+spot: One word in each wrong line does not agree. Find the wrong lines.
+  {یہ بڑی مسجد ہے۔}
+  * {میرا کتاب نئی ہے۔} :: {کتاب} is feminine: {میری کتاب}.
+  {ہمارے بچے یہاں ہیں۔}
+  * {علی کی گھر دور ہے۔} :: {گھر} is masculine: {علی کا گھر}.
+? {پرانے شہر کے بازار}: why {پرانے} and not {پرانا}? | The small word {کے} follows, so ā becomes e | The markets are plural and so is the city | {شہر} is a feminine word | It shows respect for the city | An adjective changes with its noun before a small word.

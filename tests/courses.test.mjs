@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
 import { RULES, summarise, mark, placeFrom, parseExam } from '../public/js/rules.js'; import { cleanAttempt } from '../src/worker.js';
 import { split, learn, nextProbs, bayes } from '../public/js/labs.js';
-const read = f => JSON.parse(readFileSync(new URL(`../public/courses/${f}`, import.meta.url))), PLAY = ['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play'];
+const read = f => JSON.parse(readFileSync(new URL(`../public/courses/${f}`, import.meta.url))), PLAY = ['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play', 'voc', 'build', 'spell', 'gap'];
 const list = read('index.json'), written = list.filter(c => c.written && c.id !== 'quranic-arabic');
 test('every course is listed with its prerequisites', () => { assert.equal(list.length, 15); for (const c of list) assert.ok(c.needs && c.about && c.group, c.id); });
 test('every lesson has something to do and enough questions', () => { for (const c of written) for (let k = 1; k <= c.written; k++) { const d = read(`${c.id}/cat-${k}.json`); assert.equal(d.lessons.length, 20); for (const l of d.lessons) { assert.ok(l.body.some(b => PLAY.includes(b.t)), l.id); assert.ok(d.pool[l.id].length >= 14, l.id); for (const q of d.pool[l.id]) { if (q.o) assert.equal(new Set(q.o).size, q.o.length); else assert.equal(q.k, 'py'); assert.match(q.i, /^[0-9a-f]{8}$/); } } } });

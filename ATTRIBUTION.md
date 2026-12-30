@@ -8,7 +8,7 @@
 | Word-by-word grammar, `data/morphology.json` | Quranic Arabic Corpus v0.4, copyright Kais Dukes, http://corpus.quran.com; corrected edition by mustafa0x, https://github.com/mustafa0x/quran-morphology | GNU General Public License. Reformatted. |
 | Recitation (streamed, not included here) | Mahmoud Khalil al-Husary, via Islamic Network, https://alquran.cloud | Personal and educational use, per its terms |
 | Letter recordings (streamed, not included here) | Wikimedia Commons / Lingua Libre: AlNatiq (CC0), Zinou2go (CC BY-SA 3.0), Rashed Aljahdali (CC BY 4.0) | As listed per file on the site's credits page |
-| Fonts in `public/fonts/` | Amiri Quran, Amiri, Readex Pro | SIL Open Font License 1.1 |
+| Fonts in `public/fonts/` | Amiri Quran, Amiri, Readex Pro, Noto Nastaliq Urdu | SIL Open Font License 1.1 |
 
 ## Python in the browser
 

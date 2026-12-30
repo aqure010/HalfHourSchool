@@ -19,7 +19,7 @@ export function parse(text, file, skills) {
     if (s.startsWith('```')) { fence = { lang: s.slice(3), x: [] }; return; }
     let m;
     if (act && /^ {2}/.test(raw)) { act.lines.push(s.trim()); act.raw.push(s.slice(2)); return; }
-    if ((m = /^(sort|match|order|spot|prompt|blank|lab|eval|out|py|play|page|web|js|run):\s*(.*)$/.exec(s))) { act = { t: m[1], ask: m[2], lines: [], raw: [], n }; L.body.push(act); return; }
+    if ((m = /^(sort|match|order|spot|prompt|blank|lab|eval|out|py|play|page|web|js|run|voc|build|spell|gap|talk|read|letters):\s*(.*)$/.exec(s))) { act = { t: m[1], ask: m[2], lines: [], raw: [], n }; L.body.push(act); return; }
     act = null;
     if (s.startsWith('? ')) { const [q, ok, ...r] = cut(s.slice(2)); if (r.length < 3) bad(n, 'question needs an answer, wrong options and a reason'); L.qs.push({ f: 'concept', q, o: [ok, ...r.slice(0, -1)], why: r.at(-1) }); return; }
     const last = L.body.at(-1), add = (t, x) => last?.t === t && last.n === n - 1 ? (last.x.push(x), last.n = n) : L.body.push({ t, x: [x], n });
@@ -87,10 +87,42 @@ Object.assign(activity, {
     if (x.tests.some(t => !/^w: \d+$/.test(t) && !t.includes(' :: '))) bad('a test needs "expression :: message"');
     l.qs.push({ k: 'py', f: 'py', q: b.ask, b: x }); jobs.push([{ page: 1, src: code, sol, tests: x.tests, setup, js }, v => { if (v.sol) bad(`the solution fails: ${v.sol}`); if (v.start) bad('the starter already passes'); }]); return { t: 'py', ask: b.ask, ...x }; },
 });
+// Language courses: words, sentences, spelling and dialogues. Wrong options come from what was taught before.
+const bank = { words: [], lines: [], known: new Set() }, strange = [], ends = /[۔؟،!?.,;:…"“”«»()]/g, W = s => s.replace(ends, ' ').split(/\s+/).filter(Boolean); let tongue = null;
+const F = s => `{${s}}`, some = (list, key, not, n = 3) => { const out = [], taken = new Set(not); for (const x of [...shuffle(list.slice(-14)), ...shuffle(list)]) { const k = key(x); if (!taken.has(k)) { taken.add(k); out.push(k); if (out.length === n) break; } } return out; };
+const native = (s, bad) => { if (tongue.lang === 'ur' && /[يكهىة]/.test(s)) bad(`Arabic letter in Urdu text: ${s}`); return s; };
+const seen = (s, bad) => { for (const w of W(s)) if (!bank.known.has(w)) strange.push(w); };
+Object.assign(activity, {
+  voc(b, l, bad) { // word | sound | meaning | note
+    const x = b.lines.map(z => { const [w, s, m, note = ''] = cut(z); if (!m) bad('voc needs word | sound | meaning'); native(w, bad); W(w).forEach(k => bank.known.add(k)); return [w, s, m, note]; }); if (x.length < 3) bad('voc needs three words');
+    bank.words.push(...x);
+    for (const [w, s, m] of x) { l.qs.push({ f: 'meaning', q: `What does ${F(w)} mean?`, o: [m, ...some(bank.words, y => y[2], [m, ...bank.words.filter(y => y[0] === w).map(y => y[2])])] }, { f: 'word', q: `Which word means “${m}”?`, o: [F(w), ...some(bank.words, y => F(y[0]), [F(w), ...bank.words.filter(y => y[2] === m).map(y => F(y[0]))])] });
+      if (tongue.script && s) l.qs.push({ f: 'sound', q: `How do you read ${F(w)}?`, o: [s, ...some(bank.words, y => y[1], [s])] }); }
+    return { t: 'voc', ask: b.ask, x }; },
+  build(b, l, bad) { // sentence | sound | meaning
+    const x = b.lines.map(z => { const [w, s, m] = cut(z); if (!m) bad('build needs sentence | sound | meaning'); native(w, bad); seen(w, bad); if (W(w).length < 2) bad('build needs two words'); return [w, s, m]; }); bank.lines.push(...x);
+    for (const [w, , m] of x) { l.qs.push({ f: 'says', q: `What does this say? ${F(w)}`, o: [m, ...some(bank.lines, y => y[2], [m])] }, { f: 'say', q: `How do you say “${m}”?`, o: [F(w), ...some(bank.lines, y => F(y[0]), [F(w)])] }); }
+    return { t: 'build', ask: b.ask, x }; },
+  spell(b, l, bad) { const x = b.lines.map(z => { const [w, s, m] = cut(z); if (!m) bad('spell needs word | sound | meaning'); native(w, bad); return [w, s, m]; });
+    for (const [w, s] of x) { const c = [...w], near = uniq(c.map((_, i) => i ? [...c.slice(0, i - 1), c[i], c[i - 1], ...c.slice(i + 1)].join('') : null).filter(y => y && y !== w)); if (near.length > 1) l.qs.push({ f: 'spell', q: `Which spelling is right for “${s}”?`, o: [F(w), ...near.slice(0, 3).map(F)] }); }
+    return { t: 'spell', ask: b.ask, x }; },
+  gap(b, l, bad) { const x = b.lines.map(z => { const i = z.lastIndexOf(' = '); if (i < 0) bad('gap needs "sentence [answer] | wrong | wrong = meaning"'); const [s, ...w] = cut(z.slice(0, i)), en = z.slice(i + 3), m = /\[(.+?)\]/.exec(s); if (!m || w.length < 2) bad('gap needs [answer] and two wrong words'); native(z.slice(0, i), bad); seen(s.replace(/[[\]]/g, ''), bad);
+      l.qs.push({ f: 'gap', q: `Fill the gap: ${F(s.replace(m[0], '_____'))} (${en})`, o: [F(m[1]), ...w.map(F)] }); return [s.slice(0, m.index), m[1], s.slice(m.index + m[0].length), shuffle([m[1], ...w]), en]; }); return { t: 'gap', ask: b.ask, x }; },
+  talk(b, l, bad) { // Name: line | sound | meaning
+    const x = b.lines.map(z => { const m = /^([A-Z][\w ]*): (.*)$/.exec(z), [w, s, en] = cut(m ? m[2] : z); if (!en) bad('talk needs line | sound | meaning'); native(w, bad); seen(w, bad); return [m?.[1] ?? '', w, s, en]; }); bank.lines.push(...x.map(y => y.slice(1)));
+    for (const [, w, , m] of x) l.qs.push({ f: 'says', q: `What does this say? ${F(w)}`, o: [m, ...some(bank.lines, y => y[2], [m])] }); return { t: 'talk', ask: b.ask, x }; },
+});
+// Letters of a joined script, with the shape of each one in every place: letter | name | sound | note
+activity.letters = (b, l, bad) => {
+  const Z = '\u200d', x = b.lines.map(z => { const [c, n, s, note = ''] = cut(z); if (!s) bad('letters needs letter | name | sound'); native(c, bad); return [c, n, s, note]; }), all = bank.letters ??= []; all.push(...x);
+  for (const [c, n, s] of x) l.qs.push({ f: 'name', q: `What is the name of ${F(c)}?`, o: [n, ...some(all, y => y[1], [n])] }, { f: 'letter', q: `Which letter is ${n}?`, o: [F(c), ...some(all, y => F(y[0]), [F(c)])] }, { f: 'lsound', q: `Which sound does ${F(c)} have?`, o: [s, ...some(all, y => y[2], [s])] });
+  return { t: 'table', head: ['Name', 'Sound', 'Alone', 'Start', 'Middle', 'End', ...(x.some(y => y[3]) ? ['Remember'] : [])], rows: x.map(([c, n, s, note]) => { const no = /^[اآدڈذرڑزژوےں]$/.test(c); return [`**${n}**`, s, F(c), F(no ? c : c + Z), F(no ? Z + c : Z + c + Z), F(Z + c), ...(x.some(y => y[3]) ? [note] : [])]; }) };
+};
+activity.read = activity.talk;
 const MODULES = 'collections copy dataclasses datetime decimal fractions functools hashlib heapq http itertools json math operator os pathlib random re shlex statistics string sqlite3 urllib.parse hmac secrets html'.split(' ');
 function importsOf(c) { if (lang !== 'py') return ''; return [...MODULES.filter(m => new RegExp(`(?<![\\w."'])${m}\\.\\w`).test(c)).map(m => `import ${m}`), ...(/\bnp\./.test(c) ? ['import numpy as np'] : []), ...(/\bpd\./.test(c) ? ['import pandas as pd'] : [])].join(', ').replace(/, import (?=\w+(,|$))/g, ', '); }
 function solve() { if (!jobs.length) return; const r = JSON.parse(execFileSync('python3', [new URL(lang === 'web' ? 'solve_web.py' : 'solve.py', import.meta.url).pathname], { input: JSON.stringify(jobs.map(x => x[0])), maxBuffer: 1e8 })), errs = []; r.forEach((v, i) => { try { jobs[i][1](v); } catch (e) { errs.push(e.message); } }); jobs.length = 0; if (errs.length) throw new Error('\n' + errs.join('\n')); }
-const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play']);
+const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play', 'voc', 'build', 'spell', 'gap']);
 
 const list = [], short = [];
 for (const c of catalog) {
@@ -102,7 +134,8 @@ for (const c of catalog) {
   for (const [i, p] of def.categories.entries()) {
     const id = i + 1, f = `content/${c.id}/cat${String(id).padStart(2, '0')}.txt`; if (!existsSync(at(f))) { meta.categories.push({ id, ...p, ready: false }); continue; }
     if (n !== i) throw new Error(`${f} is written before the category before it`);
-    coding = !!(def.code || p.code); lang = def.lang ?? 'py'; const { lessons } = parse(`skill: ${p.skill}\n` + readFileSync(at(f), 'utf8'), f, def.skills), pool = {}; solve();
+    coding = !!(def.code || p.code); lang = def.lang ?? 'py'; tongue = def.tongue ?? null; if (tongue && i === 0) { bank.words = []; bank.lines = []; bank.letters = []; bank.known = new Set(tongue.names ?? []); } if (tongue) tongue.script = p.script; strange.length = 0; const { lessons } = parse(`skill: ${p.skill}\n` + readFileSync(at(f), 'utf8'), f, def.skills), pool = {}; solve();
+    if (process.env.WORDS && strange.length) console.log(`${f}: used before they were taught: ${uniq(strange).join(' ')}`);
     if (lessons.length !== 20) throw new Error(`${f} has ${lessons.length} lessons`);
     const L = lessons.map((l, k) => {
       const lid = `${id}-${k + 1}`, seen = new Set(), play = l.body.filter(b => PLAY.has(b.t)).length; acts += play;

@@ -1,7 +1,8 @@
-import { $, $$, esc, rich, auto, toast, setPlain, shuffle } from './ui.js';
+import { $, $$, esc, rich, auto, toast, setPlain, setTongue, shuffle } from './ui.js';
 import { SITE, REPO } from './config.js';
 import { state, load, openCourse, activitiesDone, api, localCount, uploadLocal, clearLocal, exportLocal } from './store.js';
 import { stop, setLetters, play } from './audio.js';
+import { setVoice } from './speak.js';
 import { setData, renderBlocks, bindMedia, bindActivities, letterCard } from './lesson.js';
 import { PLAY } from './activities.js';
 import { mouthSvg, bindMouth } from './mouth.js';
@@ -23,7 +24,7 @@ const examTitle = id => { const e = parseExam(id, RULES[course.id]); return { le
 async function useCourse(id) {
   if (course?.id === id) return; const c = loaded[id] ??= await get(`/courses/${id}/course.json`);
   if (id === QA && !letters) { const l = await get(`/courses/${QA}/letters.json`); letters = l.letters; places = l.places; setLetters(letters); setData(l); }
-  await openCourse(id); course = c; GATE_CATEGORY = RULES[id].gate; LAST_WRITTEN = RULES[id].last; setPlain(id !== QA);
+  await openCourse(id); course = c; GATE_CATEGORY = RULES[id].gate; LAST_WRITTEN = RULES[id].last; setPlain(id !== QA); setTongue(c.tongue ?? null); setVoice(c.tongue?.lang ?? null);
 }
 const pct = b => b ? `${b.score}%` : '';
 const dateOf = t => new Date(t).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });

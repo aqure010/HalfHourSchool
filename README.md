@@ -58,9 +58,18 @@ Learners write and run real Python on the page. The build runs every code exampl
 
 Learners write real pages and see them in a sandboxed frame (`public/frame.html`), which has no access to the site, its storage or the network. A small stand-in for `fetch` answers under `/api/...`. Programs without a page run in a worker inside that frame, so an endless loop can be stopped. The build checks every exercise in Chrome.
 
+### Urdu
+
+| Part | Status |
+|---|---|
+| Stage 1, letters and first talk (categories 1-4): 80 lessons, 326 activities | Ready |
+| Stages 2-6 (categories 5-24) | Planned |
+
+Language lessons use `voc`, `build`, `spell`, `gap`, `talk`, `read` and `letters` blocks (see `scripts/courses.mjs`). `WORDS=1 npm run build:courses` lists words that are used before a lesson teaches them. Speech comes from a voice on the learner's device.
+
 ### Next, in this order
 
-HTML, Java, Urdu, Turkish, Spanish, Japanese, Italian, Chinese, Korean, French, Russian, German. The list with prerequisites is in `content/catalog.mjs`.
+Java, Turkish, Spanish, Japanese, Italian, Chinese, Korean, French, Russian, German. The list with prerequisites is in `content/catalog.mjs`.
 
 ### Writing a course
 

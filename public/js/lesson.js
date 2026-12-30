@@ -1,4 +1,4 @@
-import { $, $$, esc, rich, auto, playIcon, toast } from './ui.js';
+import { $, $$, esc, rich, auto, playIcon, toast, tongueAttr } from './ui.js'; import { speak } from './speak.js';
 import { play, stop, record } from './audio.js';
 import { html as playHtml, bind as playBind, PLAY } from './activities.js';
 import { activityDone, state } from './store.js';
@@ -41,6 +41,8 @@ const R = {
   vocab: b => `<section><h2 style="margin:0 0 12px">New words</h2><div class="vocab">${b.x.map(v => `<button class="card v" data-play="${J(v.au)}"><span class="ar" lang="ar">${esc(v.d)}</span><strong>${esc(v.g)}</strong><span class="small dim">${v.n.toLocaleString()} times. Hear it: <span class="ar" lang="ar">${esc(v.ex)}</span></span></button>`).join('')}</div></section>`,
   phrases: b => `<section class="card"><h2 style="margin:0 0 6px">Read and understand</h2><p class="small dim">Read the line, say what it means, then check.</p>${b.x.map(y => `<div class="ayah"><button class="play" data-play="${J(y.au)}" aria-label="Play ${y.r}">${playIcon}</button><div style="flex:1"><div class="txt" lang="ar">${esc(y.w)}</div><details><summary class="small">Show the meaning</summary><p style="margin-top:6px">${esc(y.g)}</p></details></div><span class="dim small">${y.r}</span></div>`).join('')}</section>`,
 };
+// Lines of a dialogue or text in a language course. The meaning stays hidden until it is wanted.
+R.talk = b => `<section class="card talk"><h3>${rich(b.ask)}</h3>${b.x.map(([who, w, s, en]) => `<div class="line"><button class="play" data-say="${esc(w)}" aria-label="Hear the line">${playIcon}</button><div>${who ? `<strong class="small">${esc(who)}</strong>` : ''}<p class="fl"${tongueAttr()}>${esc(w)}</p><details><summary class="small">Show sound and meaning</summary>${s ? `<p class="small dim">${esc(s)}</p>` : ''}<p>${rich(en)}</p></details></div></div>`).join('')}</section>`;
 R.code = b => `<pre class="code"><code>${esc(b.x)}</code></pre>`;
 export const renderBlocks = body => body.map(b => PLAY.has(b.t) ? playHtml[b.t](b) : R[b.t](b)).join('');
 // Turns on the interactive practice of a lesson and keeps count of what is finished.
@@ -51,6 +53,7 @@ export function bindActivities(root, body, lesson, onCount) {
 export function bindMedia(root) {
   bindMouth(root, D.places, D.letters); bindAloud(root);
   root.addEventListener('click', e => {
+    const sayIt = e.target.closest('[data-say],.fl'); if (sayIt && !e.target.closest('select,.step')) { speak(sayIt.dataset.say ?? sayIt.textContent, toast); if (sayIt.dataset.say) return; }
     const f = e.target.closest('[data-flip]'); if (f) return f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') !== 'true');
     const m = e.target.closest('[data-m]'); if (m) { const [g, d] = JSON.parse(m.dataset.m), row = m.closest('.ayah'); $$('.wordinfo', root).forEach(x => x.remove()); $$('.picked', root).forEach(x => x.classList.remove('picked')); m.classList.add('picked'); row.insertAdjacentHTML('afterend', `<p class="wordinfo" role="status"><span class="ar" lang="ar">${esc(m.textContent)}</span> <strong>${esc(g)}</strong><span class="small dim">${auto(d)}</span></p>`); }
     const p = e.target.closest('[data-play]'); if (p) return void play(JSON.parse(p.dataset.play), { button: p });

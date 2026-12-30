@@ -1,0 +1,668 @@
+= Under, above, beside | Say where things are.
+Many places need two words: {کے} and a place word. {میز کے نیچے} is “under the table”, word for word “the table’s below”.
+voc: Place words
+  نیچے | nīche | below, under
+  اوپر | ūpar | above, up
+  سامنے | sāmne | in front, opposite
+  پیچھے | pīchhe | behind
+  اندر | andar | inside
+  باہر | bāhar | outside
+  درمیان | darmiyān | between
+  قریب | qarīb | near
+match: Match the opposites.
+  {اوپر} = {نیچے}
+  {اندر} = {باہر}
+  {سامنے} = {پیچھے}
+  {قریب} = {دور}
+build: Put the words in order.
+  چابی میز کے نیچے ہے۔ | chābī mez ke nīche hai. | The key is under the table.
+  گاڑی گھر کے سامنے ہے۔ | gāṛī ghar ke sāmne hai. | The car is in front of the house.
+  دکان مسجد کے قریب ہے۔ | dukān masjid ke qarīb hai. | The shop is near the mosque.
+  بچے باہر کھیل رہے ہیں۔ | bachche bāhar khel rahe haiñ. | The children are playing outside.
+gap: Choose the word that fits.
+  وہ گھر کے [اندر] ہے۔ | سو | کب = He is inside the house.
+  درخت [کے] پیچھے کون ہے؟ | کو | سے = Who is behind the tree?
+  دفتر بازار اور اسکول کے [درمیان] ہے۔ | باہر | نیچے = The office is between the market and the school.
+? Which word joins the noun to {نیچے}? | {کے} | {کو} | {سے} | {میں} | {میز کے نیچے}.
+
+= In the city | Name the places in a town.
+voc: Places
+  ڈاک خانہ | ḍāk ḵhāna | post office
+  بینک | baink | bank
+  ہوٹل | hoṭal | hotel, restaurant
+  چوک | chauk | square, crossing
+  گلی | galī | lane, small street
+  پارک | pārk | park
+  تھانہ | thāna | police station
+  عمارت | imārat | building
+voc: Before a small word
+  خانے | ḵhāne | house, before a small word
+  کونے | kone | corner, before a small word
+  دائیں | dāeñ | right
+  بائیں | bāeñ | left
+> {خانہ} means a house for something. {ڈاک} is mail, so {ڈاک خانہ} is the house of mail. Watch for it in other words.
+build: Put the words in order.
+  بینک ڈاک خانے کے سامنے ہے۔ | baink ḍāk ḵhāne ke sāmne hai. | The bank is opposite the post office.
+  ہوٹل اس گلی میں ہے۔ | hoṭal is galī meñ hai. | The hotel is in this lane.
+  وہ عمارت بہت پرانی ہے۔ | voh imārat bahut purānī hai. | That building is very old.
+  پارک کے پیچھے تھانہ ہے۔ | pārk ke pīchhe thāna hai. | Behind the park there is a police station.
+gap: Choose the word that fits.
+  دکان گلی کے [کونے] پر ہے۔ | عمارت | بینک = The shop is on the corner of the lane.
+  مسجد [دائیں] طرف ہے۔ | نیچے | چوک = The mosque is on the right.
+match: Where do you go?
+  To send a letter = {ڈاک خانہ}
+  To get money = {بینک}
+  To eat = {ہوٹل}
+  To walk under trees = {پارک}
+? In {ڈاک خانے کے سامنے}, why {خانے}? | A small word follows | There are several post offices | It is a feminine word | It shows respect | {خانہ} ends in a vowel he and changes like {کمرہ}.
+
+= There is, there are | Describe a neighborhood.
+For “there is”, start with the place and end with {ہے}: {گلی میں ایک دکان ہے۔} There is no extra word for “there”.
+voc: A neighborhood
+  محلہ | muhalla | neighborhood
+  پل | pul | bridge
+  دریا | daryā | river
+  باورچی خانہ | bāvarchī ḵhāna | kitchen
+  غسل خانہ | ġusl ḵhāna | bathroom
+  چھت | chhat | roof, ceiling
+  ہمارے | hamāre | our, before several or a small word
+  بیٹھتے | baiṭhte | sit, several
+  سیڑھی | sīṛhī | stair, ladder
+read: Our neighborhood
+  ہمارا محلہ دریا کے قریب ہے۔ | hamārā muhalla daryā ke qarīb hai. | Our neighborhood is near the river.
+  گلی کے کونے پر ایک چھوٹی دکان ہے۔ | galī ke kone par ek chhoṭī dukān hai. | There is a small shop on the corner of the lane.
+  دکان کے اوپر ایک دفتر ہے۔ | dukān ke ūpar ek daftar hai. | Above the shop there is an office.
+  ہمارے گھر میں چار کمرے اور ایک باورچی خانہ ہے۔ | hamāre ghar meñ chār kamre aur ek bāvarchī ḵhāna hai. | Our house has four rooms and a kitchen.
+  شام کو ہم چھت پر بیٹھتے ہیں۔ | shām ko ham chhat par baiṭhte haiñ. | In the evening we sit on the roof.
+sort: What does the text say?
+  True: The shop is small. ; The house has a kitchen. ; The family sits on the roof.
+  False: The office is below the shop. ; The house has six rooms.
+build: Put the words in order.
+  گھر میں تین کمرے ہیں۔ | ghar meñ tīn kamre haiñ. | There are three rooms in the house.
+  دریا پر ایک پل ہے۔ | daryā par ek pul hai. | There is a bridge over the river.
+  غسل خانہ کہاں ہے؟ | ġusl ḵhāna kahāñ hai? | Where is the bathroom?
+? What is the room called where food is made? | {باورچی خانہ} | {غسل خانہ} | {ڈاک خانہ} | {چھت} | The house of the cook.
+
+= Lost things | Ask where something is and search for it. | talk
+voc: To search
+  ڈھونڈ | ḍhūnḍ | search, stem
+  مل | mil | be found, meet, stem
+  جیب | jeb | pocket
+  تھیلا | thailā | bag
+  عینک | ainak | glasses
+  دراز | darāz | drawer
+  شاید | shāyad | perhaps
+voc: More for the talk below
+  سر | sar | head | Also “sir”
+  تھیلے | thaile | bags, or bag before a small word
+  کہیں | kahīñ | somewhere
+talk: Where are my glasses?
+  Umar: میری عینک کہاں ہے؟ | merī ainak kahāñ hai? | Where are my glasses?
+  Sara: کیا دراز کے اندر ہے؟ | kyā darāz ke andar hai? | Are they inside the drawer?
+  Umar: نہیں، وہاں نہیں ہے۔ | nahīñ, vahāñ nahīñ hai. | No, they are not there.
+  Sara: شاید تھیلے میں ہے۔ | shāyad thaile meñ hai. | Perhaps they are in the bag.
+  Umar: میں ہر جگہ ڈھونڈ رہا ہوں۔ | maiñ har jagah ḍhūnḍ rahā hūñ. | I am looking everywhere.
+  Sara: وہ آپ کے سر پر ہے! | voh āp ke sar par hai! | They are on your head!
+order: In which order did they look?
+  The drawer
+  The bag
+  Everywhere
+  Umar’s head
+gap: Choose the word that fits.
+  فون میری [جیب] میں ہے۔ | سر | عینک = The phone is in my pocket.
+  مجھے چابی نہیں [مل] رہی۔ | ڈھونڈ | لکھ = I cannot find the key.
+build: Put the words in order.
+  کتاب کہیں نہیں ہے۔ | kitāb kahīñ nahīñ hai. | The book is nowhere.
+  وہ اپنا تھیلا ڈھونڈ رہی ہے۔ | voh apnā thailā ḍhūnḍ rahī hai. | She is looking for her bag.
+? {مجھے چابی نہیں مل رہی}: what is the subject of the verb? | The key | The speaker | The bag | Nothing | “To me the key is not being found.”
+
+= Along the street | Review places with a small map in words. | read
+voc: To get about
+  اسٹیشن | isṭeshan | station
+  بس | bas | bus | Spelled like {بس}, enough.
+  رکشا | rikshā | rickshaw
+  پیدل | paidal | on foot
+  نقشہ | naqsha | map
+read: From the station
+  اسٹیشن شہر کے درمیان ہے۔ | isṭeshan shahr ke darmiyān hai. | The station is in the middle of the city.
+  اسٹیشن کے سامنے ایک بڑا چوک ہے۔ | isṭeshan ke sāmne ek baṛā chauk hai. | In front of the station there is a big square.
+  چوک کے دائیں طرف بینک ہے، بائیں طرف ہوٹل ہے۔ | chauk ke dāeñ taraf baink hai, bāeñ taraf hoṭal hai. | On the right side of the square is a bank, on the left a hotel.
+  ہوٹل کے پیچھے پارک ہے۔ | hoṭal ke pīchhe pārk hai. | Behind the hotel there is a park.
+  پارک اور دریا کے درمیان پرانی مسجد ہے۔ | pārk aur daryā ke darmiyān purānī masjid hai. | Between the park and the river is the old mosque.
+sort: On which side of the square?
+  Right: the bank
+  Left: the hotel ; the park behind the hotel
+gap: Choose the word that fits.
+  بینک چوک کے [دائیں] طرف ہے۔ | پیدل | بائیں = The bank is on the right side of the square.
+  میں [پیدل] جاتا ہوں۔ | نقشہ | سامنے = I go on foot.
+  کیا آپ کے پاس [نقشہ] ہے؟ | رکشا | درمیان = Do you have a map?
+build: Put the words in order.
+  ہوٹل پارک کے سامنے ہے۔ | hoṭal pārk ke sāmne hai. | The hotel is opposite the park.
+  ہم بس میں جا رہے ہیں۔ | ham bas meñ jā rahe haiñ. | We are going by bus.
+  اسٹیشن یہاں سے دور نہیں ہے۔ | isṭeshan yahāñ se dūr nahīñ hai. | The station is not far from here.
+? What do you find between the park and the river? | The old mosque | The hotel | The bank | The station | Last line of the text.
+
+= Three ways to say “sit” | Choose the right level of command.
+A request changes with the “you” behind it.
+|To|Form|Sit|Do
+|{تو}|the stem|{بیٹھ}|{کر}
+|{تم}|stem + {و}|{بیٹھو} baiṭho|{کرو} karo
+|{آپ}|stem + {یں}|{بیٹھیں} baiṭheñ|{کریں} kareñ
+|{آپ}, very polite|stem + {یے}|{بیٹھیے} baiṭhiye|{کیجیے} kījiye
+> With a stranger, use one of the {آپ} forms. The {تو} form can insult.
+voc: Requests to friends
+  بیٹھو | baiṭho | sit, to a friend
+  آؤ | āo | come, to a friend
+  جاؤ | jāo | go, to a friend
+  سنو | suno | listen, to a friend
+  کرو | karo | do, to a friend
+  دیکھو | dekho | look, to a friend
+voc: Requests with respect
+  جائیے | jāiye | please go
+  بیٹھیے | baiṭhiye | please sit
+  سنیے | suniye | please listen, excuse me
+  دیجیے | dījiye | please give
+  دیکھیے | dekhiye | please look
+sort: To whom do you say it?
+  A friend: {آؤ} ; {سنو} ; {بیٹھو}
+  A guest or stranger: {آئیے} ; {سنیے} ; {بیٹھیے}
+gap: You speak to a stranger. Choose the form.
+  [سنیے]، اسٹیشن کہاں ہے؟ | سنو | سن = Excuse me, where is the station?
+  مجھے پانی [دیجیے]۔ | دو | دے = Please give me water.
+build: Put the words in order.
+  یہاں آؤ اور دیکھو! | yahāñ āo aur dekho! | Come here and look! (to a friend)
+  اپنا کام کرو۔ | apnā kām karo. | Do your work. (to a friend)
+  یہاں بیٹھیے۔ | yahāñ baiṭhiye. | Please sit here.
+? How do you call a stranger’s attention on the street? | {سنیے} | {سنو} | {سن} | {دیکھو} | “Please listen” is the usual “excuse me”.
+
+= Please do not | Ask someone not to do something.
+For “do not” put {نہ} or {مت} before the request. {مت} is stronger and is used with friends and children. On signs you meet {منع ہے}, “it is forbidden”.
+voc: To say no
+  مت | mat | do not, firm
+  منع | manā | forbidden
+  شور | shor | noise
+  چھو | chhū | touch, stem
+  گھبرائیں | ghabrāeñ | please worry | With {نہ}: do not worry
+  فکر | fikr | worry
+  سگریٹ | sigreṭ | cigarette
+  پینا | pīnā | to drink, to smoke
+voc: On signs
+  داخلہ | dāḵhila | entry
+  پارکنگ | pārking | parking
+  خطرہ | ḵhatra | danger
+  خاموش | ḵhāmosh | silent
+build: Put the words in order.
+  شور مت کرو! | shor mat karo! | Do not make noise! (to a friend)
+  فکر نہ کریں۔ | fikr na kareñ. | Please do not worry.
+  یہاں پارکنگ منع ہے۔ | yahāñ pārking manā hai. | Parking is forbidden here.
+  وہاں مت جاؤ۔ | vahāñ mat jāo. | Do not go there. (to a friend)
+sort: Polite or firm?
+  Polite: {فکر نہ کریں} ; {تکلیف نہ کریں}
+  Firm: {شور مت کرو} ; {وہاں مت جاؤ}
+match: Read the sign.
+  {داخلہ منع ہے} = Do not enter
+  {خطرہ} = Be careful
+  {خاموش رہیں} = Be quiet
+  {بند} = Come another time
+gap: Choose the word that fits.
+  یہاں سگریٹ پینا [منع] ہے۔ | مت | نہ = Smoking is forbidden here.
+  [فکر] نہ کریں، سب ٹھیک ہے۔ | شور | خطرہ = Do not worry, all is well.
+? In Urdu you “drink” a cigarette. Which verb is that? | {پینا} | {کھانا} | {کرنا} | {لینا} | {سگریٹ پینا} is to smoke.
+
+= Which way? | Ask for directions and follow them. | talk
+voc: Directions
+  سیدھا | sīdhā | straight
+  سیدھے | sīdhe | straight on
+  مڑیں | muṛeñ | please turn
+  جائیں | jāeñ | please go
+  آگے | āge | ahead, further on
+  پہنچ | pahuñch | arrive, reach, stem
+  موڑ | moṛ | turn, bend
+  کلومیٹر | kilomīṭar | kilometer
+voc: Next and last
+  اگلے | agle | next, before a small word
+  پچھلا | pichhlā | last, previous, back
+  راستے | rāste | way, before a small word
+talk: On the way to the hospital
+  Ali: سنیے، ہسپتال کہاں ہے؟ | suniye, haspatāl kahāñ hai? | Excuse me, where is the hospital?
+  Man: سیدھے جائیں، پھر بائیں مڑیں۔ | sīdhe jāeñ, phir bāeñ muṛeñ. | Go straight, then turn left.
+  Ali: کیا یہ دور ہے؟ | kyā ye dūr hai? | Is it far?
+  Man: جی نہیں، پیدل دس منٹ۔ | jī nahīñ, paidal das minaṭ. | No, ten minutes on foot.
+  Ali: چوک سے پہلے یا بعد میں؟ | chauk se pahle yā bād meñ? | Before the square or after?
+  Man: چوک سے آگے، بینک کے سامنے۔ | chauk se āge, baink ke sāmne. | Beyond the square, opposite the bank.
+  Ali: بہت شکریہ! | bahut shukriya! | Thank you very much!
+order: Follow the man’s directions.
+  Go straight
+  Turn left
+  Pass the square
+  Find the bank
+  Look at the other side of the street
+build: Put the words in order.
+  اگلے موڑ پر دائیں مڑیں۔ | agle moṛ par dāeñ muṛeñ. | Turn right at the next bend.
+  پل تک سیدھے جائیں۔ | pul tak sīdhe jāeñ. | Go straight to the bridge.
+  کتنی دور ہے؟ | kitnī dūr hai? | How far is it?
+gap: Choose the word that fits.
+  بینک سے [آگے] مسجد ہے۔ | موڑ | مڑیں = Beyond the bank there is a mosque.
+  بائیں [مڑیں]۔ | سیدھا | آگے = Turn left.
+? {چوک سے پہلے} is where? | Before the square | Beyond the square | On the square | Behind the square | {پہلے} is before.
+
+= Could you help me? | Ask for help politely. | talk
+{کیا آپ ... سکتے ہیں؟} means “can you ...?” The stem stands before {سکنا} “can”. A woman is asked with {سکتی ہیں}.
+voc: Help
+  سکتے | sakte | can, several or with respect
+  سکتا | saktā | can, a man
+  سکتی | saktī | can, a woman
+  بتا | batā | tell, stem
+  سمجھ | samajh | understand, stem
+  آہستہ | āhista | slowly
+  مہربانی | mahrbānī | kindness, please, thank you
+  نقشے | naqshe | map, before a small word
+build: The stem stands right before “can”.
+  کیا آپ میری مدد کر سکتے ہیں؟ | kyā āp merī madad kar sakte haiñ? | Can you help me? (to a man)
+  کیا آپ راستہ بتا سکتی ہیں؟ | kyā āp rāsta batā saktī haiñ? | Can you tell me the way? (to a woman)
+  میں اردو پڑھ سکتا ہوں۔ | maiñ urdū paṛh saktā hūñ. | I can read Urdu. (a man)
+  میں نہیں آ سکتی۔ | maiñ nahīñ ā saktī. | I cannot come. (a woman)
+gap: Choose the form.
+  کیا آپ آہستہ بول [سکتے] ہیں؟ | سکتا | سکتی = Can you speak slowly? (to a man)
+  وہ عورت اردو سمجھ [سکتی] ہے۔ | سکتا | سکتے = That woman can understand Urdu.
+  بچے پڑھ [سکتے] ہیں۔ | سکتی | سکتا = The children can read.
+talk: Slowly, please
+  Sara: معاف کیجیے، کیا آپ آہستہ بول سکتے ہیں؟ | māf kījiye, kyā āp āhista bol sakte haiñ? | Excuse me, can you speak slowly?
+  Man: جی ضرور۔ آپ کیا ڈھونڈ رہی ہیں؟ | jī zarūr. āp kyā ḍhūnḍ rahī haiñ? | Of course. What are you looking for?
+  Sara: ڈاک خانہ۔ کیا آپ نقشے پر بتا سکتے ہیں؟ | ḍāk ḵhāna. kyā āp naqshe par batā sakte haiñ? | The post office. Can you show me on the map?
+  Man: دیکھیے، یہ یہاں ہے۔ | dekhiye, ye yahāñ hai. | Look, it is here.
+  Sara: آپ کی مہربانی۔ | āp kī mahrbānī. | That is kind of you.
+? Where does the main verb stand in {مدد کر سکتے ہیں}? | As a stem before {سکتے} | With {نا} before {سکتے} | After {ہیں} | At the start of the sentence | {کر} is the stem of {کرنا}.
+
+= I did not understand | Keep a talk going when you miss a word. | talk
+These lines save any conversation. Learn them so well that they come without thinking.
+voc: Rescue words
+  مطلب | matlab | meaning
+  لفظ | lafz | word
+  سمجھا | samjhā | understood, a man
+  سمجھی | samjhī | understood, a woman
+  انگریزی | angrezī | English
+  ذرا | zarā | a little, makes a request softer
+  صحیح | sahīh | correct
+  غلط | ġalat | wrong
+voc: To say
+  کہتے | kahte | say, call, several
+  کہیے | kahiye | please say
+  سوال | savāl | question
+build: Put the words in order.
+  میں نہیں سمجھا۔ | maiñ nahīñ samjhā. | I did not understand. (a man)
+  اس لفظ کا مطلب کیا ہے؟ | is lafz kā matlab kyā hai? | What does this word mean?
+  اسے اردو میں کیا کہتے ہیں؟ | ise urdū meñ kyā kahte haiñ? | What is this called in Urdu?
+  ذرا دوبارہ کہیے۔ | zarā dobāra kahiye. | Please say it once more.
+match: Match the problem and the line.
+  You missed a sentence = {ذرا دوبارہ کہیے}
+  You do not know a word = {اس کا مطلب کیا ہے؟}
+  The other speaks too fast = {آہستہ بولیے}
+  You see a thing without knowing its name = {اسے کیا کہتے ہیں؟}
+gap: Choose the word that fits.
+  کیا یہ [صحیح] ہے؟ | لفظ | سوال = Is this correct?
+  میں آپ کی بات نہیں [سمجھی]۔ | سمجھا | مطلب = I did not understand what you said. (a woman)
+  اس [لفظ] کا مطلب کیا ہے؟ | غلط | ذرا = What does this word mean?
+? {ذرا} means “a little”. What does it do in {ذرا سنیے}? | It makes the request softer | It asks for little noise | It makes the request stronger | It turns it into a question | Like “just” in “just listen a moment”.
+
+= How much is this? | Ask prices and pay. | talk
+voc: Money
+  روپے | rūpe | rupees
+  روپیہ | rūpiya | rupee
+  پیسے | paise | money
+  کلو | kilo | kilogram
+  درجن | darjan | dozen
+  لوں | lūñ | shall I take
+  دے | de | give, stem
+  رہے | rahe | in progress, several
+voc: At the stall
+  ہوئے | hue | became, came to, several
+  انڈے | anḍe | eggs
+  بھاؤ | bhāo | rate, price
+|Question|Sound|Meaning
+|{یہ کتنے کا ہے؟}|ye kitne kā hai?|How much is this?
+|{آم کیا بھاؤ ہیں؟}|ām kyā bhāo haiñ?|What is the rate for mangoes?
+|{کل کتنے پیسے ہوئے؟}|kul kitne paise hue?|How much is it all together?
+talk: At the fruit stall
+  Sara: آم کتنے کے ہیں؟ | ām kitne ke haiñ? | How much are the mangoes?
+  Seller: دو سو روپے کلو۔ | do sau rūpe kilo. | Two hundred rupees a kilo.
+  Sara: ایک کلو دے دیجیے۔ | ek kilo de dījiye. | Please give me one kilo.
+  Seller: یہ لیجیے۔ اور کچھ؟ | ye lījiye. aur kuchh? | Here you are. Anything else?
+  Sara: ایک درجن انڈے بھی۔ | ek darjan anḍe bhī. | A dozen eggs too.
+  Seller: پانچ سو روپے ہوئے۔ | pāñch sau rūpe hue. | That makes five hundred rupees.
+gap: Choose the word that fits.
+  یہ کپڑا [کتنے] کا ہے؟ | کتنی | کون = How much is this cloth?
+  دو [کلو] چاول دیجیے۔ | روپے | پیسے = Please give me two kilos of rice.
+  پچاس [روپے] ہوئے۔ | درجن | کلو = That makes fifty rupees.
+build: Put the words in order.
+  یہ گھڑی ہزار روپے کی ہے۔ | ye ghaṛī hazār rūpe kī hai. | This watch costs a thousand rupees.
+  میرے پاس پیسے نہیں ہیں۔ | mere pās paise nahīñ haiñ. | I have no money.
+? {یہ گاڑی کتنے کی ہے؟} Why {کی}? | {گاڑی} is feminine | The price is high | The buyer is a woman | {کتنے} is feminine | It agrees with the thing that has the price.
+
+= Too expensive! | Bargain in a friendly way. | talk
+In many bazaars a price is a first offer. Bargaining is a small game: stay friendly, smile, and be ready to walk away. Shops with a sign {ایک دام}, “one price”, do not bargain.
+voc: Bargaining
+  دام | dām | price
+  رعایت | riāyat | discount
+  آخری | āḵhirī | last, final
+  منظور | manzūr | accepted, agreed
+  چلیے | chaliye | all right then, let us go
+  دکھائیے | dikhāiye | please show
+  ٹھیک ہے | ṭhīk hai | all right
+voc: More for the talk below
+  شال | shāl | shawl
+  باجی | bājī | older sister, polite to a woman
+  مہنگی | mahngī | expensive, feminine
+talk: A shawl
+  Sara: یہ شال دکھائیے۔ کتنے کی ہے؟ | ye shāl dikhāiye. kitne kī hai? | Please show me this shawl. How much is it?
+  Seller: دو ہزار کی۔ | do hazār kī. | Two thousand.
+  Sara: یہ تو بہت مہنگی ہے! ہزار میں دیجیے۔ | ye to bahut mahngī hai! hazār meñ dījiye. | But that is very expensive! Give it for a thousand.
+  Seller: نہیں باجی، یہ بہترین کپڑا ہے۔ | nahīñ bājī, ye behtarīn kapṛā hai. | No, sister, this is excellent cloth.
+  Sara: کچھ رعایت کریں۔ | kuchh riāyat kareñ. | Please give me some discount.
+  Seller: چلیے، ڈیڑھ ہزار، آخری قیمت۔ | chaliye, ḍeṛh hazār, āḵhirī qīmat. | All right, fifteen hundred, last price.
+  Sara: ٹھیک ہے، منظور ہے۔ | ṭhīk hai, manzūr hai. | All right, agreed.
+order: Follow the price.
+  The seller asks two thousand.
+  Sara offers one thousand.
+  The seller praises the cloth.
+  Sara asks for a discount.
+  They agree on fifteen hundred.
+gap: Choose the word that fits.
+  کچھ [رعایت] کریں۔ | آخری | دام = Please give some discount.
+  یہ [آخری] قیمت ہے۔ | منظور | باجی = This is the last price.
+build: Put the words in order.
+  یہ بہت مہنگا ہے۔ | ye bahut mahngā hai. | This is very expensive.
+  کوئی اور رنگ دکھائیے۔ | koī aur rang dikhāiye. | Please show me another color.
+? A shop has the sign {ایک دام}. What does it tell you? | Prices are fixed | Everything costs one rupee | Only one thing is left | You may bargain once | “One price.”
+
+= The one with, the seller of | Use the handy word والا.
+{والا} makes “the one with”, “the one who sells” or “the ... one”. It changes like an adjective.
+|Urdu|Sound|Meaning
+|{چائے والا}|chāe vālā|tea seller
+|{نیلا والا}|nīlā vālā|the blue one
+|{دودھ والی چائے}|dūdh vālī chāe|tea with milk
+|{جانے والا}|jāne vālā|the one going, about to go
+voc: With {والا}
+  والا | vālā | the one with, seller of
+  والی | vālī | the one with, feminine
+  والے | vāle | the ones with
+  کون سا | kaun sā | which one
+  کون سی | kaun sī | which one, feminine
+  دوسرا | dūsrā | the other, second
+  دونوں | donoñ | both
+voc: To call
+  بلاؤ | bulāo | call, to a friend
+  لاؤ | lāo | bring, to a friend
+  لائیے | lāiye | please bring
+match: Match the seller to the goods.
+  {پھل والا} = sells fruit
+  {دودھ والا} = brings milk
+  {رکشے والا} = drives a rickshaw
+  {سبزی والا} = sells vegetables
+gap: Choose the form.
+  مجھے نیلی [والی] شال چاہیے۔ | والا | والے = I want the blue shawl.
+  آپ کو [کون سا] رنگ پسند ہے؟ | کون سی | کتنے = Which color do you like?
+  چائے [والے] کو بلاؤ۔ | والا | والی = Call the tea seller.
+build: Put the words in order.
+  لال والا دکھائیے۔ | lāl vālā dikhāiye. | Please show me the red one.
+  کون سی گاڑی آپ کی ہے؟ | kaun sī gāṛī āp kī hai? | Which car is yours?
+  دودھ والی چائے لائیے۔ | dūdh vālī chāe lāiye. | Please bring tea with milk.
+? {بس جانے والی ہے}. What is about to happen? | The bus is about to leave | The bus is full | The bus has left | The bus has come | {جانے والا} can mean “about to go”.
+
+= New clothes | Buy clothes and talk about size. | words
+voc: Clothes
+  قمیض | qamīz | shirt, long tunic
+  شلوار | shalvār | loose trousers
+  دوپٹہ | dupaṭṭa | long scarf
+  جوتے | jūte | shoes
+  ٹوپی | ṭopī | cap, hat
+  سوٹ | sūṭ | suit
+  ناپ | nāp | size, measure
+  تنگ | tang | tight, narrow
+  ڈھیلا | ḍhīlā | loose
+  نئے | nae | new, masculine plural
+voc: Wearing
+  پہن | pahan | wear, stem
+  پہنتا | pahantā | wears, a man
+  پہنتی | pahantī | wears, a woman
+talk: In the shoe shop
+  Ali: یہ جوتے دکھائیے۔ | ye jūte dikhāiye. | Please show me these shoes.
+  Seller: آپ کا ناپ کیا ہے؟ | āp kā nāp kyā hai? | What is your size?
+  Ali: نو نمبر۔ | nau nambar. | Number nine.
+  Seller: یہ پہن کر دیکھیے۔ | ye pahan kar dekhiye. | Try these on.
+  Ali: یہ تھوڑے تنگ ہیں۔ بڑے والے دیجیے۔ | ye thoṛe tang haiñ. baṛe vāle dījiye. | These are a little tight. Give me the bigger ones.
+sort: Where do you wear it?
+  Head: {ٹوپی}
+  Body: {قمیض} ; {سوٹ}
+  Feet: {جوتے}
+build: Put the words in order.
+  یہ قمیض بہت ڈھیلی ہے۔ | ye qamīz bahut ḍhīlī hai. | This shirt is very loose.
+  وہ لال دوپٹہ پہنتی ہے۔ | voh lāl dupaṭṭa pahantī hai. | She wears a red scarf.
+  میرے جوتے نئے ہیں۔ | mere jūte nae haiñ. | My shoes are new.
+gap: Choose the word that fits.
+  یہ جوتے [تنگ] ہیں۔ | ناپ | پہن = These shoes are tight.
+  علی سفید قمیض [پہنتا] ہے۔ | پہنتی | پہن = Ali wears a white shirt.
+? What does {پہن کر دیکھیے} mean, word for word? | Having put it on, see | Wear and show it | See it, then buy it | Look at who wears it | {کر} after a stem means “having done”.
+
+= A shopping list | Read, plan and buy. | read
+voc: For the list
+  آٹا | āṭā | flour
+  تیل | tel | oil
+  صابن | sābun | soap
+  آلو | ālū | potato
+  ٹماٹر | ṭamāṭar | tomato
+  ضرورت | zarūrat | need
+  سامان | sāmān | goods, luggage
+  خریدنا | ḵharīdnā | to buy
+  آٹے | āṭe | flour, before a small word
+voc: Reasons
+  اس لیے | is liye | therefore, so
+  کیوں | kyoñ | why
+  کیونکہ | kyoñke | because
+read: Off to the market
+  آج مہمان آ رہے ہیں، اس لیے مجھے بازار جانا ہے۔ | āj mehmān ā rahe haiñ, is liye mujhe bāzār jānā hai. | Guests are coming today, so I have to go to the market.
+  گھر میں آٹا اور تیل نہیں ہے۔ | ghar meñ āṭā aur tel nahīñ hai. | There is no flour and oil at home.
+  مجھے دو کلو آلو اور ایک کلو ٹماٹر چاہیے۔ | mujhe do kilo ālū aur ek kilo ṭamāṭar chāhiye. | I need two kilos of potatoes and one kilo of tomatoes.
+  گوشت والا مسجد کے پیچھے ہے۔ | gosht vālā masjid ke pīchhe hai. | The butcher is behind the mosque.
+  صابن کی ضرورت نہیں ہے۔ | sābun kī zarūrat nahīñ hai. | Soap is not needed.
+> {مجھے جانا ہے} means “I have to go”: the person in {کو}, the verb in {نا}, and {ہے}.
+sort: Is it on the shopping list?
+  On the list: {آٹا} ; {تیل} ; {آلو} ; {ٹماٹر}
+  Not on the list: {صابن}
+build: Put the words in order.
+  مجھے بازار جانا ہے۔ | mujhe bāzār jānā hai. | I have to go to the market.
+  آپ کو کیا خریدنا ہے؟ | āp ko kyā ḵharīdnā hai? | What do you have to buy?
+  ہمیں آٹے کی ضرورت ہے۔ | hameñ āṭe kī zarūrat hai. | We need flour.
+gap: Choose the word that fits.
+  آپ [کیوں] جا رہے ہیں؟ | کیونکہ | اس لیے = Why are you going?
+  میں گھر پر ہوں [کیونکہ] آج چھٹی ہے۔ | کیوں | لیکن = I am at home because today is a holiday.
+? Why does the writer go to the market? | Guests are coming | It is a holiday | The soap is finished | The meat is cheap | First line of the text.
+
+= By bus, by train | Buy a ticket and ask about times. | talk
+voc: Travel
+  ٹکٹ | ṭikaṭ | ticket
+  ریل گاڑی | rel gāṛī | train
+  جہاز | jahāz | ship, airplane
+  ہوائی اڈا | havāī aḍḍā | airport
+  سفر | safar | journey
+  روانہ | ravāna | departing
+  پہنچتی | pahuñchtī | arrives, feminine
+  کرایہ | kirāya | fare, rent
+  واپس | vāpas | back, returning
+voc: Two forms
+  ہوتی | hotī | is usually, happens, feminine
+  کتنا | kitnā | how much, masculine
+  تاریخ | tārīḵh | date, history
+talk: At the ticket window
+  Ali: مجھے کراچی کا ایک ٹکٹ چاہیے۔ | mujhe karāchī kā ek ṭikaṭ chāhiye. | I need a ticket to Karachi.
+  Clerk: آج کا یا کل کا؟ | āj kā yā kal kā? | For today or for tomorrow?
+  Ali: کل صبح کا۔ گاڑی کب روانہ ہوتی ہے؟ | kal subh kā. gāṛī kab ravāna hotī hai? | For tomorrow morning. When does the train leave?
+  Clerk: آٹھ بجے روانہ ہوتی ہے اور رات کو پہنچتی ہے۔ | āṭh baje ravāna hotī hai aur rāt ko pahuñchtī hai. | It leaves at eight and arrives at night.
+  Ali: کرایہ کتنا ہے؟ | kirāya kitnā hai? | How much is the fare?
+  Clerk: تین ہزار روپے۔ | tīn hazār rūpe. | Three thousand rupees.
+sort: How do you travel?
+  On a road: {بس} ; {رکشا} ; {گاڑی}
+  In the air: {جہاز}
+  On rails: {ریل گاڑی}
+gap: Choose the word that fits.
+  لاہور کا [کرایہ] کتنا ہے؟ | سفر | واپس = How much is the fare to Lahore?
+  گاڑی نو بجے [روانہ] ہوتی ہے۔ | ٹکٹ | جہاز = The train leaves at nine.
+build: Put the words in order.
+  مجھے دو ٹکٹ چاہیے۔ | mujhe do ṭikaṭ chāhiye. | I need two tickets.
+  بس کب پہنچتی ہے؟ | bas kab pahuñchtī hai? | When does the bus arrive?
+  ہم اتوار کو واپس آتے ہیں۔ | ham itvār ko vāpas āte haiñ. | We come back on Sunday.
+? {گاڑی} here means train. How do you know? | From the talk at the ticket window | It never means car | It has a special ending | It is masculine for a train | {گاڑی} is any vehicle. The setting decides.
+
+= In a rickshaw | Agree on a fare and guide the driver. | talk
+voc: With the driver
+  چلو | chalo | let us go, to a friend
+  چلیں | chaleñ | let us go, polite
+  روکیے | rokiye | please stop it
+  ٹریفک | ṭraifik | traffic
+  اترنا | utarnā | to get off
+  میٹر | mīṭar | meter
+  چینج | chenj | change, small money
+  بھائی صاحب | bhāī sāhab | brother, polite to a man
+voc: The future ending
+  گے | ge | will, several or with respect
+  جلد | jald | soon
+  تیزی سے | tezī se | fast
+talk: To the station
+  Sara: بھائی صاحب، اسٹیشن چلیں گے؟ | bhāī sāhab, isṭeshan chaleñge? | Brother, will you go to the station?
+  Driver: جی، بیٹھیں۔ تین سو روپے۔ | jī, baiṭheñ. tīn sau rūpe. | Yes, sit. Three hundred rupees.
+  Sara: یہ زیادہ ہے۔ دو سو ٹھیک ہے؟ | ye zyāda hai. do sau ṭhīk hai? | That is too much. Is two hundred all right?
+  Driver: ٹریفک بہت ہے باجی۔ ڈھائی سو۔ | ṭraifik bahut hai bājī. ḍhāī sau. | There is a lot of traffic, sister. Two hundred fifty.
+  Sara: ٹھیک ہے، چلیں۔ | ṭhīk hai, chaleñ. | All right, let us go.
+  Sara: بس، یہاں روکیے۔ | bas, yahāñ rokiye. | That is it, stop here please.
+> {گے} after {چلیں} makes the future: “will you go?” You will learn it fully in Stage 2.
+order: Put the ride in order.
+  Say where you want to go
+  Hear the fare
+  Offer less
+  Agree
+  Tell the driver to stop
+gap: Choose the word that fits.
+  یہاں [روکیے]۔ | اترنا | چینج = Please stop here.
+  مجھے یہاں [اترنا] ہے۔ | چلیں | روکیے = I have to get off here.
+build: Put the words in order.
+  آج ٹریفک بہت زیادہ ہے۔ | āj ṭraifik bahut zyāda hai. | There is very much traffic today.
+  چلو، گھر چلیں۔ | chalo, ghar chaleñ. | Come on, let us go home.
+  ذرا آہستہ چلیں۔ | zarā āhista chaleñ. | Please drive a little slower.
+? How much is {ڈھائی سو}? | 250 | 200 | 150 | 350 | Two and a half hundreds.
+
+= At the hotel | Take a room and ask for what is missing. | talk
+voc: A place to sleep
+  خالی | ḵhālī | empty, free
+  رات | rāt | night
+  تولیہ | tauliya | towel
+  گرم پانی | garm pānī | hot water
+  پنکھا | pankhā | fan
+  شناختی کارڈ | shināḵhtī kārḍ | identity card
+  خراب | ḵharāb | broken, bad
+  منزل | manzil | floor, goal of a journey
+  تیسری | tīsrī | third, feminine
+voc: More for the talk below
+  کے لیے | ke liye | for
+  راتوں | rātoñ | nights, before a small word
+  چوبیس | chaubīs | twenty-four
+  گھنٹے | ghanṭe | hours
+  دوسری | dūsrī | second, other, feminine
+talk: One room, two nights
+  Umar: السلام علیکم۔ کیا کوئی کمرہ خالی ہے؟ | assalāmu alaikum. kyā koī kamra ḵhālī hai? | Hello. Is any room free?
+  Clerk: جی ہاں۔ کتنی راتوں کے لیے؟ | jī hāñ. kitnī rātoñ ke liye? | Yes. For how many nights?
+  Umar: دو راتوں کے لیے۔ | do rātoñ ke liye. | For two nights.
+  Clerk: آپ کا شناختی کارڈ دکھائیے۔ | āp kā shināḵhtī kārḍ dikhāiye. | Please show me your identity card.
+  Umar: یہ لیجیے۔ کیا کمرے میں گرم پانی ہے؟ | ye lījiye. kyā kamre meñ garm pānī hai? | Here you are. Is there hot water in the room?
+  Clerk: جی، چوبیس گھنٹے۔ کمرہ دوسری منزل پر ہے۔ | jī, chaubīs ghanṭe. kamra dūsrī manzil par hai. | Yes, twenty-four hours. The room is on the second floor.
+gap: Something is wrong. Choose the word.
+  پنکھا [خراب] ہے۔ | خالی | منزل = The fan is broken.
+  کمرے میں [تولیہ] نہیں ہے۔ | رات | خراب = There is no towel in the room.
+  یہ آپ [کے لیے] ہے۔ | سے | پر = This is for you.
+build: Put the words in order.
+  مجھے ایک کمرہ چاہیے۔ | mujhe ek kamra chāhiye. | I need a room.
+  گرم پانی نہیں آ رہا۔ | garm pānī nahīñ ā rahā. | There is no hot water.
+  میرا کمرہ تیسری منزل پر ہے۔ | merā kamra tīsrī manzil par hai. | My room is on the third floor.
+match: Match the number and its order word.
+  {ایک} = {پہلا}
+  {دو} = {دوسرا}
+  {تین} = {تیسرا}
+  {چار} = {چوتھا}
+? {منزل} is a floor. What else can it mean? | The goal of a journey | The key of a room | The name of a guest | The price of a night | Poets love this meaning.
+
+= Something is wrong | Get help in an emergency. | talk
+voc: Urgent words
+  مدد | madad | help
+  پولیس | polīs | police
+  چور | chor | thief
+  گم | gum | lost
+  حادثہ | hādsa | accident
+  بخار | buḵhār | fever
+  درد | dard | pain
+  فوراً | fauran | at once
+  بیمار | bīmār | ill
+voc: And
+  بٹوا | baṭvā | wallet
+  بلائیے | bulāiye | please call
+  گر | gir | fall, stem
+> The two strokes on {فوراً} are read “an”. You will see them on many words from Arabic.
+> In Pakistan, 1122 is a rescue number in many areas and 15 is the police. Check the numbers for the place you visit.
+build: Put the words in order.
+  میرا بٹوا گم ہے۔ | merā baṭvā gum hai. | My wallet is lost.
+  فوراً ڈاکٹر کو بلائیے۔ | fauran ḍākṭar ko bulāiye. | Call a doctor at once.
+  مجھے بخار ہے۔ | mujhe buḵhār hai. | I have a fever.
+  میرے سر میں درد ہے۔ | mere sar meñ dard hai. | I have a headache.
+match: What do you say?
+  Your bag is not where you left it = {میرا تھیلا گم ہے}
+  Someone is very ill = {فوراً ڈاکٹر کو بلائیے}
+  You are in danger = {مدد!}
+  You see a man take a purse = {چور!}
+gap: Choose the word that fits.
+  وہ [بیمار] ہے، گھر پر سو رہی ہے۔ | گم | چور = She is ill, she is sleeping at home.
+  سڑک پر [حادثہ] ہے۔ | بخار | بٹوا = There is an accident on the road.
+sort: Who do you call?
+  Police: {چور} ; {میرا بٹوا گم ہے}
+  Doctor: {بخار} ; {سر میں درد}
+? {میرے سر میں درد ہے}: how does Urdu say “I have a headache”? | In my head there is pain | My head is pain | To me the head pains | I do head pain | The place of the pain comes first.
+
+= Stage one: a day in Lahore | Read a longer text and look back. | read
+You can now read, greet, describe, shop and travel. This text uses all of it.
+voc: For the trip
+  قلعہ | qilā | fort
+  سیر | sair | outing, sightseeing
+  تھک | thak | get tired, stem
+  لے | le | take, stem
+  لگتی | lagtī | is felt, feminine | {بھوک لگتی ہے}: one gets hungry
+  گائیڈ | gāiḍ | guide
+  تصویریں | tasvīreñ | pictures
+  دوپہر | dopahr | noon, afternoon
+  مشہور | mashhūr | famous
+read: A day in Lahore
+  آج ہم لاہور کی سیر کر رہے ہیں۔ | āj ham lāhaur kī sair kar rahe haiñ. | Today we are sightseeing in Lahore.
+  صبح نو بجے ہم قلعے کے سامنے ہیں۔ | subh nau baje ham qile ke sāmne haiñ. | At nine in the morning we are in front of the fort.
+  قلعہ بہت بڑا اور پرانا ہے۔ | qilā bahut baṛā aur purānā hai. | The fort is very big and old.
+  میری بہن تصویریں لے رہی ہے۔ | merī bahn tasvīreñ le rahī hai. | My sister is taking pictures.
+  دوپہر کو ہمیں بھوک لگتی ہے، اس لیے ہم پرانے شہر جاتے ہیں۔ | dopahr ko hameñ bhūk lagtī hai, is liye ham purāne shahr jāte haiñ. | At noon we get hungry, so we go to the old city.
+  وہاں کی مچھلی سب سے مزیدار ہے! | vahāñ kī machhlī sab se mazedār hai! | The fish there is the tastiest!
+  شام کو ہم بازار میں شال خریدتے ہیں۔ | shām ko ham bāzār meñ shāl ḵharīdte haiñ. | In the evening we buy shawls in the market.
+  رات کو ہم تھک کر سوتے ہیں، لیکن بہت خوش ہیں۔ | rāt ko ham thak kar sote haiñ, lekin bahut ḵhush haiñ. | At night we fall asleep tired, but we are very happy.
+order: Put the day in order.
+  They stand in front of the fort.
+  The sister takes pictures.
+  They eat fish in the old city.
+  They buy shawls.
+  They go to sleep.
+gap: Choose the word that fits.
+  قلعہ [کتنا] پرانا ہے؟ | کتنی | کون = How old is the fort?
+  ہم دو بجے [سے] چار بجے تک یہاں ہیں۔ | کو | پر = We are here from two to four.
+  گائیڈ اردو [بول] سکتا ہے۔ | بولنا | بولتا = The guide can speak Urdu.
+build: Say it yourself.
+  ہمیں قلعہ دیکھنا ہے۔ | hameñ qilā dekhnā hai. | We have to see the fort.
+  یہ شہر مجھے بہت پسند ہے۔ | ye shahr mujhe bahut pasand hai. | I like this city very much.
+  کیا آپ ہماری تصویر لے سکتے ہیں؟ | kyā āp hamārī tasvīr le sakte haiñ? | Can you take our picture?
+spot: Which lines have a mistake?
+  {مجھے آم پسند ہیں۔}
+  * {میں بھائی ہے۔} :: “I have a brother” is {میرا ایک بھائی ہے}.
+  {ہمیں بازار جانا ہے۔}
+  * {وہ عورت کام کرتا ہے۔} :: A woman needs {کرتی}.
+  * {کتاب پر میز ہے۔} :: The small word follows its noun: {کتاب میز پر ہے}.
+? What did they do before they ate? | They saw the fort | They bought shawls | They went to sleep | They took a rickshaw | The fort was in the morning.
