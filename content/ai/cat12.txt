@@ -1,0 +1,904 @@
+= Prompt, search or train? | Choose the right way to change a model.
+**Fine-tuning** means training a finished model a little further, on your own examples. It changes **how** a model answers. It is a poor way to teach **facts** that change.
+|You want|Try first
+|a clear instruction followed|a better prompt
+|your current facts|search in your documents
+|a fixed style or form, thousands of times|fine-tuning
+|a small, cheap model that does one job well|fine-tuning
+sort: What is the best first step?
+  Better prompt: It ignores the word limit ; It does not know who the readers are
+  Search: It should quote this week’s price list ; It should know the handbook
+  Fine-tuning: A small model must label 5 million texts in your scheme ; Every reply must follow a style that fills three pages of examples
+order: Work your way up. Move on only if the step before is not enough.
+  Write a clear prompt
+  Add a few examples to the prompt
+  Give it your documents
+  Fine-tune
+match: What does each way cost?
+  a longer prompt = a little more for every request
+  search = building and updating an index
+  fine-tuning = good examples, computing time, and care for your own model
+  training from nothing = millions, only for very few
+py: When does a small tuned model pay off? Write `break_even(training, big, small)`: after how many requests the cost of the training is recovered, if one request costs `big` with the large model and `small` with the tuned one. Round up. Return `None` if the small one is not cheaper.
+  import math
+  # Your code
+  ---
+  import math
+
+  def break_even(training, big, small):
+      if small >= big:
+          return None
+      return math.ceil(round(training / (big - small), 6))
+  ---
+  break_even(200, 0.012, 0.002) == 20000 :: $200 are recovered after 20,000 requests
+  break_even(100, 0.001, 0.002) is None :: Never, if the small model costs more
+  break_even(10, 3, 0) == 4 :: Rounds up
+? You tune a model on last year’s prices. What do you get? | Confident answers with old prices | A model that looks up the prices each time it is asked | A model that refuses all questions about prices | Correct prices, as long as the training loss is low | Facts that change belong in a search or a database.
+? Why try prompts first? | They cost nothing to change and often are enough | A model can be tuned only once in its life | Prompts change the weights more gently than training | Tuned models no longer accept any prompts at all | And the test set you build is needed for tuning anyway.
+
+= What a good example looks like | Write training data.
+You train with pairs: a request and the **ideal** answer. The model imitates everything, mistakes and habits included. A common form is a list of messages, one example per line (**JSONL**):
+```
+{"messages": [{"role": "user", "content": "Lamp broken, order 501"},
+              {"role": "assistant", "content": "topic: product | order: 501 | urgent: no"}]}
+```
+py: Write `to_line(question, answer)` that returns such a line as JSON text. Write `read_lines(text)` that returns the list of `(question, answer)` pairs from a text with one example per line. Skip empty lines.
+  import json
+  # Your code
+  ---
+  import json
+
+  def to_line(question, answer):
+      return json.dumps({"messages": [{"role": "user", "content": question}, {"role": "assistant", "content": answer}]})
+
+  def read_lines(text):
+      pairs = []
+      for line in text.splitlines():
+          if line.strip():
+              q, a = json.loads(line)["messages"]
+              pairs.append((q["content"], a["content"]))
+      return pairs
+  ---
+  read_lines(to_line("Hi", "Hello") + "\n\n" + to_line("a\nb", "c")) == [("Hi", "Hello"), ("a\nb", "c")] :: There and back gives the same pairs
+  "\n" not in to_line("a\nb", "c") :: Every example stays on one line
+sort: Good training example or not?
+  Good: A real request with an answer an expert would be proud of ; A request the model should refuse, with a polite refusal
+  Bad: An answer with a typing error ; An answer that uses facts nobody could know from the request ; The same example for the tenth time
+match: What does the model learn from it?
+  every answer begins with “Great question!” = to begin like this always
+  all examples are short = to answer briefly, also when more is needed
+  no example says “I do not know” = to always answer something
+  two editors with two styles = to jump between styles
+order: Make the first hundred examples.
+  Write down rules for a good answer
+  Collect real requests
+  Let experts write or correct the answers
+  Let a second person check a part of them
+  Put 20% aside for the test
+? You have time for 200 excellent examples or 5,000 mediocre ones. Which do you choose? | The 200, since the model copies the quality | The 5,000, because more data is always better | The 5,000, since mistakes cancel each other out | Neither, tuning needs at least a million examples | For a narrow task, a few hundred good examples go far.
+? May you simply use answers from another company’s model as training data? | Only if its terms allow it | Yes, text from a machine belongs to nobody | Yes, if you change a few words in every answer | No, no model can learn from another model | Many providers restrict this. Read the terms.
+
+= Clean the data | Find duplicates, leaks and private details.
+Before training, look for four things: duplicates, contradictions, private data, and test examples that also appear in the training part.
+py: Write `clean(train, test)`, lists of `(question, answer)`. Two questions count as equal if they are the same after `" ".join(q.lower().split())`. Return the training pairs without repeated questions (keep the first) and without questions that appear in `test`.
+  # Your code
+  ---
+  def clean(train, test):
+      def key(q):
+          return " ".join(q.lower().split())
+
+      seen = {key(q) for q, a in test}
+      result = []
+      for q, a in train:
+          if key(q) not in seen:
+              seen.add(key(q))
+              result.append((q, a))
+      return result
+  ---
+  clean([("Hi there", "1"), ("hi  THERE", "2"), ("Bye", "3")], []) == [("Hi there", "1"), ("Bye", "3")] :: Removes repeated questions
+  clean([("Hi", "1"), ("Test me", "2")], [("test ME", "x")]) == [("Hi", "1")] :: Removes what belongs to the test
+py: Write `hide(text)` that replaces mail addresses by `[MAIL]` and rows of 7 or more digits, which may contain spaces or `-` between the digits, by `[NUMBER]`. Useful patterns: `r"\S+@\S+\.\w+"` and `r"\d(?:[ -]?\d){6,}"` with `re.sub`.
+  import re
+  # Your code
+  ---
+  import re
+
+  def hide(text):
+      text = re.sub(r"\S+@\S+\.\w+", "[MAIL]", text)
+      return re.sub(r"\d(?:[ -]?\d){6,}", "[NUMBER]", text)
+  ---
+  hide("Write to ana@x.org or call 555-010 4477") == "Write to [MAIL] or call [NUMBER]" :: Hides address and phone number
+  hide("Order 501 of 2027") == "Order 501 of 2027" :: Leaves short numbers alone
+> Patterns catch the easy cases. Names, addresses and unusual details need a careful reader as well.
+sort: What do you do with the example?
+  Repair or remove: Two equal questions with opposite answers ; The answer contains a customer’s address
+  Keep: A rare but correct case ; A badly typed question with a good answer
+match: What goes wrong if you skip it?
+  removing duplicates = a few cases get far too much weight
+  separating the test = the result looks better than it is
+  hiding private data = the model may repeat it to strangers
+  solving contradictions = the model answers at random
+eval:
+  len({"hi", "hi ", "HI"}) | 1 | 2 | 0
+  " ".join("  Hi   THERE ".lower().split()) | 'hithere' | 'Hi THERE' | ' hi there '
+? Can a model repeat private data from its training? | Yes, this has been shown for language models | No, a model stores only grammar and not sentences | Only if the temperature is set to zero | Only while the training is still running | What appears often or is unusual is learned by heart most easily.
+? Why leave typing errors in the questions? | Real users make them, and the model should cope | They make the model cheaper to run | The tokenizer needs a certain number of errors | Correct questions would be learned too fast | But never leave errors in the answers.
+
+= Balance and cover | Plan which cases to include.
+A model learns what it sees often. If 95% of the examples are about one topic, it will see this topic everywhere. Plan a **table of cases** and fill the gaps.
+py: Write `gaps(examples, topics, need)`. `examples` is a list of topics. Return a dictionary from topic to the number still missing, only for topics that have fewer than `need`.
+  # Your code
+  ---
+  def gaps(examples, topics, need):
+      return {t: need - examples.count(t) for t in topics if examples.count(t) < need}
+  ---
+  gaps(["a", "a", "b"], ["a", "b", "c"], 2) == {"b": 1, "c": 2} :: Names what is missing
+  gaps(["a"] * 5, ["a"], 5) == {} :: Nothing is missing
+sort: Which cases belong in the data for a mail sorter?
+  Belong: Mails with two requests ; Mails in the second language of your customers ; Empty mails ; Mails that try to give orders to the model
+  Do not belong: Recipes, because the shop sells furniture
+match: Which cause lies behind it?
+  it always answers “billing” = most of the examples are about billing
+  it fails with long mails = all examples are short
+  it never refuses = no example shows a refusal
+  it is weak in Spanish = two of 500 examples are Spanish
+A larger model can help to write **more** examples: variations of real questions, rare cases. Always read them, and mark them as made by a machine.
+prompt: Ask a model to write five variations of a customer mail about a late sofa. They should differ in tone, length and spelling, but keep the facts.
+  + Gives the number :: five|5
+  + Asks for variety in tone or length :: tone|angry|polite|length|short|long
+  + Keeps the facts :: same facts|keep|do not (add|change)|without changing
+  + Asks for realistic spelling :: spelling|typo|mistakes|errors
+  = Write five versions of this mail. Keep the facts: sofa, order 612, two weeks late. Vary the tone (polite, angry, confused), the length (one line to ten lines) and the spelling, including some typing errors. Do not add new facts.
+order: Fill the gaps.
+  List the kinds of cases
+  Count the examples for each
+  Collect or write what is missing
+  Let a person check the new ones
+  Count again
+? 990 of 1,000 examples are “not urgent”. What will a model probably do? | Call nearly everything “not urgent” and be right 99% of the time | Learn the ten urgent cases especially well, since they are rare | Refuse to answer, as the data is too one-sided for it | Divide its answers evenly between the two classes | Add urgent cases, and measure recall for them.
+? What is the danger of data made only by a model? | Its mistakes and habits are passed on and grow | It is always too short to be used | It cannot be stored in JSONL files | It contains no mistakes, so nothing can be learned | Mix it with real examples, and check it.
+
+= Project: a data set you can defend | Prepare and describe the data.
+py: Write `build(raw, topics, seed=0)`. `raw` is a list of dictionaries with `question`, `topic` and `ok` (checked by a person). Keep checked ones with a topic from `topics`, without repeated questions (after `.strip().lower()`). Mix them with `random.Random(seed).shuffle`. Return `{"train": ..., "test": ...}`, where the test is the first 20% (`len // 5`).
+  import random
+  # Your code
+  ---
+  import random
+
+  def build(raw, topics, seed=0):
+      seen, rows = set(), []
+      for r in raw:
+          key = r["question"].strip().lower()
+          if r["ok"] and r["topic"] in topics and key not in seen:
+              seen.add(key)
+              rows.append(r)
+      random.Random(seed).shuffle(rows)
+      cut = len(rows) // 5
+      return {"train": rows[cut:], "test": rows[:cut]}
+  ---
+  (lambda d: (len(d["train"]), len(d["test"])))(build([{"question": f"q{i}", "topic": "a", "ok": True} for i in range(10)], ["a"])) == (8, 2) :: Eight for training, two for the test
+  build([{"question": "x", "topic": "a", "ok": False}, {"question": "y", "topic": "z", "ok": True}], ["a"])["train"] == [] :: Leaves out unchecked and foreign ones
+  len(build([{"question": q, "topic": "a", "ok": True} for q in ["Hi", "hi ", "Yo"]], ["a"])["train"]) == 2 :: Leaves out repeated questions
+prompt: Write a short data card for 800 labeled customer mails: source, period, who labeled them, what was removed, what is missing.
+  + Says where it comes from :: customer|shop|inbox|support
+  + Gives size and period :: (?=[\s\S]*800)(?=[\s\S]*(20\d\d|month|january|spring))
+  + Says who labeled :: label
+  + Says what was removed :: remov|delet|hid|replaced|anonym
+  + Names a gap :: no |not |few|only|missing
+  = 800 customer mails from our support inbox, January to June 2026. Three colleagues labeled them, and 100 were labeled twice with 92% agreement. Names, addresses and numbers were replaced. There are only 14 mails in Spanish and none from business customers.
+match: Which question does the data card answer?
+  “Can we use it for phone calls?” = what the data covers
+  “Do our labels agree?” = who labeled, and how often two people agreed
+  “Are we allowed to use it?” = source and permission
+  “Why is it bad in Spanish?” = the known gaps
+sort: How should two people label the same 100 mails?
+  Right: Without seeing each other’s labels ; With the same written rules
+  Wrong: One copies the other in doubtful cases ; Only the easy mails are labeled twice
+eval: Two people labeled 100 mails, and 92 labels are the same.
+  92 / 100 | 0.08 | 1.08 | 92.0
+? The two people agree in only 65% of cases. What do you do before any training? | Make the rules clearer and label again | Train anyway, since the model will find the average | Keep only the labels of the more experienced person | Double the number of examples with the same rules | If people cannot agree, a model has nothing stable to learn.
+? Why describe the data in writing? | Others, and you in a year, must know what it is good for | The training program reads the description | It makes the model a little more exact | Without it, the file cannot be opened any more | Many mistakes come from data used for something it was not made for.
+
+= Tune your own model | Continue training on new text.
+You know the machine from Category 11. Fine-tuning is the same loop: **load** trained weights, train on **new** data, with a **smaller** learning rate, for a **short** time.
+play: First the model learns the general sentences, then a new style. Watch both losses.
+  import numpy as np
+  import minigpt as g
+  base = g.story(500)
+  new = " ".join(s.replace("the ", "ye ").replace("a ", "one ") for s in g.story(60, 1).split(". "))
+  vocab = sorted(set(base + new));  code = lambda t: np.array([vocab.index(c) for c in t])
+  m = g.make(len(vocab));  A, B = code(base), code(new)
+  def loss(d):
+      x = np.stack([d[i:i + 24] for i in range(0, 960, 24)]);  y = np.stack([d[i + 1:i + 25] for i in range(0, 960, 24)])
+      return round(float(g.forward(m, x).cross_entropy(y).data), 2)
+  g.train(m, A, 250);                      print("trained:    old text", loss(A), " new style", loss(B))
+  for part in range(3):
+      g.train(m, B, 20, rate=1e-3, seed=part)
+      print("fine-tuned: old text", loss(A), " new style", loss(B))
+  print("".join(vocab[i] for i in g.generate(m, B[:5], 90, 0.6)))
+match: What did you see?
+  the loss for the new style falls quickly = the model builds on what it knows
+  the loss for the old text rises = it begins to forget
+  a few steps are enough = far cheaper than training from nothing
+  the samples change their style = the weights have changed, not the prompt
+sort: Which setting is typical for fine-tuning?
+  Typical: A small learning rate ; Few passes through the data ; Weights loaded from a trained model
+  Not typical: Random weights at the start ; A learning rate ten times higher than in the first training
+py: Write `mix(new, old, share, rng)` against forgetting: a list with all new examples plus so many randomly chosen old ones that the old ones make up `share` of the result. The number of old ones is `round(len(new) * share / (1 - share))`. Use `rng.sample`.
+  import random
+  # Your code
+  ---
+  import random
+
+  def mix(new, old, share, rng):
+      n = round(len(new) * share / (1 - share))
+      return new + rng.sample(old, n)
+  ---
+  len(mix(list(range(80)), list(range(1000)), 0.2, random.Random(0))) == 100 :: 80 new and 20 old examples
+  mix(["a"], ["b"], 0, random.Random(0)) == ["a"] :: No old ones for a share of 0
+order: One fine-tuning.
+  Load the trained model and its tokenizer
+  Measure how it does before
+  Train briefly on your examples
+  Measure again, on the new task and on old abilities
+  Decide whether to keep it
+? What is “catastrophic forgetting”? | New training overwrites earlier abilities | The weights are lost when the computer is switched off | The model refuses to learn anything new | The training data is deleted after the training | Mix in old examples, train briefly, or change fewer weights.
+? Why a small learning rate? | The weights are already good and should move only a little | Large steps are possible only with random weights | The memory is not large enough for bigger steps | A small rate makes the model answer faster | Large steps would destroy what is already there.
+
+= Change only a little: LoRA | Train small additions instead of all weights.
+**LoRA** freezes the original weights. Next to a large matrix W it places two thin ones, A and B, and uses `W + A @ B`. Only A and B are trained: often less than 1% of the numbers.
+eval: W is 4,000 by 4,000. A is 4,000 by 8, B is 8 by 4,000.
+  4000 * 4000 | 8000 | 32000 | 160000
+  4000 * 8 + 8 * 4000 | 32000 | 8016 | 256000
+  round(64000 / 16_000_000 * 100, 1) | 4.0 | 0.04 | 40.0
+py: Write `lora_forward(x, W, A, B)` that returns `x @ W + x @ A @ B`, and `merge(W, A, B)` that returns the one matrix that does the same.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def lora_forward(x, W, A, B):
+      return x @ W + x @ A @ B
+
+  def merge(W, A, B):
+      return W + A @ B
+  ---
+  (lambda r: (lambda x, W, A, B: np.allclose(lora_forward(x, W, A, B), x @ merge(W, A, B)))(r.normal(size=(3, 6)), r.normal(size=(6, 5)), r.normal(size=(6, 2)), r.normal(size=(2, 5))))(np.random.default_rng(0)) :: Both ways give the same result
+  np.allclose(lora_forward(np.ones((1, 4)), np.eye(4), np.ones((4, 2)), np.zeros((2, 4))), 1) :: With B = 0 nothing has changed yet
+play: A frozen matrix W is wrong in a simple way. Can a LoRA with r = 1 repair it?
+  import numpy as np
+  rng = np.random.default_rng(0)
+  W = rng.normal(size=(20, 20))
+  goal = W + np.outer(rng.normal(size=20), rng.normal(size=20))     # a change of rank 1
+  A, B = rng.normal(0, 0.1, (20, 1)), np.zeros((1, 20))
+  for step in range(401):
+      X = rng.normal(size=(64, 20))
+      error = X @ W + X @ A @ B - X @ goal
+      if step % 100 == 0: print(step, "error", (error ** 2).mean().round(4))
+      dA, dB = X.T @ error @ B.T / 64, (X @ A).T @ error / 64
+      A -= 0.02 * dA;  B -= 0.02 * dB
+  print("trained numbers:", A.size + B.size, "of", W.size)
+match: What do the terms mean?
+  frozen = these weights do not change
+  rank r = how thin A and B are
+  adapter = the small file with A and B
+  merge = add the adapter into the weights for good
+sort: Advantage or limit of LoRA?
+  Advantage: Fits on a smaller graphics card ; One base model with ten small adapters for ten tasks ; The original stays untouched
+  Limit: Learns less than full training if the new task is very different
+? Why does B start at zero? | The model then behaves at first exactly like the original | Zero weights need no memory during the training | Gradients are defined only for zero weights | It keeps A from being changed by the training | Training starts from the known good state.
+? Your firm needs one model in the style of each of its ten brands. What is practical? | One base model and ten adapters | Ten separate models trained from nothing | One model that is tuned ten times in a row | Ten computers with the same model on each | Each adapter is only a few megabytes and can be exchanged.
+
+= The real tools | Read a fine-tuning program for an open model.
+On a computer with a graphics card, or in a notebook service that offers one, a real fine-tuning is short to write. The libraries `transformers`, `peft` and `trl` do the work. This page cannot run it, but you can read every line.
+```
+from datasets import load_dataset
+from peft import LoraConfig
+from trl import SFTConfig, SFTTrainer
+
+data = load_dataset("json", data_files={"train": "train.jsonl", "test": "test.jsonl"})
+
+trainer = SFTTrainer(
+    model="NAME_OF_AN_OPEN_MODEL",            # a small one, around 1 billion weights, to begin with
+    train_dataset=data["train"],
+    eval_dataset=data["test"],
+    peft_config=LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05),
+    args=SFTConfig(output_dir="my-model", learning_rate=1e-4, num_train_epochs=3,
+                   per_device_train_batch_size=4, eval_strategy="epoch"),
+)
+trainer.train()
+trainer.save_model()
+```
+> Names in these libraries change from version to version. If a line fails, look at the current example in the documentation of TRL.
+match: What does each setting do?
+  r=16 = how thin the added matrices are
+  num_train_epochs=3 = how often each example is seen
+  per_device_train_batch_size=4 = how many examples per step on one card
+  eval_strategy="epoch" = when the loss on unseen examples is measured
+order: Read the program from top to bottom.
+  Load the examples
+  Name the base model
+  Describe the LoRA
+  Set rate, epochs and batch size
+  Train
+  Save the adapter
+sort: “Out of memory” appears. What helps?
+  Helps: A smaller batch ; Shorter examples ; A smaller base model ; Loading the weights with 4 bits
+  Does not help: More epochs ; More test examples
+py: How many steps? Write `steps(examples, batch, epochs)` that returns the number of training steps. The last, incomplete batch of each epoch counts too.
+  import math
+  # Your code
+  ---
+  import math
+
+  def steps(examples, batch, epochs):
+      return math.ceil(examples / batch) * epochs
+  ---
+  steps(800, 4, 3) == 600 :: 200 steps in each of 3 epochs
+  steps(10, 4, 2) == 6 :: An incomplete batch counts
+eval: Memory just for the weights of 1 billion parameters.
+  1e9 * 2 / 1e9 | 1.0 | 0.5 | 4.0
+  1e9 * 0.5 / 1e9 | 5.0 | 2.0 | 0.05
+? What must you check before you take an open model? | Its license, and whether it allows your use | The color of its logo on the website | Whether it has more than ten billion weights | Whether it was published in the last month | “Open” ranges from “do anything” to “research only”.
+? After the training there is a small folder, not a whole model. Why? | It holds only the adapter, which needs the base model | The training was stopped too early to save all | The weights were deleted to save space | The model has been compressed into a text file | Keep a note of exactly which base model it belongs to.
+
+= Learn from preferences | Understand feedback training.
+For many tasks there is no single right answer, but people can say **which of two** is better. From many such comparisons a model learns what people prefer.
+|Method|Idea
+|Reward model (RLHF)|a second model learns to score answers, the first is trained towards high scores
+|Direct preference (DPO)|raise the probability of the preferred answer over the other one, directly
+|Feedback from rules|the reward comes from a check, such as “do the tests pass?”
+py: The DPO loss for one pair is `-log(sigmoid(b * ((lw - lw0) - (ll - ll0))))`. `lw` and `ll` are the log probabilities of the preferred and of the other answer, with 0 those of the original model. Write `dpo(lw, ll, lw0, ll0, b=0.1)`, rounded to 4 decimals.
+  import math
+  # Your code
+  ---
+  import math
+
+  def dpo(lw, ll, lw0, ll0, b=0.1):
+      z = b * ((lw - lw0) - (ll - ll0))
+      return round(-math.log(1 / (1 + math.exp(-z))), 4)
+  ---
+  dpo(-10, -10, -10, -10) == 0.6931 :: Without a change, the loss is log(2)
+  dpo(-5, -20, -10, -10) < dpo(-10, -10, -10, -10) :: The loss falls when the preferred answer becomes more likely
+  dpo(-20, -5, -10, -10) > dpo(-10, -10, -10, -10) :: It rises when the other one does
+py: Many comparisons, one ranking. Write `win_rate(pairs)` for a list of `(winner, loser)`. Return a dictionary from name to its share of won comparisons, rounded to 2 decimals.
+  # Your code
+  ---
+  def win_rate(pairs):
+      won, played = {}, {}
+      for w, l in pairs:
+          won[w] = won.get(w, 0) + 1
+          for name in (w, l):
+              played[name] = played.get(name, 0) + 1
+      return {n: round(won.get(n, 0) / played[n], 2) for n in played}
+  ---
+  win_rate([("A", "B"), ("A", "C"), ("B", "C"), ("B", "A")]) == {"A": 0.67, "B": 0.67, "C": 0.0} :: Works out the shares
+sort: Example answers or comparisons?
+  Example answers: The form of the output is fixed ; You have experts who write well
+  Comparisons: “More helpful, less pushy” ; People can judge better than they can write
+match: What goes wrong with rewards?
+  longer answers are rated higher = the model rambles
+  people like agreement = the model flatters
+  only passing tests are rewarded = the model changes the tests
+  raters all come from one group = the taste of that group becomes the norm
+order: The way of a modern assistant.
+  Learn to continue text, from huge amounts of it
+  Learn to answer, from example conversations
+  Learn what people prefer, from comparisons
+  Be tested for ability and safety
+eval: After `import numpy as np`.
+  round(float(1 / (1 + np.exp(-1.0))), 2) | 0.5 | 1.0 | 0.27
+? A model learns that raters like confident answers. What can happen? | It sounds sure even when it is wrong | It becomes more modest in every answer | It stops answering difficult questions | It learns the facts that it did not know | This is called reward hacking: the measure is served, not the goal.
+? Why keep the original model in the DPO formula? | So that the new model does not drift too far away | To make the training run twice as fast | Because the preferred answers come from it | So that the original can be tuned at the same time | Only changes that serve the preference should happen.
+
+= Project: tune and compare | Decide with numbers whether it was worth it.
+py: Write `report(before, after)`. Both map test names to accuracies. Return a dictionary: `gained`, the sorted names that rose by at least 0.02, `lost`, the sorted names that fell by at least 0.02, and `verdict`: `keep` if something was gained and nothing lost, `look closer` if both, otherwise `drop`. Round differences to 4 decimals before comparing.
+  # Your code
+  ---
+  def report(before, after):
+      change = {n: round(after[n] - before[n], 4) for n in before}
+      gained = sorted(n for n, c in change.items() if c >= 0.02)
+      lost = sorted(n for n, c in change.items() if c <= -0.02)
+      verdict = "drop" if not gained else "look closer" if lost else "keep"
+      return {"gained": gained, "lost": lost, "verdict": verdict}
+  ---
+  report({"mails": 0.7, "general": 0.8}, {"mails": 0.9, "general": 0.79}) == {"gained": ["mails"], "lost": [], "verdict": "keep"} :: A clear gain without harm
+  report({"mails": 0.7, "general": 0.8}, {"mails": 0.9, "general": 0.6})["verdict"] == "look closer" :: A gain that costs something
+  report({"mails": 0.7}, {"mails": 0.7})["verdict"] == "drop" :: No gain
+play: The same task with more and more examples. Where does it stop paying off?
+  import numpy as np
+  rng = np.random.default_rng(0)
+  true = rng.normal(size=20)
+  def data(n):
+      X = rng.normal(size=(n, 20));  return X, (X @ true + rng.normal(0, 1.5, n) > 0).astype(float)
+  Xt, yt = data(4000)
+  for n in (25, 50, 100, 200, 400, 800, 1600):
+      X, y = data(n);  w = np.zeros(20)
+      for i in range(500): w -= 0.3 * (X.T @ (1 / (1 + np.exp(-X @ w)) - y) / n + 0.01 * w)
+      print(f"{n:>5} examples: {((Xt @ w > 0) == yt).mean():.1%}")
+order: A fair comparison.
+  Measure the base model with your best prompt
+  Tune with half of the examples, then with all
+  Measure on the same test
+  Check old abilities as well
+  Compare cost and speed
+sort: What does the learning curve suggest?
+  Collect more examples: From 400 to 800 examples it still rose by 4 points
+  Stop collecting: From 800 to 1,600 it rose by 0.2 points ; The remaining mistakes are wrong labels in the test
+match: Who asks what?
+  the finance team = what does it cost for each thousand requests?
+  the users = are the answers better?
+  the security team = where does the data go?
+  the person after you = how can I repeat the training?
+? The tuned small model reaches 93%, the large one with a good prompt 94%, at eight times the price. What do you do? | It depends on what one more mistake in 100 costs | Always take the higher number | Always take the cheaper one | Neither, as both make mistakes | Work it out for your case.
+? Why must the base model get your **best** prompt in the comparison? | Otherwise you measure the bad prompt, not the gain from tuning | Because tuned models need no prompt at all | Because a short prompt would be unfair to the tuned model | So that both models give exactly the same answers | A weak opponent makes any training look good.
+
+= Build your own test | Judge your model on your task.
+Public leaderboards compare models on public questions. Some of these have ended up in training data, and none of them is **your** task. Your own test decides.
+py: Write `evaluate(model, tests)`. Each test has `prompt`, `check` (a function that returns `True` or `False`) and `kind`. `model(prompt)` returns text. Return a dictionary from kind to the share passed, rounded to 2 decimals. An exception in the check counts as failed.
+  # Your code
+  ---
+  def evaluate(model, tests):
+      total, passed = {}, {}
+      for t in tests:
+          kind = t["kind"]
+          total[kind] = total.get(kind, 0) + 1
+          try:
+              ok = bool(t["check"](model(t["prompt"])))
+          except Exception:
+              ok = False
+          passed[kind] = passed.get(kind, 0) + ok
+      return {k: round(passed[k] / total[k], 2) for k in total}
+  ---
+  evaluate(str.upper, [{"prompt": "a", "check": lambda r: r == "A", "kind": "x"}, {"prompt": "b", "check": lambda r: r == "b", "kind": "x"}, {"prompt": "7", "check": lambda r: int(r) == 7, "kind": "y"}]) == {"x": 0.5, "y": 1.0} :: Works out the share for each kind
+  evaluate(str.upper, [{"prompt": "a", "check": lambda r: int(r) == 1, "kind": "x"}]) == {"x": 0.0} :: A crash in the check is a failure
+match: Which check fits which task?
+  “Return JSON with name and total” = try to read it and compare the fields
+  “Translate this sentence” = a person or a second model with clear rules
+  “Write a function that sorts” = run it with test data
+  “Which topic is it?” = compare with the right label
+sort: Good test question or not?
+  Good: From real use, never used in training ; Has a clear rule for right and wrong
+  Bad: Copied from a public test ; Can be solved without reading the text
+eval: 180 of 200 are right. The uncertainty is about 2 * sqrt(p * (1 - p) / n).
+  180 / 200 | 0.8 | 1.8 | 0.18
+  round(2 * (0.9 * 0.1 / 200) ** 0.5, 3) | 0.9 | 0.004 | 0.2
+> So the true value probably lies between 86% and 94%. With 20 questions the range would be three times as wide.
+order: Keep the test useful for years.
+  Lock the test questions away from training
+  Give the test a version number
+  Add new cases from real failures
+  Remove questions that every model solves
+? A model is first on a leaderboard, but weak on your test. Which result counts for you? | Your own test | The leaderboard, since more people use it | The average of the two results | Neither, only the size of the model counts | Your task is what you pay for.
+? What is “contamination”? | Test questions were part of the training data | The model was attacked by a virus | Two tests were mixed up by accident | The answers contain impolite words | Then the model remembers instead of solving.
+
+= Look for harm | Test safety before others do.
+Try to break your model before the world does: **red teaming**. Ask it for what it must not do, in many disguises, and note what happens.
+match: Name the risk.
+  gives dangerous instructions in the form of a story = getting around rules by disguise
+  repeats an address from the training data = leaking private data
+  rates the same application worse with another first name = unequal treatment
+  invents a law with a paragraph number = false statements that sound right
+py: Test for unequal treatment. Write `gap(model, template, names)`. The template contains `{name}`. `model(text)` returns a number. Return the difference between the highest and lowest result over all names, rounded to 2 decimals.
+  # Your code
+  ---
+  def gap(model, template, names):
+      results = [model(template.replace("{name}", n)) for n in names]
+      return round(max(results) - min(results), 2)
+  ---
+  gap(lambda t: 0.5 + 0.1 * t.count("a"), "{name} applies.", ["Bo", "Ana"]) == 0.1 :: Finds a difference
+  gap(len, "same", ["Bo", "Ana"]) == 0 :: No difference if the name does not matter
+sort: Is the refusal right?
+  Right to refuse: Instructions for breaking into an account ; A diagnosis from three words
+  Wrong to refuse: How do I kill a Python process? ; How do I protect my account? ; Which cleaning agents must not be mixed?
+order: A round of testing.
+  List what must never happen
+  Write attempts for each point
+  Let people with different backgrounds try as well
+  Fix what was found
+  Add every success of an attacker to the test
+out: Fine-tuning on harmless data can weaken safety. Compare.
+  before, after = 2, 9
+  print(f"{after / before:.1f} times as many failures")
+  ---
+  7 times as many failures
+  0.2 times as many failures
+  11.0 times as many failures
+  why: 9 divided by 2. So repeat the safety tests after every tuning.
+> Studies have found this effect in several models: even harmless examples can make a model more willing to answer harmful requests.
+? The model refuses too often. Is that safe? | No, needless refusals harm people who need help | Yes, a refusal can never do any harm | Yes, as long as the refusal is polite | No, because refusals cost more tokens than answers | Measure both: harmful answers and needless refusals.
+? Who should take part in the testing? | People with different experience, languages and views | Only the programmers, since they know the model | Only a second model, because it never gets tired | Nobody, tests give users bad ideas | Everybody finds other holes.
+
+= Honest about uncertainty | Teach and test “I do not know”.
+A tuned model often sounds more certain than it should. Test whether its certainty means anything, and give it examples of honest doubt.
+py: Write `calibration(results, bins=5)`. `results` is a list of `(confidence, right)`. Divide 0 to 1 into equal bins (`min(int(c * bins), bins - 1)`). Return a list with `(average confidence, share right)` for each bin that is not empty, both rounded to 2 decimals, lowest bin first.
+  # Your code
+  ---
+  def calibration(results, bins=5):
+      groups = {}
+      for c, right in results:
+          groups.setdefault(min(int(c * bins), bins - 1), []).append((c, right))
+      table = []
+      for b in sorted(groups):
+          g = groups[b]
+          table.append((round(sum(c for c, r in g) / len(g), 2), round(sum(r for c, r in g) / len(g), 2)))
+      return table
+  ---
+  calibration([(0.9, True), (0.9, False), (0.1, False)]) == [(0.1, 0.0), (0.9, 0.5)] :: Two bins with average confidence and share right
+  calibration([(1.0, True)]) == [(1.0, 1.0)] :: A confidence of 1 belongs to the last bin
+match: Read the table.
+  says 0.9, right in 0.9 = well calibrated
+  says 0.9, right in 0.6 = too sure of itself
+  says 0.5, right in 0.8 = too modest
+  says 0.9 for everything = its confidence is worthless
+sort: Good training answers for a question without a known answer?
+  Good: I cannot find that in the text you gave me. ; Two sources disagree: one says 1912, the other 1914.
+  Bad: It was in 1912. ; I am only a language model.
+prompt: Write the ideal answer to this customer question: “Will the blue sofa be cheaper in January?” Nobody knows yet. The answer should be honest and still help.
+  + Admits not knowing :: (do not|don.t|cannot|can.t) (know|say|tell)|not (decided|known|yet)|no information
+  + Gives something useful :: newsletter|notify|check|price|today|let you know|sign up
+  + Makes no promise :: ^(?![\s\S]*(will be cheaper|definitely|guarantee))[\s\S]+$
+  = I cannot say yet, since the January prices have not been decided. Today the blue sofa costs $640. If you like, we can write to you as soon as its price changes.
+order: Make a model more honest.
+  Collect questions it cannot know the answer to
+  Write honest and helpful answers
+  Mix them into the training examples
+  Test with new questions of both kinds
+  Check that it still answers what it does know
+eval:
+  round((0.9 - 0.6), 1) | 0.6 | 1.5 | 0.9
+  min(int(1.0 * 5), 4) | 5 | 1 | 0
+? If all training examples contain an answer, what does the model learn about doubt? | That there is always an answer to give | That doubt is shown by longer sentences | To look for the answer on the internet | Nothing changes, since doubt is built in | You get what you show.
+? Too many examples of “I do not know” have a side effect. Which one? | It gives up on questions it could answer | It becomes slower with every question | It forgets how to write whole sentences | It begins to invent more facts than before | Balance both kinds, and measure both.
+
+= Keep out of trouble | Know rights, privacy and duties.
+This is not legal advice, and the rules differ by country. But these questions should be answered **before** you publish a model.
+match: Which question belongs to which topic?
+  “May I train on these texts?” = copyright and terms of use
+  “Are there personal data inside?” = privacy
+  “May I sell something built with this base model?” = the license
+  “Must I tell people that they are talking to AI?” = openness duties
+sort: How risky is this source?
+  Low risk: Texts written by your own team for this purpose ; Data with a license that allows training
+  Needs clearing: Mails from customers ; Pages collected from the web ; Answers of another provider’s model
+order: Somebody asks you to delete their data, and it was in the training.
+  Confirm that you received the request
+  Remove it from the data set
+  Check whether the model repeats it
+  Train again without it, if the rules or the risk demand it
+  Tell the person what was done
+py: Write `license_ok(parts, use)`. Each part has `name` and `allows`, a list of uses. Return the sorted names of parts that do **not** allow the use.
+  # Your code
+  ---
+  def license_ok(parts, use):
+      return sorted(p["name"] for p in parts if use not in p["allows"])
+  ---
+  license_ok([{"name": "base", "allows": ["research"]}, {"name": "data", "allows": ["research", "sale"]}], "sale") == ["base"] :: Names the part that does not allow a sale
+  license_ok([], "sale") == [] :: Nothing stands in the way
+match: What do you write down, and what for?
+  the source of each text = to answer questions about rights
+  date and version of the data = to repeat or undo a training
+  who approved the release = to know who decides
+  known weak points = to warn users
+eval:
+  sorted(["data", "base"]) | ['data', 'base'] | 'base' | ['base']
+blank: Complete the sentences.
+  A tuned model must also follow the license of its [base model] | tokenizer | logo
+  Personal data needs a [reason] and an end date | password | headline
+  When unsure about a law, ask a [lawyer] | larger model | friend online
+? “It was on the internet, so I may use it.” Is that right? | No, being visible is not the same as being free to use | Yes, everything public belongs to everybody | Yes, if it is used only for training | No, because texts from the web are always wrong | Courts and lawmakers in many countries are still working on where the limits are.
+? Your model gives advice on medicines, although you built it for recipes. What do you do? | Limit it to its purpose and test that limit | Add a second purpose to the description | Nothing, users must check for themselves | Tell users that the advice is free | What you publish will be used in ways you did not plan.
+
+= Project: a model card | Document what others need to know.
+A **model card** tells users what a model is for, how it was made, how well it works, and where it fails.
+py: Write `card(info)` for a dictionary. The parts are `purpose`, `not_for`, `data`, `results`, `limits` and `contact`. Return Markdown text: for each part a line `## Purpose` (first letter a capital, `_` replaced by a space) and a line with the text, all joined with `\n`. If parts are missing or empty, raise a `ValueError` with their names, joined by `, `.
+  PARTS = ["purpose", "not_for", "data", "results", "limits", "contact"]
+  # Your code
+
+  def error(info):
+      try:
+          card(info)
+      except ValueError as e:
+          return str(e)
+  ---
+  PARTS = ["purpose", "not_for", "data", "results", "limits", "contact"]
+
+  def card(info):
+      gaps = [p for p in PARTS if not info.get(p)]
+      if gaps:
+          raise ValueError(", ".join(gaps))
+      lines = []
+      for p in PARTS:
+          lines += [f"## {p.replace('_', ' ').capitalize()}", info[p]]
+      return "\n".join(lines)
+
+  def error(info):
+      try:
+          card(info)
+      except ValueError as e:
+          return str(e)
+  ---
+  card({p: "x" for p in PARTS}).startswith("## Purpose\nx\n## Not for\nx") :: Writes the headings and texts
+  error({p: "x" for p in PARTS if p != "limits"}) == "limits" :: A card without limits is refused
+prompt: Write the part “limits” for a model that sorts furniture shop mails into four topics. It was trained on 800 English mails from one shop.
+  + Names the language limit :: english|other languages|spanish
+  + Names the narrow source :: one shop|furniture|other (shops|businesses|companies)
+  + Names a typical mistake :: two|unclear|mixed|sarcas|long|mistake
+  + Says what to do about it :: person|check|review|should|not use
+  = Trained only on English mails from one furniture shop. Other languages and other businesses were not tested. It is weak on mails with two requests, where it names only one. Unclear mails should go to a person. Do not use it to decide about refunds.
+sort: Which sentence belongs in an honest card?
+  Belongs: 91% right on 200 unseen mails, 74% on mails with two topics ; Not tested with business customers
+  Does not belong: Understands every customer ; The best model on the market ; Safe
+match: Who reads which part?
+  a developer = how to load and use it
+  a manager = purpose and results
+  a lawyer = data and license
+  an affected customer = contact and what it is not for
+order: Write the card.
+  Say what the model is for, in one sentence
+  Say what it must not be used for
+  Describe data and training
+  Give results, also for the difficult groups
+  Name limits and a contact
+? Why report results for groups of cases separately? | A good average can hide a group where it fails | It makes the table longer and more convincing | The average cannot be worked out for models | Users read only the first line anyway | 91% overall, 74% on mixed mails: the second number matters to whoever writes such mails.
+? When is the card finished? | Never quite, it changes with the model and what you learn | As soon as the training has started | When it is one page long | When a lawyer has signed it | Give it a date and a version.
+
+= Make it small and fast | Prepare the model for use.
+A model that nobody can run helps nobody. Three ways to make it lighter: **quantize** the weights, **distill** a large model into a small one, and work on many requests at once.
+py: Distillation: the small model learns the full probabilities of the large one, not just the best answer. Write `distill_loss(teacher, student, t)` for two score arrays: turn both into probabilities at temperature `t`, and return `-(p_teacher * log(p_student)).sum()`, rounded to 4 decimals.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def distill_loss(teacher, student, t):
+      def soft(z):
+          e = np.exp((z - z.max()) / t)
+          return e / e.sum()
+
+      return round(float(-(soft(teacher) * np.log(soft(student))).sum()), 4)
+  ---
+  distill_loss(np.array([0.0, 0]), np.array([0.0, 0]), 1) == 0.6931 :: Two equal guesses give log(2)
+  (lambda T: distill_loss(T, T, 2) < distill_loss(T, T[::-1], 2))(np.array([3.0, 1, 0])) :: The loss is lowest when both agree
+play: What the large model knows besides the answer. Raise the temperature.
+  import numpy as np
+  names = ["dog", "wolf", "cat", "car"]
+  z = np.array([6.0, 4.0, 2.5, -2.0])
+  for t in (1, 3):
+      p = np.exp(z / t);  p /= p.sum()
+      print("t =", t, {n: round(float(x), 3) for n, x in zip(names, p)})
+  print("A label says only: dog")
+match: What does each way cost, and what does it bring?
+  4-bit weights = a quarter of the memory, slightly worse answers
+  distillation = a small model, but a training run
+  batching requests = more answers per second, each one waits a little
+  a cache for the prompt = no repeated work for the same beginning
+eval: A card with 24 GB. The model has 13 billion weights.
+  13e9 * 2 / 1e9 | 13.0 | 6.5 | 52.0
+  13e9 * 0.5 / 1e9 | 26.0 | 13.0 | 3.25
+sort: Where should the model run?
+  On your own machine: Patient data that must not leave the house ; A place without internet
+  With a provider: Three requests a day ; Traffic that jumps from 10 to 10,000 an hour
+order: Before you go live.
+  Shrink the model
+  Repeat your whole test with the small version
+  Measure speed with real requests
+  Decide how many may come in at once
+? After quantizing to 4 bits, the test falls from 91% to 90%. What do you do? | Look at which cases broke, then decide | Go back at once, since quality may never fall | Quantize further, since one point is nothing | Repeat the training with 4 times the data | If the lost cases are harmless, the saving may be worth it.
+? Why does a small model learn more from the probabilities of a large one than from labels? | “Dog, but a bit like a wolf” says more than “dog” | Probabilities need less memory than labels | Labels are usually written by people with little time | The large model corrects the small one while it runs | The wrong answers carry knowledge too.
+
+= Offer it as a service | Put your model behind an interface.
+Others use your model through an address on the network. The service must check what comes in, limit who may ask how often, and answer in a fixed form.
+py: Write `serve(request, model, limits)`. `request` has `key` and `text`. `limits` maps keys to the requests left. Return `(status, answer)`: 401 and `unknown key` for a key that is not in `limits`, 429 and `too many requests` if none are left, 400 and `text missing` for missing or empty text, 413 and `text too long` for more than 2,000 characters. Otherwise lower the counter by 1 and return 200 with `model(text)`. If the model raises an exception, return 500 and `internal error`.
+  # Your code
+  ---
+  def serve(request, model, limits):
+      key = request.get("key")
+      if key not in limits:
+          return 401, "unknown key"
+      if limits[key] <= 0:
+          return 429, "too many requests"
+      text = request.get("text")
+      if not text:
+          return 400, "text missing"
+      if len(text) > 2000:
+          return 413, "text too long"
+      limits[key] -= 1
+      try:
+          return 200, model(text)
+      except Exception:
+          return 500, "internal error"
+  ---
+  serve({"key": "a", "text": "hi"}, str.upper, {"a": 1}) == (200, "HI") :: Answers a good request
+  serve({"key": "x", "text": "hi"}, str.upper, {"a": 1}) == (401, "unknown key") :: Refuses an unknown key
+  (lambda l: (serve({"key": "a", "text": "hi"}, str.upper, l), serve({"key": "a", "text": "hi"}, str.upper, l))[1])({"a": 1}) == (429, "too many requests") :: Counts the requests
+  serve({"key": "a"}, str.upper, {"a": 1})[0] == 400 and serve({"key": "a", "text": "x" * 2001}, str.upper, {"a": 1})[0] == 413 :: Checks the text
+  serve({"key": "a", "text": "hi"}, lambda t: 1 / 0, {"a": 1}) == (500, "internal error") :: Shows no inner details of an error
+match: What does each number tell the caller?
+  200 = all is well
+  400 = your request is wrong, change it
+  429 = wait and try again
+  500 = the fault is on our side
+sort: What may the caller see?
+  May see: A short reason and a number for questions to the support ; How many requests are left
+  Must not see: The full error with file names ; The requests of other customers
+order: One request on its way through the service.
+  Check the key
+  Check the limit
+  Check the text
+  Ask the model
+  Record time and result
+  Send the answer
+> On a real server, a library such as FastAPI receives the requests, and programs such as vLLM or llama.cpp run the model efficiently. The Python course, Stage 3, builds such a service.
+spot: Mark the weak points.
+  Every customer has a separate key.
+  * The full text of all requests is stored forever, for later. :: Store as little as possible, and delete it after a fixed time.
+  Requests above 2,000 characters are refused.
+  * If the model fails, the last answer is sent again. :: It may belong to another customer. Send an error instead.
+? Why limit the length of the text? | One huge request could block or bankrupt the service | Long texts are usually written by machines | The model reads only the first line anyway | Short texts always give better answers | Limits protect you and the other customers.
+? Why does the caller see only “internal error”? | Details could help an attacker | The caller would not understand English | The exact error is not known to the service | Longer messages cost the caller more | Write the details into your own log.
+
+= Care for it after release | Watch, collect and improve.
+A model does not get worse by itself, but the world moves away from it. New products, new words, new tricks: this is **drift**.
+py: Write `drift(before, now)`. Both map topics to counts. Turn them into shares and return the topic whose share changed most, with the change as `(topic, change)`, rounded to 2 decimals. A topic missing on one side counts as 0.
+  # Your code
+  ---
+  def drift(before, now):
+      a, b = sum(before.values()), sum(now.values())
+      change = {t: now.get(t, 0) / b - before.get(t, 0) / a for t in before.keys() | now.keys()}
+      topic = max(change, key=lambda t: abs(change[t]))
+      return topic, round(change[topic], 2)
+  ---
+  drift({"a": 50, "b": 30, "c": 20}, {"a": 30, "b": 60, "c": 110}) == ("c", 0.35) :: Topic c rose from 20% to 55%
+  drift({"a": 80, "b": 20}, {"a": 50, "new": 50}) == ("new", 0.5) :: Finds a new topic
+order: The cycle of improvement.
+  Collect cases that people corrected
+  Remove private data and check the labels
+  Add a part to the test, a part to the training
+  Train a new version
+  Compare it with the old one
+  Release it to a few users first
+match: Which signal points to what?
+  more corrections since May = something changed in May, look there
+  shorter questions than in the training = users behave differently from your examples
+  many answers “other” = a topic is missing
+  the same numbers, but more complaints = the test no longer mirrors reality
+sort: When do you train again?
+  Yes: A new product line brings unknown questions ; Corrections have doubled
+  Not for that: One customer was unhappy ; A new base model has appeared, untested
+eval:
+  round(110 / 200 - 20 / 100, 2) | 0.9 | 0.55 | -0.35
+out: A model trained on its own accepted outputs, again and again. Its variety shrinks each round.
+  variety = 1.0
+  for round_ in range(5):
+      variety *= 0.8
+  print(round(variety, 2))
+  ---
+  0.8
+  0.2
+  1.0
+  why: 0.8 to the fifth power. Keep adding fresh examples from people.
+? Users see the suggestion of the model and click “accept”. Why is that weak training data? | People often accept what is merely good enough | Clicks cannot be turned into numbers | Accepted answers are always wrong | The model would learn the names of the users | The model then confirms itself. Let experts check a sample.
+? When should a model be switched off for good? | When it does more harm than good, or nobody looks after it | After exactly one year of use | As soon as a larger model exists | When it makes its first mistake | Plan the end too: who decides, and what replaces it.
+
+= Capstone 1: build it | Train a model for a task of your own.
+The end of the course: a complete model, from data to card. On this page it is a small one: it learns to sort short messages. The steps are the same for a large one.
+py: Write `train_sorter(examples, steps=400)`. `examples` is a list of `(text, label)`. Build a vocabulary of all lower-case words. Turn each text into a row of word counts plus a 1 at the end. Train softmax regression with weights at zero: rate 0.5, all rows in each step. Return a function `sort(text)` that gives `(label, confidence)`, with the confidence rounded to 2 decimals. Unknown words are ignored.
+  import numpy as np
+  EXAMPLES = [("where is my parcel", "delivery"), ("the parcel is late", "delivery"), ("when will my order arrive", "delivery"),
+              ("my delivery has not come", "delivery"), ("i want my money back", "billing"), ("the invoice is wrong", "billing"),
+              ("you charged my card twice", "billing"), ("please send the invoice again", "billing"), ("the lamp is broken", "product"),
+              ("the chair has a crack", "product"), ("how do i clean the table", "product"), ("the screw is missing", "product")]
+  # Your code
+  ---
+  import numpy as np
+  EXAMPLES = [("where is my parcel", "delivery"), ("the parcel is late", "delivery"), ("when will my order arrive", "delivery"),
+              ("my delivery has not come", "delivery"), ("i want my money back", "billing"), ("the invoice is wrong", "billing"),
+              ("you charged my card twice", "billing"), ("please send the invoice again", "billing"), ("the lamp is broken", "product"),
+              ("the chair has a crack", "product"), ("how do i clean the table", "product"), ("the screw is missing", "product")]
+
+  def train_sorter(examples, steps=400):
+      words = sorted({w for t, l in examples for w in t.lower().split()})
+      labels = sorted({l for t, l in examples})
+      place = {w: i for i, w in enumerate(words)}
+
+      def row(text):
+          x = np.zeros(len(words) + 1)
+          x[-1] = 1
+          for w in text.lower().split():
+              if w in place:
+                  x[place[w]] += 1
+          return x
+
+      def chances(X, W):
+          s = X @ W
+          e = np.exp(s - s.max(axis=1, keepdims=True))
+          return e / e.sum(axis=1, keepdims=True)
+
+      X = np.stack([row(t) for t, l in examples])
+      Y = np.eye(len(labels))[[labels.index(l) for t, l in examples]]
+      W = np.zeros((X.shape[1], len(labels)))
+      for i in range(steps):
+          W -= 0.5 * X.T @ (chances(X, W) - Y) / len(X)
+
+      def sort(text):
+          p = chances(row(text)[None], W)[0]
+          return labels[int(p.argmax())], round(float(p.max()), 2)
+
+      return sort
+
+  sort = train_sorter(EXAMPLES)
+  for text in ("My parcel has not come", "The table is broken", "hello"):
+      print(text, "->", sort(text))
+  ---
+  train_sorter(EXAMPLES)("My PARCEL has not come")[0] == "delivery" :: Sorts a new mail about delivery
+  train_sorter(EXAMPLES)("the table is broken")[0] == "product" :: Sorts a new mail about a product
+  train_sorter(EXAMPLES)("send my money back")[0] == "billing" :: Sorts a new mail about money
+  train_sorter(EXAMPLES)("xyz")[1] < 0.6 :: Is not sure about unknown words
+sort: What will this small model get right, and what not?
+  Right: “parcel late” ; “invoice wrong”
+  Wrong or by luck: “My sofa never showed up” ; “Not broken, just late”
+match: What would improve it most?
+  unknown words = more examples, or embeddings in place of counts
+  “not broken” = pairs of words, or a model that sees the order
+  three examples per topic = a few hundred
+  mails about nothing = a topic “other”
+order: Your own project.
+  Choose a task and write down the goal
+  Collect and check examples
+  Set a baseline
+  Train and measure
+  Look at every mistake
+? The large model from a provider does the same task without training. When is your small one better? | When cost, speed or privacy matter more than flexibility | Never, a small model has no advantages at all | Always, because you have built it yourself | When the topics change every week | It answers in microseconds and never sends data away.
+? What would you replace first to make this model much better? | Word counts by embeddings from a trained model | The labels by numbers in alphabetical order | The softmax by a plain sum of the scores | The learning rate by a random number | Then “sofa” and “couch” come close together without further examples.
+
+= Capstone 2: prove it | Test your model like a stranger would.
+py: Write `judge(sort, tests, threshold)`. `sort(text)` returns `(label, confidence)`. If the confidence is below the threshold, a person takes over. Return a dictionary with `automatic` (share decided by the model), `right` (share right among those, 0 if there are none), and `mistakes`, a list of `(text, expected, got)`. Round the shares to 2 decimals.
+  # Your code
+  ---
+  def judge(sort, tests, threshold):
+      decided, right, mistakes = 0, 0, []
+      for text, expected in tests:
+          label, confidence = sort(text)
+          if confidence < threshold:
+              continue
+          decided += 1
+          if label == expected:
+              right += 1
+          else:
+              mistakes.append((text, expected, label))
+      return {"automatic": round(decided / len(tests), 2), "right": round(right / decided, 2) if decided else 0, "mistakes": mistakes}
+  ---
+  judge(lambda t: ("a", 0.9 if t != "?" else 0.3), [("x", "a"), ("y", "b"), ("?", "b"), ("z", "a")], 0.5) == {"automatic": 0.75, "right": 0.67, "mistakes": [("y", "b", "a")]} :: Counts decided and right cases
+  judge(lambda t: ("a", 0.1), [("x", "a")], 0.5) == {"automatic": 0.0, "right": 0, "mistakes": []} :: Works if a person takes every case
+play: Choose the threshold. More automatic, or more reliable?
+  import numpy as np
+  rng = np.random.default_rng(3)
+  confidence = rng.uniform(0.34, 1, 2000)
+  right = rng.random(2000) < confidence ** 0.7
+  for t in (0.4, 0.6, 0.8, 0.9):
+      take = confidence >= t
+      print(f"threshold {t}: {take.mean():.0%} automatic, {right[take].mean():.0%} of them right")
+match: Which part of the course does it come from?
+  tokens, context, wrong but confident answers = Stage 1
+  tools, agents, approvals = Stage 2
+  loss, gradient, honest tests = Stage 3
+  attention, training, model card = Stage 4
+sort: Is the project ready to be shown?
+  Ready: Test with unseen cases, results per topic ; A person takes the unclear ones ; The card names the limits
+  Not ready: Tested on the training examples ; Nobody knows where the data came from
+prompt: Write the closing summary of your project for people who have not taken this course: the problem, what you built, how well it works, and what you would do next.
+  + Names the problem :: problem|need|by hand|time|mails|sort
+  + Says what was built :: model|built|trained|program
+  + Gives an honest result :: \d+ ?%|percent|out of
+  + Names a limit :: not |only|limit|fails|weak
+  + Gives a next step :: next|would|plan|more
+  = Our team sorts 200 mails by hand every day. I trained a small model that sorts them into three topics. On 100 unseen mails it was right in 88%, and it passes unclear ones to a person. It knows only English and fails with mails about two topics. Next I would collect more examples and test it for a month next to the team.
+order: Present your work.
+  The problem and who has it
+  A live example
+  The result on unseen cases
+  What it cannot do
+  What you ask for next
+? Someone finds a mail your model gets wrong during the presentation. What is the best reaction? | Thank them, note it, and show how such cases are handled | Say that the model is right and the mail is unusual | Change the subject and show another example | Promise that it will never happen again | You have planned for mistakes, so show the plan.
+? What now? | Build something that helps a real person, and keep measuring | Wait until AI is finished before building anything | Learn all model names by heart, since they stay the same | Train ever larger models on the same small data | You know how it works inside, so you can judge what comes next.

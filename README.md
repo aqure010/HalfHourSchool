@@ -27,14 +27,14 @@ A free, open-source site with complete courses in technology and languages, from
 
 In this course, nothing after category 3 opens until the reading fluency gate is passed.
 
-### Artificial Intelligence (in progress)
+### Artificial Intelligence (complete)
 
 | Part | Status |
 |---|---|
 | Stage 1, Using AI well (categories 1–3): 60 lessons, 196 activities, no code | Ready |
 | Stage 2, Building with AI (categories 4–7): 80 lessons, 379 activities on calling models, search with sources, tools and agents. Needs the Python course, Stage 1 | Ready |
 | Stage 3, How models learn (categories 8–10): 60 lessons, 312 activities on math, classic machine learning and neural networks, all in the browser with NumPy. Needs the Python course, Stage 1 | Ready |
-| Stage 4, Your own model (categories 11–12). Needs Stage 3 | Planned |
+| Stage 4, Your own model (categories 11–12): 40 lessons, 218 activities. Learners build and train a small transformer in the browser. Needs Stage 3 | Ready |
 
 ### Python (in progress)
 
