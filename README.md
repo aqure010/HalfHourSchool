@@ -52,7 +52,7 @@ Learners write and run real Python on the page. The build runs every code exampl
 | Part | Status |
 |---|---|
 | Stage 1, HTML (categories 1–2): 40 lessons, 215 activities on text, links, structure, pictures, tables and forms | Ready |
-| Stage 2, CSS (categories 3–4) | Planned |
+| Stage 2, CSS (categories 3–4): 40 lessons, 233 activities on color, type, space, flexbox, grid and pages that adapt. Exercises are checked at several screen widths. Needs Stage 1 | Ready |
 | Stage 3, JavaScript for pages (categories 5–6) | Planned |
 | Stage 4, Complete websites (categories 7–8) | Planned |
 

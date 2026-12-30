@@ -1,0 +1,1294 @@
+= Side by side with flexbox | Put elements in a row.
+```
+.row { display: flex; gap: 16px; }
+```
+`display: flex` makes the element a **container**. Its direct children become **items** that stand next to each other. `gap` is the space between them.
+page: Turn `display: flex` off and on. Then try `flex-direction: column`.
+  <style>
+    .row { display: flex; gap: 16px; }
+    .row > div { background: #dfe8f5; padding: 20px; }
+  </style>
+  <div class="row">
+    <div>One</div>
+    <div>Two</div>
+    <div>Three</div>
+  </div>
+match: What does it do?
+  display: flex = puts the children in a row
+  gap = sets the space between the children
+  flex-direction: column = puts them below each other again
+  flex-wrap: wrap = lets them go on in a new line
+web: Put the three links next to each other, with 24 pixels between them.
+  <style>
+    nav a { padding: 10px; background: #eee; }
+  </style>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/shop">Shop</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  ---
+  <style>
+    nav { display: flex; gap: 24px; }
+    nav a { padding: 10px; background: #eee; }
+  </style>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/shop">Shop</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  ---
+  css("nav", "display") === "flex" :: The nav is a flex container
+  near(box($$("a")[1]).left - box($$("a")[0]).right, 24, 0.6) :: 24 pixels lie between the links
+  near(box($$("a")[0]).top, box($$("a")[2]).top) :: All stand in one row
+sort: Which elements move when `.row` gets `display: flex`?
+  They stand in a row: The direct children of .row
+  Nothing changes for them: The parent of .row ; The words inside a child
+spot: Which rule is on the wrong element?
+  nav { display: flex; }
+  * nav a { display: flex; } to place the links in a row :: The container needs it, not the items.
+  * p { gap: 20px; } for a normal paragraph :: gap works only in flex and grid containers.
+  .row { display: flex; gap: 1rem; }
+order: Build a row.
+  Find the element that holds the parts
+  Give it display: flex
+  Set the gap
+  Align the parts
+? What is the advantage of `gap` over `margin`? | There is no extra space at the edges | It can be larger than 100 pixels | It also works between two words | It is inherited by all of the children | With margins you would have to correct the first or last one.
+? Before flexbox, people used tables and `float` for columns. What remains? | `float` is still good for text that flows around a picture | Tables are still the best way to build a menu for phones | Nothing at all, since browsers no longer know the word | Both are needed to make flexbox work in every browser | For layouts, take flexbox and grid.
+
+= Align in both directions | Center and distribute.
+|Property|works
+|`justify-content`|along the row
+|`align-items`|across the row, up and down
+page: Try `center`, `space-between` and `flex-end` for the first, and `stretch`, `center`, `flex-end` for the second.
+  <style>
+    .row { display: flex; justify-content: center; align-items: center; height: 140px; background: #eef1f6; }
+    .row > div { background: #24479b; color: white; padding: 14px; margin: 4px; }
+    .tall { height: 80px; }
+  </style>
+  <div class="row"><div>A</div><div class="tall">B</div><div>C</div></div>
+match: What do you get with `justify-content`?
+  flex-start = all at the beginning
+  center = all in the middle
+  space-between = first and last at the edges, the rest in between
+  flex-end = all at the end
+web: The header: the logo at the left edge, the menu at the right edge, both centered vertically.
+  <style>
+    header { background: #eee; height: 80px; }
+    nav a { margin-left: 16px; }
+  </style>
+  <header>
+    <strong>Mill Bakery</strong>
+    <nav><a href="/">Home</a><a href="/shop">Shop</a></nav>
+  </header>
+  ---
+  <style>
+    header { background: #eee; height: 80px; display: flex; justify-content: space-between; align-items: center; }
+    nav a { margin-left: 16px; }
+  </style>
+  <header>
+    <strong>Mill Bakery</strong>
+    <nav><a href="/">Home</a><a href="/shop">Shop</a></nav>
+  </header>
+  ---
+  w: 600
+  near(box("strong").left, box("header").left, 24) :: The logo is at the left
+  near(box("nav").right, box("header").right, 24) :: The menu is at the right
+  near(box("strong").top + box("strong").height / 2, box("header").top + 40, 3) && near(box("nav").top + box("nav").height / 2, box("header").top + 40, 3) :: Both are centered vertically
+web: The famous question: place the message exactly in the middle of the box, in both directions.
+  <style>
+    .stage { height: 200px; background: #dfe8f5; }
+  </style>
+  <div class="stage"><p>In the middle</p></div>
+  ---
+  <style>
+    .stage { height: 200px; background: #dfe8f5; display: flex; justify-content: center; align-items: center; }
+  </style>
+  <div class="stage"><p>In the middle</p></div>
+  ---
+  near(box("p").left - box(".stage").left, box(".stage").right - box("p").right, 3) :: Equal space at the left and right
+  near(box("p").top - box(".stage").top, box(".stage").bottom - box("p").bottom, 3) :: Equal space above and below
+  text("p") === "In the middle" && box("p").width < box(".stage").width / 2 :: The paragraph is only as wide as its text
+> With `flex-direction: column`, the two change places: `justify-content` then works up and down.
+sort: Which property do you need, in a row?
+  justify-content: Buttons at the right edge ; Equal gaps between the logos
+  align-items: Icon and text at the same height ; Boxes of the same height
+? One single item should stand at the right edge, all others at the left. What is the simplest way? | `margin-left: auto` for this item | `float: right` for all of the others | `justify-content: right` for this item | An empty item with a width of 500 pixels | An automatic margin takes all the free space.
+? Items in a row have texts of different length but equal height. Why? | `align-items` is `stretch` unless you say otherwise | Browsers count the letters and make all texts equal | Because `gap` always gives the same height to all items | The longest text is shortened to the length of the others | This is why cards in a row look tidy.
+
+= Grow and shrink | Divide the free space.
+`flex: 1` lets an item grow. Items with `flex: 1` and `flex: 2` divide the space 1 to 2.
+page: Change the numbers. What happens with `flex: 0 0 120px` for the first one?
+  <style>
+    .row { display: flex; gap: 10px; }
+    .row > div { background: #dfe8f5; padding: 14px; }
+    .a { flex: 1; }
+    .b { flex: 2; }
+  </style>
+  <div class="row"><div class="a">one part</div><div class="b">two parts</div></div>
+match: Look at `flex: 1 1 200px`.
+  the first 1 = may grow
+  the second 1 = may shrink
+  200px = the size it would like to have
+  flex: none = neither grows nor shrinks
+web: A search field: the input takes all the free space, and the button stays as wide as its text.
+  <style>
+    form { width: 500px; }
+  </style>
+  <form>
+    <input aria-label="Search">
+    <button>Search</button>
+  </form>
+  ---
+  <style>
+    form { width: 500px; display: flex; gap: 8px; }
+    input { flex: 1; }
+  </style>
+  <form>
+    <input aria-label="Search">
+    <button>Search</button>
+  </form>
+  ---
+  w: 700
+  near(box("button").right, box("form").right, 3) :: The button ends at the right edge of the form
+  box("input").width > 380 :: The field takes the free space
+  box("button").width < 110 && near(box("input").top, box("button").top, 3) :: The button stays small, in the same row
+web: Cards that wrap: each wants at least 200 pixels and grows if there is room. If the window gets narrow, they go to the next line.
+  <style>
+    .card { background: #dfe8f5; padding: 16px; box-sizing: border-box; }
+  </style>
+  <div class="cards">
+    <div class="card">Rye</div>
+    <div class="card">Wheat</div>
+    <div class="card">Spelt</div>
+  </div>
+  ---
+  <style>
+    .cards { display: flex; flex-wrap: wrap; gap: 16px; }
+    .card { background: #dfe8f5; padding: 16px; box-sizing: border-box; flex: 1 1 200px; }
+  </style>
+  <div class="cards">
+    <div class="card">Rye</div>
+    <div class="card">Wheat</div>
+    <div class="card">Spelt</div>
+  </div>
+  ---
+  w: 800
+  near(box($$(".card")[0]).top, box($$(".card")[2]).top) && box($$(".card")[0]).width > 200 :: With 800 pixels, all three stand in a row and fill it
+  near(box($$(".card")[2]).right, box(".cards").right, 3) :: No empty space at the right
+  w: 340
+  box($$(".card")[1]).top > box($$(".card")[0]).bottom - 1 :: With 340 pixels, they stand below each other
+eval: 600 pixels are free for items with flex 1, 2 and 3.
+  600 / (1 + 2 + 3) | 200 | 300 | 6
+  600 * 2 / 6 | 300 | 100 | 1200
+sort: Should it grow?
+  Grow: The text field of a chat ; The main part next to a sidebar
+  Stay as it is: An icon ; A button with a short word
+order: What does the browser do with a row?
+  It adds up the wished sizes and the gaps
+  It compares them with the width of the container
+  If there is room left, it divides it by the grow numbers
+  If there is too little, it shrinks or wraps them
+? A long word pushes an item out of the row. What helps? | `min-width: 0` for the item, and `overflow-wrap: anywhere` | `width: 100%` for the item, and `height: 0` for the row | `flex: none` for the item, so that it can no longer grow | `display: none` for the word, and `gap: 0` for the row | Items do not shrink below their longest word unless you allow it.
+? What is the difference between `flex: 1` for all and `width: 33%` for all? | `flex: 1` fits for any number of items and with gaps | `width: 33%` fits for any number of items and with gaps | `flex: 1` works only for exactly three items in a row | There is none, as both of them always look just the same | With 33% three times and gaps, the row is too wide.
+
+= Order and direction | Change the direction without confusing people.
+page: On the phone, picture above text. On a wide screen, side by side. Look at both widths.
+  w: 340 ; 760
+  <style>
+    .offer { display: flex; flex-direction: column; gap: 16px; }
+    img { width: 100%; }
+    @media (min-width: 600px) {
+      .offer { flex-direction: row; align-items: center; }
+      img { width: 50%; }
+    }
+  </style>
+  <div class="offer">
+    <img src="pics/mountain.svg" alt="A snowy peak above green hills">
+    <div><h2>Three days in the hills</h2><p>With a guide and all meals.</p></div>
+  </div>
+match: What does it do?
+  flex-direction: row = from left to right
+  flex-direction: column = from top to bottom
+  flex-direction: row-reverse = begins at the right
+  order: -1 = moves an item to the front
+> `order` and `row-reverse` change only what the **eyes** see. The Tab key and screen readers follow the HTML. If both differ, people jump around the page.
+sort: Is it safe to change the order with CSS?
+  Safe: A decorative picture ; Two pictures without links
+  Risky: Fields of a form ; Steps of instructions ; Links in a menu
+web: A page as a column that is at least as high as the window: the footer stands at the bottom, even if there is little content. The body gets `min-height: 100vh`, and `main` takes the free space.
+  <style>
+    body { margin: 0; }
+    footer { background: #1f2d3d; color: white; padding: 16px; }
+  </style>
+  <header>Mill Bakery</header>
+  <main><p>Closed today.</p></main>
+  <footer>Contact</footer>
+  ---
+  <style>
+    body { margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+    main { flex: 1; }
+    footer { background: #1f2d3d; color: white; padding: 16px; }
+  </style>
+  <header>Mill Bakery</header>
+  <main><p>Closed today.</p></main>
+  <footer>Contact</footer>
+  ---
+  css("body", "display") === "flex" && css("body", "flex-direction") === "column" :: The body is a column
+  +css("main", "flex-grow") >= 1 :: main takes the free space
+  near(box("footer").bottom, innerHeight, 3) || box("footer").bottom > innerHeight :: The footer stands at the bottom
+order: The HTML order of an article on a phone.
+  Heading
+  Date and author
+  Picture
+  Text
+  Related articles
+spot: What will confuse a keyboard user?
+  The buttons “Back” and “Next” in this order in HTML and on the screen
+  * A menu with row-reverse: Tab begins at the right :: The eyes expect the left one first.
+  * A form in which “Send” comes before the fields in the HTML and is moved down by order :: Tab reaches it too early.
+? How do you decide on the order in the HTML? | As one would read the page aloud | By how the page looks on a wide screen | By the size of the parts, the largest first | By the alphabet of the class names | Then CSS only has to place things.
+? `100vh` on phones is sometimes too high, because the address bar covers a part. What helps? | `100dvh`, which follows the visible height | `200vh`, since a phone is long and narrow | `100px`, as every phone has that much | `100vw`, as width and height are equal there | The d stands for dynamic.
+? When do you use `flex-direction: column` rather than nothing at all? | When children should share the height, or have a gap | Whenever there is more than one paragraph on a page | When the text should run from the bottom to the top | When the parent is an inline element without a height | Normal blocks already stand below each other.
+
+= Project: a header and a list of cards | Use flexbox for real parts.
+web: Build both parts: the header with the logo at the left and the menu at the right, vertically centered; the cards in a row that wraps, each at least 220 pixels wide if possible, all in a row of the same height; and in each card the button stands at the **bottom**, however long the text is.
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; }
+    header { background: #1f2d3d; color: white; padding: 14px 20px; }
+    header a { color: white; margin-left: 16px; }
+    .card { border: 1px solid #ccd3dd; border-radius: 12px; padding: 16px; }
+
+  </style>
+  <header><strong>Tours</strong><nav><a href="/">Home</a><a href="/all">All</a></nav></header>
+  <div class="cards">
+    <article class="card"><h2>Old town</h2><p>Short.</p><button>Book</button></article>
+    <article class="card"><h2>Harbor</h2><p>We walk along the water, visit the fish market, and end with a cup of tea in the lighthouse.</p><button>Book</button></article>
+    <article class="card"><h2>Night</h2><p>With lanterns.</p><button>Book</button></article>
+  </div>
+  ---
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; }
+    header { background: #1f2d3d; color: white; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    header a { color: white; margin-left: 16px; }
+    .cards { display: flex; flex-wrap: wrap; gap: 16px; padding: 20px; }
+    .card { border: 1px solid #ccd3dd; border-radius: 12px; padding: 16px; flex: 1 1 220px; display: flex; flex-direction: column; }
+    .card button { margin-top: auto; }
+  </style>
+  <header><strong>Tours</strong><nav><a href="/">Home</a><a href="/all">All</a></nav></header>
+  <div class="cards">
+    <article class="card"><h2>Old town</h2><p>Short.</p><button>Book</button></article>
+    <article class="card"><h2>Harbor</h2><p>We walk along the water, visit the fish market, and end with a cup of tea in the lighthouse.</p><button>Book</button></article>
+    <article class="card"><h2>Night</h2><p>With lanterns.</p><button>Book</button></article>
+  </div>
+  ---
+  w: 900
+  near(box("header strong").left, 20, 8) && near(box("header nav").right, innerWidth - 20, 24) :: Logo at the left, menu at the right
+  near(box("header strong").top + box("header strong").height / 2, box("header nav").top + box("header nav").height / 2, 3) :: Both at the same height
+  near(box($$(".card")[0]).top, box($$(".card")[2]).top) && near(box($$(".card")[0]).height, box($$(".card")[1]).height) :: Three cards in a row, equally high
+  near(box($$("button")[0]).bottom, box($$("button")[1]).bottom) && near(box($$("button")[1]).bottom, box($$("button")[2]).bottom) :: The buttons stand at the same height at the bottom
+  w: 340
+  box($$(".card")[1]).top >= box($$(".card")[0]).bottom && document.documentElement.scrollWidth <= innerWidth :: On a phone they stand below each other
+match: Which trick solves it?
+  the button at the bottom of the card = the card is a column, and the button has margin-top: auto
+  equally high cards = align-items: stretch, which is the standard
+  a menu at the right edge = justify-content: space-between
+  no empty space at the right = flex: 1 1 220px
+sort: Which container does it need?
+  A row: The menu ; Icon and text of a button
+  A column: The inside of a card ; The page with the footer at the bottom
+order: Solve a layout.
+  Draw the boxes on paper
+  Mark what lies in which container
+  Choose row or column for each container
+  Set gaps and alignment
+  Try it narrow and with long texts
+spot: What happens with real content?
+  Three cards in a row
+  * The fourth card stands alone in the second row and becomes very wide :: With grid this is easier to control.
+  * A card without a picture looks broken :: Plan for missing content.
+  A long heading wraps to two lines
+? A child of a flex container ignores your `width: 300px`. Why? | It may shrink, unless you say `flex-shrink: 0` | A width is not allowed inside of a container | The width counts only for the first of the items | It has been made invisible by the container | The row was too narrow for all.
+? Can a flex item be a flex container itself? | Yes, that is how most layouts are built | No, one page can have only one of them | Yes, but only if it has a fixed width | No, since the children would then be lost | In the project, each card was both.
+
+= Rows and columns with grid | Build a grid.
+Flexbox arranges things along **one** line. **Grid** sets rows and columns at the same time:
+```
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+```
+`fr` is a **fraction** of the free space. Three times `1fr` are three equal columns.
+page: Try `2fr 1fr`, then `200px 1fr`, then `repeat(4, 1fr)`.
+  <style>
+    .g { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .g > div { background: #dfe8f5; padding: 16px; }
+  </style>
+  <div class="g"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>
+match: How are the columns divided?
+  1fr 1fr = in two equal halves
+  2fr 1fr = two thirds and one third
+  200px 1fr = one fixed, the other takes the rest
+  repeat(4, 1fr) = in four equal parts
+web: A grid with three equal columns and 12 pixels of space.
+  <style>
+    .g > div { background: #dfe8f5; padding: 16px; }
+  </style>
+  <div class="g"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>
+  ---
+  <style>
+    .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .g > div { background: #dfe8f5; padding: 16px; }
+  </style>
+  <div class="g"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>
+  ---
+  css(".g", "display") === "grid" :: It is a grid
+  near(box(".g > div:nth-child(1)").width, box(".g > div:nth-child(3)").width, 1) && near(box(".g > div:nth-child(1)").top, box(".g > div:nth-child(3)").top) :: Three equal columns
+  near(box(".g > div:nth-child(2)").left - box(".g > div:nth-child(1)").right, 12, 0.6) && near(box(".g > div:nth-child(4)").top - box(".g > div:nth-child(1)").bottom, 12, 0.6) :: 12 pixels between columns and rows
+eval: How wide is a column? The grid is 640 pixels wide, with gaps of 20 pixels.
+  (640 - 2 * 20) / 3 | 213.33333333333334 | 206.66666666666666 | 220
+  (640 - 20) * 2 / 3 | 426.6666666666667 | 310 | 206.66666666666666
+sort: Flexbox or grid?
+  Flexbox: A menu ; Icon next to a text
+  Grid: A photo gallery with equal columns ; A page with header, sidebar and main part
+order: Lay out nine photos in three columns.
+  Put them all into one element
+  Give it display: grid
+  Set grid-template-columns
+  Set the gap
+? You set only the columns. Where do the rows come from? | The grid adds as many as it needs | There is only one row, and the rest is cut off | You must write them, or nothing appears | The browser takes the same number as columns | Their height fits the content.
+? What does `auto` mean in `grid-template-columns: auto 1fr`? | As wide as its content needs | Exactly half of the whole width | The width of the browser window | Hidden until there is enough space | Good for a label next to a field.
+? Why is `1fr 1fr 1fr` better than `33% 33% 33%`? | `fr` takes the gaps into account | `fr` is supported by older browsers | Percent works only for heights | `33%` makes the columns unequal | With percent plus gaps, the grid gets too wide.
+
+= Items across several cells | Place items on the grid.
+The **lines** of a grid are numbered from 1. An item can reach from one line to another:
+```
+.big   { grid-column: 1 / 3; }      /* from line 1 to line 3: two columns */
+.wide  { grid-column: span 2; }     /* two columns, wherever it is */
+.full  { grid-column: 1 / -1; }     /* from the first to the last line */
+```
+page: Move the large box. Try `grid-column: 2 / 4` and `grid-row: span 3`.
+  <style>
+    .g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .g > div { background: #dfe8f5; padding: 14px; }
+    .big { grid-column: 1 / 3; grid-row: span 2; background: #24479b !important; color: white; }
+  </style>
+  <div class="g"><div class="big">big</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>
+match: How large does the item get in a grid of four columns?
+  grid-column: span 2 = two columns wide
+  grid-column: 1 / -1 = as wide as the whole grid
+  grid-row: span 2 = two rows high
+  grid-column: 2 / 3 = one column wide, the second one
+web: The heading should reach over all three columns, and the first card over two.
+  <style>
+    .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .card { background: #dfe8f5; padding: 16px; }
+  </style>
+  <div class="g">
+    <h2>News</h2>
+    <div class="card first">Today</div>
+    <div class="card">Yesterday</div>
+    <div class="card">Monday</div>
+  </div>
+  ---
+  <style>
+    .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .card { background: #dfe8f5; padding: 16px; }
+    h2 { grid-column: 1 / -1; }
+    .first { grid-column: span 2; }
+  </style>
+  <div class="g">
+    <h2>News</h2>
+    <div class="card first">Today</div>
+    <div class="card">Yesterday</div>
+    <div class="card">Monday</div>
+  </div>
+  ---
+  near(box("h2").width, box(".g").width, 2) :: The heading reaches over the whole width
+  near(box(".first").width, 2 * box($$(".card")[2]).width + 10, 2) :: The first card is two columns wide
+  near(box(".first").top, box($$(".card")[1]).top) && box($$(".card")[2]).top > box(".first").bottom :: The second stands next to it, the third below
+eval: A grid of four columns has five lines.
+  4 + 1 | 4 | 8 | 3
+  4 - 2 | 6 | 1 | 4
+> The second: from line 2 to line 4 are two columns.
+sort: Which way of placing is more robust?
+  Robust: span 2 ; 1 / -1
+  Fragile: grid-column: 3 / 4 for the last item, if the number of columns changes
+order: How the browser fills a grid.
+  Items with a fixed place are set first
+  The others follow in the order of the HTML
+  Each takes the next free cell
+  If a row is full, a new one begins
+? Item 5 has no room in the row because it spans 3 columns. What happens? | It goes to the next row, and a gap may remain | It is made smaller, until it fits into the row | It covers the items that stand before it | It is not shown, and the console has a message | `grid-auto-flow: dense` fills such gaps, but changes the visible order.
+? What does the minus in `1 / -1` mean? | Counted from the last line | One column is left out | The item is moved to the left | The direction is turned around | So it fits any number of columns.
+? Two items are placed in the same cell. What do you see? | They lie on top of each other | The second one replaces the first | The grid adds another column | Neither of them is shown any more | Useful for a caption on a picture. `z-index` decides which is on top.
+
+= Name the areas | Draw the page as text.
+```
+.page {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-areas:
+    "head head"
+    "side main"
+    "foot foot";
+}
+header { grid-area: head; }
+aside  { grid-area: side; }
+```
+page: Move the sidebar to the right by changing only the text of the areas and the columns.
+  w: 700
+  <style>
+    .page { display: grid; gap: 10px; grid-template-columns: 180px 1fr; grid-template-areas: "head head" "side main" "foot foot"; }
+    .page > * { background: #dfe8f5; padding: 14px; }
+    header { grid-area: head; } aside { grid-area: side; } main { grid-area: main; } footer { grid-area: foot; }
+  </style>
+  <div class="page"><header>Header</header><aside>Sidebar</aside><main>Main</main><footer>Footer</footer></div>
+web: Build this layout with named areas: the header on top over everything, below it `main` at the left and `aside` (200 pixels) at the **right**, the footer at the bottom over everything.
+  <style>
+    .page > * { background: #dfe8f5; padding: 14px; box-sizing: border-box; }
+  </style>
+  <div class="page"><header>Header</header><main>Main</main><aside>Aside</aside><footer>Footer</footer></div>
+  ---
+  <style>
+    .page { display: grid; gap: 10px; grid-template-columns: 1fr 200px; grid-template-areas: "head head" "main side" "foot foot"; }
+    .page > * { background: #dfe8f5; padding: 14px; box-sizing: border-box; }
+    header { grid-area: head; }
+    main { grid-area: main; }
+    aside { grid-area: side; }
+    footer { grid-area: foot; }
+  </style>
+  <div class="page"><header>Header</header><main>Main</main><aside>Aside</aside><footer>Footer</footer></div>
+  ---
+  w: 700
+  css(".page", "grid-template-areas") !== "none" :: The areas have names
+  near(box("header").width, box(".page").width, 2) && near(box("footer").width, box(".page").width, 2) :: Header and footer take the whole width
+  near(box("aside").width, 200, 1) && box("aside").left > box("main").right && near(box("aside").top, box("main").top) :: aside stands at the right of main, 200 pixels wide
+  box("header").bottom <= box("main").top && box("main").bottom <= box("footer").top :: From top to bottom: header, main, footer
+match: What does it mean in grid-template-areas?
+  "head head" = the area head takes both columns
+  a dot = an empty cell
+  a new text in quotation marks = a new row
+  the same name in two rows below each other = the area is two rows high
+spot: Which definitions are not valid?
+  "head head" "side main"
+  * "head head" "side" :: Every row needs the same number of cells.
+  * "side main" "main side" :: An area must be a rectangle.
+  "a a b" "a a c"
+order: Plan a page with areas.
+  Draw the page on paper as boxes
+  Give each box a name
+  Write the rows as text
+  Assign the elements with grid-area
+  Write another plan for the phone
+sort: What must change for the phone?
+  Change: grid-template-columns ; grid-template-areas
+  Stay: The HTML ; The names of the areas
+? What is the greatest advantage of areas? | One sees the layout in the code | The page needs less memory for it | They work without any HTML at all | Names are shown to the visitors | And another layout needs only a few lines.
+? The name in `grid-area` is spelled wrong. What happens? | The element lands in a new row or column at the edge | The browser corrects the name if it looks similar to it | The element takes the first area that is still empty | The whole grid turns into a normal list of blocks | If something stands in a strange place, check the names.
+? Is the order of the areas also the order for screen readers? | No, they follow the HTML | Yes, exactly from left to right | Yes, but only in newer browsers | No, they read the footer first | So write the HTML in a sensible order.
+
+= Grids that adapt by themselves | Fit as many columns as there is room.
+```
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+```
+Read it like this: as many columns as fit, each at least 200 pixels, and all equally wide.
+page: Look at the three widths. There is no rule for certain screens, and it still adapts.
+  w: 320 ; 560 ; 900
+  <style>
+    .g { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .g > div { background: #dfe8f5; padding: 24px; }
+  </style>
+  <div class="g"><div>1</div><div>2</div><div>3</div><div>4</div></div>
+web: A gallery with pictures: as many columns as fit, each at least 140 pixels wide. The pictures fill their cells, with the ratio 4 to 3 and without being squeezed (`aspect-ratio`, `object-fit`).
+  <style>
+
+  </style>
+  <div class="gallery">
+    <img src="pics/cat.svg" alt="Cat"><img src="pics/bread.svg" alt="Bread"><img src="pics/mountain.svg" alt="Hills"><img src="pics/cat.svg" alt="Cat again">
+  </div>
+  ---
+  <style>
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  </style>
+  <div class="gallery">
+    <img src="pics/cat.svg" alt="Cat"><img src="pics/bread.svg" alt="Bread"><img src="pics/mountain.svg" alt="Hills"><img src="pics/cat.svg" alt="Cat again">
+  </div>
+  ---
+  w: 340
+  new Set($$("img").map(i => Math.round(box(i).left))).size === 2 && document.documentElement.scrollWidth <= innerWidth :: Two columns on a phone
+  w: 700
+  new Set($$("img").map(i => Math.round(box(i).left))).size === 4 :: Four columns with 700 pixels
+  $$("img").every(i => near(box(i).width / box(i).height, 4 / 3, 0.03)) && css("img", "object-fit") === "cover" :: All have the ratio 4 to 3, cut and not squeezed
+eval: How many columns of at least 200 pixels fit, with gaps of 20 pixels?
+  Math.floor((1000 + 20) / (200 + 20)) | 5 | 3 | 6
+  Math.floor((340 + 20) / (200 + 20)) | 2 | 0 | 3
+match: What does the part say?
+  repeat = the pattern is repeated
+  auto-fit = as many as there is room for
+  minmax(200px, 1fr) = at least 200 pixels, at most an equal share
+  auto-fill = also keeps empty columns
+sort: Which way suits the job?
+  auto-fit: A list of products with any number of items
+  Fixed columns: A week with exactly seven days ; A form with label and field
+order: From narrow to wide: what happens to four cards of at least 200 pixels?
+  One column
+  Two columns
+  Three columns
+  Four columns
+? On a very small phone, 280 pixels wide, `minmax(300px, 1fr)` sticks out. What helps? | `minmax(min(300px, 100%), 1fr)` | `minmax(300px, 300px)` for all | `minmax(1fr, 300px)` the other way round | `minmax(0, 0)` for small screens | Then the smallest width is never more than the container.
+? What does `aspect-ratio: 4 / 3` do? | The height follows from the width | The picture is cut into 12 parts | The width is always 4 pixels | The box is shown three times | The space is reserved before the picture has loaded.
+? With `object-fit: cover`, the head of a person is cut off. What do you do? | Move the visible part with `object-position` | Make the picture so small that all of it fits | Turn the picture by 180 degrees with CSS | Replace the person in the picture by another | Such as `object-position: center top`.
+
+= Project: a page with a grid | Lay out a complete page.
+web: Lay out the page for a **wide** window (900 pixels): header over everything; at the left the menu with 180 pixels, at the right `main`; footer over everything. In `main`, the cards form a grid with columns of at least 180 pixels, and the first card (`.top`) takes two columns.
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header, nav, footer { background: #dfe8f5; padding: 14px; }
+    .card { border: 1px solid #aab4c4; padding: 14px; }
+
+  </style>
+  <div class="page">
+    <header>Market</header>
+    <nav>Menu</nav>
+    <main>
+      <div class="card top">Offer of the week</div>
+      <div class="card">Apples</div>
+      <div class="card">Pears</div>
+      <div class="card">Plums</div>
+    </main>
+    <footer>Contact</footer>
+  </div>
+  ---
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header, nav, footer { background: #dfe8f5; padding: 14px; }
+    .card { border: 1px solid #aab4c4; padding: 14px; }
+    .page { display: grid; grid-template-columns: 180px 1fr; gap: 14px; }
+    header, footer { grid-column: 1 / -1; }
+    main { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .top { grid-column: span 2; }
+  </style>
+  <div class="page">
+    <header>Market</header>
+    <nav>Menu</nav>
+    <main>
+      <div class="card top">Offer of the week</div>
+      <div class="card">Apples</div>
+      <div class="card">Pears</div>
+      <div class="card">Plums</div>
+    </main>
+    <footer>Contact</footer>
+  </div>
+  ---
+  w: 900
+  near(box("header").width, 900, 40) && near(box("footer").width, box("header").width, 2) :: Header and footer take the whole width
+  near(box("nav").width, 180, 1) && box("main").left >= box("nav").right && near(box("main").top, box("nav").top) :: The menu stands at the left with 180 pixels
+  css("main", "display") === "grid" && box(".top").width > 1.8 * box($$(".card")[1]).width :: The first card takes two columns
+  near(box(".top").top, box($$(".card")[1]).top) && box("footer").top >= box("main").bottom :: Another card stands next to it, and the footer below everything
+match: Which tool was used where?
+  the whole page = a grid with fixed columns
+  the cards = a grid that adapts by itself
+  the inside of a menu = flexbox
+  the text in a card = nothing special, normal blocks
+sort: Is a grid needed?
+  Yes: Boxes that should line up in both directions
+  No: One paragraph below another ; Three words in a row
+order: Find out why an item stands in the wrong place.
+  Turn on the grid overlay in the developer tools
+  Read the numbers of the lines
+  Check the place of the item
+  Check whether an earlier item needs more cells than you think
+spot: What is unnecessarily complicated here?
+  main { display: grid; gap: 14px; }
+  * Every card has its own class with grid-column and grid-row :: The grid places items by itself.
+  * position: absolute for all parts of the page :: They no longer take room, and the page cannot adapt.
+  header { grid-column: 1 / -1; }
+? A grid lies inside another grid. Is this allowed? | Yes, each has its own columns | No, the browser shows only the outer one | Yes, but both need the same number of columns | No, unless the inner one has no text | The cards in `main` were such a case.
+? What is the difference between designing with grid and with fixed positions? | The grid answers to its content and to the window | The grid needs an exact number for each of its items | Fixed positions are better for text of unknown length | There is none, since both give the same picture | A design must bear every length of text.
+? The layout looks right with your text. What do you test now? | Much longer and much shorter content | Another color for the header of it | The same text in a second browser tab | Whether the file has fewer lines now | Content changes, and the layout must hold.
+
+= Mobile first | Begin with the small screen.
+More than half of all visits come from phones. Write the simple, narrow version **first**, and add columns where there is room:
+```
+.page { display: grid; gap: 16px; }          /* one column: for phones */
+
+@media (min-width: 700px) {                  /* from 700 pixels on */
+  .page { grid-template-columns: 200px 1fr; }
+}
+```
+`@media` is a **media query**: its rules count only if the condition is met.
+page: Look at the page at both widths. Then change the 700.
+  w: 340 ; 820
+  <style>
+    .page { display: grid; gap: 12px; }
+    .page > * { background: #dfe8f5; padding: 16px; }
+    @media (min-width: 700px) { .page { grid-template-columns: 200px 1fr; } }
+  </style>
+  <div class="page"><nav>Menu</nav><main>Main part</main></div>
+web: On a phone, the three boxes stand below each other. From 600 pixels on, they stand in three equal columns.
+  <style>
+    .g { display: grid; gap: 12px; }
+    .g > div { background: #dfe8f5; padding: 16px; }
+
+  </style>
+  <div class="g"><div>Breads</div><div>Cakes</div><div>Coffee</div></div>
+  ---
+  <style>
+    .g { display: grid; gap: 12px; }
+    .g > div { background: #dfe8f5; padding: 16px; }
+    @media (min-width: 600px) { .g { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+  <div class="g"><div>Breads</div><div>Cakes</div><div>Coffee</div></div>
+  ---
+  w: 400
+  box($$(".g > div")[1]).top >= box($$(".g > div")[0]).bottom :: Below each other with 400 pixels
+  w: 640
+  near(box($$(".g > div")[0]).top, box($$(".g > div")[2]).top) && near(box($$(".g > div")[0]).width, box($$(".g > div")[2]).width, 1) :: Three equal columns with 640 pixels
+  /min-width/.test(src) :: Written from small to large, with min-width
+match: When do the rules count?
+  (min-width: 700px) = the window is 700 pixels wide or wider
+  (max-width: 699px) = it is narrower than 700 pixels
+  (orientation: landscape) = it is wider than high
+  (prefers-reduced-motion: reduce) = the visitor wants less movement
+  print = the page is being printed
+sort: What does the phone need, what the wide screen?
+  Phone: Large areas to tap ; One column
+  Wide screen: A limit for the length of lines ; Several columns
+order: Work from small to large.
+  Write the HTML
+  Style it for 360 pixels
+  Make the window wider until it looks empty
+  Set a media query there and add columns
+  Go on until the widest screen
+spot: Which rules are not needed, or wrong?
+  * @media (min-width: 0px) { p { color: black; } } :: This condition is always met.
+  * @media (min-width: 700) { ... } :: The unit is missing.
+  @media (min-width: 45rem) { ... }
+? At which widths do you set the media queries? | Where your own content needs it | At the exact width of each new phone | At 100, 200, 300 and 400 pixels | Only at 1920 pixels, for large screens | There are hundreds of devices. Watch the content, not the models.
+? Without which line do media queries for phones not work as expected? | `<meta name="viewport" content="width=device-width">` | `<meta name="author" content="phone and tablet">` | `<html lang="en" dir="ltr" class="phone">` | `<link rel="stylesheet" href="phone-and-tablet.css">` | Otherwise the phone pretends to be about 980 pixels wide.
+? What is the advantage of beginning small? | The simple version is the base, and one only adds | Phones then load the page before all other devices | Wide screens no longer need any rules of their own | The HTML can be written after the CSS is finished | It also forces you to decide what matters.
+
+= Menus on the phone | Make navigation fit.
+sort: Which solution for a menu on a phone?
+  Good: Four links in a row that wraps ; A button “Menu” that opens a list
+  Poor: Twelve tiny links in one line ; A menu that opens only on hover
+web: The menu wraps on a phone, with links at least 44 pixels high, and nothing sticks out at 320 pixels. From 700 pixels on, everything stands in one row, with the menu at the right.
+  <style>
+    body { margin: 0; }
+    header { background: #1f2d3d; color: white; padding: 12px 16px; }
+    a { color: white; }
+
+  </style>
+  <header>
+    <strong>City library</strong>
+    <nav><a href="/">Home</a> <a href="/books">New books</a> <a href="/events">Events</a> <a href="/hours">Opening hours</a></nav>
+  </header>
+  ---
+  <style>
+    body { margin: 0; }
+    header { background: #1f2d3d; color: white; padding: 12px 16px; }
+    a { color: white; padding: 12px 8px; display: inline-block; }
+    nav { display: flex; flex-wrap: wrap; }
+    @media (min-width: 700px) {
+      header { display: flex; justify-content: space-between; align-items: center; }
+    }
+  </style>
+  <header>
+    <strong>City library</strong>
+    <nav><a href="/">Home</a> <a href="/books">New books</a> <a href="/events">Events</a> <a href="/hours">Opening hours</a></nav>
+  </header>
+  ---
+  w: 320
+  document.documentElement.scrollWidth <= innerWidth :: Nothing sticks out at 320 pixels
+  $$("a").every(a => box(a).height >= 40) :: The links are large enough for a finger
+  box("nav").top >= box("strong").bottom - 2 :: The menu stands below the name
+  w: 900
+  near(box("nav").right, innerWidth - 16, 6) && box("nav").left > box("strong").right :: At 900 pixels the menu stands at the right
+  near(box($$("a")[0]).top, box($$("a")[3]).top) :: And in one row
+page: A menu that opens and closes without JavaScript, made of `details`. What is missing on a wide screen?
+  w: 340
+  <style>
+    summary { padding: 12px; background: #1f2d3d; color: white; cursor: pointer; }
+    details a { display: block; padding: 12px; border-bottom: 1px solid #ddd; }
+  </style>
+  <details>
+    <summary>Menu</summary>
+    <nav><a href="/">Home</a><a href="/books">New books</a><a href="/events">Events</a></nav>
+  </details>
+match: What does the visitor need?
+  the word “Menu” next to the three lines = not everyone knows the sign
+  a search field = the fastest way on large sites
+  the most important link outside of the menu = found without opening it
+  the current page is marked = one knows where one is
+order: Decide which links are shown first.
+  Look at which pages are visited most
+  Choose the three or four most important
+  Put the others into the menu
+  Test whether people find them
+spot: What makes a menu hard to use on a phone?
+  Links with 12 pixels of padding
+  * Links that are 3 pixels apart and 18 pixels high :: One hits the wrong one.
+  * A menu that covers the page and has no way to close it :: Offer a clear “Close”.
+  A button with the word “Menu”
+? A menu opens on hover on a wide screen. What about a tablet? | There is no hover, so it must open with a tap | It opens as soon as one looks at it for long enough | Nothing has to be done, since tablets have a mouse | The menu opens there when the tablet is turned | And with the keyboard, it must open too.
+? The lower part of the screen is easier to reach with the thumb. What follows from this? | Important buttons may stand at the bottom on phones | The heading of the page should stand at the bottom | The text must be read from the bottom to the top | Links at the top have to be left out completely | Many apps have their main menu there.
+? How many links fit into a menu that is always visible on a phone? | About three to five | About twelve to fifteen | Exactly one, for the start page | As many as there are pages | The rest goes behind “Menu” or “More”.
+
+= Pictures and text that adapt | Make content fluid.
+match: Which rule makes it fluid?
+  max-width: 100% = a picture is never wider than its place
+  clamp(1.5rem, 5vw, 3rem) = a heading grows with the window, within limits
+  width: min(100% - 2rem, 70ch) = a column with an edge on phones and a limit on wide screens
+  aspect-ratio: 16 / 9 = a video keeps its shape
+eval: `clamp(24, x, 48)` keeps x within the limits. In JavaScript it looks like this:
+  Math.min(48, Math.max(24, 0.05 * 320)) | 16 | 48 | 32
+  Math.min(48, Math.max(24, 0.05 * 700)) | 24 | 48 | 700
+  Math.min(48, Math.max(24, 0.05 * 1600)) | 80 | 24 | 1600
+web: The heading has 5% of the window width (`5vw`), but at least 24 and at most 48 pixels. The content is at most 700 pixels wide and centered, and on a phone it keeps 16 pixels of distance from each edge.
+  <style>
+    body { margin: 0; }
+
+  </style>
+  <main>
+    <h1>Summer school</h1>
+    <p>Two weeks by the lake.</p>
+  </main>
+  ---
+  <style>
+    body { margin: 0; }
+    main { width: min(100% - 32px, 700px); margin-inline: auto; }
+    h1 { font-size: clamp(24px, 5vw, 48px); }
+  </style>
+  <main>
+    <h1>Summer school</h1>
+    <p>Two weeks by the lake.</p>
+  </main>
+  ---
+  w: 320
+  css("h1", "font-size") === "24px" :: 24 pixels on a phone
+  near(box("h1").left, 16, 1) && near(box("h1").right, innerWidth - 16, 1) :: 16 pixels of distance from the edges
+  w: 700
+  css("h1", "font-size") === "35px" :: 5% in between
+  w: 1200
+  css("h1", "font-size") === "48px" :: 48 pixels on a wide screen
+  near(box("h1").width, 700, 2) && near(box("h1").left, innerWidth - box("h1").right, 18) :: 700 pixels wide and centered
+A component can also react to the size of its **container** and not of the window:
+```
+.place { container-type: inline-size; }
+@container (min-width: 400px) { .card { display: flex; } }
+```
+page: The same card in a narrow and in a wide place. It decides by itself.
+  w: 760
+  <style>
+    .page { display: grid; grid-template-columns: 200px 1fr; gap: 16px; }
+    .place { container-type: inline-size; }
+    .card { background: #dfe8f5; padding: 12px; }
+    img { width: 100%; }
+    @container (min-width: 400px) { .card { display: flex; gap: 14px; align-items: center; } img { width: 40%; } }
+  </style>
+  <div class="page">
+    <div class="place"><div class="card"><img src="pics/bread.svg" alt="A loaf"><p>Rye bread, dark and dense.</p></div></div>
+    <div class="place"><div class="card"><img src="pics/bread.svg" alt="A loaf"><p>Rye bread, dark and dense.</p></div></div>
+  </div>
+sort: Media query or container query?
+  @media: The layout of the whole page ; Print
+  @container: A card that is used in the sidebar and in the main part
+order: Make a fixed design fluid.
+  Find the widths given in pixels
+  Replace them by a share or a largest width
+  Set limits for headings with clamp
+  Pull the window from narrow to wide and watch
+? Why not use `font-size: 5vw` alone? | It is tiny on phones and ignores zooming | It is allowed only in the header of a page | It gives each letter another size on the page | It makes the line height smaller than zero | Mix it with rem and set limits.
+? A table, a video and a long code do not fit on the phone. What do they have in common? | Each needs a rule for the case “too wide” | All of them must be left out on a phone | All of them can be shown only as a picture | They fit as soon as the text gets smaller | Scroll within a frame, keep the ratio, or wrap.
+
+= Respect the wishes of visitors | Dark, calm and large.
+```
+@media (prefers-color-scheme: dark) { ... }
+@media (prefers-reduced-motion: reduce) { ... }
+```
+match: Who sets it, and why?
+  dark colors = people who read at night, or whose eyes are sensitive
+  reduced motion = people who get dizzy from moving pictures
+  larger letters = people who do not see well
+  high contrast = people in bright sun or with weak eyes
+page: Fake a dark system: remove the comment signs around the second `:root`.
+  <style>
+    :root { --ground: #ffffff; --text: #222222; --card: #eef1f6; }
+    /* :root { --ground: #14181f; --text: #e6e9ef; --card: #222833; } */
+    body { background: var(--ground); color: var(--text); }
+    .card { background: var(--card); padding: 16px; border-radius: 10px; }
+  </style>
+  <h1>Evening</h1>
+  <div class="card">The same page, with other values.</div>
+web: Prepare the page for both: the colors come from the variables `--ground` and `--text`, with a light standard (`white`, `#222222`) and dark values in the right media query (`#14181f`, `#e6e9ef`). Tell the browser about it as well: `color-scheme: light dark` on `:root`.
+  <style>
+    body { background: white; color: #222222; }
+  </style>
+  <h1>Evening</h1>
+  <p>Good night.</p>
+  ---
+  <style>
+    :root { color-scheme: light dark; --ground: white; --text: #222222; }
+    @media (prefers-color-scheme: dark) {
+      :root { --ground: #14181f; --text: #e6e9ef; }
+    }
+    body { background: var(--ground); color: var(--text); }
+  </style>
+  <h1>Evening</h1>
+  <p>Good night.</p>
+  ---
+  css(document.documentElement, "color-scheme").includes("dark") && css(document.documentElement, "color-scheme").includes("light") :: The browser knows that both exist
+  [...document.styleSheets].flatMap(s => [...s.cssRules]).some(r => /prefers-color-scheme:\s*dark/.test(r.conditionText ?? "") && /#14181f/i.test(r.cssText.replace("rgb(20, 24, 31)", "#14181f")) && /#e6e9ef/i.test(r.cssText.replace("rgb(230, 233, 239)", "#e6e9ef"))) :: The dark values stand in the media query
+  /background(-color)?:\s*var\(--ground\)/.test(src) && /[^-]color:\s*var\(--text\)/.test(src) :: The body uses the variables
+sort: What must change in the dark version?
+  Change: Ground and text ; Shadows that can no longer be seen
+  Can mostly stay: Photos ; Distances and sizes
+spot: What goes wrong in a dark version?
+  Text in #e6e9ef on #14181f
+  * Pure white on pure black for long texts :: The contrast is so strong that many eyes get tired.
+  * A logo with black letters on a transparent ground :: It disappears. Prepare a light version.
+  * Fields with a fixed white ground and inherited light text :: White on white.
+order: Test the settings.
+  Turn on the dark mode of your system
+  Turn on “reduce motion”
+  Set larger letters in the browser
+  Zoom to 200 percent
+  Print the page, or look at the print preview
+eval: How strong is the contrast? The formula compares two brightnesses, from 0 (black) to 1 (white).
+  (1 + 0.05) / (0 + 0.05) | 1 | 10 | 100
+  Math.round((0.5 + 0.05) / (0.2 + 0.05) * 10) / 10 | 0.3 | 2.5 | 4.5
+> 21 to 1 is the largest possible contrast. 2.2 to 1 is too little for text.
+? Why does a page for printing need its own rules? | Menus and dark areas are useless on paper | Printers cannot print letters of any size | Paper is always wider than any screen is | Pages without rules cannot be printed at all | `@media print { nav { display: none; } }`
+? A visitor turned on “reduce motion”. What do you do? | Leave out large movements, keep small changes of color | Make all of the movements twice as fast as they were | Show a message that the page needs movement to work | Nothing, since one has to be able to bear some movement | It is a wish with a reason.
+
+= Project: a page for every screen | Combine the week.
+web: Make this page adapt. **320 pixels**: one column, nothing sticks out, links at least 40 pixels high. **From 720 pixels**: `main` and `aside` side by side, with `aside` 240 pixels wide at the right. **1200 pixels**: the content (`.wrap`) is at most 1000 pixels wide and centered. The picture is always fluid.
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.6; }
+    nav { background: #1f2d3d; } nav a { color: white; }
+    aside { background: #eef1f6; padding: 16px; }
+
+  </style>
+  <nav><a href="/">Home</a> <a href="/tours">Tours</a> <a href="/contact">Contact</a></nav>
+  <div class="wrap">
+    <main>
+      <h1>Three days in the hills</h1>
+      <img src="pics/mountain.svg" alt="A snowy peak above green hills" width="800" height="480">
+      <p>We walk from hut to hut, never more than five hours a day.</p>
+    </main>
+    <aside><h2>Bring along</h2><p>Boots, a warm sweater, water.</p></aside>
+  </div>
+  ---
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.6; }
+    nav { background: #1f2d3d; display: flex; flex-wrap: wrap; } nav a { color: white; padding: 10px 14px; }
+    aside { background: #eef1f6; padding: 16px; }
+    .wrap { width: min(100% - 32px, 1000px); margin-inline: auto; display: grid; gap: 24px; }
+    img { max-width: 100%; height: auto; }
+    main { min-width: 0; }
+    @media (min-width: 720px) { .wrap { grid-template-columns: 1fr 240px; } }
+  </style>
+  <nav><a href="/">Home</a> <a href="/tours">Tours</a> <a href="/contact">Contact</a></nav>
+  <div class="wrap">
+    <main>
+      <h1>Three days in the hills</h1>
+      <img src="pics/mountain.svg" alt="A snowy peak above green hills" width="800" height="480">
+      <p>We walk from hut to hut, never more than five hours a day.</p>
+    </main>
+    <aside><h2>Bring along</h2><p>Boots, a warm sweater, water.</p></aside>
+  </div>
+  ---
+  w: 320
+  document.documentElement.scrollWidth <= innerWidth :: Nothing sticks out at 320 pixels
+  box("aside").top >= box("main").bottom && $$("nav a").every(a => box(a).height >= 40) :: One column, and large links
+  w: 800
+  near(box("aside").width, 240, 1) && box("aside").left >= box("main").right && near(box("aside").top, box("main").top) :: aside stands at the right with 240 pixels
+  box("img").right <= box("main").right + 1 :: The picture stays in its column
+  w: 1200
+  box(".wrap").width <= 1000 && near(box(".wrap").left, innerWidth - box(".wrap").right, 18) :: At most 1000 pixels wide and centered
+match: Which width shows the problem?
+  320 pixels = something with a fixed width sticks out
+  just below 720 pixels = one column becomes very wide
+  1200 pixels = lines get too long
+  2560 pixels = the content stands lost in the middle, or it is stretched
+sort: Problem of the design, or of the content?
+  Design: The columns stay side by side on a phone
+  Content: A heading of 25 words ; A photo in which nothing can be recognized when it is small
+order: Test a page for all widths.
+  Begin at 320 pixels
+  Pull the window slowly wider
+  Stop where something looks wrong
+  Repair it at this width
+  Go on to the widest
+spot: What do testers report?
+  On my tablet everything is fine
+  * When I turn the phone, the menu covers the whole screen :: Test landscape, where there is little height.
+  * I cannot zoom in :: Somewhere stands `user-scalable=no`. Take it out.
+  The text is easy to read
+? How many different layouts does a normal page need? | Often two or three | One for each device on the market | Exactly twelve, one per column | None, as the browser does it all | Most of it should adapt by itself.
+? Why test at 320 pixels, if phones are wider today? | Zoomed pages and small windows are just as narrow | Because most phones will soon be narrower again | Since browsers do not work with any other number | So that the page can be shown on a watch as well | A page zoomed to 400% on a laptop has about 320 pixels.
+? What matters more than an exact copy of the design on each device? | That everything can be read and used everywhere | That each line breaks at the same word everywhere | That the header has the same height everywhere | That nobody notices which device was used | Different is fine, broken is not.
+
+= Position | Place elements on top of others.
+|`position`|the element
+|`static`|the normal case
+|`relative`|can be moved a little, and is the reference for its children
+|`absolute`|is taken out of the flow and placed within the nearest reference
+|`fixed`|stays in the window while scrolling
+|`sticky`|scrolls along until it reaches an edge, and stays there
+page: The label sits in the corner of the card. Remove `position: relative` from the card and see where it goes.
+  <style>
+    .card { position: relative; width: 240px; background: #dfe8f5; padding: 30px 16px; margin-top: 40px; }
+    .badge { position: absolute; top: 8px; right: 8px; background: #c0392b; color: white; padding: 2px 8px; border-radius: 6px; }
+  </style>
+  <div class="card">Rye bread <span class="badge">New</span></div>
+web: Place the caption on the picture, at the bottom edge over the whole width, white on half transparent black.
+  <style>
+    figure { width: 300px; margin: 0; }
+    img { display: block; width: 100%; }
+
+  </style>
+  <figure>
+    <img src="pics/mountain.svg" alt="A snowy peak above green hills">
+    <figcaption>In May</figcaption>
+  </figure>
+  ---
+  <style>
+    figure { width: 300px; margin: 0; position: relative; }
+    img { display: block; width: 100%; }
+    figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px; color: white; background: rgb(0 0 0 / 50%); }
+  </style>
+  <figure>
+    <img src="pics/mountain.svg" alt="A snowy peak above green hills">
+    <figcaption>In May</figcaption>
+  </figure>
+  ---
+  css("figure", "position") === "relative" && css("figcaption", "position") === "absolute" :: The figure is the reference of the caption
+  near(box("figcaption").bottom, box("img").bottom, 1) && near(box("figcaption").width, box("img").width, 1) :: It lies at the bottom over the whole width
+  css("figcaption", "color") === "rgb(255, 255, 255)" && /rgba\(0, 0, 0, 0\.5\)/.test(css("figcaption", "background-color")) :: White on half transparent black
+match: Which position fits?
+  a header that stays at the top while scrolling = sticky
+  a label in the corner of a card = absolute
+  a button “Help” that is always in the corner of the window = fixed
+  a normal paragraph = static
+page: A sticky heading. Scroll in the box.
+  <style>
+    .list { height: 160px; overflow: auto; border: 1px solid #aaa; }
+    h3 { position: sticky; top: 0; background: #dfe8f5; margin: 0; padding: 8px; }
+    p { padding: 0 8px; height: 60px; }
+  </style>
+  <div class="list"><h3>Monday</h3><p>Soup</p><p>Rice</p><h3>Tuesday</h3><p>Pasta</p><p>Salad</p></div>
+sort: Is position the right tool?
+  Yes: A badge on a picture ; A cross for closing in the corner
+  No, take flex or grid: Columns ; A menu at the right edge
+spot: What is wrong?
+  .card { position: relative; } .badge { position: absolute; top: 0; }
+  * h1 { position: relative; left: 400px; } to place it at the right :: On a phone it is outside of the screen.
+  * .menu { z-index: 5; } without any position :: For normal elements outside flex and grid, z-index does nothing.
+  header { position: sticky; top: 0; }
+order: Who lies on top? From the back to the front.
+  The normal content
+  A header with z-index: 10
+  A dark layer with z-index: 20
+  A window with z-index: 30
+? An absolute element jumps to the top of the page. What is missing? | `position: relative` on its parent | `z-index: 1` on the element itself | `display: block` on its parent | `height: 100%` on the element | It looks for the nearest ancestor that has a position.
+? A sticky element does not stick. What is a common reason? | A parent has `overflow: hidden`, or `top` is missing | The page is too short for a header of this kind | Sticky works only for headings of the first level | The element must be the last one within its parent | It also only sticks within its parent.
+? A header that always stays at the top: what do you have to think of? | It takes away height, and jump targets hide behind it | It has to be written at the very end of the HTML page | It must not contain any links or pictures at any time | It can be seen only as long as nobody scrolls the page | `scroll-margin-top` moves the targets.
+
+= Movement | Use transitions with care.
+```
+button { background: navy; transition: background 200ms, transform 200ms; }
+button:hover { background: royalblue; transform: translateY(-2px); }
+```
+A **transition** turns a sudden change into a short movement.
+page: Move the mouse over the card. Then try 2000 milliseconds, and see how slow it feels.
+  <style>
+    .card { width: 200px; padding: 20px; background: #dfe8f5; border-radius: 12px; transition: transform 200ms, box-shadow 200ms; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgb(0 0 0 / 20%); }
+  </style>
+  <div class="card">Rye bread</div>
+match: What does it do?
+  transform: scale(1.1) = makes it larger, without moving the neighbors
+  transform: rotate(10deg) = turns it
+  transition: opacity 200ms = lets it fade in or out
+  @keyframes = describes a movement with several steps
+web: Give the button a transition of its background color over 200 milliseconds. Whoever wants less motion gets none: in the right media query, set `transition: none`.
+  <style>
+    button { background: navy; color: white; padding: 12px 20px; border: 0; }
+    button:hover { background: royalblue; }
+
+  </style>
+  <button>Send</button>
+  ---
+  <style>
+    button { background: navy; color: white; padding: 12px 20px; border: 0; transition: background-color 200ms; }
+    button:hover { background: royalblue; }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+  <button>Send</button>
+  ---
+  css("button", "transition-duration") === "0.2s" && /background|all/.test(css("button", "transition-property")) :: The background changes over 200 milliseconds
+  [...document.styleSheets].flatMap(s => [...s.cssRules]).some(r => /prefers-reduced-motion/.test(r.conditionText ?? "") && /transition:?[^;}]*(none|0s)/.test(r.cssText)) :: With “reduce motion” there is no transition
+page: An animation that repeats. Would you want this next to a text? Set it to run only 3 times.
+  <style>
+    @keyframes pulse { from { transform: scale(1); } 50% { transform: scale(1.15); } to { transform: scale(1); } }
+    .dot { width: 40px; height: 40px; border-radius: 50%; background: tomato; margin: 20px; animation: pulse 1s infinite; }
+    @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+  </style>
+  <div class="dot"></div>
+sort: Does the movement help?
+  Helps: A menu slides in from where it came ; A short sign that something was saved
+  Disturbs: Text that flies in with every scroll ; A picture that never stops blinking
+eval: Milliseconds and seconds.
+  200 / 1000 | 2 | 20 | 0.02
+  1000 / 60 | 60 | 6 | 16
+> A screen shows about 60 pictures per second, so each has about 17 milliseconds. `transform` and `opacity` are easy for the browser. `width`, `height` and `top` are hard work.
+order: How long should it take?
+  A button changes its color: 100 to 200 ms
+  A menu opens: 200 to 300 ms
+  A large window slides in: 300 to 400 ms
+  An animation while waiting: until it is finished
+? What is dangerous about things that flash more than three times a second? | They can cause seizures in some people | They make the screen of a phone too hot | They can delete the settings of a browser | They count as advertising in most countries | This is a firm rule: do not do it.
+? Why animate `transform` and not `left`? | It is smoother, since the layout stays the same | `left` can only be used for pictures and not for text | `transform` works without giving any duration at all | `left` moves an element to the right in some languages | The browser does not have to place everything anew.
+? How can you tell a good movement? | It explains something, and one hardly notices it | Every visitor talks about it for days afterward | It takes at least two seconds, so that all see it | It appears on every element of the page at once | If in doubt, leave it out.
+
+= Selectors for special cases | Choose without extra classes.
+match: What does it choose?
+  li:first-child = the first item of a list
+  tr:nth-child(even) = every second row of a table
+  p:not(.note) = all paragraphs except notes
+  input:invalid = fields with a wrong value
+  a[href$=".pdf"] = links to PDF files
+page: A table with stripes. Then try `:nth-child(3n)` and `tr:hover`.
+  <style>
+    table { border-collapse: collapse; }
+    td { padding: 8px 20px; }
+    tr:nth-child(even) { background: #dfe8f5; }
+  </style>
+  <table><tr><td>Rye</td><td>$4</td></tr><tr><td>Wheat</td><td>$3</td></tr><tr><td>Spelt</td><td>$5</td></tr><tr><td>Oat</td><td>$4</td></tr></table>
+web: Without changing the HTML: a line of 1 pixel **between** the items, but not after the last one; and behind each link to a PDF the text ` (PDF)`, with `::after` and `content`.
+  <style>
+    ul { list-style: none; padding: 0; }
+    li { padding: 8px 0; }
+
+  </style>
+  <ul>
+    <li><a href="/menu.pdf">Menu</a></li>
+    <li><a href="/hours">Opening hours</a></li>
+    <li><a href="/prices.pdf">Prices</a></li>
+  </ul>
+  ---
+  <style>
+    ul { list-style: none; padding: 0; }
+    li { padding: 8px 0; }
+    li:not(:last-child) { border-bottom: 1px solid #ccc; }
+    a[href$=".pdf"]::after { content: " (PDF)"; }
+  </style>
+  <ul>
+    <li><a href="/menu.pdf">Menu</a></li>
+    <li><a href="/hours">Opening hours</a></li>
+    <li><a href="/prices.pdf">Prices</a></li>
+  </ul>
+  ---
+  $$("li").map(l => parseFloat(css(l, "border-bottom-width")) + parseFloat(css(l, "border-top-width"))).reduce((a, b) => a + b) === 2 && css($$("li")[2], "border-bottom-width") === "0px" :: There are lines only between the items
+  $$("a").map(a => css(a, "content", "::after").includes("(PDF)")).join() === "true,false,true" :: Only the PDF links have the addition
+  !/class=|style="/.test(src) :: The HTML is unchanged
+eval: Which rows does `:nth-child(...)` choose out of six? The program tries it out.
+  [1, 2, 3, 4, 5, 6].filter(n => n % 2 === 0) | [ 1, 3, 5 ] | [ 2 ] | [ 2, 4 ]
+  [1, 2, 3, 4, 5, 6].filter(n => n % 3 === 0) | [ 3 ] | [ 1, 2, 3 ] | [ 1, 4 ]
+> The first is `even` or `2n`, the second is `3n`.
+`:has()` chooses an element by what it **contains**:
+```
+.card:has(img) { padding-top: 0; }          /* cards with a picture */
+label:has(:checked) { font-weight: bold; }  /* the label of a chosen field */
+```
+web: The label of the chosen option should have a background of your choice, the others none.
+  <style>
+    label { display: block; padding: 10px; }
+
+  </style>
+  <label><input type="radio" name="s" value="s"> Small</label>
+  <label><input type="radio" name="s" value="l" checked> Large</label>
+  ---
+  <style>
+    label { display: block; padding: 10px; }
+    label:has(:checked) { background: #dfe8f5; }
+  </style>
+  <label><input type="radio" name="s" value="s"> Small</label>
+  <label><input type="radio" name="s" value="l" checked> Large</label>
+  ---
+  css($$("label")[1], "background-color") !== "rgba(0, 0, 0, 0)" && css($$("label")[0], "background-color") === "rgba(0, 0, 0, 0)" :: Only the chosen one has a background
+  (await click('[value="s"]'), css($$("label")[0], "background-color") !== "rgba(0, 0, 0, 0)" && css($$("label")[1], "background-color") === "rgba(0, 0, 0, 0)") === true :: It moves along with the choice
+sort: May this text stand in `content`?
+  Yes: A decorative arrow ; An addition such as (PDF) that is not essential
+  No: The price ; A warning
+order: Which selector is the simplest that works? Try in this order.
+  A class
+  A class with a state, such as .card:hover
+  An attribute, such as [href$=".pdf"]
+  A structure, such as li:not(:last-child)
+? `li:nth-child(1)` or `li:first-child`? | They mean the same | The first begins to count at zero | The second works only in ordered lists | The first chooses all of the items | Counting begins at 1.
+? What are `::before` and `::after`? | Boxes that CSS adds inside an element, at its start and end | Rules that count before and after the page has been loaded | Elements that must be written into the HTML by hand first | Names for the element above it and the element below it | They are not in the HTML and cannot be copied.
+
+= Organize your CSS | Keep larger styles in order.
+order: One possible order for a style file.
+  Variables
+  Reset
+  Elements: body, headings, links
+  Layout of the page
+  Components: card, button, menu
+  Exceptions
+match: What belongs together?
+  .card, .card-title, .card-price = one component with its parts
+  .is-open, .is-active = a state that a script sets
+  --space, --accent = values that are needed everywhere
+  /* Header */ = a comment that shows where a part begins
+Rules can also be nested, so that everything about a card stands in one place:
+```
+.card {
+  padding: 16px;
+  & h2 { margin: 0; }
+  &:hover { border-color: navy; }
+}
+```
+web: Rewrite the four rules as **one** nested rule for `.card`. The page looks the same.
+  <style>
+    .card { padding: 16px; border: 1px solid gray; }
+    .card h2 { margin: 0; }
+    .card p { color: dimgray; }
+    .card:hover { border-color: navy; }
+  </style>
+  <div class="card"><h2>Rye</h2><p>Dark and dense.</p></div>
+  ---
+  <style>
+    .card {
+      padding: 16px;
+      border: 1px solid gray;
+      & h2 { margin: 0; }
+      & p { color: dimgray; }
+      &:hover { border-color: navy; }
+    }
+  </style>
+  <div class="card"><h2>Rye</h2><p>Dark and dense.</p></div>
+  ---
+  (src.match(/\.card\b/g) || []).length === 1 :: .card stands only once in the CSS
+  css(".card", "padding-top") === "16px" && css(".card h2", "margin-top") === "0px" :: Box and heading are as before
+  css(".card p", "color") === "rgb(105, 105, 105)" :: The text is dim gray
+  /&?:hover/.test(src) :: The hover rule is still there
+sort: Good or risky habit?
+  Good: Small classes for one job each ; Delete rules that nobody uses
+  Risky: Copy a rule and change one number ; Solve each problem with !important
+page: One button, three kinds. Add a fourth, `.btn-small`, that is smaller. How few lines do you need?
+  <style>
+    .btn { --c: #24479b; background: var(--c); color: white; border: 2px solid var(--c); padding: 10px 18px; border-radius: 8px; font: inherit; }
+    .btn-danger { --c: #b3261e; }
+    .btn-plain { background: transparent; color: var(--c); }
+  </style>
+  <button class="btn">Save</button>
+  <button class="btn btn-danger">Delete</button>
+  <button class="btn btn-plain">Cancel</button>
+spot: What will cause trouble in a year?
+  .card-price { font-weight: bold; }
+  * .left-box-2-new { ... } :: Nobody knows what it is for.
+  * #page .main div ul li a { ... } :: So specific that no other rule can beat it.
+  * /* do not touch!!! */ :: Say why. Otherwise nobody dares to clean up.
+? You need the same card, only wider. What do you do? | Let the container decide on the width | Copy the whole card and give it a new name | Set the width directly in the HTML element | Give each of the cards an id of its own | A component should not know where it stands.
+? How do you find rules that nobody uses any more? | With “Coverage” in the developer tools, and with care | By deleting everything that looks old or complicated | By asking the visitors whether they still need them | By looking for the rules with the longest names of all | Some rules are needed only after a click.
+? Ready-made systems such as Bootstrap or Tailwind: when do they help? | With many pages in a team, once you know CSS itself | Always, because then nobody has to learn any CSS at all | Never, since their pages can be read by no browser | Only when a page consists of a single paragraph of text | You will understand them faster than before.
+
+= Project: a complete, adapting website | Bring Stage 2 to an end.
+web: Design the start page of a small hotel. Needed: variables; a header with a flexible menu (at the right from 700 pixels on); a large area (`.hero`) with a background picture or gradient and readable text; rooms (`.rooms`) as a grid with columns of at least 220 pixels; cards with a picture that fills the width; a button with `:hover` and `:focus-visible`; the content at most 1100 pixels wide; nothing sticks out at 320 pixels; and a rule for `prefers-reduced-motion` or `prefers-color-scheme`.
+  <style>
+
+  </style>
+  <header>
+    <strong>Hotel Lake</strong>
+    <nav><a href="/">Home</a> <a href="/rooms">Rooms</a> <a href="/contact">Contact</a></nav>
+  </header>
+  <section class="hero"><h1>Quiet days by the water</h1><p>Twelve rooms, one lake.</p><a class="btn" href="/book">Book a room</a></section>
+  <main>
+    <h2>Rooms</h2>
+    <div class="rooms">
+      <article class="card"><img src="pics/mountain.svg" alt="View of the hills from the window"><h3>Hills</h3><p>From $80</p></article>
+      <article class="card"><img src="pics/cat.svg" alt="The house cat on the bed"><h3>Garden</h3><p>From $70</p></article>
+      <article class="card"><img src="pics/bread.svg" alt="Fresh bread for breakfast"><h3>Kitchen</h3><p>From $60</p></article>
+    </div>
+  </main>
+  ---
+  <style>
+    :root { --dark: #17324d; --accent: #c4541c; --space: 20px; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: Georgia, serif; line-height: 1.6; color: var(--dark); }
+    header { background: var(--dark); color: white; padding: 10px var(--space); }
+    nav { display: flex; flex-wrap: wrap; }
+    nav a { color: white; padding: 10px; }
+    .hero { background: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%)), url("pics/mountain.svg") center / cover; color: white; text-align: center; padding: 80px var(--space); }
+    h1 { font-size: clamp(1.8rem, 5vw, 3.2rem); line-height: 1.15; }
+    .btn { display: inline-block; background: var(--accent); color: white; padding: 14px 24px; border-radius: 10px; transition: transform 150ms; }
+    .btn:hover { transform: translateY(-2px); }
+    :focus-visible { outline: 3px solid gold; outline-offset: 3px; }
+    main { max-width: 1100px; margin-inline: auto; padding: var(--space); }
+    .rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: var(--space); }
+    .card { border: 1px solid #ccd3dd; border-radius: 12px; overflow: hidden; }
+    .card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .card h3, .card p { margin: 10px 16px; }
+    @media (min-width: 700px) { header { display: flex; justify-content: space-between; align-items: center; } }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  </style>
+  <header>
+    <strong>Hotel Lake</strong>
+    <nav><a href="/">Home</a> <a href="/rooms">Rooms</a> <a href="/contact">Contact</a></nav>
+  </header>
+  <section class="hero"><h1>Quiet days by the water</h1><p>Twelve rooms, one lake.</p><a class="btn" href="/book">Book a room</a></section>
+  <main>
+    <h2>Rooms</h2>
+    <div class="rooms">
+      <article class="card"><img src="pics/mountain.svg" alt="View of the hills from the window"><h3>Hills</h3><p>From $80</p></article>
+      <article class="card"><img src="pics/cat.svg" alt="The house cat on the bed"><h3>Garden</h3><p>From $70</p></article>
+      <article class="card"><img src="pics/bread.svg" alt="Fresh bread for breakfast"><h3>Kitchen</h3><p>From $60</p></article>
+    </div>
+  </main>
+  ---
+  w: 320
+  document.documentElement.scrollWidth <= innerWidth :: Nothing sticks out at 320 pixels
+  box($$(".card")[1]).top >= box($$(".card")[0]).bottom - 1 :: The cards stand below each other on a phone
+  w: 1300
+  box("header nav").left > box("header strong").right && innerWidth - box("header nav").right < 60 :: The menu stands at the right
+  css(".hero", "background-image") !== "none" && css(".hero h1", "color") !== css("main h2", "color") :: The large area has a picture or gradient and its own text color
+  near(box($$(".card")[0]).top, box($$(".card")[2]).top) && css(".rooms", "display") === "grid" :: Three rooms side by side in a grid
+  box(".rooms").width <= 1100 && near(box(".card img").width, box(".card").width, 4) :: At most 1100 pixels wide, and the pictures fill the cards
+  /var\(--/.test(src) && /:hover/.test(src) && /:focus-visible/.test(src) && /prefers-(reduced-motion|color-scheme)/.test(src) :: Variables, states and a wish of the visitor
+match: Which part of the category helped?
+  the menu = flexbox
+  the rooms = a grid with auto-fit
+  the text on the picture = a dark layer in the background
+  the heading = clamp
+  the jump from phone to desktop = a media query
+sort: Ready to show?
+  Ready: It works at every width ; The text can be read everywhere
+  Not yet: Only tested on your own screen ; The focus cannot be seen
+order: Your way through a design.
+  Content and HTML
+  Type and colors
+  The narrow layout
+  The wide layout
+  States and movement
+  Tests with people
+spot: A last look at the page of a colleague.
+  .rooms { display: grid; gap: 20px; }
+  * .hero { height: 400px; } with long text on a phone :: Take min-height, so that the area can grow.
+  * .btn { outline: none; } :: The keyboard focus has gone.
+  * h1 { font-size: 72px; } :: Too large for a phone. Use clamp.
+? The client says: “Make it pop more.” What do you ask? | What should the visitors do or feel that they do not now? | Which other color the client would like to see on the page | Whether the letters may be made larger, bolder and more red | How many more movements there should be on the start page | Behind a wish for looks, there is usually a goal.
+? What can you do after Stage 2? | Design pages that work on every screen | Program a page so that it answers to clicks | Store what visitors have typed into a form | Run a shop with payments on a server | In Stage 3, your pages begin to react.

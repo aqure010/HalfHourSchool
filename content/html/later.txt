@@ -1,0 +1,65 @@
+// A finished lesson waiting for its place in category 8.
+= Print and share | Prepare pages for paper and previews.
+```
+@media print {
+  nav, .ads, button { display: none; }
+  body { color: black; background: white; font-size: 11pt; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; }
+}
+```
+match: What is the rule good for?
+  display: none for nav = menus are useless on paper
+  attr(href) behind links = one cannot click on paper
+  break-inside: avoid = a card is not torn apart between two pages
+  font-size: 11pt = points are the usual unit in print
+web: Add print rules to this recipe: `nav` and `button` are not printed, and the recipe card does not break between two pages.
+  <style>
+    .recipe { border: 1px solid gray; padding: 16px; }
+
+  </style>
+  <nav><a href="/">Home</a></nav>
+  <article class="recipe"><h1>Pancakes</h1><p>Flour, milk, eggs.</p></article>
+  <button>Save</button>
+  ---
+  <style>
+    .recipe { border: 1px solid gray; padding: 16px; }
+    @media print {
+      nav, button { display: none; }
+      .recipe { break-inside: avoid; }
+    }
+  </style>
+  <nav><a href="/">Home</a></nav>
+  <article class="recipe"><h1>Pancakes</h1><p>Flour, milk, eggs.</p></article>
+  <button>Save</button>
+  ---
+  css("nav", "display") !== "none" && css("button", "display") !== "none" :: On the screen everything is still visible
+  (rules => rules.some(r => /nav/.test(r.selectorText) && r.style.display === "none") && rules.some(r => /button/.test(r.selectorText) && r.style.display === "none"))([...document.styleSheets].flatMap(s => [...s.cssRules]).filter(r => r.conditionText === "print").flatMap(r => [...r.cssRules])) :: nav and button are hidden when printing
+  [...document.styleSheets].flatMap(s => [...s.cssRules]).filter(r => r.conditionText === "print").flatMap(r => [...r.cssRules]).some(r => /recipe|article/.test(r.selectorText) && r.style.breakInside === "avoid") :: The recipe is not torn apart
+sort: What will people print?
+  Often: Recipes ; Tickets ; Directions
+  Hardly ever: The start page of a shop
+order: Look at how a page prints.
+  Open the print preview
+  Look for empty pages and cut-off tables
+  Hide what paper does not need
+  Check that the text is black on white
+page: What someone sees when a page is shared in a chat: picture, title, description. Build such a preview yourself from the values in the head.
+  <style>
+    .preview { max-width: 320px; border: 1px solid #ccc; border-radius: 10px; overflow: hidden; font-family: Arial, sans-serif; }
+    .preview img { width: 100%; display: block; }
+    .preview div { padding: 12px; }
+    .preview small { color: #666; }
+  </style>
+  <div class="preview">
+    <img src="pics/mountain.svg" alt="">
+    <div><small>example.com</small><br><strong>Three days in the hills</strong><br>From hut to hut, with a guide.</div>
+  </div>
+spot: What is missing for a good preview?
+  <meta property="og:title" content="Three days in the hills">
+  * <meta property="og:image" content="pics/hills.jpg"> :: The address must be complete, with https://.
+  * <meta property="og:description" content=""> :: Empty. Write one or two sentences.
+  <title>Three days in the hills – City walks</title>
+? Which size suits a preview picture? | About 1200 by 630 pixels | About 16 by 16 pixels | At least 8000 by 6000 pixels | As small as the icon in the tab | It is shown wide and cut at the edges.
+? Is it worth writing print rules for every page? | Only for those that people really print | For all, since the law demands it now | For none, because paper no longer exists | Only for pages without any text on them | Three lines in the main file already help everywhere.
+? What happens to dark backgrounds when printing? | Browsers usually leave them out, so the text must be dark | They are printed in color on each printer, whatever it costs | They turn the paper over, so that the text can be read | The printer refuses the page and shows an error message | White text would then be invisible.
+
