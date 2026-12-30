@@ -1,0 +1,1100 @@
+= Pictures | Show an image and describe it.
+```
+<img src="pics/cat.svg" alt="An orange cat looks into the camera" width="300" height="200">
+```
+`src` is the path to the file. `alt` is the text for everyone who cannot see the picture: blind people, search engines, and anyone whose connection fails.
+page: Look at the picture. Then break the path and see what appears. The folder also holds `mountain.svg`, `bread.svg` and `logo.svg`.
+  <h1>Our cat</h1>
+  <img src="pics/cat.svg" alt="An orange cat looks into the camera" width="300" height="200">
+web: Show `pics/bread.svg` with a width of 300 and a height of 200, and with a description of at least 10 characters that contains the word `bread`.
+  <h1>Rye bread</h1>
+  ---
+  <h1>Rye bread</h1>
+  <img src="pics/bread.svg" alt="A round loaf of bread with three cuts" width="300" height="200">
+  ---
+  $("img")?.getAttribute("src") === "pics/bread.svg" :: The path is right
+  $("img")?.naturalWidth > 0 :: The picture can be loaded
+  $("img")?.alt.length >= 10 && /bread/i.test($("img").alt) :: The description fits
+  $("img")?.getAttribute("width") === "300" && $("img").getAttribute("height") === "200" :: Width and height are given
+match: Which alt text fits?
+  a photo of the bakery on its contact page = alt="The bakery, a red house on the corner of Mill Road"
+  the logo that leads to the start page = alt="Mill Bakery, home"
+  a decorative line between two parts = alt=""
+  a chart of the sales = alt="Sales rose from 20 to 35 loaves a day"
+sort: Good alt text?
+  Good: Two children feed ducks at a pond ; Search
+  Poor: IMG_2041.jpg ; Picture ; Image of a photo showing a picture
+> Say what the picture **does** on this page. A magnifying glass on a button is “Search”, not “Magnifying glass”.
+order: Write an alt text.
+  Ask why the picture is there
+  If only for decoration, leave alt empty
+  Otherwise say in one sentence what matters
+  Leave out “picture of”
+  Read the page aloud with it
+? Why give `width` and `height` in the HTML? | The browser keeps the space free, and the text does not jump | A browser refuses to show pictures whose size it does not know | The picture file becomes smaller, and so it can load faster | They tell a search engine how important the picture may be | CSS can still change the size later.
+? What is the difference between `alt=""` and no `alt` at all? | An empty one says “skip this”, without it the file name may be read | There is none, since both of them mean that the picture has no text | An empty one hides the picture, without it the picture can be seen | Without it the picture is loaded later than with an empty one | So always write the attribute.
+? A picture does not appear. What do you check first? | The path and the exact name of the file | The number of colors in the picture | The size of the heading that stands above it | The language given in the html tag | Capital letters, ending, folder.
+
+= Formats and sizes | Choose a file that loads fast.
+match: Which format fits?
+  a photo = AVIF or WebP, with JPEG for old programs
+  a logo or an icon = SVG, sharp at every size
+  a screenshot with text = PNG or WebP
+  a short moving scene = a video, not a GIF
+A photo from a phone has 4,000 pixels in width and several megabytes. On the page it is perhaps 800 pixels wide. Make it smaller **before** you upload it.
+```
+<img src="bread-800.jpg"
+     srcset="bread-400.jpg 400w, bread-800.jpg 800w, bread-1600.jpg 1600w"
+     sizes="(max-width: 600px) 100vw, 800px"
+     alt="A round loaf" width="800" height="533" loading="lazy">
+```
+`srcset` offers several sizes. The browser takes the one that fits the screen.
+match: What does each part say?
+  bread-400.jpg 400w = this file is 400 pixels wide
+  sizes="100vw" = the picture will be as wide as the window
+  loading="lazy" = load it only when the visitor comes near
+  <picture> = offers different formats or cuts
+web: Offer the browser two files: `pics/bread.svg` with 300 pixels and `pics/mountain.svg` with 400 pixels in width (only for practice, normally it is the same picture). `src` is the smaller one. It should load only when it is needed.
+  <img src="" alt="A round loaf" width="300" height="200">
+  ---
+  <img src="pics/bread.svg" srcset="pics/bread.svg 300w, pics/mountain.svg 400w" sizes="300px" alt="A round loaf" width="300" height="200" loading="lazy">
+  ---
+  $("img").getAttribute("src") === "pics/bread.svg" :: src names the smaller file
+  /pics\/bread\.svg\s+300w/.test($("img").getAttribute("srcset")) && /pics\/mountain\.svg\s+400w/.test($("img").getAttribute("srcset")) :: srcset offers both with their widths
+  $("img").loading === "lazy" :: It loads when it is needed
+eval: How large is a photo in memory, and how long does it take? One pixel needs 3 bytes, and 1 megabyte has 8 megabits.
+  4000 * 3000 * 3 / 1e6 | 12 | 7000 | 3.6
+  5 * 8 / 10 | 0.5 | 50 | 400
+  0.1 * 8 / 10 | 8 | 0.8 | 1.25
+> The last two: 5 MB take 4 seconds at 10 megabits per second, 100 KB less than a tenth of a second.
+sort: Load it at once, or lazily?
+  At once: The large picture at the top ; The logo
+  Lazily: Pictures far down the page ; The 40 photos of a gallery
+order: Prepare a photo for a page.
+  Cut it to what matters
+  Make it as wide as it is needed
+  Save it as WebP or AVIF, and compare the quality
+  Give it a clear name
+  Write the alt text
+? Your page has a logo of 30 KB as PNG that looks blurred when enlarged. What is better? | An SVG, which is drawn anew at each size | A PNG with twice as many colors in the file | A JPEG, since it is made for clear lines | A GIF, because it needs no width or height | Such a file is often under 2 KB.
+? Why is a GIF a poor choice for a ten-second scene? | It is many times larger than a video of better quality | It can only be seen by people with a very new browser | It cannot show anything that moves for longer than a second | It has to be started by hand with a click each time | Use `<video>` without sound.
+? What does `width="800"` do to a file of 4,000 pixels? | It is shown smaller, but loaded in full | It is cut down to 800 pixels on the server | It is loaded only in part, from the left | It is shown sharp, but in fewer colors | The size of the file does not change.
+
+= A picture with a caption | Use figure and figcaption.
+```
+<figure>
+  <img src="pics/mountain.svg" alt="A snowy peak above green hills" width="400" height="240">
+  <figcaption>Mount Example in May</figcaption>
+</figure>
+```
+The `alt` text says what can be **seen**. The caption says what one should **know** about it, for everybody.
+web: Turn this into a figure with the caption `Mount Example in May`. Give the picture an alt text of at least 10 characters that is different from the caption.
+  <img src="pics/mountain.svg" width="400" height="240">
+  <p>Mount Example in May</p>
+  ---
+  <figure>
+    <img src="pics/mountain.svg" alt="A snowy peak above green hills" width="400" height="240">
+    <figcaption>Mount Example in May</figcaption>
+  </figure>
+  ---
+  !!$("figure > img") :: The picture is in a figure
+  text("figure > figcaption") === "Mount Example in May" :: The caption is right
+  $("img").alt.length >= 10 && $("img").alt !== text("figcaption") :: The alt text says something else
+  !$("p") :: No extra paragraph is left
+sort: Caption or alt text?
+  <figcaption>: Photo: Ana Ruiz, 2027 ; Figure 3: Rain in Lima by month
+  alt: A dog asleep on a red sofa
+page: A figure can hold more than pictures: code, a quotation or a table. Add a caption to the program.
+  <figure>
+    <pre><code>print("Hello")</code></pre>
+  </figure>
+web: Make the picture a link to `large.html`, so that a click leads to a larger version. The alt text should say where the link leads: `See the mountain in full size`.
+  <img src="pics/mountain.svg" alt="" width="200" height="120">
+  ---
+  <a href="large.html"><img src="pics/mountain.svg" alt="See the mountain in full size" width="200" height="120"></a>
+  ---
+  $("a > img")?.parentElement.getAttribute("href") === "large.html" :: The picture is inside the link
+  $("img").alt === "See the mountain in full size" :: The alt text says where it leads
+match: What is wrong with it?
+  a text of three sentences inside the picture = it cannot be read aloud, enlarged or translated
+  a caption without <figcaption> = nobody knows that it belongs to the picture
+  a link around a picture with alt="" = the link has no name
+  a photo without the name of the photographer = perhaps you are not allowed to use it
+order: May you use a photo from the web?
+  Find out who made it
+  Look for the license
+  Check what it demands
+  Name the author and the license, if required
+  If you find nothing, ask or take another
+? A screen reader reads both, alt text and caption. What follows from this? | They should not say the same thing | One of them must always be left out | Both should be as long as possible | The caption belongs into the alt text | Otherwise people hear everything twice.
+? When does a picture need no `<figure>`? | When it simply illustrates the text around it | When it is wider than the text around it | When it shows a person and not a thing | When it shows a real person and not only some thing | Use it if the picture could be moved elsewhere and be referred to.
+? What does the license “CC BY” demand? | That you name the author | That you pay the author | That you do not change it | That you ask each time | CC0 demands nothing at all.
+
+= Sound and video | Add media that people can control.
+```
+<video controls width="640" height="360" poster="start.jpg">
+  <source src="walk.webm" type="video/webm">
+  <source src="walk.mp4" type="video/mp4">
+  <track kind="captions" src="walk.en.vtt" srclang="en" label="English">
+  <p><a href="walk.mp4">Download the video</a></p>
+</video>
+```
+match: What does it do?
+  controls = shows the buttons for play, pause and volume
+  poster = the picture before the start
+  <source> = one of several formats, and the browser takes the first it knows
+  <track> = subtitles from a file
+  muted = starts without sound
+web: Write an audio player for `song.mp3` with visible controls, which does not load the file before someone presses play (`preload="none"`). For old browsers there is a link inside it to the same file.
+  <h1>Listen</h1>
+  ---
+  <h1>Listen</h1>
+  <audio controls preload="none" src="song.mp3">
+    <a href="song.mp3">Download the song</a>
+  </audio>
+  ---
+  !!$("audio")?.controls :: The controls can be seen
+  !!$('audio[src="song.mp3"], audio > source[src="song.mp3"]') :: The file is song.mp3
+  $("audio")?.preload === "none" :: Nothing is loaded in advance
+  $("audio a")?.getAttribute("href") === "song.mp3" :: There is a link for old browsers
+  !$("audio")?.autoplay :: It does not start by itself
+sort: Pleasant or annoying?
+  Pleasant: Subtitles that can be turned on ; A play button
+  Annoying: Music that starts by itself ; A video without a way to stop it
+> Browsers block videos that start by themselves with sound. With `muted` they are allowed, but ask yourself whether they help.
+A file with subtitles is plain text:
+```
+WEBVTT
+
+00:00.000 --> 00:03.000
+Welcome to the old town.
+```
+order: Publish a video that everybody can follow.
+  Write down what is said
+  Make the subtitles with times
+  Save the video small enough
+  Add the player with controls
+  Offer the text below it
+match: Who is helped by it?
+  captions = deaf people, and everyone on a train without headphones
+  a transcript = people who want to search or read quickly
+  a description of what is seen = blind people
+  a pause button = people who are distracted by movement
+? Videos from YouTube are often included with `<iframe>`. What is it? | A window in the page that shows another page | A video format that every browser can play | A frame drawn around a picture with CSS | A copy of the video that lies on your own web server | It brings along the other site’s tracking, too.
+? What must an `<iframe>` have for screen readers? | A `title` that says what is in it | An `alt` with a picture inside it | A `href` that leads to its page | A `lang` in the head of the page | Such as `title="Map of the bakery"`.
+? A one-minute video has 90 MB. What do you do? | Compress it, or let a video service deliver it | Upload it, and tell visitors to wait a little | Turn it into a GIF, so that it gets smaller and loops | Turn it into a GIF, so that it gets smaller | Many people pay for each megabyte.
+
+= Project: a photo page | Put pictures, captions and links together.
+web: Build a page for a small exhibition: main heading `Three drawings`, three `figure`s with the files `cat.svg`, `mountain.svg` and `bread.svg` from the folder `pics`, each with alt text, size and caption. The second and third load only when needed.
+  <h1>Three drawings</h1>
+  ---
+  <h1>Three drawings</h1>
+  <figure>
+    <img src="pics/cat.svg" alt="An orange cat looks straight ahead" width="300" height="200">
+    <figcaption>Cat, 2026</figcaption>
+  </figure>
+  <figure>
+    <img src="pics/mountain.svg" alt="A snowy peak above green hills" width="400" height="240" loading="lazy">
+    <figcaption>Mountain, 2026</figcaption>
+  </figure>
+  <figure>
+    <img src="pics/bread.svg" alt="A round loaf with three cuts" width="300" height="200" loading="lazy">
+    <figcaption>Bread, 2026</figcaption>
+  </figure>
+  ---
+  $$("figure > img").map(i => i.getAttribute("src")).join() === "pics/cat.svg,pics/mountain.svg,pics/bread.svg" :: Three figures with the three files
+  $$("img").length === 3 && $$("img").every(i => i.alt.length > 5 && i.getAttribute("width") && i.getAttribute("height")) :: Each has alt text, width and height
+  $$("figure > figcaption").length === 3 && $$("figcaption").every(f => text(f)) :: Each has a caption
+  $$("img").map(i => i.loading === "lazy").join() === "false,true,true" :: The second and third are loaded lazily
+  new Set($$("img").map(i => i.alt)).size === 3 :: The alt texts are different
+spot: What would you improve?
+  <img src="pics/cat.svg" alt="An orange cat" width="300" height="200">
+  * <img src="pics/cat.svg" alt="cat cat picture cat buy" width="300" height="200"> :: A heap of words helps nobody.
+  * <img src="C:\Users\Ana\cat.jpg" alt="A cat"> :: This path exists only on Ana’s computer.
+  * <img src="pics/cat.svg" width="300" height="200"> :: The alt text is missing.
+match: What does the visitor experience?
+  pictures of 8 MB each = a page that takes a minute
+  no width and height = the text jumps while loading
+  a wrong path = the alt text and a small broken icon
+  text only inside a picture = it cannot be found or read aloud
+sort: Is it a picture with content or a decoration?
+  Content: The photo of the apartment for rent ; A map that shows the way
+  Decoration: A wavy line at the top ; A pattern in the background
+order: Check a page with pictures.
+  Look at it in a slow connection (developer tools, Network)
+  Turn the pictures off and read it
+  Enlarge it to 200 percent
+  Open it on a phone
+? Which picture is loaded first and matters most for the feeling of speed? | The large one at the top | The small icon in the tab | The last one in the footer | The one with the longest name | Never load that one lazily.
+? How do you describe a complicated chart? | A short alt text, and the numbers in a table below | An alt text that holds all 200 of the numbers in it | Not at all, since charts can only be understood by eye | With the word “chart”, since more would be too long | That helps everyone who needs the exact values.
+? Decorative pictures are better placed ... | in the CSS as a background | in the title of the page | in an iframe of their own | in a table without lines | Then they do not appear in the content at all.
+
+= Tables | Show data in rows and columns.
+```
+<table>
+  <caption>Opening hours</caption>
+  <thead>
+    <tr><th>Day</th><th>Opens</th><th>Closes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Monday</td><td>8:00</td><td>18:00</td></tr>
+  </tbody>
+</table>
+```
+match: What does it stand for?
+  <tr> = a row
+  <th> = a cell with a heading
+  <td> = a cell with data
+  <caption> = the title of the table
+  <thead> = the rows with the column headings
+web: Make a table with the caption `Breads`, the column headings `Name` and `Price`, and two rows: `Rye`, `$4` and `Wheat`, `$3`. Use `thead` and `tbody`.
+  <!-- Your table -->
+  ---
+  <table>
+    <caption>Breads</caption>
+    <thead>
+      <tr><th>Name</th><th>Price</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Rye</td><td>$4</td></tr>
+      <tr><td>Wheat</td><td>$3</td></tr>
+    </tbody>
+  </table>
+  ---
+  text("table > caption") === "Breads" :: The table has its caption
+  $$("thead th").map(text).join() === "Name,Price" :: Two column headings in thead
+  $$("tbody tr").map(r => [...r.cells].map(text).join(" ")).join() === "Rye $4,Wheat $3" :: Two rows of data
+page: A bare table is hard to read. A few lines of CSS help. Change the color, and add a row.
+  <style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 6px 12px; text-align: left; }
+    th { background: #e8edf7; }
+  </style>
+  <table>
+    <tr><th>Bread</th><th>Price</th></tr>
+    <tr><td>Rye</td><td>$4</td></tr>
+    <tr><td>Wheat</td><td>$3</td></tr>
+  </table>
+sort: Table, list or text?
+  Table: Prices of five phones by size and memory ; Train times
+  List: Things to pack
+  Text: Why we moved to a new house
+order: Build a table.
+  Decide what one row stands for
+  Name the columns
+  Write the row with headings
+  Fill in the rows of data
+  Add a caption
+spot: Find the mistakes.
+  <tr><th>Day</th><th>Opens</th></tr>
+  * <tr><td>Monday</td></tr> :: One cell is missing in this row.
+  * <td>Tuesday</td><td>9:00</td> :: Cells need a row (tr) around them.
+  <tr><td>Friday</td><td>9:00</td></tr>
+? Why not use tables to place a menu next to the text? | A table says “data”, and it cannot adapt to a phone | Tables are shown only by browsers from before 2010 | A table may only hold numbers, but no text or links | Tables are always as wide as the whole window | Layout is a job for CSS, in Stage 2.
+? What does `<th>` give you compared to bold text in `<td>`? | A screen reader names the heading with each cell | The browser sorts the column with a click on it | The column becomes wider than all of the others | The cell can no longer be changed by any of the visitors | “Price: 4 dollars” is better than just “4 dollars”.
+
+= Headings for rows and columns | Make larger tables clear.
+```
+<tr><th scope="col">Bread</th><th scope="col">Small</th><th scope="col">Large</th></tr>
+<tr><th scope="row">Rye</th><td>$4</td><td>$6</td></tr>
+```
+`scope` says whether a heading belongs to its **column** or its **row**.
+web: Add the right `scope` to all headings, and turn the names of the breads into row headings.
+  <table>
+    <tr><th>Bread</th><th>Small</th><th>Large</th></tr>
+    <tr><td>Rye</td><td>$4</td><td>$6</td></tr>
+    <tr><td>Wheat</td><td>$3</td><td>$5</td></tr>
+  </table>
+  ---
+  <table>
+    <tr><th scope="col">Bread</th><th scope="col">Small</th><th scope="col">Large</th></tr>
+    <tr><th scope="row">Rye</th><td>$4</td><td>$6</td></tr>
+    <tr><th scope="row">Wheat</th><td>$3</td><td>$5</td></tr>
+  </table>
+  ---
+  $$('th[scope="col"]').map(text).join() === "Bread,Small,Large" :: Three column headings
+  $$('th[scope="row"]').map(text).join() === "Rye,Wheat" :: Two row headings
+  $$("td").map(text).join() === "$4,$6,$3,$5" :: The prices are normal cells
+A cell can stretch over several: `colspan="2"` over two columns, `rowspan="2"` over two rows.
+web: Replace the two cells of Sunday by a single one that stretches over both columns, with the text `closed`.
+  <table>
+    <tr><th>Day</th><th>Opens</th><th>Closes</th></tr>
+    <tr><td>Saturday</td><td>9:00</td><td>13:00</td></tr>
+    <tr><td>Sunday</td><td>-</td><td>-</td></tr>
+  </table>
+  ---
+  <table>
+    <tr><th>Day</th><th>Opens</th><th>Closes</th></tr>
+    <tr><td>Saturday</td><td>9:00</td><td>13:00</td></tr>
+    <tr><td>Sunday</td><td colspan="2">closed</td></tr>
+  </table>
+  ---
+  $$("tr").at(-1).cells.length === 2 :: The last row has two cells
+  $("[colspan]")?.colSpan === 2 && text("[colspan]") === "closed" :: The second stretches over two columns
+  near(box("[colspan]").right, box("tr").right, 6) :: It reaches the right edge
+match: How many cells do you write in this row of a table with four columns?
+  no attributes = four cells
+  one cell with colspan="2" = three cells
+  one cell with colspan="4" = a single cell
+  a cell from the row above with rowspan="2" reaches in = three normal cells beside it
+sort: scope="col" or scope="row"?
+  col: “Price”, above the numbers
+  row: “Monday”, in front of the times ; “Rye”, in front of its prices
+order: How a screen reader reads the cell “$6”.
+  It finds the heading of the row: Rye
+  It finds the heading of the column: Large
+  It says: Rye, Large, 6 dollars
+  It goes on to the next cell
+? Merged cells look good. Why use them sparingly? | They are hard to follow by ear and hard to sort | They can be used in only one table on each page | They are not shown at all on the screen of a phone | They make all of the other columns equally wide | Two simple tables are often better than one clever one.
+? What is `<tfoot>` for? | Rows with totals at the end | Notes about the whole page | The caption below the table | Rows that should be hidden | When printing, it can appear on each page.
+? A table has 14 columns. What do you do first? | Ask which of them the readers really need | Choose a font size of six pixels for it | Take a photo of it and show that instead | Turn it by 90 degrees with the help of CSS | Perhaps two smaller tables answer the question.
+
+= Tables on small screens | Keep tables usable on phones.
+page: A wide table in a narrow window. The wrapper lets it scroll sideways, without moving the page. Remove `overflow-x: auto` and see.
+  w: 300 ; 700
+  <style>
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #aaa; padding: 8px 14px; white-space: nowrap; }
+  </style>
+  <h1>Trains</h1>
+  <div class="scroll">
+    <table>
+      <tr><th>Train</th><th>Lima</th><th>Huancayo</th><th>La Oroya</th><th>Tarma</th></tr>
+      <tr><td>IC 1</td><td>7:00</td><td>12:10</td><td>10:30</td><td>14:00</td></tr>
+      <tr><td>IC 3</td><td>9:00</td><td>14:10</td><td>12:30</td><td>16:00</td></tr>
+    </table>
+  </div>
+web: Put the table into a `div` with the class `scroll` and `overflow-x: auto`, so that the page itself is never wider than the window.
+  <style>
+    td { border: 1px solid #aaa; padding: 8px 30px; white-space: nowrap; }
+  </style>
+  <table>
+    <tr><td>Monday</td><td>Tuesday</td><td>Wednesday</td><td>Thursday</td><td>Friday</td></tr>
+  </table>
+  ---
+  <style>
+    .scroll { overflow-x: auto; }
+    td { border: 1px solid #aaa; padding: 8px 30px; white-space: nowrap; }
+  </style>
+  <div class="scroll" tabindex="0">
+    <table>
+      <tr><td>Monday</td><td>Tuesday</td><td>Wednesday</td><td>Thursday</td><td>Friday</td></tr>
+    </table>
+  </div>
+  ---
+  w: 320
+  !!$(".scroll > table") :: The table lies in the wrapper
+  css(".scroll", "overflow-x") === "auto" :: The wrapper can scroll
+  document.documentElement.scrollWidth <= innerWidth :: The page is not wider than the window
+  $(".scroll").scrollWidth > $(".scroll").clientWidth :: The table itself can be moved sideways
+> With `tabindex="0"` on the wrapper, people can also reach it with the keyboard and scroll with the arrow keys.
+sort: Align numbers and text.
+  To the right: Prices with cents ; Number of visitors
+  To the left: Names of cities ; Comments
+match: What helps readers of a table?
+  equal number of decimals = amounts can be compared at a glance
+  the unit in the heading = it does not have to be repeated in every cell
+  light lines or stripes = the eye stays in its row
+  a sensible order of the rows = the most important is found first
+order: Improve a table that nobody understands.
+  Ask which question it should answer
+  Remove columns that do not help
+  Sort the rows by what matters
+  Write a caption that names the finding
+  Try it on a phone
+? How should the rows of a price comparison be sorted? | By price, or by what the reader is looking for | By the length of the name, with the shortest one at the top | In random order, so that no one is preferred | By the length of the name, the shortest first | Say in the caption how it is sorted.
+? A cell is empty. What is better? | “no data” or “–” with an explanation | A zero, because it is the same thing | A copy of the value from the row above | The word “error” in red letters | Is it zero, unknown or not applicable? The reader must be able to tell.
+? Which caption helps most? | Rye bread costs the most in all sizes | Table 4 | Overview of our prices | Data about breads and prices | It names the finding.
+
+= Lists of terms, details and progress | Use the special elements of HTML.
+match: What is it made for?
+  <details> = text that opens with a click
+  <summary> = the line that can always be seen
+  <progress> = how far something has gone
+  <meter> = a value on a scale, such as a filling level
+  <dl> = terms with explanations
+page: These work without a single line of JavaScript. Add a third question.
+  <h2>Questions</h2>
+  <details>
+    <summary>Do you deliver?</summary>
+    <p>Yes, on weekdays before 9.</p>
+  </details>
+  <details open>
+    <summary>Can I order by phone?</summary>
+    <p>Yes, until 6 in the evening.</p>
+  </details>
+  <p>Order: <progress value="2" max="3">Step 2 of 3</progress></p>
+  <p>Flour left: <meter value="20" min="0" max="100" low="25">20 kg</meter></p>
+web: Write a `details` element with the question `Is there parking?` and the answer `Yes, behind the house.` in a paragraph. It is closed at first.
+  <h2>Questions</h2>
+  ---
+  <h2>Questions</h2>
+  <details>
+    <summary>Is there parking?</summary>
+    <p>Yes, behind the house.</p>
+  </details>
+  ---
+  text("details > summary") === "Is there parking?" :: The question is in the summary
+  text("details > p") === "Yes, behind the house." :: The answer is in a paragraph
+  $("details")?.open === false :: It is closed
+  (await click("summary"), $("details").open) === true :: A click opens it
+web: Explain two terms with a description list: `HTML` as `The structure of a page` and `CSS` as `The look of a page`.
+  <h2>Terms</h2>
+  ---
+  <h2>Terms</h2>
+  <dl>
+    <dt>HTML</dt>
+    <dd>The structure of a page</dd>
+    <dt>CSS</dt>
+    <dd>The look of a page</dd>
+  </dl>
+  ---
+  $$("dl dt").map(text).join() === "HTML,CSS" :: Two terms
+  $$("dl dd").map(text).join() === "The structure of a page,The look of a page" :: Two explanations
+  $("dt").nextElementSibling?.tagName === "DD" :: Each explanation follows its term
+sort: Hide it in details?
+  Good idea: Answers to rare questions ; The full technical data of a phone
+  Bad idea: The price ; An important warning
+? What advantage does `<details>` have over your own solution with JavaScript? | Keyboard and screen readers work with it right away | It can hold more text than any other element of HTML | It is the only way to hide something on a page | It remembers what the visitor opened the last time | Less code, fewer mistakes.
+? `progress` or `meter` for “18 of 20 seats taken”? | `<meter>`, since it is a level and not a task that moves on | `<progress>`, since the seats are filled one after the other | `<progress>`, since a meter can only show percentages | `<meter>`, since progress is allowed only while loading | A download is progress, a full tank is a meter.
+order: What happens with a click on the summary?
+  The browser opens the details element
+  The text below it becomes visible
+  Everything after it moves down
+  The next click closes it again
+
+= Project: a timetable | Build a clear, complete table.
+web: Build the table for a swimming pool: caption `Pool hours`, column headings `Day`, `Lanes`, `Families` in a `thead` with `scope="col"`; three rows with row headings (`scope="row"`) `Monday`, `Saturday`, `Sunday`. Monday: `6:00–20:00`, `15:00–18:00`. Saturday: `7:00–10:00`, `10:00–18:00`. Sunday: one cell over both columns, `closed`. The table lies in a `div` with the class `scroll`.
+  <h1>City pool</h1>
+  ---
+  <h1>City pool</h1>
+  <div class="scroll">
+    <table>
+      <caption>Pool hours</caption>
+      <thead>
+        <tr><th scope="col">Day</th><th scope="col">Lanes</th><th scope="col">Families</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Monday</th><td>6:00–20:00</td><td>15:00–18:00</td></tr>
+        <tr><th scope="row">Saturday</th><td>7:00–10:00</td><td>10:00–18:00</td></tr>
+        <tr><th scope="row">Sunday</th><td colspan="2">closed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  ---
+  text(".scroll > table > caption") === "Pool hours" :: Caption and wrapper are there
+  $$('thead th[scope="col"]').map(text).join() === "Day,Lanes,Families" :: Three column headings
+  $$('tbody th[scope="row"]').map(text).join() === "Monday,Saturday,Sunday" :: Three row headings
+  $$("tbody td").length === 5 && $$("tbody td")[1].textContent.includes("15:00") :: The times are in the right cells
+  text('td[colspan="2"]') === "closed" :: Sunday has one cell for both
+sort: What belongs next to the table?
+  Yes: From when the hours are valid ; Whom to call with questions
+  No: How the table was made ; The history of the pool
+spot: What would confuse a visitor?
+  <caption>Pool hours, valid from June 1</caption>
+  * <td>8-6</td> :: Morning or evening? Write 8:00–18:00.
+  * <th scope="col"></th> :: An empty heading tells nobody what the column holds.
+  <td>10:00–18:00</td>
+match: What do you use?
+  a table with 3 rows and 3 columns = table
+  the opening hours of today only = a sentence
+  five questions with answers = details, or headings
+  steps to buy a ticket = ol
+order: From a request to a finished table.
+  “When can I swim with my children?”
+  Find out which columns answer this
+  Collect and check the times
+  Build the table
+  Let someone answer the question with it
+eval:
+  "15:00" < "6:00" | false | '15:00' | undefined
+  "06:00" < "15:00" | false | '06:00' | null
+> Times as text are compared letter by letter. With a leading zero, the order is right. You will meet this again in JavaScript.
+? Times differ in summer and winter. What is the clearest? | Two tables, each with its own caption | One table with both times in each cell | Only the summer, since more people swim then | A note that the times may be different | Show the one that is valid now first.
+? How do you check whether the table is understood? | Ask someone a question it should answer, and watch | Count how many rows and columns it has in the end | Look at it on your own screen a second time in the evening | Let the validator read it and wait for its answer | Two minutes with a real person show more than an hour alone.
+? What did the wrapper with the class `scroll` do here? | On its own, nothing yet, since the CSS is missing | It makes the table as wide as the window | It lets the table be sorted with a click | It hides the table on the screen of a phone | A class is only a name. CSS gives it an effect.
+
+= Forms | Ask people for input.
+```
+<form action="/order" method="post">
+  <label for="name">Name</label>
+  <input id="name" name="name">
+  <button>Send</button>
+</form>
+```
+Each field needs a **label**. `for` holds the `id` of its field. The `name` is the word under which the server gets the value.
+page: Click on the words “Your name”: the cursor jumps into the field. That is what the label does. Then add a field for the city.
+  <form>
+    <p><label for="n">Your name</label><br>
+    <input id="n" name="name"></p>
+    <button>Send</button>
+  </form>
+  <script>
+    document.querySelector("form").addEventListener("submit", e => {
+      e.preventDefault();
+      console.log("The server would get:", new URLSearchParams(new FormData(e.target)).toString());
+    });
+  </script>
+match: What is it for?
+  action = the address to which the data goes
+  method="post" = sends the data in the body and not in the address
+  <label> = says what belongs into the field
+  name = the word under which the server finds the value
+  <button> = sends the form
+web: Write a form with the labeled field `City` (`id` and `name` are `city`) and a button `Search`.
+  <form action="/weather">
+
+  </form>
+  ---
+  <form action="/weather">
+    <label for="city">City</label>
+    <input id="city" name="city">
+    <button>Search</button>
+  </form>
+  ---
+  $("form input#city")?.name === "city" :: The field has id and name
+  text($("#city")?.labels?.[0]) === "City" :: The label belongs to the field
+  text("form button") === "Search" :: There is a button
+sort: GET or POST?
+  GET: Search for a book ; Filter a list by color
+  POST: Send an order ; Sign in with a password
+> With GET, the values stand in the address: `/weather?city=Lima`. One can save and share this. So never use it for secrets.
+spot: Which fields have no working label?
+  <label for="mail">Mail</label> <input id="mail">
+  * <label>Phone</label> <input id="phone"> :: `for` is missing, so they are not connected.
+  * Street <input id="street"> :: Plain text is not a label.
+  <label>Zip <input name="zip"></label>
+order: What happens when you press “Send”?
+  The browser checks the fields
+  It collects all names and values
+  It sends them to the address in action
+  The server answers with a page
+? A field has no `name`. What happens when it is sent? | Its value is left out | The browser asks for a name | Its id is sent in its place | The form cannot be sent | This is a common reason for “lost” data.
+? Why is a `placeholder` not a replacement for a label? | It disappears as soon as someone types | It is not allowed to be longer than ten letters | It is sent along with the data to the server | It works only in fields for numbers | Then nobody knows any more what the field was for.
+? What is the easiest way to connect a label without `for`? | Put the field inside the label | Write the label twice, before and after | Give both of them the same class | Place them on the same line | `<label>Zip <input name="zip"></label>` works everywhere.
+
+= Kinds of fields | Choose the right input type.
+page: Try each field, best on a phone: the keyboard changes with the type.
+  <p><label>Mail <input type="email"></label></p>
+  <p><label>Phone <input type="tel"></label></p>
+  <p><label>Number of guests <input type="number" min="1" max="8" value="2"></label></p>
+  <p><label>Date <input type="date"></label></p>
+  <p><label>Password <input type="password"></label></p>
+  <p><label>Color <input type="color" value="#24479b"></label></p>
+  <p><label>How spicy? <input type="range" min="0" max="10"></label></p>
+match: Which type fits?
+  ana@example.com = type="email"
+  a day in the calendar = type="date"
+  the number of tickets = type="number"
+  a search word = type="search"
+  a secret = type="password"
+web: Write three labeled fields: `Email` for a mail address, `Guests` for a number from 1 to 8 with 2 filled in, and `Day` for a date. The names are `email`, `guests` and `day`.
+  <form>
+
+  </form>
+  ---
+  <form>
+    <p><label>Email <input type="email" name="email"></label></p>
+    <p><label>Guests <input type="number" name="guests" min="1" max="8" value="2"></label></p>
+    <p><label>Day <input type="date" name="day"></label></p>
+  </form>
+  ---
+  $$("form input").map(i => i.name).join() === "email,guests,day" :: Three fields with the right names
+  $$("form input").map(i => i.type).join() === "email,number,date" :: The types fit
+  $('[name="guests"]').min === "1" && $('[name="guests"]').max === "8" && $('[name="guests"]').value === "2" :: Guests go from 1 to 8, with 2 filled in
+  $$("input").every(i => i.labels.length) :: Every field has a label
+sort: type="number", or better text?
+  Number: Number of guests ; Weight in kilograms
+  Text: Zip code ; Credit card number ; Phone number
+> Zip codes and phone numbers are not amounts. Nobody adds them up, and a zero at the start would be lost.
+match: What does the browser do for you?
+  type="email" = shows a keyboard with @ and checks the form of the address
+  type="date" = shows a calendar
+  type="password" = hides the letters
+  inputmode="numeric" = shows a keyboard with digits, for text
+order: Plan a field.
+  Do we need this information at all?
+  What do people call it? That is the label
+  Which type fits?
+  Is there a sensible value to begin with?
+  What may go wrong while typing?
+? For the date of birth, a calendar opens on today’s month. What is better? | Three fields for day, month and year | A calendar that shows ten years at once | A list with all of the days since 1900 | A slider from the year 1900 until today | Nobody wants to go back 500 months.
+? Why not ask for the phone number “just in case”? | Each extra field makes some people give up | Phone numbers cannot be stored by servers | The form would no longer fit on a phone | Browsers do not allow more than five fields | And you would have to protect data you do not need.
+? What does `type="email"` really check? | Only whether it looks like an address | Whether the mailbox exists at all | Whether the address belongs to the visitor | Whether the address was used before | To be sure, you must send a mail.
+
+= Choices | Offer a few or many options.
+```
+<fieldset>
+  <legend>Size</legend>
+  <label><input type="radio" name="size" value="s"> Small</label>
+  <label><input type="radio" name="size" value="l"> Large</label>
+</fieldset>
+```
+match: Which one do you take?
+  exactly one of three = radio buttons
+  as many as you like = checkboxes
+  one of 200 countries = a select menu, or a field with suggestions
+  a long message = textarea
+  yes or no = one checkbox
+page: Radio buttons with the same `name` belong together: only one can be on. Give one of them another name and see.
+  <p>
+    <label><input type="radio" name="drink" value="tea" checked> Tea</label>
+    <label><input type="radio" name="drink" value="coffee"> Coffee</label>
+  </p>
+  <p>
+    <label><input type="checkbox" name="with" value="milk"> Milk</label>
+    <label><input type="checkbox" name="with" value="sugar"> Sugar</label>
+  </p>
+  <p><label>City
+    <select name="city">
+      <option value="">Please choose</option>
+      <option>Lima</option>
+      <option>Cusco</option>
+    </select>
+  </label></p>
+web: Ask for the delivery: a `fieldset` with the legend `Delivery` and the choices `Pick up` (value `pickup`) and `By bike` (value `bike`), of which exactly one can be chosen, with `Pick up` already on. The name is `delivery`.
+  <form>
+
+  </form>
+  ---
+  <form>
+    <fieldset>
+      <legend>Delivery</legend>
+      <label><input type="radio" name="delivery" value="pickup" checked> Pick up</label>
+      <label><input type="radio" name="delivery" value="bike"> By bike</label>
+    </fieldset>
+  </form>
+  ---
+  text("fieldset > legend") === "Delivery" :: The group has its legend
+  $$('fieldset input[type="radio"][name="delivery"]').map(i => i.value).join() === "pickup,bike" :: Two radio buttons with the same name
+  $$("input").map(i => text(i.labels[0])).join() === "Pick up,By bike" :: Both have labels
+  $('[value="pickup"]').checked :: Pick up is already on
+  (await click('[value="bike"]'), $$("input:checked").length) === 1 :: Only one can be on
+web: A menu `Country` (name `country`) with the choices `Peru` (value `PE`) and `Chile` (value `CL`). At first `Please choose` is shown, with an empty value. Below it a labeled text area `Message` with the name `message` and 5 rows.
+  <form>
+
+  </form>
+  ---
+  <form>
+    <p><label>Country
+      <select name="country">
+        <option value="">Please choose</option>
+        <option value="PE">Peru</option>
+        <option value="CL">Chile</option>
+      </select>
+    </label></p>
+    <p><label>Message<br>
+      <textarea name="message" rows="5"></textarea>
+    </label></p>
+  </form>
+  ---
+  $$("select[name=country] option").map(o => o.value).join() === ",PE,CL" :: Three options with the right values
+  $("select").value === "" && text("select option:checked") === "Please choose" :: At first nothing is chosen
+  $("textarea[name=message]")?.rows === 5 :: The text area has 5 rows
+  $("select").labels.length === 1 && $("textarea").labels.length === 1 :: Both have labels
+sort: Radio buttons or checkboxes?
+  Radio: Small, medium or large ; Pay by card or in cash
+  Checkbox: Which days suit you? ; Allergies
+? What is `<legend>` good for? | It names the question to which the choices belong | It shows a small help text when the mouse is above it | It explains the colors that are used in the form | It counts how many of the choices have been made | “Pick up” alone would not say what it is about.
+? A box “Yes, send me advertising” is already ticked. What do you think of it? | It is a trick, and in many countries not allowed | It is needed, because a checkbox must have a first value | It is needed, as a checkbox needs a first value | It is harmless, because nobody reads such lines | Consent must be given actively.
+? There are three choices. Radio buttons or a select menu? | Radio buttons, since all are visible at once | A menu, because it looks more tidy on a page | A menu, since radio buttons need more code | Radio buttons, since a menu needs ten entries | Menus hide what one could choose.
+
+= Let the browser check | Require and limit input.
+page: Press Send with empty fields. The browser itself tells you what is missing. Then try “abc” as a zip code.
+  <form>
+    <p><label>Mail (required) <input type="email" name="mail" required></label></p>
+    <p><label>Zip code, 5 digits <input name="zip" pattern="[0-9]{5}" inputmode="numeric" required></label></p>
+    <p><label>Comment <input name="c" maxlength="20"></label></p>
+    <button>Send</button>
+  </form>
+  <script>document.querySelector("form").addEventListener("submit", e => { e.preventDefault(); console.log("All good, it would be sent."); });</script>
+match: What does the attribute demand?
+  required = something must be entered
+  minlength="8" = at least 8 characters
+  max="10" = not more than 10, for numbers and dates
+  pattern="[A-Z]{3}" = exactly three capital letters
+  step="0.5" = only whole and half numbers
+web: Add the checks: the name is required, the password needs at least 10 characters and is required, and the code consists of exactly 4 digits.
+  <form>
+    <p><label>Name <input name="name"></label></p>
+    <p><label>Password <input name="pw" type="password"></label></p>
+    <p><label>Code <input name="code"></label></p>
+    <button>Send</button>
+  </form>
+  ---
+  <form>
+    <p><label>Name <input name="name" required></label></p>
+    <p><label>Password <input name="pw" type="password" minlength="10" required></label></p>
+    <p><label>Code <input name="code" pattern="[0-9]{4}"></label></p>
+    <button>Send</button>
+  </form>
+  ---
+  $("[name=name]").required && $("[name=pw]").required && !$("form").checkValidity() :: Name and password are required
+  $("[name=pw]").minLength === 10 :: The password needs 10 characters
+  (await type("[name=code]", "12a4"), $("[name=code]").checkValidity()) === false :: 12a4 is refused
+  (await type("[name=code]", "12345"), $("[name=code]").checkValidity()) === false :: 12345 is refused
+  (await type("[name=code]", "0420"), $("[name=code]").checkValidity()) === true :: 0420 is accepted
+sort: Sensible rule or trouble for people?
+  Sensible: The date of travel is not in the past ; The password has at least 10 characters
+  Trouble: A name may only have letters from A to Z ; The phone number must not hold spaces
+> Names such as José, O’Brien, Nguyễn or Müller-Lüdenscheid are normal. Be generous with what you accept.
+order: Errors in a form that help.
+  Say before the input what is expected
+  Check when the person leaves the field, or on sending
+  Write the message next to the field
+  Say what to do, not only that it is wrong
+  Keep everything that was typed
+eval:
+  /^[0-9]{5}$/.test("0123a") | true | '0123' | null
+  /^[0-9]{5}$/.test("01234") | false | '01234' | 5
+  "  Ana ".trim() === "Ana" | false | 'Ana' | undefined
+? Do the checks of the browser protect your server? | No, anyone can send data without your page | Yes, since the browser stops everything that is wrong | Yes, as long as the form is sent with method post | No, because checks work only on a phone | The server must check everything again.
+? A field needs a certain form. Where do you say so? | In the label or right below, before the input | In the message that appears after a mistake | In the help pages, which are linked in the footer | In the placeholder, so that it leaves when they type | Such as “5 digits”.
+? Message: “Invalid input”. What is a better one? | Please enter a date after June 1, such as 2027-06-14 | Error 422 in field 3: the validation of the input failed | Your input was wrong, so please try again with another one | Invalid date, contact the administrator of this website | It names the problem and shows the way out.
+
+= Help people fill it in | Make forms quick and friendly.
+match: What does it do?
+  autocomplete="email" = the browser offers the stored address
+  autocomplete="new-password" = the browser suggests a strong password
+  <datalist> = suggestions while typing
+  aria-describedby="hint" = connects a field with its help text
+  autofocus = the cursor stands here at once
+web: Connect the hint with the field, and let the browser fill in name and mail: `autocomplete` is `name` and `email`.
+  <form>
+    <p><label>Name <input name="name"></label></p>
+    <p><label for="m">Mail</label> <input id="m" name="mail" type="email"><br>
+    <small id="hint">We use it only for this order.</small></p>
+    <button>Order</button>
+  </form>
+  ---
+  <form>
+    <p><label>Name <input name="name" autocomplete="name"></label></p>
+    <p><label for="m">Mail</label> <input id="m" name="mail" type="email" autocomplete="email" aria-describedby="hint"><br>
+    <small id="hint">We use it only for this order.</small></p>
+    <button>Order</button>
+  </form>
+  ---
+  $("[name=name]").autocomplete === "name" && $("[name=mail]").autocomplete === "email" :: The browser can fill in both
+  $("#m").getAttribute("aria-describedby") === "hint" && !!$("#hint") :: The hint belongs to the field
+web: Offer suggestions for the city: a `datalist` with `Lima`, `Cusco` and `Quito`, connected to the field with `list`.
+  <label>City <input name="city"></label>
+  ---
+  <label>City <input name="city" list="cities"></label>
+  <datalist id="cities">
+    <option value="Lima">
+    <option value="Cusco">
+    <option value="Quito">
+  </datalist>
+  ---
+  !!$("[name=city]").list :: The field is connected with a datalist
+  [...$("[name=city]").list.options].map(o => o.value).join() === "Lima,Cusco,Quito" :: It offers the three cities
+sort: Which button text is clear?
+  Clear: Send order ; Create account ; Save changes
+  Unclear: OK ; Submit ; Go
+order: The fields of an order, from easy to personal.
+  What do you want?
+  How many?
+  Where should it go?
+  Your name and mail
+  Look at it all once more
+  Send order
+spot: What makes this form tiresome?
+  <label>Name <input name="name" autocomplete="name"></label>
+  * <label>Repeat your mail <input name="mail2"></label> :: Most people copy it. Show the address once more at the end instead.
+  * <button type="reset">Clear all</button> :: One wrong click, and everything is gone.
+  * <label>Title <input name="title" required></label> :: Is it really needed? And why required?
+? What do buttons inside a form do if you write nothing else? | They send the form | They clear the form | They do nothing at all | They go one page back | For other jobs write `type="button"`.
+? How do you mark required fields? | With the word “required”, or mark the optional ones | Not at all, since most people will notice it soon enough | Not at all, since people will notice it soon | With a sound when the cursor enters the field | A star alone needs an explanation.
+? A long form loses all input when the connection breaks. What helps? | Several steps, with the input kept in between | A note that people should type faster next time | A larger button, so that it can be found quickly | A form without labels, so that it is shorter | You will learn how to store input in Stage 4.
+
+= Project: an order form | Build a complete form.
+web: Build the order form of a bakery (`method="post"`, `action="/order"`): `Name` (`name`, required), `Email` (`email`, type email, required), `Bread` as a menu (`bread`) with at least two breads, `Loaves` (`count`, number from 1 to 10, starting at 1), a group with the legend `Pick up` and two radio buttons (`time`), and a button with a clear text. Every field has a label.
+  <h1>Order bread</h1>
+  <form>
+
+  </form>
+  ---
+  <h1>Order bread</h1>
+  <form method="post" action="/order">
+    <p><label>Name <input name="name" autocomplete="name" required></label></p>
+    <p><label>Email <input type="email" name="email" autocomplete="email" required></label></p>
+    <p><label>Bread
+      <select name="bread">
+        <option>Rye</option>
+        <option>Wheat</option>
+      </select>
+    </label></p>
+    <p><label>Loaves <input type="number" name="count" min="1" max="10" value="1"></label></p>
+    <fieldset>
+      <legend>Pick up</legend>
+      <label><input type="radio" name="time" value="morning" checked> Morning</label>
+      <label><input type="radio" name="time" value="evening"> Evening</label>
+    </fieldset>
+    <button>Send order</button>
+  </form>
+  ---
+  $("form").method === "post" && $("form").getAttribute("action") === "/order" :: The form goes to /order by post
+  $("[name=name]")?.required && $("[name=email]")?.required && $("[name=email]").type === "email" :: Name and mail are required
+  $("select[name=bread]")?.options.length >= 2 :: A menu with at least two breads
+  $("[name=count]")?.type === "number" && $("[name=count]").min === "1" && $("[name=count]").max === "10" && $("[name=count]").value === "1" :: Loaves from 1 to 10
+  text("fieldset legend") === "Pick up" && $$("fieldset input[type=radio][name=time]").length === 2 :: A group with two times
+  $$("input, select").every(i => i.labels.length === 1) :: Every field has exactly one label
+  text("form button").length > 3 && !/^(submit|ok|send)$/i.test(text("form button")) :: The button says what happens
+match: What does the server get?
+  <input name="count" value="3"> = count=3
+  a radio button that is not on = nothing
+  a field without a name = also nothing
+  <option value="R">Rye</option>, chosen = the value R and not the word Rye
+sort: Who must do it?
+  Your HTML: Labels and types ; Required fields
+  The server: Store the order ; Send a mail ; Check everything again
+order: Test a form.
+  Fill it in only with the keyboard
+  Send it empty
+  Type nonsense into each field
+  Use it on a phone
+  Watch another person use it
+spot: What did the tester find?
+  <label>Name <input name="name"></label>
+  * <input name="street" placeholder="Street"> :: No label, only a placeholder.
+  * <label>Loaves <input type="text" name="count"></label> :: For an amount, type="number" is better.
+  * <div class="button">Send</div> :: Not a real button: it cannot be reached by keyboard and sends nothing.
+? In which order does the Tab key go through the fields? | In the order in which they stand in the HTML | From the shortest to the longest one of them | In the alphabetical order of all the labels | From the right edge to the left edge of the page | So write them in a sensible order.
+? The form is sent. What should the visitor see? | A confirmation with what was ordered and what happens next | The empty form again, ready for the next order of bread | The start page of the bakery with its latest news | Nothing, because a mail will arrive in the evening | Otherwise people send it twice.
+? Why ask as little as possible? | Fewer people give up, and there is less to protect | A server can hold only a few values for each person | Because long forms are not shown by most browsers | Since more than five labels are not allowed in HTML | A good form respects the time of others.
+
+= Access from the start | Build for eyes, ears and hands.
+About one person in six lives with a disability. Others have a broken arm, bright sun on the screen, or an old phone. Most of what they need comes **free** with correct HTML.
+match: Who uses it?
+  Tab and Enter = people who cannot use a mouse
+  a screen reader = blind people
+  200% zoom = people with weak eyes
+  captions = deaf people, and people on a noisy train
+  clear words = everyone, above all people who are tired or learning the language
+web: Make this page usable with a keyboard and a screen reader, without changing the visible words. The heading, the button and the link must be real ones (the link leads to `/help`), and the picture gets an alt text.
+  <div class="big">Tickets</div>
+  <img src="pics/logo.svg" width="80" height="80">
+  <div onclick="buy()">Buy a ticket</div>
+  <span class="blue">Help</span>
+  ---
+  <h1>Tickets</h1>
+  <img src="pics/logo.svg" alt="City Theater" width="80" height="80">
+  <button onclick="buy()">Buy a ticket</button>
+  <a href="/help">Help</a>
+  ---
+  text("h1") === "Tickets" :: The heading is a heading
+  text("button") === "Buy a ticket" :: The button is a button
+  $("a")?.getAttribute("href") === "/help" && text("a") === "Help" :: The link is a link
+  $("img").hasAttribute("alt") :: The picture has an alt text
+sort: Button or link?
+  <button>: Add to the cart ; Open the menu ; Play
+  <a>: Go to the contact page ; Read the whole article
+> A link **goes** somewhere. A button **does** something.
+order: A test that takes five minutes.
+  Put the mouse away
+  Go through the page with Tab
+  Can you always see where you are?
+  Press Enter on links and buttons
+  Zoom to 200 percent and look again
+spot: Where do keyboard users get stuck?
+  <button>Buy</button>
+  * <div onclick="buy()">Buy</div> :: Tab does not stop here.
+  * <a onclick="open()">Menu</a> :: Without href, a link cannot be reached by Tab.
+  <a href="/help">Help</a>
+match: The first rule of ARIA is: do not use ARIA if HTML has an element for it.
+  <div role="button" tabindex="0"> = write <button>
+  <div role="navigation"> = write <nav>
+  <span role="heading" aria-level="2"> = write <h2>
+  <button aria-label="Close">×</button> = good use, since × is no word
+? An information is shown only by the color red. What is the problem? | Many people cannot tell red from green | Red uses more electricity than other colors | Screens show red later than other colors | Red text cannot be printed on paper | Add a word or a sign.
+? Is accessible design only for a few? | No, everyone gains, and in many countries it is the law | Yes, but it is a nice gesture to those few people | Yes, since most people see and hear perfectly well | Yes, since most people can see and hear perfectly well today | Think of ramps: made for wheelchairs, used by parents with strollers.
+? Which tool finds many problems by itself? | The accessibility check in the developer tools | The spelling check of the word processor | The clock at the lower edge of the screen | A second copy of the page that lies on another server | It finds perhaps a third. The rest needs people.
+
+= Languages and directions | Write pages for the whole world.
+```
+<html lang="en">
+...
+<p>The word <span lang="de">Gemütlichkeit</span> has no exact match.</p>
+<p lang="ar" dir="rtl">مرحبا بالعالم</p>
+```
+match: Which code is it?
+  lang="es" = Spanish
+  lang="pt-BR" = Portuguese as in Brazil
+  lang="ur" = Urdu
+  dir="rtl" = written from right to left
+page: Arabic and Urdu run from right to left. Remove `dir="rtl"` and look at the full stop and the list.
+  <div lang="ur" dir="rtl">
+    <h2>خوش آمدید</h2>
+    <ul><li>پہلا</li><li>دوسرا</li></ul>
+    <p>یہ اردو ہے.</p>
+  </div>
+web: Mark the French sentence and the Arabic one with their languages. The Arabic one also needs its direction.
+  <p>In France they say: <q>Bon appétit</q></p>
+  <p>مرحبا بالعالم</p>
+  ---
+  <p>In France they say: <q lang="fr">Bon appétit</q></p>
+  <p lang="ar" dir="rtl">مرحبا بالعالم</p>
+  ---
+  $("q").lang === "fr" :: The quotation is marked as French
+  $$("p")[1].lang === "ar" :: The second paragraph is marked as Arabic
+  css($$("p")[1], "direction") === "rtl" :: And it runs from right to left
+sort: What does the browser do with `lang`?
+  It uses it: Choose the voice of the screen reader ; Hyphenate words correctly ; Offer a translation
+  It does not: Translate the text by itself ; Change the time of day
+web: Offer the page in two languages: a `nav` with links to `/en/` and `/es/`. The texts are `English` and `Español`, each in its own language, with `lang` and `hreflang` on the link to Spanish.
+  <!-- Your language menu -->
+  ---
+  <nav aria-label="Language">
+    <ul>
+      <li><a href="/en/">English</a></li>
+      <li><a href="/es/" lang="es" hreflang="es">Español</a></li>
+    </ul>
+  </nav>
+  ---
+  $$("nav a").map(a => a.getAttribute("href")).join() === "/en/,/es/" :: Two links with the right addresses
+  $$("nav a").map(text).join() === "English,Español" :: Each language in its own words
+  $('a[href="/es/"]').lang === "es" && $('a[href="/es/"]').hreflang === "es" :: The Spanish link is marked
+order: Prepare a page for translation.
+  Put no text into pictures
+  Leave room, since German is longer than English
+  Write dates clearly, such as 4 June 2027
+  Set lang on the html element of every version
+  Link the versions with each other
+? Why not use flags for languages? | A flag stands for a country, not for a language | Flags cannot be shown on the screens of phones | Flags have too many colors for a small menu | Screen readers would play the national anthem | Which flag would you take for Arabic, or for Spanish in Peru?
+? `06/04/2027` on an international page. What is the problem? | It is April 6 for some and June 4 for others | It is too short for any search engine to be able to find | Numbers cannot be translated by any program | It is too short for a search engine to find | Write out the month.
+? What does `translate="no"` do? | It tells translation programs to leave a name as it is | It forbids visitors to read the page in their language | It hides the text from people in all other countries | It switches the page back to the language it was written in | Useful for brand names and code.
+
+= Test on real devices | Find out what others see.
+match: What do you try in the developer tools?
+  the button with the phone = the page at the size of a phone
+  Network, “Slow 4G” = how long others wait
+  Elements = what the browser made of your code
+  Console = messages and errors
+page: The same page at two widths. What disturbs you in the narrow one? Repair it by leaving out the fixed width.
+  w: 320 ; 800
+  <div style="width: 600px; background: #e8edf7; padding: 10px">
+    <h1>Market day</h1>
+    <p>Every Saturday from 7 to 13 on the square in front of the town hall, in any weather.</p>
+  </div>
+web: Repair the page so that it does not get wider than the window at 320 pixels. The picture should not stick out, either: `max-width: 100%`.
+  <div style="width: 600px">
+    <h1>Market day</h1>
+    <img src="pics/mountain.svg" alt="The market in front of the hills" width="400" height="240">
+  </div>
+  ---
+  <div>
+    <h1>Market day</h1>
+    <img src="pics/mountain.svg" alt="The market in front of the hills" width="400" height="240" style="max-width: 100%; height: auto">
+  </div>
+  ---
+  w: 320
+  document.documentElement.scrollWidth <= innerWidth :: Nothing sticks out at 320 pixels
+  $("img").alt.length > 0 && box("img").width <= 320 :: The picture fits in
+  w: 800
+  near(box("img").width, 400) :: On a wide screen the picture has its full size
+sort: Will you notice it on your own computer?
+  Yes: A typing mistake in a heading
+  Hardly: The page takes 12 seconds on a slow phone ; The buttons are too small for a thumb
+order: Before you show a page to others.
+  Validate the HTML
+  Look at it narrow and wide
+  Go through it with the keyboard
+  Test every link and the form
+  Ask one person to try it
+spot: Which reports from testers are useful?
+  At 320 pixels the menu covers the heading.
+  * It does not work. :: Ask: what did you do, what happened, on which device?
+  With Tab I cannot reach the button “Send”.
+  * I would like it more modern. :: Ask what exactly disturbs them.
+match: Which cause fits?
+  a horizontal scroll bar on a phone = something has a fixed width
+  tiny text on a phone = the viewport line is missing
+  a picture that looks squeezed = only width or only height was changed
+  the old version still appears = the browser kept a copy
+? Which browsers should you test? | At least Chrome, Safari and Firefox | Only the one that you use yourself | Only the oldest one that you can find | None, because all browsers are equal | Safari matters on every iPhone.
+? Where do you see how a page behaves with a slow connection? | In the developer tools under Network | In the settings of the computer | In the source code of the page | At the bottom of the validator’s report | Load the page once with “Slow 4G”.
+? A friend says “it looks strange on my phone”. What do you ask for? | A screenshot and the name of the phone | The number of apps that are installed | The password, to look at it yourself | A new phone, since the old one is broken | With a picture, half of the work is done.
+
+= Project: a complete site with three pages | Bring Stage 1 to an end.
+web: Write the contact page of a site. Needed: the complete frame with title and description; a `header` with a `nav` of three links, of which `Contact` is marked as the current page; `main` with a `h1`, a table of opening hours with a caption, a picture with alt text, and a form (post) with a labeled required mail field, a labeled text area and a button; a `footer`. No `div` is needed.
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+
+  </head>
+  <body>
+
+  </body>
+  </html>
+  ---
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Contact – Mill Bakery</title>
+    <meta name="description" content="Opening hours, address and a form to write to Mill Bakery in Springfield.">
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/breads">Breads</a></li>
+          <li><a href="/contact" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <h1>Contact</h1>
+      <img src="pics/bread.svg" alt="A round loaf from our oven" width="300" height="200">
+      <table>
+        <caption>Opening hours</caption>
+        <tr><th scope="row">Monday to Friday</th><td>7:00–18:00</td></tr>
+        <tr><th scope="row">Saturday</th><td>7:00–13:00</td></tr>
+      </table>
+      <h2>Write to us</h2>
+      <form method="post" action="/message">
+        <p><label>Email <input type="email" name="email" autocomplete="email" required></label></p>
+        <p><label>Message<br><textarea name="message" rows="5" required></textarea></label></p>
+        <button>Send message</button>
+      </form>
+    </main>
+    <footer>
+      <p>&copy; Mill Bakery</p>
+    </footer>
+  </body>
+  </html>
+  ---
+  document.title.length > 5 && $('meta[name="description"]')?.content.length > 30 :: Title and description
+  $$("header nav a").length === 3 && text('[aria-current="page"]') === "Contact" :: Three links, and Contact is the current page
+  !!$("main h1") && !!$("main table caption") && $$("main th").length > 0 :: Heading and table with a caption and headings
+  $("main img")?.alt.length > 5 && $("main img").naturalWidth > 0 :: A picture with alt text that loads
+  $("main form")?.method === "post" && $("form input[type=email]")?.required && !!$("form textarea") && !!$("form button") :: The form has all its parts
+  $$("form input, form textarea").every(i => i.labels.length && i.name) :: Every field has a label and a name
+  !!$("body > footer") && !$("div") :: A footer, and no div
+match: Which element of Stage 1 do you need?
+  the visitor should compare prices = table
+  the visitor should tell you something = form
+  the visitor should go to another page = a
+  the visitor should start something on this page = button
+sort: What is still missing for a real site?
+  CSS: Colors and type ; Columns on a wide screen
+  JavaScript: A picture gallery to leaf through
+  A server: Receive the messages of the form
+order: Your site, file by file.
+  index.html with the menu
+  The other pages with the same menu
+  The folder with pictures
+  Check all links
+  Style it, in the next stage
+spot: A last check of the whole site.
+  <title>Contact – Mill Bakery</title>
+  * <a href="breads.html">Breads</a> on one page, and <a href="bread.html">Breads</a> on another :: One of the two leads nowhere.
+  * the same <title> on all three pages :: Each page needs its own.
+  <html lang="en"> on every page
+? What makes good HTML worth the effort? | It works everywhere, even if CSS or JavaScript fails | It is shorter than all other ways to write a page | It makes a page appear first in all of the searches | It prevents others from copying the text of the page | Content first, then looks, then behavior.
+? What can you do now? | Write complete pages that are clear and usable by all | Design pages with columns, colors and moving parts | Program a shop with a cart and with payments | Run a server that receives the messages of a form | Stage 2 makes your pages beautiful.
