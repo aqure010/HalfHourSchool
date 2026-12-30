@@ -1,7 +1,7 @@
 import { $, $$, esc, rich, auto, playIcon, toast } from './ui.js';
 import { play, stop, record } from './audio.js';
 import { html as playHtml, bind as playBind, PLAY } from './activities.js';
-import { activityDone } from './store.js';
+import { activityDone, state } from './store.js';
 import { mouthSvg, bindMouth } from './mouth.js';
 let D = { letters: [], places: {} }; const by = {};
 export const setData = d => { D = d; d.letters.forEach(l => { by[l.c] = l; }); };
@@ -46,7 +46,7 @@ export const renderBlocks = body => body.map(b => PLAY.has(b.t) ? playHtml[b.t](
 // Turns on the interactive practice of a lesson and keeps count of what is finished.
 export function bindActivities(root, body, lesson, onCount) {
   const acts = body.filter(b => PLAY.has(b.t));
-  $$('[data-act]', root).forEach((el, i) => playBind[acts[i].t](el, acts[i], () => { el.classList.add('solved'); onCount(activityDone(lesson, i).length, acts.length); }));
+  $$('[data-act]', root).forEach((el, i) => playBind[acts[i].t](el, { ...acts[i], id: `${state.course}/${lesson}/${i}` }, () => { el.classList.add('solved'); onCount(activityDone(lesson, i).length, acts.length); }));
 }
 export function bindMedia(root) {
   bindMouth(root, D.places, D.letters); bindAloud(root);

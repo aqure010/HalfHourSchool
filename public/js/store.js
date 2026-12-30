@@ -1,6 +1,6 @@
 // Progress: on the server for signed-in learners, on this device for everyone else.
 import { mark, summarise, analyse, RULES } from './rules.js';
-const KEY = 'openlisan:v1';
+const KEY = 'hhs:v1';
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) ?? []; } catch { return []; } };
 const write = a => { try { localStorage.setItem(KEY, JSON.stringify(a)); return true; } catch { return false; } };
 export const state = { course: 'quranic-arabic', user: null, clientId: null, attempts: [], best: null, sum: null, analysis: null, offline: false };
@@ -21,7 +21,7 @@ export async function openCourse(id) {
   refresh();
 }
 // Interactive practice finished on this device, by lesson. It does not affect grades.
-const DONE = 'openlisan:done', doneRead = () => { try { return JSON.parse(localStorage.getItem(DONE)) ?? {}; } catch { return {}; } };
+const DONE = 'hhs:done', doneRead = () => { try { return JSON.parse(localStorage.getItem(DONE)) ?? {}; } catch { return {}; } };
 export const activitiesDone = lesson => doneRead()[`${state.course}/${lesson}`] ?? [];
 export function activityDone(lesson, n) { const d = doneRead(), k = `${state.course}/${lesson}`; d[k] = [...new Set([...(d[k] ?? []), n])]; try { localStorage.setItem(DONE, JSON.stringify(d)); } catch { /* storage is off */ } return d[k]; }
 export async function save(exam, items, extra = {}) {

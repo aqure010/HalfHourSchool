@@ -1,0 +1,1300 @@
+= Your own functions | Give a name to a piece of work.
+A **function** is a named block of code. `def` creates it. Nothing runs until you **call** it with brackets.
+```
+def greet(name):
+    print(f"Hello, {name}!")
+
+greet("Ana")
+greet("Ben")
+```
+play: Add a third call. Then change the message in one place and see all the lines change.
+  def greet(name):
+      print(f"Hello, {name}!")
+
+  greet("Ana")
+  greet("Ben")
+match: Name the parts.
+  def = says that a function follows
+  greet = the name you call it by
+  name = the parameter, a gap to be filled
+  "Ana" = the argument, the value that fills the gap
+out: What does this print?
+  def shout():
+      print("HEY")
+
+  print("start")
+  shout()
+  print("end")
+  ---
+  HEY⏎start⏎end
+  start⏎end
+  start⏎end⏎HEY
+  why: Defining prints nothing. The function runs where it is called.
+out: And this?
+  def shout():
+      print("HEY")
+
+  print("done")
+  ---
+  HEY⏎done
+  HEY
+  nothing
+  why: It was defined but never called.
+py: Write a function `stars` that takes a number and prints that many `*` on one line. Call it with 3 and then with 5.
+  # Your code
+  ---
+  def stars(count):
+      print("*" * count)
+
+  stars(3)
+  stars(5)
+  ---
+  callable(stars) :: There is a function `stars`
+  lines == ["***", "*****"] :: Prints 3 stars, then 5
+sort: Good reason for a function, or not?
+  Good reason: The same five lines appear in three places ; A step has a clear name, such as send_invoice ; You want to test one part alone
+  Poor reason: To make the file longer ; To hide code that does not work
+? What is missing here: `greet` on a line by itself? | The brackets that call it | The word `def` | The word `run` | A colon at the end | Without brackets you only mention the function.
+? Where must a function be defined? | Before the line that calls it | At the very end of the file | After its first use | In a file with its own name | Python runs from top to bottom, and `def` is a line too.
+
+= Return a result | Give a value back to the caller.
+`print` shows something to a person. `return` hands a value to the **program**, which can store it, calculate with it or test it. Most functions should return.
+```
+def area(width, height):
+    return width * height
+
+room = area(4, 5)
+print(room + area(2, 2))     # 24
+```
+out: What does this print?
+  def double(n):
+      return n * 2
+
+  print(double(double(3)))
+  ---
+  6
+  9
+  double(6)
+  why: The inner call gives 6, the outer one doubles it.
+out: A common mistake. What is printed?
+  def double(n):
+      n * 2
+
+  print(double(3))
+  ---
+  6
+  3
+  0
+  why: Nothing is returned, so the result is None.
+`return` also **ends** the function at once. Lines after it do not run.
+out: What does this print?
+  def check(age):
+      if age < 18:
+          return "no"
+      return "yes"
+
+  print(check(15), check(30))
+  ---
+  no no
+  yes yes
+  no yes yes
+  why: For 15 the first return ends the function. For 30 it is never reached.
+py: Write `to_celsius(f)` that turns Fahrenheit into Celsius: subtract 32, times 5, divided by 9. Return the result rounded to one decimal.
+  # Your code
+  ---
+  def to_celsius(f):
+      return round((f - 32) * 5 / 9, 1)
+  ---
+  to_celsius(212) == 100.0 :: 212 °F is 100 °C
+  to_celsius(32) == 0.0 :: 32 °F is 0 °C
+  to_celsius(98.6) == 37.0 :: 98.6 °F is 37 °C
+py: Write `is_even(n)` that returns `True` for even numbers and `False` for odd ones.
+  # Your code
+  ---
+  def is_even(n):
+      return n % 2 == 0
+  ---
+  is_even(4) is True :: 4 is even
+  is_even(7) is False :: 7 is odd
+  is_even(0) is True :: 0 is even
+sort: Should this function print or return?
+  return: average(numbers) ; is_valid(email) ; total_with_tax(price)
+  print: show_menu() ; display_receipt(order)
+match: What does the caller get?
+  return 5 = the number 5
+  return a, b = a tuple with two values
+  return = None, and the function ends
+  no return at all = None, after the last line
+? Why is `return` more useful than `print` in a calculation? | The result can be used further | It shows the result in color | It runs more quickly | It needs no brackets | You can always print what was returned.
+
+= Flexible parameters | Use default values and named arguments.
+A parameter can have a **default**. Callers may leave it out. They can also **name** arguments, which makes a call easy to read.
+```
+def price(amount, tax=0.08, member=False):
+    total = amount * (1 + tax)
+    return total * 0.9 if member else total
+
+price(100)                      # 108.0
+price(100, member=True)         # 97.2
+price(100, 0.2)                 # 120.0
+```
+sort: The function is `def book(name, seats=1, window=False):`. Is the call valid?
+  Valid: book("Ana") ; book("Ana", 2) ; book("Ana", window=True) ; book(name="Ana", seats=3)
+  Not valid: book() ; book(seats=2) ; book("Ana", 2, True, 5) ; book("Ana", places=2)
+out: What does this print?
+  def tag(text, mark="*"):
+      return mark + text + mark
+
+  print(tag("hi"), tag("hi", mark="_"))
+  ---
+  *hi* *hi*
+  hi _hi_
+  _hi_ _hi_
+  why: Without the second argument the default star is used.
+py: Write `greet(name, greeting="Hello")` that returns text such as `Hello, Ana!` or, with another greeting, `Welcome, Ana!`.
+  # Your code
+  ---
+  def greet(name, greeting="Hello"):
+      return f"{greeting}, {name}!"
+  ---
+  greet("Ana") == "Hello, Ana!" :: Uses `Hello` when no greeting is given
+  greet("Ana", greeting="Welcome") == "Welcome, Ana!" :: Accepts another greeting
+out: Never use a list as a default. What is printed?
+  def add(item, box=[]):
+      box.append(item)
+      return box
+
+  add("a")
+  print(add("b"))
+  ---
+  ['b']
+  ['a']
+  [['a'], 'b']
+  why: The default list is made only once, and both calls share it.
+py: Repair the function: with no `box` given, every call must start with a new empty list. Use `None` as the default.
+  def add(item, box=[]):
+      box.append(item)
+      return box
+  ---
+  def add(item, box=None):
+      if box is None:
+          box = []
+      box.append(item)
+      return box
+  ---
+  add("a") == ["a"] and add("b") == ["b"] :: Every call starts with a new list
+  add("c", ["x"]) == ["x", "c"] :: A list that is given is still used
+`*args` collects any number of extra values in a tuple: `def total(*numbers): return sum(numbers)`.
+eval:
+  (lambda *n: sum(n))(1, 2, 3) | (1, 2, 3) | 3 | 1
+  (lambda a, b=10: a + b)(5) | 5 | 10 | 510
+  (lambda a, b=10: a + b)(5, 1) | 15 | 16 | 51
+? Which parameters must come first in `def`? | Those without a default | Those with a default | The longest names | The numbers before the text | Otherwise Python could not tell which value belongs where.
+? Why write `resize(photo, width=800)` instead of `resize(photo, 800)`? | The reader sees what 800 means | It is required for numbers | It runs faster | It makes 800 the default | Names help most for numbers and for `True` or `False`.
+
+= Inside and outside | Know where a variable lives.
+Variables made inside a function are **local**: they exist only while it runs. This is good. Functions cannot break each other’s variables by accident.
+out: What does this print?
+  total = 10
+
+  def work():
+      total = 99
+
+  work()
+  print(total)
+  ---
+  99
+  109
+  None
+  why: Inside the function a new, separate total is made.
+out: And here?
+  def work():
+      secret = 5
+
+  work()
+  print(secret)
+  ---
+  5
+  None
+  secret
+  why: secret existed only inside the function.
+A function **can** read a variable from outside. It is clearer to pass values in as parameters and to return the result. Then the first line shows everything the function needs.
+out: Lists are different. What is printed?
+  def clear_first(items):
+      items[0] = 0
+
+  data = [7, 8]
+  clear_first(data)
+  print(data)
+  ---
+  [7, 8]
+  [0]
+  None
+  why: The parameter is another name for the same list, so the change is visible outside.
+py: This function uses a variable from outside. Rewrite it as `total_price(price, count)` that needs nothing from outside and returns the total.
+  price = 5
+  def total_price(count):
+      return price * count
+  ---
+  def total_price(price, count):
+      return price * count
+  ---
+  total_price(5, 3) == 15 :: 3 items at 5 make 15
+  total_price(2, 10) == 20 :: 10 items at 2 make 20
+py: Write `without_first(items)` that returns a new list without the first item and leaves the original list as it was.
+  # Your code
+  ---
+  def without_first(items):
+      return items[1:]
+  ---
+  without_first([1, 2, 3]) == [2, 3] :: Leaves out the first item
+  (lambda d: (without_first(d), d)[1])([1, 2, 3]) == [1, 2, 3] :: The original list is unchanged
+sort: Does the caller notice the change?
+  Yes: items.append(1) on a list that was passed in ; person["age"] = 30 on a dictionary that was passed in
+  No: n = n + 1 on a number that was passed in ; items = [] inside the function ; text = text.upper() inside the function
+match: Choose the right word.
+  local variable = exists only inside the function
+  global variable = created outside every function
+  parameter = a local name filled in by the caller
+  side effect = a change that stays after the function ends
+? What happens to local variables when the function ends? | They disappear | They become global | They are printed | They keep their value for the next call | Every call starts fresh.
+? Why prefer parameters over global variables? | You can see and test what goes in | Global variables are slower to type | Python forbids global variables | Parameters use no memory | A function that depends only on its inputs is easy to reuse.
+? Which is the safest way to give a result to the rest of the program? | Return it | Print it | Store it in a global | Write it in a comment | The caller then decides what to do with it.
+
+= Break a problem into parts | Plan with small functions that fit together.
+Large problems become easy when each function does **one job** and has a name that says it. Write the main line first, as if the parts already existed:
+```
+text = clean(raw)
+words = split_words(text)
+print(most_common(words))
+```
+Then write each part and test it alone.
+order: Work from the plan to the parts.
+  Say in one sentence what the program does
+  Name the steps as functions
+  Write one function and test it alone
+  Write and test the next one
+  Join them and test the whole
+py: Write two functions. `clean(text)` returns the text in lower case without `,` and `.`. `longest(words)` returns the longest word in a list. Then store the longest word of `raw` in `answer`.
+  raw = "The rain stopped, and the children ran outside."
+  # Your code
+  ---
+  raw = "The rain stopped, and the children ran outside."
+
+  def clean(text):
+      return text.lower().replace(",", "").replace(".", "")
+
+  def longest(words):
+      return max(words, key=len)
+
+  answer = longest(clean(raw).split())
+  print(answer)
+  ---
+  clean("Hi, You.") == "hi you" :: `clean` removes commas and points and lowers the letters
+  longest(["a", "abc", "ab"]) == "abc" :: `longest` finds the longest word
+  answer == "children" :: The answer is children
+match: Choose the best name for each job.
+  is_overdue(date) = tells whether a date has passed
+  load_orders(path) = reads orders from a file
+  total_by_city(orders) = adds up the money per city
+  format_money(cents) = turns an amount into text
+sort: One job, or too many?
+  One job: Work out the tax for an amount ; Read a file and return its lines
+  Too many: Read the file, fix it, email it and print it ; Ask for the name and also work out the taxes
+A text in triple quotes right under `def` is a **docstring**. It says what the function does, and `help(name)` shows it.
+out: What does this print?
+  def area(w, h):
+      """Return the area of a rectangle."""
+      return w * h
+
+  print(area.__doc__)
+  ---
+  w * h
+  None
+  area
+  why: Python keeps the docstring with the function.
+? How large should a function be? | Small enough to explain in one sentence | Exactly ten lines | As large as possible, to have fewer | One line at most | If you need the word “and” to describe it, consider splitting it.
+? What does a good docstring tell? | What the function does and gives back | How long it took to write | Every line of the code again | Who may call it | The code shows how. The docstring says what.
+? You write the main line first with functions that do not exist yet. What is the gain? | The plan is visible before the details | The program already works | Python fills in the missing parts | It needs fewer tests | You also discover which inputs each part needs.
+
+= Catch errors | Keep going when something goes wrong.
+Some errors are not your fault: a person types “ten” for a number, a file is missing. `try` runs code that may fail. `except` says what to do then.
+```
+try:
+    age = int(input("Age? "))
+except ValueError:
+    print("Please type a whole number.")
+```
+out: What does this print?
+  try:
+      print("a")
+      int("x")
+      print("b")
+  except ValueError:
+      print("c")
+  print("d")
+  ---
+  a⏎b⏎c⏎d
+  a⏎c
+  a⏎b⏎d
+  why: The rest of the try block is skipped, then the program goes on.
+match: Which error does each line cause?
+  int("ten") = ValueError
+  [1, 2][5] = IndexError
+  {"a": 1}["b"] = KeyError
+  10 / 0 = ZeroDivisionError
+  open("gone.txt") = FileNotFoundError
+py: Write `to_number(text)` that returns the text as a whole number, or `None` when it is not one.
+  # Your code
+  ---
+  def to_number(text):
+      try:
+          return int(text)
+      except ValueError:
+          return None
+  ---
+  to_number("42") == 42 :: Works for `42`
+  to_number("ten") is None :: Gives `None` for `ten`
+  to_number("") is None :: Gives `None` for empty text
+> Catch only the error you **expect**. A bare `except:` hides your own mistakes too, such as a misspelled name, and then nobody can find them.
+py: Add the numbers in `data` and store the sum in `total`. Skip what is not a number and collect it in `bad`.
+  data = ["12", "7", "n/a", "30", "-"]
+  total = 0
+  bad = []
+  # Your code
+  print(total, bad)
+  ---
+  data = ["12", "7", "n/a", "30", "-"]
+  total = 0
+  bad = []
+  for item in data:
+      try:
+          total += int(item)
+      except ValueError:
+          bad.append(item)
+  print(total, bad)
+  ---
+  total == 49 :: `total` is 49
+  bad == ["n/a", "-"] :: `bad` holds the two that failed
+sort: What belongs in the `try` block?
+  Put in try: Opening a file that may be missing ; Turning typed text into a number
+  Leave out: Printing a fixed greeting ; Setting total to 0
+? What does a bare `except:` do wrong? | It also hides mistakes in your code | It stops the program sooner | It works only in functions | It shows the error twice | Name the error: `except ValueError:`.
+? When does the `except` block run? | Only if that error happens in `try` | Always, after the `try` block | Before the `try` block | Only when no error happens | For “always”, there is `finally`.
+
+= Else, finally and several errors | Handle each failure in its own way.
+```
+try:
+    value = int(text)
+except ValueError:
+    print("not a number")
+else:
+    print("fine:", value)      # only if there was no error
+finally:
+    print("checked")           # always
+```
+out: What does this print?
+  try:
+      n = int("5")
+  except ValueError:
+      print("bad")
+  else:
+      print("good")
+  finally:
+      print("done")
+  ---
+  good
+  bad⏎done
+  bad⏎good⏎done
+  why: No error, so else runs. finally always runs.
+match: When does each block run?
+  try = always first, until an error happens
+  except = only when a matching error happened
+  else = only when no error happened
+  finally = in every case, at the end
+py: Write `share(total, people)` that returns the amount per person. Return the text `nobody` for zero people, and `not numbers` when dividing is impossible because a value is text.
+  # Your code
+  ---
+  def share(total, people):
+      try:
+          return total / people
+      except ZeroDivisionError:
+          return "nobody"
+      except TypeError:
+          return "not numbers"
+  ---
+  share(10, 4) == 2.5 :: 10 for 4 people is 2.5
+  share(10, 0) == "nobody" :: Zero people gives `nobody`
+  share("10", 2) == "not numbers" :: Text gives `not numbers`
+`except (ValueError, KeyError) as e:` catches two kinds and calls the error `e`, so that you can show its message.
+out: What does this print?
+  try:
+      {"a": 1}["b"]
+  except KeyError as e:
+      print("Missing:", e)
+  ---
+  Missing: 1
+  Missing: a
+  KeyError
+  why: The error holds the key that was not found.
+py: Ask `Number? ` until the person types a whole number. After each wrong answer print `Not a number`. At the end print the double, such as `Double: 14`.
+  in: x ; 7
+  # Your code
+  ---
+  while True:
+      try:
+          n = int(input("Number? "))
+      except ValueError:
+          print("Not a number")
+      else:
+          break
+  print("Double:", n * 2)
+  ---
+  in: x ; 7
+  "Double: 14" in out and out.count("Not a number") == 1 :: One wrong answer, then 7
+  in: 20
+  "Double: 40" in out and "Not a number" not in out :: Works at the first try
+sort: Where does it belong?
+  except: Tell the person what was wrong ; Use a fallback value
+  finally: Close the connection in every case ; Delete the temporary file in every case
+? Why have separate `except` blocks for separate errors? | Each problem needs its own answer | Python allows one error per block | It runs faster | It catches errors that never happen | A missing file and a bad number call for different help.
+? What does `as e` give you? | The error itself, with its message | The line that comes next | The value of the last variable | A new kind of error | `print(e)` shows the message.
+
+= Raise your own errors | Refuse bad values early.
+When a function gets a value that makes no sense, stop **right there** with a clear message. `raise` creates the error.
+```
+def set_age(age):
+    if age < 0:
+        raise ValueError(f"Age cannot be negative: {age}")
+    return age
+```
+out: What does this print?
+  def half(n):
+      if n % 2:
+          raise ValueError("odd")
+      return n // 2
+
+  try:
+      print(half(8))
+      print(half(5))
+  except ValueError as e:
+      print("stopped:", e)
+  ---
+  4
+  4⏎2
+  stopped: odd
+  why: 8 works. 5 raises the error, and except shows its message.
+py: Write `withdraw(balance, amount)` that returns the new balance. Raise a `ValueError` when the amount is zero or less, or more than the balance.
+  # Your code
+
+  def refused(balance, amount):
+      try:
+          withdraw(balance, amount)
+      except ValueError:
+          return True
+      return False
+  ---
+  def withdraw(balance, amount):
+      if amount <= 0:
+          raise ValueError("The amount must be above zero")
+      if amount > balance:
+          raise ValueError("Not enough money")
+      return balance - amount
+
+  def refused(balance, amount):
+      try:
+          withdraw(balance, amount)
+      except ValueError:
+          return True
+      return False
+  ---
+  withdraw(100, 30) == 70 :: 100 minus 30 is 70
+  withdraw(50, 50) == 0 :: You can take out everything
+  refused(100, 101) :: Refuses more than the balance
+  refused(100, 0) and refused(100, -5) :: Refuses zero and negative amounts
+sort: Is the message helpful?
+  Helpful: Row 12: the date '2027-13-01' has no such month ; The file orders.csv has no column 'price'
+  Not helpful: Error ; Something went wrong ; Bad input
+match: Choose the error for each problem.
+  ValueError = right type, impossible value, such as age -5
+  TypeError = wrong type, such as text in place of a list
+  KeyError = a name that is not in the dictionary
+  FileNotFoundError = a file that is not there
+py: Write `check_email(text)` that returns the text in lower case, and raises a `ValueError` with the message `No @ in: ...` (with the text) when the `@` is missing.
+  # Your code
+  try:
+      check_email("ana.example.com")
+  except ValueError as e:
+      print(e)
+  ---
+  def check_email(text):
+      if "@" not in text:
+          raise ValueError(f"No @ in: {text}")
+      return text.lower()
+
+  try:
+      check_email("ana.example.com")
+  except ValueError as e:
+      print(e)
+  ---
+  check_email("Ana@X.org") == "ana@x.org" :: Returns a good address in lower case
+  "No @ in: ana.example.com" in out :: A bad address raises the error with its message
+? Why raise an error rather than return a made-up value such as 0? | The caller cannot miss the problem | A zero takes more memory | Errors are easier to add up | Python does not let you return 0 | A wrong number that travels on is much harder to find.
+? What is the best place to check input? | Where it enters the program | At the end, before printing | In the comments | Nowhere, users are careful | After that, the rest can rely on it.
+
+= Find the fault | Debug step by step instead of guessing.
+A program that runs but gives a wrong answer has a **bug**. Do not change lines at random. Make the bug small, look at the values, and test one idea at a time.
+order: Hunt a bug in this order.
+  Repeat the problem with one fixed input
+  Make that input as small as possible
+  Print the values halfway through
+  Find the first value that is wrong
+  Fix the cause and run the test again
+play: The average of 2, 4 and 6 should be 4. The extra print shows what happens inside. Run it, find the mistake, then fix it.
+  def average(numbers):
+      total = 0
+      for n in numbers:
+          total = total + n
+          print("n =", n, " total =", total)
+          return total / len(numbers)
+
+  print(average([2, 4, 6]))
+> `print(f"{total=}")` is a handy short form: it shows the name and the value, `total=6`.
+py: Now fix it here and remove the extra print.
+  def average(numbers):
+      total = 0
+      for n in numbers:
+          total = total + n
+          return total / len(numbers)
+
+  print(average([2, 4, 6]))
+  ---
+  def average(numbers):
+      total = 0
+      for n in numbers:
+          total = total + n
+      return total / len(numbers)
+
+  print(average([2, 4, 6]))
+  ---
+  average([2, 4, 6]) == 4 :: The average of 2, 4 and 6 is 4
+  average([10]) == 10 :: The average of 10 alone is 10
+py: `count_vowels` should give 3 for `Orange`, but gives 2. Find out why and fix it.
+  def count_vowels(word):
+      count = 0
+      for letter in word:
+          if letter in "aeiou":
+              count += 1
+      return count
+  ---
+  def count_vowels(word):
+      count = 0
+      for letter in word.lower():
+          if letter in "aeiou":
+              count += 1
+      return count
+  ---
+  count_vowels("Orange") == 3 :: Orange has 3 vowels
+  count_vowels("sky") == 0 :: sky has none
+match: Match the sign with the likely cause.
+  The result is None = the function has no return
+  The total is only the last item = the total is set inside the loop
+  One item too few = the end of the range is not included
+  Text such as 1010 in place of 20 = numbers were never converted
+out: Use the short form.
+  x = 3
+  print(f"{x * 2=}")
+  ---
+  6
+  x * 2
+  x=6
+  why: It shows the expression as written, an equals sign and the value.
+? Why test with one small input first? | You can work out the right answer yourself | Large inputs are not allowed | Small inputs never fail | It hides the difficult cases | Two or three items are usually enough to show the bug.
+? You changed three things at once and now it works. What is the problem? | You do not know which change mattered | The program is now slower | Python will undo two of them | There is no problem at all | One of the others may have added a new bug.
+? What is a strong way to get unstuck? | Explain the code aloud, line by line | Rewrite everything at once | Add more features first | Delete the parts you do not like | You often hear the mistake yourself.
+
+= Prove it with tests | Let the program check itself.
+A **test** compares the real answer with the right one. `assert` does nothing when the condition is true, and stops with an error when it is not.
+```
+def add_tax(price):
+    return round(price * 1.08, 2)
+
+assert add_tax(100) == 108
+assert add_tax(0) == 0
+```
+out: What does this print?
+  def triple(n):
+      return n * 3
+
+  assert triple(2) == 6
+  assert triple(0) == 0
+  print("all good")
+  ---
+  True⏎True⏎all good
+  6⏎0⏎all good
+  nothing
+  why: Tests that pass are silent.
+out: And this?
+  assert len("abc") == 4, "wrong length"
+  print("end")
+  ---
+  end
+  wrong length⏎end
+  False⏎end
+  why: The test fails, so the program stops before the last line.
+sort: Which test values for “a discount from 100 dollars up”?
+  Useful: 100, exactly at the edge ; 99.99, just below ; 0, the smallest ; 250, a normal case
+  Adds nothing: 251, after testing 250 ; 252, after testing 250
+py: Write `grade(score)`: `pass` from 50 up to 100, `fail` from 0 up to 49, and a `ValueError` for anything else. Below it, write at least three `assert` lines that include the edges.
+  # Your code
+  ---
+  def grade(score):
+      if score < 0 or score > 100:
+          raise ValueError("The score must be from 0 to 100")
+      return "pass" if score >= 50 else "fail"
+
+  assert grade(50) == "pass"
+  assert grade(49) == "fail"
+  assert grade(100) == "pass"
+  assert grade(0) == "fail"
+  ---
+  grade(50) == "pass" and grade(100) == "pass" :: 50 and 100 pass
+  grade(49) == "fail" and grade(0) == "fail" :: 49 and 0 fail
+  "raise ValueError" in src :: Refuses impossible scores
+  src.count("assert") >= 3 :: There are at least three tests
+order: Fix a reported bug the safe way.
+  Write a test that shows the bug
+  See the test fail
+  Change the code
+  See the test pass
+  Keep the test for the future
+match: What kind of test case is it?
+  an ordinary order of three items = the normal case
+  exactly 100 dollars = the edge of a rule
+  an empty list = the empty case
+  a negative price = a value that must be refused
+? Why keep old tests? | They warn you if a later change breaks something | They make the program run faster | Users can read them for help | Python deletes them anyway | A bug you fixed can easily come back.
+? All of your tests pass. What does that prove? | The tested cases work | The program has no bugs | The code is easy to read | Nobody needs to check it | Tests cover only what you thought of.
+
+= Read files | Load text from a file, line by line.
+`open` gives you a file. Inside a `with` block it is closed for you, even after an error. Always name the encoding: `utf-8` handles every script.
+```
+with open("notes.txt", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())
+```
+Each line ends with an invisible `\n`, and `strip()` removes it. The files in these exercises are made for you.
+play: The file `notes.txt` has three lines. Run it, then print each line in capitals.
+  with open("notes.txt", encoding="utf-8") as f:
+      for line in f:
+          print(line.strip())
+  ---
+  open("notes.txt", "w").write("Call Ana\nBuy paper\nPay rent\n")
+match: What does each line give you?
+  f.read() = the whole file as one string
+  f.readlines() = a list with every line
+  for line in f = one line at a time, good for huge files
+  line.strip() = the line without its line break
+py: Count the lines of `log.txt` that contain `ERROR` and store the number in `errors`.
+  # Your code
+  print(errors)
+  ---
+  errors = 0
+  with open("log.txt", encoding="utf-8") as f:
+      for line in f:
+          if "ERROR" in line:
+              errors += 1
+  print(errors)
+  ---
+  errors == 2 :: There are 2 errors in the file
+  "open(" in src :: Reads the file
+  ---
+  open("log.txt", "w").write("INFO start\nERROR disk full\nINFO retry\nERROR no network\nINFO end\n")
+py: `numbers.txt` has one number per line, and some lines are empty. Store the sum in `total`.
+  # Your code
+  print(total)
+  ---
+  total = 0
+  with open("numbers.txt", encoding="utf-8") as f:
+      for line in f:
+          line = line.strip()
+          if line:
+              total += float(line)
+  print(total)
+  ---
+  total == 37.5 :: `total` is 37.5
+  "open(" in src :: Reads the file
+  ---
+  open("numbers.txt", "w").write("10\n\n20.5\n7\n\n")
+out: What does this print?
+  with open("a.txt", "w") as f:
+      f.write("one\ntwo\n")
+  with open("a.txt") as f:
+      print(len(f.readlines()))
+  ---
+  6
+  1
+  8
+  why: The file has two lines.
+sort: Read it all at once, or line by line?
+  All at once: A short settings file ; A letter to search and replace in
+  Line by line: A 5 GB log file ; Finding the first line that matches
+? What does `with` do for a file? | Closes it in every case | Makes a backup copy | Creates it if it is missing | Locks it with a password | Open files that are never closed can lose data.
+? A file is not found although it exists. What should you check first? | Which folder the program runs in | Whether the file is large | Whether Python is up to date | The date of the file | `import os; print(os.getcwd())` shows the folder.
+? Why name `encoding="utf-8"`? | Accents and other scripts read correctly everywhere | The file becomes smaller | The file is protected | Lines are read faster | Without it, the result may depend on the computer.
+
+= Write files | Save results without losing data.
+The second argument of `open` is the **mode**.
+|Mode|What it does
+|`"r"`|read, the default
+|`"w"`|write: **empties the file first**
+|`"a"`|append: add to the end
+|`"x"`|create, and stop if the file already exists
+out: What does this print?
+  with open("t.txt", "w") as f:
+      f.write("one\n")
+  with open("t.txt", "w") as f:
+      f.write("two\n")
+  print(open("t.txt").read().strip())
+  ---
+  one⏎two
+  one
+  onetwo
+  why: Opening with "w" the second time erased the first line.
+sort: Which mode?
+  "w": Write a fresh report over yesterday’s copy
+  "a": Add a line to a diary ; Keep a log of every run
+  "x": Save an invoice that must never be overwritten
+  "r": Load the settings
+py: Write each name on its own line into `names.txt`.
+  names = ["Ana", "Ben", "Cem"]
+  # Your code
+  ---
+  names = ["Ana", "Ben", "Cem"]
+  with open("names.txt", "w", encoding="utf-8") as f:
+      for name in names:
+          f.write(name + "\n")
+  ---
+  open("names.txt").read().split() == ["Ana", "Ben", "Cem"] :: The file holds the three names
+  open("names.txt").read().count("\n") >= 2 :: Each name has its own line
+> `write` adds no line break. Add `"\n"` yourself.
+py: Read `prices.txt`, raise every price by 10 percent, and save the results with two decimals, one per line, in `new_prices.txt`. Do not change the first file.
+  # Your code
+  ---
+  with open("prices.txt", encoding="utf-8") as f:
+      prices = [float(line) for line in f]
+  with open("new_prices.txt", "w", encoding="utf-8") as f:
+      for p in prices:
+          f.write(f"{p * 1.1:.2f}\n")
+  ---
+  open("new_prices.txt").read().split() == ["11.00", "22.00", "5.50"] :: The new file holds 11.00, 22.00 and 5.50
+  open("prices.txt").read() == "10\n20\n5\n" :: The first file is unchanged
+  ---
+  open("prices.txt", "w").write("10\n20\n5\n")
+order: Change an important file safely.
+  Read the original file
+  Work out the new content in memory
+  Write it to a new file
+  Check the new file
+  Replace the old file with it
+match: What will you find in the file afterwards?
+  open("a.txt", "w") and nothing more = an empty file
+  f.write("a"); f.write("b") = the text ab on one line
+  print("hi", file=f) = hi, followed by a line break
+  open("a.txt", "a") on an existing file = everything that was there before
+? What is the danger of mode `"w"`? | It erases the old content at once | It cannot write numbers | It makes the file read-only | It adds the text twice | Even when you write nothing afterwards.
+? `f.write(25)` fails. Why? | It accepts only text | The number is too small | The file must be empty | It needs a second argument | Use `f.write(str(25))` or an f-string.
+
+= CSV tables | Exchange data with spreadsheets.
+**CSV** means values separated by commas. Every spreadsheet program can save and open it. Do not split the lines yourself: a value such as `"Lima, Peru"` has a comma inside. The `csv` module handles that.
+```
+import csv
+with open("staff.csv", newline="", encoding="utf-8") as f:
+    for row in csv.DictReader(f):
+        print(row["name"], row["pay"])
+```
+play: Run it, then also print the city of each person.
+  import csv
+  with open("staff.csv", newline="", encoding="utf-8") as f:
+      for row in csv.DictReader(f):
+          print(row["name"], row["pay"])
+  ---
+  open("staff.csv", "w").write('name,city,pay\nAna,"Lima, Peru",3200\nBen,Oslo,4100\n')
+out: Why not use split?
+  line = 'Ana,"Lima, Peru",3200'
+  print(len(line.split(",")))
+  ---
+  3
+  2
+  1
+  why: The comma inside the quotes is split as well, giving one part too many.
+py: Store the total of the column `amount` from `sales.csv` in `total`. Every value in a CSV file is text.
+  import csv
+  # Your code
+  print(total)
+  ---
+  import csv
+  total = 0
+  with open("sales.csv", newline="", encoding="utf-8") as f:
+      for row in csv.DictReader(f):
+          total += float(row["amount"])
+  print(total)
+  ---
+  total == 60.5 :: `total` is 60.5
+  "sales.csv" in src :: Reads the file
+  ---
+  open("sales.csv", "w").write('customer,amount\n"Lee, Kim",20\nOmar,15.5\nZoe,25\n')
+py: Write the rows to `out.csv` with the columns `item` and `count`, header included.
+  import csv
+  rows = [{"item": "pens", "count": 12}, {"item": "cups, blue", "count": 5}]
+  # Your code
+  ---
+  import csv
+  rows = [{"item": "pens", "count": 12}, {"item": "cups, blue", "count": 5}]
+  with open("out.csv", "w", newline="", encoding="utf-8") as f:
+      writer = csv.DictWriter(f, fieldnames=["item", "count"])
+      writer.writeheader()
+      writer.writerows(rows)
+  ---
+  open("out.csv").read().splitlines()[0] == "item,count" :: The first line is `item,count`
+  '"cups, blue",5' in open("out.csv").read() :: The value with a comma is in quotes
+match: What is each part for?
+  csv.DictReader(f) = gives each row as a dictionary
+  csv.DictWriter(f, fieldnames=...) = writes dictionaries as rows
+  writer.writeheader() = writes the line with the column names
+  newline="" = avoids empty lines between the rows
+eval: A row from `DictReader` is `{"n": "4", "p": "2.5"}`.
+  {"n": "4", "p": "2.5"}["n"] * 2 | 8 | '8' | 4
+  int({"n": "4", "p": "2.5"}["n"]) * 2 | '44' | 4 | 42
+  float({"n": "4", "p": "2.5"}["p"]) | '2.5' | 2 | 25.0
+? What type are the values that `DictReader` gives? | Text, always | Numbers where possible | Lists | Whatever the spreadsheet had | Convert them with `int` or `float`.
+? What does the first line of a CSV file usually hold? | The names of the columns | The number of rows | The largest values | The date it was saved | `DictReader` uses it for the keys.
+
+= JSON data | Store nested data and talk to web services.
+**JSON** is text that looks almost like Python dictionaries and lists. Web services, settings files and AI models use it all the time.
+```
+import json
+text = json.dumps({"name": "Ana", "tags": ["new"]})    # Python to text
+data = json.loads(text)                                # text to Python
+```
+match: Which function does the job?
+  json.dumps(data) = turns Python data into text
+  json.loads(text) = turns text into Python data
+  json.dump(data, f) = writes Python data to an open file
+  json.load(f) = reads Python data from an open file
+eval: First `import json`. These are the results.
+  __import__("json").loads("[1, 2]")[0] | '1' | [1, 2] | '['
+  __import__("json").loads('{"ok": true}') | {'ok': 'true'} | '{"ok": true}' | {'ok': 1}
+  __import__("json").dumps({"a": None}) | '{"a": None}' | {'a': None} | '{"a": 0}'
+> The last letter helps you remember: the **s** in `dumps` and `loads` stands for string.
+py: A weather service answered with this text. Store the city in `city` and the highest temperature in `hottest`.
+  import json
+  answer = '{"city": "Quito", "hours": [{"t": 9, "temp": 14}, {"t": 13, "temp": 21}, {"t": 18, "temp": 17}]}'
+  # Your code
+  print(city, hottest)
+  ---
+  import json
+  answer = '{"city": "Quito", "hours": [{"t": 9, "temp": 14}, {"t": 13, "temp": 21}, {"t": 18, "temp": 17}]}'
+  data = json.loads(answer)
+  city = data["city"]
+  hottest = max(hour["temp"] for hour in data["hours"])
+  print(city, hottest)
+  ---
+  city == "Quito" :: `city` is Quito
+  hottest == 21 :: `hottest` is 21
+  "loads" in src :: Reads the text with `json.loads`
+py: Load `settings.json`, set `"volume"` to 7, and save it again to the same file.
+  import json
+  # Your code
+  ---
+  import json
+  with open("settings.json", encoding="utf-8") as f:
+      settings = json.load(f)
+  settings["volume"] = 7
+  with open("settings.json", "w", encoding="utf-8") as f:
+      json.dump(settings, f, indent=2)
+  ---
+  __import__("json").load(open("settings.json"))["volume"] == 7 :: The volume is 7
+  __import__("json").load(open("settings.json"))["theme"] == "dark" :: The other settings are still there
+  ---
+  open("settings.json", "w").write('{"theme": "dark", "volume": 3}')
+sort: CSV or JSON?
+  CSV: A table for a spreadsheet ; A million rows with the same columns
+  JSON: Settings with groups inside groups ; An order that contains a list of items ; The answer of a web service
+? Which of these is **not** valid JSON? | `{'a': 1}` | `{"a": 1}` | `[1, 2, 3]` | `"text"` | JSON allows only double quotes.
+? What does `json.loads` do with broken text? | Raises an error you can catch | Returns an empty dictionary | Repairs it silently | Returns the text itself | The error is `json.JSONDecodeError`, a kind of `ValueError`.
+
+= Modules | Use code that others have written.
+A **module** is a file of Python code you can import. Python comes with about 200 of them: the **standard library**.
+```
+import math
+math.sqrt(16)                  # 4.0
+from random import choice      # take one name out
+import statistics as st        # give it a shorter name
+```
+eval: Say what each gives, after the import.
+  __import__("math").sqrt(81) | 9 | 81.0 | 6561.0
+  __import__("math").ceil(4.1) | 4 | 4.1 | 5.0
+  __import__("math").floor(4.9) | 5 | 4.9 | 4.0
+  __import__("statistics").median([1, 9, 2]) | 4 | 9 | 1
+  __import__("string").digits | [0, 1, 2] | 10 | '123456789'
+match: Which module helps with the task?
+  random = roll a die or pick a winner
+  datetime = count the days until a deadline
+  csv = read a table from a spreadsheet
+  pathlib = go through the files in a folder
+  statistics = find a median
+blank: Which import makes the line work?
+  [import math], then math.pi | from math import pi | import pi
+  [from math import pi], then pi | import math | import math as m
+  [import math as m], then m.pi | import math | from math import m
+py: Import what you need, then write `circle_area(radius)` that returns pi times the radius squared.
+  # Your code
+  ---
+  import math
+
+  def circle_area(radius):
+      return math.pi * radius ** 2
+  ---
+  round(circle_area(1), 4) == 3.1416 :: A circle of radius 1 has an area of about 3.1416
+  round(circle_area(3), 2) == 28.27 :: A circle of radius 3 has an area of about 28.27
+Your own files are modules too. With a file `tools.py`, another file can say `from tools import clean`. Code that should run only when the file is started directly goes under `if __name__ == "__main__":`.
+py: The file `tools.py` has a function `slug`. Import it and store the slug of `Big Red Bus` in `result`.
+  # Your code
+  print(result)
+  ---
+  from tools import slug
+  result = slug("Big Red Bus")
+  print(result)
+  ---
+  result == "big-red-bus" :: `result` is big-red-bus
+  "import" in src and "def" not in src :: Uses the function from `tools.py`
+  ---
+  open("tools.py", "w").write('def slug(text):\n    return text.lower().replace(" ", "-")\n')
+? Why is naming your own file `random.py` a bad idea? | Python may import yours, not the real one | The name is too common | File names need capital letters | It will run at random times | The same trap waits with `csv.py`, `json.py` and others.
+? What does `from math import *` do that is best avoided? | Fills your program with unknown names | It deletes the math module | It imports nothing | It runs much faster | Readers cannot tell where a name came from.
+
+= Dates and times | Calculate with days instead of guessing.
+```
+from datetime import date, timedelta
+due = date(2027, 3, 15)
+due + timedelta(days=30)          # date(2027, 4, 14)
+(due - date(2027, 1, 1)).days     # 73
+due.strftime("%B %d, %Y")         # 'March 15, 2027'
+date.fromisoformat("2027-03-15")  # from text
+```
+play: How many days are left until the end of the year? Change the dates.
+  from datetime import date
+  today = date(2027, 3, 1)
+  end = date(2027, 12, 31)
+  print((end - today).days, "days left")
+  print(today.strftime("%A"))
+match: What does each piece do?
+  date.today() = gives the date of today
+  timedelta(days=7) = a length of time that you can add
+  d.strftime("%d/%m/%Y") = turns a date into text
+  date.fromisoformat(s) = turns text such as 2027-03-15 into a date
+  d.weekday() = gives 0 for Monday up to 6 for Sunday
+py: Write `due_date(text, days)` that takes a date as text such as `2027-01-31` and returns the date that many days later, again as text.
+  from datetime import date, timedelta
+  # Your code
+  ---
+  from datetime import date, timedelta
+
+  def due_date(text, days):
+      return (date.fromisoformat(text) + timedelta(days=days)).isoformat()
+  ---
+  due_date("2027-01-31", 1) == "2027-02-01" :: The day after January 31 is February 1
+  due_date("2027-03-15", 30) == "2027-04-14" :: 30 days after March 15 is April 14
+  due_date("2028-02-28", 1) == "2028-02-29" :: 2028 is a leap year
+out: What does this print?
+  from datetime import date
+  a = date(2027, 5, 1)
+  b = date(2027, 4, 1)
+  print(a > b, (a - b).days)
+  ---
+  True 1
+  False 30
+  True 31
+  why: Later dates are greater, and April has 30 days.
+py: Print the names of the people whose membership ended before `today`, in the order given.
+  from datetime import date
+  today = date(2027, 6, 1)
+  members = {"Ana": "2027-05-20", "Ben": "2027-06-01", "Cem": "2026-12-31"}
+  # Your code
+  ---
+  from datetime import date
+  today = date(2027, 6, 1)
+  members = {"Ana": "2027-05-20", "Ben": "2027-06-01", "Cem": "2026-12-31"}
+  for name, end in members.items():
+      if date.fromisoformat(end) < today:
+          print(name)
+  ---
+  lines == ["Ana", "Cem"] :: Prints Ana and Cem. Ben’s ends today, not before today
+sort: Which way of writing a date is clear to everyone?
+  Clear: 2027-03-04 ; 4 March 2027
+  Unclear: 03/04/2027 ; 4.3.27
+? Why is the form 2027-03-04 so useful? | It sorts correctly as plain text | It is the shortest form | It shows the day of the week | It works without a year | Year, month, day: the largest part comes first.
+? What do you get when you subtract two dates? | A length of time | Another date | A number of months | A text | Its `.days` is a whole number.
+? Why should a function take `today` as a parameter instead of asking the clock? | You can test it with any date | The clock is often wrong | It saves memory | Dates cannot be compared otherwise | Such a test gives the same result every day.
+
+= Chance and simulation | Use random numbers to answer questions.
+`random` picks numbers and items. With it you can **simulate**: play something thousands of times and count, when working it out by hand is hard.
+match: What does each line give?
+  random.randint(1, 6) = a whole number from 1 to 6, both included
+  random.choice(items) = one item from the list
+  random.shuffle(items) = nothing, but the list is now mixed
+  random.sample(items, 3) = three different items
+  random.random() = a decimal from 0 up to 1
+play: How often do two dice add up to 7? The exact answer is 1 in 6, about 16.7%. Try 100 rounds, then 100,000.
+  import random
+  rounds = 1000
+  hits = 0
+  for i in range(rounds):
+      if random.randint(1, 6) + random.randint(1, 6) == 7:
+          hits += 1
+  print(f"{hits / rounds:.1%}")
+> `random.seed(1)` makes the program give the **same** “random” numbers each time. That is useful for tests. For passwords use the module `secrets`, never `random`.
+py: Write `roll(count)` that returns a list of `count` dice rolls, each from 1 to 6.
+  import random
+  # Your code
+  ---
+  import random
+
+  def roll(count):
+      return [random.randint(1, 6) for _ in range(count)]
+  ---
+  len(roll(10)) == 10 :: `roll(10)` gives ten numbers
+  set(roll(2000)) == {1, 2, 3, 4, 5, 6} :: Every side comes up, and nothing else
+py: Estimate the chance that at least two people in a group of 23 share a birthday. Play it 3,000 times and store the share, a number from 0 to 1, in `chance`.
+  import random
+  # Your code
+  print(chance)
+  ---
+  import random
+  rounds = 3000
+  hits = 0
+  for i in range(rounds):
+      days = [random.randint(1, 365) for _ in range(23)]
+      if len(set(days)) < 23:
+          hits += 1
+  chance = hits / rounds
+  print(chance)
+  ---
+  0.43 < chance < 0.58 :: The chance is near 0.51
+  "random" in src and "for" in src :: Finds it by simulation
+sort: Which tool?
+  random: Shuffle quiz questions ; Simulate waiting times
+  secrets: Make a password ; Make a link that nobody can guess
+eval:
+  len(__import__("random").sample(range(100), 5)) | 100 | 1 | 95
+  __import__("random").randint(3, 3) | 0 | 1 | 6
+  0 <= __import__("random").random() < 1 | False | 0.5 | 1
+? Two runs of a simulation give 16.1% and 17.2%. Why? | Chance varies, more rounds narrow it | The program has a bug | The dice are unfair | Python rounds differently each time | With 100 times as many rounds, the variation is about 10 times smaller.
+? What does `items = random.shuffle(items)` do wrong? | `items` becomes `None` | It shuffles twice | It removes an item | Nothing is wrong | `shuffle` changes the list itself and returns nothing.
+
+= Reports people can read | Line up columns and write clear output.
+A width after the colon lines text up: `{x:<10}` left, `{x:>10}` right, `{x:^10}` centered. Combine it with number formats: `{x:>10,.2f}`.
+eval: The quotes show the spaces.
+  f"{'ab':<5}" | '   ab' | 'ab' | ' ab  '
+  f"{42:>5}" | '42   ' | '42' | '00042'
+  f"{'x':^3}" | 'x  ' | '  x' | 'xxx'
+  f"{1234.5:>10,.2f}" | '1,234.50' | '   1234.50' | '1,234.50  '
+play: Add a third row and see how the columns stay lined up.
+  rows = [("Rent", 1200), ("Food", 384.5)]
+  print(f"{'Item':<10}{'Cost':>10}")
+  print("-" * 20)
+  for name, cost in rows:
+      print(f"{name:<10}{cost:>10,.2f}")
+py: Print a table with the name left in 8 places and the amount right in 8 places with 2 decimals. The last line shows `Total` and the sum in the same way.
+  rows = [("Pens", 12.5), ("Paper", 40), ("Ink", 7.25)]
+  # Your code
+  ---
+  rows = [("Pens", 12.5), ("Paper", 40), ("Ink", 7.25)]
+  for name, amount in rows:
+      print(f"{name:<8}{amount:>8.2f}")
+  total = sum(amount for name, amount in rows)
+  print(f"{'Total':<8}{total:>8.2f}")
+  ---
+  out.splitlines()[0] == "Pens       12.50" :: The first line is `Pens       12.50`
+  out.splitlines()[-1] == "Total      59.75" :: The last line is the total, 59.75
+  all(len(x) == 16 for x in out.splitlines()) :: Every line is 16 characters wide
+py: Write `summary(numbers)` that returns the text `3 values, average 4.0, highest 6` for `[2, 4, 6]`, and `no values` for an empty list.
+  # Your code
+  ---
+  def summary(numbers):
+      if not numbers:
+          return "no values"
+      average = sum(numbers) / len(numbers)
+      return f"{len(numbers)} values, average {average:.1f}, highest {max(numbers)}"
+  ---
+  summary([2, 4, 6]) == "3 values, average 4.0, highest 6" :: Right for 2, 4 and 6
+  summary([]) == "no values" :: Right for an empty list
+  summary([5, 6]) == "2 values, average 5.5, highest 6" :: Right for 5 and 6
+sort: Does it belong in a report for a manager?
+  Belongs: The total and how it changed ; The period the numbers cover ; How many rows were left out, and why
+  Leave out: The name of every variable ; All 40,000 rows ; Eight decimals
+match: Choose the format.
+  {x:,.0f} = whole number with commas, 12,346
+  {x:.1%} = a share as a percentage, 12.3%
+  {x:>8} = right side of a column 8 wide
+  {x:05} = zeros in front, 00042
+order: Order a short report so that the reader gets the point first.
+  The main result in one sentence
+  The table with the key numbers
+  What was left out, and why
+  The full list as a file
+? Why line up numbers on the right? | Digits of equal weight stand below each other | It uses less ink | Python prints them faster | Text looks better on the left | You can compare sizes at a glance.
+? Where should the most important result stand? | At the top | At the end | In the file name only | After the method | Many readers stop after a few lines.
+
+= Python on your own computer | Install it and run files from the terminal.
+Everything so far ran in your browser. To work with your own files, install Python:
+1. Download it from python.org. On Windows, tick “Add python.exe to PATH” if you see it.
+2. Install an editor. Visual Studio Code is free, and so is IDLE, which can come with Python.
+3. Save your program as a file that ends in `.py`, for example `hello.py`.
+4. Open a terminal in that folder and type `python hello.py`. On a Mac or Linux it is often `python3 hello.py`.
+match: What does each command do?
+  python hello.py = runs the file hello.py
+  python = starts a prompt that answers line by line
+  python -m venv .venv = makes a separate space for one project
+  python -m pip install requests = adds a package from the internet
+  cd projects = moves the terminal into a folder
+A **virtual environment** keeps the packages of each project apart, so that two projects can use different versions. Make one per project and switch it on: `.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on a Mac or Linux.
+order: Start a new project.
+  Make a folder and open a terminal in it
+  Make a virtual environment
+  Switch the environment on
+  Install the packages you need
+  Write the program and run it
+sort: Safe or risky?
+  Safe: Installing a well-known package after checking the spelling ; Running a program you have read ; Keeping passwords out of the code
+  Risky: Installing a package whose name you guessed ; Running code from a stranger without reading it ; Putting a password in a file you publish
+> Anyone can upload a package. Some fakes use a name that is one letter off a famous one. Copy the exact name from the project’s own page.
+py: A small program often starts like this. Finish `main` so that it asks for a name and prints `Hi, Ana!` with the name.
+  in: Ana
+  def main():
+      pass
+
+  if __name__ == "__main__":
+      main()
+  ---
+  def main():
+      name = input("Name? ")
+      print(f"Hi, {name}!")
+
+  if __name__ == "__main__":
+      main()
+  ---
+  in: Ana
+  "Hi, Ana!" in out :: Greets Ana
+  in: Bo
+  "Hi, Bo!" in out :: Greets Bo
+  "__main__" in src :: Keeps the last two lines
+? The terminal says that `python` is not found. What is the likely cause? | It is not on the PATH, or is called `python3` | The file has a mistake | The computer is too old | The internet is off | On Windows, `py hello.py` also works in many cases.
+? Why use a virtual environment? | Projects do not disturb each other | Programs run twice as fast | It hides your code from others | It replaces a virus scanner | It is only a folder, and you can delete it and make it again.
+? What does `pip` do? | Installs packages | Runs tests | Draws charts | Finds bugs | Its packages come from pypi.org.
+
+= Project: an expense tracker | Build a complete program with files, functions and checks.
+You have everything you need for a real tool. It keeps expenses in a CSV file, refuses bad entries, and sums up the month. Build it in three parts.
+order: Plan the program.
+  Decide what one expense looks like
+  Write the function that checks one entry
+  Write the functions that load and save
+  Write the function that sums up
+  Join them in a main function
+py: **Part 1.** Write `make_expense(day, category, amount)`. It returns a dictionary with `day` as text, `category` in lower case without spaces at the ends, and `amount` as a number. Raise a `ValueError` for a wrong date, an empty category, or an amount that is not above zero.
+  from datetime import date
+  # Your code
+
+  def fails(*entry):
+      try:
+          make_expense(*entry)
+      except ValueError:
+          return True
+      return False
+  ---
+  from datetime import date
+
+  def make_expense(day, category, amount):
+      date.fromisoformat(day)
+      category = category.strip().lower()
+      amount = float(amount)
+      if not category:
+          raise ValueError("The category is empty")
+      if amount <= 0:
+          raise ValueError(f"The amount must be above zero: {amount}")
+      return {"day": day, "category": category, "amount": amount}
+
+  def fails(*entry):
+      try:
+          make_expense(*entry)
+      except ValueError:
+          return True
+      return False
+  ---
+  make_expense("2027-03-01", " Food ", "12.50") == {"day": "2027-03-01", "category": "food", "amount": 12.5} :: A good entry is cleaned
+  fails("2027-13-01", "food", "5") :: Month 13 is refused
+  fails("2027-03-01", "  ", "5") :: An empty category is refused
+  fails("2027-03-01", "food", "-5") :: A negative amount is refused
+  fails("2027-03-01", "food", "ten") :: An amount in words is refused
+py: **Part 2.** Write `load(path)` that returns the rows of a CSV file as dictionaries with `amount` as a number. For a missing file it returns an empty list.
+  import csv
+  # Your code
+  ---
+  import csv
+
+  def load(path):
+      try:
+          with open(path, newline="", encoding="utf-8") as f:
+              rows = list(csv.DictReader(f))
+      except FileNotFoundError:
+          return []
+      for row in rows:
+          row["amount"] = float(row["amount"])
+      return rows
+  ---
+  load("spent.csv")[0] == {"day": "2027-03-01", "category": "food", "amount": 12.5} :: Reads the first row
+  len(load("spent.csv")) == 4 :: Reads all four rows
+  load("nothing.csv") == [] :: A missing file gives an empty list
+  ---
+  open("spent.csv", "w").write("day,category,amount\n2027-03-01,food,12.5\n2027-03-04,travel,30\n2027-03-09,food,7.5\n2027-04-02,food,99\n")
+py: **Part 3.** Write `by_category(expenses, month)` that returns the total per category for one month, such as `{"food": 20.0, "travel": 30}` for `2027-03`.
+  expenses = [
+      {"day": "2027-03-01", "category": "food", "amount": 12.5},
+      {"day": "2027-03-04", "category": "travel", "amount": 30},
+      {"day": "2027-03-09", "category": "food", "amount": 7.5},
+      {"day": "2027-04-02", "category": "food", "amount": 99},
+  ]
+  # Your code
+  ---
+  expenses = [
+      {"day": "2027-03-01", "category": "food", "amount": 12.5},
+      {"day": "2027-03-04", "category": "travel", "amount": 30},
+      {"day": "2027-03-09", "category": "food", "amount": 7.5},
+      {"day": "2027-04-02", "category": "food", "amount": 99},
+  ]
+
+  def by_category(expenses, month):
+      totals = {}
+      for e in expenses:
+          if e["day"].startswith(month):
+              totals[e["category"]] = totals.get(e["category"], 0) + e["amount"]
+      return totals
+
+  print(by_category(expenses, "2027-03"))
+  ---
+  by_category(expenses, "2027-03") == {"food": 20.0, "travel": 30} :: The totals for March are right
+  by_category(expenses, "2027-04") == {"food": 99} :: The totals for April are right
+  by_category(expenses, "2027-05") == {} :: A month without expenses gives an empty dictionary
+sort: Which function should handle it?
+  make_expense: The amount is negative ; The date has month 13
+  load: The file does not exist yet ; Amounts in the file are text
+  by_category: Only one month should count ; Two rows have the same category
+match: Which earlier idea does each part use?
+  totals.get(category, 0) = counting and adding with a dictionary
+  except FileNotFoundError = planning for a missing file
+  raise ValueError = refusing bad values early
+  csv.DictReader = reading a table by column name
+? Why does `load` return an empty list for a missing file? | The first run has no file yet | The file must be damaged | An empty list deletes the file | It avoids using `csv` | On the first day the tracker should simply start empty.
+? What would you test first after a change to `by_category`? | A small list with a known total | The color of the output | The whole program with 10,000 rows | Whether the file still opens | Small and known beats large and unknown.
+? You finished Stage 1. What is the best next step? | Build a small tool you need yourself | Learn a second language at once | Memorize the whole standard library | Wait until you know everything | Then go on with Stage 2, or start Stage 2 of the AI course.

@@ -26,7 +26,7 @@ async function body(req, max = 65536) {
   try { const v = JSON.parse(t); return v && typeof v === 'object' ? v : null; } catch { return null; }
 }
 async function currentUser(req, env) {
-  const t = cookie(req, 'ol_session'); if (!t) return null;
+  const t = cookie(req, 'hhs_session'); if (!t) return null;
   return env.DB.prepare('SELECT u.id, u.name, u.created_at, u.terms_version, u.terms_at, s.token_hash FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ?').bind(await sha(t), Date.now()).first();
 }
 // Accepts one finished exam from the browser, checks its shape, and marks it again here.
@@ -53,10 +53,10 @@ async function api(req, env, url) {
   if (path === '/api/config' && method === 'GET') return reply({ clientId: env.GOOGLE_CLIENT_ID || null, terms: TERMS_VERSION });
   await setup(env.DB);
 
-  if (path === '/api/auth/nonce' && method === 'POST') { const n = random(); return reply({ nonce: n }, 200, { 'set-cookie': setCookie(url, 'ol_nonce', n, 3600) }); }
+  if (path === '/api/auth/nonce' && method === 'POST') { const n = random(); return reply({ nonce: n }, 200, { 'set-cookie': setCookie(url, 'hhs_nonce', n, 3600) }); }
   if (path === '/api/auth/google' && method === 'POST') {
     const b = await body(req); if (!b) return fail('Bad request');
-    let g; try { g = await verifyGoogle(b.credential, env.GOOGLE_CLIENT_ID, cookie(req, 'ol_nonce')); } catch (e) { console.warn('sign-in refused:', e.message); return fail('Google sign-in could not be confirmed. Please try again.', 401); }
+    let g; try { g = await verifyGoogle(b.credential, env.GOOGLE_CLIENT_ID, cookie(req, 'hhs_nonce')); } catch (e) { console.warn('sign-in refused:', e.message); return fail('Google sign-in could not be confirmed. Please try again.', 401); }
     let u = await env.DB.prepare('SELECT id, terms_version FROM users WHERE google_sub = ?').bind(g.sub).first();
     const agreed = b.accept === true && b.terms === TERMS_VERSION && b.over13 === true;
     if ((!u || u.terms_version !== TERMS_VERSION) && !agreed) return reply({ needsTerms: true, isNew: !u });
@@ -68,13 +68,13 @@ async function api(req, env, url) {
     } else if (u.terms_version !== TERMS_VERSION) await env.DB.prepare('UPDATE users SET terms_version = ?, terms_at = ? WHERE id = ?').bind(TERMS_VERSION, now, u.id).run();
     const t = random();
     await env.DB.batch([env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now), env.DB.prepare('INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?,?,?)').bind(await sha(t), u.id, now + SESSION_DAYS * 864e5)]);
-    const r = reply({ ok: true }); r.headers.append('set-cookie', setCookie(url, 'ol_session', t, SESSION_DAYS * 86400)); r.headers.append('set-cookie', setCookie(url, 'ol_nonce', '', 0)); return r;
+    const r = reply({ ok: true }); r.headers.append('set-cookie', setCookie(url, 'hhs_session', t, SESSION_DAYS * 86400)); r.headers.append('set-cookie', setCookie(url, 'hhs_nonce', '', 0)); return r;
   }
 
   const user = await currentUser(req, env);
   if (path === '/api/me' && method === 'GET') return reply({ user: user ? { name: user.name, since: user.created_at } : null });
   if (!user) return fail('Please sign in', 401);
-  if (path === '/api/auth/logout' && method === 'POST') { await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(user.token_hash).run(); return reply({ ok: true }, 200, { 'set-cookie': setCookie(url, 'ol_session', '', 0) }); }
+  if (path === '/api/auth/logout' && method === 'POST') { await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(user.token_hash).run(); return reply({ ok: true }, 200, { 'set-cookie': setCookie(url, 'hhs_session', '', 0) }); }
   if (path === '/api/attempts' && method === 'GET') {
     const course = url.searchParams.get('course'); if (!course || !Object.hasOwn(RULES, course)) return fail('Unknown course');
     const [recent, all, placed] = await env.DB.batch([
@@ -94,11 +94,11 @@ async function api(req, env, url) {
   }
   if (path === '/api/export' && method === 'GET') {
     const { results } = await env.DB.prepare('SELECT * FROM attempts WHERE user_id = ? ORDER BY at').bind(user.id).all();
-    return reply({ name: user.name, joined: new Date(user.created_at).toISOString(), termsAccepted: { version: user.terms_version, at: new Date(user.terms_at).toISOString() }, results: results.map(r => view(r, true)) }, 200, { 'content-disposition': 'attachment; filename="openlisan-my-data.json"' });
+    return reply({ name: user.name, joined: new Date(user.created_at).toISOString(), termsAccepted: { version: user.terms_version, at: new Date(user.terms_at).toISOString() }, results: results.map(r => view(r, true)) }, 200, { 'content-disposition': 'attachment; filename="halfhourschool-my-data.json"' });
   }
   if (path === '/api/account' && method === 'DELETE') {
     await env.DB.batch(['attempts', 'sessions'].map(t => env.DB.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(user.id)).concat(env.DB.prepare('DELETE FROM users WHERE id = ?').bind(user.id)));
-    return reply({ ok: true }, 200, { 'set-cookie': setCookie(url, 'ol_session', '', 0) });
+    return reply({ ok: true }, 200, { 'set-cookie': setCookie(url, 'hhs_session', '', 0) });
   }
   return fail('Not found', 404);
 }

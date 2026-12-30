@@ -3,6 +3,7 @@ import { play, stop, preload } from './audio.js';
 import { SIZES, PASS, ALOUD_NEEDED, RULES, parseExam, placeFrom, mark } from './rules.js';
 import { save, state } from './store.js';
 import { aloudBlock, bindAloud } from './lesson.js';
+import { editorHtml, bindEditor, runInto, outputHtml, testsHtml, warm } from './python.js';
 
 const TIMED = 12, GATE_CATEGORY = 3, LAST_WRITTEN = RULES['quranic-arabic'].last; // these two are for the Quranic Arabic placement tables
 const cfg = () => RULES[state.course], GENERIC = 6; // other courses: questions per category in the placement exam
@@ -47,7 +48,7 @@ for (let c = GATE_CATEGORY + 1; c <= LAST_WRITTEN; c++) GRAMMAR[c] ??= Array(4).
 for (let c = GATE_CATEGORY + 1; c <= LAST_WRITTEN; c++) PLACE[c] = [...(c <= 8 ? LATER : c <= 31 ? [['mean', 3], ['phrase', 1]] : [['line', 2], ['term', 2]]), ...[...new Set(GRAMMAR[c])].map(f => [f, GRAMMAR[c].filter(x => x === f).length])];
 const LATER_MAX = Array.from({ length: LAST_WRITTEN - GATE_CATEGORY }, (_, i) => PLACE[GATE_CATEGORY + 1 + i]).flat().reduce((n, x) => n + x[1], 0);
 async function placementPart(c, getCat, asked = []) {
-  if (state.course !== 'quranic-arabic') { const { pool } = await getCat(c), used = new Set(asked.map(q => q.i)); return shuffle(ids(c)).slice(0, GENERIC).flatMap(l => tag(mix(pool[l], 1, used), l)); }
+  if (state.course !== 'quranic-arabic') { const { pool } = await getCat(c), used = new Set(asked.map(q => q.i)); return shuffle(ids(c)).slice(0, GENERIC).flatMap(l => tag(mix(pool[l].filter(q => q.k !== 'py'), 1, used), l)); }
   const { pool } = await getCat(c), all = Object.entries(pool).flatMap(([l, qs]) => tag(qs, l)); const seen = new Set(asked.map(q => q.i)); return PLACE[c].flatMap(([f, n]) => shuffle(all.filter(q => q.f === f)).filter(q => !seen.has(q.i) && seen.add(q.i)).slice(0, n)); }
 
 export async function runExam(view, id, { getCat, title, course, opt = {}, onDone }) {
@@ -65,17 +66,18 @@ export async function runExam(view, id, { getCat, title, course, opt = {}, onDon
   let act = null; const keys = ev => { if (ev.target.closest?.('input,textarea') || ev.metaKey || ev.ctrlKey) return; act?.(ev); };
 
   function show() {
-    if (!alive) return; const q = qs[n], order = q.k === 'follow' ? [] : shuffle(q.o.map((_, i) => i)), many = q.oa || q.oau;
+    if (!alive) return; const q = qs[n], order = !q.o ? [] : shuffle(q.o.map((_, i) => i)), many = q.oa || q.oau;
+    if (qs.slice(n, n + 3).some(x => x.k === 'py')) warm();
     preload(q.au); qs[n + 1] && preload(qs[n + 1].au);
     view.innerHTML = `<div class="exam"><div class="qhead"><span>${esc(title)}${e.kind === 'placement' ? `, part ${part - first + 1} of ${lastPart - first + 1}` : ''}</span><span>${n + 1} of ${qs.length}</span></div><div class="bar"><i style="width:${(n / qs.length) * 100}%"></i></div>${q.sec ? '<div class="bar t" style="margin-top:8px" aria-label="Time left"><i style="width:100%"></i></div>' : ''}
-<div class="q"><h2 tabindex="-1">${rich(q.q)}</h2>${q.ar ? `<div class="shown" lang="ar">${esc(q.ar)}</div>` : ''}${q.au ? `<div class="row" style="justify-content:center;margin:20px 0"><button class="btn" id="pl">${playIcon} Play</button><button class="btn alt small" id="noaudio">No sound? Swap this question</button></div>` : ''}</div>
-${q.k === 'follow' ? `<div class="follow" lang="ar">${q.w.map((w, i) => `<button data-i="${i}">${esc(w)}</button>`).join(' ')}</div>` : q.oau ? `<div class="opts">${order.map((o, i) => `<div class="row"><button class="play" data-au="${o}" aria-label="Play recitation ${i + 1}">${playIcon}</button><button class="opt" style="flex:1" data-i="${o}"><kbd>${i + 1}</kbd> Recitation ${i + 1}</button></div>`).join('')}</div><p style="margin-top:12px"><button class="btn alt small" id="noaudio">No sound? Swap this question</button></p>` : `<div class="opts${many || q.o.every(o => o.length < 18) ? ' two' : ''}">${order.map((o, i) => `<button class="opt" data-i="${o}"><kbd>${i + 1}</kbd><span>${rich(q.o[o])}</span></button>`).join('')}</div>`}
+<div class="q"><h2 tabindex="-1">${rich(q.q)}</h2>${q.code ? `<pre class="code"><code>${esc(q.code)}</code></pre>` : ''}${q.ar ? `<div class="shown" lang="ar">${esc(q.ar)}</div>` : ''}${q.au ? `<div class="row" style="justify-content:center;margin:20px 0"><button class="btn" id="pl">${playIcon} Play</button><button class="btn alt small" id="noaudio">No sound? Swap this question</button></div>` : ''}</div>
+${q.k === 'py' ? `<div class="card">${editorHtml(q.b.code)}<div class="row"><button class="btn" id="sub">Hand it in</button><button class="btn alt small run">Just run it</button><button class="btn alt small" id="noaudio">Python will not load? Swap this question</button></div><p class="small dim" style="margin-top:10px">Run it as often as you like. Handing it in counts once.</p><div class="pybox" aria-live="polite" hidden></div></div>` : q.k === 'follow' ? `<div class="follow" lang="ar">${q.w.map((w, i) => `<button data-i="${i}">${esc(w)}</button>`).join(' ')}</div>` : q.oau ? `<div class="opts">${order.map((o, i) => `<div class="row"><button class="play" data-au="${o}" aria-label="Play recitation ${i + 1}">${playIcon}</button><button class="opt" style="flex:1" data-i="${o}"><kbd>${i + 1}</kbd> Recitation ${i + 1}</button></div>`).join('')}</div><p style="margin-top:12px"><button class="btn alt small" id="noaudio">No sound? Swap this question</button></p>` : `<div class="opts${many || q.o.every(o => o.length < 18) ? ' two' : ''}">${order.map((o, i) => `<button class="opt" data-i="${o}"><kbd>${i + 1}</kbd><span>${rich(q.o[o])}</span></button>`).join('')}</div>`}
 <div id="fb" aria-live="polite"></div></div>`;
     $('.q h2').focus({ preventScroll: true }); scrollTo(0, 0);
     let done = false; const btns = $$('[data-i]', view);
     const pl = $('#pl'); if (pl) pl.onclick = () => play(q.au, { button: pl });
     $$('[data-au]').forEach(b => b.onclick = () => play(q.oau[+b.dataset.au], { button: b }));
-    $('#noaudio')?.addEventListener('click', async () => { if (done) return; stop(); const usedIds = new Set(qs.map(x => x.i)), p = (await getCat(+q.l.split('-')[0])).pool, c = p[q.l].filter(x => !x.au && !x.oau && !usedIds.has(x.i)), any = c.length ? tag(c, q.l) : Object.entries(p).flatMap(([l, x]) => tag(x.filter(z => !z.au && !z.oau && !usedIds.has(z.i)), l)); if (!any.length) return toast('No other question is available.'); cancelAnimationFrame(clock); qs[n] = shuffle(any)[0]; show(); });
+    $('#noaudio')?.addEventListener('click', async () => { if (done) return; stop(); const usedIds = new Set(qs.map(x => x.i)), p = (await getCat(+q.l.split('-')[0])).pool, c = p[q.l].filter(x => !x.au && !x.oau && x.k !== 'py' && !usedIds.has(x.i)), any = c.length ? tag(c, q.l) : Object.entries(p).flatMap(([l, x]) => tag(x.filter(z => !z.au && !z.oau && z.k !== 'py' && !usedIds.has(z.i)), l)); if (!any.length) return toast('No other question is available.'); cancelAnimationFrame(clock); qs[n] = shuffle(any)[0]; show(); });
     const choose = i => {
       if (done) return; done = true; cancelAnimationFrame(clock); stop();
       const ok = q.k === 'follow' ? i === q.a : i === 0;
@@ -86,7 +88,8 @@ ${q.k === 'follow' ? `<div class="follow" lang="ar">${q.w.map((w, i) => `<button
       $('#nx').onclick = next; $('#hear')?.addEventListener('click', ev => play(q.pl.au, { button: ev.currentTarget })); $('#nx').focus({ preventScroll: true }); $('#fb').scrollIntoView({ block: 'nearest' }); act = null;
     };
     btns.forEach(b => b.onclick = () => choose(+b.dataset.i));
-    act = ev => { const k = +ev.key; if (q.k !== 'follow' && k >= 1 && k <= order.length) { ev.preventDefault(); choose(order[k - 1]); } };
+    if (q.k === 'py') { const t = bindEditor(view), box = $('.pybox', view), run = $('.run', view); run.onclick = async () => { const r = await runInto(box, { src: t.value, inputs: q.b.inputs || [], setup: q.b.setup }, run); if (r && !done) box.innerHTML = outputHtml(r); }; $('#sub').onclick = async () => { const r = await runInto(box, { src: t.value, tests: q.b.tests, setup: q.b.setup }, $('#sub')); if (!r || done || !alive) return; $('#sub').disabled = run.disabled = t.readOnly = true; $('#noaudio').hidden = true; if (instant) box.innerHTML = testsHtml(r.tests); choose(r.tests.every(x => x.ok) ? 0 : -2); }; }
+    act = ev => { const k = +ev.key; if (q.o && k >= 1 && k <= order.length) { ev.preventDefault(); choose(order[k - 1]); } };
     if (q.sec) { const t0 = performance.now(), ms = q.sec * 1000 * (extraTime ? 2 : 1), bar = $('.bar.t i'); const tick = () => { const left = 1 - (performance.now() - t0) / ms; if (left <= 0) return choose(-1); bar.style.width = left * 100 + '%'; clock = requestAnimationFrame(tick); }; tick(); }
   }
   async function next() {
@@ -108,4 +111,4 @@ ${q.k === 'follow' ? `<div class="follow" lang="ar">${q.w.map((w, i) => `<button
   return quit;
 }
 export const key = () => '<details class="note"><summary>Key to the pronunciation letters</summary><p class="small" style="margin-top:10px">ʾ = {ء} &nbsp; ʿ = {ع} &nbsp; ḥ = {ح} &nbsp; kh = {خ} &nbsp; gh = {غ} &nbsp; q = {ق} &nbsp; sh = {ش} &nbsp; th = {ث} &nbsp; dh = {ذ} &nbsp; ṣ ḍ ṭ ẓ = {ص ض ط ظ}<br>ā ī ū = long vowels. Doubled letters are written twice.</p></details>'.replace(/\{([^}]*)\}/g, '<span class="ar" lang="ar">$1</span>');
-export const answerText = q => q.k === 'follow' ? `{${q.w[q.a]}}` : q.oau ? 'The recitation of the word shown' : q.o[0];
+export const answerText = q => q.k === 'py' ? `\`${q.b.sol}\`` : q.k === 'follow' ? `{${q.w[q.a]}}` : q.oau ? 'The recitation of the word shown' : q.o[0];

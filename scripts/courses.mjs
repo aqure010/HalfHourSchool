@@ -1,24 +1,25 @@
 // Builds every course written in the plain text format of content/<course>/catNN.txt, then the site-wide course list.
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'; import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'; import { createHash } from 'node:crypto'; import { execFileSync } from 'node:child_process';
 import { catalog } from '../content/catalog.mjs'; import { RULES } from '../public/js/rules.js';
 const at = p => new URL('../' + p, import.meta.url), id8 = x => createHash('md5').update(JSON.stringify(x)).digest('hex').slice(0, 8);
 const cut = s => s.split(/\s*(?<!\\)\|\s*/).map(x => x.replace(/\\\|/g, '|').trim());
 const uniq = a => [...new Set(a)];
 let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648, shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+const CODE = new Set(['out', 'play', 'py']); // blank lines are allowed inside these
 export function parse(text, file, skills) {
   const head = {}, lessons = []; let L = null, act = null, fence = null;
   const bad = (n, m) => { throw new Error(`${file}:${n + 1} ${m}`); };
   text.split('\n').forEach((raw, n) => {
     if (fence) { if (raw.startsWith('```')) { L.body.push({ t: 'code', x: fence.x.join('\n'), lang: fence.lang }); fence = null; } else fence.x.push(raw); return; }
-    const s = raw.trimEnd(); if (!s.trim() || s.startsWith('//')) { if (!s.trim()) act = null; return; }
+    const s = raw.trimEnd(); if (!s.trim() || s.startsWith('//')) { if (act && CODE.has(act.t)) act.raw.push(''); else act = null; return; }
     if (!L && /^(title|about|weeks|stage|skill):/.test(s)) { const [, k, v] = /^(\w+):\s*(.*)$/.exec(s); head[k] = v; return; }
     if (s.startsWith('= ')) { const [title, goal, skill] = cut(s.slice(2)); L = { title, goal, skill: skill || head.skill, body: [], qs: [] }; if (!goal || !skills[L.skill]) bad(n, 'lesson needs a goal and a known skill'); lessons.push(L); act = null; return; }
     if (!L) bad(n, 'text before the first lesson');
     if (s.startsWith('```')) { fence = { lang: s.slice(3), x: [] }; return; }
     let m;
-    if (act && /^ {2}/.test(raw)) { act.lines.push(s.trim()); return; }
-    if ((m = /^(sort|match|order|spot|prompt|blank|lab):\s*(.*)$/.exec(s))) { act = { t: m[1], ask: m[2], lines: [], n }; L.body.push(act); return; }
+    if (act && /^ {2}/.test(raw)) { act.lines.push(s.trim()); act.raw.push(s.slice(2)); return; }
+    if ((m = /^(sort|match|order|spot|prompt|blank|lab|eval|out|py|play):\s*(.*)$/.exec(s))) { act = { t: m[1], ask: m[2], lines: [], raw: [], n }; L.body.push(act); return; }
     act = null;
     if (s.startsWith('? ')) { const [q, ok, ...r] = cut(s.slice(2)); if (r.length < 3) bad(n, 'question needs an answer, wrong options and a reason'); L.qs.push({ f: 'concept', q, o: [ok, ...r.slice(0, -1)], why: r.at(-1) }); return; }
     const last = L.body.at(-1), add = (t, x) => last?.t === t && last.n === n - 1 ? (last.x.push(x), last.n = n) : L.body.push({ t, x: [x], n });
@@ -35,14 +36,17 @@ export function parse(text, file, skills) {
 }
 // Each activity becomes a block on the page and also feeds the question pool, so tests cover what was practiced.
 const pairs = (b, bad) => b.lines.map(x => { const i = x.indexOf(' = '); if (i < 0) bad('needs "term = meaning"'); return [x.slice(0, i), x.slice(i + 3)]; });
+let coding = false; // in a programming course, items that are code are shown as code
+const isCode = x => coding && !x.includes('`') && (/^(-?[\d.]+|True|False|None|'.*'|".*"|_?[a-z]+\d*|\d+[a-z]+|\w+_\w+)$/.test(x) ? !/^[a-z]{2,}$/.test(x) || /^(class|break|continue|pass|return)$/.test(x) : /^[a-zA-Z_]\w*[.([]|^[[{("']| [=<>!+*%]=? |^(if|for|while|else|elif|def|with|import|from|return|raise|try|except) ?.*[:(]?$|^else:/.test(x) && !/^[A-Z][a-z]+ [a-z]/.test(x) && !/^(for|if|from|with|while|return|import) (?!.*[:=.(])[a-z ]+$/.test(x));
+const code = x => isCode(x) ? `\`${x}\`` : x;
 const activity = {
   sort(b, l, bad) { // "  Bucket: item ; item"
     const g = b.lines.map(x => { const i = x.indexOf(': '); if (i < 0) bad('needs "Bucket: item ; item"'); return [x.slice(0, i), x.slice(i + 2).split(/\s+;\s+/)]; }), names = g.map(x => x[0]); if (g.length < 2) bad('needs two buckets');
-    for (const [name, items] of g) for (const x of items) l.qs.push({ f: 'sort', q: `${b.ask} “${x}”`, o: [name, ...names.filter(y => y !== name)].slice(0, 5) });
-    return { t: 'sort', ask: b.ask, names, x: shuffle(g.flatMap(([, it], i) => it.map(x => [x, i]))) };
+    for (const [name, items] of g) for (const x of items) l.qs.push({ f: 'sort', q: isCode(x) ? `${b.ask} \`${x}\`` : `${b.ask} “${x}”`, o: [name, ...names.filter(y => y !== name)].slice(0, 5) });
+    return { t: 'sort', ask: b.ask, names, x: shuffle(g.flatMap(([, it], i) => it.map(x => [code(x), i]))) };
   },
-  match(b, l, bad) { const p = pairs(b, bad); if (p.length < 4) bad('match needs four pairs'); const o = i => shuffle(p.map((_, k) => k).filter(k => k !== i)).slice(0, 3);
-    p.forEach(([a, d], i) => { l.qs.push({ f: 'match', q: `Which description fits **${a}**?`, o: [d, ...o(i).map(k => p[k][1])] }, { f: 'term', q: `Which one is this? “${d}”`, o: [a, ...o(i).map(k => p[k][0])] }); });
+  match(b, l, bad) { const p = pairs(b, bad).map(([x, y]) => [code(x), y]); if (p.length < 4) bad('match needs four pairs'); const o = i => shuffle(p.map((_, k) => k).filter(k => k !== i)).slice(0, 3);
+    p.forEach(([a, d], i) => { l.qs.push({ f: 'match', q: `Which description fits ${a.startsWith('`') ? a : `**${a}**`}?`, o: [d, ...o(i).map(k => p[k][1])] }, { f: 'term', q: `Which one is this? “${d}”`, o: [a, ...o(i).map(k => p[k][0])] }); });
     return { t: 'match', ask: b.ask, x: p }; },
   order(b, l, bad) { const s = b.lines; if (s.length < 4) bad('order needs four steps'); for (let i = 0; i < s.length - 1; i++) l.qs.push({ f: 'order', q: `${b.ask} What comes right after “${s[i]}”?`, o: [s[i + 1], ...shuffle(s.filter((_, k) => k !== i && k !== i + 1)).slice(0, 3)] }); return { t: 'order', ask: b.ask, x: s }; },
   spot(b, l, bad) { const x = b.lines.map(z => { const m = /^\* (.*?) :: (.*)$/.exec(z); return m ? [m[1], m[2]] : [z, 0]; }); if (!x.some(z => z[1])) bad('spot needs a marked line'); return { t: 'spot', ask: b.ask, x }; },
@@ -51,7 +55,26 @@ const activity = {
     for (const [a, r] of c) if (!new RegExp(r, 'i').test(ex)) bad(`the example fails its own check "${a}"`); return { t: 'prompt', ask: b.ask, x: c, ex }; },
   lab(b) { const [name, ...a] = cut(b.ask); return { t: 'lab', name, args: a, lines: b.lines }; },
 };
-const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab']);
+// ---- code activities. Python works out every answer, so none is typed by hand.
+const jobs = []; // [job, use the result]
+const parts = b => b.raw.join('\n').trimEnd().split(/\n?^---$\n?/m), typed = b => { const m = /^in: (.*)\n?/.exec(b); return m ? [m[1].split(' ; '), b.slice(m[0].length)] : [undefined, b]; };
+Object.assign(activity, {
+  eval(b, l, bad) { // "  expression | wrong | wrong | wrong"
+    const r = { t: 'eval', ask: b.ask, x: [] };
+    b.lines.forEach((z, k) => { const [c, ...w] = cut(z); if (w.length < 2) bad('eval needs two wrong values'); const q = { f: 'eval', q: `What is the value of \`${c}\`?`, o: null }; l.qs.push(q); jobs.push([{ eval: c }, v => { if (w.includes(v)) bad(`"${c}" really is ${v}`); q.o = [v, ...w].map(x => `\`${x}\``); r.x[k] = [c, v, shuffle([v, ...w])]; }]); }); return r; },
+  out(b, l, bad) { // code --- wrong lines, and "why: ..."
+    const [code, rest] = parts(b), w = rest?.split('\n') ?? [], why = w.find(x => x.startsWith('why: '))?.slice(5), wrong = w.filter(x => x && !x.startsWith('why: ')).map(x => x.replaceAll('⏎', '\n')); if (wrong.length < 2) bad('out needs two wrong answers');
+    const r = { t: 'out', ask: b.ask, code, why }, q = { f: 'out', q: b.ask || 'What does this program print?', code, o: null, why }; l.qs.push(q);
+    jobs.push([{ out: code }, v => { if (wrong.includes(v)) bad(`it really prints ${v}`); r.o = shuffle([v, ...wrong]); r.a = r.o.indexOf(v); q.o = [v, ...wrong].map(x => `\`${x}\``); }]); return r; },
+  play(b, l, bad) { const [c, setup = ''] = parts(b), [inputs, code] = typed(c), r = { t: 'play', ask: b.ask, code, inputs, setup }; jobs.push([{ src: code, inputs: inputs ?? [], setup }, e => { if (e && !/error|break|crash|fix/i.test(b.ask)) bad(`the example stops with ${e}`); }]); return r; },
+  py(b, l, bad) { // starter --- solution --- tests --- setup
+    const [c, sol, tests, setup = ''] = parts(b); if (!tests) bad('py needs starter, solution and tests'); const [inputs, code] = typed(c), r = { t: 'py', ask: b.ask, code, sol, tests: tests.split('\n'), setup, inputs };
+    if (r.tests.some(x => !x.startsWith('in: ') && !x.includes(' :: '))) bad('a test needs "expression :: message"');
+    l.qs.push({ k: 'py', f: 'py', q: b.ask, b: { code, sol, tests: r.tests, setup, inputs } });
+    jobs.push([{ src: code, sol, tests: r.tests, setup }, v => { if (v.sol) bad(`the solution fails: ${v.sol}`); if (v.start) bad('the starter already passes'); }]); return r; },
+});
+function solve() { if (!jobs.length) return; const r = JSON.parse(execFileSync('python3', [new URL('solve.py', import.meta.url).pathname], { input: JSON.stringify(jobs.map(x => x[0])), maxBuffer: 1e8 })), errs = []; r.forEach((v, i) => { try { jobs[i][1](v); } catch (e) { errs.push(e.message); } }); jobs.length = 0; if (errs.length) throw new Error('\n' + errs.join('\n')); }
+const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play']);
 
 const list = [], short = [];
 for (const c of catalog) {
@@ -63,13 +86,13 @@ for (const c of catalog) {
   for (const [i, p] of def.categories.entries()) {
     const id = i + 1, f = `content/${c.id}/cat${String(id).padStart(2, '0')}.txt`; if (!existsSync(at(f))) { meta.categories.push({ id, ...p, ready: false }); continue; }
     if (n !== i) throw new Error(`${f} is written before the category before it`);
-    const { lessons } = parse(`skill: ${p.skill}\n` + readFileSync(at(f), 'utf8'), f, def.skills), pool = {};
+    coding = !!def.code; const { lessons } = parse(`skill: ${p.skill}\n` + readFileSync(at(f), 'utf8'), f, def.skills), pool = {}; solve();
     if (lessons.length !== 20) throw new Error(`${f} has ${lessons.length} lessons`);
     const L = lessons.map((l, k) => {
       const lid = `${id}-${k + 1}`, seen = new Set(), play = l.body.filter(b => PLAY.has(b.t)).length; acts += play;
       if (!play) throw new Error(`${f}: "${l.title}" has nothing interactive`);
-      pool[lid] = l.qs.map(q => ({ i: id8([c.id, q.f, q.q, q.o[0]]), k: 'mc', s: l.skill, ...q })).filter(q => !seen.has(q.i) && seen.add(q.i));
-      for (const q of pool[lid]) if (uniq(q.o).length !== q.o.length || q.o.length < 2 || q.o.some(x => !x)) throw new Error(`${f}: bad options in "${q.q}"`);
+      pool[lid] = l.qs.map(q => ({ i: id8([c.id, q.f, q.q, q.code, q.o?.[0]]), k: 'mc', s: l.skill, ...q })).filter(q => !seen.has(q.i) && seen.add(q.i));
+      for (const q of pool[lid]) if (q.o && (uniq(q.o).length !== q.o.length || q.o.length < 2 || q.o.some(x => !x))) throw new Error(`${f}: bad options in "${q.q}"`);
       if (pool[lid].length < 14) short.push(`${f}: "${l.title}" has only ${pool[lid].length}`);
       qs += pool[lid].length; return { id: lid, title: l.title, goal: l.goal, body: l.body };
     });

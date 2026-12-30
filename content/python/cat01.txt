@@ -1,0 +1,895 @@
+= Make the computer speak | Run your first program with print.
+A program is a list of instructions. Python carries them out from top to bottom, one line at a time. `print` shows something on the screen. Text goes inside quotes.
+play: Press Run. Then change the words and run it again. You cannot break anything.
+  print("Hello!")
+  print("I am learning Python.")
+out: What does this program print?
+  print("one")
+  print("two")
+  ---
+  two⏎one
+  one two
+  "one"⏎"two"
+  why: Lines run from top to bottom, and the quotes are not shown.
+Lines that start with `#` are **comments**: notes for people. Python skips them.
+match: What is each part of `print("Hi")  # greet` for?
+  print = the instruction to show something
+  the round brackets = hold what the instruction works on
+  the quotes = mark where text begins and ends
+  # greet = a note that Python skips
+py: Print two lines: first `Good morning`, then `Have a nice day`.
+  # Write your two lines below
+  ---
+  print("Good morning")
+  print("Have a nice day")
+  ---
+  "Good morning" in out :: Prints `Good morning`
+  lines == ["Good morning", "Have a nice day"] :: Prints exactly those two lines, in that order
+out: What appears?
+  # print("A")
+  print("B")
+  ---
+  A
+  A⏎B
+  nothing
+  why: The first line is a comment.
+? In what order does Python run the lines of a simple program? | From top to bottom | From bottom to top | All of them at the same time | Shortest line first | Later you will learn ways to skip and repeat lines.
+? Which line is correct? | `print("Tea")` | `print(Tea")` | `Print("Tea")` | `print["Tea"]` | Python is strict: small `p`, round brackets, and a quote on each side.
+? What is a comment good for? | Explaining the code to a reader | Making the program run faster | Showing a message to the user | Fixing a mistake automatically | The user of the program never sees comments.
+
+= Values and their types | Tell text, whole numbers, decimals and true/false apart.
+Every value has a **type**, and the type decides what you can do with it.
+|Type|Meaning|Example
+|`str`|text (a “string”)|`"blue"`
+|`int`|whole number|`42`
+|`float`|number with a decimal point|`3.5`
+|`bool`|true or false|`True`
+sort: What type is each value?
+  str: "7" ; "True" ; "hello" ; 'a b'
+  int: 7 ; -12 ; 0
+  float: 7.0 ; 0.25 ; -1.5
+  bool: True ; False
+play: `type` tells you what a value is. Try your own values.
+  print(type("7"))
+  print(type(7))
+  print(type(7.0))
+eval: Quotes make a big difference. What is each value?
+  3 + 4 | 34 | '7' | 7.0
+  "3" + "4" | 7 | '7' | 34
+  "ha" * 3 | 'ha3' | 'ha ha ha' | 9
+? Why is `"42"` not a number? | The quotes make it text | It is too small a number | It has no decimal point | It is missing brackets | Remove the quotes and it becomes the number 42.
+? Which value is a `float`? | `5.0` | `5` | `"5.0"` | `True` | A decimal point makes a float, even when nothing follows it but zero.
+py: Print the type of the value `2.5` using `type`, then print the text `done`.
+  # Your code
+  ---
+  print(type(2.5))
+  print("done")
+  ---
+  "float" in out :: Shows that 2.5 is a float
+  lines[-1] == "done" :: The last line is `done`
+
+= Names for values | Store a value in a variable and use it again.
+A **variable** is a name for a value. The single `=` means “make this name stand for that value”. It is an instruction, not a claim that two things are equal.
+```
+price = 20
+print(price)      # 20
+price = 25        # the name now stands for something else
+print(price)      # 25
+```
+out: What does this print?
+  a = 5
+  b = a
+  a = 9
+  print(b)
+  ---
+  9
+  a
+  14
+  why: b was given the value 5. Changing a later does not change b.
+Names may use letters, digits and `_`, may not start with a digit, and may not contain spaces. Python treats `Total` and `total` as two different names. Choose names that say what the value is: `hours_worked`, not `x`.
+sort: Is it allowed as a variable name?
+  Allowed: total ; first_name ; day2 ; _temp
+  Not allowed: 2day ; first name ; total-cost ; class
+play: Change the values and watch the result follow.
+  item = "notebook"
+  count = 3
+  print(item)
+  print(count * 2)
+py: Create a variable `city` that holds `Lagos` and a variable `year` that holds the number `2027`. Then print `city`.
+  # Your code
+  ---
+  city = "Lagos"
+  year = 2027
+  print(city)
+  ---
+  city == "Lagos" :: `city` holds the text Lagos
+  year == 2027 :: `year` holds the number 2027, without quotes
+  lines == ["Lagos"] :: Prints the city
+out: And this?
+  n = 10
+  n = n + 1
+  print(n)
+  ---
+  10
+  n + 1
+  101
+  why: The right side is worked out first, then stored back in n.
+? What does `x = 4` do? | Makes the name `x` stand for 4 | Asks whether `x` is equal to 4 | Prints the number 4 | Adds 4 to whatever `x` was | To ask whether two things are equal you will use `==`.
+? Which name is most helpful for the number of guests? | `guest_count` | `g` | `the_number_of_guests_that_we_have_now` | `Data1` | Clear and short beats cryptic and beats a sentence.
+? Which name breaks the rules because Python already uses the word? | `class` | `course` | `lesson` | `teacher` | Words such as `class`, `if` and `for` belong to the language.
+
+= Arithmetic | Calculate with whole numbers and decimals.
+|Sign|Does|Example
+|`+` `-` `*`|add, subtract, multiply|`3 * 4` is `12`
+|`/`|divide, always gives a decimal|`8 / 2` is `4.0`
+|`**`|power|`2 ** 3` is `8`
+Multiplication and division come before addition and subtraction, as in school. Use round brackets to change the order.
+eval:
+  2 + 3 * 4 | 20 | 24 | 14.0
+  (2 + 3) * 4 | 14 | 24 | 20.0
+  10 / 2 | 5 | 2 | 20
+  2 ** 4 | 8 | 6 | 24
+  10 - 2 - 3 | 11 | 9 | -5
+blank: Pick the sign that makes it true.
+  6 [*] 7 gives 42 | + | / | -
+  9 [/] 3 gives 3.0 | * | - | +
+  12 [-] 5 gives 7 | + | * | /
+out: What does this print?
+  hours = 6
+  rate = 15
+  bonus = 10
+  print(hours * rate + bonus)
+  ---
+  150
+  31
+  240
+  why: 6 times 15 is 90, then plus 10.
+py: A room is 5 meters long and 4 meters wide. Paint covers the floor at 0.5 liters per square meter. Store the area in `area`, the paint needed in `paint`, and print `paint`.
+  length = 5
+  width = 4
+  # Your code
+  ---
+  length = 5
+  width = 4
+  area = length * width
+  paint = area * 0.5
+  print(paint)
+  ---
+  area == 20 :: `area` is length times width
+  paint == 10 :: `paint` is area times 0.5
+  "10" in out :: Prints the paint
+py: The average of 7, 9 and 14 should be 10, but this program prints something else. Fix it.
+  average = 7 + 9 + 14 / 3
+  print(average)
+  ---
+  average = (7 + 9 + 14) / 3
+  print(average)
+  ---
+  average == 10 :: `average` is 10
+  "10" in out :: Prints it
+? What does `/` always give you? | A decimal number | A whole number | A rounded number | Two numbers, the result and the rest | Even `8 / 2` gives `4.0`.
+? How do you make Python add before it multiplies? | Put the addition in round brackets | Write the addition first on the line | Put the addition in square brackets | Leave spaces around the plus sign | Spaces have no effect on the order.
+? What does `5 ** 2` mean? | 5 to the power of 2 | 5 times 2, done twice | 5 divided by 2, rounded | 5 and 2 side by side | That is 25.
+
+= Errors are messages | Read what Python tells you and fix the line.
+Everyone who programs sees errors all day. An error message is help: it gives the **line**, the **kind** of error and a short reason. Read the last line first.
+play: This program has an error. Run it, read the message, then fix it.
+  name = "Sara"
+  print(nane)
+match: What does each kind of error usually mean?
+  NameError = Python does not know this name
+  SyntaxError = the line is not written correctly, such as a missing quote
+  TypeError = the value has the wrong type for this action
+  ZeroDivisionError = something is divided by zero
+sort: Which error will it cause?
+  SyntaxError: print("Hi) ; print("Hi" ; x = = 3
+  NameError: print(Hi) ; Print("Hi")
+  TypeError: "5" + 5 ; "9" / 3
+py: Fix this program so that it prints `Total: 30`. There are two mistakes.
+  price = 10
+  total = prise * 3
+  print("Total:" total)
+  ---
+  price = 10
+  total = price * 3
+  print("Total:", total)
+  ---
+  total == 30 :: `total` is 30
+  lines == ["Total: 30"] :: Prints `Total: 30`
+A comma in `print` shows several values on one line with a space between them: `print("Total:", total)`.
+? What should you read first in a long error message? | The last line | The first line | The longest line | Only the line number | The last line names the kind of error and the reason.
+? A program stops with an error on line 7. What about lines 1 to 6? | They already ran | They were skipped too | They ran after line 7 | They must also be wrong | This does not hold for a SyntaxError: then nothing runs at all.
+? Python reports a syntax error on line 5, but line 5 looks fine. Where else should you look? | On line 4, for a missing bracket or quote | On the last line of the file, for a typo | In the comments at the top | In the name of the file | Python notices the problem only when it reaches the next line.
+
+= Joining text | Combine strings and measure them.
+`+` joins two strings. It adds no space, so you add one yourself. `len` counts the characters, spaces included.
+eval:
+  "sun" + "flower" | 'sun flower' | 'sun+flower' | 9
+  "a" + " " + "b" | 'ab' | 'a+b' | 'a  b'
+  len("hello") | 4 | 6 | 'hello'
+  len("a b") | 2 | 4 | 1
+  len("") | 1 | None | 2
+You can write a string in double or single quotes. Use the other kind when the text itself contains a quote: `"It's late"`. `\n` inside a string starts a new line.
+out: What does this print?
+  first = "Maria"
+  last = "Lopez"
+  print(first + last)
+  ---
+  Maria Lopez
+  Maria + Lopez
+  firstlast
+  why: Plus joins exactly what it is given. There was no space.
+py: Make a variable `full` that joins `first` and `last` with one space between them, and print it. Then print how many characters `full` has.
+  first = "Amina"
+  last = "Yusuf"
+  # Your code
+  ---
+  first = "Amina"
+  last = "Yusuf"
+  full = first + " " + last
+  print(full)
+  print(len(full))
+  ---
+  full == "Amina Yusuf" :: `full` has one space in the middle
+  lines[-1] == "11" :: Prints the length, 11
+py: Use one single `print` with `\n` to show `Dear team,` on the first line and `Thank you.` on the second.
+  # Your code
+  ---
+  print("Dear team,\nThank you.")
+  ---
+  lines == ["Dear team,", "Thank you."] :: Prints the two lines
+  src.count("print") == 1 :: Uses `print` once
+sort: Will it work or give an error?
+  Works: "a" + "b" ; "a" * 2 ; "It's late" ; len("abc")
+  Error: "a" + 1 ; 'It's late' ; len(5)
+? How do you join text and a number, such as `"Room "` and `12`? | Turn the number into text first with `str(12)` | Just add them with `+` | Multiply them with `*` | Turn the text into a number with `int` | `"Room " + str(12)` gives `'Room 12'`.
+? What does `\n` do inside a string? | Starts a new line | Prints the letter n | Ends the program there | Adds a number to the text | It counts as one character.
+
+= Text with gaps: f-strings | Put values into a sentence.
+Joining with `+` gets messy. An **f-string** is easier: put `f` before the quote and write names in curly brackets.
+```
+name = "Omar"
+age = 30
+print(f"{name} is {age} years old.")   # Omar is 30 years old.
+```
+Inside the brackets you can also calculate: `f"Next year: {age + 1}"`.
+play: Change the values, then add a sentence of your own.
+  item = "lamp"
+  price = 40
+  count = 2
+  print(f"{count} x {item} = {price * count}")
+eval:
+  f"{2 + 3} apples" | '2 + 3 apples' | '{5} apples' | 5
+  "{2 + 3} apples" | '5 apples' | '23 apples' | 5
+  f"{'ab' * 2}!" | 'ab2!' | "'abab'!" | 'ab ab!'
+out: What does this print?
+  dish = "soup"
+  print("Today: {dish}")
+  ---
+  Today: soup
+  Today: dish
+  Today:
+  why: The f is missing, so the curly brackets are ordinary characters.
+A **format** after a colon controls how a number looks: `{x:.2f}` shows two decimals and `{x:,}` adds commas to thousands.
+match: What does each format show for the value?
+  f"{3.14159:.2f}" = 3.14
+  f"{1234567:,}" = 1,234,567
+  f"{0.256:.1%}" = 25.6%
+  f"{7:03}" = 007
+py: Print `Ticket for Lena: $12.50` using the two variables and an f-string.
+  name = "Lena"
+  price = 12.5
+  # Your code
+  ---
+  name = "Lena"
+  price = 12.5
+  print(f"Ticket for {name}: ${price:.2f}")
+  ---
+  lines == ["Ticket for Lena: $12.50"] :: Prints `Ticket for Lena: $12.50`
+  "{" in src :: Uses the variables inside an f-string
+? Why does `f"{total:.2f}"` suit money? | It always shows two decimals | It adds the dollar sign for you | It stores the money as text | It rounds to whole dollars | 12.5 becomes 12.50.
+? What must stand right before the opening quote of an f-string? | The letter `f` | The word `format` | A dollar sign | A curly bracket | Without it nothing is filled in.
+
+= Letters by position | Pick out one character or a piece of a string.
+Each character has a position, called an **index**. Counting starts at **0**. Negative numbers count from the end.
+```
+word = "PYTHON"
+#       012345
+word[0]     # 'P'
+word[-1]    # 'N'
+word[0:3]   # 'PYT'   from 0 up to, not including, 3
+word[3:]    # 'HON'   from 3 to the end
+```
+eval: Take `"garden"`: g is at 0, a at 1, r at 2, d at 3, e at 4, n at 5.
+  "garden"[0] | 'a' | 'n' | 0
+  "garden"[2] | 'a' | 'd' | 'ga'
+  "garden"[-1] | 'g' | 'e' | 'garde'
+  "garden"[1:4] | 'gard' | 'arde' | 'ar'
+  "garden"[:3] | 'gard' | 'den' | 'r'
+  "garden"[3:] | 'rden' | 'gar' | 'd'
+out: An order code has a country, a year and a number. What is printed?
+  code = "KE-27-0451"
+  print(code[:2], code[3:5])
+  ---
+  KE- 27-
+  KE 7-
+  K 27
+  why: The end position is not included.
+py: The code `INV-2027-88` is made of a type, a year and a number. Store the year part in `year` as text, and the last two characters in `number`. Print both.
+  code = "INV-2027-88"
+  # Your code
+  ---
+  code = "INV-2027-88"
+  year = code[4:8]
+  number = code[-2:]
+  print(year, number)
+  ---
+  year == "2027" :: `year` is the text 2027
+  number == "88" :: `number` is the text 88
+  "2027 88" in out :: Prints both
+sort: For `s = "abcde"`, does it work or give an error?
+  Works: s[4] ; s[-5] ; s[2:100] ; s[1:1]
+  Error: s[5] ; s[-6] ; s["a"]
+? Which index gives the first character? | `0` | `1` | `-1` | `first` | Python counts from zero.
+? A string has 8 characters. Which index is the last one? | `7` | `8` | `9` | `0` | The last index is always the length minus one.
+? How many characters does `s[2:6]` give for a long string? | 4 | 5 | 6 | 8 | End minus start: 6 - 2.
+
+= Things text can do | Use string methods.
+A **method** is an action that belongs to a value. Write a dot, the name, then brackets: `"hello".upper()`. The original string stays as it was. You get a **new** string back.
+match: What does each method do?
+  s.upper() = gives all capital letters
+  s.replace("a", "b") = swaps every a for b
+  s.count("a") = says how many times a appears
+  s.split(",") = cuts the text at commas into a list
+  s.find("a") = gives the position of the first a, or -1
+eval:
+  "Hello".lower() | 'Hello' | 'HELLO' | 'h'
+  "banana".count("a") | 2 | 1 | 6
+  "2027/01/05".replace("/", "-") | '2027-01/05' | '20270105' | '2027/01/05'
+  "banana".find("n") | 3 | 1 | -1
+  "tea,milk".split(",") | 'tea milk' | ['tea,milk'] | ('tea', 'milk')
+out: What does this print?
+  name = "ada"
+  name.upper()
+  print(name)
+  ---
+  ADA
+  Ada
+  name
+  why: The result was never stored. Write `name = name.upper()` to keep it.
+py: Clean up a product name: make it lower case and replace each space with `-`. Store the result in `slug` and print it.
+  title = "Blue Garden Chair"
+  # Your code
+  ---
+  title = "Blue Garden Chair"
+  slug = title.lower().replace(" ", "-")
+  print(slug)
+  ---
+  slug == "blue-garden-chair" :: `slug` is blue-garden-chair
+  slug in out :: Prints it
+? After `s.upper()` on a line by itself, what is `s`? | Unchanged | All capitals | Empty | An error | Strings never change. Store the new one.
+? What does `"cat".find("z")` give? | `-1` | `0` | An error | `None` | Minus one means “not found”.
+
+= Tidy up what people type | Clean and check text from the real world.
+People type extra spaces, odd capitals and missing characters. Clean text **before** you compare or store it.
+|Method|Use
+|`strip()`|removes spaces at both ends
+|`startswith("x")`, `endswith("x")`|checks the beginning or the end
+|`isdigit()`|is it made only of digits?
+|`"x" in s`|does the text contain x?
+eval:
+  "  yes ".strip() | '  yes' | 'yes ' | ' yes '
+  "Yes" == "yes" | True | 'yes' | None
+  " YES ".strip().lower() == "yes" | False | 'yes' | None
+  "@" in "sam@site.org" | False | 3 | '@'
+  "12a".isdigit() | True | 12 | 'a'
+  "photo.PNG".endswith(".png") | True | '.png' | None
+py: Clean `raw` so that `email` has no spaces around it and is all lower case. Then store in `looks_ok` whether `email` contains an `@`.
+  raw = "   Nadia@Example.COM "
+  # Your code
+  print(email, looks_ok)
+  ---
+  raw = "   Nadia@Example.COM "
+  email = raw.strip().lower()
+  looks_ok = "@" in email
+  print(email, looks_ok)
+  ---
+  email == "nadia@example.com" :: `email` is clean
+  looks_ok is True :: `looks_ok` is `True`
+order: Put the steps in a sensible order for checking a typed answer.
+  Get the text from the user
+  Remove spaces at both ends
+  Turn it into lower case
+  Compare it with the expected answer
+py: Someone typed a phone number with spaces and dashes. Store only the digits in `digits` by replacing the other characters with nothing (`""`).
+  phone = "555-010 42-7"
+  # Your code
+  print(digits)
+  ---
+  phone = "555-010 42-7"
+  digits = phone.replace("-", "").replace(" ", "")
+  print(digits)
+  ---
+  digits == "555010427" :: `digits` is 555010427
+out: What does this print?
+  answer = "Paris "
+  print(answer == "Paris")
+  ---
+  True
+  Paris
+  Paris == Paris
+  why: The space at the end makes the two strings different.
+? Why turn both sides to lower case before comparing? | So capitals do not matter | So the comparison runs faster | So the spaces disappear | So numbers become text | “YES”, “Yes” and “yes” then count as the same answer.
+? Which check is weakest for an email address? | It contains an `@` | A message sent to it gets confirmed | The person clicks a link we sent | The person replies from it | Containing an `@` is a quick filter for typing errors, nothing more.
+
+= Ask the user | Read an answer with input.
+`input` shows a question, waits, and gives back what the person typed. The result is **always text**.
+play: Type the answers in the box under the code, one per line, then run it.
+  in: Leila ; Cairo
+  name = input("Your name? ")
+  city = input("Your city? ")
+  print(f"Welcome, {name} from {city}!")
+order: Put the lines in order so that the program works.
+  drink = input("Drink? ")
+  drink = drink.strip()
+  message = f"One {drink}, please."
+  print(message)
+py: Ask for a first name and then a last name. Print the initials with dots, such as `A.K.`.
+  in: Ama ; Kofi
+  first = input("First name? ")
+  # Your code
+  ---
+  first = input("First name? ")
+  last = input("Last name? ")
+  print(f"{first[0]}.{last[0]}.")
+  ---
+  in: Ama ; Kofi
+  "A.K." in out :: Works for Ama Kofi
+  in: Zoe ; Lund
+  "Z.L." in out :: Works for Zoe Lund
+sort: What is the type of the result?
+  str: input("Age? ") ; input("Name? ") ; "5" ; input()
+  int: 5 ; len("abc") ; 2 + 3
+blank: Complete the code.
+  color = [input]("Color? ") | print | ask | str
+  print(f"You chose {[color]}") | input | Color | "color"
+  answer = input("Go on? ").[strip]() | clean | print | len
+? The user types 25 at `age = input("Age? ")`. What is `age`? | The text `'25'` | The number `25` | The number `25.0` | The text `'Age? 25'` | The next lesson turns it into a number.
+? Why end the question with a space, as in `"Name? "`? | So the answer does not stick to the question | Because Python requires it there | So the answer is stored with a space | So the program waits for longer | It only changes how it looks.
+? When does the program continue after `input`? | When the person presses Enter | After a few seconds | As soon as one key is pressed | It never waits at all | On this page the answers come from the box instead.
+
+= From text to numbers | Convert between types safely.
+`int("25")` gives the whole number 25. `float("2.5")` gives the decimal 2.5. `str(25)` turns a number into text.
+```
+age = int(input("Age? "))
+print(age + 1)
+```
+eval:
+  int("12") + 1 | '121' | 121 | '13'
+  float("2.5") * 2 | '2.52.5' | 5 | 4.0
+  str(7) + "a" | 7 | 'a7' | '7 a'
+  int(3.9) | 4 | 3.9 | '3'
+  int("  8 ") | '8' | 80 | 0
+sort: Does the conversion work?
+  Works: int("42") ; float("3") ; int(9.99) ; float("-0.5")
+  Error: int("4.2") ; int("ten") ; float("1,5") ; int("")
+out: The user typed 3 and 4. What is printed?
+  a = "3"
+  b = "4"
+  print(a + b)
+  ---
+  7
+  3 4
+  a + b
+  why: Both are text, so plus joins them.
+py: Ask for a number of nights and a price per night, and print the total, such as `Total: 240`. Both are whole numbers.
+  in: 3 ; 80
+  nights = input("Nights? ")
+  price = input("Price per night? ")
+  # Your code
+  ---
+  nights = int(input("Nights? "))
+  price = int(input("Price per night? "))
+  print(f"Total: {nights * price}")
+  ---
+  in: 3 ; 80
+  "Total: 240" in out :: 3 nights at 80 is 240
+  in: 10 ; 55
+  "Total: 550" in out :: 10 nights at 55 is 550
+? What does `int(3.9)` do? | Drops the decimals and gives 3 | Rounds up and gives 4 | Gives an error message | Leaves the number at 3.9 | Use `round` when you want rounding.
+? Which error appears for `int("ten")`? | ValueError | NameError | SyntaxError | ZeroDivisionError | The type is right, text, but this text is not a number.
+
+= Rounding and money | Handle decimals without surprises.
+Computers store decimals in binary, so a few of them are slightly off. `0.1 + 0.2` gives `0.30000000000000004`. This is true in nearly every programming language.
+play: See it for yourself, then see three ways to deal with it.
+  print(0.1 + 0.2)
+  print(round(0.1 + 0.2, 2))     # round to 2 decimals
+  print(f"{0.1 + 0.2:.2f}")      # only change how it looks
+  print((10 + 20) / 100)         # count in cents
+eval:
+  round(3.14159, 2) | 3.1 | 3.142 | '3.14'
+  round(7.6) | 7 | 7.6 | 8.0
+  0.1 + 0.2 == 0.3 | True | 0.3 | None
+  round(2.5) | 3 | 2.5 | 2.0
+> `round(2.5)` gives 2: when a number is exactly halfway, Python rounds to the **even** neighbor. Over many numbers this avoids a drift upward.
+For money, a safe habit is to **count in whole cents** and turn them into dollars only for display.
+py: An item costs 1999 cents. You buy 3 and pay 8% tax. Store the tax in whole cents in `tax` using `round`, the total in cents in `total`, and print the total in dollars, such as `$64.77`.
+  cents = 1999
+  count = 3
+  # Your code
+  ---
+  cents = 1999
+  count = 3
+  tax = round(cents * count * 0.08)
+  total = cents * count + tax
+  print(f"${total / 100:.2f}")
+  ---
+  tax == 480 :: `tax` is 480 cents
+  total == 6477 :: `total` is 6477 cents
+  "$64.77" in out :: Prints `$64.77`
+match: Which tool fits the need?
+  round(x, 2) = change the number itself to two decimals
+  f"{x:.2f}" = show two decimals and keep the number as it is
+  int(x) = drop everything after the point
+  whole cents = add up money with no tiny errors
+? Why can `0.1 + 0.2 == 0.3` be false? | Decimals are stored in binary, nearly but not exactly | Python has a bug in its addition | Two equal signs never work with decimals | The computer runs out of memory | Compare rounded values, or count in whole units.
+? You add up thousands of prices. What is safest? | Add whole cents, divide by 100 at the end | Add dollars as floats and trust the last digit | Turn each price into text first | Round every subtotal up | Whole numbers add up exactly.
+
+= Whole division and remainder | Split things into groups with // and %.
+`//` divides and keeps only the whole part. `%` gives what is left over. 17 cookies for 5 children: `17 // 5` is 3 each, and `17 % 5` is 2 left.
+eval:
+  17 // 5 | 3.4 | 4 | 2
+  17 % 5 | 3 | 3.4 | 0.4
+  20 % 4 | 5 | 4 | 5.0
+  3 // 4 | 0.75 | 1 | 3
+  130 // 60 | 2.17 | 10 | 3
+  130 % 60 | 2 | 70 | 0
+A number is **even** when `n % 2` is 0. The same idea finds every third row, the last digit (`n % 10`), or a full box.
+py: A film lasts 137 minutes. Store the full hours in `hours` and the minutes that remain in `minutes`, then print `2 h 17 min`.
+  total = 137
+  # Your code
+  ---
+  total = 137
+  hours = total // 60
+  minutes = total % 60
+  print(f"{hours} h {minutes} min")
+  ---
+  hours == 2 :: `hours` is 2
+  minutes == 17 :: `minutes` is 17
+  "2 h 17 min" in out :: Prints `2 h 17 min`
+sort: Which sign solves it?
+  //: Full boxes of 12 from 100 eggs ; Whole weeks in 45 days ; How many 20-dollar notes fit in 90 dollars
+  %: Eggs left after filling the boxes ; Is this year number even? ; The last digit of a number
+py: You need `people` seats, and each bus has 40. Store in `buses` how many buses are needed, so that everybody has a seat. Hint: adding 39 before dividing rounds up.
+  people = 95
+  # Your code
+  print(buses)
+  ---
+  people = 95
+  buses = (people + 39) // 40
+  print(buses)
+  ---
+  buses == 3 :: 95 people need 3 buses
+  "39" in src or "ceil" in src or "-" in src :: Rounds up by calculation
+? What does `n % 10` give for a whole number above zero? | Its last digit | Its first digit | A tenth of it | Ten times as much | 742 % 10 is 2.
+? How do you test whether `n` divides evenly by 3? | Check that `n % 3` is 0 | Check that `n / 3` is 0 | Check that `n // 3` is 3 | Check that `n * 3` is even | No remainder means it divides evenly.
+
+= Project: a receipt | Combine text, input and arithmetic in one program.
+A good way to build a program: write down the **inputs**, the **outputs** and one **worked example** by hand. Then code small steps and run after each one.
+order: Put the work in a sensible order.
+  Write down what goes in and what comes out
+  Work out one example by hand
+  Code the first small step
+  Run it and compare with your example
+  Add the next step
+Example: 2 coffees at $3.50 with a 15% tip. Subtotal 7.00, tip 1.05, total 8.05.
+py: Ask for the item, the price and the count. Print a receipt with a 15% tip exactly like this: `2 x coffee`, `Subtotal: $7.00`, `Tip: $1.05`, `Total: $8.05`, each on its own line.
+  in: coffee ; 3.50 ; 2
+  item = input("Item? ")
+  price = float(input("Price? "))
+  # Your code
+  ---
+  item = input("Item? ")
+  price = float(input("Price? "))
+  count = int(input("Count? "))
+  subtotal = price * count
+  tip = subtotal * 0.15
+  print(f"{count} x {item}")
+  print(f"Subtotal: ${subtotal:.2f}")
+  print(f"Tip: ${tip:.2f}")
+  print(f"Total: ${subtotal + tip:.2f}")
+  ---
+  in: coffee ; 3.50 ; 2
+  "2 x coffee" in out :: Shows the count and the item
+  "Subtotal: $7.00" in out :: Subtotal is $7.00
+  "Tip: $1.05" in out :: Tip is $1.05
+  "Total: $8.05" in out :: Total is $8.05
+  in: lunch ; 12 ; 5
+  "Total: $69.00" in out :: Works for 5 lunches at $12
+spot: This receipt program has bugs. Mark each line that is wrong.
+  item = input("Item? ")
+  * price = input("Price? ") :: The price is still text. It needs float(...).
+  count = int(input("Count? "))
+  subtotal = price * count
+  * tip = subtotal * 15 :: 15 percent is 0.15, not 15.
+  * print("Total: ${subtotal + tip:.2f}") :: The f before the quote is missing.
+match: Say what each step of the program does.
+  float(input(...)) = turns a typed price into a number
+  int(input(...)) = turns a typed count into a whole number
+  price * count = works out the subtotal
+  f"{total:.2f}" = shows the amount with two decimals
+eval:
+  f"{8.049:.2f}" | '8.04' | '8.049' | 8.05
+  int("2") * float("3.5") | 7 | '7.0' | '3.53.5'
+? Why work out one example by hand first? | You can tell whether the program is right | Python needs it to start | It makes the program shorter | It replaces the testing | Without a known answer, a wrong result looks as good as a right one.
+? What is the best moment to run your program? | After each small step | Only when all of it is written | Once a day, to save time | After someone else has read it | A mistake is then in the few lines you just wrote.
+
+= Comparing | Ask yes-or-no questions about values.
+A comparison gives `True` or `False`. `==` asks “are they equal?”, while `=` stores a value.
+|Sign|Means
+|`==`, `!=`|equal, not equal
+|`<`, `>`|less than, greater than
+|`<=`, `>=`|at most, at least
+eval:
+  5 > 5 | True | 5 | None
+  5 >= 5 | False | 5 | None
+  "a" == "A" | True | 'a' | None
+  7 != 8 | False | 7 | 8
+  3 == 3.0 | False | 3 | 3.0
+  "apple" < "banana" | False | 'apple' | None
+blank: Choose the comparison that says the same.
+  At least 18 years old: age [>=] 18 | > | == | <
+  Fewer than 5 left: stock [<] 5 | <= | > | ==
+  At most 20 kilos: weight [<=] 20 | < | >= | ==
+  Any answer except no: answer [!=] "no" | == | < | =
+Python also lets you write a range as in math: `18 <= age < 65`.
+py: Store in `free_shipping` whether `total` is at least 50, and in `in_range` whether `total` is from 10 up to and including 100. Print both.
+  total = 50
+  # Your code
+  ---
+  total = 50
+  free_shipping = total >= 50
+  in_range = 10 <= total <= 100
+  print(free_shipping, in_range)
+  ---
+  free_shipping is True :: `free_shipping` is `True` for exactly 50
+  in_range is True :: `in_range` is `True`
+  "True True" in out :: Prints both
+? What is the difference between `=` and `==`? | `=` stores, `==` compares | `=` compares, `==` stores | They do the same thing | `==` is only for text | Mixing them up is one of the most common beginner mistakes.
+? A child under 6 travels free. Which test is right? | `age < 6` | `age <= 6` | `age > 6` | `age == 6` | Under 6 leaves out 6 itself.
+? Why does `"10" == 10` give `False`? | One is text and the other a number | The number is larger | The quotes add two characters | It is really an error | Convert first, then compare.
+
+= If and else | Run some lines only when a condition holds.
+```
+if temperature > 30:
+    print("Drink water")
+    print("Stay in the shade")
+else:
+    print("Enjoy the day")
+print("Goodbye")
+```
+Two things matter: the **colon** at the end of the line, and the **indent** of four spaces. The indented lines belong to the `if`. “Goodbye” is not indented, so it is always printed.
+play: Run it with 35, then change the number to 20.
+  temperature = 35
+  if temperature > 30:
+      print("Drink water")
+  else:
+      print("Enjoy the day")
+  print("Goodbye")
+out: What does this print?
+  stock = 0
+  if stock > 0:
+      print("Available")
+      print("Order now")
+  print("Thank you")
+  ---
+  Available⏎Order now⏎Thank you
+  Order now⏎Thank you
+  nothing
+  why: The condition is false, so both indented lines are skipped.
+out: And this?
+  stock = 3
+  if stock > 0:
+      print("Available")
+  else:
+      print("Sold out")
+  ---
+  Sold out
+  Available⏎Sold out
+  True
+  why: Only one of the two branches runs.
+sort: Is the line written correctly?
+  Correct: if x > 3: ; if name == "Ana": ; else: ; if x != 0:
+  Wrong: if x > 3 ; if name = "Ana": ; else x > 3: ; If x > 3:
+py: Ask for a password. Print `Welcome` when it is `sesame`, otherwise print `Try again`.
+  in: sesame
+  word = input("Password? ")
+  # Your code
+  ---
+  word = input("Password? ")
+  if word == "sesame":
+      print("Welcome")
+  else:
+      print("Try again")
+  ---
+  in: sesame
+  "Welcome" in out and "Try again" not in out :: The right word gets `Welcome` only
+  in: open
+  "Try again" in out and "Welcome" not in out :: A wrong word gets `Try again` only
+? How does Python know which lines belong to an `if`? | By their indent | By the blank line after them | By curly brackets | By the word `end` | Lines with the same indent form one block.
+? When does the `else` part run? | When the condition is false | Every time, after the `if` part | When the condition is true | Only after an error | `else` takes no condition of its own.
+? What is missing in `if age > 17`? | The colon at the end | The word `then` | Round brackets | Quotes around 17 | Python reports a SyntaxError.
+
+= Many cases: elif | Choose one of several paths.
+`elif` means “otherwise, if”. Python checks from the top and runs only the **first** branch whose condition is true.
+```
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+else:
+    grade = "C"
+```
+out: What does this print?
+  score = 95
+  if score >= 80:
+      print("B")
+  elif score >= 90:
+      print("A")
+  else:
+      print("C")
+  ---
+  A
+  B⏎A
+  C
+  why: 95 is already at least 80, so the first branch wins. The order is wrong.
+out: What does this print?
+  n = 5
+  if n > 3:
+      print("big")
+  if n > 4:
+      print("bigger")
+  ---
+  big
+  bigger
+  nothing
+  why: Two separate ifs are both checked. With elif only the first would run.
+py: A parcel costs 5 dollars up to and including 1 kg, 9 up to and including 5 kg, and 20 above that. Ask for the weight and print only the price.
+  in: 0.5
+  weight = float(input("Weight in kg? "))
+  # Your code
+  ---
+  weight = float(input("Weight in kg? "))
+  if weight <= 1:
+      print(5)
+  elif weight <= 5:
+      print(9)
+  else:
+      print(20)
+  ---
+  in: 1
+  out.strip().endswith("5") :: Exactly 1 kg costs 5
+  in: 1.2
+  out.strip().endswith("9") :: 1.2 kg costs 9
+  in: 5
+  out.strip().endswith("9") :: Exactly 5 kg costs 9
+  in: 8
+  out.strip().endswith("20") :: 8 kg costs 20
+order: Put the branches in the right order for a discount that grows with the total.
+  if total >= 500: discount = 20
+  elif total >= 200: discount = 10
+  elif total >= 100: discount = 5
+  else: discount = 0
+> Test the **edges**: when a rule says “up to 5”, try 5 itself and a value just above it. Most mistakes hide there.
+sort: Parcels up to 5 kg cost 9, heavier ones 20. Which test values check the edge?
+  Checks the edge: 5 ; 5.01 ; 4.99
+  Far from the edge: 2 ; 60 ; 1000
+? How many branches of one `if / elif / else` chain run? | At most one | All that are true | Always two | The last true one | The chain ends at the first true condition.
+? What is `else` in a chain for? | Everything the other branches did not catch | Handling an error in the program | Repeating the first test again | Ending the program early | It is optional.
+? In what order should you write `>= 90`, `>= 80` and `>= 70`? | Highest first | Lowest first | It makes no difference | Alphabetically | Otherwise a high score stops at the lowest test.
+
+= And, or, not | Combine conditions.
+`and` needs both sides true. `or` needs at least one. `not` turns true into false.
+eval:
+  True and False | True | None | 1
+  True or False | False | None | 0
+  not (3 > 5) | False | 3 | None
+  5 > 3 and 2 > 4 | True | 5 | None
+  5 > 3 or 2 > 4 | False | 5 | None
+  not True or True | False | None | 0
+Say the whole question on each side. `if day == "Sat" or "Sun"` is a trap: the text `"Sun"` alone counts as true, so the test always passes. Write `if day == "Sat" or day == "Sun"`, or shorter, `if day in ("Sat", "Sun")`.
+out: What does this print?
+  color = "green"
+  if color == "red" or "blue":
+      print("match")
+  else:
+      print("no match")
+  ---
+  no match
+  green
+  blue
+  why: Text that is not empty counts as true, so the condition is always true.
+py: A museum is free for people under 12 and for people 65 or older. Members always go free. Store the result in `free` as `True` or `False`.
+  age = 70
+  member = False
+  # Your code
+  print(free)
+  ---
+  age = 70
+  member = False
+  free = age < 12 or age >= 65 or member
+  print(free)
+  ---
+  free is True :: A 70-year-old goes free
+  "member" in src.split("False", 1)[1] :: The rule also looks at `member`
+  "12" in src and "65" in src :: The rule uses both ages
+sort: `age = 20`, `student = True`. Is the condition true?
+  True: age > 18 and student ; age < 18 or student ; not age < 18
+  False: age > 30 and student ; not student ; age < 18 or age > 60
+blank: Pick the word.
+  To enter you need a ticket [and] a passport. | or | not
+  Pay by cash [or] card, whichever you have. | and | not
+  The shop opens if it is [not] a holiday. | and | or
+? Which values count as false in a condition? | `0`, `""` and `None` | Only `False` itself | Every negative number | Any text with a space | Empty and zero values count as false, almost everything else as true.
+? What is the short, correct way to test for two names? | `name in ("Ana", "Ben")` | `name == "Ana" or "Ben"` | `name == "Ana" and "Ben"` | `name = "Ana", "Ben"` | `in` compares with each of them.
+
+= Project: a ticket machine | Build a program that decides.
+Rules: a ticket is $12. Under 6 is free. From 6 to 17, and from 65, it costs $7. On Tuesday everyone who pays gets $2 off. Any age below 0 or above 120 is refused.
+Write the rules as a small table of test cases first.
+|Age|Day|Expected
+|4|Tuesday|Free
+|10|Monday|$7
+|30|Tuesday|$10
+|65|Friday|$7
+|-3|Monday|Invalid age
+py: Ask for the age, then the day. Print `Free`, or the price such as `$7`, or `Invalid age`. The day may be typed with any capitals.
+  in: 30 ; Tuesday
+  age = int(input("Age? "))
+  day = input("Day? ").strip().lower()
+  # Your code
+  ---
+  age = int(input("Age? "))
+  day = input("Day? ").strip().lower()
+  if age < 0 or age > 120:
+      print("Invalid age")
+  elif age < 6:
+      print("Free")
+  else:
+      price = 7 if age < 18 or age >= 65 else 12
+      if day == "tuesday":
+          price = price - 2
+      print(f"${price}")
+  ---
+  in: 4 ; Tuesday
+  "Free" in out :: Age 4 is free, also on Tuesday
+  in: 6 ; Monday
+  "$7" in out :: Age 6 pays $7
+  in: 17 ; Tuesday
+  "$5" in out :: Age 17 on Tuesday pays $5
+  in: 18 ; Monday
+  "$12" in out :: Age 18 pays $12
+  in: 30 ; TUESDAY
+  "$10" in out :: Age 30 on Tuesday pays $10, whatever the capitals
+  in: 65 ; Friday
+  "$7" in out :: Age 65 pays $7
+  in: -3 ; Monday
+  "Invalid age" in out :: Age -3 is refused
+> `7 if age < 18 else 12` is a short form of `if` that gives a value. Use it for simple choices.
+eval: Try the short form.
+  "even" if 4 % 2 == 0 else "odd" | 'odd' | True | 4
+  10 if 3 > 5 else 20 | 10 | False | 3
+spot: Which lines break the ticket rules?
+  if age < 0 or age > 120:
+  * elif age <= 6: free = True :: Six-year-olds pay. It must be age < 6.
+  * elif age < 18 and age >= 65: price = 7 :: No age is both. It must be or.
+  else: price = 12
+match: Which test case checks which rule?
+  Age 5 and age 6 = the edge between free and paid
+  Age 17 and age 18 = the edge between child and adult
+  Age 121 = refusing an impossible age
+  “TUESDAY” in capitals = ignoring how the day is typed
+sort: What does the machine answer on a Monday?
+  $7: age 6 ; age 80
+  $12: age 18 ; age 64
+  Free: age 0
+? Why check for an impossible age first? | Later branches would accept it | It is the shortest rule | Python requires error checks first | It is the most common case | An age of -3 would otherwise get in for free.

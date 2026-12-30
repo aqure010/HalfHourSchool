@@ -1,11 +1,17 @@
 // Interactive practice inside lessons. Each type has a page (html) and a behavior (bind). bind calls done() once it is solved.
 import { $, $$, esc, rich, shuffle } from './ui.js';
 import { labs } from './labs.js';
+import { editorHtml, bindEditor, runInto, outputHtml, testsHtml, warm } from './python.js';
 const say = (el, ok, msg) => { const f = $('.afb', el); f.className = `afb fb ${ok ? 'ok' : 'no'}`; f.innerHTML = msg; f.hidden = false; };
 const shell = (kind, ask, inner) => `<section class="card act" data-act><p class="kind">${kind}</p><h3>${rich(ask)}</h3>${inner}<div class="afb fb" role="status" hidden></div></section>`;
-export const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab']);
+export const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play']);
 
+const drafts = b => { const k = 'hhs:code:' + b.id; return { get: () => { try { return localStorage.getItem(k); } catch { return null; } }, set: v => { try { localStorage.setItem(k, v); } catch { /* storage is off */ } }, drop: () => { try { localStorage.removeItem(k); } catch { /* storage is off */ } } }; };
 export const html = {
+  eval: b => shell('Work it out', b.ask || 'What is the value of each line? Decide first, then check.', `<div class="blanks evals">${b.x.map(([c, , o], i) => `<p data-i="${i}"><code>${esc(c)}</code><select aria-label="Value of ${esc(c)}"><option value="">…</option>${o.map(x => `<option value="${esc(x)}">${esc(x).replace(/ /g, '\u00a0')}</option>`).join('')}</select></p>`).join('')}</div><button class="btn small check">Check</button>`),
+  out: b => shell('Read the code', b.ask || 'What does this program print?', `<pre class="code"><code>${esc(b.code)}</code></pre><div class="chips outs">${b.o.map((o, i) => `<button class="chip" data-i="${i}" aria-pressed="false"><code>${esc(o)}</code></button>`).join('')}</div>`),
+  play: b => shell('Try it', b.ask, `${editorHtml(b.code, { inputs: b.inputs })}<div class="row"><button class="btn small run">Run</button><button class="btn alt small reset">Start over</button></div><div class="pybox" aria-live="polite" hidden></div>`),
+  py: b => shell('Write code', b.ask, `${editorHtml(b.code, { inputs: b.inputs })}<div class="row"><button class="btn small check">Check my code</button><button class="btn alt small run">Just run it</button><button class="btn alt small model">Show a solution</button><button class="btn alt small reset">Start over</button></div><div class="pybox" aria-live="polite" hidden></div>`),
   sort: b => shell('Sort', b.ask, `<div class="sorts">${b.x.map(([t], i) => `<div class="sortrow" data-i="${i}"><span>${rich(t)}</span><div class="chips" role="group" aria-label="${esc(t)}">${b.names.map((n, k) => `<button class="chip" data-k="${k}" aria-pressed="false">${rich(n)}</button>`).join('')}</div></div>`).join('')}</div><button class="btn small check">Check</button>`),
   match: b => shell('Match', b.ask, `<div class="matchrows">${b.x.map(([t], i) => `<label class="matchrow" data-i="${i}"><strong>${rich(t)}</strong><select><option value="">Choose…</option></select></label>`).join('')}</div><button class="btn small check">Check</button>`),
   order: b => shell('Put in order', b.ask, `<p class="small dim">Tap the steps in order. Tap a chosen step to take it back.</p><ol class="picked-steps"></ol><div class="pool"></div><button class="btn small check" disabled>Check</button>`),
@@ -15,7 +21,15 @@ export const html = {
   lab: b => shell('Lab', labs[b.name].title, `<div class="labbox"></div>`),
 };
 
+const code = (el, b) => { const t = bindEditor(el), d = drafts(b), box = $('.pybox', el), inp = $('.inp', el), saved = d.get(); if (saved) { t.value = saved; t.dispatchEvent(new Event('input')); } t.addEventListener('input', () => d.set(t.value)); t.addEventListener('focus', warm, { once: true }); $('.reset', el).onclick = () => { t.value = b.code; t.dispatchEvent(new Event('input')); d.drop(); box.hidden = true; }; const run = async () => { const r = await runInto(box, { src: t.value, inputs: inp ? inp.value.split('\n') : [], setup: b.setup }, $('.run', el)); if (r) box.innerHTML = outputHtml(r); return r; }; $('.run', el).onclick = run; return { t, box, run }; };
 export const bind = {
+  eval(el, b, done) { bind.blank(el, { x: b.x.map(([c, a]) => ['', a]) }, done); },
+  out(el, b, done) { $$('.chip', el).forEach(c => c.onclick = () => { const ok = +c.dataset.i === b.a; $$('.chip', el).forEach(x => x.setAttribute('aria-pressed', x === c)); say(el, ok, ok ? `<strong>Right.</strong>${b.why ? ` ${rich(b.why)}` : ''}` : 'Not that. Go through it line by line, as Python does.'); if (ok) done(); }); },
+  play(el, b, done) { const c = code(el, b), go = $('.run', el).onclick; $('.run', el).onclick = async () => { if (await go()) done(); }; },
+  py(el, b, done) {
+    const { t, box } = code(el, b); $('.model', el).onclick = () => { box.hidden = false; box.innerHTML = `<p class="small">One way to do it. Close it and write your own.</p><pre class="code"><code>${esc(b.sol)}</code></pre>`; };
+    $('.check', el).onclick = async () => { const r = await runInto(box, { src: t.value, tests: b.tests, setup: b.setup }, $('.check', el)); if (!r) return; const ok = r.tests.every(x => x.ok); box.innerHTML = `<p><strong>${ok ? 'It works.' : 'Not yet.'}</strong></p>${testsHtml(r.tests)}`; if (ok) done(); };
+  },
   sort(el, b, done) {
     const ans = Array(b.x.length).fill(-1);
     $$('.chip', el).forEach(c => c.onclick = () => { const r = c.closest('.sortrow'); ans[+r.dataset.i] = +c.dataset.k; r.classList.remove('good', 'bad'); $$('.chip', r).forEach(x => x.setAttribute('aria-pressed', x === c)); });

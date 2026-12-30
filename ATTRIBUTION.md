@@ -9,3 +9,7 @@
 | Recitation (streamed, not included here) | Mahmoud Khalil al-Husary, via Islamic Network, https://alquran.cloud | Personal and educational use, per its terms |
 | Letter recordings (streamed, not included here) | Wikimedia Commons / Lingua Libre: AlNatiq (CC0), Zinou2go (CC BY-SA 3.0), Rashed Aljahdali (CC BY 4.0) | As listed per file on the site's credits page |
 | Fonts in `public/fonts/` | Amiri Quran, Amiri, Readex Pro | SIL Open Font License 1.1 |
+
+## Python in the browser
+
+`public/py/314/` is an unchanged copy of [Pyodide](https://github.com/pyodide/pyodide) 314.0.8, licensed under the Mozilla Public License 2.0. It includes CPython and its standard library, under the Python Software Foundation License.
