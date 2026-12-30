@@ -10,6 +10,18 @@
     if (Array.isArray(v)) return `[${v.map(n).join(', ')}]`; if (kind === 'Map') return `Map {${[...v].map(([a, b]) => `${n(a)} => ${n(b)}`).join(', ')}}`; if (kind === 'Set') return `Set {${[...v].map(n).join(', ')}}`;
     const name = v.constructor?.name; return `${name && name !== 'Object' ? name + ' ' : ''}{${Object.entries(v).map(([k, x]) => `${k}: ${n(x)}`).join(', ')}}`; };
   const show = v => typeof v === 'string' ? v : fmt(v);/*end*/
+  /*net*/const practiceNet = () => { // stands in for fetch, with a small practice server behind it
+    const breads = [{ id: 1, name: 'Rye', price: 4, stock: 7 }, { id: 2, name: 'Oat', price: 3, stock: 0 }, { id: 3, name: 'Spelt', price: 6, stock: 2 }, { id: 4, name: 'Corn', price: 2, stock: 9 }], calls = [];
+    const routes = { 'GET /api/breads': () => breads, 'GET /api/hours': () => ({ monday: '7-18', sunday: null }), 'GET /api/slow': () => [400, 200, { ok: true }], 'GET /api/broken': () => [20, 500, { error: 'Something broke' }], 'GET /api/nonsense': () => [20, 200, '<h1>Hello</h1>'], 'GET /api/offline': () => null,
+      'GET /api/search': u => breads.filter(b => b.name.toLowerCase().includes((u.searchParams.get('q') ?? '').toLowerCase())), 'GET /api/pages': u => { const n = Number(u.searchParams.get('page') ?? 1); return { items: breads.slice(n * 2 - 2, n * 2), next: n * 2 < breads.length ? n + 1 : null }; },
+      'POST /api/orders': (u, b) => b && b.name ? [20, 201, { id: 17, ...b }] : [20, 422, { error: 'name is missing' }] };
+    const fake = (url, o = {}) => new Promise((ok, no) => {
+      const u = new URL(url, 'https://example.com/'), method = (o.method ?? 'GET').toUpperCase(), one = /^\/api\/breads\/(\d+)$/.exec(u.pathname); let body = null; try { body = o.body ? JSON.parse(o.body) : null; } catch {}
+      calls.push({ url: u.pathname + u.search, method, body, headers: o.headers ?? {} }); const stop = () => no(new DOMException('The request was stopped', 'AbortError')); if (o.signal?.aborted) return stop();
+      const f = routes[method + ' ' + u.pathname] ?? (one && method === 'GET' && breads[one[1] - 1] ? () => breads[one[1] - 1] : () => [20, 404, { error: 'not found' }]), r = f(u, body), [ms, status, data] = Array.isArray(r) && typeof r[0] === 'number' ? r : [20, 200, r];
+      const t = setTimeout(() => r === null ? no(new TypeError('Failed to fetch')) : ok(new Response(typeof data === 'string' ? data : JSON.stringify(data), { status, headers: { 'Content-Type': typeof data === 'string' ? 'text/html' : 'application/json' } })), ms); o.signal?.addEventListener('abort', () => { clearTimeout(t); stop(); }); });
+    return { fake, calls }; };/*endnet*/
+  const NET = document.currentScript.textContent.match(/\/\*net\*\/([^]*?)\/\*endnet\*\//)[1];
   const FMT = document.currentScript.textContent.match(/\/\*fmt\*\/([^]*?)\/\*end\*\//)[1];
   const judge = async (tests, help, show, fmt) => {
     const Run = (async () => {}).constructor, names = Object.keys(help), value = x => new Run(...names, `return (${x})`)(...Object.values(help)), results = [], isObj = x => x !== null && typeof x === 'object';
@@ -24,12 +36,12 @@
   const inWorker = ({ src, tests, setup }) => new Promise(ok => {
     const blob = x => URL.createObjectURL(new Blob([x], { type: 'text/javascript' }));
     const body = `const __up = postMessage.bind(self); { const wait = ms => new Promise(r => setTimeout(r, ms));
-      ${FMT} const judge = ${judge}; let out = '', err = null, n = 0; let file = ''; const oops = x => { const line = x && x.stack && file && x.stack.split(file + ':')[1]; err ??= (x && x.name ? x.name + ': ' + x.message.replace(/^Failed to execute 'importScripts' on 'WorkerGlobalScope': /, '') : String(x)) + (line ? ' (line ' + parseInt(line) + ')' : ''); };
+      ${FMT} ${NET} const judge = ${judge}, net = practiceNet(); self.fetch = net.fake; let out = '', err = null, n = 0; let file = ''; const oops = x => { const line = x && x.stack && file && x.stack.split(file + ':')[1]; err ??= (x && x.name ? x.name + ': ' + x.message.replace(/^Failed to execute 'importScripts' on 'WorkerGlobalScope': /, '') : String(x)) + (line ? ' (line ' + parseInt(line) + ')' : ''); };
       for (const k of ['log', 'info', 'warn', 'error', 'table']) console[k] = (...a) => { if (n++ < 200) out += a.map(show).join(' ') + '\\n'; };
       addEventListener('unhandledrejection', e => { e.preventDefault(); oops(e.reason); }); addEventListener('error', e => { e.preventDefault(); oops(e.error ?? e.message); });
-      const src = ${JSON.stringify(src)}, help = { src, wait, out: () => out.trim(), lines: () => out.trim().split('\\n').filter(Boolean), near: (a, b, d = 1e-9) => Math.abs(a - b) <= d, fails: async f => { try { await f(); return ''; } catch (e) { return e && e.name || String(e); } } };
+      const src = ${JSON.stringify(src)}, help = { src, wait, calls: net.calls, out: () => out.trim(), lines: () => out.trim().split('\\n').filter(Boolean), near: (a, b, d = 1e-9) => Math.abs(a - b) <= d, fails: async f => { try { await f(); return ''; } catch (e) { return e && e.name || String(e); } } };
       (async () => { try { ${setup ? `importScripts(${JSON.stringify(blob(setup))}); ` : ''}importScripts(file = ${JSON.stringify(blob(src))}); } catch (e) { oops(e); }
-        await wait(${/setTimeout|setInterval|await|Promise|\.then/.test(src) ? 500 : 10}); const tests = await judge(${JSON.stringify(tests)}, help, show, fmt); __up({ out: out.slice(0, 4000), err, tests }); })(); }`;
+        await wait(${/setTimeout|setInterval|await|Promise|\.then|fetch/.test(src) ? 700 : 10}); const tests = await judge(${JSON.stringify(tests)}, help, show, fmt); __up({ out: out.slice(0, 4000), err, tests }); })(); }`;
     const w = new Worker(blob(body)), stop = setTimeout(() => { w.terminate(); ok({ stopped: 4 }); }, 4000);
     w.onmessage = e => { clearTimeout(stop); w.terminate(); ok(e.data); }; w.onerror = e => { clearTimeout(stop); w.terminate(); ok({ out: '', err: e.message, tests: [] }); };
   });
@@ -38,6 +50,7 @@
     const { src, tests = [], setup = '' } = e.data; if (e.data.js) return up({ done: true, js: true, high: 0, ...await inWorker({ src, tests, setup }) }); let out = '', err = null, n = 0; const note = x => { if (n++ < 200) out += x.map(show).join(' ') + '\n'; };
     const oops = x => { err ??= x?.name ? `${x.name}: ${x.message}` : String(x); };
     for (const k of ['log', 'info', 'warn', 'error', 'table']) console[k] = (...a) => note(a);
+    const net = practiceNet(); window.fetch = net.fake;
     const keep = new Map(), store = { getItem: k => keep.get(String(k)) ?? null, setItem: (k, v) => void keep.set(String(k), String(v)), removeItem: k => void keep.delete(String(k)), clear: () => keep.clear(), key: i => [...keep.keys()][i] ?? null, get length() { return keep.size; } };
     for (const k of ['localStorage', 'sessionStorage']) Object.defineProperty(window, k, { value: store });
     try { if (setup) (0, eval)(setup); } catch (x) { oops(x); }
@@ -47,7 +60,7 @@
     await wait(30);
     const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], el = x => typeof x === 'string' ? $(x) : x;
     const help = {
-      $, $$, src, wait, out: () => out.trim(), lines: () => out.trim().split('\n').filter(Boolean),
+      $, $$, src, wait, calls: net.calls, out: () => out.trim(), lines: () => out.trim().split('\n').filter(Boolean),
       text: x => (el(x)?.textContent ?? '').replace(/\s+/g, ' ').trim(), css: (x, p, pseudo) => getComputedStyle(el(x), pseudo).getPropertyValue(p), box: x => el(x).getBoundingClientRect(),
       click: async x => { el(x).click(); await wait(20); }, type: async (x, v) => { const i = el(x); i.focus(); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); await wait(20); },
       press: async (x, key) => { el(x).dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })); await wait(20); }, submit: async x => { el(x).requestSubmit(); await wait(20); },
