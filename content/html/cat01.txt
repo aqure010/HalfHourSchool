@@ -1,0 +1,1042 @@
+= Your first element | Write a heading and a paragraph.
+A web page is a text file. **HTML** marks what each piece of text **is**: a heading, a paragraph, a link. The browser reads the marks and shows the page.
+```
+<h1>Bread for beginners</h1>
+<p>Four ingredients are enough.</p>
+```
+`<h1>` opens the heading, and `</h1>` closes it. Everything from the opening to the closing tag is an **element**.
+page: Press Run. Then change the words, and add a second paragraph.
+  <h1>Bread for beginners</h1>
+  <p>Four ingredients are enough.</p>
+match: What is it called?
+  <p> = the opening tag of a paragraph
+  </p> = the closing tag of a paragraph
+  <p>Hello</p> = a complete element
+  Hello = the content between the tags
+web: Write a page with the main heading `My garden` and a paragraph below it with the text `Tomatoes, beans and mint.`
+  <!-- Write your page here -->
+  ---
+  <h1>My garden</h1>
+  <p>Tomatoes, beans and mint.</p>
+  ---
+  text("h1") === "My garden" :: The main heading says My garden
+  text("p") === "Tomatoes, beans and mint." :: The paragraph has the right text
+  $("h1")?.nextElementSibling === $("p") :: The paragraph comes after the heading
+order: From your file to the screen.
+  You write HTML in a text file
+  The browser loads the file
+  It reads the tags
+  It draws headings and paragraphs
+sort: Will the visitor see it?
+  Seen: The words between <h1> and </h1>
+  Not seen: The tag <p> itself ; <!-- a note for me -->
+> Text between `<!--` and `-->` is a **comment**: a note for people who read the code.
+? What does HTML describe? | What each part of a page is | How fast the page will load | Which colors a computer can show | Where the server is standing | Its look is the job of CSS.
+? What is wrong with `<h1>Hello<h1>`? | The second tag needs a slash: `</h1>` | A heading may not hold a single word | The first tag needs to be written in capitals | There must be a space after each of the tags | Without the slash, a second heading begins.
+? Which letter case do people use for tags? | Small letters | Capital letters | A capital first letter | One of each | Browsers accept both, but small letters are the custom.
+
+= The frame of a page | Add doctype, head and body.
+Browsers forgive much. A complete page still has a fixed frame:
+```
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Bread for beginners</title>
+</head>
+<body>
+  <h1>Bread for beginners</h1>
+</body>
+</html>
+```
+match: What is each part for?
+  <!doctype html> = says that this is modern HTML
+  <html lang="en"> = holds everything, and names the language
+  <head> = information about the page
+  <title> = the name in the browser tab and in search results
+  <meta charset="utf-8"> = makes letters such as é and ع appear correctly
+  <body> = what the visitor sees
+web: Complete the frame. The language is English, the title is `Our café`, and the body holds a main heading with the same words.
+  <h1>Our café</h1>
+  ---
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Our café</title>
+  </head>
+  <body>
+    <h1>Our café</h1>
+  </body>
+  </html>
+  ---
+  document.doctype?.name === "html" :: The page begins with the doctype
+  document.documentElement.lang === "en" :: The language is English
+  document.title === "Our café" :: The title is set
+  $("head meta[charset]")?.getAttribute("charset").toLowerCase() === "utf-8" :: The character set is utf-8
+  text("body h1") === "Our café" :: The heading is in the body
+sort: Head or body?
+  Head: The title for the browser tab ; <meta charset="utf-8">
+  Body: The main heading ; A picture ; A paragraph
+order: Put the lines in order.
+  <!doctype html>
+  <html lang="en">
+  <head>
+  <title>Hi</title>
+  </head>
+  <body>
+  <p>Hello</p>
+  </body>
+  </html>
+? What does `lang="en"` help with? | Screen readers pronounce the words correctly | The page is translated into English by itself | Only people from England can open the page | The text is checked for spelling mistakes | Browsers also use it to offer a translation.
+? The tab of the browser shows `index.html` in place of a name. What is missing? | The `<title>` in the head | An `<h1>` in the body | The doctype at the top | The closing `</body>` | Without a title, the browser takes the file name.
+? Which part is easy to forget, and makes pages tiny on phones? | `<meta name="viewport" ...>` | `<!doctype html>` | `<html lang="en">` | `<meta charset="utf-8">` | It says: use the real width of the device.
+
+= Elements inside elements | Nest tags correctly.
+Elements can hold others. Close the **inner** one first:
+```
+<p>Bake for <strong>forty</strong> minutes.</p>
+```
+The outer element is the **parent**, the inner one its **child**.
+page: See how the browser repairs wrong nesting. Compare the first line with the second.
+  <p>Right: <strong>bold <em>and slanted</em></strong> normal</p>
+  <p>Wrong: <strong>bold <em>and slanted</strong> still slanted?</em> normal</p>
+spot: Which lines are nested wrongly?
+  <p>Very <strong>hot</strong></p>
+  * <p>Very <strong>hot</p></strong> :: The inner element must be closed first.
+  <ul><li>Salt</li></ul>
+  * <strong><p>Careful!</strong></p> :: Closed in the wrong order, and a paragraph does not belong inside strong.
+web: Repair the page. It should have one paragraph, with `tomorrow` in `<strong>` and the full stop outside of it.
+  <p>We open <strong>tomorrow.</p></strong>
+  ---
+  <p>We open <strong>tomorrow</strong>.</p>
+  ---
+  $$("p").length === 1 :: There is exactly one paragraph
+  text("p strong") === "tomorrow" :: Only the word tomorrow is strong
+  text("p") === "We open tomorrow." :: The sentence is complete
+Some elements have no content and no closing tag: `<br>` for a new line, `<hr>` for a break in the topic, `<img>` for a picture. They are called **void** elements.
+sort: Does it need a closing tag?
+  Yes: <p> ; <strong> ; <h1>
+  No: <br> ; <hr> ; <img>
+match: Look at `<ul><li>Salt</li><li>Water</li></ul>`.
+  the parent of the two items = the ul element
+  the children of the list = both li elements
+  siblings = the two li elements
+  the text of the first item = Salt
+order: Write it by hand: a paragraph with one strong word.
+  <p>
+  Do not
+  <strong>
+  open
+  </strong>
+  </p>
+? Why do people indent nested lines? | So that they see what lies inside what | Because browsers read only indented lines | So that the page looks indented as well | Since each element needs two spaces to work | For the browser, spaces and line breaks make no difference.
+? What happens to a page with a mistake in its HTML? | The browser guesses and shows something | The page stays empty and shows an error | The browser sends a mail to the author | Only the title is shown to the visitor | That is friendly, but the guess may differ from your plan.
+
+= Spaces, lines and special characters | Control what the browser does with text.
+However many spaces and line breaks you type, the browser shows **one** space.
+page: Four lines of code, but one line on the screen. Add `<br>` where a new line should begin.
+  <p>Anna Ruiz
+  12 Mill Road
+      Springfield
+  </p>
+Some characters have a meaning in HTML, so they are written differently:
+match: What do you write?
+  &lt; = the character <
+  &gt; = the character >
+  &amp; = the character &
+  &nbsp; = a space at which the line may not break
+  &copy; = the sign ©
+web: Show this sentence, exactly: `Use <p> for text & <h1> for titles.` in one paragraph.
+  <p>Use <p> for text & <h1> for titles.</p>
+  ---
+  <p>Use &lt;p&gt; for text &amp; &lt;h1&gt; for titles.</p>
+  ---
+  $$("p").length === 1 :: There is one paragraph
+  text("p") === "Use <p> for text & <h1> for titles." :: The tags appear as text
+  !$("h1") :: No real heading was created
+web: Write the address with line breaks, in one paragraph: `Anna Ruiz`, `12 Mill Road`, `Springfield`.
+  <p>Anna Ruiz
+  12 Mill Road
+  Springfield</p>
+  ---
+  <p>Anna Ruiz<br>
+  12 Mill Road<br>
+  Springfield</p>
+  ---
+  $$("p br").length === 2 :: Two line breaks
+  $$("p").length === 1 :: One paragraph
+  box("p").height > 50 :: The address takes three lines
+sort: New paragraph or line break?
+  <p> for each: Two different thoughts ; Question and answer
+  <br> inside: The lines of an address ; The lines of a poem
+? You want more space between two paragraphs. What is the right way? | Set the space with CSS | Write `<br><br><br>` between them | Put empty paragraphs in between | Press Enter several times | HTML says what something is, not how much room it gets.
+? A page shows `cafÃ©` where `café` should be. What is missing? | `<meta charset="utf-8">` | `lang="fr"` for this word | `&nbsp;` before the last letter | A font that has the letter é | Text and character set do not agree.
+? Why `10&nbsp;km` and not `10 km`? | So that number and unit stay on one line | So that the space becomes twice as wide | Because units may not follow a space | Because search engines leave out numbers | A line that ends with “10” is hard to read.
+? What does the browser show for five line breaks in a row in your code? | One space | Five empty lines | One new line | Nothing at all | Spaces and breaks shrink to one space.
+
+= Project: a recipe page | Build a complete small page.
+web: Build a page with everything from this week: the full frame with the title `Pancakes`, the main heading `Pancakes`, a paragraph that contains the word `minutes` in `<strong>`, a paragraph with at least one `<br>`, and somewhere the sign `&` written correctly.
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title></title>
+  </head>
+  <body>
+
+  </body>
+  </html>
+  ---
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Pancakes</title>
+  </head>
+  <body>
+    <h1>Pancakes</h1>
+    <p>Ready in 20 <strong>minutes</strong>.</p>
+    <p>Flour &amp; milk<br>
+    Eggs &amp; a little salt</p>
+  </body>
+  </html>
+  ---
+  document.title === "Pancakes" :: The title is Pancakes
+  text("h1") === "Pancakes" :: The main heading is Pancakes
+  $$("strong").some(s => text(s).includes("minutes")) :: The word minutes is strong
+  !!$("p br") :: A paragraph has a line break
+  /&amp;/.test(src) :: The sign & is written as `&amp;`
+  $$("p").length >= 2 :: There are at least two paragraphs
+spot: Your friend sent you this page. Find the mistakes.
+  <!doctype html>
+  * <html lang="english"> :: The language is a short code: en.
+  * <title>Pancakes<title> :: The closing tag needs a slash.
+  <h1>Pancakes</h1>
+  * <p>Flour & milk & <eggs></p> :: `<eggs>` looks like a tag and disappears. Write text without the brackets.
+match: What would the visitor notice?
+  no title = the tab shows the file name
+  no charset = strange signs in place of é or ü
+  a missing </strong> = the rest of the page is bold
+  no h1 = nobody can tell at a glance what the page is about
+order: Build a page from nothing.
+  Write the frame
+  Give it a title
+  Write the main heading
+  Add the text in paragraphs
+  Look at it in the browser
+sort: Which tool do you need to write HTML?
+  Enough: A simple text editor ; A code editor such as VS Code
+  Not suitable: A word processor that saves .docx files
+? Your own file is called `pancakes.html`. How do you look at it? | Open it in a browser, for example with a double click | Upload it to a server first, since files cannot be opened | Print it, because a browser shows only pages from the web | Rename it to `pancakes.txt`, and open it in an editor | You do not need the internet for this.
+? How do you see the HTML of any page on the web? | With “View page source” or the developer tools of the browser | Not at all, since the HTML of all other pages on the web is kept secret | By saving a picture of the page and opening it in an editor | Not at all, since the HTML of other pages is kept secret | A good way to learn.
+? What is the usual name of the first page of a website? | `index.html` | `start.doc` | `home.page` | `first.txt` | A server shows this file if no name is given.
+
+= Headings | Give a text an outline.
+There are six levels, `<h1>` to `<h6>`. They work like the outline of a book: `<h2>` for chapters, `<h3>` for parts of a chapter.
+```
+<h1>Growing tomatoes</h1>
+  <h2>Sowing</h2>
+  <h2>Care</h2>
+    <h3>Water</h3>
+    <h3>Pests</h3>
+```
+> Choose the level by **meaning**, not by size. The size is changed with CSS.
+web: Turn the bold lines into real headings of the right level. `Baking bread` is the main heading, `Dough` and `Oven` are its chapters, and `Temperature` is a part of `Oven`.
+  <p><strong>Baking bread</strong></p>
+  <p><strong>Dough</strong></p>
+  <p>Mix flour and water.</p>
+  <p><strong>Oven</strong></p>
+  <p><strong>Temperature</strong></p>
+  <p>Start at 230 degrees.</p>
+  ---
+  <h1>Baking bread</h1>
+  <h2>Dough</h2>
+  <p>Mix flour and water.</p>
+  <h2>Oven</h2>
+  <h3>Temperature</h3>
+  <p>Start at 230 degrees.</p>
+  ---
+  text("h1") === "Baking bread" :: The main heading is Baking bread
+  $$("h2").map(text).join() === "Dough,Oven" :: Two chapters
+  text("h3") === "Temperature" :: Temperature is one level below
+  $$("p").length === 2 :: Normal text stays in paragraphs
+spot: Where does the outline break?
+  <h1>City guide</h1>
+  <h2>Museums</h2>
+  * <h4>Opening hours</h4> :: Level 3 was left out.
+  <h2>Parks</h2>
+  * <h1>Restaurants</h1> :: A chapter like Museums, so h2.
+sort: Should it be a heading?
+  Yes: The name of a section ; The title of an article in a list
+  No: An important sentence in the text ; A date next to an article ; A price
+match: Who uses the headings?
+  someone who reads quickly = jumps from one to the next with the eyes
+  a blind person with a screen reader = lets the headings be read as a list
+  a search engine = finds out what the page is about
+  you, half a year from now = find the right place in the code
+order: Outline a page about a trip to Lima.
+  h1: Five days in Lima
+  h2: Getting there
+  h3: By plane
+  h3: By bus
+  h2: Food
+? How many `<h1>` should a page have? | One, with the topic of the page | One for each screen of text | As many as there are paragraphs | None, since the title is enough | One main heading makes the outline clear.
+? Someone uses `<h4>` because it has the right size. What is the problem? | The outline becomes wrong for everybody who relies on it | An `<h4>` may only be used at the very end of a page | Search engines do not read any of the text that stands below an `<h4>` | Search engines do not read any text below an `<h4>` | Take the right level, and set its size with CSS.
+? How does a screen reader user often look around on a new page? | By jumping from heading to heading | By listening to the page twice | By reading the HTML of the page | By making the page larger first | So headings are like a table of contents.
+
+= Emphasis and small marks | Mark words by their meaning.
+match: When do you use it?
+  <strong> = important, such as a warning
+  <em> = stressed, as in “I did *not* say that”
+  <mark> = highlighted, such as a word that was searched for
+  <small> = side notes, such as the small print
+  <code> = pieces of computer code
+page: See them all. Then turn the warning into one that nobody can miss.
+  <p>I did <em>not</em> say that.</p>
+  <p><strong>Warning:</strong> the plate is hot.</p>
+  <p>Results for “tea”: green <mark>tea</mark></p>
+  <p>H<sub>2</sub>O and m<sup>2</sup></p>
+  <p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd>, then type <code>npm start</code>.</p>
+  <p><del>$40</del> <ins>$30</ins> <small>while stocks last</small></p>
+web: Mark up the sentence: `Never` is important, `10 m2` needs a raised 2, and `25 €` was crossed out and replaced by `19 €`.
+  <p>Never use more than 10 m2. Price: 25 € 19 €</p>
+  ---
+  <p><strong>Never</strong> use more than 10 m<sup>2</sup>. Price: <del>25 €</del> <ins>19 €</ins></p>
+  ---
+  text("strong") === "Never" :: Never is important
+  text("sup") === "2" :: The 2 is raised
+  text("del") === "25 €" :: The old price is crossed out
+  text("ins") === "19 €" :: The new price is marked as added
+sort: strong or em?
+  <strong>: Danger: high voltage ; The last day to register
+  <em>: She knew that, he did not
+> `<b>` and `<i>` still exist. They change the look without saying “important” or “stressed”: `<i>` suits a foreign word or the name of a ship.
+? Why not simply use `<strong>` to get bold text everywhere? | If everything is important, nothing is | Browsers show it only once per page | It makes the page load more slowly | It makes the page load much more slowly | For a bold look without meaning, use CSS.
+? What does a price in `<del>` tell a screen reader? | That it has been removed, if the reader is set to say it | That the page has some kind of mistake in this place of the text | That the page has a mistake in this place of the text | That the user should delete the price from the cart | To be safe, write “was $40, now $30”.
+? Which element suits `Ctrl + S`? | `<kbd>`, for keys people press | `<em>`, since it is stressed | `<mark>`, for all short words | `<sup>`, for special signs | It stands for “keyboard”.
+
+= Lists | Show things that belong together.
+```
+<ul>                      <ol>
+  <li>Salt</li>             <li>Mix</li>
+  <li>Water</li>            <li>Wait</li>
+</ul>                     </ol>
+```
+`<ul>` has no fixed order (bullets). `<ol>` has one (numbers). Each item is an `<li>`.
+web: Write the page: an unordered list with `Flour`, `Water`, `Salt`, and below it an ordered list with `Mix`, `Rest`, `Bake`.
+  <h2>You need</h2>
+
+  <h2>Steps</h2>
+  ---
+  <h2>You need</h2>
+  <ul>
+    <li>Flour</li>
+    <li>Water</li>
+    <li>Salt</li>
+  </ul>
+  <h2>Steps</h2>
+  <ol>
+    <li>Mix</li>
+    <li>Rest</li>
+    <li>Bake</li>
+  </ol>
+  ---
+  $$("ul > li").map(text).join() === "Flour,Water,Salt" :: Three things you need
+  $$("ol > li").map(text).join() === "Mix,Rest,Bake" :: Three steps in order
+  $("h2 + ul") && $("h2 + ol") :: Each list follows its heading
+A list inside an item gives a second level. The inner list belongs **inside** the `<li>`:
+web: Put `Rye` and `Wheat` as a list of their own under the item `Flour`.
+  <ul>
+    <li>Flour</li>
+    <li>Water</li>
+  </ul>
+  ---
+  <ul>
+    <li>Flour
+      <ul>
+        <li>Rye</li>
+        <li>Wheat</li>
+      </ul>
+    </li>
+    <li>Water</li>
+  </ul>
+  ---
+  $$("body > ul > li").length === 2 :: The outer list still has two items
+  $$("li > ul > li").map(text).join() === "Rye,Wheat" :: The inner list is inside an item
+  text($("li > ul").parentElement).startsWith("Flour") :: And this item is Flour
+sort: ul or ol?
+  <ul>: Shopping list ; Languages you speak
+  <ol>: Directions to a place ; The ten highest mountains ; Steps of a recipe
+spot: Find the mistakes.
+  <ul>
+  <li>Tea</li>
+  * <p>Coffee</p> :: Only li may stand directly in a list.
+  * - Juice :: Text without li is not an item. The browser draws the bullet, so no dash is needed.
+  </ul>
+match: What does it do?
+  <ol start="5"> = begins counting at 5
+  <ol reversed> = counts down
+  <dl> = a list of terms with descriptions
+  <dt> and <dd> = the term, and what belongs to it
+? Why use a real list and not lines with dashes? | A screen reader says “list, three items” and can skip it | The dashes would be shown in another color than the text | A browser cannot show more than two dashes on one page | Lines that begin with a dash are never found by a search | You also need no numbers by hand.
+? You add a step in the middle of an `<ol>`. What must you change? | Nothing else, since the browser counts again | All the numbers that come after this step | All of the numbers that come after this new step | The order of the steps above the new one | That is the advantage over typed numbers.
+? For what is `<dl>` a good choice? | Questions with answers, or words with explanations | A list of files that visitors are able to download | Two lists that have to stand next to each other | A list that is longer than one screen of a phone | The letters stand for “description list”.
+
+= Quotes, code and other blocks | Use the elements made for special text.
+match: Which element fits?
+  <blockquote> = a longer quotation of its own
+  <q> = a short quotation inside a sentence
+  <pre> = text in which every space and line counts
+  <time> = a date or time that machines can read
+  <address> = how to reach the author
+page: Look at the marks that `<q>` adds, and the spaces that `<pre>` keeps. Then change the `lang` to `de`.
+  <p lang="en">She said <q>I will come back</q> and left.</p>
+  <blockquote>
+    <p>Whoever plants a tree plants shade for others.</p>
+  </blockquote>
+  <pre>
+  Mon   9–17
+  Sat  10–14
+  </pre>
+  <p>Closed on <time datetime="2027-05-01">May 1</time>.</p>
+web: Show the three lines of this small program with their indentation. `<pre>` and `<code>` belong together: `<pre><code>...</code></pre>`. Remember that `<` must be written as `&lt;`.
+  <p>for i in range(3):
+      if i < 2:
+          print(i)</p>
+  ---
+  <pre><code>for i in range(3):
+      if i &lt; 2:
+          print(i)</code></pre>
+  ---
+  !!$("pre > code") :: The code is in pre and code
+  $("pre").textContent.split("\n").length >= 3 :: There are three lines
+  /\n {4}if i < 2:\n {8}print/.test($("pre").textContent) :: The indentation is kept
+  src.includes("&lt;") :: The sign < is written as `&lt;`
+web: Mark the date up so that machines understand it: `datetime` in the form year-month-day.
+  <p>The market opens on 3 June 2027.</p>
+  ---
+  <p>The market opens on <time datetime="2027-06-03">3 June 2027</time>.</p>
+  ---
+  text("time") === "3 June 2027" :: The visible text stays the same
+  $("time")?.getAttribute("datetime") === "2027-06-03" :: The date for machines is right
+sort: blockquote or q?
+  <blockquote>: Two paragraphs from a letter
+  <q>: Two words from a speech, in your sentence
+order: Quote correctly.
+  Copy the words exactly
+  Mark them as a quotation
+  Name who said it
+  Link to the source, if there is one
+? Why must `<blockquote>` not be used just to indent text? | It says “this is a quotation”, which would be false | It works only with texts that are longer than a page | It is shown in another way on each kind of computer | It makes the text invisible for some of the visitors | Indenting is done with CSS.
+? What does `<hr>` stand for today? | A change of topic within a text | A line for decoration only | A line that is there for decoration only | A heading without any words | It is drawn as a line, but the meaning counts.
+? `<pre>` keeps spaces. When is it the wrong choice? | For normal text, since long lines do not wrap | For program code, since it removes the colors | For drawings that are made of letters and signs | For a table that was typed with spaces | On a phone, the text would run out of the screen.
+
+= Project: an article | Mark up a complete text.
+web: Turn the plain text into an article. Main heading `Why bread rises`. Chapters (h2) `Yeast` and `Time`. The three points under Yeast are an unordered list. `Never` is important. The last sentence is a quotation in a `<blockquote>`.
+  Why bread rises
+  Yeast
+  Yeast is alive. It needs:
+  - water
+  - warmth
+  - sugar from the flour
+  Time
+  Never hurry the dough.
+  Good bread is patience you can eat.
+  ---
+  <h1>Why bread rises</h1>
+  <h2>Yeast</h2>
+  <p>Yeast is alive. It needs:</p>
+  <ul>
+    <li>water</li>
+    <li>warmth</li>
+    <li>sugar from the flour</li>
+  </ul>
+  <h2>Time</h2>
+  <p><strong>Never</strong> hurry the dough.</p>
+  <blockquote>
+    <p>Good bread is patience you can eat.</p>
+  </blockquote>
+  ---
+  text("h1") === "Why bread rises" :: The main heading is right
+  $$("h2").map(text).join() === "Yeast,Time" :: Two chapters
+  $$("ul li").map(text).join() === "water,warmth,sugar from the flour" :: A list of three points, without dashes
+  text("strong") === "Never" :: Never is important
+  text("blockquote") === "Good bread is patience you can eat." :: The quotation is marked
+  $$("p").length >= 3 && ![...document.body.childNodes].some(n => n.nodeType === 3 && n.data.trim()) :: No text is left without an element
+sort: Which kind of mark is needed?
+  Heading: The name of a chapter
+  List: “Bring: a towel, water, a hat”
+  Emphasis: “Please do not feed the ducks”, with stress on “not”
+match: What does a careful reader of your code see?
+  a list made of <br> and dashes = should be ul and li
+  bold text on a line of its own = probably a heading
+  text directly in the body = needs a paragraph
+  three <h1> = the outline is unclear
+order: Mark up a long text.
+  Read it completely
+  Find the topic and the chapters
+  Mark headings
+  Mark paragraphs and lists
+  Mark single words last
+page: Read this page as a machine would: only its headings. Does the outline tell the story? Improve the headings.
+  <h1>Welcome</h1>
+  <h2>Part 1</h2>
+  <p>How to clean a bicycle chain ...</p>
+  <h2>Part 2</h2>
+  <p>How to oil it ...</p>
+? Which heading helps most? | How to oil the chain | Part 2 | More information | Welcome to this section | It says what the reader will find.
+? Your text has 2,000 words and no headings. What will most visitors do? | Look for a moment and leave | Read it slowly from the start | Copy it into their own editor | Write to you and ask for headings | People scan pages before they read them.
+? Which of these is **not** a job of HTML? | To make the headings blue | To say that a text is a heading | To say which language a text is in | To mark a quotation as one | Colors come with CSS, in Stage 2.
+
+= Links | Connect pages.
+A link is an `<a>` with the address in `href`:
+```
+<a href="https://example.com/bread">Bread recipes</a>
+```
+`href` is an **attribute**: extra information in the opening tag, with a name and a value in quotation marks.
+page: Click the link. (This preview stays here and tells you where it would lead.)
+  <p>Read about <a href="https://example.com/bread">baking bread</a>.</p>
+web: Turn the words `opening hours` into a link to `hours.html`.
+  <p>See our opening hours for the summer.</p>
+  ---
+  <p>See our <a href="hours.html">opening hours</a> for the summer.</p>
+  ---
+  text("a") === "opening hours" :: Exactly these two words are the link
+  $("a")?.getAttribute("href") === "hours.html" :: It leads to hours.html
+  text("p") === "See our opening hours for the summer." :: The sentence is unchanged
+match: What does the address lead to?
+  href="https://example.com" = another website
+  href="hours.html" = a page in the same folder
+  href="mailto:ana@example.com" = a new mail
+  href="tel:+15550100" = a phone call
+  href="#top" = a place on this page
+sort: Good link text?
+  Good: Opening hours in summer ; Download the menu (PDF, 200 KB)
+  Poor: Click here ; More ; https://example.com/p?id=8812
+> Many people hear only the links of a page, one after the other. “Click here, click here, more” tells them nothing.
+spot: Which links do not work?
+  <a href="menu.html">Menu</a>
+  * <a>Contact</a> :: There is no address.
+  * <a href="www.example.com">Example</a> :: Without https:// the browser looks for a file of this name.
+  * <a href=menu page.html>Menu</a> :: The quotation marks are missing, so the address ends at the space.
+? What does `target="_blank"` do? | It opens the link in a new tab | It makes the link invisible | It leads to an empty page | It marks the link as visited | Use it rarely, and say so in the text.
+? What is an attribute? | Extra information in the opening tag | The text between two tags | The text that stands between the two tags | A kind of comment for the browser | Name, equals sign, value in quotation marks.
+? A link leads to a PDF of 40 MB. What should the text say? | That it is a PDF, and how large | Only the name of the author | That the visitor should click now | Nothing, since the browser will say so | Nobody likes surprises on a slow connection.
+
+= Paths | Find files in folders.
+```
+site/
+├── index.html
+├── about.html
+└── recipes/
+    ├── index.html
+    └── bread.html
+```
+|From|to|you write
+|`index.html`|`about.html`|`about.html`
+|`index.html`|`recipes/bread.html`|`recipes/bread.html`
+|`recipes/bread.html`|`about.html`|`../about.html`
+|anywhere|the start page|`/`
+`..` means “one folder up”. A path that begins with `/` starts at the top of the site.
+match: You are in `recipes/bread.html`. Where does it lead?
+  index.html = to recipes/index.html
+  ../index.html = to the start page of the site
+  /about.html = to about.html, from every folder
+  #oven = to a place in bread.html itself
+web: This is the file `recipes/bread.html`. Add three links in a list: `Home` to the start page file one folder up (`index.html`), `All recipes` to `index.html` in this folder, and `Cake` to `cake.html` in the folder `sweet`, which lies in this folder. Use relative paths.
+  <ul>
+
+  </ul>
+  ---
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="index.html">All recipes</a></li>
+    <li><a href="sweet/cake.html">Cake</a></li>
+  </ul>
+  ---
+  $$("li a").map(text).join() === "Home,All recipes,Cake" :: Three links in the list
+  $$("a")[0]?.getAttribute("href") === "../index.html" :: Home is one folder up
+  /^(\.\/)?index\.html$/.test($$("a")[1]?.getAttribute("href")) :: All recipes is in this folder
+  /^(\.\/)?sweet\/cake\.html$/.test($$("a")[2]?.getAttribute("href")) :: Cake is in the folder sweet
+sort: Does the link still work if the whole site moves to another address?
+  Still works: about.html ; ../images/cat.jpg
+  Breaks: https://old-name.example/about.html
+eval: JavaScript can work out where a link leads. The second value is the page it stands on.
+  new URL("cake.html", "https://x.org/recipes/bread.html").href | 'https://x.org/cake.html' | 'https://x.org/recipes/bread.html/cake.html' | 'cake.html'
+  new URL("../about.html", "https://x.org/recipes/bread.html").pathname | '/recipes/about.html' | '../about.html' | '/recipes/../about.html'
+  new URL("/", "https://x.org/a/b/c.html").pathname | '/a/b/' | '/c.html' | ''
+order: A link leads to “404 Not Found”. Find out why.
+  Look at the address in the browser
+  Compare it with the names of the files
+  Check capital letters and spaces
+  Check the folder from which you start
+  Correct the path
+? The site works on your computer, but online `Photo.JPG` is not found, though the code says `photo.jpg`. Why? | Many servers see a difference between capital and small letters | Files with the ending jpg cannot be put on a server at all | The picture is too large, and the server has shortened its name | Online, each path must begin with the name of the folder | Use small letters and no spaces in all names.
+? What does `./bread.html` mean? | The same as `bread.html` | The file in the folder above | The start page of the site | A hidden file of the system | One dot is “here”, two dots are “one up”.
+? Which file name is the best? | `summer-menu.html` | `Summer Menu.html` | `summermenüneu(2).html` | `X1.HTML` | Small letters, hyphens, no spaces or special signs.
+
+= Jump within a page | Link to a part of a page.
+Give an element a name with `id`, and link to it with `#`:
+```
+<a href="#prices">Prices</a>
+...
+<h2 id="prices">Prices</h2>
+```
+web: Add a small table of contents as a list at the top, with links to all three chapters. Give the chapters the ids `sowing`, `care` and `harvest`.
+  <h1>Tomatoes</h1>
+
+  <h2>Sowing</h2>
+  <p>In March, on a warm window.</p>
+  <h2>Care</h2>
+  <p>Water in the morning.</p>
+  <h2>Harvest</h2>
+  <p>From July.</p>
+  ---
+  <h1>Tomatoes</h1>
+  <ul>
+    <li><a href="#sowing">Sowing</a></li>
+    <li><a href="#care">Care</a></li>
+    <li><a href="#harvest">Harvest</a></li>
+  </ul>
+  <h2 id="sowing">Sowing</h2>
+  <p>In March, on a warm window.</p>
+  <h2 id="care">Care</h2>
+  <p>Water in the morning.</p>
+  <h2 id="harvest">Harvest</h2>
+  <p>From July.</p>
+  ---
+  $$("h2").map(h => h.id).join() === "sowing,care,harvest" :: The chapters have their ids
+  $$("li a").map(a => a.getAttribute("href")).join() === "#sowing,#care,#harvest" :: The links lead to them
+  $$("li a").every(a => text(document.getElementById(a.getAttribute("href").slice(1))) === text(a)) :: Each link leads to the chapter with its name
+match: Which address leads where?
+  #care = to the element with the id care on this page
+  plants.html#care = to this place on another page
+  # or #top = to the top of the page
+  care = to a file with the name care
+sort: Allowed as an id?
+  Good: opening-hours ; step2
+  Not good: opening hours ; The same id on two elements
+spot: Which jumps do not work?
+  <a href="#faq">Questions</a> ... <h2 id="faq">
+  * <a href="faq">Questions</a> ... <h2 id="faq"> :: The # is missing.
+  * <a href="#faq">Questions</a> ... <h2 id="#faq"> :: In the id there is no #.
+  * <a href="#FAQ">Questions</a> ... <h2 id="faq"> :: Capital and small letters are different.
+order: What happens when you click `<a href="#care">`?
+  The browser looks for the element with id="care"
+  It scrolls there
+  The address in the browser gets #care at the end
+  You can send this address to a friend
+? Two elements have the same id. Where does the link lead? | To the first of them | To the last of them | To both, one after the other | To the top of the page | So an id may be used only once per page.
+? What is a “skip link”? | A link at the very top that jumps to the main content | A link that is ignored by all of the search engines there are | A link that is ignored by all of the search engines | A link that opens the next page after a few seconds | It spares keyboard users dozens of menu entries.
+? When is a table of contents worth it? | On long pages with several chapters | On every page, however short | Only on pages with more than ten links | Only on pages without any headings | It also shows at a glance what there is.
+
+= Menus | Build the navigation of a site.
+The main links of a site are a list inside a `<nav>`:
+```
+<nav aria-label="Main">
+  <ul>
+    <li><a href="/" aria-current="page">Home</a></li>
+    <li><a href="/menu">Menu</a></li>
+  </ul>
+</nav>
+```
+`aria-current="page"` tells screen readers which page you are on. Later, CSS will make it look different too.
+web: Build the menu of a bakery with the pages `Home` (`/`), `Breads` (`/breads`) and `Contact` (`/contact`). You are on the page Breads.
+  <!-- Your menu -->
+  ---
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/breads" aria-current="page">Breads</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </nav>
+  ---
+  $$("nav ul > li > a").map(text).join() === "Home,Breads,Contact" :: Three links in a list inside nav
+  $$("nav a").map(a => a.getAttribute("href")).join() === "/,/breads,/contact" :: The addresses are right
+  $$("[aria-current=page]").length === 1 && text("[aria-current=page]") === "Breads" :: Breads is marked as the current page
+match: What does each part tell a screen reader?
+  <nav> = here is a navigation, you can jump to it or past it
+  <ul> = a list, with this many entries
+  aria-label="Main" = which navigation it is, if there are several
+  aria-current="page" = you are here
+sort: Does it belong in a nav?
+  Yes: The main menu ; The table of contents of a long page
+  No: One link in a sentence ; The link to the author’s photo
+order: Decide on a menu.
+  Write down why people visit the site
+  Collect the pages
+  Group them, with at most about seven groups
+  Name them in the words of the visitors
+  Test it: does a friend find the prices?
+spot: What makes this menu hard to use?
+  <a href="/prices">Prices</a>
+  * <a href="/solutions">Solutions</a> :: Nobody knows what is behind it.
+  * <a href="/misc">Miscellaneous</a> :: A place where things get lost.
+  <a href="/contact">Contact</a>
+? Why a list for a menu, if it will not look like one? | It says how many entries there are, and that they belong together | Links do not work in a browser unless they are inside of a list | Search engines only follow links that stand behind a bullet | Links do not work in any browser unless they are placed inside of a list | CSS can take the bullets away.
+? Where should the logo at the top of a page lead? | To the start page | To a larger picture of the logo | To the contact page | Nowhere at all | Visitors expect it.
+? A menu has 24 entries. What is better? | Few groups, each with a page that leads further | A smaller font, so that all of them fit in one line | The same menu twice, at the top and at the bottom | Entries that change their places with every visit | Too much choice makes people leave.
+
+= Project: a small website | Link several pages.
+web: This is the start page of a site with three files: `index.html`, `tours.html` and the folder `about` with `team.html`. Build it: full frame with the title `City walks`, a `<nav>` with links to all three (`Home`, `Tours`, `Team`), a main heading `City walks`, and a paragraph with a mail link to `hello@example.com`.
+  <!doctype html>
+  <html lang="en">
+
+  </html>
+  ---
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>City walks</title>
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="tours.html">Tours</a></li>
+        <li><a href="about/team.html">Team</a></li>
+      </ul>
+    </nav>
+    <h1>City walks</h1>
+    <p>Questions? Write to <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+  </body>
+  </html>
+  ---
+  document.title === "City walks" && text("h1") === "City walks" :: Title and main heading are right
+  $$("nav a").map(text).join() === "Home,Tours,Team" :: The navigation has three links
+  $$("nav a").map(a => a.getAttribute("href").replace(/^\.\//, "")).join() === "index.html,tours.html,about/team.html" :: The paths are right
+  !!$('p a[href="mailto:hello@example.com"]') :: A paragraph holds the mail link
+  !!$("head meta[charset]") :: The character set is given
+match: The same menu stands in `about/team.html`. What must the paths be there?
+  Home = ../index.html
+  Tours = ../tours.html
+  Team = team.html
+  a picture in the folder pics at the top = ../pics/team.jpg
+sort: Which path is the same on all pages?
+  The same: /tours.html ; https://example.com/tours.html
+  Different: ../tours.html
+> Paths with `/` at the start are practical for menus. They work only on a server, not when you open the file by double click.
+order: Check a site before you show it.
+  Click every link
+  Look at each title
+  Open it on a phone
+  Read it once aloud
+  Ask someone to find a certain fact
+spot: Find the mistakes in `about/team.html`.
+  <title>Team | City walks</title>
+  * <a href="index.html">Home</a> :: This looks in the folder about. It must be ../index.html.
+  * <a href="../about/team.html">Team<a> :: The closing tag has no slash.
+  <h1>Our team</h1>
+eval:
+  new URL("about/team.html", "https://x.org/index.html").pathname | '/index.html/about/team.html' | 'about/team.html' | '/team.html'
+  new URL("tours.html", "https://x.org/about/team.html").pathname | '/tours.html' | '/about/team.html/tours.html' | 'tours.html'
+? You change the menu and must do so in 30 files. What does this show? | Larger sites need a tool that puts pages together | A site should never have more than ten files | A menu must never be changed once it is online | A menu must never be changed once the site is online | You will build this in Stage 4.
+? What is a good title for the page about tours? | Tours – City walks | City walks | Page 2 | Welcome to our website | First what is special about this page, then the name of the site.
+? Mail addresses on public pages attract unwanted mail. What helps? | A contact form, or a good spam filter | An address in white on a white ground | Writing the address in capital letters | Leaving out the `mailto:` in the link | You will build a form in the next category.
+
+= Parts of a page | Name the regions of a page.
+match: Which part is it?
+  <header> = the top, with logo and menu
+  <main> = the real content, once per page
+  <article> = something that stands on its own, such as a news item
+  <section> = a chapter with a heading
+  <aside> = something on the side, such as related links
+  <footer> = the end, with contact and legal notes
+```
+<body>
+  <header> ... <nav> ... </nav></header>
+  <main>
+    <h1>...</h1>
+    <article> ... </article>
+  </main>
+  <footer> ... </footer>
+</body>
+```
+web: Put the content into the right parts: a header with the name and the menu, `main` with the heading and the text, and a footer with the copyright.
+  <p>Mill Bakery</p>
+  <nav><a href="/">Home</a></nav>
+  <h1>Fresh every day</h1>
+  <p>We bake from four in the morning.</p>
+  <p>&copy; Mill Bakery</p>
+  ---
+  <header>
+    <p>Mill Bakery</p>
+    <nav><a href="/">Home</a></nav>
+  </header>
+  <main>
+    <h1>Fresh every day</h1>
+    <p>We bake from four in the morning.</p>
+  </main>
+  <footer>
+    <p>&copy; Mill Bakery</p>
+  </footer>
+  ---
+  !!$("body > header nav") && $("header").textContent.includes("Mill Bakery") :: The header holds the name and the menu
+  $$("main").length === 1 && !!$("main > h1") && text("main").includes("four in the morning") :: main holds the heading and the text
+  $("body > footer")?.textContent.includes("©") :: The footer holds the copyright
+  !$("main footer") && !$("main header") :: The three parts stand next to each other
+sort: Inside main, or outside?
+  Inside: The article ; The list of results
+  Outside: The menu of the site ; The logo ; The legal notes
+order: The usual order of a page.
+  header
+  main
+  aside
+  footer
+spot: Which use is wrong?
+  <main> with the article
+  * a second <main> for the menu :: There is one main per page, and the menu belongs in nav.
+  * <section> only to draw a border around something :: Without a topic of its own, use a div.
+? What do these elements change in the look of a page? | By themselves, nothing | They draw a line around each part | They place the parts side by side | They make the text larger | Their gain is meaning: for screen readers, search engines and you.
+? How does a screen reader user get past the menu? | By jumping straight to `main` | By closing the browser window | By reading all the entries | By turning off the sound | Only possible if you marked the parts.
+? When is it an `<article>`, when a `<section>`? | An article makes sense on its own, even on another site | An article is long, and a section has less than ten lines | A section is allowed only once on each page, at the end | An article is for newspapers, a section for all other sites | A blog post is an article, its chapters are sections.
+
+= div and span | Use the elements without meaning.
+Sometimes you only need a wrapper for CSS. `<div>` is a **block** without meaning, `<span>` a piece of a line without meaning. A **class** gives them a name to work with:
+```
+<div class="card">
+  <h2>Rye</h2>
+  <p>Now <span class="price">$4</span></p>
+</div>
+```
+page: See the difference between block and inline. Turn the span into a div.
+  <p>One <span style="background: gold">span</span> in a line.</p>
+  <div style="background: lightblue">A div takes the whole width.</div>
+  <div style="background: lightblue">The next one begins below.</div>
+sort: Block or inline?
+  Block, takes a line of its own: <p> ; <h1> ; <div> ; <ul>
+  Inline, stays in the line: <a> ; <strong> ; <span>
+web: Make a card: a `div` with the class `card` around the heading and the paragraph, and a `span` with the class `price` around `$4`.
+  <h2>Rye bread</h2>
+  <p>Dark and dense, $4 each.</p>
+  ---
+  <div class="card">
+    <h2>Rye bread</h2>
+    <p>Dark and dense, <span class="price">$4</span> each.</p>
+  </div>
+  ---
+  !!$("div.card > h2") && !!$("div.card > p") :: The card holds heading and paragraph
+  text("p span.price") === "$4" :: Only the price is in the span
+  text("p") === "Dark and dense, $4 each." :: The sentence is unchanged
+match: What is the difference?
+  id="menu" = a name used once on the page
+  class="card" = a name for as many elements as you like
+  class="card new" = two names for one element
+  <div> = to use only if no other element fits
+web: “Divitis”: replace the divs by the right elements, so that no `div` is left. There are a navigation with a list of two links, a main part and a main heading.
+  <div class="nav">
+    <div><a href="/">Home</a></div>
+    <div><a href="/shop">Shop</a></div>
+  </div>
+  <div class="main">
+    <div class="title">Shop</div>
+  </div>
+  ---
+  <nav>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/shop">Shop</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h1>Shop</h1>
+  </main>
+  ---
+  !$("div") :: No div is left
+  $$("nav ul > li > a").length === 2 :: The navigation is a list with two links
+  text("main h1") === "Shop" :: The main part has the main heading
+? What is a good name for a class? | `price-old`, saying what it is | `red-bold`, saying how it looks now | `x7`, because it is short | `div1`, saying which element it is | If the old price turns gray one day, the name still fits.
+? A `<div>` that reacts to clicks as a button: what is missing? | The keyboard cannot reach it, and it is not announced as a button | It cannot get a color, because only buttons are allowed to have one | Clicks on a div are never passed on by any of the browsers | Nothing, since a div and a button are the same thing for everybody | Take a real `<button>`.
+order: Choose an element.
+  Is there an element that says what it is?
+  If not, is it a part with a topic of its own? Then section
+  Is it only a wrapper for the look? Then div
+  Is it a piece of a line? Then span
+
+= Information in the head | Help search engines and social media.
+```
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Rye bread – Mill Bakery</title>
+  <meta name="description" content="Dark rye bread, baked every morning in Springfield.">
+  <link rel="icon" href="/pics/logo.svg">
+  <meta property="og:image" content="https://example.com/pics/bread.jpg">
+</head>
+```
+match: What is it for?
+  <title> = the tab, bookmarks, and the headline in search results
+  meta description = often the text below the headline in search results
+  link rel="icon" = the small picture in the tab
+  og:image = the picture when someone shares the page
+  link rel="stylesheet" = connects a file with CSS
+web: Complete the head of the page about rye bread: the title `Rye bread – Mill Bakery`, a description between 50 and 160 characters that contains `rye`, and `pics/logo.svg` as the icon.
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Page</title>
+  </head>
+  <body><h1>Rye bread</h1></body>
+  </html>
+  ---
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Rye bread – Mill Bakery</title>
+    <meta name="description" content="Dark rye bread with a thick crust, baked every morning in the center of Springfield.">
+    <link rel="icon" href="pics/logo.svg">
+  </head>
+  <body><h1>Rye bread</h1></body>
+  </html>
+  ---
+  document.title === "Rye bread – Mill Bakery" :: The title is right
+  /rye/i.test($('meta[name="description"]')?.content) :: The description mentions rye
+  $('meta[name="description"]')?.content.length >= 50 && $('meta[name="description"]').content.length <= 160 :: It has 50 to 160 characters
+  $('link[rel~="icon"]')?.getAttribute("href") === "pics/logo.svg" :: The icon is linked
+  !!$('head > meta[name="description"]') :: It stands in the head
+sort: A good title?
+  Good: Rye bread – Mill Bakery ; Contact and opening hours – Mill Bakery
+  Poor: Untitled document ; Home ; BREAD bread cheap bread buy BREAD
+order: What a search engine does with your page.
+  It finds the page through a link
+  It reads the HTML
+  It notes title, headings and text
+  It shows the page for fitting searches
+> There is no trick that puts you at the top. Useful content, clear titles, links from others and a fast page help.
+spot: What is wrong in this head?
+  <title>Menu – Mill Bakery</title>
+  * <h1>Menu</h1> :: Headings belong in the body.
+  * <meta name="description" content="Menu"> :: Too short to help anybody.
+  <meta charset="utf-8">
+? Every page of a site has the same title. What is the harm? | Nobody can tell the tabs and the search results apart | The browser opens only the first of these pages | The server sends the wrong page to the visitors | The browser opens only the first of all these pages by itself | Each page needs a title of its own.
+? Where does the visitor see the description? | Not on the page, but often in search results | At the top of the page, below the menu | At the very top of the page, just below the menu | Nowhere, because it is a note for you | Write it as an invitation to click.
+? How do you keep a page out of search results? | `<meta name="robots" content="noindex">` | By leaving out its title in the head | By writing its text in small letters | With the word “private” in the first heading | For real secrets this is not enough. They need a login.
+
+= Check your page | Find mistakes with tools.
+Browsers hide mistakes, and validators show them. Paste your page at **validator.w3.org**, or press F12 in the browser: “Elements” shows what the browser **made** of your code.
+page: The table of the page as the browser sees it. Which element did the browser add by itself? Close the list correctly and compare.
+  <ul>
+    <li>Salt
+    <li>Water
+  <p>Mix both.</p>
+  <script>
+    console.log(document.body.innerHTML);
+  </script>
+match: What does the message of the validator mean?
+  Unclosed element “strong” = a closing tag is missing
+  Duplicate ID “menu” = the same id is used twice
+  Element “p” not allowed as child of “ul” = only li may stand there
+  An “img” element must have an “alt” attribute = the picture has no description
+web: Correct all mistakes in this page. The visible text stays the same.
+  <h1>Tea<h1>
+  <ul>
+    <p>Green</p>
+    <li>Black
+  </ul>
+  <a href=how to.html>How to brew</a>
+  ---
+  <h1>Tea</h1>
+  <ul>
+    <li>Green</li>
+    <li>Black</li>
+  </ul>
+  <a href="how-to.html">How to brew</a>
+  ---
+  $$("h1").length === 1 && text("h1") === "Tea" :: One heading, closed correctly
+  $$("ul > li").map(text).join() === "Green,Black" && $("ul").children.length === 2 :: Both kinds are items of the list
+  /^[\w-]+\.html$/.test($("a").getAttribute("href")) :: The address is in quotation marks and has no spaces
+  (src.match(/<li>/g) || []).length === (src.match(/<\/li>/g) || []).length :: Every item is closed
+order: Look for a mistake in a page.
+  Reload the page, to see the newest version
+  Look at the place in the developer tools
+  Compare it with your code
+  Let the validator check it
+  Correct the first message and check again
+sort: Who finds it?
+  The validator: A missing closing tag ; The same id used twice
+  Only a person: A heading that says nothing ; A link to the wrong page
+? The validator reports 14 mistakes. Where do you begin? | With the first, since others often follow from it | With the last, because it is nearest to the end | With the shortest message, so that it goes quickly | With none, as long as the page looks right to you | After one correction, half of them may be gone.
+? The page looks right, but the validator complains. Does it matter? | Yes, another browser or a screen reader may guess differently | No, since all that counts is how it looks in your own browser | No, because validators show only matters of taste and style | Yes, because pages with mistakes are deleted from the web | And CSS and scripts rely on the structure.
+? You changed the file, but the browser shows the old page. What is the first thing to check? | Whether you saved it, and then reload | Whether the computer needs an update | Whether the doctype has the right year | Whether the page has too many links | It happens to everybody, every day.
+
+= Project: your page on a topic | Finish the first category.
+web: Write a page about a topic of your choice. It needs: the full frame with language, character set, title and description; `header` with a `nav`, `main` and `footer`; one `h1` and at least two `h2`; a list; a link to a place on the same page that exists; and no `div`.
+  <!doctype html>
+  <html lang="en">
+  <head>
+
+  </head>
+  <body>
+
+  </body>
+  </html>
+  ---
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Keeping bees – a short introduction</title>
+    <meta name="description" content="What you need, what it costs, and what the bees do in each season.">
+  </head>
+  <body>
+    <header>
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#need">What you need</a></li>
+          <li><a href="#year">The year</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <h1>Keeping bees</h1>
+      <h2 id="need">What you need</h2>
+      <ul>
+        <li>a hive</li>
+        <li>a veil and gloves</li>
+      </ul>
+      <h2 id="year">The year</h2>
+      <p>In spring the colony grows. <strong>Do not</strong> open the hive when it is cold.</p>
+    </main>
+    <footer>
+      <p>&copy; Ana Ruiz</p>
+    </footer>
+  </body>
+  </html>
+  ---
+  document.doctype && document.documentElement.lang && $("meta[charset]") && document.title.length > 3 :: Doctype, language, character set and title
+  ($('meta[name="description"]')?.content.length ?? 0) >= 30 :: A description
+  !!$("header nav a") && $$("main").length === 1 && !!$("footer") :: Header with nav, main and footer
+  $$("h1").length === 1 && $$("h2").length >= 2 :: One h1 and at least two h2
+  $$("li").length >= 2 :: A list
+  $$('a[href^="#"]').some(a => a.getAttribute("href").length > 1 && document.getElementById(a.getAttribute("href").slice(1))) :: A link jumps to a place that exists
+  !$("div") :: No div
+match: Which element have you chosen, and why?
+  h2 = the chapter has a name
+  ol = the order matters
+  strong = overlooking it would be bad
+  nav = these links lead through the page
+sort: Do you know the difference?
+  Describes the content: <article> ; <strong> ; <nav>
+  Says nothing about it: <div> ; <span>
+order: The way to your own page.
+  Decide what the visitor should know at the end
+  Write the outline as headings
+  Write the text
+  Mark it up
+  Check it and show it to someone
+spot: One last look. What would you change?
+  <h1>Keeping bees</h1>
+  * <p><strong>What you need</strong></p> :: This is a heading: h2.
+  * <p>To learn more, <a href="more.html">click here</a>.</p> :: The link text should say where it leads.
+  <p>In spring the colony grows.</p>
+? What makes a page good, before it has any color? | A clear structure with the right elements | As many different elements as possible | A long text without any headings | A picture at the very beginning | The design in Stage 2 will rest on it.
+? What have you learned in this category? | To write a sound page, and to connect several | To design pages with colors and columns | To program pages that react to clicks | To program pages that react to clicks and to keys | Next: pictures, tables and forms.

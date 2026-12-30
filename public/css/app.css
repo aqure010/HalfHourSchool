@@ -95,3 +95,6 @@ code{font:.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
 :not(pre)>code{overflow-wrap:anywhere}
 .pyout{white-space:pre-wrap;overflow-wrap:anywhere}
 .pyfig{max-width:100%;height:auto;border-radius:8px;background:#fff;margin:0 0 10px;display:block}
+
+.webview{margin-top:14px;overflow-x:auto}.webframe{display:block;width:100%;height:120px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color-scheme:light}.webview+.pybox{border-top:0;padding-top:0}.webhide{position:absolute;left:-9999px;top:0;width:1600px;height:600px;overflow:hidden;visibility:hidden}.widths{margin:0 0 12px}
+.act .row .check{margin-top:0}

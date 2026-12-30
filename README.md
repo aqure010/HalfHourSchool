@@ -47,13 +47,24 @@ In this course, nothing after category 3 opens until the reading fluency gate is
 
 Learners write and run real Python on the page. The build runs every code example, works out every answer, and checks that each exercise can be solved and that its starting code does not already pass.
 
+### HTML (in progress)
+
+| Part | Status |
+|---|---|
+| Stage 1, HTML (categories 1–2): text, links, structure, pictures, tables and forms | Category 1 ready |
+| Stage 2, CSS (categories 3–4) | Planned |
+| Stage 3, JavaScript for pages (categories 5–6) | Planned |
+| Stage 4, Complete websites (categories 7–8) | Planned |
+
+Learners write real pages and see them in a sandboxed frame (`public/frame.html`), which has no access to the site, its storage or the network. The build checks every exercise in Chrome.
+
 ### Next, in this order
 
 HTML, Java, Urdu, Turkish, Spanish, Japanese, Italian, Chinese, Korean, French, Russian, German. The list with prerequisites is in `content/catalog.mjs`.
 
 ### Writing a course
 
-A course is a folder in `content/` with a `course.mjs` (stages, skills, weekly plan) and one plain text file per category. Every lesson must have at least one activity: `sort`, `match`, `order`, `spot`, `blank`, `prompt` or `lab`, and in programming courses `eval`, `out`, `play` or `py`. Activities also feed the tests. Building the programming lessons needs `python3` with `numpy`, `pandas`, `matplotlib` and `openpyxl`. Run `npm run build:courses`, then `npm test`.
+A course is a folder in `content/` with a `course.mjs` (stages, skills, weekly plan) and one plain text file per category. Every lesson must have at least one activity: `sort`, `match`, `order`, `spot`, `blank`, `prompt` or `lab`, and in programming courses `eval`, `out`, `play` or `py`. Activities also feed the tests. Building the programming lessons needs `python3` with `numpy`, `pandas`, `matplotlib`, `openpyxl` and `playwright`, and Google Chrome. Run `npm run build:courses`, then `npm test`.
 
 ## Put it online
 

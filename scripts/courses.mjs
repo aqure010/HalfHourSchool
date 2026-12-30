@@ -6,7 +6,7 @@ const cut = s => s.split(/\s*(?<!\\)\|\s*/).map(x => x.replace(/\\\|/g, '|').tri
 const uniq = a => [...new Set(a)];
 let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648, shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-const CODE = new Set(['out', 'play', 'py']); // blank lines are allowed inside these
+const CODE = new Set(['out', 'play', 'py', 'page', 'web']); // blank lines are allowed inside these
 export function parse(text, file, skills) {
   const head = {}, lessons = []; let L = null, act = null, fence = null;
   const bad = (n, m) => { throw new Error(`${file}:${n + 1} ${m}`); };
@@ -19,7 +19,7 @@ export function parse(text, file, skills) {
     if (s.startsWith('```')) { fence = { lang: s.slice(3), x: [] }; return; }
     let m;
     if (act && /^ {2}/.test(raw)) { act.lines.push(s.trim()); act.raw.push(s.slice(2)); return; }
-    if ((m = /^(sort|match|order|spot|prompt|blank|lab|eval|out|py|play):\s*(.*)$/.exec(s))) { act = { t: m[1], ask: m[2], lines: [], raw: [], n }; L.body.push(act); return; }
+    if ((m = /^(sort|match|order|spot|prompt|blank|lab|eval|out|py|play|page|web):\s*(.*)$/.exec(s))) { act = { t: m[1], ask: m[2], lines: [], raw: [], n }; L.body.push(act); return; }
     act = null;
     if (s.startsWith('? ')) { const [q, ok, ...r] = cut(s.slice(2)); if (r.length < 3) bad(n, 'question needs an answer, wrong options and a reason'); L.qs.push({ f: 'concept', q, o: [ok, ...r.slice(0, -1)], why: r.at(-1) }); return; }
     const last = L.body.at(-1), add = (t, x) => last?.t === t && last.n === n - 1 ? (last.x.push(x), last.n = n) : L.body.push({ t, x: [x], n });
@@ -36,8 +36,9 @@ export function parse(text, file, skills) {
 }
 // Each activity becomes a block on the page and also feeds the question pool, so tests cover what was practiced.
 const pairs = (b, bad) => b.lines.map(x => { const i = coding ? x.lastIndexOf(' = ') : x.indexOf(' = '); if (i < 0) bad('needs "term = meaning"'); return [x.slice(0, i), x.slice(i + 3)]; });
-let coding = false; // in a programming course, items that are code are shown as code
-const isCode = x => coding && !x.includes('`') && (/^(-?[\d.]+|True|False|None|'.*'|".*"|_?[a-z]+\d*|\d+[a-z]+|\w+_\w+)$/.test(x) ? !/^[a-z]{2,}$/.test(x) || /^(class|break|continue|pass|return)$/.test(x) : /^[a-zA-Z_]\w*[.([]|^[[{("']| [=<>!+*%]=? |^(if|for|while|else|elif|def|with|import|from|return|raise|try|except) ?.*[:(]?$|^else:/.test(x) && !/^[A-Z][a-z]+ [a-z]/.test(x) && !/^(for|if|from|with|while|return|import) (?!.*[:=.(])[a-z ]+$/.test(x));
+let coding = false, lang = 'py'; // in a programming course, items that are code are shown as code
+const isWeb = x => !x.includes('`') && /^<\/?[a-z!]|^[.#][a-z][\w-]*$|^&#?\w+;$|^[a-z-]+: [^ ]+( [^ ]+)*;$|^[\w.]+\([^ ]*\)$|^[a-z-]+="/.test(x);
+const isCode = x => lang === 'web' ? coding && isWeb(x) : coding && !x.includes('`') && (/^(-?[\d.]+|True|False|None|'.*'|".*"|_?[a-z]+\d*|\d+[a-z]+|\w+_\w+)$/.test(x) ? !/^[a-z]{2,}$/.test(x) || /^(class|break|continue|pass|return)$/.test(x) : /^[a-zA-Z_]\w*[.([]|^[[{("']| [=<>!+*%]=? |^(if|for|while|else|elif|def|with|import|from|return|raise|try|except) ?.*[:(]?$|^else:/.test(x) && !/^[A-Z][a-z]+ [a-z]/.test(x) && !/^(for|if|from|with|while|return|import) (?!.*[:=.(])[a-z ]+$/.test(x));
 const code = x => isCode(x) ? `\`${x}\`` : x;
 const activity = {
   sort(b, l, bad) { // "  Bucket: item ; item"
@@ -73,9 +74,19 @@ Object.assign(activity, {
     l.qs.push({ k: 'py', f: 'py', q: b.ask, b: { code, sol, tests: r.tests, setup, inputs } });
     jobs.push([{ src: code, sol, tests: r.tests, setup }, v => { if (v.sol) bad(`the solution fails: ${v.sol}`); if (v.start) bad('the starter already passes'); }]); return r; },
 });
+// Web pages: the learner's code is a whole page, run in a sandboxed frame. The exercises share the shape of the Python ones.
+Object.assign(activity, {
+  page(b, l, bad) { // optional "w: 360 ; 900", then the page --- setup in JavaScript
+    let [c, setup = ''] = parts(b); const m = /^w: (.*)\n/.exec(c), r = { t: 'play', web: true, ask: b.ask, code: m ? c.slice(m[0].length) : c, setup }; if (m) r.widths = m[1].split(' ; ').map(Number);
+    jobs.push([{ page: 1, src: r.code, setup, width: r.widths?.[0] }, e => { if (e && !/error|break|fix/i.test(b.ask)) bad(`the example stops with ${e}`); }]); return r; },
+  web(b, l, bad) { // starter --- solution --- tests, perhaps after "w: 360" --- setup
+    const [code, sol, tests, setup = ''] = parts(b); if (!tests) bad('web needs starter, solution and tests'); const x = { code, sol, tests: tests.split('\n'), setup, web: true };
+    if (x.tests.some(t => !/^w: \d+$/.test(t) && !t.includes(' :: '))) bad('a test needs "expression :: message"');
+    l.qs.push({ k: 'py', f: 'py', q: b.ask, b: x }); jobs.push([{ page: 1, src: code, sol, tests: x.tests, setup }, v => { if (v.sol) bad(`the solution fails: ${v.sol}`); if (v.start) bad('the starter already passes'); }]); return { t: 'py', ask: b.ask, ...x }; },
+});
 const MODULES = 'collections copy dataclasses datetime decimal fractions functools hashlib heapq http itertools json math operator os pathlib random re shlex statistics string sqlite3 urllib.parse hmac secrets html'.split(' ');
-function importsOf(c) { return [...MODULES.filter(m => new RegExp(`(?<![\\w."'])${m}\\.\\w`).test(c)).map(m => `import ${m}`), ...(/\bnp\./.test(c) ? ['import numpy as np'] : []), ...(/\bpd\./.test(c) ? ['import pandas as pd'] : [])].join(', ').replace(/, import (?=\w+(,|$))/g, ', '); }
-function solve() { if (!jobs.length) return; const r = JSON.parse(execFileSync('python3', [new URL('solve.py', import.meta.url).pathname], { input: JSON.stringify(jobs.map(x => x[0])), maxBuffer: 1e8 })), errs = []; r.forEach((v, i) => { try { jobs[i][1](v); } catch (e) { errs.push(e.message); } }); jobs.length = 0; if (errs.length) throw new Error('\n' + errs.join('\n')); }
+function importsOf(c) { if (lang !== 'py') return ''; return [...MODULES.filter(m => new RegExp(`(?<![\\w."'])${m}\\.\\w`).test(c)).map(m => `import ${m}`), ...(/\bnp\./.test(c) ? ['import numpy as np'] : []), ...(/\bpd\./.test(c) ? ['import pandas as pd'] : [])].join(', ').replace(/, import (?=\w+(,|$))/g, ', '); }
+function solve() { if (!jobs.length) return; const r = JSON.parse(execFileSync('python3', [new URL(lang === 'web' ? 'solve_web.py' : 'solve.py', import.meta.url).pathname], { input: JSON.stringify(jobs.map(x => x[0])), maxBuffer: 1e8 })), errs = []; r.forEach((v, i) => { try { jobs[i][1](v); } catch (e) { errs.push(e.message); } }); jobs.length = 0; if (errs.length) throw new Error('\n' + errs.join('\n')); }
 const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play']);
 
 const list = [], short = [];
@@ -88,7 +99,7 @@ for (const c of catalog) {
   for (const [i, p] of def.categories.entries()) {
     const id = i + 1, f = `content/${c.id}/cat${String(id).padStart(2, '0')}.txt`; if (!existsSync(at(f))) { meta.categories.push({ id, ...p, ready: false }); continue; }
     if (n !== i) throw new Error(`${f} is written before the category before it`);
-    coding = !!(def.code || p.code); const { lessons } = parse(`skill: ${p.skill}\n` + readFileSync(at(f), 'utf8'), f, def.skills), pool = {}; solve();
+    coding = !!(def.code || p.code); lang = def.lang ?? 'py'; const { lessons } = parse(`skill: ${p.skill}\n` + readFileSync(at(f), 'utf8'), f, def.skills), pool = {}; solve();
     if (lessons.length !== 20) throw new Error(`${f} has ${lessons.length} lessons`);
     const L = lessons.map((l, k) => {
       const lid = `${id}-${k + 1}`, seen = new Set(), play = l.body.filter(b => PLAY.has(b.t)).length; acts += play;

@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Preview</title>
+<script>
+// Shows a learner's page and checks it. This frame is sandboxed: it cannot reach the site, its storage or the network.
+(() => {
+  const up = m => parent.postMessage(m, '*'), wait = ms => new Promise(r => setTimeout(r, ms));
+  const show = v => { if (typeof v === 'string') return v; if (v instanceof Element) return `<${v.tagName.toLowerCase()}>`; if (v instanceof Error) return `${v.name}: ${v.message}`; if (typeof v === 'function') return `function ${v.name}`; try { return JSON.stringify(v) ?? String(v); } catch { return String(v); } };
+  addEventListener('message', async function once(e) {
+    if (e.source !== parent || !e.data.hhs) return; removeEventListener('message', once);
+    const { src, tests = [], setup = '' } = e.data; let out = '', err = null, n = 0; const note = x => { if (n++ < 200) out += x.map(show).join(' ') + '\n'; };
+    const oops = x => { err ??= x?.name ? `${x.name}: ${x.message}` : String(x); };
+    for (const k of ['log', 'info', 'warn', 'error', 'table']) console[k] = (...a) => note(a);
+    const keep = new Map(), store = { getItem: k => keep.get(String(k)) ?? null, setItem: (k, v) => void keep.set(String(k), String(v)), removeItem: k => void keep.delete(String(k)), clear: () => keep.clear(), key: i => [...keep.keys()][i] ?? null, get length() { return keep.size; } };
+    for (const k of ['localStorage', 'sessionStorage']) Object.defineProperty(window, k, { value: store });
+    try { if (setup) (0, eval)(setup); } catch (x) { oops(x); }
+    document.open(); addEventListener('error', x => oops(x.error ?? x.message)); addEventListener('unhandledrejection', x => oops(x.reason));
+    document.write(src); document.close();
+    if (document.readyState !== 'complete') await Promise.race([new Promise(r => addEventListener('load', r)), wait(3000)]);
+    await wait(30);
+    const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], el = x => typeof x === 'string' ? $(x) : x;
+    const help = {
+      $, $$, src, wait, out: () => out.trim(), lines: () => out.trim().split('\n').filter(Boolean),
+      text: x => (el(x)?.textContent ?? '').replace(/\s+/g, ' ').trim(), css: (x, p, pseudo) => getComputedStyle(el(x), pseudo).getPropertyValue(p), box: x => el(x).getBoundingClientRect(),
+      click: async x => { el(x).click(); await wait(20); }, type: async (x, v) => { const i = el(x); i.focus(); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); await wait(20); },
+      press: async (x, key) => { el(x).dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })); await wait(20); }, submit: async x => { el(x).requestSubmit(); await wait(20); },
+      near: (a, b, d = 2) => Math.abs(a - b) <= d,
+    };
+    const Run = (async () => {}).constructor, names = Object.keys(help), value = x => new Run(...names, `return (${x})`)(...Object.values(help)), results = [];
+    for (const t of tests) {
+      const i = t.lastIndexOf(' :: '), expr = t.slice(0, i), r = { ok: false, msg: t.slice(i + 4), got: '' }, at = expr.lastIndexOf(' === '), even = x => ['()', '[]', '{}'].every(([a, b]) => x.split(a).length === x.split(b).length), cut = at > 0 && !/&&|\|\||=>.*=>/.test(expr) && even(expr.slice(0, at)) && even(expr.slice(at)) ? at : -1;
+      try { if (cut > 0) { const a = await value(expr.slice(0, cut)); r.ok = a === await value(expr.slice(cut + 5)); if (!r.ok) r.got = a === '' ? 'nothing' : show(a).slice(0, 120); } else r.ok = !!await value(expr); } catch (x) { r.why = String(x.message); }
+      results.push(r);
+    }
+    const high = () => Math.max(document.body?.scrollHeight ?? 0, document.body ? document.body.getBoundingClientRect().bottom + 8 : 0);
+    up({ done: true, out: out.slice(0, 4000), err, tests: results, high: high() });
+    // Later output, such as after a click, goes up as well.
+    let last = out + err; setInterval(() => { if (out + err !== last) { last = out + err; up({ more: true, out: out.slice(0, 4000), err }); } }, 200);
+    document.addEventListener('click', x => { const a = x.target.closest?.('a[href]'); if (a && !a.getAttribute('href').startsWith('#')) { x.preventDefault(); note([`(link to ${a.getAttribute('href')})`]); } });
+  });
+  up({ ready: true });
+})();
+</script>
