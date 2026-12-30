@@ -1,0 +1,1117 @@
+= Arrays | Calculate with thousands of numbers at once.
+**NumPy** is the base of nearly all scientific Python. An **array** holds numbers of one type, and a calculation applies to all of them.
+```
+import numpy as np
+t = np.linspace(0, 10, 5)      # 0, 2.5, 5, 7.5, 10
+h = 100 - 4.905 * t**2         # the height for every time
+h[h < 0] = 0                   # change where a condition holds
+```
+eval:
+  np.array([1, 2, 3]) * 2 + 1 | [1, 2, 3, 1, 2, 3, 1] | array([2, 4, 6]) | array([3, 6, 9])
+  np.linspace(0, 1, 5).tolist() | [0.0, 0.2, 0.4, 0.6, 0.8] | [0, 1, 2, 3, 4] | [0.0, 0.5, 1.0]
+  np.arange(0, 10, 3).tolist() | [0, 3, 6, 9, 10] | [3, 6, 9] | [0, 10, 3]
+  np.zeros((2, 3)).shape | (3, 2) | 6 | [0, 0, 0]
+play: How long does a stone fall from 100 m? Change the height and find the time at which it lands.
+  import numpy as np
+  t = np.linspace(0, 6, 13)
+  h = 100 - 4.905 * t**2
+  for a, b in zip(t, h):
+      print(f"{a:4.1f} s  {max(b, 0):6.1f} m")
+py: Write `normalize(x)` that moves and scales an array so that its smallest value is 0 and its largest is 1. If all values are equal, return zeros. No loop.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def normalize(x):
+      x = np.asarray(x, dtype=float)
+      width = x.max() - x.min()
+      return (x - x.min()) / width if width else np.zeros_like(x)
+  ---
+  normalize(np.array([10, 20, 30])).tolist() == [0.0, 0.5, 1.0] :: Scales to 0 to 1
+  normalize([5, 5]).tolist() == [0.0, 0.0] :: Equal values give zeros
+match: What does each one give?
+  x.mean() = the average of all values
+  x > 5 = True or False for each value
+  x[x > 5] = only the values above 5
+  np.argmax(x) = the position of the largest value
+sort: List or array?
+  List: Names of guests ; Items of different types
+  Array: A million measurements ; The pixels of a picture
+order: From a loop to an array calculation.
+  Write the formula for one value
+  Put the values into an array
+  Use the same formula with the array
+  Compare the first results with your loop
+? Why is `x * 2` with an array faster than a loop? | NumPy does the loop in fast machine code | NumPy leaves out the values that are not needed | An array holds fewer numbers than a list can | Python works out each result only when it is printed | The numbers also lie side by side in memory.
+? `b = a[2:5]` and then `b[0] = 99`. What happens to `a`? | It changes too, since `b` is a view of the same data | Nothing, because a slice is always a copy of the values | It becomes shorter by the three values that were taken | Python refuses to change a value inside of a slice | Lists copy, arrays do not. Use `a[2:5].copy()` if you need one.
+
+= Formulas and units | Turn a formula into code you can trust.
+Give names with units, use one system of units (SI) inside, and convert only at the edges.
+```
+def reynolds(speed_m_s, length_m, viscosity_m2_s):
+    """Reynolds number, without a unit."""
+    return speed_m_s * length_m / viscosity_m2_s
+```
+py: The force of air on a body: `F = 0.5 * rho * v² * cw * A`. Write `drag(speed_kmh, cw, area_m2, rho=1.225)` that takes the speed in km/h and returns the force in newtons, and `power_kw(speed_kmh, cw, area_m2)`, the power to overcome it (force times speed in m/s) in kilowatts.
+  # Your code
+  ---
+  def drag(speed_kmh, cw, area_m2, rho=1.225):
+      v = speed_kmh / 3.6
+      return 0.5 * rho * v**2 * cw * area_m2
+
+  def power_kw(speed_kmh, cw, area_m2):
+      return drag(speed_kmh, cw, area_m2) * speed_kmh / 3.6 / 1000
+  ---
+  round(drag(100, 0.3, 2.2), 1) == 311.9 :: The force at 100 km/h is right
+  round(drag(200, 0.3, 2.2) / drag(100, 0.3, 2.2), 6) == 4 :: Twice the speed, four times the force
+  round(power_kw(200, 0.3, 2.2) / power_kw(100, 0.3, 2.2), 6) == 8 :: And eight times the power
+match: How do you check a formula in code?
+  set the speed to 0 = the force must be 0
+  double the speed = the force must be four times as large
+  a value from a book = the result must agree
+  the units = kg/m³ · m²/s² · m² must give newtons
+eval:
+  round(36 / 3.6, 6) | 129.6 | 32.4 | 3.6
+  round(math.degrees(math.pi / 2), 6) | 1.570796 | 180.0 | 0.027
+  round(math.sin(math.radians(30)), 6) | -0.988032 | 0.523599 | 30.0
+> `math.sin` and `np.sin` expect **radians**. `math.sin(30)` gives -0.988, a classic mistake.
+sort: Good name or risky name?
+  Good: pressure_pa ; length_mm ; angle_rad
+  Risky: p2 ; length ; angle
+py: Write `convert(value, source, target)` for lengths: `m`, `km`, `ft` (0.3048 m), `in` (0.0254 m), `mi` (1609.344 m). Use one dictionary and go through meters. Raise a `ValueError` for unknown units.
+  # Your code
+  ---
+  METERS = {"m": 1, "km": 1000, "ft": 0.3048, "in": 0.0254, "mi": 1609.344}
+
+  def convert(value, source, target):
+      if source not in METERS or target not in METERS:
+          raise ValueError("unknown unit")
+      return value * METERS[source] / METERS[target]
+  ---
+  round(convert(1, "mi", "km"), 6) == 1.609344 :: A mile in kilometers
+  round(convert(1, "ft", "in"), 9) == 12 :: A foot has 12 inches
+  refuses() :: Unknown units are refused
+  ---
+  def refuses():
+      try: convert(1, "m", "kg")
+      except ValueError: return True
+      return False
+order: Put a formula from a paper into code.
+  List the symbols with their units
+  Convert all inputs to one system
+  Write the function with clear names
+  Test simple and extreme cases
+  Compare with a published example
+? In 1999, a probe to Mars was lost because one program gave pound-seconds and another expected newton-seconds. What would have helped? | Units in names and interfaces, and a test of both programs together | Numbers with more decimals, so that both of the results agree better | A faster computer on board, to repeat the calculation several times | Leaving the units out, since both programs then use the same numbers | Libraries such as **pint** even calculate with units.
+? A result is 9.81000000000001 and not 9.81. Is something wrong? | No, decimal numbers are stored with tiny errors | Yes, the formula has been written in the wrong order | Yes, the constant for gravity was not given exactly enough | No, Python adds a small random number to each result | Compare with `math.isclose`, never with `==`.
+
+= Matrices and linear equations | Solve many equations at once.
+Two unknown prices: 2 coffees and 1 cake cost 11, 1 coffee and 3 cakes cost 18. As a matrix:
+```
+A = np.array([[2, 1], [1, 3]])
+b = np.array([11, 18])
+x = np.linalg.solve(A, b)      # array([3., 5.])
+```
+eval:
+  np.linalg.solve(np.array([[2, 1], [1, 3]]), np.array([11, 18])).round(6).tolist() | [5.0, 3.0] | [11.0, 18.0] | [5.5, 6.0]
+  (np.array([[1, 2], [3, 4]]) @ np.array([1, 1])).tolist() | [4, 6] | [[1, 2], [3, 4]] | 10
+  (np.array([[1, 2], [3, 4]]) * np.array([[1, 0], [0, 1]])).tolist() | [[1, 2], [3, 4]] | [[1, 0], [0, 1]] | 5
+> `@` multiplies matrices. `*` multiplies entry by entry.
+py: Write `mix(amounts, targets)`. Three kinds of food have known amounts of protein, fat and sugar in each gram (`amounts[i][j]`: nutrient `i` in food `j`). Return the grams of each food that give exactly `targets`, rounded to 1 decimal, as a list. If there is no single solution, return `None`: this is the case if `np.linalg.matrix_rank(A)` is smaller than the number of equations.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def mix(amounts, targets):
+      A = np.array(amounts, float)
+      if np.linalg.matrix_rank(A) < len(A):
+          return None
+      return np.linalg.solve(A, np.array(targets, float)).round(1).tolist()
+  ---
+  mix([[0.2, 0.1, 0.0], [0.1, 0.0, 0.5], [0.0, 0.6, 0.1]], [30, 35, 65]) == [100.0, 100.0, 50.0] :: Finds the three amounts
+  mix([[1, 2, 3], [2, 4, 6], [0, 1, 0]], [1, 2, 3]) is None :: Equations that depend on each other have no single solution
+match: What does it mean?
+  A @ x = the matrix applied to the vector
+  A.T = rows and columns exchanged
+  np.eye(3) = the matrix that changes nothing
+  a determinant of 0 = the equations have no single solution
+sort: Is it a linear problem?
+  Linear: Currents in a network of resistors ; Forces in a bridge made of bars ; Prices from several receipts
+  Not linear: The path of a ball with air drag ; Growth of bacteria
+order: Solve a circuit or a truss with NumPy.
+  Name the unknowns
+  Write one equation for each node
+  Put the coefficients into a matrix
+  Solve
+  Put the solution back into the equations
+? Why `solve(A, b)` and not `inv(A) @ b`? | It is faster and more exact | `inv` works only with whole numbers | `inv` needs more than two equations | They give completely different results | You rarely need the inverse itself.
+? You have 50 measurements for 2 unknowns. What do you use? | `np.linalg.lstsq`, the solution that fits all best | `np.linalg.solve` with the first two of the measurements | `np.linalg.solve` 25 times, and then the largest result | `np.linalg.inv` with a table of 50 rows and 2 columns | Measurements contradict each other a little.
+? A tiny change in `b` changes the solution enormously. What does this tell you? | The problem is badly conditioned, so do not trust the digits | NumPy has chosen the wrong method for this kind of matrix | The matrix must have been typed in with rows and columns mixed up | The solution was rounded too early, before the end of the method | `np.linalg.cond(A)` measures this.
+
+= Grids and images | Work with two-dimensional data.
+A gray picture is an array of brightness values. A map of heights or temperatures is one too.
+play: A hill as a grid of heights. Move the summit, and add a second hill.
+  import numpy as np, matplotlib.pyplot as plt
+  x, y = np.meshgrid(np.linspace(-3, 3, 120), np.linspace(-3, 3, 120))
+  height = 900 * np.exp(-(x - 0.5)**2 - y**2)
+  plt.figure(figsize=(5, 4))
+  plt.contourf(x, y, height, 15, cmap="terrain")
+  plt.colorbar(label="height in m")
+  plt.show()
+eval:
+  np.array([[1, 2], [3, 4]]).sum(axis=0).tolist() | [3, 7] | 10 | [1, 2]
+  np.array([[1, 2], [3, 4]]).sum(axis=1).tolist() | [4, 6] | 10 | [3, 4]
+  np.arange(6).reshape(2, 3)[1, 2].item() | 4 | 2 | 3
+  np.arange(6).reshape(2, 3)[:, 0].tolist() | [0, 1, 2] | [0, 1] | [[0, 1, 2]]
+py: Write `brighten(picture, amount)` for an array of whole numbers from 0 to 255. Add the amount, keep all values within 0 to 255, and return the type `uint8`. Calculate with `int` first, since `uint8` starts again at 0 after 255.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def brighten(picture, amount):
+      return np.clip(picture.astype(int) + amount, 0, 255).astype(np.uint8)
+  ---
+  brighten(np.array([[10, 250]], np.uint8), 20).tolist() == [[30, 255]] :: Stops at 255
+  brighten(np.array([[10, 250]], np.uint8), -20).tolist() == [[0, 230]] :: Stops at 0
+  brighten(np.array([[10]], np.uint8), 1).dtype == np.uint8 :: The type is right
+py: Write `smooth(grid)`. Each inner value becomes the average of itself and its four neighbors (up, down, left, right). The border stays as it is. No loops: use slices such as `grid[1:-1, 2:]`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def smooth(grid):
+      new = grid.astype(float).copy()
+      new[1:-1, 1:-1] = (grid[1:-1, 1:-1] + grid[:-2, 1:-1] + grid[2:, 1:-1] + grid[1:-1, :-2] + grid[1:-1, 2:]) / 5
+      return new
+  ---
+  smooth(np.array([[0, 0, 0], [0, 10, 0], [0, 0, 0]]))[1, 1] == 2 :: The peak is spread out
+  smooth(np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])).tolist() == [[1, 2, 3], [4, 5, 6], [7, 8, 9]] :: An even slope stays the same
+match: What does the slice take?
+  p[0] = the first row
+  p[:, -1] = the last column
+  p[::2, ::2] = every second pixel in both directions
+  p[10:20, 30:50] = a window of 10 by 20 values
+sort: One row for each point, or a grid?
+  Table: Addresses of 200 shops with their sales
+  Grid: Temperature every 10 km over a country ; A picture from a camera
+order: Find the brightest spot in a picture.
+  Load it as an array
+  Smooth it, so that single pixels do not count
+  Find the largest value with argmax
+  Turn the position into row and column with unravel_index
+? What does `axis=0` mean in `sum(axis=0)`? | Add down the rows, giving one result for each column | Add across the columns, giving one result for each row | Add everything together, giving a single number in the end | Add only the first row, since counting begins at zero | The axis you name is the one that disappears.
+? `a + 1` works with any shape. What is this called? | Broadcasting: the smaller shape is stretched to fit | Casting: each value is changed to another type | Slicing: only the part that fits is calculated | Hashing: equal values are calculated only once | It also adds one row to every row of a table.
+
+= Project: evaluate a sensor | Go from raw voltage to a sound statement.
+play: A temperature sensor gives volts, with noise and a few wrong peaks.
+  import numpy as np, matplotlib.pyplot as plt
+  t, volts = np.loadtxt("sensor.csv", delimiter=",", skiprows=1, unpack=True)
+  print(len(t), "values, from", volts.min(), "to", volts.max(), "V")
+  plt.figure(figsize=(6, 3));  plt.plot(t, volts, lw=1);  plt.xlabel("time in s");  plt.ylabel("volts");  plt.show()
+  ---
+  import numpy as np
+  r = np.random.default_rng(4); t = np.arange(0, 300, 1.0); v = 0.5 + 0.01 * (20 + 40 * (1 - np.exp(-t / 60))) + r.normal(0, .008, 300); v[[40, 121, 230]] = [4.9, 0.0, 4.9]
+  np.savetxt("sensor.csv", np.c_[t, v.round(4)], delimiter=",", header="t,volts", comments="", fmt="%g")
+py: Write `evaluate(volts)`. The sensor gives `volts = 0.5 + 0.01 * temperature`. Work out the temperatures. Replace values below -40 or above 150 by `np.nan`. Return a dictionary with `bad` (number of replaced values), `mean` and `max` of the rest, rounded to 1 decimal (`np.nanmean`, `np.nanmax`).
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def evaluate(volts):
+      temp = (np.asarray(volts, float) - 0.5) / 0.01
+      wrong = (temp < -40) | (temp > 150)
+      temp[wrong] = np.nan
+      return {"bad": int(wrong.sum()), "mean": round(float(np.nanmean(temp)), 1), "max": round(float(np.nanmax(temp)), 1)}
+  ---
+  evaluate([0.7, 0.8, 4.9, 0.9]) == {"bad": 1, "mean": 30.0, "max": 40.0} :: Leaves out the peak
+  evaluate([0.5, 0.5]) == {"bad": 0, "mean": 0.0, "max": 0.0} :: Zero degrees are valid
+py: Write `moving_average(x, n)` that returns the averages of every `n` neighboring values, `len(x) - n + 1` of them, with `np.convolve(x, np.ones(n) / n, mode="valid")` or in your own way.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def moving_average(x, n):
+      return np.convolve(x, np.ones(n) / n, mode="valid")
+  ---
+  moving_average([1, 2, 3, 4], 2).round(9).tolist() == [1.5, 2.5, 3.5] :: Averages of pairs
+  len(moving_average(range(10), 4)) == 7 :: The length is right
+match: What is a likely cause?
+  a value of 4.9 V for one second = a loose contact or an electrical pulse
+  exactly 0.0 V = the cable is broken
+  the value creeps up over months = the sensor ages
+  a wave with 50 or 60 Hz = the mains supply
+sort: Random or systematic error?
+  Random: The last digit jumps at rest
+  Systematic: All values are 1.5 degrees too high ; The sensor sits next to a warm motor
+order: State a measured value.
+  Correct what is known to be wrong
+  Remove impossible values and say how many
+  Average
+  Give the uncertainty
+  Name the device and the conditions
+eval:
+  round((0.75 - 0.5) / 0.01, 6) | 75.0 | 0.0025 | 7.5
+  float(np.nanmean([1, np.nan, 3])) | 1.3333333333333333 | nan | 4.0
+  round(0.08 / 100 ** 0.5, 3) | 0.8 | 0.0008 | 0.08
+? 100 values are averaged. How does the random error change? | It becomes ten times smaller | It becomes a hundred times smaller | It stays just the same | It becomes ten times larger | It shrinks with the square root of the number.
+? Does averaging also remove a systematic error? | No, it stays completely | Yes, but only half of it | Yes, after 100 values | No, it even gets doubled | Only a comparison with a known value reveals it.
+
+= Find a zero | Solve equations that cannot be rearranged.
+When is `x * exp(x) = 5`? No rearranging helps. Write it as `f(x) = 0` and search.
+**Bisection**: begin with two points on different sides of zero, look at the middle, and keep the half in which the sign changes.
+play: Watch the interval shrink. How many steps give 6 correct digits?
+  import math
+  f = lambda x: x * math.exp(x) - 5
+  low, high = 0, 3
+  for step in range(1, 13):
+      middle = (low + high) / 2
+      if f(low) * f(middle) <= 0:
+          high = middle
+      else:
+          low = middle
+      print(step, round(low, 6), round(high, 6))
+py: Write `bisect(f, low, high, tolerance=1e-9)` that returns a zero between `low` and `high`. If `f(low)` and `f(high)` have the same sign, raise a `ValueError`.
+  # Your code
+  ---
+  def bisect(f, low, high, tolerance=1e-9):
+      a = f(low)
+      if a * f(high) > 0:
+          raise ValueError("no change of sign")
+      while high - low > tolerance:
+          middle = (low + high) / 2
+          b = f(middle)
+          if a * b <= 0:
+              high = middle
+          else:
+              low, a = middle, b
+      return (low + high) / 2
+  ---
+  abs(bisect(lambda x: x * x - 2, 0, 2) - 2 ** 0.5) < 1e-8 :: Finds the root of 2
+  abs(bisect(lambda x: 3 - x, 0, 10) - 3) < 1e-8 :: Works for a falling function as well
+  refuses() :: Refuses an interval without a change of sign
+  ---
+  def refuses():
+      try: bisect(lambda x: x * x + 1, 0, 2)
+      except ValueError: return True
+      return False
+**Newton’s method** follows the slope: `x = x - f(x) / f'(x)`. It is much faster near the solution, but can run away.
+py: Write `newton(f, slope, x, steps=20)` that returns the value after at most `steps` steps. Stop early if `abs(f(x)) < 1e-12`.
+  # Your code
+  ---
+  def newton(f, slope, x, steps=20):
+      for _ in range(steps):
+          if abs(f(x)) < 1e-12:
+              break
+          x -= f(x) / slope(x)
+      return x
+  ---
+  abs(newton(lambda x: x * x - 2, lambda x: 2 * x, 1) - 2 ** 0.5) < 1e-10 :: Finds the root of 2
+  abs(newton(lambda x: x * x - 2, lambda x: 2 * x, 1, 1) - 1.5) < 1e-12 :: The first step leads to 1.5
+match: Which method?
+  slow but certain = bisection
+  very fast, needs the slope = Newton
+  needs a change of sign = bisection between two points
+  can run away from a bad start = Newton from a single point
+eval:
+  round(3 / 2 ** 10, 4) | 0.3 | 0.15 | 0.0003
+  1 - (1 * 1 - 2) / (2 * 1) | 0.5 | -0.5 | 2.0
+sort: Can you solve it for x directly?
+  Directly: 3 * x + 4 = 10 ; x ** 2 = 7
+  Only by searching: x + cos(x) = 2 ; x * exp(x) = 5
+order: Find all zeros between 0 and 100.
+  Draw the function
+  Step through the range and look for changes of sign
+  Search each of these intervals with bisection
+  Put the results back into the function
+? In practice you write `scipy.optimize.brentq(f, 0, 3)`. Why learn bisection first? | You then understand its conditions and its errors | SciPy may be used only by people at a university | Your own version is always faster than the library | brentq gives the answer only as a rough estimate | A tested library is the right choice for real work.
+? `f(low)` and `f(high)` have the same sign. Is there no zero between them? | There may be none, or two, or more | There is certainly none between them | There is exactly one in the middle | The function must contain a mistake | Draw it, or look at more points.
+
+= Slopes and areas | Differentiate and integrate numbers.
+Between measured points, the slope is a difference divided by a difference, and the area is a sum of thin strips.
+```
+v = np.gradient(position, time)          # speed from position
+distance = np.trapezoid(speed, time)     # distance from speed
+```
+py: Write `area(f, a, b, n=1000)`: the area under `f` from `a` to `b`, with `n` strips by the trapezoid rule: the outer points count half, the inner ones fully, times the width of a strip.
+  # Your code
+  ---
+  def area(f, a, b, n=1000):
+      h = (b - a) / n
+      return h * ((f(a) + f(b)) / 2 + sum(f(a + i * h) for i in range(1, n)))
+  ---
+  abs(area(lambda x: x * x, 0, 3) - 9) < 1e-4 :: The area under x² from 0 to 3 is 9
+  area(lambda x: 2, 0, 5, 1) == 10 :: A rectangle is exact with a single strip
+py: Write `slope(f, x, h=1e-5)` with the central difference `(f(x + h) - f(x - h)) / (2 * h)`.
+  # Your code
+  ---
+  def slope(f, x, h=1e-5):
+      return (f(x + h) - f(x - h)) / (2 * h)
+  ---
+  abs(slope(lambda x: x ** 3, 2) - 12) < 1e-6 :: The slope of x³ at 2 is 12
+  abs(slope(lambda x: 5, 1)) < 1e-9 :: A constant has the slope 0
+play: The error of a slope for smaller and smaller steps. Why does it grow again at the end?
+  import math
+  for k in range(1, 15):
+      h = 10 ** -k
+      s = (math.sin(1 + h) - math.sin(1 - h)) / (2 * h)
+      print(f"h = 1e-{k:02}   error = {abs(s - math.cos(1)):.1e}")
+match: What do you get in physics or business?
+  slope of the position over time = speed
+  area under the speed = distance
+  area under the power = energy
+  slope of the cost over the amount = cost of one more piece
+eval:
+  np.diff([1, 4, 9, 16]).tolist() | [4, 9, 16] | [1, 4, 9] | 15
+  float(np.trapezoid([0, 10, 10], [0, 1, 3])) | 20.0 | 30.0 | 10.0
+  np.cumsum([1, 2, 3]).tolist() | [6] | [1, 2, 6] | [3, 5, 6]
+sort: What happens to noise?
+  It grows: Speed worked out from noisy positions
+  It is smoothed: Distance worked out from noisy speeds ; The average over an hour
+order: The energy used in a day, from readings of the power.
+  Put the times into hours
+  Fill or mark gaps
+  Add up the strips
+  Compare with the meter on the wall
+? Why does the error grow for a tiny `h`? | Two nearly equal numbers are subtracted, and few digits remain | Python needs more time for small steps and stops before the end | The slope of a function changes whenever the step is made smaller | A step smaller than one millionth is rounded up to one millionth | The best step is a compromise.
+? Power was read every hour, but the machine runs for five minutes at a time. What about the energy? | It may be badly wrong, since the peaks fall between the readings | It is right, because an hour is the usual unit for energy at work | It is always too small, because the machine stands still most of the time | It can be corrected later by using a finer rule for the area | Measure more often than things change.
+
+= Fit a curve to data | Find the parameters behind measurements.
+**Least squares**: choose the parameters for which the sum of the squared distances to the points is smallest.
+play: Points from an experiment. Compare a straight line with a curve of degree 2 and one of degree 9.
+  import numpy as np, matplotlib.pyplot as plt
+  rng = np.random.default_rng(2)
+  x = np.linspace(0, 5, 12);  y = 2 + 3 * x - 0.4 * x**2 + rng.normal(0, 0.4, 12)
+  fine = np.linspace(0, 5, 200)
+  plt.figure(figsize=(6, 3.5));  plt.plot(x, y, "o")
+  for degree in (1, 2, 9):
+      p = np.polyfit(x, y, degree)
+      left = y - np.polyval(p, x)
+      plt.plot(fine, np.polyval(p, fine), label=f"degree {degree}")
+      print("degree", degree, " typical distance:", round(float(np.sqrt(np.mean(left**2))), 3))
+  plt.ylim(0, 10);  plt.legend();  plt.show()
+> The highest degree comes closest to the points and is still the worst description: it follows the noise.
+py: Write `line(x, y)` that returns slope and intercept of the best straight line, without `polyfit`. Slope: sum of `(x - mean x) * (y - mean y)` divided by sum of `(x - mean x)²`. Intercept: `mean y - slope * mean x`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def line(x, y):
+      x, y = np.asarray(x, float), np.asarray(y, float)
+      dx = x - x.mean()
+      m = (dx * (y - y.mean())).sum() / (dx**2).sum()
+      return float(m), float(y.mean() - m * x.mean())
+  ---
+  tuple(round(v, 6) for v in line([0, 1, 2], [1, 3, 5])) == (2, 1) :: Finds an exact line
+  np.allclose(line([1, 2, 3, 4], [2, 4, 5, 9]), np.polyfit([1, 2, 3, 4], [2, 4, 5, 9], 1)) :: Agrees with polyfit
+py: Growth: `y = a * exp(b * x)`. Take the logarithm, and it becomes a line: `ln y = ln a + b * x`. Write `growth(x, y)` that returns `a` and `b`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def growth(x, y):
+      b, log_a = np.polyfit(x, np.log(y), 1)
+      return float(np.exp(log_a)), float(b)
+  ---
+  tuple(round(v, 6) for v in growth([0, 1, 2], [3, 3 * np.exp(0.5), 3 * np.exp(1.0)])) == (3, 0.5) :: Finds both parameters
+  ---
+match: Which form of curve?
+  the same amount is added each year = a straight line
+  it doubles every three days = exponential growth
+  it approaches the room temperature = exponential decay to a limit
+  the height of a thrown ball = a parabola
+eval:
+  np.polyfit([0, 1, 2], [1, 3, 5], 1).round(6).tolist() | [1.0, 2.0] | [1.0, 3.0, 5.0] | [3.0, 1.0]
+  float(np.polyval([2, 1], 10)) | 12.0 | 20.0 | 13.0
+  round(math.log(2) / 0.05, 1) | 40.0 | 0.1 | 20.0
+sort: Can you trust the prediction?
+  Rather yes: A value between the measured points
+  Rather no: Ten years beyond the data ; A line through three points ; Sales next year from this week
+order: Fit a model.
+  Draw the points
+  Choose a form with a reason
+  Work out the parameters
+  Draw what remains: points minus curve
+  Test it with points it has not seen
+? What remains (points minus curve) forms a clear arc. What does this tell you? | The form of the model does not fit | The measurement was carried out very well | The parameters were rounded too strongly | The number of points was too large for it | Only random scatter should remain.
+? `scipy.optimize.curve_fit` returns b = 0.52 ± 0.40. What do you conclude? | The data hardly determines b | b is certainly equal to 0.52 | The method has found two values | b must be 0.12 or 0.92 | Look at the uncertainty before the value.
+
+= Find the best | Optimize with and without limits.
+play: The cheapest can for 330 ml: which radius needs the least metal?
+  import numpy as np, matplotlib.pyplot as plt
+  r = np.linspace(2, 6, 400)
+  h = 330 / (np.pi * r**2)
+  metal = 2 * np.pi * r**2 + 2 * np.pi * r * h
+  best = r[np.argmin(metal)]
+  print(f"radius {best:.2f} cm, height {330 / (np.pi * best**2):.2f} cm")
+  plt.figure(figsize=(5, 3));  plt.plot(r, metal);  plt.axvline(best);  plt.xlabel("radius in cm");  plt.ylabel("metal in cm²");  plt.show()
+py: Write `golden(f, a, b, steps=60)` that finds the minimum of a function with **one** valley: divide the interval at a third and two thirds, and throw away the outer third next to the larger value.
+  # Your code
+  ---
+  def golden(f, a, b, steps=60):
+      for _ in range(steps):
+          m, n = a + (b - a) / 3, b - (b - a) / 3
+          if f(m) < f(n):
+              b = n
+          else:
+              a = m
+      return (a + b) / 2
+  ---
+  abs(golden(lambda x: (x - 2) ** 2, 0, 10) - 2) < 1e-6 :: Finds the lowest point
+  abs(golden(lambda x: x, 3, 5) - 3) < 1e-6 :: The best may lie at the edge
+py: A shop has a truck for `limit` kg. Each item has a weight and a value. Write `best_load(items, limit)` for a list of (weight, value) that returns the highest total value. Try all combinations (`itertools.combinations`).
+  from itertools import combinations
+  # Your code
+  ---
+  from itertools import combinations
+
+  def best_load(items, limit):
+      return max(sum(v for _, v in c) for n in range(len(items) + 1) for c in combinations(items, n) if sum(w for w, _ in c) <= limit)
+  ---
+  best_load([(5, 10), (4, 40), (6, 30), (3, 50)], 10) == 90 :: Finds the best combination
+  best_load([(20, 5)], 10) == 0 :: Nothing fits
+match: What are the parts of an optimization?
+  the variables = what you may choose
+  the objective = the number that should become small or large
+  the constraints = what must be kept in any case
+  the solution = the best allowed choice
+sort: Which kind of problem is it?
+  One smooth variable: The best angle for a solar panel
+  Many choices, yes or no: Which projects get money ; Which boxes go into the truck
+eval:
+  2 ** 20 | 400 | 40 | 20000
+  min([3, -5, 2], key=abs) | -5 | 3 | 0
+  int(np.argmin([4, 1, 7])) | 4 | 2 | 0
+> 20 items mean about a million combinations, 50 items a thousand million million. Then you need better methods, such as those in `scipy.optimize` or OR-Tools.
+order: Approach an optimization.
+  Write down what you can choose
+  Write down what “good” means, as a number
+  List the limits
+  Try simple solutions by hand
+  Let the computer search, and check the result for sense
+? A method finds a valley. Is it the deepest? | Not always, so start from several points | Yes, since a method stops only at the deepest | Yes, if the function can be drawn on paper | No, because the deepest can never be found | Such a valley is called a local minimum.
+? The computer says: “Best is a wall of 0.1 mm.” What is missing? | A constraint, such as the strength of the wall | A finer step for the variable in the search | A second computer that repeats the search | The unit of the result in the last line | Optimizers use every gap you leave.
+
+= Project: when is the coffee drinkable? | Fit a model and use it.
+Newton’s law of cooling: `T(t) = room + (start - room) * exp(-k * t)`.
+py: Write `fit_k(times, temps, room)`. Use the line trick: `ln(T - room)` over time is a line with slope `-k`. Return `k`, rounded to 4 decimals. Write `time_until(target, start, room, k)` that returns the minutes until the coffee has cooled to `target`, rounded to 1 decimal, or `None` if it never gets there (`target <= room`).
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def fit_k(times, temps, room):
+      slope, _ = np.polyfit(times, np.log(np.asarray(temps, float) - room), 1)
+      return round(float(-slope), 4)
+
+  def time_until(target, start, room, k):
+      if target <= room:
+          return None
+      return round(float(np.log((start - room) / (target - room)) / k), 1)
+  ---
+  fit_k([0, 10, 20], [90, 20 + 70 * np.exp(-0.4), 20 + 70 * np.exp(-0.8)], 20) == 0.04 :: Finds k
+  time_until(60, 90, 20, 0.04) == 14.0 :: Works out the time
+  time_until(20, 90, 20, 0.04) is None :: The coffee never quite reaches the room temperature
+play: Measured points and your model.
+  import numpy as np, matplotlib.pyplot as plt
+  t = np.array([0, 5, 10, 15, 20, 30, 40]);  T = np.array([88.5, 77.1, 67.4, 59.6, 52.9, 43.2, 36.3])
+  room, k = 21, 0.037
+  model = room + (T[0] - room) * np.exp(-k * t)
+  print("largest distance:", np.abs(T - model).max().round(2), "degrees")
+  fine = np.linspace(0, 60, 200)
+  plt.figure(figsize=(6, 3));  plt.plot(t, T, "o");  plt.plot(fine, room + (T[0] - room) * np.exp(-k * fine))
+  plt.xlabel("minutes");  plt.ylabel("°C");  plt.show()
+match: What does the model leave out?
+  a lid on the cup = k changes
+  the room gets warmer = room is not constant
+  milk is added = a sudden jump in temperature
+  the first minute = much heat goes into the cup itself
+sort: Is the model good enough for this?
+  Yes: When can I drink it, within a minute or two?
+  No: The temperature in a chemical reactor, within 0.1 degrees ; The cooling of a power plant
+eval:
+  round(20 + 70 * math.exp(-0.04 * 0)) | 20 | 70 | 0
+  round(math.log(2) / 0.04, 1) | 25.0 | 50.0 | 2.8
+order: Build a model of something real.
+  Observe and draw
+  Write the simplest law that could explain it
+  Find its parameters from data
+  Compare with other data
+  Say where it no longer holds
+? Milk now or later, if you drink in ten minutes and want it as hot as possible? | Now, because cooler coffee loses less heat to the room | Later, because milk removes heat only once it is in the cup | It makes no difference, since the amount of milk is the same | Neither, because milk always brings it to the room’s temperature | The loss depends on the difference to the room. Try it in code.
+? “All models are wrong, but some are useful.” What does it mean for you? | Ask whether it is good enough for the decision | Do not use models for important things at all | Add details until the model has no more errors | Use the model with the most parameters | The sentence is by the statistician George Box.
+
+= Simulate chance | Let the computer throw the dice.
+If a formula is hard to find, let it happen 100,000 times and count: a **Monte Carlo simulation**.
+play: The probability that two of 23 people share a birthday. Try 10, 30 and 50 people.
+  import numpy as np
+  rng = np.random.default_rng()
+  people, rounds = 23, 20_000
+  days = np.sort(rng.integers(0, 365, (rounds, people)), axis=1)
+  same = (np.diff(days, axis=1) == 0).any(axis=1)
+  print(same.mean())
+py: Write `estimate_pi(n)`. Use `rng = np.random.default_rng(0)`. Throw `n` random points into the square from 0 to 1. The share inside the quarter circle (`x² + y² <= 1`), times 4, is an estimate of pi.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def estimate_pi(n):
+      rng = np.random.default_rng(0)
+      x, y = rng.random(n), rng.random(n)
+      return float(4 * (x**2 + y**2 <= 1).mean())
+  ---
+  abs(estimate_pi(200_000) - 3.14159) < 0.02 :: The estimate is close
+  0 <= estimate_pi(1) <= 4 :: Works for a single point
+py: A project has three steps in a row, each with a shortest, a most likely and a longest time. Write `chance_in_time(steps, limit, rounds=20000)`: draw each with `rng.triangular(low, likely, high, rounds)`, add them up, and return the share of rounds that need at most `limit`. Use the seed 0.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def chance_in_time(steps, limit, rounds=20000):
+      rng = np.random.default_rng(0)
+      total = sum(rng.triangular(low, likely, high, rounds) for low, likely, high in steps)
+      return float((total <= limit).mean())
+  ---
+  chance_in_time([(1, 2, 6), (1, 2, 6), (1, 2, 6)], 18) == 1 :: The longest possible time is always enough
+  0.01 < chance_in_time([(1, 2, 6), (1, 2, 6), (1, 2, 6)], 6) < 0.12 :: The sum of the most likely times is rarely enough
+  abs(chance_in_time([(1, 2, 6), (1, 2, 6), (1, 2, 6)], 9) - 0.5) < 0.05 :: Nine days: about one half
+> Each step will “most likely” take 2 days, but three steps are finished in 6 days in only about one case in twenty. This is why projects run late.
+match: Which distribution fits?
+  rolling dice = integers, all equally likely
+  errors of a measurement = normal
+  time until the next customer = exponential
+  number of calls in an hour = Poisson
+eval:
+  round(1 / 10000 ** 0.5, 2) | 0.0 | 0.1 | 100.0
+  np.random.default_rng(1).random() == np.random.default_rng(1).random() | False | 0.5 | None
+order: Build a simulation.
+  Describe one round in words
+  Write the code for one round
+  Test it with a case you can work out by hand
+  Repeat it many times
+  Give the result with its uncertainty
+sort: With or without a fixed seed?
+  Fixed seed: A test in your project ; A figure in a report others will repeat
+  Without: A lottery ; A game for the evening
+? You want one more correct digit. How many more rounds do you need? | About 100 times as many | About 10 times as many | About twice as many | Exactly ten more | The error shrinks with the square root.
+? Why not use `random` for a lottery with real money? | It can be predicted, so use `secrets` or a real drawing | It gives some of the numbers far more often than others | It can draw only whole numbers between 0 and 100 | It needs too much time for so many of the tickets | Simulations need speed, lotteries need secrecy.
+
+= Simulate change | Step through time.
+Many laws say how something **changes**: `change = something of the present state`. The computer takes small steps: new state = old state + change · time step. This is **Euler’s method**.
+play: A ball with and without air. Change the angle: is 45 degrees still the best with air?
+  import numpy as np, matplotlib.pyplot as plt
+  def fly(angle, drag, v=40, dt=0.01):
+      x, y = 0.0, 0.0
+      vx, vy = v * np.cos(np.radians(angle)), v * np.sin(np.radians(angle))
+      path = [(x, y)]
+      while y >= 0:
+          speed = np.hypot(vx, vy)
+          vx -= drag * speed * vx * dt
+          vy -= (9.81 + drag * speed * vy) * dt
+          x += vx * dt;  y += vy * dt
+          path.append((x, y))
+      return np.array(path)
+  plt.figure(figsize=(6, 3))
+  for drag in (0, 0.01):
+      p = fly(45, drag);  print("drag", drag, " distance", p[-1, 0].round(1))
+      plt.plot(p[:, 0], p[:, 1], label=f"drag {drag}")
+  plt.legend();  plt.show()
+py: Write `euler(change, state, dt, steps)`. `change(state)` returns the change per unit of time. Return the list of all states, including the first.
+  # Your code
+  ---
+  def euler(change, state, dt, steps):
+      states = [state]
+      for _ in range(steps):
+          state = state + change(state) * dt
+          states.append(state)
+      return states
+  ---
+  euler(lambda s: 2, 0, 0.5, 4) == [0, 1, 2, 3, 4] :: Constant change gives a line
+  len(euler(lambda s: -s, 1.0, 0.1, 10)) == 11 :: The first state is included
+  abs(euler(lambda s: -s, 1.0, 0.001, 1000)[-1] - 0.36788) < 0.001 :: Decay comes close to 1/e
+Better: look at the change at the start, twice in the middle and at the end, and average. This is **Runge-Kutta** (RK4), the workhorse of engineering.
+py: Write `rk4(change, state, dt)` for one step: `a = change(s)`, `b = change(s + a*dt/2)`, `c = change(s + b*dt/2)`, `d = change(s + c*dt)`, result `s + (a + 2b + 2c + d) * dt / 6`.
+  # Your code
+  ---
+  def rk4(change, state, dt):
+      a = change(state)
+      b = change(state + a * dt / 2)
+      c = change(state + b * dt / 2)
+      d = change(state + c * dt)
+      return state + (a + 2 * b + 2 * c + d) * dt / 6
+  ---
+  abs(rk4(lambda s: s, 1.0, 1.0) - 2.7083333) < 1e-6 :: One large step comes close to e
+  rk4(lambda s: 3, 0, 2) == 6 :: Constant change is exact
+match: Which law of change belongs to it?
+  change = k · amount = growth of bacteria
+  change = -k · amount = radioactive decay
+  change = -k · (temperature - room) = cooling coffee
+  change of speed = force / mass = motion
+eval:
+  1 + 1 * 0.5 + (1 + 1 * 0.5) * 0.5 | 2.0 | 2.5 | 1.5
+  round((1 + 0.01) ** 100, 2) | 2.0 | 2.72 | 101.0
+sort: What do you do with the time step?
+  Make it smaller: The result changes when you halve it ; The energy of a swinging pendulum grows by itself
+  Leave it: Halving it changes only the sixth digit
+order: Simulate a falling parachutist.
+  Name the state: height and speed
+  Write the forces, and from them the change
+  Choose a time step
+  Step until the ground is reached
+  Halve the step and compare
+? What are the two states of a swinging pendulum? | Angle and angular speed | Length and mass | Time and gravity | Color and material | Position alone does not say where it will go next.
+? The simulated orbit of a planet slowly spirals outward. What is the reason? | Euler’s method adds a little energy in every step | Real planets do this too, but much more slowly | The planet was given a mass that is far too small | Python loses the first digits of very large numbers | Use RK4 or a method that keeps the energy.
+
+= Simulate queues and people | Model systems with many parts.
+How many counters does a shop need? Averages do not answer this, since customers arrive in clusters.
+play: Customers arrive every 5 minutes on average, and serving takes 4. How long is the wait? Try a service time of 4.5 and 4.9.
+  import numpy as np
+  rng = np.random.default_rng(3)
+  n, service = 20_000, 4.0
+  arrive = np.cumsum(rng.exponential(5, n))
+  serve = rng.exponential(service, n)
+  free, waits = 0.0, []
+  for a, s in zip(arrive, serve):
+      start = max(a, free)
+      waits.append(start - a)
+      free = start + s
+  print("average wait", round(np.mean(waits), 1), " worst of 100", round(np.percentile(waits, 99), 1))
+> At 80% load, customers wait 16 minutes on average. At 98%, the wait explodes to hours. A system without reserves is not efficient, it is fragile.
+py: Write `waits(arrivals, services, counters)`. Customers come in order of arrival, and each takes the counter that is free first. Return the list of waiting times. `heapq` or `min` helps to find the counter.
+  # Your code
+  ---
+  def waits(arrivals, services, counters):
+      free, result = [0] * counters, []
+      for a, s in zip(arrivals, services):
+          i = free.index(min(free))
+          start = max(a, free[i])
+          free[i] = start + s
+          result.append(start - a)
+      return result
+  ---
+  waits([0, 1, 2], [5, 5, 5], 1) == [0, 4, 8] :: One counter: everyone waits longer
+  waits([0, 1, 2], [5, 5, 5], 2) == [0, 0, 3] :: Two counters help
+  waits([0, 100], [5, 5], 1) == [0, 0] :: No wait if there is enough time
+match: What do you call it in a simulation?
+  each person is an object with rules = agent-based model
+  time jumps from one event to the next = event simulation
+  everything moves in equal small steps = time-step simulation
+  the start-up phase that is thrown away = warm-up
+eval:
+  4 / 5 | 1.25 | 20 | 0.2
+  max(7, 3) - 7 | 4 | -4 | 3
+  heapq.nsmallest(2, [5, 1, 4]) | [5, 4] | 1 | [1, 5]
+sort: Which question needs a simulation?
+  Simulation: How long is the queue on the worst day? ; What happens if one of three machines fails?
+  Simple calculation: How many customers can one person serve in a day at most?
+order: Use a simulation for a decision.
+  Observe the real system and measure
+  Build the model
+  Check that it reproduces today
+  Change one thing at a time
+  Compare the gain with the cost
+? Two counters with their own queues, or one queue for both. Which is better for customers? | One queue, since no counter stands idle while someone waits | Two queues, since each of them is only half as long as one | Two queues, because people like to choose for themselves | Neither, since the number of the counters is the same | You see the single queue at banks and airports.
+? The simulation says 5 minutes, but in reality it is 12. What do you do? | Look for what the model leaves out, before you use it | Trust the model, since it was calculated exactly | Multiply all the results by 2.4 and go on with them | Ask the customers to arrive at more regular times | A model that misses today will miss tomorrow.
+
+= Can you trust the result? | Check calculations by program.
+eval:
+  0.1 + 0.2 == 0.3 | True | 0.3 | None
+  math.isclose(0.1 + 0.2, 0.3) | False | 0.30000000000000004 | None
+  (1e16 + 1) - 1e16 | 1.0 | 1 | 1e16
+  math.fsum([0.1] * 10) | 0.9999999999999999 | 10.1 | 0.1
+A decimal number has about 16 digits. Adding a small number to a huge one can lose the small one completely.
+match: How do you check it?
+  against a case with a known solution = is the method right?
+  with half the step = is it exact enough?
+  energy or mass before and after = is something lost or created?
+  against a measurement = is the model right?
+py: Write `converged(calculate, n, tolerance)`. `calculate(n)` returns a result with `n` steps. Double `n` until two results in a row differ by less than `tolerance`, and return the last `n` and its result as a tuple. After 20 doublings raise a `RuntimeError`.
+  # Your code
+  ---
+  def converged(calculate, n, tolerance):
+      old = calculate(n)
+      for _ in range(20):
+          n *= 2
+          new = calculate(n)
+          if abs(new - old) < tolerance:
+              return n, new
+          old = new
+      raise RuntimeError("does not converge")
+  ---
+  converged(lambda n: 1 + 1 / n, 1, 0.2) == (8, 1.125) :: 2, 1.5, 1.25, 1.125: the last change is the first below 0.2
+  stops() :: Gives up on a result that never settles
+  ---
+  def stops():
+      try: converged(lambda n: n, 1, 0.1)
+      except RuntimeError: return True
+      return False
+order: Prove your result to a skeptical colleague.
+  Show the formula and its source
+  Show a simple case with a known answer
+  Show that smaller steps change nothing
+  Show a comparison with measurements
+  Hand over the code and the data
+sort: What kind of error is it?
+  In the model: Air drag was left out ; The material was assumed to be rigid
+  In the calculation: The time step is too large ; Two nearly equal numbers are subtracted
+  In the program: A minus sign is missing
+play: Two formulas for the same thing: `1 - cos(x)` and `2 * sin(x/2)²`. Which one fails for small x?
+  import math
+  for k in range(1, 10):
+      x = 10 ** -k
+      print(f"{x:.0e}  {1 - math.cos(x):.6e}  {2 * math.sin(x / 2) ** 2:.6e}")
+? A result is given as 12.3456789 kN, and the load is known to 5%. How do you write it? | About 12 kN | 12.3456789 kN | 12.35 kN exactly | 12.345679 kN ± 0 | Digits you do not know are misleading.
+? The colorful picture of a simulation looks convincing. What does it prove? | Nothing yet, since wrong results look just as good | That the program contains no serious mistakes | That the physics behind it has been understood | That the steps were chosen small enough for it | Ask for the comparison with a known case.
+
+= Project: an epidemic | Build, check and question a model.
+The **SIR model** divides people into three groups: healthy (S), infected (I) and recovered (R). Each day, `beta · S · I / N` people are infected, and `gamma · I` recover.
+play: Change `beta`. What happens if each person meets only half as many others?
+  import numpy as np, matplotlib.pyplot as plt
+  N, beta, gamma, dt = 100_000, 0.4, 0.1, 0.1
+  S, I, R = N - 10.0, 10.0, 0.0
+  days, curve = np.arange(0, 160, dt), []
+  for _ in days:
+      new, well = beta * S * I / N * dt, gamma * I * dt
+      S, I, R = S - new, I + new - well, R + well
+      curve.append((S, I, R))
+  curve = np.array(curve)
+  print("peak:", int(curve[:, 1].max()), "infected on day", round(days[curve[:, 1].argmax()]))
+  print("never infected:", int(S))
+  plt.figure(figsize=(6, 3));  plt.plot(days, curve, label=["healthy", "infected", "recovered"]);  plt.legend();  plt.show()
+py: Write `sir(n, infected, beta, gamma, days, steps=10)` that simulates with `steps` steps a day and returns a dictionary with `peak` (largest number of infected), `peak_day` (number of the day, counted in full days) and `spared` (never infected), all rounded to whole numbers.
+  # Your code
+  ---
+  def sir(n, infected, beta, gamma, days, steps=10):
+      s, i, dt, peak, peak_day = n - infected, float(infected), 1 / steps, infected, 0
+      for k in range(1, days * steps + 1):
+          new, well = beta * s * i / n * dt, gamma * i * dt
+          s, i = s - new, i + new - well
+          if i > peak:
+              peak, peak_day = i, k * dt
+      return {"peak": round(peak), "peak_day": round(peak_day), "spared": round(s)}
+  ---
+  0.38 < sir(100_000, 10, 0.4, 0.1, 200)["peak"] / 100_000 < 0.42 :: With beta 0.4, about 40% are ill at the peak
+  sir(1000, 10, 0.05, 0.1, 100)["peak"] == 10 :: If more recover than are infected, it dies out
+  sir(100_000, 10, 0.2, 0.1, 400)["peak"] < sir(100_000, 10, 0.4, 0.1, 400)["peak"] / 2 :: Half the contacts give a much lower peak
+  sir(100_000, 10, 0.2, 0.1, 400)["peak_day"] > sir(100_000, 10, 0.4, 0.1, 400)["peak_day"] :: And the peak comes later
+match: What does it stand for?
+  beta = infections caused by one person per day
+  gamma = share of the infected who recover per day
+  beta / gamma = people infected by one person at the start
+  S + I + R = everyone, so it must stay constant
+eval:
+  0.4 / 0.1 | 0.04 | 0.5 | 2.5
+  round(1 / 0.1) | 1 | 0 | 90
+  round(1 - 1 / 4, 2) | 0.25 | 4.0 | 0.5
+> With 4 infections per person, the spread stops once 75% are immune.
+sort: What does the simple model leave out?
+  Left out: Children meet more people than others ; People change their behavior ; Travel between cities
+  Contained: The more healthy people there are, the faster it spreads
+order: Report the result to decision makers.
+  What the model assumes
+  A range for each input, not one number
+  Results for several scenarios
+  What would change the conclusion
+  Which data is needed most
+? The forecast was a peak of 40%, people stayed at home, and it became 5%. Was the model wrong? | No, it said what would happen without a change | Yes, since its number did not come true | Yes, because models of people never work | No, as 5% and 40% are nearly the same | A warning that is heard makes itself untrue.
+? Which check would you do first after writing the program? | S + I + R stays equal to N | The colors of the curves are easy to tell apart | The program runs in less than one second | The peak falls on a weekend | A sum that must be constant finds many mistakes.
+
+= Engineering: loads and strength | Turn a design question into a program.
+A shelf of width `L` carries a load in the middle. The deflection is `f = F · L³ / (48 · E · I)`, with `I = b · h³ / 12` for a rectangular board.
+py: Write `deflection_mm(load_kg, length_m, width_m, height_m, e_pa)` that returns the deflection in millimeters. The force is `load_kg * 9.81`.
+  # Your code
+  ---
+  def deflection_mm(load_kg, length_m, width_m, height_m, e_pa):
+      inertia = width_m * height_m**3 / 12
+      return load_kg * 9.81 * length_m**3 / (48 * e_pa * inertia) * 1000
+  ---
+  round(deflection_mm(20, 0.8, 0.25, 0.018, 10e9), 2) == 1.72 :: The value for a wooden shelf is right
+  round(deflection_mm(20, 1.6, 0.25, 0.018, 10e9) / deflection_mm(20, 0.8, 0.25, 0.018, 10e9), 6) == 8 :: Twice as long bends eight times as much
+  round(deflection_mm(20, 0.8, 0.25, 0.036, 10e9) / deflection_mm(20, 0.8, 0.25, 0.018, 10e9), 6) == 0.125 :: Twice as thick bends an eighth
+py: Write `thinnest(load_kg, length_m, width_m, e_pa, allowed_mm, sizes_mm)` that returns the thinnest board from the list `sizes_mm` whose deflection is at most `allowed_mm`, or `None`. Include your function from above.
+  # Your code
+  ---
+  def deflection_mm(load_kg, length_m, width_m, height_m, e_pa):
+      return load_kg * 9.81 * length_m**3 / (48 * e_pa * width_m * height_m**3 / 12) * 1000
+
+  def thinnest(load_kg, length_m, width_m, e_pa, allowed_mm, sizes_mm):
+      for size in sorted(sizes_mm):
+          if deflection_mm(load_kg, length_m, width_m, size / 1000, e_pa) <= allowed_mm:
+              return size
+      return None
+  ---
+  thinnest(20, 0.8, 0.25, 10e9, 2, [27, 12, 18, 22]) == 18 :: Finds the thinnest that is stiff enough
+  thinnest(500, 3, 0.25, 10e9, 1, [12, 18]) is None :: Says so if none is enough
+match: Which change helps against bending?
+  half the length = one eighth of the deflection
+  double the height = also one eighth
+  double the width = only one half
+  steel instead of wood = about one twentieth
+eval:
+  0.8 ** 3 / 0.4 ** 3 | 2.0 | 4.0 | 0.125
+  round(2 ** 3 / 12, 2) | 0.5 | 0.33 | 8.0
+sort: Which statement needs an engineer’s responsibility?
+  An engineer must sign: The balcony carries ten people ; The crane may lift two tons
+  You can work it out at home: The bookshelf will not sag
+order: Size a part.
+  Collect the loads, including rare ones
+  Work out stress and deflection
+  Compare with what the material can bear
+  Apply a safety factor
+  Test a real one
+> The formulas here are for learning. Where people can be hurt, building codes and a qualified engineer decide.
+? Why a safety factor of 2, if the calculation is exact? | Loads, material and workmanship are never known exactly | Because Python rounds all the results to half of their value | So that the part can be sold for twice the price later on | Since each formula in engineering is wrong by a factor of two | The calculation is exact, its inputs are not.
+? The program is used by someone else with inches. How do you prevent a disaster? | Names with units, checks of the range, and a clear error | A note on the last page of the manual for the program | A program that adjusts its result until it looks right | A password, so that only one person can ever start it | A shelf 18 m thick should make the program ask.
+
+= Finance: interest and loans | Calculate with money over time.
+Interest earns interest: after `n` years, `K · (1 + r)ⁿ`. A loan is paid back in equal rates `K · i / (1 - (1 + i)⁻ⁿ)`, with `i` for each month.
+py: Write `monthly_rate(loan, yearly, years)` with the yearly interest as a share (0.06), using `i = yearly / 12`. Round to cents. If the interest is 0, divide the loan evenly.
+  # Your code
+  ---
+  def monthly_rate(loan, yearly, years):
+      i, n = yearly / 12, years * 12
+      return round(loan / n if i == 0 else loan * i / (1 - (1 + i) ** -n), 2)
+  ---
+  monthly_rate(200_000, 0.06, 30) == 1199.1 :: The known example is right
+  monthly_rate(1200, 0, 1) == 100 :: Works without interest
+py: Write `plan(loan, yearly, rate)` that returns a list of tuples (interest, repaid, rest) for each month, each rounded to 2 decimals, until the rest is 0. The last payment is only as large as needed. If the rate does not even cover the interest of the first month, raise a `ValueError`.
+  # Your code
+  ---
+  def plan(loan, yearly, rate):
+      if rate <= loan * yearly / 12:
+          raise ValueError("the rate does not cover the interest")
+      rest, rows = loan, []
+      while rest > 0:
+          interest = round(rest * yearly / 12, 2)
+          repaid = round(min(rate - interest, rest), 2)
+          rest = round(rest - repaid, 2)
+          rows.append((interest, repaid, rest))
+      return rows
+  ---
+  plan(1000, 0.12, 510)[0] == (10.0, 500.0, 500.0) :: The first month is right
+  plan(1000, 0.12, 510)[-1][2] == 0 :: The loan is paid off at the end
+  round(sum(r for _, r, _ in plan(5000, 0.08, 300)), 2) == 5000 :: All that is repaid adds up to the loan
+  refuses() :: Notices a debt that never ends
+  ---
+  def refuses():
+      try: plan(1000, 0.12, 10)
+      except ValueError: return True
+      return False
+play: 200 a month for 30 years, at 0%, 3% and 6% a year. How much is there at the end?
+  for yearly in (0, 0.03, 0.06):
+      i, total = yearly / 12, 0
+      for month in range(360):
+          total = (total + 200) * (1 + i)
+      print(f"{yearly:.0%}: {total:12,.0f}")
+eval:
+  round(1000 * 1.05 ** 2, 2) | 1100.0 | 1050.0 | 2205.0
+  round(72 / 6) | 432 | 66 | 6
+  round((1 + 0.18 / 12) ** 12 - 1, 4) | 0.18 | 0.015 | 0.216
+> Rule of thumb: 72 divided by the interest in percent gives the years until money doubles.
+match: What is meant?
+  present value = what a later payment is worth today
+  nominal rate = the yearly rate, simply divided by 12
+  effective rate = the rate with interest on interest
+  inflation = the same money buys less each year
+sort: Use Decimal or float?
+  Decimal: The amount on an invoice ; Booking to an account
+  float: A forecast over 30 years ; A simulation of prices
+order: Compare two loans.
+  Ask for the same amount and the same time
+  Include all fees
+  Work out all payments
+  Compare the totals and the effective rates
+  Ask what happens if you pay earlier
+? An extra 100 a month in the first year of a loan, or in the last? | In the first, since it saves interest for all later months | In the last, since the rest is then already much smaller | It makes no difference, as 100 is always equal to 100 | In neither, since interest is fixed by the contract anyway | The earlier money is repaid, the less interest there is.
+? 5% interest, 3% inflation. By how much does your buying power grow? | By about 2% a year | By about 8% a year | By exactly 15% a year | It gets smaller by 2% | More exactly 1.05 / 1.03 - 1 = 1.94%.
+
+= Finance: chance and risk | Measure ups and downs.
+> This lesson explains how to calculate. It is not advice about what to buy.
+play: The same average growth, but different risk: 200 possible futures for 10 years.
+  import numpy as np, matplotlib.pyplot as plt
+  rng = np.random.default_rng(7)
+  plt.figure(figsize=(6, 3))
+  for spread, color in ((0.30, "#c3cbe6"), (0.10, "#24479b")):
+      months = rng.normal(0.06 / 12, spread / 12**0.5, (200, 120))
+      value = 100 * np.cumprod(1 + months, axis=1)
+      plt.plot(value.T, color=color, lw=0.4)
+      print(f"spread {spread:.0%}: middle {np.median(value[:, -1]):.0f}, worst tenth below {np.percentile(value[:, -1], 10):.0f}")
+  plt.ylim(0, 500);  plt.show()
+py: Write `returns(prices)` that returns the changes from day to day as shares (an array), and `yearly_spread(prices)`: the standard deviation of these (`ddof=1`) times the root of 252, rounded to 4 decimals.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def returns(prices):
+      p = np.asarray(prices, float)
+      return p[1:] / p[:-1] - 1
+
+  def yearly_spread(prices):
+      return round(float(returns(prices).std(ddof=1) * 252 ** 0.5), 4)
+  ---
+  returns([100, 110, 99]).round(6).tolist() == [0.1, -0.1] :: Up 10%, down 10%
+  yearly_spread([100, 100, 100]) == 0 :: No change, no spread
+  yearly_spread([100, 110, 99]) == 2.245 :: The spread is right
+py: Write `largest_fall(prices)`: the largest loss from a high point so far to a later low point, as a share, rounded to 4 decimals. Use `np.maximum.accumulate`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def largest_fall(prices):
+      p = np.asarray(prices, float)
+      return round(float((1 - p / np.maximum.accumulate(p)).max()), 4)
+  ---
+  largest_fall([100, 120, 60, 90, 130]) == 0.5 :: From 120 down to 60
+  largest_fall([1, 2, 3]) == 0 :: No fall at all
+eval:
+  round(1.5 * 0.5, 2) | 1.0 | 2.0 | 0.0
+  round(1 / (1 - 0.5) - 1, 2) | 0.5 | 0.25 | 2.0
+  np.maximum.accumulate([1, 3, 2, 5]).tolist() | [1, 3, 5, 10] | [5, 5, 5, 5] | [1, 2, 3, 5]
+> Up 50% and down 50% makes 75, not 100. After a loss of 50%, you need a gain of 100%.
+match: What does the number describe?
+  standard deviation of the changes = how strongly it moves up and down
+  largest fall = the worst loss from a high point
+  correlation of two values = whether they fall together
+  average growth = says nothing about the way there
+sort: Trap or sound test of a strategy?
+  Trap: Tested only with companies that still exist today ; 200 variants tried, the best one shown ; Fees left out
+  Sound: Rules fixed first, then tested with later data
+order: Test an idea with old prices.
+  Write the rule down completely
+  Take data that was known at that time
+  Subtract fees and taxes
+  Test it on a period you have not looked at
+  Compare with simply holding
+? A strategy earned 40% a year in the test. What is most likely? | It was fitted to the past, or a cost is missing | It will earn 40% in the coming years as well | The market has not noticed this rule so far | The computer was faster than all the other traders | Search long enough, and chance looks like skill.
+? What does the simulation with normal random numbers underestimate? | Very large falls, which happen more often in reality | The average growth, which is always higher in reality | The number of days in a year on which there is trading | The price at which the simulation has to begin | Real markets have “fat tails”.
+
+= Biology, sound and signals | Apply arrays in other fields.
+play: A sound of two tones, with noise. The **Fourier transform** shows which frequencies it holds. Add a third tone.
+  import numpy as np, matplotlib.pyplot as plt
+  rate = 2000
+  t = np.arange(0, 1, 1 / rate)
+  signal = np.sin(2 * np.pi * 220 * t) + 0.5 * np.sin(2 * np.pi * 440 * t) + np.random.default_rng(0).normal(0, 1, rate)
+  strength = np.abs(np.fft.rfft(signal)) / rate * 2
+  freq = np.fft.rfftfreq(rate, 1 / rate)
+  fig, (a, b) = plt.subplots(2, 1, figsize=(6, 4))
+  a.plot(t[:100], signal[:100]);  a.set_title("Only noise to be seen?")
+  b.plot(freq, strength);  b.set_title("Two clear tones");  b.set_xlabel("Hz")
+  fig.tight_layout();  plt.show()
+py: Write `loudest(signal, rate)` that returns the frequency with the largest strength, in Hz, leaving out frequency 0. Use `np.fft.rfft` and `np.fft.rfftfreq(len(signal), 1 / rate)`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def loudest(signal, rate):
+      strength = np.abs(np.fft.rfft(signal))
+      strength[0] = 0
+      return float(np.fft.rfftfreq(len(signal), 1 / rate)[strength.argmax()])
+  ---
+  loudest(np.sin(2 * np.pi * 50 * np.arange(0, 1, 0.001)), 1000) == 50 :: Finds 50 Hz
+  loudest(5 + np.sin(2 * np.pi * 120 * np.arange(0, 1, 0.001)), 1000) == 120 :: A constant part does not disturb
+DNA is a text of the letters A, C, G and T. A opposite T, and C opposite G.
+py: Write `gc(dna)`, the share of G and C in percent, rounded to 1 decimal, and `reverse_complement(dna)`: each letter replaced by its partner, read backward. Use `str.maketrans`.
+  # Your code
+  ---
+  def gc(dna):
+      return round((dna.count("G") + dna.count("C")) / len(dna) * 100, 1)
+
+  def reverse_complement(dna):
+      return dna.translate(str.maketrans("ACGT", "TGCA"))[::-1]
+  ---
+  gc("ATGC") == 50.0 and gc("GGA") == 66.7 :: The share is right
+  reverse_complement("ATGCC") == "GGCAT" :: The other strand is right
+  reverse_complement(reverse_complement("ATTGCA")) == "ATTGCA" :: Twice gives the original
+match: Which field uses which tool?
+  frequencies in vibrations of a motor = Fourier transform
+  similarity of two genes = comparison of texts
+  edges in an X-ray picture = differences between neighboring pixels
+  the path of an animal with a GPS collar = slopes over time
+eval:
+  "ATG".translate(str.maketrans("ACGT", "TGCA")) | 'GTA' | 'ATG' | 'CAT'
+  1000 / 2 | 2000.0 | 1000 | 50.0
+  "ATGATGC".count("ATG") | 3 | 1 | 7
+> With 1,000 samples per second you can see frequencies up to 500 Hz. Higher ones show up as wrong, lower ones.
+sort: Which library is known for which field?
+  Biopython: Reading gene files
+  Astropy: Positions of stars
+  scikit-image: Counting cells in a picture
+order: Find a faulty bearing by its vibration.
+  Record a healthy machine
+  Record the suspicious one
+  Work out the frequencies of both
+  Compare the peaks
+  Look up which part turns at this frequency
+? Why do wheels in films sometimes seem to turn backward? | Too few pictures per second for the speed of the wheel | The film is shown in the wrong order in such scenes | The camera has moved faster than the car in the scene | Wheels slow down when a strong light shines on them | The same effect as in sound, called aliasing.
+? A word such as ATG appears often in a genome. When is this remarkable? | If it is much more frequent than chance would give | If it appears at least ten times in the whole text | If the word has an odd number of letters in it | Whenever it is found at the very beginning | Compare with a random text of the same letters.
+
+= Project: your own field | Plan and carry out a small study.
+As an example: how large must the battery of a small solar system be?
+play: One year, hour by hour. Try batteries of 0, 5 and 20 kWh.
+  import numpy as np
+  rng = np.random.default_rng(1)
+  hours = np.arange(8760)
+  season = 0.6 - 0.4 * np.cos(2 * np.pi * hours / 8760)
+  sun = np.clip(np.sin((hours % 24 - 6) / 12 * np.pi), 0, None) * season * np.repeat(rng.uniform(0.3, 1, 365), 24)
+  solar = 5 * sun                       # kW from a 5 kW system
+  use = 0.3 + 0.5 * ((hours % 24 >= 17) & (hours % 24 <= 22))
+  for size in (0, 2, 5, 10, 20):
+      charge = bought = 0.0
+      for s, u in zip(solar, use):
+          charge = min(charge + s - u, size)
+          if charge < 0:
+              bought -= charge
+              charge = 0.0
+      print(f"{size:3} kWh battery: {1 - bought / use.sum():.0%} own supply")
+> The first kilowatt hours help a lot, the last hardly at all. Such curves of falling gain are found in nearly every design.
+py: Write `supply(solar, use, size)`. The battery is empty at the start. Each hour, `solar - use` is added; it holds at most `size`, and what is missing is bought. Return the share of the use that did not have to be bought, rounded to 3 decimals.
+  # Your code
+  ---
+  def supply(solar, use, size):
+      charge = bought = 0
+      for s, u in zip(solar, use):
+          charge = min(charge + s - u, size)
+          if charge < 0:
+              bought, charge = bought - charge, 0
+      return round(1 - bought / sum(use), 3)
+  ---
+  supply([4, 0, 0], [1, 1, 1], 0) == 0.333 :: Without a battery, only the sunny hour is covered
+  supply([4, 0, 0], [1, 1, 1], 1) == 0.667 :: 1 kWh covers one more hour
+  supply([4, 0, 0], [1, 1, 1], 10) == 1.0 :: A large one covers everything
+prompt: Plan a small study in your own field, in four or five sentences: the question, the data or model, how you check it, and what decision depends on it.
+  + Asks a question :: \?|how (much|many|large|long|often)|whether|which
+  + Names data or a model :: data|model|measure|simulat|formula|record
+  + Says how to check it :: check|compare|test|known|verify
+  + Names a decision :: decide|decision|buy|choose|build|change|plan
+  = How large a battery is worth buying for our house? I simulate one year by the hour, with our meter data and the measured output of the panels. I check the model by comparing the electricity it says we bought with last year’s bill. If more than 5 kWh adds less than 3% of own supply, we will choose the small battery.
+match: Which part of a study is it?
+  “Own supply rises from 38% to 71%” = result
+  “Losses in the battery were ignored” = limit
+  “5 kWh are enough for us” = conclusion
+  “Compared with last year’s bill” = check
+sort: Before or after the calculation?
+  Before: Decide what result would change the decision ; Agree on the units
+  After: Vary the uncertain inputs ; Write down the limits
+order: Vary the inputs.
+  List the uncertain inputs
+  Give each a low and a high value
+  Change one at a time
+  See which changes the result most
+  Spend your effort on measuring that one
+eval:
+  min(3 + 4 - 1, 5) | 6 | 3 | 1
+  round(1 - 2 / 3, 3) | 0.667 | 0.5 | 1.5
+? Which result is most useful for the decision? | How much each extra kilowatt hour of battery brings | The exact share of own supply with six decimals | The largest battery that can still be bought | The hour with the most sun in the whole year | The step from one size to the next is what you pay for.
+? What have you learned in this category? | To turn a question from a field into numbers you can defend | To replace engineers and bankers by a program of 20 lines | To know all the functions of NumPy and SciPy by heart | To solve every equation by hand and without a computer | Next: the depths of Python itself.
