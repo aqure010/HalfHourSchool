@@ -47,16 +47,16 @@ In this course, nothing after category 3 opens until the reading fluency gate is
 
 Learners write and run real Python on the page. The build runs every code example, works out every answer, and checks that each exercise can be solved and that its starting code does not already pass.
 
-### HTML (in progress)
+### HTML
 
 | Part | Status |
 |---|---|
 | Stage 1, HTML (categories 1–2): 40 lessons, 215 activities on text, links, structure, pictures, tables and forms | Ready |
 | Stage 2, CSS (categories 3–4): 40 lessons, 233 activities on color, type, space, flexbox, grid and pages that adapt. Exercises are checked at several screen widths. Needs Stage 1 | Ready |
-| Stage 3, JavaScript for pages (categories 5–6) | Planned |
-| Stage 4, Complete websites (categories 7–8) | Planned |
+| Stage 3, JavaScript for pages (categories 5–6): 40 lessons, 261 activities on the language and on pages that react. Needs Stages 1 and 2 | Ready |
+| Stage 4, Complete websites (categories 7–8): 40 lessons, 261 activities on data, storage, access for everyone, speed, safety, components, publishing and a site of your own. Needs Stages 1 to 3 | Ready |
 
-Learners write real pages and see them in a sandboxed frame (`public/frame.html`), which has no access to the site, its storage or the network. The build checks every exercise in Chrome.
+Learners write real pages and see them in a sandboxed frame (`public/frame.html`), which has no access to the site, its storage or the network. A small stand-in for `fetch` answers under `/api/...`. Programs without a page run in a worker inside that frame, so an endless loop can be stopped. The build checks every exercise in Chrome.
 
 ### Next, in this order
 

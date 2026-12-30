@@ -933,7 +933,11 @@ prompt: Write the change log entry for version 1.1.0 of wordtools: a new command
   + Has a part for new things :: (new|added)[\s\S]*top
   + Has a part for corrections :: (fix|correct)[\s\S]*apostroph
   + Is written for users, without file names :: ^(?![\s\S]*\.py)[\s\S]+$
-  = ## 1.1.0 – 2027-05-02\n### Added\n- New command `top` shows the most frequent words.\n### Fixed\n- Words with apostrophes, such as “don’t”, are now counted as one word.
+  = ## 1.1.0 – 2027-05-02
+  = ### Added
+  = - New command `top` shows the most frequent words.
+  = ### Fixed
+  = - Words with apostrophes, such as “don’t”, are now counted as one word.
 match: Who needs what?
   a new user = the README with an example
   someone who updates = the change log
@@ -1104,7 +1108,13 @@ prompt: Write the beginning of your README: name, one sentence on what it does, 
   + Shows how to install it :: pip install|uv |pipx|download|install
   + Shows an example :: example|usage|\$ |>>>|```|run
   + Does not promise too much :: ^(?![\s\S]*(best ever|revolutionary|perfect))[\s\S]+$
-  = # clubtimes\nReads the results file of a running club and writes a monthly report with best times.\n\nInstall: `python -m pip install clubtimes`\n\nExample:\n`clubtimes report results.csv --month 2027-03`
+  = # clubtimes
+  = Reads the results file of a running club and writes a monthly report with best times.
+  = 
+  = Install: `python -m pip install clubtimes`
+  = 
+  = Example:
+  = `clubtimes report results.csv --month 2027-03`
 match: What do you learn from watching a user for ten minutes?
   they do not find the first command = the README begins with the wrong thing
   they type a date in another form = accept both, or show an example

@@ -1,0 +1,1258 @@
+= Modules | Divide a program into files.
+```
+// money.js
+export const format = cents => `$${(cents / 100).toFixed(2)}`;
+
+// app.js
+import { format } from "./money.js";
+document.querySelector("#total").textContent = format(450);
+```
+In the page: `<script type="module" src="app.js"></script>`. Each module has its **own** names, and shares only what it exports.
+match: What does it do?
+  export = makes something usable for other files
+  import { a } from "./x.js" = takes one name out of the module
+  import * as money from "./money.js" = takes all, as money.format and so on
+  export default = the one main thing of a module
+  await import("./map.js") = loads a module only when it is needed
+sort: What belongs together in one module?
+  Together: Format an amount ; Add up amounts of money
+  Elsewhere: Draw the menu ; Load the list of tours
+spot: Which imports do not work in a browser?
+  import { format } from "./money.js";
+  * import { format } from "./money"; :: The browser needs the ending .js. Only build tools add it.
+  * import { Format } from "./money.js"; if it exports format :: Capital letters make a difference.
+  * <script src="app.js"> with an import inside :: type="module" is missing.
+js: Practice hiding: write `makeCounter()`, which returns an object with the functions `up()` and `value()`. The number itself can **not** be reached from outside, as in a module that does not export it.
+  // Your code
+  ---
+  function makeCounter() {
+    let n = 0;
+    return {
+      up() { n++; },
+      value() { return n; },
+    };
+  }
+  ---
+  (() => { const c = makeCounter(); c.up(); c.up(); return c.value(); })() === 2 :: Counts up
+  Object.values(makeCounter()).every(v => typeof v === "function") :: Only functions can be reached
+  (() => { const a = makeCounter(), b = makeCounter(); a.up(); return b.value(); })() === 0 :: Two counters are independent
+order: Divide a file of 600 lines.
+  Look for groups of functions that belong together
+  Move one group into a file of its own
+  Export what others need
+  Import it where it is used
+  Test, and go on with the next group
+eval:
+  Object.keys({ format: 1, add: 2 }) | [1, 2] | 2 | {format: 1, add: 2}
+  (({ a }) => a)({ a: 5, b: 6 }) | {a: 5} | [5, 6] | 6
+? Two modules both have a variable `total`. What happens? | Nothing, since each has its own | The second replaces the first | The browser reports an error | The browser reports an error to the visitor of the page | Only what is exported can be seen.
+? When does a script with `type="module"` run? | After the HTML has been read, as with `defer` | Before the first line of the HTML has been read | Only after the visitor has clicked somewhere | At the same time as all of the pictures do | And it runs once, even if imported by many.
+? Why does a page with modules not work by double click on the file? | Browsers load modules only from a server | Modules need a connection to the internet | A module may not be longer than ten lines | The file must have the ending `.mod` | A small local server helps, such as `npx serve`.
+
+= Tools and packages | Use npm without fear.
+```
+npm init -y                # makes package.json
+npm install date-fns       # adds a package
+npm install -D vite        # a tool for development
+npm run dev                # starts a script from package.json
+```
+match: What is it?
+  package.json = the list of what the project needs, and its scripts
+  package-lock.json = the exact versions that were installed
+  node_modules = the folder with all packages
+  .gitignore = the list of files that Git leaves out
+sort: Into the repository?
+  Yes: package.json ; package-lock.json ; Your source files
+  No: node_modules ; A file .env with keys
+match: What does the tool do for you?
+  Vite = a local server, and small files for publishing
+  Prettier = formats your code
+  ESLint = finds suspicious places in JavaScript
+  TypeScript = checks the types of your values
+  Playwright = clicks through your page as a test
+js: Versions: `^2.4.1` allows all versions from 2.4.1 up to, but not including, 3.0.0. Write `fits(wanted, version)` for such a text (with `^`) and a version such as `2.10.0`. Compare as numbers.
+  // Your code
+  ---
+  function fits(wanted, version) {
+    const [a, b, c] = wanted.slice(1).split(".").map(Number), [x, y, z] = version.split(".").map(Number);
+    if (x !== a) return false;
+    return y > b || y === b && z >= c;
+  }
+  ---
+  fits("^2.4.1", "2.10.0") === true :: 2.10 is newer than 2.4
+  fits("^2.4.1", "2.4.1") === true :: The version itself fits
+  fits("^2.4.1", "2.4.0") === false && fits("^2.4.1", "2.3.9") === false :: Older ones do not
+  fits("^2.4.1", "3.0.0") === false :: A new major version does not
+eval:
+  "2.10.0" > "2.4.1" | true | '2.10.0' | undefined
+  "2.10.0".split(".").map(Number) | ['2', '10', '0'] | 2.1 | [2, 1, 0]
+order: Start a project from someone else’s repository.
+  Clone it
+  Read the README
+  Run npm install
+  Run npm run dev
+  Open the address it prints
+spot: What would you question?
+  npm install -D prettier
+  * npm install is-odd :: A package for `n % 2 === 1`. Write it yourself.
+  * A package with a name that looks nearly like a famous one :: Perhaps a trap. Check name, author and age.
+  * npm install everything-kit, 40 MB, for one icon :: Every package must be loaded and cared for.
+? What does a bundler such as Vite do for publishing? | It joins and shrinks the files, and adds fingerprints | It writes the texts of the page in several languages | It buys a domain and pays the bill for it each year | It draws the design of the page out of the HTML files | So visitors load fewer and smaller files.
+? Does a small page with three files need a build tool? | No, the browser understands your files as they are | Yes, since browsers cannot read HTML by themselves | Yes, because CSS works only after it was built once | No, but then it can be opened only on one computer | Begin simply, and add tools when something hurts.
+? Someone gets another version of a package than you. Which file prevents this? | `package-lock.json` | `.gitignore` | `index.html` | `README.md` | With `npm ci`, exactly those versions are installed.
+
+= One place for the state | Build a small store.
+Large pages have many parts that show the same data. A **store** holds the state, and tells everyone who listens when it changes.
+js: Write `createStore(state)`. It returns an object with `get()`, `set(change)` (merges the change into a **new** state) and `subscribe(f)`, which calls `f` with the new state after each change and returns a function to unsubscribe. If `set` changes no value, nobody is called.
+  // Your code
+  ---
+  function createStore(state) {
+    const listeners = new Set();
+    return {
+      get: () => state,
+      set(change) {
+        if (Object.keys(change).every(k => Object.is(state[k], change[k]))) return;
+        state = { ...state, ...change };
+        for (const f of listeners) f(state);
+      },
+      subscribe(f) {
+        listeners.add(f);
+        return () => listeners.delete(f);
+      },
+    };
+  }
+  ---
+  (() => { const s = createStore({ n: 1, q: "" }); s.set({ n: 2 }); return s.get(); })() === { n: 2, q: "" } :: set changes one part
+  (() => { const s = createStore({ n: 1 }), seen = []; s.subscribe(x => seen.push(x.n)); s.set({ n: 2 }); s.set({ n: 3 }); return seen; })() === [2, 3] :: Listeners get the new state
+  (() => { const s = createStore({ n: 1 }), seen = []; const stop = s.subscribe(x => seen.push(x.n)); s.set({ n: 2 }); stop(); s.set({ n: 3 }); return seen; })() === [2] :: After unsubscribing, it is quiet
+  (() => { const s = createStore({ n: 1 }), seen = []; s.subscribe(x => seen.push(x.n)); s.set({ n: 1 }); return seen; })() === [] :: No change, no call
+  (() => { const a = { n: 1 }, s = createStore(a); s.set({ n: 2 }); return a.n; })() === 1 :: The old state is not changed
+match: Who does what?
+  the store = holds the state and tells of changes
+  a listener = draws its part of the page
+  a click = calls set
+  unsubscribe = is called when a part leaves the page
+web: Two parts, one store: the number in the header and the list show the same cart. A click on a product adds its name. `createStore` is given.
+  <header>Cart: <output>0</output></header>
+  <button>Rye</button> <button>Oat</button>
+  <ul></ul>
+  <script>
+    function createStore(state) {
+      const listeners = new Set();
+      return { get: () => state, set(c) { state = { ...state, ...c }; listeners.forEach(f => f(state)); }, subscribe(f) { listeners.add(f); return () => listeners.delete(f); } };
+    }
+    const store = createStore({ cart: [] });
+    // Your code
+  </script>
+  ---
+  <header>Cart: <output>0</output></header>
+  <button>Rye</button> <button>Oat</button>
+  <ul></ul>
+  <script>
+    function createStore(state) {
+      const listeners = new Set();
+      return { get: () => state, set(c) { state = { ...state, ...c }; listeners.forEach(f => f(state)); }, subscribe(f) { listeners.add(f); return () => listeners.delete(f); } };
+    }
+    const store = createStore({ cart: [] });
+    store.subscribe(({ cart }) => { document.querySelector("output").textContent = cart.length; });
+    store.subscribe(({ cart }) => {
+      document.querySelector("ul").replaceChildren(...cart.map(name => {
+        const li = document.createElement("li");
+        li.textContent = name;
+        return li;
+      }));
+    });
+    document.addEventListener("click", e => {
+      if (e.target.matches("button")) store.set({ cart: [...store.get().cart, e.target.textContent] });
+    });
+  </script>
+  ---
+  (await click($$("button")[0]), await click($$("button")[1]), text("output")) === "2" :: The header counts two
+  $$("li").map(text).join() === "Rye,Oat" :: The list shows both
+  (store.set({ cart: ["Corn"] }), text("output") === "1" && $$("li").map(text).join() === "Corn") === true :: Both parts follow the store
+sort: Into the store, or only in one part?
+  Store: Who is signed in ; What is in the cart
+  Only in its part: Whether this one question is folded open
+order: Undo, with a store.
+  Keep the old states in a list
+  Before each change, add the present one
+  On undo, take the last one off
+  Make it the present state
+eval:
+  Object.is(1, 1) | false | 1 | undefined
+  Object.is([], []) | true | [] | undefined
+  ({ ...{ a: 1 }, a: 2 }) === ({ a: 2 }) | true | {a: 2} | undefined
+? Why must `set` make a **new** object? | Listeners can compare old and new, and undo is possible | An object in JavaScript can be changed only one time | The old object would be deleted by the browser at once | New objects are always smaller than the ones before them | If the old one is changed, it is lost.
+? A part is removed from the page but still listens. What follows? | It does useless work, and memory fills up | It is added to the page again by itself | Nothing at all, whatever happens on the page later on | Nothing at all, whatever happens later | Unsubscribe when a part leaves.
+
+= Test pages | Let a robot click.
+A test for a page does what a visitor does: open, type, click, look. With **Playwright** it reads like this:
+```
+test("an order is sent", async ({ page }) => {
+  await page.goto("/shop");
+  await page.getByLabel("Name").fill("Ana");
+  await page.getByRole("button", { name: "Order" }).click();
+  await expect(page.getByRole("status")).toHaveText("Thank you, Ana!");
+});
+```
+match: What does the line do?
+  page.goto = opens the page
+  getByLabel("Name") = finds the field by its label
+  getByRole("button", ...) = finds the button by its name
+  expect(...).toHaveText = checks what the visitor can read
+> If the test cannot find a field by its label, neither can a screen reader. Good tests and good access go together.
+web: Write the page that passes such a test: a field with the label `Name`, a button `Order`, and an element with `role="status"` that shows `Thank you, Ana!` after a click, or `Please enter your name.` if the field is empty.
+  <!-- Your page -->
+  ---
+  <label>Name <input></label>
+  <button>Order</button>
+  <p role="status"></p>
+  <script>
+    document.querySelector("button").addEventListener("click", () => {
+      const name = document.querySelector("input").value.trim();
+      document.querySelector('[role="status"]').textContent = name ? `Thank you, ${name}!` : "Please enter your name.";
+    });
+  </script>
+  ---
+  $$("input").some(i => [...i.labels].some(l => text(l) === "Name")) :: There is a field with the label Name
+  $$("button").some(b => text(b) === "Order") :: There is a button Order
+  (await click($$("button").find(b => text(b) === "Order")), text('[role="status"]')) === "Please enter your name." :: An empty field gives a hint
+  (await type($$("input").find(i => i.labels.length), "Ana"), await click($$("button").find(b => text(b) === "Order")), text('[role="status"]')) === "Thank you, Ana!" :: With a name, it says thank you
+sort: Which kind of test?
+  A small test of a function: The total with a discount ; Is 2100 a leap year?
+  A test of the page: An order from the cart to the thanks ; The menu opens with the keyboard
+order: The pyramid of tests, from many to few.
+  Many small tests of functions
+  Some tests of single components
+  A few complete ways through the site
+  A person who tries it out
+spot: Which tests will break without a reason?
+  page.getByRole("button", { name: "Order" })
+  * page.locator("div > div:nth-child(3) > span") :: Each change of the layout breaks it.
+  * await wait(3000) and then look :: Sometimes too short, always too long. Wait for the text itself.
+  * A test that needs the result of the one before :: Each test must be able to run alone.
+js: Write `describe(results)`: `results` is a list of `{ name, ok }`. Return `3 passed`, or `2 passed, 1 failed: menu` with the names of the failed ones, separated by commas.
+  // Your code
+  ---
+  function describe(results) {
+    const failed = results.filter(r => !r.ok), passed = results.length - failed.length;
+    return `${passed} passed` + (failed.length ? `, ${failed.length} failed: ${failed.map(r => r.name).join(", ")}` : "");
+  }
+  ---
+  describe([{ name: "a", ok: true }, { name: "b", ok: true }]) === "2 passed" :: All passed
+  describe([{ name: "a", ok: true }, { name: "menu", ok: false }, { name: "form", ok: false }]) === "1 passed, 2 failed: menu, form" :: Names the failed ones
+eval:
+  [true, false, true].filter(Boolean).length | 3 | 1 | [true, true]
+  "Thank you, Ana!".startsWith("Thank") | false | 'Thank' | 0
+? What does your site tell you if the tests run before each release? | That nothing important has broken | That it is prettier than before | How many visitors there will be | That it is prettier than it was before the release | And one dares to change things.
+? Which ways through a shop do you test first? | Search, cart, order: what everything depends on | The page with the history of the company | The color of the lines in the footer of it | All of the pages, in the order of the letters of the alphabet | Test what would hurt most.
+? A test clicks a button by its visible name, and the name was changed. The test fails. Good or bad? | Good to know, and quickly adjusted | Bad, since names may never be tested | Bad, so all of the tests must be deleted | Good, since names must stay for ever | Decide on purpose: was the change meant?
+
+= Project: a tiny framework | Understand how large tools work.
+js: Write `h(tag, props, ...children)`, which **describes** an element as an object `{ tag, props, children }` (props may be null, then `{}`), and `render(node)`, which makes HTML text of it: texts are escaped (`&`, `<`), `props` become attributes, `false` and `null` among props and children are left out, and lists of children are flattened.
+  // Your code
+  ---
+  const h = (tag, props, ...children) => ({ tag, props: props ?? {}, children: children.flat(Infinity) });
+  const escape = t => String(t).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
+  function render(node) {
+    if (node === null || node === undefined || node === false) return "";
+    if (typeof node !== "object") return escape(node);
+    const props = Object.entries(node.props).filter(([, v]) => v !== false && v != null).map(([k, v]) => ` ${k}="${escape(v)}"`).join("");
+    return `<${node.tag}${props}>${node.children.map(render).join("")}</${node.tag}>`;
+  }
+  ---
+  h("p", null, "Hi") === { tag: "p", props: {}, children: ["Hi"] } :: h describes an element
+  render(h("p", { class: "note" }, "Hi")) === '<p class="note">Hi</p>' :: render makes HTML with attributes
+  render(h("ul", null, [1, 2].map(n => h("li", null, n)))) === "<ul><li>1</li><li>2</li></ul>" :: Lists of children work
+  render(h("p", null, "a < b", false, null)) === "<p>a &lt; b</p>" :: Texts are escaped, and false is left out
+  render(h("a", { href: "/x", hidden: false }, "x")) === '<a href="/x">x</a>' :: Attributes with false are left out
+A **component** is then simply a function that returns a description:
+run: Add a component `Badge` and use it for new products.
+  const h = (tag, props, ...children) => ({ tag, props: props ?? {}, children: children.flat(Infinity) });
+  const render = n => typeof n !== "object" ? String(n) : `<${n.tag}>${n.children.map(render).join("")}</${n.tag}>`;
+
+  const Card = ({ name, price }) => h("article", null, h("h2", null, name), h("p", null, "$" + price));
+  const List = ({ items }) => h("div", null, items.map(Card));
+
+  console.log(render(List({ items: [{ name: "Rye", price: 4 }, { name: "Oat", price: 3 }] })));
+match: What is it called in React?
+  h("p", null, "Hi") = what `<p>Hi</p>` in JSX is turned into
+  a function that returns a description = a component
+  the object with name and price = the props
+  comparing the old and new description = how it finds out what to change on the page
+js: The comparison. Write `changes(oldList, newList)` for two lists of names, which returns what must be done: `{ add: [...], remove: [...] }`.
+  // Your code
+  ---
+  function changes(oldList, newList) {
+    return { add: newList.filter(x => !oldList.includes(x)), remove: oldList.filter(x => !newList.includes(x)) };
+  }
+  ---
+  changes(["a", "b"], ["b", "c"]) === { add: ["c"], remove: ["a"] } :: One is new, one is gone
+  changes(["a"], ["a"]) === { add: [], remove: [] } :: Nothing to do
+sort: What do frameworks do for you, and what stays your job?
+  They do it: Change only what is different on the page ; Draw again when the state changes
+  Your job: Choose good elements ; Decide what belongs into the state
+order: What happens after a click in such a framework?
+  The state changes
+  The components describe the page anew
+  The new description is compared with the old one
+  Only the differences are changed on the page
+eval:
+  [[1, [2]], 3].flat(Infinity) | [[1, 2], 3] | [6] | [1, [2], 3]
+  [..."ab"].map(c => ({ c })).length | 1 | ['a', 'b'] | 4
+? Why **describe** the page rather than change it step by step? | You say how it should look, and not how to get there | A description can never contain any kind of mistake | It is the only way in which a browser can show a page | Descriptions are read by the server and not by people | This is called “declarative”, like HTML and SQL.
+? React, Vue, Svelte: which should you learn? | The one used where you want to work, since the ideas are alike | All of them at the same time, one chapter of each every day | None, since every one of them will be gone by next year | The one with the shortest name, because it loads the fastest | You have just built the core of them.
+? When is plain HTML with a little script the better choice? | For pages that mostly show text and pictures | For a program with hundreds of input fields | For pages that change several times a second | Whenever more than two people work on it | Less to load, less to care for.
+spot: What would you change in this component?
+  const Card = ({ name }) => h("article", null, name);
+  * const Card = () => { const all = await fetch("/api/breads"); ... } in each single card :: Forty cards, forty requests. Load once, and pass the data on.
+  * const Card = props => { props.price = props.price * 1.1; ... } :: Never change what you are given.
+
+= Your own elements | Create tags with Custom Elements.
+The browser lets you define elements of your own. The name needs a hyphen:
+```
+class PriceTag extends HTMLElement {
+  connectedCallback() {
+    this.textContent = `$${Number(this.getAttribute("amount")).toFixed(2)}`;
+  }
+}
+customElements.define("price-tag", PriceTag);
+```
+page: Use the element three times. What happens if the amount is missing?
+  <p>Rye <price-tag amount="4"></price-tag></p>
+  <script>
+    class PriceTag extends HTMLElement {
+      connectedCallback() {
+        this.textContent = `$${Number(this.getAttribute("amount")).toFixed(2)}`;
+      }
+    }
+    customElements.define("price-tag", PriceTag);
+  </script>
+match: When does the method run?
+  constructor = the element is created
+  connectedCallback = it is put on the page
+  disconnectedCallback = it is taken off the page
+  attributeChangedCallback = one of the watched attributes changes
+web: Define `<star-rating value="3">`: it shows three `★` and two `☆` (always five), and has `role="img"` and the `aria-label` `3 of 5 stars`. If the attribute changes, the display follows (`static observedAttributes = ["value"]`).
+  <star-rating value="3"></star-rating>
+  <script>
+    // Your code
+  </script>
+  ---
+  <star-rating value="3"></star-rating>
+  <script>
+    class StarRating extends HTMLElement {
+      static observedAttributes = ["value"];
+      connectedCallback() { this.draw(); }
+      attributeChangedCallback() { this.draw(); }
+      draw() {
+        const n = Math.min(5, Math.max(0, Math.round(Number(this.getAttribute("value")) || 0)));
+        this.textContent = "★".repeat(n) + "☆".repeat(5 - n);
+        this.setAttribute("role", "img");
+        this.setAttribute("aria-label", `${n} of 5 stars`);
+      }
+    }
+    customElements.define("star-rating", StarRating);
+  </script>
+  ---
+  text("star-rating") === "★★★☆☆" :: Three full stars and two empty ones
+  $("star-rating").getAttribute("aria-label") === "3 of 5 stars" && $("star-rating").getAttribute("role") === "img" :: Role and name for screen readers
+  ($("star-rating").setAttribute("value", "5"), text("star-rating")) === "★★★★★" :: A change of the attribute is shown
+  (document.body.insertAdjacentHTML("beforeend", '<star-rating value="0"></star-rating>'), text($$("star-rating")[1])) === "☆☆☆☆☆" :: Elements added later work, too
+sort: Allowed as a name?
+  Yes: price-tag ; city-map
+  No: pricetag ; PriceTag
+eval:
+  "★".repeat(2) + "☆" | '★☆' | '★2☆' | 3
+  Math.min(5, Math.max(0, 9)) | 9 | 0 | [0, 5]
+order: From HTML to a working element.
+  The browser reads <price-tag amount="4">
+  It does not know the element yet and shows its content
+  The script defines the element
+  connectedCallback runs for all that are on the page
+? What is the advantage of a custom element over a component of a framework? | It works in every page and with every framework | It needs no JavaScript to do its work at all | It can be used without defining it beforehand | It is translated into every language by itself | It is part of the browser.
+? What should stand between the tags for visitors without a script? | Useful content, such as “$4.00” | The words “Turn on JavaScript” | A joke, so that they stay longer | Nothing, as it can never be seen | Your element then replaces or improves it.
+? A timer runs in the element. Where do you stop it? | In `disconnectedCallback` | In `connectedCallback` | In the constructor | In the CSS of the page | Otherwise it runs on, although the element has gone.
+
+= Talk to a component | Attributes in, events out.
+Data goes **in** through attributes and properties. News comes **out** as events:
+```
+this.dispatchEvent(new CustomEvent("change-count", { detail: 3, bubbles: true }));
+```
+web: Define `<count-picker>`: it shows the buttons `−` and `+` and between them an `output`. It begins with the attribute `start` (or 0) and never goes below 0. With each change it sends the event `count` with the new number in `detail`, which bubbles. The page adds up both pickers in `#sum`.
+  <count-picker start="1"></count-picker>
+  <count-picker></count-picker>
+  <p>Together: <span id="sum">1</span></p>
+  <script>
+    // Your code
+  </script>
+  ---
+  <count-picker start="1"></count-picker>
+  <count-picker></count-picker>
+  <p>Together: <span id="sum">1</span></p>
+  <script>
+    class CountPicker extends HTMLElement {
+      connectedCallback() {
+        this.count = Number(this.getAttribute("start") ?? 0);
+        this.innerHTML = `<button aria-label="Less">−</button> <output>${this.count}</output> <button aria-label="More">+</button>`;
+        this.addEventListener("click", e => {
+          const button = e.target.closest("button");
+          if (!button) return;
+          const next = Math.max(0, this.count + (button.ariaLabel === "More" ? 1 : -1));
+          if (next === this.count) return;
+          this.count = next;
+          this.querySelector("output").textContent = next;
+          this.dispatchEvent(new CustomEvent("count", { detail: next, bubbles: true }));
+        });
+      }
+    }
+    customElements.define("count-picker", CountPicker);
+    document.addEventListener("count", () => {
+      const all = [...document.querySelectorAll("count-picker")];
+      document.querySelector("#sum").textContent = all.reduce((s, p) => s + p.count, 0);
+    });
+  </script>
+  ---
+  $$("count-picker output").map(text).join() === "1,0" :: The pickers begin with 1 and 0
+  (await click($$("count-picker")[1].querySelectorAll("button")[1]), $$("count-picker output").map(text).join()) === "1,1" :: Plus raises only its own number
+  text("#sum") === "2" :: The page hears of it and adds up
+  (await click($$("count-picker")[0].querySelectorAll("button")[0]), await click($$("count-picker")[0].querySelectorAll("button")[0]), text($$("count-picker output")[0]) === "0" && text("#sum") === "1") === true :: It never goes below 0
+match: Which way does it go?
+  start="1" = into the component, from the HTML
+  picker.count = 5 = into the component, from a script
+  the event count = out of the component
+  the content between the tags = into the component, as text or elements
+sort: Should the component do it?
+  Yes: Show its number ; Tell others that the number has changed
+  No: Work out the sum of the whole page ; Send an order to the server
+order: Design a component.
+  Write down how you would like to use it in HTML
+  Decide what goes in, and what comes out
+  Think of the states: empty, normal, wrong
+  Build it
+  Show all states on one page and test them
+spot: What makes a component hard to use again?
+  this.dispatchEvent(new CustomEvent("count", { detail: 3, bubbles: true }));
+  * document.querySelector("#sum").textContent = ... inside the component :: Then it works only on this one page.
+  * color: #24479b fixed in twelve places :: Offer variables, such as var(--accent).
+  * It needs eleven attributes :: Perhaps these are two components.
+eval:
+  new CustomEvent("count", { detail: 3 }).detail | 'count' | undefined | {detail: 3}
+  Number(null ?? 0) | null | NaN | '0'
+? Attributes are always texts. How do you pass a list of 50 tours? | As a property, set by a script | As 50 attributes with numbers | Not at all, since it is too long | As a picture that shows the list | `list.tours = tours;`
+? Why `bubbles: true`? | Then a listener further up on the page can hear it | The event is then sent three times and not once only | It makes the component react more quickly to a click | Without it, the detail of the event would be empty | The same idea as with clicks.
+? How do others learn to use your component? | A page with examples of all its states | They read the source code line by line | They ask you, each time they need it | From the name, which says everything | Teams use tools such as Storybook for this.
+
+= Closed styles and slots | Protect the inside of a component.
+A **shadow root** gives an element an inside of its own. Styles from the page do not get in, and its styles do not get out. `<slot>` shows what stands between the tags.
+page: The page colors all paragraphs red, but not the one inside the component. Change `--accent` from outside.
+  <style>p { color: red; } info-box { --accent: teal; }</style>
+  <p>I am red.</p>
+  <info-box>Closed on Monday</info-box>
+  <script>
+    customElements.define("info-box", class extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: "open" }).innerHTML = `
+          <style>p { border-left: 4px solid var(--accent, navy); padding: 8px 12px; background: #eef1f6; }</style>
+          <p><slot></slot></p>`;
+      }
+    });
+  </script>
+match: What gets through the border of the shadow?
+  a rule p { color: red } of the page = does not get in
+  the variable --accent = gets in
+  the font of the page = is inherited, so it gets in
+  a style inside the component = does not get out
+  ::part(title) = lets the page style a part that was named for it
+web: Define `<fancy-card>` with a shadow root: a named slot `title` inside an `h2`, and a normal slot inside a `div`. The `h2` has the color `var(--accent, navy)`.
+  <style>fancy-card { --accent: darkgreen; }</style>
+  <fancy-card><span slot="title">Rye</span>Dark and dense.</fancy-card>
+  <script>
+    // Your code
+  </script>
+  ---
+  <style>fancy-card { --accent: darkgreen; }</style>
+  <fancy-card><span slot="title">Rye</span>Dark and dense.</fancy-card>
+  <script>
+    customElements.define("fancy-card", class extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: "open" }).innerHTML = `
+          <style>h2 { color: var(--accent, navy); } div { padding: 10px; }</style>
+          <h2><slot name="title"></slot></h2>
+          <div><slot></slot></div>`;
+      }
+    });
+  </script>
+  ---
+  !!$("fancy-card").shadowRoot :: The element has a shadow root
+  $("fancy-card").shadowRoot?.querySelector('h2 slot[name="title"]').assignedElements()[0] === $("fancy-card span") :: The title lands in the h2
+  $("fancy-card").shadowRoot.querySelector("div slot:not([name])").assignedNodes().some(n => n.textContent.includes("Dark")) :: The text lands in the div
+  css($("fancy-card").shadowRoot.querySelector("h2"), "color") === "rgb(0, 100, 0)" :: The color comes from the variable of the page
+sort: Shadow root or not?
+  With: A player that is included in many foreign pages ; A date picker for ten different teams
+  Without: Cards on your own site, which should look like the rest ; A form whose fields belong to the form around it
+order: How the page and the component are put together.
+  The page holds <fancy-card> with its content
+  The component creates its shadow root
+  The slots show the content of the page in their places
+  The visitor sees one whole
+eval:
+  "slot name='title'".includes("title") | false | 'title' | 1
+  ["title", ""].map(n => n || "default") | ['title', ''] | 'title' | [true, false]
+spot: What surprises people?
+  fancy-card { --accent: teal; }
+  * document.querySelector("fancy-card h2") for the h2 in the shadow :: It is null. Look in card.shadowRoot.
+  * h2 { font-size: 3rem } on the page should enlarge the title :: It does not get in. Offer a variable or ::part.
+  * An id inside the shadow as the target of a label outside :: They do not find each other.
+? What stands in the slot if the page gives nothing? | What you wrote between `<slot>` and `</slot>` | An error message of the browser in red | The content of the next slot that stands below it in the page | The name of the slot in capital letters | So give a sensible standard.
+? What remains outside even with a shadow root? | Access for all: roles, names and keys are your job | All pictures, since they cannot be shown in a shadow | The texts, which have to be written on the page twice | Every kind of click, as events cannot get out of it | A closed box is not automatically a good one.
+
+= Pages from templates | Generate many pages from data.
+A site with 200 tours is not written by hand. A program takes the data and a template, and writes 200 HTML files. This is a **static site generator**.
+```
+for (const t of tours) {
+  await writeFile(`out/tours/${t.slug}.html`, page({ title: t.name, body: tourHtml(t) }));
+}
+```
+js: Write `page({ title, body, current })`. It returns a complete page: `<!doctype html>`, `<html lang="en">`, title `TITLE – City walks`, a `nav` with `Home` (`/`) and `Tours` (`/tours`), of which the one with the name `current` has `aria-current="page"`, and `<main>` with the body. The title is escaped (`&`, `<`).
+  // Your code
+  ---
+  const escape = t => t.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+  const MENU = [["Home", "/"], ["Tours", "/tours"]];
+  const page = ({ title, body, current }) => `<!doctype html>
+  <html lang="en">
+  <head><meta charset="utf-8"><title>${escape(title)} – City walks</title></head>
+  <body>
+  <nav>${MENU.map(([name, href]) => `<a href="${href}"${name === current ? ' aria-current="page"' : ""}>${name}</a>`).join(" ")}</nav>
+  <main>${body}</main>
+  </body>
+  </html>`;
+  ---
+  page({ title: "Harbor", body: "<h1>Harbor</h1>", current: "Tours" }).startsWith("<!doctype html>") :: Begins with the doctype
+  page({ title: "Tom & Bo", body: "" }).includes("<title>Tom &amp; Bo – City walks</title>") :: The title is complete and escaped
+  /<a [^>]*aria-current="page"[^>]*>Tours<\/a>/.test(page({ title: "x", body: "", current: "Tours" })) && (page({ title: "x", body: "", current: "Tours" }).match(/aria-current/g) || []).length === 1 :: Only the current page is marked
+  /<main>\s*<h1>Harbor<\/h1>\s*<\/main>/.test(page({ title: "Harbor", body: "<h1>Harbor</h1>" })) :: The body stands in main
+match: Which way of making pages fits?
+  static files, made once = a blog, a manual, this course
+  made on the server at each request = a page with your own bookings
+  drawn in the browser = a drawing program
+  a mix = a shop: static products, and a live cart
+js: Texts are often written in **Markdown**. Write a tiny version, `toHtml(md)`: blocks are separated by an empty line. `# Text` becomes `<h1>`, `## Text` becomes `<h2>`, everything else `<p>`; `**word**` becomes `<strong>`. The blocks are joined without spaces.
+  // Your code
+  ---
+  function toHtml(md) {
+    const inline = t => t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    return md.trim().split(/\n\s*\n/).map(block => {
+      const m = /^(#{1,2}) (.*)$/.exec(block);
+      return m ? `<h${m[1].length}>${inline(m[2])}</h${m[1].length}>` : `<p>${inline(block)}</p>`;
+    }).join("");
+  }
+  ---
+  toHtml("# Rye\n\nDark and **dense**.") === "<h1>Rye</h1><p>Dark and <strong>dense</strong>.</p>" :: Heading, paragraph and strong
+  toHtml("## A\n\nb\n\nc") === "<h2>A</h2><p>b</p><p>c</p>" :: Several blocks
+sort: Which part repeats on all pages?
+  The same everywhere: The menu ; The footer
+  Different on each: The title ; The heading ; The description
+order: From a text file to a page on the web.
+  The author writes a text
+  The generator reads it
+  It puts the text into the template
+  It writes an HTML file
+  The files are uploaded
+eval:
+  "Old Town".toLowerCase().replaceAll(" ", "-") | 'Old-Town' | 'oldtown' | 'old town'
+  [1, 2, 3].map(n => `/p/${n}`).at(-1) | '/p/1' | 3 | ['/p/3']
+? What is good about finished files? | Fast, cheap, and hardly anything can be attacked | They change by themselves as soon as the data changes | They can be opened by only one visitor at a time | They need the largest server that can be rented | One new text means: build again.
+? The price in the data changes. When do visitors see it? | After the pages have been built and uploaded again | At once, since the file reads the data by itself | Never, because finished files cannot be replaced | After the visitor has turned the computer off once | Many hosts do this by themselves with each change.
+? Which tools do this for you? | Eleventy, Hugo, Astro and others | Photoshop, Word and others | The validator and Lighthouse | Only a program of your own | You now know what they do inside.
+
+= Project: a small library of components | Build parts that fit together.
+web: Build two elements that work together. `<filter-list>` holds an `input` for searching, and shows only those of its `<list-item>` children whose text fits (others get `hidden`), without paying attention to capital letters. It shows the number of hits in an `output`. `<list-item>` gets a button `Remove` that takes it off the page; the number then follows. The text of an item is compared without the word `Remove`.
+  <filter-list>
+    <list-item>Rye bread</list-item>
+    <list-item>Oat bread</list-item>
+    <list-item>Cheesecake</list-item>
+  </filter-list>
+  <script>
+    // Your code
+  </script>
+  ---
+  <filter-list>
+    <list-item>Rye bread</list-item>
+    <list-item>Oat bread</list-item>
+    <list-item>Cheesecake</list-item>
+  </filter-list>
+  <script>
+    customElements.define("list-item", class extends HTMLElement {
+      connectedCallback() {
+        if (this.dataset.text) return;
+        this.dataset.text = this.textContent.trim();
+        const button = document.createElement("button");
+        button.textContent = "Remove";
+        button.addEventListener("click", () => {
+          const list = this.closest("filter-list");
+          this.remove();
+          list?.draw();
+        });
+        this.append(" ", button);
+      }
+    });
+    customElements.define("filter-list", class extends HTMLElement {
+      connectedCallback() {
+        this.insertAdjacentHTML("afterbegin", '<label>Search <input type="search"></label> <output></output>');
+        this.addEventListener("input", () => this.draw());
+        this.draw();
+      }
+      draw() {
+        const word = this.querySelector("input").value.trim().toLowerCase(), items = [...this.querySelectorAll("list-item")];
+        for (const i of items) i.hidden = !(i.dataset.text ?? i.textContent).toLowerCase().includes(word);
+        this.querySelector("output").textContent = items.filter(i => !i.hidden).length;
+      }
+    });
+  </script>
+  ---
+  $$("filter-list input").length === 1 && text("filter-list output") === "3" :: The list has a search field and counts three
+  (await type("filter-list input", "BREAD"), $$("list-item").map(i => i.hidden).join()) === "false,false,true" :: “BREAD” hides the cheesecake
+  text("filter-list output") === "2" :: Two hits
+  (await click($$("list-item button")[0]), text("filter-list output") === "1" && $$("list-item").length === 2) === true :: Removing one corrects the number
+  (await type("filter-list input", "remove"), text("filter-list output")) === "0" :: The word on the button is not found
+match: Which component knows what?
+  filter-list = the search word and the number of hits
+  list-item = its own text and its button
+  the page = which entries there are
+  the CSS of the page = how everything looks
+sort: A good border between two components?
+  Good: The item tells that it has been removed ; The list asks each item for its text
+  Poor: The item changes the search field of the list ; The list knows the color of the button in the item
+order: Publish a component for others.
+  Write examples for all states
+  Test with keyboard and screen reader
+  Describe attributes, events and variables
+  Give it a version number
+  Publish it as a package
+spot: What would you improve?
+  if (this.dataset.text) return;
+  * connectedCallback() { this.append(button); } without a check :: If the element is moved on the page, it gets a second button.
+  * An element <my-text> that only shows its text :: Take a p.
+  * The component loads its data itself, from a fixed address :: Hand the data in, and it can be used anywhere.
+eval:
+  "Rye bread".toLowerCase().includes("BREAD".toLowerCase()) | false | 'bread' | 4
+  [false, false, true].filter(h => !h).length | 1 | 3 | [false, false]
+? When is a component better **not** built? | When it is used once, and is simple | When it has more than one color | When it will be used by other teams | When a page has many of its kind | A function or plain HTML is enough.
+? How do ten components look as if they came from one hand? | They share variables for colors, spaces and type | All of them are written by one person in one night | Each has its own typeface, so that it stands out | They are shown one after the other, never together | This is called a design system.
+= Domain, host and https | Understand what a site needs.
+match: What is it?
+  a domain = the name, such as millbakery.example
+  DNS = the directory that finds the server for a name
+  a host = the company or computer that delivers your files
+  a certificate = the proof that makes https possible
+  a CDN = many servers around the world with copies of your files
+order: Someone types your address.
+  The browser asks DNS for the number of the server
+  It connects to this server
+  Both agree on an encrypted connection
+  The browser asks for the page
+  The server sends the files
+match: Which entry in the DNS does what?
+  A = the name leads to a number such as 203.0.113.7
+  CNAME = the name leads to another name
+  MX = where mail for this name goes
+  TXT = notes, such as proof that the domain is yours
+sort: Which kind of hosting is enough?
+  Static hosting (Cloudflare, GitHub Pages, Netlify): A site of HTML, CSS and scripts ; A blog made by a generator
+  A server or functions: Receive orders ; Accounts with a login
+js: Write `redirect(url)`: all visitors should end up at `https://www.mill.example` plus the path. Return the new address, or `null` if the visitor is already right. `http`, and the name without `www`, lead there. Path and query stay.
+  // Your code
+  ---
+  function redirect(url) {
+    const u = new URL(url);
+    if (u.protocol === "https:" && u.hostname === "www.mill.example") return null;
+    return `https://www.mill.example${u.pathname}${u.search}`;
+  }
+  ---
+  redirect("http://mill.example/breads?page=2") === "https://www.mill.example/breads?page=2" :: Name and protocol are corrected
+  redirect("https://mill.example/") === "https://www.mill.example/" :: The name without www leads there
+  redirect("https://www.mill.example/breads") === null :: The right address stays as it is
+eval:
+  new URL("https://www.mill.example/a?b=1").hostname | 'mill.example' | 'https://www.mill.example' | '/a'
+  new URL("https://mill.example/a/").pathname | 'a' | 'mill.example/a/' | '/a'
+spot: Which advice is bad?
+  Turn on automatic renewal for the domain
+  * Register the domain in the name of the web designer :: It belongs in the name of the owner. Otherwise it is lost in a quarrel.
+  * Https is only needed for shops :: Every page needs it. Browsers warn, and others could change the page on its way.
+  * Keep the only copy of the site on the server :: Keep the source with you, in a repository.
+? A new DNS entry works for you but not for a friend. Why? | The old answer is kept for some time in many places | Your friend has a computer from another manufacturer | A domain can be used by only one person at a time | The name has to be written in capitals over there | After some hours at most, it is known everywhere.
+? What do you own when you buy a domain? | The right to use the name, as long as you pay | The name for ever, even without further payment | The server on which the pages of the site lie | All names that sound similar to the one you chose | Put the renewal in your calendar.
+? What does a CDN gain for a visitor in Lima, if your server is in Frankfurt? | The files come from nearby, so they arrive sooner | The page is translated into Spanish for the visitor | The visitor can read the page without a connection | The files become smaller on their way over the ocean | A round trip over the ocean takes about 0.2 seconds.
+
+= Publish with every change | Automate the way to the web.
+```
+git add .
+git commit -m "New opening hours"
+git push
+```
+Many hosts watch the repository: with each push they build the site and publish it. For other branches they make a **preview** with its own address.
+order: The way of a change.
+  A new branch
+  Change and test it on your computer
+  Push, and open a pull request
+  Look at the preview together
+  Merge
+  The site is published by itself
+match: What does the step do?
+  npm ci = installs exactly the versions of the lock file
+  npm test = stops if something is broken
+  npm run build = writes the finished files to the folder dist
+  upload = the host takes over the folder dist
+sort: Where does the value belong?
+  In the repository: The address of the public map service ; The number of entries for each page
+  In the settings of the host: The key for the mail service ; The password of the database
+js: The host checks the settings before it builds. Write `missing(needed, env)`, which returns the list of names that are missing or empty in the object `env`.
+  // Your code
+  ---
+  const missing = (needed, env) => needed.filter(name => !env[name]?.trim());
+  ---
+  missing(["MAIL_KEY", "DB_URL"], { MAIL_KEY: "x" }) === ["DB_URL"] :: Finds what is not there
+  missing(["A"], { A: "  " }) === ["A"] :: Spaces count as empty
+  missing(["A"], { A: "1" }) === [] :: Complete settings
+spot: What goes wrong here one day?
+  The build runs on every push
+  * One person changes files directly on the server :: The next build overwrites them, and nobody knows of the change.
+  * The build passes even if the tests fail :: Then the tests protect nothing.
+  * The build needs a program that is only on my computer :: It fails elsewhere. Write down everything the build needs.
+eval:
+  ["", "x"].map(v => !v) | ['', 'x'] | [false, true] | 1
+  "abc1234def".slice(0, 7) | 'abc1234def' | 'abc123' | '4def'
+order: The new version is broken. What now?
+  Go back to the last good version
+  Tell those who are affected
+  Find the cause in peace
+  Write a test that would have found it
+  Publish the corrected version
+? How do you go back quickly? | Publish the earlier version again, with one click or `git revert` | Correct the files on the server as fast as you can by hand | Turn the server off until the mistake has been found | Ask the visitors to use the copy in their own browser | Try this once **before** you need it.
+? What is a preview address good for? | Others can look at the change before it is public | Visitors can choose the version that they like best | It makes the public site faster while it is open | It replaces the tests, since one can look at it | Close it to search engines.
+? Everything is published, but you still see the old page. What do you check first? | Whether the build succeeded, then the cache | Whether the screen of the computer is clean | Whether the domain has been bought by others | Whether the page has too many pictures on it | Look at the log of the host. This happens to professionals, too.
+
+= Print and share | Prepare pages for paper and previews.
+```
+@media print {
+  nav, .ads, button { display: none; }
+  body { color: black; background: white; font-size: 11pt; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; }
+}
+```
+match: What is the rule good for?
+  display: none for nav = menus are useless on paper
+  attr(href) behind links = one cannot click on paper
+  break-inside: avoid = a card is not torn apart between two pages
+  font-size: 11pt = points are the usual unit in print
+web: Add print rules to this recipe: `nav` and `button` are not printed, and the recipe card does not break between two pages.
+  <style>
+    .recipe { border: 1px solid gray; padding: 16px; }
+
+  </style>
+  <nav><a href="/">Home</a></nav>
+  <article class="recipe"><h1>Pancakes</h1><p>Flour, milk, eggs.</p></article>
+  <button>Save</button>
+  ---
+  <style>
+    .recipe { border: 1px solid gray; padding: 16px; }
+    @media print {
+      nav, button { display: none; }
+      .recipe { break-inside: avoid; }
+    }
+  </style>
+  <nav><a href="/">Home</a></nav>
+  <article class="recipe"><h1>Pancakes</h1><p>Flour, milk, eggs.</p></article>
+  <button>Save</button>
+  ---
+  css("nav", "display") !== "none" && css("button", "display") !== "none" :: On the screen everything is still visible
+  (rules => rules.some(r => /nav/.test(r.selectorText) && r.style.display === "none") && rules.some(r => /button/.test(r.selectorText) && r.style.display === "none"))([...document.styleSheets].flatMap(s => [...s.cssRules]).filter(r => r.conditionText === "print").flatMap(r => [...r.cssRules])) :: nav and button are hidden when printing
+  [...document.styleSheets].flatMap(s => [...s.cssRules]).filter(r => r.conditionText === "print").flatMap(r => [...r.cssRules]).some(r => /recipe|article/.test(r.selectorText) && r.style.breakInside === "avoid") :: The recipe is not torn apart
+sort: What will people print?
+  Often: Recipes ; Tickets ; Directions
+  Hardly ever: The start page of a shop
+order: Look at how a page prints.
+  Open the print preview
+  Look for empty pages and cut-off tables
+  Hide what paper does not need
+  Check that the text is black on white
+page: What someone sees when a page is shared in a chat: picture, title, description. Build such a preview yourself from the values in the head.
+  <style>
+    .preview { max-width: 320px; border: 1px solid #ccc; border-radius: 10px; overflow: hidden; font-family: Arial, sans-serif; }
+    .preview img { width: 100%; display: block; }
+    .preview div { padding: 12px; }
+    .preview small { color: #666; }
+  </style>
+  <div class="preview">
+    <img src="pics/mountain.svg" alt="">
+    <div><small>example.com</small><br><strong>Three days in the hills</strong><br>From hut to hut, with a guide.</div>
+  </div>
+spot: What is missing for a good preview?
+  <meta property="og:title" content="Three days in the hills">
+  * <meta property="og:image" content="pics/hills.jpg"> :: The address must be complete, with https://.
+  * <meta property="og:description" content=""> :: Empty. Write one or two sentences.
+  <title>Three days in the hills – City walks</title>
+? Which size suits a preview picture? | About 1200 by 630 pixels | About 16 by 16 pixels | At least 8000 by 6000 pixels | As small as the icon in the tab | It is shown wide and cut at the edges.
+? Is it worth writing print rules for every page? | Only for those that people really print | For all, since the law demands it now | For none, because paper no longer exists | Only for pages without any text on them | Three lines in the main file already help everywhere.
+? What happens to dark backgrounds when printing? | Browsers usually leave them out, so the text must be dark | They are printed in color on each printer, whatever it costs | They turn the paper over, so that the text can be read | The printer refuses the page and shows an error message | White text would then be invisible.
+= Be found | Help search engines and people.
+order: How a page gets into a search engine.
+  A robot finds a link to it
+  It reads robots.txt, to see what it may visit
+  It loads the page
+  The page is taken into the index
+  It is shown for searches that fit
+match: What is the file or line for?
+  robots.txt = tells robots which parts they should leave out
+  sitemap.xml = lists all pages of the site
+  <link rel="canonical"> = names the main address, if a page has several
+  <meta name="robots" content="noindex"> = this page should not appear in the results
+  structured data (JSON-LD) = tells machines: this is a recipe, an event, a business
+web: Add structured data to the page of the bakery: a `<script type="application/ld+json">` with `@context` `https://schema.org`, `@type` `Bakery`, `name` `Mill Bakery`, `telephone` `+1-555-0100` and an `address` object with `@type` `PostalAddress` and `addressLocality` `Springfield`.
+  <h1>Mill Bakery</h1>
+  <p>Springfield, +1-555-0100</p>
+  ---
+  <h1>Mill Bakery</h1>
+  <p>Springfield, +1-555-0100</p>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Mill Bakery",
+    "telephone": "+1-555-0100",
+    "address": { "@type": "PostalAddress", "addressLocality": "Springfield" }
+  }
+  </script>
+  ---
+  !!$('script[type="application/ld+json"]') :: The script is there with the right type
+  JSON.parse($('script[type="application/ld+json"]').textContent)["@type"] === "Bakery" :: It is valid JSON and describes a bakery
+  JSON.parse($('script[type="application/ld+json"]').textContent)["@context"].startsWith("https://schema.org") && JSON.parse($('script[type="application/ld+json"]').textContent).name === "Mill Bakery" :: Context and name are right
+  JSON.parse($('script[type="application/ld+json"]').textContent).address?.addressLocality === "Springfield" :: The address is an object with the place
+sort: Does it help?
+  Helps: Answer the questions people really have ; Clear titles ; Links from others who like the page
+  Harms or is useless: The same word 50 times ; Bought links ; White text on a white ground
+js: Write `sitemap(base, paths)`: returns the text `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>...</loc></url>...</urlset>`, with one `url` for each path, `&` escaped, without spaces or line breaks between the parts.
+  // Your code
+  ---
+  const sitemap = (base, paths) => `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(p => `<url><loc>${new URL(p, base).href.replaceAll("&", "&amp;")}</loc></url>`).join("")}</urlset>`;
+  ---
+  sitemap("https://mill.example", ["/", "/breads"]) === '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mill.example/</loc></url><url><loc>https://mill.example/breads</loc></url></urlset>' :: Two pages with full addresses
+  sitemap("https://mill.example", ["/s?a=1&b=2"]).includes("a=1&amp;b=2") :: The sign & is escaped
+prompt: Write title and description for the page of a two-hour evening walk through the old town of Lima, in English, for 12 dollars. First line: the title (at most 60 characters). Second line: the description (80 to 160 characters).
+  + The title names place and tour and is short :: ^(?=[^\n]*Lima)[^\n]{15,60}(\n|$)
+  + The description has the right length :: ^[^\n]*\n+[^\n]{80,160}\s*$
+  + Names price or duration :: \$ ?12|12 dollars|two hours|two-hour|2 hours|2-hour
+  + Without shouting :: ^(?!.*(!!|BEST|CHEAP))[\s\S]+$
+  = Evening walk through old Lima – City walks
+  = Two hours through lit squares and quiet courtyards, with a guide who grew up here. In English, small groups, $12. Book online.
+eval:
+  "Evening walk through old Lima – City walks".length <= 60 | false | 60 | 42
+  new URL("/breads", "https://mill.example").href | '/breads' | 'mill.example/breads' | 'https://mill.example'
+? A file `robots.txt` forbids `/secret/`. Is the folder protected? | No, it even tells everybody that it exists | Yes, since no one is able to open it any more | Yes, but only from visitors out of other countries | No, unless the file is written in capital letters | It is a request to polite robots. Secrets need a login.
+? How do you find out what visitors do, and respect them? | Simple counting without cookies and personal data | Recording every movement of the mouse in secret | Asking each visitor for name, address and age | Not at all, since any kind of counting is forbidden | Often it is enough to know which pages are read.
+? After how long does a new page appear in search results? | After days or weeks, without a guarantee | At once, in the second in which it is uploaded | On the first day of the following month | Never, unless one pays for the results | You can see the state in the search console of the search engine.
+
+= Project: launch a site | Prepare everything for the first day.
+web: Write the page for “404 Not Found” of the bakery: the complete frame with title (contains `not found`, any letter case), a heading, one sentence in plain words, a link to the start page `/`, a search form (GET to `/search`, labeled field `q`), and `noindex` for robots.
+  <!doctype html>
+  <html lang="en">
+
+  </html>
+  ---
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <meta name="robots" content="noindex">
+    <title>Page not found – Mill Bakery</title>
+  </head>
+  <body>
+    <main>
+      <h1>We cannot find this page</h1>
+      <p>Perhaps the link is old, or there is a typing mistake in the address.</p>
+      <p><a href="/">Go to the start page</a></p>
+      <form action="/search">
+        <label>Search <input type="search" name="q"></label>
+        <button>Search</button>
+      </form>
+    </main>
+  </body>
+  </html>
+  ---
+  /not found/i.test(document.title) && !!$("h1") :: Title and heading are there
+  !!$('a[href="/"]') && text('a[href="/"]').length > 3 :: A link leads to the start page
+  $("form")?.getAttribute("action") === "/search" && $("form").method === "get" && $("form [name=q]")?.labels.length === 1 :: The search form is complete
+  /noindex/.test($('meta[name="robots"]')?.content ?? "") :: Search engines leave it out
+  $$("p").some(p => text(p).split(" ").length >= 6) && !/error|404/i.test(text("h1")) :: It speaks to people, not in codes
+js: The old site had other addresses. Write `newAddress(path, moved)`: `moved` is an object from old to new paths; an entry that ends in `/*` stands for everything below it, and the rest of the path is added to the new one, which also ends in `/*`. Exact entries win. Without a match, return `null`.
+  // Your code
+  ---
+  function newAddress(path, moved) {
+    if (path in moved) return moved[path];
+    for (const [from, to] of Object.entries(moved)) {
+      if (from.endsWith("/*") && path.startsWith(from.slice(0, -1))) {
+        return to.slice(0, -1) + path.slice(from.length - 1);
+      }
+    }
+    return null;
+  }
+  ---
+  newAddress("/kontakt.html", { "/kontakt.html": "/contact" }) === "/contact" :: An exact entry
+  newAddress("/shop/rye", { "/shop/*": "/breads/*" }) === "/breads/rye" :: Everything below a folder
+  newAddress("/shop/old", { "/shop/*": "/breads/*", "/shop/old": "/archive" }) === "/archive" :: Exact entries win
+  newAddress("/x", { "/shop/*": "/breads/*" }) === null :: No match gives null
+match: Which status fits?
+  301 = the page has moved for good
+  302 = it is somewhere else for the moment
+  404 = there is no such page
+  410 = it was removed on purpose
+  503 = the site is being repaired, please come back
+sort: Before or after the launch?
+  Before: Test all forms with real mails ; Set up the forwarding of old addresses ; Read the legal notes
+  After: Look at the list of 404 errors ; Ask the first visitors
+order: The day of the launch.
+  Make a last copy of the old site
+  Publish the new one
+  Test the most important ways, also on a phone
+  Tell people about it
+  Watch errors and messages
+eval:
+  "/shop/rye".slice("/shop/".length) | '/rye' | 'shop/rye' | 6
+  "/shop/*".endsWith("/*") | false | '/*' | 7
+spot: What was forgotten here?
+  Every page has its own title
+  * The whole site still has “noindex” from the time of testing :: Then nobody finds it. This happens often.
+  * The contact form sends mail to the designer’s test address :: Orders are lost for weeks.
+  * Texts such as “Lorem ipsum” in the legal notes :: Search the whole site for them.
+? Old addresses simply end in 404 after a relaunch. What is lost? | Links from others, bookmarks, and places in the search | Nothing, since hardly anybody ever keeps an old address | Only the pictures, but not the texts of the pages | The domain, which goes back to the registry then | Forward every important old address.
+? When is the best day for a launch? | A quiet day on which you have time afterwards | Friday evening, right before a long holiday | The day with the largest number of visitors | The day with the largest number of visitors in the week | Something always comes up.
+
+= Capstone 1: plan your site | Begin with people, not with code.
+Now you build a site of your own. It may be small, but it should be **complete**: for a club, a shop, a person, or a topic you care about.
+prompt: Describe your site: for whom it is, what visitors want to do there (two or three things), what pages it needs, and how you will notice that it works.
+  + Names the people :: for |visitors|people|members|customers|parents|friends
+  + Names at least two things they want to do :: (find|see|book|read|buy|order|contact|learn|sign|look)[\s\S]*(find|see|book|read|buy|order|contact|learn|sign|look)
+  + Lists the pages :: page|home|contact|start
+  + Says how success is seen :: if|when|works|success|know|notice|measure
+  = A site for the parents of our school garden. They want to see when helpers are needed, sign up for a date, and read what is growing. Pages: start with the next dates, plants, sign up, contact. It works if people sign up there and nobody has to be called any more.
+match: Which question leads to which page?
+  When are you open, and where are you? = contact
+  What do you offer, and what does it cost? = products or services
+  Who are you, and can I trust you? = about us
+  What is new? = start page, or news
+sort: First version or later?
+  First: The three things visitors want to do ; Contact ; It works on a phone
+  Later: A blog that nobody has time to write ; An animation at the start
+order: From the idea to the first line of code.
+  Talk to two or three future visitors
+  Write down what they want to do
+  List the pages, and what stands on each
+  Draw them on paper, for a phone
+  Collect the real texts and pictures
+js: Order the wishes: write `firstVersion(wishes, days)`. Each wish is `{ name, use, effort }` (use 1 to 5, effort in days). Take them in the order of use divided by effort, highest first, as long as they fit into the days that are left; skip what does not fit. Return the names.
+  // Your code
+  ---
+  function firstVersion(wishes, days) {
+    const chosen = [];
+    for (const w of [...wishes].sort((a, b) => b.use / b.effort - a.use / a.effort)) {
+      if (w.effort <= days) {
+        chosen.push(w.name);
+        days -= w.effort;
+      }
+    }
+    return chosen;
+  }
+  ---
+  firstVersion([{ name: "shop", use: 5, effort: 10 }, { name: "contact", use: 4, effort: 1 }, { name: "map", use: 2, effort: 1 }], 3) === ["contact", "map"] :: The shop does not fit in three days
+  firstVersion([{ name: "a", use: 5, effort: 2 }, { name: "b", use: 1, effort: 1 }], 2) === ["a"] :: The most useful comes first
+  firstVersion([], 5) === [] :: No wishes, empty plan
+eval:
+  4 / 1 > 5 / 10 | false | 4 | 0.5
+? Why real texts before the design? | The design must fit the content, not the other way round | Texts can be added only before the CSS has been loaded | A design without any text is forbidden in most countries | Since the texts decide which server has to be rented later | Many projects are late because the texts are missing.
+? The client wants “everything the competitor has”. What do you ask? | What do your visitors come for? | How much did their site cost them? | May we copy the pages of the others? | Which of their colors do you like? | Others may not know what works either.
+? How many people should you show your paper sketch to? | A few, one after the other, with a small task | Nobody, so that no one can take your idea away | All future visitors, before you begin the work | Only other designers, since they know about it | Changing paper costs nothing.
+
+= Capstone 2: structure and content | Write all pages in good HTML.
+web: Write the start page of **your** site, without CSS and scripts. Checked are: frame with `lang`, title and description; `header` with `nav` (at least three links), `main`, `footer`; exactly one `h1`, and headings that skip no level; at least one picture with `alt`, width and height; at least 40 words of text; no `div`; every link has a text.
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+
+  </head>
+  <body>
+
+  </body>
+  </html>
+  ---
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>School garden – next dates and plants</title>
+    <meta name="description" content="When helpers are needed in the school garden, what is growing now, and how to sign up.">
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/plants">Plants</a></li>
+          <li><a href="/sign-up">Sign up</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <h1>Our school garden</h1>
+      <img src="pics/mountain.svg" alt="The garden below the hills" width="400" height="240">
+      <p>Every Saturday, parents and children look after forty beds, a small greenhouse and three apple trees. Nobody has to know anything about plants. We show you what to do, and at the end there is soup for everyone.</p>
+      <h2>Next dates</h2>
+      <ul>
+        <li>May 3, 9:00: sowing beans</li>
+        <li>May 10, 9:00: building a fence</li>
+      </ul>
+      <p><a href="/sign-up">Sign up for a date</a></p>
+    </main>
+    <footer><p>Contact: <a href="mailto:garden@example.org">garden@example.org</a></p></footer>
+  </body>
+  </html>
+  ---
+  document.doctype && document.documentElement.lang && document.title.length > 5 && ($('meta[name="description"]')?.content.length ?? 0) >= 40 :: Frame, title and description
+  $$("header nav a, nav a").length >= 3 && $$("main").length === 1 && !!$("footer") :: Header with menu, main and footer
+  $$("h1").length === 1 && $$("h1,h2,h3,h4").map(h => +h.tagName[1]).every((n, i, l) => i === 0 ? n === 1 : n <= l[i - 1] + 1) :: One h1, and no level is skipped
+  $$("img").length > 0 && $$("img").every(i => i.hasAttribute("alt") && i.getAttribute("width") && i.getAttribute("height")) :: The pictures are complete
+  text("main").split(" ").length >= 40 && !$("div") :: Enough text, and no div
+  $$("a").every(a => text(a).length > 1 || a.querySelector("img[alt]")) && !$$("a").some(a => /^(click here|here|more)$/i.test(text(a))) :: Every link says where it leads
+match: Which mistake do you look for how?
+  a level of headings is missing = look at the outline of the page
+  a link leads nowhere = click through all, or use a link checker
+  the text is hard to understand = read it aloud
+  a picture says nothing = cover it: is something missing?
+sort: Finished for this step?
+  Finished: All pages can be read without CSS ; Each page has its own title
+  Not yet: “Text follows” on the page about us
+order: Write a page people read.
+  The most important in the first sentence
+  Headings that say something
+  Short paragraphs
+  What to do next
+spot: What does a careful reader notice?
+  Sign up for a date
+  * Welcome to our website! :: Says nothing. Begin with what people come for.
+  * We are looking forward to seeing you (last changed 2019) :: Out of date. Either care for dates or leave them out.
+  * Photo of a child without asking the parents :: Ask first, and in writing.
+? Who should write the texts? | Whoever knows the topic, with your help for form and length | Always the programmer, since the texts are part of the code | A machine alone, because nobody reads them all the way through | The visitors, after the site has been published for a while | An AI may help with a draft. Someone must check every fact.
+? How do you know that the structure is right? | The page makes sense when only heard, or read without CSS | The page has more elements than the one of the competitor | The page looks good on the large screen of the designer | The page can be printed on exactly one sheet of paper | Turn off the styles once and look.
+? The page has 2,000 words. What do you do? | Cut what nobody needs, and divide the rest | Make the letters smaller so that it fits | Hide everything behind one large button at the very top | Leave it, since long texts look important | Every sentence should have a reason to be there.
+
+= Capstone 3: design | Give your site its look.
+web: Style **your** page. Paste your HTML from the last lesson, or take the short one here, and add the CSS. Checked are: at least four variables; readable text (contrast at least 4.5 in `p`, at least 16 pixels, line height at least 1.4); lines not longer than about 800 pixels at a width of 1200; a layout with flex or grid; nothing sticks out at 320; links in the `nav` at least 40 pixels high; `:focus-visible`.
+  <style>
+
+  </style>
+  <header><nav><a href="/">Home</a> <a href="/plants">Plants</a> <a href="/sign-up">Sign up</a></nav></header>
+  <main>
+    <h1>Our school garden</h1>
+    <p>Every Saturday, parents and children look after forty beds, a small greenhouse and three apple trees.</p>
+    <img src="pics/mountain.svg" alt="The garden below the hills" width="400" height="240">
+  </main>
+  <footer><p>Contact: garden@example.org</p></footer>
+  ---
+  <style>
+    :root { --green: #1f4d2b; --ground: #fbfaf5; --text: #22281f; --space: 20px; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--ground); color: var(--text); font-family: Georgia, serif; font-size: 1.125rem; line-height: 1.6; }
+    header, footer { background: var(--green); padding: 8px var(--space); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    nav a { color: white; padding: 10px 12px; }
+    footer p { color: white; }
+    main { width: min(100% - 32px, 700px); margin: var(--space) auto; }
+    h1 { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.15; color: var(--green); }
+    img { max-width: 100%; height: auto; border-radius: 12px; }
+    :focus-visible { outline: 3px solid orange; outline-offset: 2px; }
+  </style>
+  <header><nav><a href="/">Home</a> <a href="/plants">Plants</a> <a href="/sign-up">Sign up</a></nav></header>
+  <main>
+    <h1>Our school garden</h1>
+    <p>Every Saturday, parents and children look after forty beds, a small greenhouse and three apple trees.</p>
+    <img src="pics/mountain.svg" alt="The garden below the hills" width="400" height="240">
+  </main>
+  <footer><p>Contact: garden@example.org</p></footer>
+  ---
+  w: 1200
+  (src.match(/--[\w-]+\s*:/g) || []).length >= 4 && /:focus-visible/.test(src) :: Four variables and a visible focus
+  parseFloat(css("main p", "font-size")) >= 16 && parseFloat(css("main p", "line-height")) / parseFloat(css("main p", "font-size")) >= 1.4 :: The text is large and airy enough
+  box("main p").width <= 820 :: The lines are not too long
+  ((a, b) => { const L = s => { const v = s.match(/[\d.]+/g).slice(0, 3).map(x => x / 255).map(x => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }; let e = $("main p"), bg = "rgba(0, 0, 0, 0)"; while (e && bg === "rgba(0, 0, 0, 0)") { bg = css(e, "background-color"); e = e.parentElement; } if (bg === "rgba(0, 0, 0, 0)") bg = "rgb(255, 255, 255)"; const x = L(css("main p", "color")), y = L(bg); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) >= 4.5; })() :: The contrast of the text is at least 4.5
+  $$("*").some(x => /flex|grid/.test(css(x, "display"))) :: There is a layout with flex or grid
+  w: 320
+  document.documentElement.scrollWidth <= innerWidth :: Nothing sticks out on a phone
+  $$("nav a").every(a => box(a).height >= 40) :: The links are large enough for a finger
+match: Which decision belongs to which feeling?
+  much empty space = calm and valuable
+  a strong accent color = lively, look here
+  a serif typeface = classic, a little like a book
+  round corners = friendly and soft
+sort: Design or decoration?
+  Design: The date stands out ; The button is where one expects it
+  Decoration: A shadow below every word ; A picture of a handshake
+order: Check a design.
+  Look at it from two meters away: what do you see first?
+  Look at it in gray: does the order still work?
+  Make the window narrow
+  Try it with twice as much text
+  Go through it with the keyboard
+eval:
+  Math.min(1200 - 32, 700) | 1168 | 1200 | 732
+  1.125 * 16 | 16 | 17.125 | 14.2
+spot: What would you take away?
+  One picture of the real garden
+  * Three different typefaces :: Two are enough for the whole site.
+  * A slider with five pictures at the top :: Hardly anyone sees more than the first.
+  * An icon in front of each paragraph :: If everything is marked, nothing is.
+? You like two designs. How do you decide? | Give both to people with the same task, and watch | Take the one that needed more hours of your work | Let the program draw one of them by chance | Mix both, so that each has half of the page | Taste is hard to argue about, tasks are not.
+? How do you learn to design better? | Look closely at good pages, and rebuild small parts | Wait until you have the right feeling for beauty | Wait until you have developed the right feeling for beauty | Use only colors that no one has used before you | Ask what makes it work: space, size, order.
+
+= Capstone 4: behavior | Add what makes your site useful.
+web: Build the sign-up page of the garden, with everything you know. Load the dates from `/api/breads` (our practice server has only breads, so take `name` as the name of the date and `stock` as the free places). Show them as radio buttons, with `Rye (7 free)` as the label; those without places are disabled. The form also has a labeled field `Name`. On sending: without a name or choice, `role="alert"` says what is missing. Otherwise send `{ name, date }` by POST to `/api/orders`, and show `Thank you, Ana! See you: Rye.` in `role="status"`, and hide the form.
+  <h1>Sign up</h1>
+  <form>
+    <fieldset><legend>Date</legend></fieldset>
+    <label>Name <input name="name"></label>
+    <button>Sign up</button>
+    <p role="alert"></p>
+  </form>
+  <p role="status"></p>
+  <script>
+
+  </script>
+  ---
+  <h1>Sign up</h1>
+  <form>
+    <fieldset><legend>Date</legend></fieldset>
+    <label>Name <input name="name"></label>
+    <button>Sign up</button>
+    <p role="alert"></p>
+  </form>
+  <p role="status"></p>
+  <script>
+    const form = document.querySelector("form"), problem = document.querySelector('[role="alert"]'), status = document.querySelector('[role="status"]'), button = form.querySelector("button");
+    async function getJson(url, options) {
+      const response = await fetch(url, options);
+      if (!response.ok) throw new Error(response.status);
+      return response.json();
+    }
+    async function start() {
+      try {
+        for (const d of await getJson("/api/breads")) {
+          const label = document.createElement("label"), radio = document.createElement("input");
+          Object.assign(radio, { type: "radio", name: "date", value: d.name, disabled: d.stock === 0 });
+          label.append(radio, ` ${d.name} (${d.stock} free)`);
+          form.querySelector("fieldset").append(label);
+        }
+      } catch {
+        problem.textContent = "The dates could not be loaded. Please try again later.";
+      }
+    }
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const data = new FormData(form), name = data.get("name").trim(), date = data.get("date");
+      problem.textContent = !date ? "Please choose a date." : !name ? "Please enter your name." : "";
+      if (problem.textContent) return;
+      button.disabled = true;
+      try {
+        await getJson("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, date }) });
+        form.hidden = true;
+        status.textContent = `Thank you, ${name}! See you: ${date}.`;
+      } catch {
+        problem.textContent = "That did not work. Your input is still here. Please try again.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+    start();
+  </script>
+  ---
+  (await wait(80), $$("input[type=radio]").map(r => text(r.labels[0])).join()) === "Rye (7 free),Oat (0 free),Spelt (2 free),Corn (9 free)" :: Four dates with their free places
+  $$("input[type=radio]").map(r => r.disabled).join() === "false,true,false,false" :: The full one cannot be chosen
+  (await submit("form"), text('[role="alert"]').length > 5 && calls.every(c => c.method === "GET")) === true :: Without a choice there is a hint, and nothing is sent
+  (await click($$("input[type=radio]")[0]), await submit("form"), /name/i.test(text('[role="alert"]'))) === true :: Then the name is missing
+  (await type("[name=name]", "Ana"), await submit("form"), await wait(80), text('[role="status"]')) === "Thank you, Ana! See you: Rye." :: A complete form is confirmed
+  $("form").hidden === true && calls.at(-1).body?.name === "Ana" && calls.at(-1).body?.date === "Rye" :: The right data was sent, and the form is gone
+match: Which case is covered where?
+  the server does not answer when loading = the catch in start
+  someone presses twice = the disabled button
+  the sending fails = the input stays, with a message
+  a date is full = disabled in the form, and checked again on the server
+sort: Does your site need a script for it?
+  No: A menu that wraps ; Questions that fold open ; A form that is simply sent
+  Yes: Show free places without loading the page again
+order: Add behavior without breaking anything.
+  The page works without a script
+  Improve one thing with a script
+  Test the case in which it fails
+  Test with the keyboard
+  Go on with the next
+eval:
+  [..."ab"].entries().next().value | [0, 1] | 'a' | {0: 'a'}
+  Object.assign({ a: 1 }, { b: 2 }) | {b: 2} | [{a: 1}, {b: 2}] | {a: 1}
+? The script does not load on a bad connection. What should still work? | Reading, and best also sending the form | Nothing, the page may then stay empty | Only the pictures and the background colors | The animation at the start of the page | This idea is called progressive enhancement.
+? Where does a small site without a server of its own send its form? | To a form service, or a small function at the host | To the browser of the next visitor of the page | To the file index.html, which then stores the data | Nowhere, so every form has to be left out of it | Check what happens to people’s data there.
+
+= Capstone 5: finish and go on | Check, publish, and choose your next step.
+js: Your last check, as a program. Write `ready(site)`: `site` is a list of pages `{ path, title, description, links }`. Return a sorted list of problems, such as `/a: title` (missing), `/a: description` (missing or shorter than 50), `/b: same title as /a` (for the later page), and `/a: broken link /x` (a link that begins with `/` and leads to no page).
+  // Your code
+  ---
+  function ready(site) {
+    const problems = [], paths = new Set(site.map(p => p.path)), titles = new Map();
+    for (const p of site) {
+      if (!p.title) problems.push(`${p.path}: title`);
+      else if (titles.has(p.title)) problems.push(`${p.path}: same title as ${titles.get(p.title)}`);
+      else titles.set(p.title, p.path);
+      if ((p.description ?? "").length < 50) problems.push(`${p.path}: description`);
+      for (const l of p.links ?? []) if (l.startsWith("/") && !paths.has(l)) problems.push(`${p.path}: broken link ${l}`);
+    }
+    return problems.sort();
+  }
+  ---
+  ready([{ path: "/", title: "Home", description: "x".repeat(60), links: ["/"] }]) === [] :: A good site has no problems
+  ready([{ path: "/", title: "", description: "short", links: ["/x", "https://e.org"] }]) === ["/: broken link /x", "/: description", "/: title"] :: Finds title, description and broken link
+  ready([{ path: "/a", title: "T", description: "x".repeat(60), links: [] }, { path: "/b", title: "T", description: "x".repeat(60), links: [] }]) === ["/b: same title as /a"] :: Notices equal titles
+match: What have you used from each stage?
+  Stage 1 = the right element for each thing
+  Stage 2 = a look that fits every screen
+  Stage 3 = state, draw, events
+  Stage 4 = data, access, speed, safety, publishing
+order: Publish your site today.
+  Put the files into a repository
+  Connect it with a free host
+  Open the address on your phone
+  Send it to one person who will use it
+  Write down what this person stumbles over
+  Improve it, and publish again
+sort: Which next step fits?
+  Toward design: Typography and color ; Interviews with users
+  Toward programming: TypeScript and a framework ; A server with a database
+  Toward access: Working with a screen reader every week
+prompt: Write three sentences to a friend about the site you have built: what it does, what you are proud of, and what you want to improve next.
+  + Says what it does :: site|page|shows|lets|helps
+  + Names something good :: proud|like|works|happy|glad|good|best
+  + Names a next step :: next|improve|want|will|later|plan
+  = I built a site for our school garden, where parents can see dates and sign up. I am proud that it works on every phone and with the keyboard alone. Next I want to add photos and a calendar that one can subscribe to.
+spot: One year later. What do you find on your site?
+  The dates of this month
+  * “Coming soon” from last spring :: Do it or take it away.
+  * A package with a known security hole :: Update regularly, at least every few months.
+  * Three dead links to other sites :: Let a link checker run each month.
+eval:
+  new Set(["/", "/a"]).has("/b") | true | undefined | '/b'
+  "x".repeat(3) + "y" | 'x3y' | 'xyxyxy' | 4
+? What keeps a site alive? | Someone who feels responsible and has time | The newest framework that can be found | A design that is changed each month | As many pages as can be written in a year | Plan the care before the launch.
+? A new way of building pages is praised everywhere. What do you do? | Try it with something small, and judge by your needs | Rebuild all of your sites with it before the weekend | Ignore everything new for the rest of your life as a rule | Wait until everybody uses it, and then learn it by heart | HTML, CSS and JavaScript last longer than any tool.
+? What have you learned in this course? | To build complete websites that work for everyone | To earn money with pages without any further work | To know all elements and properties by heart | To build pages that never have to be changed again | Congratulations. Now build something that someone needs!
