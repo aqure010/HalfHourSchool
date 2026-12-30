@@ -5,10 +5,37 @@
 // Shows a learner's page and checks it. This frame is sandboxed: it cannot reach the site, its storage or the network.
 (() => {
   const up = m => parent.postMessage(m, '*'), wait = ms => new Promise(r => setTimeout(r, ms));
-  const show = v => { if (typeof v === 'string') return v; if (v instanceof Element) return `<${v.tagName.toLowerCase()}>`; if (v instanceof Error) return `${v.name}: ${v.message}`; if (typeof v === 'function') return `function ${v.name}`; try { return JSON.stringify(v) ?? String(v); } catch { return String(v); } };
+  /*fmt*/const fmt = (v, d = 0) => { const t = typeof v; if (t === 'string') return `'${v}'`; if (t === 'function') return `function ${v.name || '(no name)'}`; if (t === 'bigint') return `${v}n`; if (v === null || t !== 'object') return Object.is(v, -0) ? '-0' : String(v); if (v instanceof Error) return `${v.name}: ${v.message}`;
+    const kind = Object.prototype.toString.call(v).slice(8, -1); if (v.nodeType === 1) return `<${v.tagName.toLowerCase()}>`; if (kind === 'Date') return isNaN(v) ? 'Invalid Date' : v.toISOString(); if (kind === 'RegExp') return String(v); if (kind === 'Promise') return 'Promise'; if (d > 4) return '…'; const n = x => fmt(x, d + 1);
+    if (Array.isArray(v)) return `[${v.map(n).join(', ')}]`; if (kind === 'Map') return `Map {${[...v].map(([a, b]) => `${n(a)} => ${n(b)}`).join(', ')}}`; if (kind === 'Set') return `Set {${[...v].map(n).join(', ')}}`;
+    const name = v.constructor?.name; return `${name && name !== 'Object' ? name + ' ' : ''}{${Object.entries(v).map(([k, x]) => `${k}: ${n(x)}`).join(', ')}}`; };
+  const show = v => typeof v === 'string' ? v : fmt(v);/*end*/
+  const FMT = document.currentScript.textContent.match(/\/\*fmt\*\/([^]*?)\/\*end\*\//)[1];
+  const judge = async (tests, help, show, fmt) => {
+    const Run = (async () => {}).constructor, names = Object.keys(help), value = x => new Run(...names, `return (${x})`)(...Object.values(help)), results = [], isObj = x => x !== null && typeof x === 'object';
+    for (const t of tests) {
+      const i = t.lastIndexOf(' :: '), expr = t.slice(0, i), r = { ok: false, msg: t.slice(i + 4), got: '' }, at = expr.lastIndexOf(' === '), even = x => ['()', '[]', '{}'].every(([a, b]) => x.split(a).length === x.split(b).length), cut = at > 0 && !/&&|\|\||=>.*=>/.test(expr) && even(expr.slice(0, at)) && even(expr.slice(at)) ? at : -1;
+      try { if (cut > 0) { const a = await value(expr.slice(0, cut)), b = await value(expr.slice(cut + 5)); r.ok = a === b || Number.isNaN(a) && Number.isNaN(b) || isObj(a) && isObj(b) && fmt(a) === fmt(b); if (!r.ok) r.got = a === '' || a == null ? 'nothing' : show(a).slice(0, 120); } else r.ok = !!await value(expr); } catch (x) { r.why = String(x.message); }
+      results.push(r);
+    }
+    return results;
+  };
+  // Programs without a page run in a worker, which can be stopped when a loop never ends.
+  const inWorker = ({ src, tests, setup }) => new Promise(ok => {
+    const blob = x => URL.createObjectURL(new Blob([x], { type: 'text/javascript' }));
+    const body = `const __up = postMessage.bind(self); { const wait = ms => new Promise(r => setTimeout(r, ms));
+      ${FMT} const judge = ${judge}; let out = '', err = null, n = 0; let file = ''; const oops = x => { const line = x && x.stack && file && x.stack.split(file + ':')[1]; err ??= (x && x.name ? x.name + ': ' + x.message.replace(/^Failed to execute 'importScripts' on 'WorkerGlobalScope': /, '') : String(x)) + (line ? ' (line ' + parseInt(line) + ')' : ''); };
+      for (const k of ['log', 'info', 'warn', 'error', 'table']) console[k] = (...a) => { if (n++ < 200) out += a.map(show).join(' ') + '\\n'; };
+      addEventListener('unhandledrejection', e => { e.preventDefault(); oops(e.reason); }); addEventListener('error', e => { e.preventDefault(); oops(e.error ?? e.message); });
+      const src = ${JSON.stringify(src)}, help = { src, wait, out: () => out.trim(), lines: () => out.trim().split('\\n').filter(Boolean), near: (a, b, d = 1e-9) => Math.abs(a - b) <= d, fails: async f => { try { await f(); return ''; } catch (e) { return e && e.name || String(e); } } };
+      (async () => { try { ${setup ? `importScripts(${JSON.stringify(blob(setup))}); ` : ''}importScripts(file = ${JSON.stringify(blob(src))}); } catch (e) { oops(e); }
+        await wait(${/setTimeout|setInterval|await|Promise|\.then/.test(src) ? 500 : 10}); const tests = await judge(${JSON.stringify(tests)}, help, show, fmt); __up({ out: out.slice(0, 4000), err, tests }); })(); }`;
+    const w = new Worker(blob(body)), stop = setTimeout(() => { w.terminate(); ok({ stopped: 4 }); }, 4000);
+    w.onmessage = e => { clearTimeout(stop); w.terminate(); ok(e.data); }; w.onerror = e => { clearTimeout(stop); w.terminate(); ok({ out: '', err: e.message, tests: [] }); };
+  });
   addEventListener('message', async function once(e) {
     if (e.source !== parent || !e.data.hhs) return; removeEventListener('message', once);
-    const { src, tests = [], setup = '' } = e.data; let out = '', err = null, n = 0; const note = x => { if (n++ < 200) out += x.map(show).join(' ') + '\n'; };
+    const { src, tests = [], setup = '' } = e.data; if (e.data.js) return up({ done: true, js: true, high: 0, ...await inWorker({ src, tests, setup }) }); let out = '', err = null, n = 0; const note = x => { if (n++ < 200) out += x.map(show).join(' ') + '\n'; };
     const oops = x => { err ??= x?.name ? `${x.name}: ${x.message}` : String(x); };
     for (const k of ['log', 'info', 'warn', 'error', 'table']) console[k] = (...a) => note(a);
     const keep = new Map(), store = { getItem: k => keep.get(String(k)) ?? null, setItem: (k, v) => void keep.set(String(k), String(v)), removeItem: k => void keep.delete(String(k)), clear: () => keep.clear(), key: i => [...keep.keys()][i] ?? null, get length() { return keep.size; } };
@@ -26,12 +53,7 @@
       press: async (x, key) => { el(x).dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })); await wait(20); }, submit: async x => { el(x).requestSubmit(); await wait(20); },
       near: (a, b, d = 2) => Math.abs(a - b) <= d,
     };
-    const Run = (async () => {}).constructor, names = Object.keys(help), value = x => new Run(...names, `return (${x})`)(...Object.values(help)), results = [];
-    for (const t of tests) {
-      const i = t.lastIndexOf(' :: '), expr = t.slice(0, i), r = { ok: false, msg: t.slice(i + 4), got: '' }, at = expr.lastIndexOf(' === '), even = x => ['()', '[]', '{}'].every(([a, b]) => x.split(a).length === x.split(b).length), cut = at > 0 && !/&&|\|\||=>.*=>/.test(expr) && even(expr.slice(0, at)) && even(expr.slice(at)) ? at : -1;
-      try { if (cut > 0) { const a = await value(expr.slice(0, cut)); r.ok = a === await value(expr.slice(cut + 5)); if (!r.ok) r.got = a === '' || a == null ? 'nothing' : show(a).slice(0, 120); } else r.ok = !!await value(expr); } catch (x) { r.why = String(x.message); }
-      results.push(r);
-    }
+    const results = await judge(tests, help, show, fmt);
     const high = () => Math.max(document.body?.scrollHeight ?? 0, document.body ? document.body.getBoundingClientRect().bottom + 8 : 0);
     up({ done: true, out: out.slice(0, 4000), err, tests: results, high: high() });
     // Later output, such as after a click, goes up as well.

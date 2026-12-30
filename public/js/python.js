@@ -21,12 +21,12 @@ export function bindEditor(el, web = false) {
     if (e.key !== 'Tab') esc_ = false; }); size(); return t;
 }
 async function webInto(box, job, btn) { // the page is shown above the box, the box holds what it printed
-  let view = box.previousElementSibling; if (!view?.classList.contains('webview')) { view = document.createElement('div'); view.className = 'webview'; box.before(view); }
+  let view = box.previousElementSibling; if (!view?.classList.contains('webview')) { view = document.createElement('div'); view.className = `webview${job.web === 'js' ? ' webjs' : ''}`; box.before(view); }
   btn.disabled = true; box.hidden = false; box.innerHTML = '';
-  try { const r = await runWeb(view, { ...job, more: r => { const c = $('.webout', box); if (c) c.innerHTML = webOut(r); } }); return r.stopped ? (box.innerHTML = '<p class="pyerr"><strong>Stopped after 10 seconds.</strong></p><p class="small">A script may have a loop that never ends.</p>', null) : r; }
+  try { const r = await runWeb(view, { ...job, js: job.web === 'js', more: r => { const c = $('.webout', box); if (c) c.innerHTML = webOut(r); } }); return r.stopped ? (box.innerHTML = `<p class="pyerr"><strong>Stopped after ${r.stopped} seconds.</strong></p><p class="small">A script may have a loop that never ends.</p>`, null) : r; }
   catch (e) { box.innerHTML = `<p class="pyerr">${esc(e.message)}</p>`; return null; } finally { btn.disabled = false; }
 }
-export const webOut = r => `${r.out ? `<p class="small dim">Console</p><pre class="pyout">${esc(r.out)}</pre>` : ''}${r.err ? `<p class="pyerr">${esc(r.err)}</p>` : ''}`;
+export const webOut = r => `${r.out ? `${r.js ? '' : '<p class="small dim">Console</p>'}<pre class="pyout">${esc(r.out)}</pre>` : r.js && !r.err && !r.tests?.length ? '<p class="dim small">The program ran and printed nothing.</p>' : ''}${r.err ? `<p class="pyerr">${esc(r.err)}</p>` : ''}`;
 export async function runInto(box, job, btn) {
   if (job.web) return webInto(box, job, btn);
   btn.disabled = true; box.hidden = false; box.innerHTML = '<p class="dim small">Running… The first run loads Python, about 6 MB. Data and chart libraries add a few more.</p>';

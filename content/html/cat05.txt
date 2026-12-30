@@ -1,0 +1,1230 @@
+= Your first program | Print, store and name values.
+HTML is the structure of a page and CSS its look. **JavaScript** is its behavior. Before you touch pages, you learn the language itself. `console.log` prints a value.
+```
+const name = "Ana";
+let visits = 3;
+visits = visits + 1;
+console.log(name, visits);      // Ana 4
+```
+`const` names a value that stays the same. `let` names one that may change. `//` begins a note for people.
+run: Press Run. Then change the name and add a line of your own.
+  const name = "Ana";
+  let visits = 3;
+  visits = visits + 1;
+  console.log("Hello, " + name);
+  console.log("Visits:", visits);
+match: What is each part of `let price = 4;`?
+  let = makes a new name whose value may change
+  price = the name you choose
+  4 = the value that is stored
+  ; = marks the end of the instruction
+js: Store the text `Lima` in the constant `city` and the number `19` in the variable `degrees`. Then raise `degrees` by 2 and print both.
+  // Your code
+  ---
+  const city = "Lima";
+  let degrees = 19;
+  degrees = degrees + 2;
+  console.log(city, degrees);
+  ---
+  city === "Lima" :: city holds the text Lima
+  degrees === 21 :: degrees is 21 at the end
+  /const\s+city/.test(src) && /let\s+degrees/.test(src) :: city is a constant, degrees is a variable
+  out().includes("Lima") && out().includes("21") :: Both are printed
+out: What does the program print?
+  let a = 5;
+  let b = a;
+  a = 10;
+  console.log(a, b);
+  ---
+  10 10
+  5 5
+  5 10
+  why: `b = a` copies the value of that moment. Later changes to `a` do not reach `b`.
+sort: const or let?
+  const: The name of the shop ; The tax rate in this program
+  let: The score during a game ; The number of clicks so far
+spot: Which lines are wrong?
+  const color = "red";
+  * const total; :: A constant needs its value at once.
+  * let 2nd = "Bo"; :: A name may not begin with a digit.
+  let itemCount = 0;
+? What happens with `const x = 1; x = 2;`? | The program stops with a TypeError | The value changes to 2 without a word | Both of the values are kept in a list | The second line is quietly left out | “Assignment to constant variable.”
+? Which name says most? | `daysUntilTrip` | `d` | `x2` | `theNumberThing` | Several words are joined with capital letters: camelCase.
+
+= Numbers | Calculate and round.
+eval:
+  7 / 2 | 3 | 4 | 3.2
+  7 % 3 | 2 | 2.33 | 21
+  2 ** 4 | 8 | 6 | 24
+  10 - 2 * 3 | 24 | 12 | -16
+  0.1 + 0.2 | 0.3 | 0.12 | 0.1
+> `%` gives the rest of a division, `**` is a power. The last result surprises everyone: most decimal numbers are stored with a tiny error.
+match: What does it do?
+  Math.round(2.6) = rounds to the nearest whole number: 3
+  Math.floor(2.6) = rounds down: 2
+  Math.max(3, 9, 5) = takes the largest: 9
+  (3.14159).toFixed(2) = makes the text "3.14"
+  x += 5 = adds 5 to x
+js: Three breads cost $4.50 each, and delivery is $2. Store the sum in `total`, and the price for each of 4 people in `share`.
+  const price = 4.5;
+  // Your code
+  ---
+  const price = 4.5;
+  const total = price * 3 + 2;
+  const share = total / 4;
+  ---
+  total === 15.5 :: The total is 15.5
+  share === 3.875 :: Each person pays 3.875
+js: `seconds` is 3725. Work out `hours`, `minutes` and `rest`, so that 3725 seconds are 1 hour, 2 minutes and 5 seconds. It must work for other numbers too.
+  const seconds = 3725;
+  // Your code
+  ---
+  const seconds = 3725;
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds % 3600 / 60);
+  const rest = seconds % 60;
+  ---
+  hours === 1 :: One hour
+  minutes === 2 :: Two minutes
+  rest === 5 :: Five seconds
+  src.includes("%") :: The rest is worked out with %
+sort: What is the result?
+  A number: 5 * 2 ; Number("12") ; Math.min(4, 1)
+  A text: (2.5).toFixed(1) ; "5"
+  NaN, not a number: Number("ten")
+order: Work out 2 + 3 * (4 - 1) ** 2 as JavaScript does.
+  4 - 1 is 3
+  3 ** 2 is 9
+  3 * 9 is 27
+  2 + 27 is 29
+? How do you test whether `n` is even? | `n % 2 === 0` | `n / 2 === 0` | `n === 2` | `n % 2 === 1` | An even number leaves no rest.
+? How do shops store amounts of money without errors? | In cents, as whole numbers | As texts with a dollar sign | With `Math.round` at the end of the year | In two variables of the same name | 450 cents instead of 4.5 dollars.
+
+= Texts | Build and take apart strings.
+```
+const name = "Ana";
+const text = `Hello, ${name}! You have ${2 + 3} letters.`;
+```
+A text in backticks is a **template**: inside `${...}` you can put any value or calculation.
+run: Try other methods: `.toLowerCase()`, `.slice(0, 3)`, `.replace("rye", "oat")`.
+  const text = "Fresh rye bread";
+  console.log(text.length);
+  console.log(text.toUpperCase());
+  console.log(text.includes("rye"));
+  console.log(text[0], text.at(-1));
+eval:
+  "bread".length | 4 | 6 | 'bread'
+  "bread".slice(1, 3) | 'bre' | 'br' | 'rea'
+  "a-b-c".split("-") | 'abc' | ['a-b-c'] | 3
+  "  Ana ".trim() | 'Ana ' | '  Ana' | 3
+  "5" + 3 | 8 | '8' | 53
+> `+` with a text joins. If a number comes from an input field, it is a text: turn it into a number first, with `Number(...)`.
+js: Write into `line` the text `3 x Rye = $12.00`, built with a template from the three constants. The amount always has two decimals.
+  const count = 3;
+  const bread = "Rye";
+  const price = 4;
+  // Your code
+  ---
+  const count = 3;
+  const bread = "Rye";
+  const price = 4;
+  const line = `${count} x ${bread} = $${(count * price).toFixed(2)}`;
+  ---
+  line === "3 x Rye = $12.00" :: The line is right
+  /`/.test(src) && !/12/.test(src) :: It is worked out in a template
+js: `mail` holds an address with spaces and capital letters. Store the clean form (no spaces at the ends, small letters) in `clean`, and the part after the `@` in `domain`.
+  const mail = "  Ana@Example.ORG ";
+  // Your code
+  ---
+  const mail = "  Ana@Example.ORG ";
+  const clean = mail.trim().toLowerCase();
+  const domain = clean.split("@")[1];
+  ---
+  clean === "ana@example.org" :: The address is clean
+  domain === "example.org" :: The domain is right
+match: What does it do?
+  .includes("x") = says whether x occurs in it
+  .indexOf("x") = gives the first position, or -1
+  .slice(-3) = takes the last three characters
+  .padStart(2, "0") = fills up to two characters at the front
+  .replaceAll("a", "b") = exchanges every a for b
+sort: What does it give back?
+  A text: "ana".toUpperCase() ; "bread".slice(0, 2)
+  A number: "bread".length ; "bread".indexOf("r")
+  true or false: "bread".includes("ea")
+order: Greet someone by first name from "ruiz, ana".
+  Split the text at the comma
+  Take the second part
+  Remove the spaces
+  Make the first letter large
+  Put it into the greeting
+? `name.toUpperCase();` stands alone in a line. What is wrong? | The result is not stored anywhere | It can only be used with a number | The method has to be written in capitals | A text can be changed only once in a program | Texts never change. Write `name = name.toUpperCase();`.
+? What is `"abc"[3]`? | `undefined`, since counting begins at 0 | `"c"`, since it is the third letter | An error that ends the program | An empty text with no letters | The positions are 0, 1 and 2.
+
+= Compare and decide | Let the program choose.
+```
+if (age < 6) {
+  price = 0;
+} else if (age < 18) {
+  price = 5;
+} else {
+  price = 9;
+}
+```
+eval:
+  3 === "3" | true | '3' | undefined
+  "a" < "b" | false | 'a' | null
+  5 >= 5 && 2 > 3 | true | 5 | undefined
+  5 !== 9 | false | 4 | undefined
+  !(3 > 1) | true | 3 | null
+> Always compare with `===` and `!==`. The older `==` turns values into each other first, and `0 == ""` is then true.
+match: What does the sign mean?
+  === = is equal, in value and type
+  !== = is not equal
+  && = and: both must be true
+  || = or: at least one must be true
+  ! = not: turns true into false
+js: Set `shipping`: free (0) from 50 dollars on, otherwise 5, and 12 for `country` other than `"US"`, whatever the amount.
+  const amount = 60;
+  const country = "PE";
+  let shipping;
+  // Your code
+  ---
+  const amount = 60;
+  const country = "PE";
+  let shipping;
+  if (country !== "US") {
+    shipping = 12;
+  } else if (amount >= 50) {
+    shipping = 0;
+  } else {
+    shipping = 5;
+  }
+  ---
+  shipping === 12 :: An order to another country costs 12
+  new Function(src.replace('"PE"', '"US"') + "; return shipping")() === 0 :: Within the US, 60 dollars ship for free
+  new Function(src.replace('"PE"', '"US"').replace("60", "50") + "; return shipping")() === 0 :: 50 dollars are enough
+  new Function(src.replace('"PE"', '"US"').replace("60", "49") + "; return shipping")() === 5 :: Below that it costs 5
+run: The short form for two cases: `condition ? yes : no`. Change the number.
+  const items = 1;
+  console.log(`${items} ${items === 1 ? "item" : "items"} in your basket`);
+out: What does it print?
+  const degrees = 25;
+  if (degrees > 10) {
+    console.log("mild");
+  } else if (degrees > 20) {
+    console.log("warm");
+  }
+  ---
+  warm
+  mild⏎warm
+  25
+  why: The first condition that is true wins. The larger limit must be tested first.
+sort: Counts as true or as false in an `if`?
+  True: "hello" ; 42 ; an empty list []
+  False: 0 ; "" ; null ; undefined
+order: Decide on the price of a ticket.
+  Read the age
+  Test for the youngest group
+  Test for the next group
+  Take the normal price in all other cases
+  Show the price
+? `if (x = 5)` instead of `if (x === 5)`. What happens? | x becomes 5, and the condition counts as true | The browser corrects it into a comparison by itself | The program compares both values as if they were texts | Nothing, because one sign or three signs mean the same | Editors warn of this.
+? `const name = input || "guest";` What does it do? | Takes “guest” if the input is empty | Stores both words in one text | Compares the input with “guest” | Asks the visitor for a name again | With `??` only null and undefined count as missing, not 0 or "".
+
+= Project: a price calculator | Combine values and decisions.
+js: Work out the price of a museum visit. `adults` pay 12, `children` pay 5. From 10 people on, there are 20% off. On `"Monday"` everything is half price instead (no other discount). Store the result in `total` and the sentence `5 people: $46.00` in `text` (`1 person` for one).
+  const adults = 3;
+  const children = 2;
+  const day = "Friday";
+  // Your code
+  ---
+  const adults = 3;
+  const children = 2;
+  const day = "Friday";
+  const people = adults + children;
+  let total = adults * 12 + children * 5;
+  if (day === "Monday") {
+    total = total * 0.5;
+  } else if (people >= 10) {
+    total = total * 0.8;
+  }
+  const text = `${people} ${people === 1 ? "person" : "people"}: $${total.toFixed(2)}`;
+  ---
+  total === 46 :: Three adults and two children pay 46
+  text === "5 people: $46.00" :: The sentence is right
+  new Function(src.replace("adults = 3", "adults = 10").replace("children = 2", "children = 0") + "; return total")() === 96 :: Ten people get 20% off
+  new Function(src.replace("adults = 3", "adults = 10").replace("children = 2", "children = 0").replace("Friday", "Monday") + "; return total")() === 60 :: On Monday it is half price, with no other discount
+  new Function(src.replace("adults = 3", "adults = 1").replace("children = 2", "children = 0") + "; return text")() === "1 person: $12.00" :: One person is written in the singular
+match: Which test case checks which rule?
+  9 people and 10 people = the limit of the discount
+  10 people on Monday = only one discount at a time
+  1 person = the singular
+  0 people = what should happen here at all?
+sort: Should this value stand at the top as a constant?
+  Yes: The price for adults ; The limit of 10 people
+  No: The total ; The sentence with the result
+order: From a description to a program.
+  Read the rules and mark the numbers
+  Work out one example by hand
+  Write the program for this example
+  Try the limits
+  Give the values clear names
+spot: Which lines hide a mistake?
+  const people = adults + children;
+  * if (people > 10) { total *= 0.8; } :: “From 10 on” includes 10: `>=`.
+  * total * 0.5; :: The result is not stored.
+  * if (day === "monday") :: A capital letter makes a difference.
+eval:
+  (46).toFixed(2) | 46 | '46' | 46.00
+  60 * 0.8 | 52 | 40 | 75
+  `${1 + 1} x` | '1 + 1 x' | '11 x' | 2
+? Why not write the 12 at three places in the program? | If the price changes, one place is easily forgotten | A number may be used only once in each program | Because numbers need more memory than names do | The program would work out the price three times | One constant `ADULT_PRICE`, used three times.
+? The rules contradict each other: Monday **and** 10 people. What do you do? | Ask the person who knows the rules | Take the cheaper price without telling | Leave this case out of the program | Take the price that is easier to program | Programming often begins with good questions.
+
+= Functions | Give a task a name.
+```
+function area(width, height) {
+  return width * height;
+}
+area(3, 4);        // 12
+```
+`width` and `height` are **parameters**. `return` hands the result back and ends the function.
+run: Call the function with other values. What happens if you leave out the `return`?
+  function area(width, height) {
+    return width * height;
+  }
+  console.log(area(3, 4));
+  console.log(area(10, 2) + 5);
+match: What is it called?
+  function = the word that begins it
+  width, height = the parameters
+  area(3, 4) = a call, with 3 and 4 as arguments
+  return = the word that hands back the result
+js: Write the function `greet(name)` that returns `Hello, Ana!` for `"Ana"`, and `Hello!` if the name is empty.
+  // Your code
+  ---
+  function greet(name) {
+    if (!name) {
+      return "Hello!";
+    }
+    return `Hello, ${name}!`;
+  }
+  ---
+  greet("Ana") === "Hello, Ana!" :: Greets Ana
+  greet("Bo") === "Hello, Bo!" :: Greets others too
+  greet("") === "Hello!" :: Copes with an empty name
+A shorter way, the **arrow function**: `const double = x => x * 2;`. With one expression, the result is returned without `return`.
+js: Write `toFahrenheit` as an arrow function: degrees Celsius times 1.8 plus 32. Then `isHot(celsius)`, true from 86 degrees Fahrenheit on. It must use the first function.
+  // Your code
+  ---
+  const toFahrenheit = c => c * 1.8 + 32;
+  const isHot = c => toFahrenheit(c) >= 86;
+  ---
+  toFahrenheit(100) === 212 :: Water boils at 212
+  toFahrenheit(0) === 32 :: And freezes at 32
+  isHot(30) === true && isHot(29) === false :: 30 degrees Celsius is hot, 29 is not
+  /=>/.test(src) && (src.match(/1\.8/g) || []).length === 1 :: An arrow function, and the formula stands only once
+out: What does it print?
+  function add(a, b) {
+    a + b;
+  }
+  console.log(add(2, 3));
+  ---
+  5
+  23
+  0
+  why: Without `return`, a function gives back `undefined`.
+eval:
+  ((a, b) => a - b)(10, 4) | 14 | -6 | 10
+  ((name = "guest") => name)() | undefined | '' | 'name'
+  typeof (x => x) | 'object' | 'number' | 'arrow'
+sort: A good function?
+  Good: Does one thing, and its name says which ; Returns its result
+  Poor: 200 lines long ; Changes five variables outside of itself
+? What is the difference between `area` and `area(3, 4)`? | `area` is the function itself, the other calls it | `area` calls it without any of the parameters | There is none, as the numbers are optional here | `area` is the result of the last call before | You will soon hand over functions without calling them.
+? A variable is made inside a function. Who can use it? | Only the code inside the function | All programs on the same page | Every function with the same name | Only the line that comes after it | This is its **scope**.
+
+= Loops | Repeat work.
+```
+for (let i = 1; i <= 3; i++) {
+  console.log(i);
+}
+```
+Read it like this: begin with `i = 1`. As long as `i <= 3`, run the block. After each round, raise `i` by 1.
+run: Print the 7 times table. Then only every second line.
+  for (let i = 1; i <= 10; i++) {
+    console.log(`${i} x 7 = ${i * 7}`);
+  }
+match: Look at `for (let i = 0; i < 5; i++)`.
+  let i = 0 = the start
+  i < 5 = the condition to go on
+  i++ = what happens after each round
+  the block in curly brackets = what is repeated
+js: Write `sumTo(n)` that adds up all whole numbers from 1 to `n`, with a loop.
+  // Your code
+  ---
+  function sumTo(n) {
+    let sum = 0;
+    for (let i = 1; i <= n; i++) {
+      sum += i;
+    }
+    return sum;
+  }
+  ---
+  sumTo(4) === 10 :: 1 + 2 + 3 + 4 is 10
+  sumTo(100) === 5050 :: Works for 100
+  sumTo(0) === 0 :: Nothing to add gives 0
+`while` repeats as long as a condition is true, when you do not know how many rounds it takes.
+js: Money grows by 5% a year. Write `yearsToDouble(amount)` that returns after how many years it is at least twice as much. Use `while`.
+  // Your code
+  ---
+  function yearsToDouble(amount) {
+    const goal = amount * 2;
+    let years = 0;
+    while (amount < goal) {
+      amount *= 1.05;
+      years++;
+    }
+    return years;
+  }
+  ---
+  yearsToDouble(100) === 15 :: 100 dollars need 15 years
+  yearsToDouble(7) === 15 :: Every amount needs the same time
+  /while/.test(src) :: Uses while
+out: What does it print?
+  let text = "";
+  for (let i = 3; i > 0; i--) {
+    text += i;
+  }
+  console.log(text);
+  ---
+  6
+  123
+  3210
+  why: `i--` counts down. A text plus a number is joined, not added.
+sort: How many rounds?
+  5: for (let i = 0; i < 5; i++) ; for (let i = 5; i > 0; i--)
+  6: for (let i = 0; i <= 5; i++)
+  Never ends: for (let i = 0; i < 5; i--)
+> A loop that never ends freezes a page. Here it is stopped after a few seconds. On your own page, you close the tab.
+order: One round of `for (let i = 0; i < 3; i++)` after the other.
+  i is set to 0
+  0 < 3 is checked, and the block runs
+  i becomes 1
+  1 < 3 is checked, and the block runs again
+? What does `break` do in a loop? | Leaves the loop at once | Skips the rest of this round only | Stops the whole program for a moment | Begins the loop from the start | `continue` skips only the rest of the round.
+? `while (x > 0) { console.log(x); }` never ends. What is missing? | A line that makes x smaller | A semicolon after the bracket | The word `let` in the condition | A second condition with `&&` | The condition must become false one day.
+
+= Functions that build on each other | Divide a task.
+js: Build a password check in three functions. `longEnough(p)`: at least 10 characters. `hasDigit(p)`: holds a digit (go through the characters with `for (const c of p)`). `problems(p)`: returns a text: `ok`, or the problems joined by `, `: `too short`, `no digit`.
+  // Your code
+  ---
+  const longEnough = p => p.length >= 10;
+
+  function hasDigit(p) {
+    for (const c of p) {
+      if (c >= "0" && c <= "9") return true;
+    }
+    return false;
+  }
+
+  function problems(p) {
+    let text = "";
+    if (!longEnough(p)) text = "too short";
+    if (!hasDigit(p)) text += (text ? ", " : "") + "no digit";
+    return text || "ok";
+  }
+  ---
+  longEnough("1234567890") === true && longEnough("123") === false :: The length is checked
+  hasDigit("abc7") === true && hasDigit("abc") === false :: Digits are found
+  problems("tomatoes and 7 beans") === "ok" :: A good password is ok
+  problems("tomato") === "too short, no digit" :: Both problems are named
+  problems("tomato7") === "too short" :: Only the real problem is named
+match: What do you gain from small functions?
+  each has a name = the program reads like a description
+  each can be called alone = mistakes are found faster
+  each can be used again = nothing is written twice
+  each has its own variables = names do not get in each other’s way
+js: Default values: write `repeat(text, times = 2, between = " ")` that joins the text with itself that many times.
+  // Your code
+  ---
+  function repeat(text, times = 2, between = " ") {
+    let result = text;
+    for (let i = 1; i < times; i++) {
+      result += between + text;
+    }
+    return result;
+  }
+  ---
+  repeat("ha") === "ha ha" :: Twice, with a space, if nothing else is said
+  repeat("ha", 3) === "ha ha ha" :: Three times
+  repeat("a", 3, "-") === "a-a-a" :: With another sign in between
+out: Follow the calls. What is printed?
+  function inner(x) {
+    console.log("inner", x);
+    return x + 1;
+  }
+  function outer(x) {
+    console.log("outer", x);
+    return inner(x * 2);
+  }
+  console.log(outer(3));
+  ---
+  outer 3⏎7⏎inner 6
+  inner 6⏎outer 3⏎7
+  outer 3⏎inner 3⏎4
+  why: The outer one begins, calls the inner one with 6, and hands its result on.
+sort: Does the function only calculate, or does it do something else as well?
+  Only calculates: Takes a price and returns it with tax
+  Has an effect outside: Prints a line ; Changes the page ; Changes a global variable
+order: Divide a large task into functions.
+  Describe the task in one sentence
+  List the steps
+  Make a function of each step
+  Test each one alone
+  Write one that calls them all
+eval:
+  ((...n) => n.length)(4, 5, 6) | 15 | [4, 5, 6] | 1
+  [..."abc"] | 'abc' | ['abc'] | 3
+? A function is 80 lines long. What is a sign that it should be divided? | You need headings inside it to find your way | It has a return in its very last line | Its name consists of more than one word | It is called from more than one place | Each heading would be a good name for a function.
+? Two functions both use a variable `i`. Do they disturb each other? | No, each has its own | Yes, the second one wins | Only if they are in one file | Yes, and the program stops | `let` and `const` live only inside their block.
+
+= Project: a guessing game | Write a program with its own rules.
+js: Write `check(secret, guess)`: returns `too low`, `too high` or `right`. Then `play(secret, guesses)`: go through the list of guesses and return a text such as `right after 3 tries`, or `lost` if none was right.
+  // Your code
+  ---
+  function check(secret, guess) {
+    if (guess < secret) return "too low";
+    if (guess > secret) return "too high";
+    return "right";
+  }
+
+  function play(secret, guesses) {
+    let tries = 0;
+    for (const g of guesses) {
+      tries++;
+      if (check(secret, g) === "right") return `right after ${tries} tries`;
+    }
+    return "lost";
+  }
+  ---
+  check(7, 3) === "too low" && check(7, 9) === "too high" :: Compares in both directions
+  check(7, 7) === "right" :: Recognizes the right number
+  play(7, [3, 9, 7, 1]) === "right after 3 tries" :: Counts the tries and stops
+  play(7, [1, 2]) === "lost" :: Without a hit, the game is lost
+  play(7, []) === "lost" :: No guesses at all
+js: The computer guesses. It always takes the middle: write `computer(secret)` that returns how many guesses it needs for a number from 1 to 100. Begin with `low = 1` and `high = 100`; the guess is `Math.floor((low + high) / 2)`.
+  // Your code
+  ---
+  function computer(secret) {
+    let low = 1, high = 100, tries = 0;
+    while (true) {
+      const guess = Math.floor((low + high) / 2);
+      tries++;
+      if (guess === secret) return tries;
+      if (guess < secret) low = guess + 1;
+      else high = guess - 1;
+    }
+  }
+  ---
+  computer(50) === 1 :: The first guess is 50
+  computer(25) === 2 :: Then 25
+  computer(100) === 7 :: 100 takes 7 guesses
+  Math.max(...Array.from({ length: 100 }, (_, i) => computer(i + 1))) === 7 :: It never needs more than 7
+run: Chance: `Math.random()` gives a number from 0 up to, but not including, 1. Throw two dice 5 times.
+  const die = () => Math.floor(Math.random() * 6) + 1;
+  for (let i = 0; i < 5; i++) {
+    console.log(die(), die());
+  }
+match: Why `Math.floor(Math.random() * 6) + 1`?
+  Math.random() = a number from 0 to just below 1
+  * 6 = stretches it to 0 up to just below 6
+  Math.floor = makes whole numbers from 0 to 5
+  + 1 = moves them to 1 to 6
+order: The computer looks for 80. In which order does it guess?
+  50
+  75
+  88
+  81
+  78
+  79
+  80
+sort: What belongs to the rules, what to the display?
+  Rules: Is the guess too high? ; Count the tries
+  Display: Show the text in red ; Clear the field after each guess
+eval:
+  Math.floor(0.999 * 6) + 1 | 7 | 5 | 6.994
+  Math.floor((51 + 100) / 2) | 75.5 | 76 | 151
+? Why does the computer take the middle? | Each guess then removes half of the numbers | The secret number is usually near the middle | It is the only number that can be worked out | Because 50 is the most common of all numbers | 100, 50, 25, 13, 7, 4, 2, 1.
+? How do you test a game that uses chance? | Pass the secret number in as an argument | Play it until each number has come up | Not at all, since chance cannot be tested | Wait until the same number comes twice | Keep chance outside the rules.
+
+= Clean and readable code | Write for people.
+spot: Which lines would you change?
+  const pricePerNight = 80;
+  * const x7 = 80; :: Nobody knows what x7 is.
+  * i = i + 1; // add 1 to i :: The note only repeats the code.
+  // Guests who leave after noon pay for another night
+  * if (a) { if (b) { if (c) { ... } } } :: Three levels deep. Leave early with return.
+js: The function works but is hard to read. Rewrite it with early `return`s, so that there is no `else` left. The results stay the same.
+  function fee(member, age) {
+    let r;
+    if (member) {
+      r = 0;
+    } else {
+      if (age < 12) {
+        r = 0;
+      } else {
+        if (age < 18) {
+          r = 5;
+        } else {
+          r = 10;
+        }
+      }
+    }
+    return r;
+  }
+  ---
+  function fee(member, age) {
+    if (member || age < 12) return 0;
+    if (age < 18) return 5;
+    return 10;
+  }
+  ---
+  fee(true, 40) === 0 && fee(false, 8) === 0 :: Members and small children pay nothing
+  fee(false, 12) === 5 && fee(false, 17) === 5 :: Young people pay 5
+  fee(false, 18) === 10 :: Adults pay 10
+  !/\belse\b/.test(src) :: There is no else left
+match: What is the custom in JavaScript?
+  pricePerNight = variables and functions, with capitals inside
+  MAX_GUESTS = fixed values for the whole program
+  isOpen, hasPaid = yes or no
+  Booking = a class, with a capital first letter
+sort: A useful note?
+  Useful: // The service counts months from 0 ; // Rounded up, because the law says so
+  Useless: // loop ; // This is a variable
+order: Clean up a program.
+  Make sure that it works, with examples
+  Give clear names
+  Take out what is repeated
+  Shorten long functions
+  Check with the same examples again
+eval:
+  [3, 1, 2].length > 2 ? "many" : "few" | 'few' | true | 3
+  (5 > 3) === true | 5 | false | 'true'
+> So `if (open === true)` is the same as `if (open)`.
+? Who formats the code best? | A tool such as Prettier, on saving | Each person in the way they like it | The visitor of the page, in the console | The newest member of the team | Then nobody has to argue about it.
+? What is the best reason to delete old code? | Git keeps it, and the file stays clear | It makes the computer faster for everybody | Because old code always contains mistakes | It is forbidden to publish code that is not used | Code that is commented out only confuses.
+? What does “early return” spare the reader? | Keeping many conditions in mind at once | Reading the names of all the functions | Running the program for a second time | Knowing what the function is called | Special cases first, then the normal one.
+
+= Arrays | Keep many values in order.
+```
+const breads = ["rye", "wheat", "spelt"];
+breads[0];             // "rye": counting begins at 0
+breads.length;         // 3
+breads.push("oat");    // adds at the end
+```
+run: Add a bread, remove the first one with `shift()`, and print the list again.
+  const breads = ["rye", "wheat", "spelt"];
+  console.log(breads[0], breads.at(-1), breads.length);
+  for (const b of breads) {
+    console.log("We have " + b);
+  }
+eval:
+  [4, 8, 15][1] | 4 | 15 | 1
+  [1, 2].concat([3]) | [1, 2, [3]] | 6 | [[1, 2], [3]]
+  ["a", "b"].includes("b") | 1 | 'b' | [false, true]
+  ["a", "b", "c"].indexOf("c") | 3 | 'c' | true
+  [5, 6, 7].slice(1) | [5] | 6 | [5, 6]
+match: What does it do with the list?
+  push(x) = adds at the end
+  pop() = takes the last one away
+  unshift(x) = adds at the front
+  join(", ") = makes one text of it
+  [...a, x] = makes a new list with one more entry
+js: Write `average(numbers)`: the average of a list, and 0 for an empty one. Then `longest(words)`: the longest word, and the first one if several are equally long.
+  // Your code
+  ---
+  function average(numbers) {
+    if (numbers.length === 0) return 0;
+    let sum = 0;
+    for (const n of numbers) sum += n;
+    return sum / numbers.length;
+  }
+
+  function longest(words) {
+    let best = "";
+    for (const w of words) {
+      if (w.length > best.length) best = w;
+    }
+    return best;
+  }
+  ---
+  average([2, 4, 9]) === 5 :: The average of 2, 4 and 9 is 5
+  average([]) === 0 :: An empty list gives 0
+  longest(["tea", "bread", "sugar"]) === "bread" :: Finds the longest, the first of equals
+out: A list with two names. What is printed?
+  const a = [1, 2];
+  const b = a;
+  b.push(3);
+  console.log(a.length);
+  ---
+  2
+  5
+  undefined
+  why: `b = a` does not copy the list. Both names mean the same list. A copy is made with `[...a]`.
+sort: Does it change the list itself?
+  Yes: push ; sort ; splice
+  No, it makes a new one: slice ; [...list] ; concat
+spot: Which lines are wrong?
+  const last = items[items.length - 1];
+  * const last = items[items.length]; :: One too far, so it is undefined.
+  * for (let i = 0; i <= items.length; i++) :: One round too many: use <.
+  * if (items === []) :: Two different lists are never equal. Ask for items.length === 0.
+? `const list = [];` and then `list.push(1)`. Is this allowed for a constant? | Yes, the name stays, only its content changes | No, a constant list can never be changed in any way | Yes, but only once for each of the lists | No, the list has to be made with `let` first | `list = [1]` would be an error.
+? What is `[10, 9, 1].sort()`? | `[1, 10, 9]`, compared as texts | `[1, 9, 10]`, by their size | `[10, 9, 1]`, as they already are | An error, since they are numbers | For numbers write `sort((a, b) => a - b)`.
+
+= Work with whole lists | Use map, filter and reduce.
+```
+const prices = [4, 3, 5];
+prices.map(p => p * 2);              // [8, 6, 10]   each one changed
+prices.filter(p => p > 3);           // [4, 5]       only some
+prices.reduce((sum, p) => sum + p, 0);   // 12       one value of all
+```
+You hand over a **function**, and the method calls it for every entry.
+eval:
+  [1, 2, 3].map(n => n * n) | [1, 2, 3] | 14 | [2, 4, 6]
+  [5, 12, 8].filter(n => n > 6) | [5] | [false, true, true] | 2
+  [5, 12, 8].find(n => n > 6) | [12, 8] | 8 | true
+  [1, 2, 3].reduce((a, b) => a + b, 10) | 6 | 123 | [11, 12, 13]
+  [5, 12].some(n => n > 10) | 12 | [12] | false
+  [5, 12].every(n => n > 10) | true | 5 | [12]
+match: Which method answers the question?
+  Which ones are cheaper than 5? = filter
+  Which is the first one with an e? = find
+  What are all prices with tax? = map
+  What is the sum? = reduce
+  Is there at least one? = some
+js: Write `shout(words)`: all words in capitals. And `totalOver(prices, limit)`: the sum of all prices above the limit. No loops.
+  // Your code
+  ---
+  const shout = words => words.map(w => w.toUpperCase());
+  const totalOver = (prices, limit) => prices.filter(p => p > limit).reduce((sum, p) => sum + p, 0);
+  ---
+  shout(["tea", "milk"]) === ["TEA", "MILK"] :: All words are in capitals
+  totalOver([4, 10, 7], 5) === 17 :: Adds 10 and 7
+  totalOver([1, 2], 5) === 0 :: Nothing above the limit gives 0
+  !/\b(for|while)\b/.test(src) :: No loops
+js: Write `ranking(scores)` that returns a new list, highest first, and leaves the original as it is. And `topThree(scores)`, the first three of it.
+  // Your code
+  ---
+  const ranking = scores => [...scores].sort((a, b) => b - a);
+  const topThree = scores => ranking(scores).slice(0, 3);
+  ---
+  ranking([5, 40, 10]) === [40, 10, 5] :: Highest first, sorted as numbers
+  (x => { ranking(x); return x; })([5, 40, 10]) === [5, 40, 10] :: The original keeps its order
+  topThree([1, 9, 5, 7]) === [9, 7, 5] :: The three best
+out: What is printed?
+  const result = [1, 2, 3, 4]
+    .filter(n => n % 2 === 0)
+    .map(n => n * 10);
+  console.log(result);
+  ---
+  [10, 20, 30, 40]
+  [2, 4]
+  60
+  why: First only the even numbers remain, then each is multiplied.
+sort: map or forEach?
+  map: I need a new list of the same length
+  forEach: I want to print each one ; I want to do something, without a result
+order: Names of all members over 60, in alphabetical order.
+  Filter by age
+  Map to the names
+  Sort
+  Join them to a text
+? `[1, 2, 3].map(n => { n * 2 })` gives three times undefined. Why? | With curly brackets, it needs a `return` | `map` works only with texts, not with numbers | The arrow must point in the other direction | Three values are too few for `map` | Without them, the result is returned by itself.
+? What does the 0 at the end of `reduce(..., 0)` do? | It is the first value of the sum | It says that the result is rounded | It removes all zeros from the list | It limits the number of the rounds | Without it, an empty list causes an error.
+
+= Objects | Keep together what belongs together.
+```
+const bread = { name: "Rye", price: 4, organic: true };
+bread.name;              // "Rye"
+bread.price = 5;         // change
+bread.weight = 800;      // add
+const { name, price } = bread;    // take out several
+```
+run: Add an ingredient list to the bread and print the second ingredient.
+  const bread = { name: "Rye", price: 4, baker: { name: "Ana", city: "Lima" } };
+  console.log(bread.name, bread.baker.city);
+  bread.price += 1;
+  console.log(bread);
+eval:
+  ({ a: 1, b: 2 }).b | 1 | 'b' | {b: 2}
+  ({ a: 1 }).c | null | 'c' | 1
+  Object.keys({ x: 5, y: 6 }) | [5, 6] | 2 | {x: 5, y: 6}
+  Object.entries({ x: 5 }) | ['x', 5] | {x: 5} | [5]
+  ({ ...{ a: 1, b: 2 }, b: 9 }) | {a: 1, b: 2} | {b: 9} | {a: 1, b: 2, b: 9}
+match: How do you reach it?
+  user.name = the property name
+  user["first name"] = a property with a space in its name
+  user[key] = the property whose name is stored in key
+  user.address?.city = the city, or undefined if there is no address
+js: Write `describe(book)` for books such as `{ title: "Salt", year: 2016, author: { name: "Bo Li" } }`. It returns `Salt (2016) by Bo Li`, and without an author `Salt (2016)`.
+  // Your code
+  ---
+  function describe({ title, year, author }) {
+    const text = `${title} (${year})`;
+    return author ? `${text} by ${author.name}` : text;
+  }
+  ---
+  describe({ title: "Salt", year: 2016, author: { name: "Bo Li" } }) === "Salt (2016) by Bo Li" :: Title, year and author
+  describe({ title: "Rivers", year: 1948 }) === "Rivers (1948)" :: Without an author
+js: Count: write `countWords(words)` that returns an object with the number of times each word occurs.
+  // Your code
+  ---
+  function countWords(words) {
+    const counts = {};
+    for (const w of words) {
+      counts[w] = (counts[w] ?? 0) + 1;
+    }
+    return counts;
+  }
+  ---
+  countWords(["tea", "milk", "tea"]) === { tea: 2, milk: 1 } :: Counts each word
+  countWords([]) === {} :: An empty list gives an empty object
+sort: List or object?
+  List: The visitors, in the order of their arrival ; Ten temperatures
+  Object: Name, age and city of one person ; The settings of a game
+spot: Which lines are wrong?
+  const user = { name: "Ana", age: 30 };
+  * const user = { name = "Ana" }; :: A colon stands between name and value.
+  * console.log(user.adress.city); :: If address is misspelled or missing, the program stops here.
+  * if (user === { name: "Ana" }) :: Two different objects are never equal.
+? `const copy = { ...user }`, then `copy.name = "Bo"`. What is `user.name`? | Still the old name | Also “Bo” by now | `undefined` | An error appears | The dots make a copy, one level deep.
+? What does `user.phone ?? "unknown"` mean? | “unknown” only if phone is null or undefined | “unknown” whenever the phone number is very short | Both values, joined together with a question mark | The program asks the visitor for the phone number | An empty text would stay empty.
+order: Read `order.customer.address.city` safely.
+  Take the order
+  Is there a customer? Otherwise undefined
+  Is there an address? Otherwise undefined
+  Take the city
+
+= Lists of objects | Work with real data.
+Most data looks like this: a list, and each entry is an object.
+run: Change the filter and the sorting.
+  const tours = [
+    { name: "Old town", price: 12, hours: 2 },
+    { name: "Harbor", price: 18, hours: 3 },
+    { name: "Night", price: 15, hours: 2 },
+  ];
+  const short = tours.filter(t => t.hours <= 2).sort((a, b) => a.price - b.price);
+  for (const t of short) console.log(`${t.name}: $${t.price}`);
+js: Write three functions for a list of products `{ name, price, stock }`. `names(list)`: all names. `available(list)`: only those with stock above 0. `value(list)`: price times stock, added up over all.
+  // Your code
+  ---
+  const names = list => list.map(p => p.name);
+  const available = list => list.filter(p => p.stock > 0);
+  const value = list => list.reduce((sum, p) => sum + p.price * p.stock, 0);
+  ---
+  names([{ name: "cup", price: 5, stock: 2 }, { name: "lamp", price: 40, stock: 0 }]) === ["cup", "lamp"] :: All names
+  available([{ name: "cup", price: 5, stock: 2 }, { name: "lamp", price: 40, stock: 0 }]).length === 1 :: Only the cup is available
+  value([{ name: "cup", price: 5, stock: 2 }, { name: "lamp", price: 40, stock: 3 }]) === 130 :: The value is 10 + 120
+js: Write `groupBy(list, key)` that sorts objects into groups by one property: `{ Lima: [...], Quito: [...] }`.
+  // Your code
+  ---
+  function groupBy(list, key) {
+    const groups = {};
+    for (const item of list) {
+      (groups[item[key]] ??= []).push(item);
+    }
+    return groups;
+  }
+  ---
+  Object.keys(groupBy([{ n: "a", city: "Lima" }, { n: "b", city: "Quito" }, { n: "c", city: "Lima" }], "city")) === ["Lima", "Quito"] :: One group for each city
+  groupBy([{ n: "a", city: "Lima" }, { n: "b", city: "Quito" }, { n: "c", city: "Lima" }], "city").Lima.map(x => x.n) === ["a", "c"] :: The group Lima holds a and c
+match: Which line gives which result?
+  list.find(p => p.id === 7) = the one object with the number 7
+  list.map(p => p.id) = a list of all numbers
+  list.filter(p => p.id !== 7) = the list without number 7
+  list.some(p => p.id === 7) = whether number 7 is there
+eval: The list is `[{n: "b", v: 2}, {n: "a", v: 9}]`.
+  [{ n: "b", v: 2 }, { n: "a", v: 9 }].map(x => x.v) | ['b', 'a'] | 11 | [{v: 2}, {v: 9}]
+  [{ n: "b", v: 2 }, { n: "a", v: 9 }].sort((x, y) => x.n.localeCompare(y.n))[0].n | 'b' | 2 | 'n'
+  Math.max(...[{ n: "b", v: 2 }, { n: "a", v: 9 }].map(x => x.v)) | 2 | {n: 'a', v: 9} | 11
+sort: What do you use?
+  sort: By price, cheapest first ; By name from A to Z
+  filter: Only those in stock ; All except the one with id 3
+order: From raw orders to “best customer”.
+  Group the orders by customer
+  Add up each group
+  Sort by the sum, highest first
+  Take the first
+  Show the name and the sum
+? How do you change **one** object in a list without touching the original? | `list.map(p => p.id === 3 ? { ...p, stock: 0 } : p)` | `list.filter(p => p.id === 3).stock = 0, as a copy of it` | `list.sort(p => p.id === 3 ? { stock: 0 } : { ...list })` | `list.push(p => p.id === 3 && p.stock === 0 ? p : [])` | Replaces one entry and hands on all others.
+? `find` finds nothing. What do you get? | `undefined` | An empty list | `-1` | An empty object | Check before you read a property of it.
+
+= Project: a shopping cart | Manage data with functions.
+js: A cart is a list of `{ name, price, count }`. Write functions that each return a **new** cart: `add(cart, name, price)` raises the count if the product is there already, otherwise adds it with count 1. `remove(cart, name)` takes it out. `total(cart)` returns the sum, with 10% off from 100 on.
+  // Your code
+  ---
+  function add(cart, name, price) {
+    if (cart.some(i => i.name === name)) {
+      return cart.map(i => i.name === name ? { ...i, count: i.count + 1 } : i);
+    }
+    return [...cart, { name, price, count: 1 }];
+  }
+  const remove = (cart, name) => cart.filter(i => i.name !== name);
+  function total(cart) {
+    const sum = cart.reduce((s, i) => s + i.price * i.count, 0);
+    return sum >= 100 ? sum * 0.9 : sum;
+  }
+  ---
+  add([], "cup", 5) === [{ name: "cup", price: 5, count: 1 }] :: A new product gets count 1
+  add([{ name: "cup", price: 5, count: 1 }], "cup", 5) === [{ name: "cup", price: 5, count: 2 }] :: The same product again raises the count
+  (c => { add(c, "cup", 5); return c; })([{ name: "cup", price: 5, count: 1 }]) === [{ name: "cup", price: 5, count: 1 }] :: The old cart is unchanged
+  remove([{ name: "cup", price: 5, count: 1 }, { name: "lamp", price: 40, count: 1 }], "cup").map(i => i.name) === ["lamp"] :: remove takes one product out
+  total([{ name: "lamp", price: 40, count: 2 }]) === 80 :: Below 100 there is no discount
+  total([{ name: "lamp", price: 50, count: 2 }]) === 90 :: From 100 on, 10% off
+js: Write `receipt(cart)`: one line for each product such as `2 x cup    $10.00` (the name filled up to 6 characters with `padEnd(6)`), joined with `\n`.
+  // Your code
+  ---
+  const receipt = cart => cart.map(i => `${i.count} x ${i.name.padEnd(6)} $${(i.price * i.count).toFixed(2)}`).join("\n");
+  ---
+  receipt([{ name: "cup", price: 5, count: 2 }]) === "2 x cup    $10.00" :: One line for a product
+  receipt([{ name: "cup", price: 5, count: 1 }, { name: "lamp", price: 40, count: 1 }]).split("\n").length === 2 :: Two products, two lines
+match: What do you check with this test?
+  add the same product twice = the count goes up
+  add to a cart and look at the old one = nothing is changed secretly
+  a total of 99 and of 100 = the limit of the discount
+  an empty cart = the total is 0 and nothing breaks
+sort: Where does this rule belong?
+  In the functions of the cart: 10% off from 100 on ; The same product appears only once
+  In the display: Show the discount in green ; “Your cart is empty”
+order: A click on “Add”, later on a real page.
+  The visitor clicks
+  add returns a new cart
+  The new cart is stored
+  The page draws the list anew
+eval:
+  "cup".padEnd(5) + "!" | 'cup!' | '  cup!' | 'cup5!'
+  [..."ab"].map((c, i) => c + i) | ['a', 'b'] | ['a1', 'b2'] | 'a0b1'
+? Why return a new cart rather than change the old one? | One can compare, undo, and rely on old values | A list in JavaScript can be changed only once | New lists take less memory than the old ones | Functions are not allowed to change a list | This style avoids many hidden mistakes.
+? A visitor changes the price in the browser. How does the shop protect itself? | The server works out the total again from its own prices | The price is written in capital letters, so it cannot be changed | The page forbids opening the developer tools to its visitors | The function `total` is hidden in a file with a secret name | Never trust what comes from the browser.
+
+= Read error messages | Understand what went wrong.
+match: What does the message mean?
+  ReferenceError: totl is not defined = this name does not exist, perhaps a typing mistake
+  TypeError: x is not a function = you called something that is no function
+  TypeError: Cannot read properties of undefined = you asked for a property of nothing
+  SyntaxError: Unexpected token = the code breaks the rules of the language
+  TypeError: Assignment to constant variable = a const was changed
+run: This program has an error. Read the message, repair it, and run it until it prints 12.
+  const prices = [4, 3, 5];
+  const sum = prices.reduce((a, b) => a + b, 0);
+  console.log(summ);
+js: Three mistakes stop this program. Repair them, so that it returns `Rye: $8.00`.
+  function line(bread) {
+    const total = bread.price * bread.count
+    return `${bread.name}: $${total.tofixed(2)}`;
+  }
+  const result = line({ name: "Rye", prize: 4, count: 2 };
+  ---
+  function line(bread) {
+    const total = bread.price * bread.count;
+    return `${bread.name}: $${total.toFixed(2)}`;
+  }
+  const result = line({ name: "Rye", price: 4, count: 2 });
+  ---
+  result === "Rye: $8.00" :: The result is right
+  line({ name: "Oat", price: 2.5, count: 1 }) === "Oat: $2.50" :: Works for others too
+out: Which kind of error appears?
+  const user = { name: "Ana" };
+  console.log(user.name);
+  console.log(user.address.city);
+  ---
+  Ana⏎undefined
+  undefined⏎TypeError
+  ReferenceError
+  why: `user.address` is undefined. Asking undefined for `city` is an error.
+sort: Does the program stop?
+  Stops: Call a name that does not exist ; Read a property of undefined
+  Goes on with a strange value: Divide by zero ; Number("abc") ; A missing property
+order: What to do with an error message.
+  Read the first line completely
+  Look at the line number
+  Look at the values there
+  Change one thing
+  Run it again
+eval:
+  Number("abc") | 0 | 'abc' | null
+  1 / 0 | 0 | null | 'Error'
+  [][0] | null | 0 | []
+  Number.isNaN(Number("x")) | false | NaN | 'x'
+? “Cannot read properties of undefined (reading 'city')”. Where do you look? | At what stands before `.city` | At all the places with the word city | At the spelling of the word `city` | At the end of the file, for a bracket | That thing is undefined. Why?
+? The message names line 12, but it looks right. What then? | The mistake may stand in the line before, such as a missing bracket | The browser has counted the lines wrongly, so the message is of no use | The program has to be deleted from line 12 on and written once more | Line 12 has to be written twice, so that the browser reads it again | It says where the browser noticed it.
+
+= Find mistakes step by step | Debug with a plan.
+The program runs, but the result is wrong. Then you look at what happens in between.
+run: The average should be 5, but it is not. Print `sum` and `i` in each round. Then repair it.
+  function average(list) {
+    let sum = 0;
+    for (let i = 1; i < list.length; i++) {
+      sum += list[i];
+    }
+    return sum / list.length;
+  }
+  console.log(average([6, 4, 5]));
+js: `median` should return the middle value of a list with an odd number of entries, without changing the list. It fails for `[10, 9, 1]`. Find both mistakes.
+  function median(list) {
+    list.sort();
+    return list[Math.floor(list.length / 2)];
+  }
+  ---
+  function median(list) {
+    const sorted = [...list].sort((a, b) => a - b);
+    return sorted[Math.floor(sorted.length / 2)];
+  }
+  ---
+  median([10, 9, 1]) === 9 :: Sorted as numbers, 9 is in the middle
+  median([3, 1, 2]) === 2 :: Works for small numbers
+  (x => { median(x); return x; })([3, 1, 2]) === [3, 1, 2] :: The original list is unchanged
+js: `slug("Fresh Rye Bread!")` should give `fresh-rye-bread`. Now it leaves the sign at the end, and turns only the first space into a hyphen.
+  function slug(title) {
+    return title.toLowerCase().replace(" ", "-");
+  }
+  ---
+  function slug(title) {
+    return title.toLowerCase().replace(/[^a-z0-9 ]/g, "").trim().replace(/ +/g, "-");
+  }
+  ---
+  slug("Fresh Rye Bread!") === "fresh-rye-bread" :: All spaces become hyphens, and the sign is gone
+  slug("Tea") === "tea" :: One word stays one word
+  slug("  Two  spaces ") === "two-spaces" :: Spaces at the ends and double ones do no harm
+match: What helps you see?
+  console.log(x) = the value at this moment
+  console.table(list) = a list of objects as a table
+  a breakpoint in the developer tools = the program stops there, and you look at all values
+  debugger; = the same, written into the code
+order: Look for a mistake.
+  Find the smallest input for which it goes wrong
+  Say what you expect
+  Look at the values in between
+  Find the first one that is wrong
+  Repair it and keep the case as a test
+sort: Fact or guess?
+  Fact: `sum` is 9 after the last round ; It fails for every empty list
+  Guess: The sorting is probably broken ; It must be the browser
+eval:
+  [10, 9, 1].sort() | [1, 9, 10] | [10, 9, 1] | [9, 10, 1]
+  "a b c".replace(" ", "-") | 'a-b-c' | 'abc' | '-a b c'
+? You have looked for an hour. What is often the best help? | Explain the program aloud, line by line | Change several lines at the same time | Restart the computer again and again | Write the whole program from the start | Many find the mistake while explaining, even to a rubber duck.
+? Why make the failing example as small as possible? | Little is left in which the mistake can hide | Small examples are run faster by the browser | Large examples cannot be printed in the console | The mistake becomes smaller as well by doing so | It is also what you would send to someone who helps.
+? After the repair, what do you add? | A test with this case | A note with the time of day | A second copy of the function | A longer name for the program | So that the mistake cannot come back unnoticed.
+
+= Handle errors | Expect what can go wrong.
+```
+try {
+  const data = JSON.parse(text);
+} catch (error) {
+  console.log("Could not read it:", error.message);
+}
+```
+run: Repair the text, so that the first message appears. Then break it again.
+  const text = '{"name": "Ana", "age": }';
+  try {
+    const user = JSON.parse(text);
+    console.log("Hello", user.name);
+  } catch (error) {
+    console.log("Not valid:", error.name);
+  }
+js: Write `readSettings(text)`: returns the object from the JSON text. If the text is broken or empty, return `{ language: "en" }`.
+  // Your code
+  ---
+  function readSettings(text) {
+    try {
+      return JSON.parse(text);
+    } catch {
+      return { language: "en" };
+    }
+  }
+  ---
+  readSettings('{"language":"es"}') === { language: "es" } :: Reads valid settings
+  readSettings("broken") === { language: "en" } :: Broken text gives the standard
+  readSettings("") === { language: "en" } :: So does an empty one
+You can raise errors yourself, with `throw`:
+js: Write `divideBill(amount, people)`. It returns the share for each. If `people` is not a whole number of at least 1, throw a `RangeError`; if `amount` is not a number, throw a `TypeError`.
+  // Your code
+  ---
+  function divideBill(amount, people) {
+    if (typeof amount !== "number" || Number.isNaN(amount)) {
+      throw new TypeError("amount must be a number");
+    }
+    if (!Number.isInteger(people) || people < 1) {
+      throw new RangeError("people must be at least 1");
+    }
+    return amount / people;
+  }
+  ---
+  divideBill(60, 4) === 15 :: 60 for four people is 15 each
+  await fails(() => divideBill(60, 0)) === "RangeError" :: Nobody is a RangeError
+  await fails(() => divideBill(60, 2.5)) === "RangeError" :: Half people do not exist
+  await fails(() => divideBill("60", 2)) === "TypeError" :: A text is a TypeError
+out: What is printed?
+  try {
+    console.log("A");
+    throw new Error("stop");
+    console.log("B");
+  } catch (e) {
+    console.log("C");
+  } finally {
+    console.log("D");
+  }
+  ---
+  A⏎B⏎C⏎D
+  A⏎C
+  A⏎D
+  why: After `throw`, the rest of the block is skipped. `finally` always runs.
+match: What is it for?
+  try = the part in which something may go wrong
+  catch = what happens then
+  finally = what is done in any case
+  throw = raises an error
+sort: Catch the error, or let it be seen?
+  Catch it: The visitor has typed nonsense ; The connection is lost
+  Let it be seen: You misspelled the name of a function
+eval:
+  typeof "60" | 'text' | 'number' | '60'
+  Number.isInteger(2.5) | true | 2 | 2.5
+  JSON.parse("[1, 2]").length | 6 | '2' | 1
+? `catch {}` with nothing inside. What is the harm? | The mistake happens and nobody ever learns of it | The program stops at once with a second mistake | The browser shows the error twice to the visitor | None, since an empty block is always left out | At least write it to the console.
+? What should a visitor see when loading fails? | What happened and what they can do now | The complete error message with line numbers | An empty page, so that nobody is worried | The word “undefined” in large red letters | Such as “No connection. Try again.”
+order: Build a function that can be trusted.
+  Check the input at the start
+  Throw a clear error if it does not fit
+  Do the work
+  Return the result
+
+= Test your code | Let the computer check.
+A test calls a function and compares the result with what you expect:
+```
+function test(name, actual, expected) {
+  const ok = JSON.stringify(actual) === JSON.stringify(expected);
+  console.log(ok ? "ok  " : "FAIL", name);
+}
+test("adds", add(2, 3), 5);
+```
+run: One test fails. Is the function wrong, or the test?
+  const initials = name => name.split(" ").map(w => w[0]).join("");
+  function test(name, actual, expected) {
+    const ok = JSON.stringify(actual) === JSON.stringify(expected);
+    console.log(ok ? "ok  " : "FAIL", name, ok ? "" : `got ${actual}, expected ${expected}`);
+  }
+  test("two names", initials("Ana Ruiz"), "AR");
+  test("one name", initials("Ana"), "A");
+  test("small letters", initials("ana ruiz"), "AR");
+js: Write `isLeap(year)` so that all tests pass: a year is a leap year if it can be divided by 4, but not by 100, except if it can be divided by 400.
+  // Your code
+  ---
+  const isLeap = y => y % 4 === 0 && y % 100 !== 0 || y % 400 === 0;
+  ---
+  isLeap(2028) === true :: 2028 is a leap year
+  isLeap(2027) === false :: 2027 is not
+  isLeap(2100) === false :: 2100 is not
+  isLeap(2000) === true :: 2000 was one
+js: Now you are the tester. `sale(price, percent)` should take the percentage off. Write `goodTests()`: a list of at least three cases `[price, percent, expected]`. The checks try your cases on a correct version and on two broken ones. Your cases must find both broken ones.
+  const goodTests = () => [
+    [100, 0, 100],
+  ];
+  ---
+  const goodTests = () => [
+    [100, 0, 100],
+    [50, 10, 45],
+    [80, 100, 0],
+  ];
+  ---
+  goodTests().length >= 3 :: There are at least three cases
+  goodTests().every(([p, c, e]) => near(p * (1 - c / 100), e, 0.001)) :: All expected values are right
+  goodTests().some(([p, c, e]) => !near(p - c, e, 0.001)) :: They find the version that takes off dollars and not percent
+  goodTests().some(([p, c, e]) => !near(c >= 100 ? p : p * (1 - c / 100), e, 0.001)) :: They find the version that fails for 100 percent
+match: Which case is worth a test?
+  the normal case = does it do its job at all?
+  exactly at the limit = is it < or <=?
+  empty input = does it crash?
+  a mistake from last week = has it come back?
+sort: Easy or hard to test?
+  Easy: Takes values and returns a result
+  Hard: Reads the clock ; Uses Math.random inside ; Changes the page directly
+order: Write the test first.
+  Write down an example with its result
+  Run it and see it fail
+  Write the simplest code that passes
+  Clean up
+  Go on with the next example
+eval:
+  JSON.stringify([1, 2]) === JSON.stringify([1, 2]) | false | '[1,2]' | [true, true]
+  [1, 2] === [1, 2] | true | [1, 2] | undefined
+? All tests pass. What does this prove? | The tested cases work | The program has no mistakes | No more tests are ever needed | The program is as fast as it can be | Tests show the presence of mistakes, never their absence.
+? When do you run the tests? | After every change | Once, on the day of the release | Only after a visitor has complained | On the first day of each month | So you know which change broke it.
+
+= Project: a quiz engine | Finish the category.
+js: Write the core of a quiz, without any page. `shuffle(list, random = Math.random)` returns a new list in random order. `score(questions, answers)` returns an object `{ right, total, percent }`, with `percent` rounded to a whole number; each question has the property `answer`. `grade(percent)` returns `passed` from 80 on, otherwise `try again`.
+  // Your code
+  ---
+  function shuffle(list, random = Math.random) {
+    const copy = [...list];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function score(questions, answers) {
+    const right = questions.filter((q, i) => q.answer === answers[i]).length;
+    const total = questions.length;
+    return { right, total, percent: total ? Math.round(right / total * 100) : 0 };
+  }
+
+  const grade = percent => percent >= 80 ? "passed" : "try again";
+  ---
+  shuffle([1, 2, 3, 4, 5]).sort((a, b) => a - b) === [1, 2, 3, 4, 5] :: Nothing is lost or doubled by shuffling
+  (x => { shuffle(x); return x; })([1, 2, 3]) === [1, 2, 3] :: The original keeps its order
+  new Set(Array.from({ length: 60 }, () => shuffle([1, 2, 3]).join())).size > 3 :: The order really changes
+  score([{ answer: "a" }, { answer: "b" }, { answer: "c" }], ["a", "b", "x"]) === { right: 2, total: 3, percent: 67 } :: Two of three are 67 percent
+  score([], []) === { right: 0, total: 0, percent: 0 } :: An empty quiz does not break
+  grade(80) === "passed" && grade(79) === "try again" :: The limit is 80
+js: Write `next(state, answer)`. `state` is `{ at, answers, questions }`. Return a **new** state with the answer added and `at` raised by 1, and `done: true` if that was the last question (otherwise `done: false`).
+  // Your code
+  ---
+  function next(state, answer) {
+    const at = state.at + 1;
+    return { ...state, at, answers: [...state.answers, answer], done: at >= state.questions.length };
+  }
+  ---
+  next({ at: 0, answers: [], questions: ["q1", "q2"] }, "a").at === 1 :: Goes on to the next question
+  next({ at: 0, answers: [], questions: ["q1", "q2"] }, "a").answers === ["a"] :: Stores the answer
+  next({ at: 0, answers: [], questions: ["q1", "q2"] }, "a").done === false && next({ at: 1, answers: ["a"], questions: ["q1", "q2"] }, "b").done === true :: Knows when it is over
+  (s => { next(s, "a"); return s.answers; })({ at: 0, answers: [], questions: ["q1"] }) === [] :: The old state is unchanged
+match: Which idea of the category is used?
+  { ...state, at } = copy an object and change one property
+  questions.filter((q, i) => ...) = the position is the second argument
+  random = Math.random as a parameter = a test can bring its own “chance”
+  total ? ... : 0 = no division by zero
+sort: Already finished, or a job for the next category?
+  Finished: The rules ; The score
+  Next category: Show the question on the page ; React to a click
+order: From the engine to the page.
+  Rules as functions, with tests
+  A state that holds everything
+  A function that draws the state
+  Events that change the state
+  Draw again
+spot: What would a reviewer say?
+  const grade = percent => percent >= 80 ? "passed" : "try again";
+  * list.sort(() => Math.random() - 0.5) :: Not a fair shuffle: some orders come up more often.
+  * if (answers.length = questions.length) :: One = stores, === compares.
+  * let data2 = [...data], tmp, tmp2, x; :: Names that say nothing.
+eval:
+  Math.round(2 / 3 * 100) | 66 | 66.67 | 0.67
+  [1, 2, 3].filter((x, i) => i > 0) | [1] | [2] | 2
+? Why keep the rules apart from the page? | They can be tested and used again elsewhere | The page would otherwise be shown only once | A browser reads rules only in a file of their own | Because rules may not contain any functions | You will use this very engine again.
+? What can you do now? | Write small programs in JavaScript and find their mistakes | Build a shop that takes payments from all over the world | Change every page on the web for all of its visitors | Write programs that never contain any mistakes at all | Next: pages that react.
