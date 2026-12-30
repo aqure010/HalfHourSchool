@@ -1,0 +1,939 @@
+= Predict a number | Fit a model with several features.
+**Regression** predicts a number: a price, a duration, a temperature. With several features the model is `guess = X @ w + b`. For this case mathematics gives the best weights directly, without small steps: **least squares**.
+play: The hidden rule is 50 per degree, minus 300 on rainy days, plus 100. Does the model find it?
+  import numpy as np
+  rng = np.random.default_rng(1)
+  temp = rng.uniform(5, 30, 200)
+  rain = rng.integers(0, 2, 200)
+  bikes = 50 * temp - 300 * rain + 100 + rng.normal(0, 40, 200)
+
+  X = np.column_stack([temp, rain, np.ones(200)])     # a column of ones for the offset
+  w, *rest = np.linalg.lstsq(X, bikes, rcond=None)
+  print("per degree %.1f, rain %.1f, offset %.1f" % tuple(w))
+py: Write `fit(X, y)` that adds a column of ones and returns the weights from `np.linalg.lstsq(...)[0]`, and `predict(X, w)` that uses them.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def with_ones(X):
+      return np.column_stack([X, np.ones(len(X))])
+
+  def fit(X, y):
+      return np.linalg.lstsq(with_ones(X), y, rcond=None)[0]
+
+  def predict(X, w):
+      return with_ones(X) @ w
+  ---
+  np.allclose(fit(np.array([[0.0], [1], [2]]), np.array([1.0, 3, 5])), [2, 1]) :: Finds y = 2x + 1
+  np.allclose(predict(np.array([[10.0]]), np.array([2.0, 1.0])), [21]) :: Predicts 21 for x = 10
+sort: Is it a regression task?
+  Regression: How many minutes will the delivery take? ; What will this flat cost? ; How much energy will be used tomorrow?
+  Something else: Is this mail spam? ; Which of five animals is in the picture?
+match: Read the result of the bike model.
+  weight 50 for temperature = one degree more means about 50 more bikes
+  weight -300 for rain = rainy days have about 300 fewer
+  offset 100 = the guess for 0 degrees without rain
+  noise of 40 = what the features cannot explain
+? The data goes from 5 to 30 degrees. May you predict for 45 degrees? | Only with great care, the pattern may not hold there | Yes, a straight line is valid for every temperature | Yes, a straight line that fits well is valid for every temperature | No, the program would stop with an error | At 45 degrees, people stay at home.
+? A model for house prices gives a **negative** weight for the number of rooms, next to area. How can that be? | For the same area, more rooms mean smaller rooms | Negative weights mean that the model does not use this feature at all | Negative weights mean a feature is not used | Prices always fall with the number of rooms | A weight describes the effect while all other features stay the same.
+
+= Measure the error | Choose a measure that fits the purpose.
+|Measure|Meaning
+|MAE|average size of the error, in the same unit
+|RMSE|root of the average squared error, large errors count more
+|R²|share of the variation that is explained: 1 is perfect, 0 is as good as the mean
+py: Write `mae(y, p)`, `rmse(y, p)` and `r2(y, p)` for the true values `y` and the guesses `p`. R² is `1 - (squared errors of the model) / (squared errors of the mean)`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def mae(y, p):
+      return float(np.abs(y - p).mean())
+
+  def rmse(y, p):
+      return float(np.sqrt(((y - p) ** 2).mean()))
+
+  def r2(y, p):
+      return float(1 - ((y - p) ** 2).sum() / ((y - y.mean()) ** 2).sum())
+  ---
+  mae(np.array([10.0, 20]), np.array([12.0, 16])) == 3 :: Errors of 2 and 4 give an average of 3
+  round(rmse(np.array([0.0, 0]), np.array([3.0, 4])), 3) == 3.536 :: The RMSE of 3 and 4 is 3.536
+  r2(np.array([1.0, 2, 3]), np.array([2.0, 2, 2])) == 0 :: Guessing the mean gives 0
+  r2(np.array([1.0, 2, 3]), np.array([1.0, 2, 3])) == 1 :: Perfect guesses give 1
+eval: Errors of 1, 1, 1 and 9.
+  (1 + 1 + 1 + 9) / 4 | 12.0 | 1.0 | 9.0
+  round(((1 + 1 + 1 + 81) / 4) ** 0.5, 2) | 3.0 | 21.0 | 9.0
+sort: Which measure fits?
+  MAE: “On average we are 4 minutes off” for the public ; Data with some false extreme values
+  RMSE: One large miss is much worse than several small ones ; Planning a bridge
+match: What does R² say?
+  1.0 = the guesses are exact
+  0.8 = the model explains four fifths of the variation
+  0.0 = no better than always guessing the mean
+  -0.5 = worse than always guessing the mean
+play: Averages hide things. Look at the errors one by one.
+  import numpy as np
+  hour  = np.array([7, 8, 9, 14, 15, 16])
+  error = np.array([-9, -11, -10, 10, 9, 11])
+  print("average error:", error.mean())
+  print("before noon:", error[hour < 12].mean(), " after noon:", error[hour >= 12].mean())
+? The average error is 0. Is the model good? | Not necessarily, plus and minus may cancel out | Yes, it is right on average, so it is right | Yes, zero is the best possible value | Yes, it is right on average, so it is right in most single cases | Take the size of the errors, and look at groups.
+? For a delivery service, late is worse than early. What do you do? | Use a measure that counts late minutes more | Use R², since it treats all cases fairly | Remove the late deliveries from the data | Report only the average time | The best measure mirrors what a mistake costs.
+
+= Too simple, too complex | See underfitting and overfitting.
+A line cannot follow a curve: **underfitting**. A very flexible model follows every random bump: **overfitting**. It does well on training data and badly on new data.
+play: Fit curves of rising degree to 12 noisy points. Watch the error on new points.
+  import numpy as np
+  rng = np.random.default_rng(3)
+  def world(x): return np.sin(3 * x)
+  x = np.linspace(-1, 1, 12);  y = world(x) + rng.normal(0, 0.2, 12)
+  x_new = np.linspace(-0.95, 0.95, 50);  y_new = world(x_new) + rng.normal(0, 0.2, 50)
+  for degree in (1, 3, 5, 9, 11):
+      c = np.polyfit(x, y, degree)
+      train = np.sqrt(((np.polyval(c, x) - y) ** 2).mean())
+      new = np.sqrt(((np.polyval(c, x_new) - y_new) ** 2).mean())
+      print(f"degree {degree:>2}: training {train:.2f}   new {new:.2f}")
+py: Write `best_degree(x, y, x_val, y_val, degrees)` that fits a curve for each degree with `np.polyfit` and returns the degree with the smallest mean squared error on the **validation** points.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def best_degree(x, y, x_val, y_val, degrees):
+      def error(d):
+          c = np.polyfit(x, y, d)
+          return ((np.polyval(c, x_val) - y_val) ** 2).mean()
+
+      return min(degrees, key=error)
+  ---
+  best_degree(np.arange(6.0), np.arange(6.0) ** 2, np.array([0.5, 2.5]), np.array([0.25, 6.25]), [1, 2]) == 2 :: A parabola needs degree 2
+  best_degree(np.arange(4.0), np.array([0.1, 0.9, 2.1, 2.9]), np.array([5.0]), np.array([5.0]), [1, 3]) == 1 :: A noisy line needs degree 1
+sort: Underfitting or overfitting?
+  Underfitting: Training error high, validation error high ; A straight line for a curve
+  Overfitting: Training error 0.01, validation error 0.9 ; The model has learned the noise by heart
+match: What helps?
+  the model is too simple = add features or a more flexible model
+  the model has learned the noise = more data, or a simpler model
+  both errors are low = nothing, go to the test part
+  a single lucky validation split = check with several splits
+order: Make the model step by step more flexible. What happens to the validation error?
+  It is high, because the model is too simple
+  It falls
+  It reaches its lowest point
+  It rises again, because noise is learned
+? With 12 points, a curve of degree 11 passes through all of them. Why is it a poor model? | Between the points it swings wildly | It has too few numbers to describe the points | Curves are not allowed in regression | Its training error is too high | It has memorized the points, noise included.
+? What is the surest cure for overfitting? | More data | More training on the same data | A larger model | A smaller validation part | With very many points, noise averages out.
+
+= Keep the weights small | Use regularization and cross-validation.
+**Ridge regression** adds a price for large weights: `loss = squared errors + a * (sum of squared weights)`. A larger `a` gives a calmer model. The solution is `solve(X.T @ X + a * I, X.T @ y)`.
+py: Write `ridge(X, y, a)` with `np.linalg.solve` and `np.eye(number of columns)`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def ridge(X, y, a):
+      return np.linalg.solve(X.T @ X + a * np.eye(X.shape[1]), X.T @ y)
+  ---
+  np.allclose(ridge(np.array([[1.0], [2]]), np.array([2.0, 4]), 0), [2]) :: Without a price it is ordinary least squares
+  np.allclose(ridge(np.array([[1.0], [2]]), np.array([2.0, 4]), 5), [1]) :: A price of 5 halves the weight here
+  abs(ridge(np.array([[1.0], [2]]), np.array([2.0, 4]), 1e9)[0]) < 1e-6 :: A huge price presses it to zero
+**Cross-validation**: cut the data into 5 parts. Train five times, each time leaving out another part for the check, and take the average.
+py: Write `folds(n, k)` that returns a list of `k` pairs `(train, check)` of position arrays. Use `np.array_split(np.arange(n), k)`. Each part is the check once, and all others together are the training.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def folds(n, k):
+      parts = np.array_split(np.arange(n), k)
+      return [(np.concatenate(parts[:i] + parts[i + 1:]), parts[i]) for i in range(k)]
+  ---
+  len(folds(10, 5)) == 5 and all(len(c) == 2 for t, c in folds(10, 5)) :: Five checks with two rows each
+  sorted(np.concatenate([c for t, c in folds(10, 3)]).tolist()) == list(range(10)) :: Every row is checked exactly once
+  all(set(t.tolist()).isdisjoint(c.tolist()) for t, c in folds(9, 3)) :: Training and check never share a row
+match: What does each choice lead to?
+  a = 0 = ordinary least squares
+  a very large = all weights near zero, the model is too simple
+  a chosen by cross-validation = the calmest model that still fits
+  features on different scales = the price hits some of them harder, so scale first
+sort: When is cross-validation worth the effort?
+  Worth it: 150 patients in the study ; Two models are nearly equal
+  Not needed: Ten million rows ; Each training takes three weeks
+eval: Five results from cross-validation: 0.80, 0.82, 0.78, 0.81, 0.79.
+  round(sum([0.80, 0.82, 0.78, 0.81, 0.79]) / 5, 2) | 0.78 | 0.82 | 4.0
+  round(0.82 - 0.78, 2) | 0.4 | 0.02 | 1.6
+? Another model gets 0.81 on the same five parts. Is it better than 0.80? | Hardly, the results vary by 0.04 between parts | Yes, 0.81 is larger than 0.80 | Yes, since five parts were tested | Yes, since it was tested on exactly the same five parts | Look at the spread, not only at the average.
+? Why does a price on large weights help against overfitting? | Wild curves need large weights | Small weights are stored more exactly | It removes noisy rows from the data | It makes the training data larger | The model bends only where the data really demands it.
+
+= Project: predict house prices | Compare models honestly.
+py: Write `compare(X, y)`. Shuffle with `np.random.default_rng(0).permutation(len(y))`. The first 80% are training, the rest is the check. Return a dictionary with the mean absolute error on the check part of two methods: `mean` (always guess the training mean) and `linear` (least squares with a column of ones). Round to whole numbers.
+  import numpy as np
+
+  def houses(n=300):
+      rng = np.random.default_rng(7)
+      area, rooms, age = rng.uniform(40, 200, n), rng.integers(1, 7, n), rng.uniform(0, 60, n)
+      price = 2500 * area + 4000 * rooms - 900 * age + 30000 + rng.normal(0, 20000, n)
+      return np.column_stack([area, rooms, age]), price
+  # Your code
+  ---
+  import numpy as np
+
+  def houses(n=300):
+      rng = np.random.default_rng(7)
+      area, rooms, age = rng.uniform(40, 200, n), rng.integers(1, 7, n), rng.uniform(0, 60, n)
+      price = 2500 * area + 4000 * rooms - 900 * age + 30000 + rng.normal(0, 20000, n)
+      return np.column_stack([area, rooms, age]), price
+
+  def compare(X, y):
+      order = np.random.default_rng(0).permutation(len(y))
+      cut = int(len(y) * 0.8)
+      a, b = order[:cut], order[cut:]
+      ones = np.column_stack([X, np.ones(len(X))])
+      w = np.linalg.lstsq(ones[a], y[a], rcond=None)[0]
+      return {"mean": round(float(np.abs(y[b] - y[a].mean()).mean())),
+              "linear": round(float(np.abs(y[b] - ones[b] @ w).mean()))}
+
+  print(compare(*houses()))
+  ---
+  compare(*houses())["linear"] < 22000 :: The linear model is off by less than 22,000 on average
+  compare(*houses())["mean"] > 60000 :: Guessing the mean is off by far more
+  set(compare(*houses())) == {"mean", "linear"} :: Reports both methods
+prompt: Explain the result to the owner of an estate agency, without technical terms: guessing the average is off by about $95,000, the model by about $15,000, and it knows only area, rooms and age.
+  + Gives the error of the model :: 15[,.]?000|15k
+  + Compares with the simple guess :: 95[,.]?000|average|guess
+  + Says what the model does not know :: does not (know|see)|only knows|knows only|not include|location|condition
+  + Avoids jargon :: ^(?![\s\S]*(regression|least squares|feature|MAE|R²))[\s\S]+$
+  = Our estimate is usually within about $15,000 of the real price. Simply guessing the average price would be off by about $95,000. It knows only the area, the rooms and the age. It does not see the location or the condition, so an expert should still look at special houses.
+sort: What would probably improve the model?
+  Probably: The distance to the center ; The condition of the roof ; Five times as many houses
+  Hardly: The seller’s first name ; The house number ; More digits after the point
+match: What do you do with the finding?
+  the model is far off for castles = say that it is not meant for them
+  errors grow with the price = predict the logarithm of the price
+  one weight has a strange sign = check whether features move together
+  the check part is better than the training = luck, or a small check part
+spot: Mark the mistakes.
+  Split the data at random before training.
+  * Choose the features by how well they do on the test part. :: The test then is no longer honest. Use validation.
+  Compare with a simple baseline.
+  * Report the error on the training data, because it is lower. :: That says nothing about new houses.
+order: Tell the story of your project.
+  The question
+  The data and its gaps
+  The simple guess and the model
+  The error in dollars
+  What it must not be used for
+? Why report the error in dollars rather than R² to the owner? | It answers the question “how far off is it?” | R² can be worked out only by experts | R² can be worked out only for data without any mistakes in it | R² would be a negative number here | Choose the measure your reader can act on.
+? The model was trained on prices from 2021. Is it fit for use today? | Only after a check with new sales | Yes, houses do not change | Yes, since it was tested on data it had not seen | No, models work for only one year | Prices rise, so the pattern moves. This is called drift.
+
+= Yes or no | Learn logistic regression.
+To predict a **probability**, press the weighted sum through the **sigmoid**, an S-shaped curve from 0 to 1: `1 / (1 + exp(-z))`.
+eval: After `import numpy as np`.
+  round(float(1 / (1 + np.exp(-0.0))), 2) | 0.0 | 1.0 | 0.27
+  round(float(1 / (1 + np.exp(-4.0))), 2) | 0.5 | 4.0 | 0.02
+  round(float(1 / (1 + np.exp(4.0))), 2) | 0.98 | -4.0 | 0.5
+With the log loss, the gradient is wonderfully simple: `X.T @ (p - y) / n`.
+py: Write `train(X, y, rate=0.5, steps=2000)` for a table that already has a column of ones. Start with zeros, and in each step subtract `rate` times the gradient. Return the weights. Also write `proba(X, w)`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def proba(X, w):
+      return 1 / (1 + np.exp(-(X @ w)))
+
+  def train(X, y, rate=0.5, steps=2000):
+      w = np.zeros(X.shape[1])
+      for i in range(steps):
+          w -= rate * X.T @ (proba(X, w) - y) / len(y)
+      return w
+  ---
+  np.allclose(proba(np.array([[1.0, 1]]), np.zeros(2)), [0.5]) :: Zero weights give 50%
+  ((proba(np.array([[0.0, 1], [1, 1], [2, 1], [3, 1]]), train(np.array([[0.0, 1], [1, 1], [2, 1], [3, 1]]), np.array([0, 0, 1, 1]))) > 0.5) == [0, 0, 1, 1]).all() :: Separates small from large numbers
+play: Hours of practice and the chance to pass. Where is the 50% point?
+  import numpy as np
+  hours = np.array([1, 2, 3, 4, 5, 6, 7, 8.0])
+  passed = np.array([0, 0, 0, 1, 0, 1, 1, 1])
+  X = np.column_stack([hours, np.ones(8)])
+  w = np.zeros(2)
+  for i in range(20000):
+      p = 1 / (1 + np.exp(-X @ w))
+      w -= 0.1 * X.T @ (p - passed) / 8
+  for h in range(1, 9):
+      print(h, "hours:", f"{1 / (1 + np.exp(-(w[0] * h + w[1]))):.0%}")
+match: What does each part do?
+  X @ w = adds up the evidence
+  sigmoid = turns the evidence into a probability
+  log loss = punishes confident mistakes
+  a threshold = turns the probability into a decision
+sort: Would you use it here?
+  Yes: Will the customer pay on time? ; Does the test show the illness?
+  No: How many days late will the payment be? ; What will the temperature be?
+? The model says 0.7 for “rain tomorrow”. What does a well-calibrated model mean by that? | Of all days with 0.7, it rains on about 70% | The model is right in 70% of all the predictions it makes | It is 70% certain about its own weights | The rain will fall on 70% of the country | Checking this is called calibration.
+? Why is it called regression although it decides between classes? | It fits a weighted sum, then turns it into a probability | It was discovered by mistake | It predicts the number of classes | It uses the squared error | The name is historical and confuses everybody at first.
+
+= Set the threshold | Turn probabilities into decisions.
+0.5 is not a law. If a miss is expensive, act earlier. Choose the threshold by **cost**.
+py: Write `best_threshold(p, y, cost_miss, cost_alarm)`. Try the thresholds 0.1, 0.2, ... 0.9. Flag a case if `p >= t`. A miss is `y = 1` and not flagged. A false alarm is `y = 0` and flagged. Return the threshold with the lowest total cost, the smallest one if several are equal.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def best_threshold(p, y, cost_miss, cost_alarm):
+      best, lowest = None, None
+      for i in range(1, 10):
+          t = i / 10
+          flagged = p >= t
+          cost = cost_miss * ((y == 1) & ~flagged).sum() + cost_alarm * ((y == 0) & flagged).sum()
+          if lowest is None or cost < lowest:
+              best, lowest = t, cost
+      return best
+  ---
+  best_threshold(np.array([0.15, 0.35, 0.65, 0.95]), np.array([0, 1, 0, 1]), 100, 1) == 0.2 :: Expensive misses lead to a low threshold
+  best_threshold(np.array([0.15, 0.35, 0.65, 0.95]), np.array([0, 1, 0, 1]), 1, 100) == 0.7 :: Expensive alarms lead to a high one
+play: Precision and recall pull in opposite directions.
+  import numpy as np
+  rng = np.random.default_rng(0)
+  y = np.array([1] * 100 + [0] * 900)
+  p = np.clip(np.where(y == 1, rng.normal(0.65, 0.2, 1000), rng.normal(0.3, 0.2, 1000)), 0, 1)
+  for t in (0.2, 0.4, 0.5, 0.6, 0.8):
+      flag = p >= t
+      hits = (flag & (y == 1)).sum()
+      print(f"threshold {t}: precision {hits / flag.sum():.0%}, recall {hits / 100:.0%}")
+sort: Raise or lower the threshold?
+  Lower it: Screening for a dangerous illness, with a second test after it ; A smoke alarm
+  Raise it: Blocking a customer’s account ; Accusing a student of cheating
+match: What does the confusion table call it?
+  sick and flagged = true positive
+  healthy and flagged = false positive
+  sick and not flagged = false negative
+  healthy and not flagged = true negative
+eval: 40 true positives, 10 false positives, 20 false negatives.
+  40 / (40 + 10) | 0.67 | 0.57 | 0.25
+  round(40 / (40 + 20), 2) | 0.8 | 0.5 | 0.33
+? You lower the threshold. What usually happens? | More real cases are found, and more false alarms come | Fewer cases of both kinds are flagged | Fewer cases are flagged, but those that are flagged are more certain | The probabilities of the model change | The model stays the same. Only the decision changes.
+? Who should choose the threshold for a medical screening? | People who know what each kind of mistake means for patients | The programmer, since it is a technical setting | The model, because it knows the data best | The programmer, since the threshold is one of the technical settings of a model | It is a decision about values, not only about numbers.
+
+= Ask the neighbors | Classify by similarity.
+**k nearest neighbors** has no training at all: look at the `k` most similar known cases and let them vote.
+py: Write `knn(X, y, x, k)`. Return the most frequent label among the `k` rows closest to `x`. In a tie, take the label of the closer one.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def knn(X, y, x, k):
+      order = ((X - x) ** 2).sum(axis=1).argsort(kind="stable")[:k]
+      votes = [y[i] for i in order]
+      return max(votes, key=votes.count)
+  ---
+  knn(np.array([[0, 0], [0, 1], [5, 5], [6, 5]]), ["a", "a", "b", "b"], np.array([1, 1]), 3) == "a" :: Two of three neighbors say a
+  knn(np.array([[0, 0], [9, 9]]), ["a", "b"], np.array([8, 8]), 1) == "b" :: The nearest one decides for k = 1
+  knn(np.array([[1, 0], [0, 3]]), ["x", "y"], np.array([0, 0]), 2) == "x" :: In a tie the closer one wins
+sort: Small or large k?
+  Small k: Follows every single point, noise included ; Draws a very jagged border
+  Large k: Smooths over small groups ; In the extreme, always says the most frequent class
+match: Know the limits.
+  millions of known cases = every question takes long, unless you use an index
+  one feature in thousands, one in tenths = scale first, or only one counts
+  a thousand features = everything is about equally far away
+  odd numbers for k = avoid ties between two classes
+out: Three neighbors: spam, fine, spam.
+  votes = ["spam", "fine", "spam"]
+  print(max(votes, key=votes.count), votes.count("spam") / 3 > 0.5)
+  ---
+  fine True
+  spam False
+  2 True
+  why: Two of three votes are spam.
+order: Classify a new flower.
+  Measure it
+  Scale the measurements like the known ones
+  Work out the distance to every known flower
+  Take the five closest
+  Let them vote
+? What does kNN “learn” during training? | Nothing, it just stores the examples | A weight for each feature | The average of each class | A weight for each feature, as in a linear model | All of the work happens when a question comes.
+? You already used this idea in another category. Where? | Search by meaning, which finds the nearest vectors | Retrying after an error | Writing a system prompt | Cutting a long document into passages of the same size | Nearest neighbors in the space of embeddings.
+
+= Decision trees | Learn by asking questions.
+A **tree** asks one yes-or-no question after another: “area below 80?” Each question should split the cases into groups that are as **pure** as possible. A measure for the mixture is the **Gini impurity**: `1 - sum of (share of each class)²`. Pure is 0, half and half is 0.5.
+eval:
+  1 - (0.5 ** 2 + 0.5 ** 2) | 0.0 | 1.0 | 0.25
+  1 - (1.0 ** 2 + 0.0 ** 2) | 0.5 | 1.0 | 0.1
+  round(1 - (0.9 ** 2 + 0.1 ** 2), 2) | 0.9 | 0.82 | 0.5
+py: Write `gini(labels)` for a list of labels, 0 for an empty list. Then write `best_split(x, y)` for a list of numbers and a list of labels: try each different value `t` as the question “x < t?”, and return the `t` with the lowest impurity, weighted by the sizes of the two groups. Skip values that leave one group empty.
+  # Your code
+  ---
+  def gini(labels):
+      n = len(labels)
+      return 1 - sum((labels.count(c) / n) ** 2 for c in set(labels)) if n else 0
+
+  def best_split(x, y):
+      best, lowest = None, None
+      for t in sorted(set(x)):
+          left = [b for a, b in zip(x, y) if a < t]
+          right = [b for a, b in zip(x, y) if a >= t]
+          if not left or not right:
+              continue
+          score = (len(left) * gini(left) + len(right) * gini(right)) / len(y)
+          if lowest is None or score < lowest:
+              best, lowest = t, score
+      return best
+  ---
+  gini(["a", "a", "b", "b"]) == 0.5 and gini(["a"]) == 0 :: The impurity is right
+  best_split([1, 2, 8, 9], ["a", "a", "b", "b"]) == 8 :: Splits between 2 and 8
+  best_split([5, 1, 7, 2], ["b", "a", "b", "a"]) == 5 :: The order of the data does not matter
+play: A finished tree is nothing but `if` and `else`.
+  def loan(income, debts, years_at_job):
+      if income < 30000:
+          return "look closer"
+      if debts > income / 2:
+          return "look closer"
+      return "fine" if years_at_job >= 1 else "look closer"
+
+  print(loan(45000, 5000, 3), "|", loan(45000, 30000, 3))
+sort: Strength or weakness of a single tree?
+  Strength: You can read its reasons ; Needs no scaling ; Mixes numbers and categories
+  Weakness: Small changes in the data give another tree ; A deep tree learns the noise by heart
+match: What does it limit?
+  the greatest depth = how many questions in a row
+  the smallest number of cases in a leaf = no rule for a single person
+  the smallest gain for a split = no pointless questions
+  cutting back afterwards = branches that do not help on new data
+? Without limits, a tree reaches 100% on the training data. Why is that no reason for joy? | It has a leaf for almost every single case | Trees cannot be right in all cases | Trees with many questions cannot be stored on a computer | 100% means that nothing was learned | It has memorized the data and will do worse on new cases.
+? Why are trees popular in banks and hospitals? | Each decision can be followed step by step | They are always the most exact model | They treat all groups of people in the same way | They can never treat people unfairly | But a tree learned from unfair decisions repeats them, readably.
+
+= Many trees are better than one | Build forests and boosting.
+**Random forest**: grow many trees, each on a random selection of rows and features, and let them vote. **Boosting**: grow small trees one after the other, each correcting the mistakes of those before. For tables, these are often the strongest models.
+play: 101 judges are each right in only 60% of cases. How good is their majority, if they judge independently?
+  import random
+  random.seed(0)
+  for judges in (1, 11, 101):
+      wins = sum(sum(random.random() < 0.6 for _ in range(judges)) > judges / 2 for _ in range(2000))
+      print(judges, "judges:", f"{wins / 2000:.0%}")
+py: Write `forest_vote(trees, x)`. `trees` is a list of functions that return a label. Return `(label, share)`: the most frequent label and its share of the votes, rounded to 2 decimals.
+  # Your code
+  ---
+  def forest_vote(trees, x):
+      votes = [t(x) for t in trees]
+      label = max(votes, key=votes.count)
+      return label, round(votes.count(label) / len(votes), 2)
+  ---
+  forest_vote([lambda x: "a", lambda x: "b", lambda x: "a"], 0) == ("a", 0.67) :: Two of three say a
+  forest_vote([lambda x: x > 3, lambda x: x > 5], 9) == (True, 1.0) :: All agree
+py: Boosting for numbers. Write `boost(x, y, rounds, rate)`. Begin with the guess `y.mean()` for all. In each round fit a “stump” to what is still missing (`y - guess`): split at the middle, `x < np.median(x)`, and use the mean of the missing part on each side. Add `rate` times this to the guess. Return the final guess.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def boost(x, y, rounds, rate):
+      guess = np.full(len(y), y.mean())
+      left = x < np.median(x)
+      for i in range(rounds):
+          missing = y - guess
+          stump = np.where(left, missing[left].mean(), missing[~left].mean())
+          guess = guess + rate * stump
+      return guess
+  ---
+  np.allclose(boost(np.array([1.0, 2, 3, 4]), np.array([0.0, 0, 10, 10]), 0, 0.5), 5) :: Without rounds it guesses the mean
+  np.allclose(boost(np.array([1.0, 2, 3, 4]), np.array([0.0, 0, 10, 10]), 1, 0.5), [2.5, 2.5, 7.5, 7.5]) :: One round goes half of the way
+  np.allclose(boost(np.array([1.0, 2, 3, 4]), np.array([0.0, 0, 10, 10]), 50, 0.5), [0, 0, 10, 10]) :: Many rounds reach the goal
+sort: Forest or boosting?
+  Forest: Trees grow independently of each other ; Hard to get wrong, few settings
+  Boosting: Each tree repairs the ones before ; Too many rounds can overfit
+match: Why does it work?
+  random rows for each tree = the trees make different mistakes
+  random features for each split = one strong feature does not rule every tree
+  a vote = single mistakes are outvoted
+  a small rate in boosting = many careful steps instead of a few wild ones
+? The 101 judges all read the same newspaper. What happens to the effect? | It shrinks, because they make the same mistakes | It grows, because they agree more often | It stays the same, only their number counts | It grows, because judges who agree more often are right more often | Different mistakes cancel out. Shared ones do not.
+? What do you lose with a forest of 500 trees? | You can no longer read a simple reason | The ability to predict numbers | All speed, one answer takes hours | The ability to predict numbers instead of classes | Tools can still show which features matter most.
+
+= Find groups without labels | Use k-means.
+So far each example had a right answer. **Clustering** has none: it looks for groups. **k-means** repeats two steps: give each point to its nearest center, then move each center to the middle of its points.
+order: Run k-means.
+  Choose how many groups you want
+  Place the centers somewhere
+  Give every point to its nearest center
+  Move each center to the mean of its points
+  Repeat until nothing changes
+py: Write `kmeans(X, centers, steps=10)` with the starting centers given as an array. Return `(centers, group)`, where `group` holds the position of the center for each row. A center without points stays where it is.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def kmeans(X, centers, steps=10):
+      centers = centers.astype(float).copy()
+      for i in range(steps):
+          distances = ((X[:, None, :] - centers[None, :, :]) ** 2).sum(axis=2)
+          group = distances.argmin(axis=1)
+          for k in range(len(centers)):
+              if (group == k).any():
+                  centers[k] = X[group == k].mean(axis=0)
+      return centers, group
+  ---
+  kmeans(np.array([[0, 0], [0, 2], [10, 10], [10, 12]]), np.array([[0, 0], [1, 1]]))[1].tolist() == [0, 0, 1, 1] :: Finds the two groups
+  np.allclose(kmeans(np.array([[0, 0], [0, 2], [10, 10], [10, 12]]), np.array([[0, 0], [1, 1]]))[0], [[0, 1], [10, 11]]) :: The centers are in the middle of their groups
+  np.allclose(kmeans(np.array([[0.0, 0]]), np.array([[0, 0], [9, 9]]))[0][1], [9, 9]) :: An empty center stays
+sort: With labels or without?
+  With labels: Mails marked as spam or not ; Pictures with the name of the animal
+  Without: Which kinds of customers do we have? ; Which news stories tell the same event?
+match: What does a strange result point to?
+  groups follow income only = the features were not scaled
+  every start gives other groups = no clear groups, or bad starting points
+  one long, bent group is cut in two = k-means likes round groups
+  one group has a single member = an outlier has taken a center
+play: How many groups? Watch the total distance fall, and look for the bend.
+  import numpy as np
+  rng = np.random.default_rng(0)
+  X = np.concatenate([rng.normal(c, 0.5, (40, 2)) for c in ([0, 0], [5, 0], [0, 5])])
+  for k in range(1, 6):
+      best = None
+      for start in range(5):
+          C = X[rng.choice(len(X), k, replace=False)]
+          for i in range(15):
+              g = ((X[:, None] - C[None]) ** 2).sum(2).argmin(1)
+              C = np.array([X[g == j].mean(0) if (g == j).any() else C[j] for j in range(k)])
+          total = ((X - C[g]) ** 2).sum()
+          best = total if best is None else min(best, total)
+      print(k, "groups: total", round(best))
+? k-means found five kinds of customers. Do these five kinds really exist? | Not necessarily, it always finds as many as you ask for | Yes, if all five groups turn out to have about the same size | Yes, if all groups have the same size | No, groups can only be found by people | Check whether the groups mean something and stay the same with new data.
+? What is the first thing to do with a found group? | Look at typical members and give it a name in plain words | Send all of them the same mail | Send all members the same mail and wait to see who answers first | Double the number of groups | If nobody can describe it, it is of little use.
+
+= See many dimensions | Shrink data with PCA.
+Nobody can draw 50 features. **Principal component analysis** (PCA) finds the directions in which the data differs most, and keeps only those. 50 columns may become 2, and most of the differences remain.
+play: Three columns that mostly tell the same story: height, arm length, shoe size.
+  import numpy as np
+  rng = np.random.default_rng(0)
+  size = rng.normal(0, 1, 200)
+  X = np.column_stack([size + rng.normal(0, 0.2, 200) for _ in range(3)])
+  X = X - X.mean(axis=0)
+  U, S, directions = np.linalg.svd(X, full_matrices=False)
+  print("share of each direction:", (S ** 2 / (S ** 2).sum()).round(3))
+  print("first direction:", directions[0].round(2))
+py: Write `pca(X, k)`: subtract the mean of each column, take `directions` from `np.linalg.svd(X, full_matrices=False)[2]`, and return the centered data times the first `k` directions, `Xc @ directions[:k].T`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def pca(X, k):
+      Xc = X - X.mean(axis=0)
+      directions = np.linalg.svd(Xc, full_matrices=False)[2]
+      return Xc @ directions[:k].T
+  ---
+  pca(np.random.default_rng(0).normal(size=(30, 5)), 2).shape == (30, 2) :: 30 rows now have 2 columns
+  np.allclose(np.abs(pca(np.array([[0.0, 0], [3, 4], [6, 8]]), 1)).ravel(), [5, 0, 5]) :: Distances along the main direction are kept
+sort: Is PCA a good idea here?
+  Good: Drawing customers with 40 features on one page ; 100 measurements that mostly move together
+  Not good: Explaining to a judge which feature decided ; Three features that have nothing in common
+match: Say it in plain words.
+  first component = the direction in which the cases differ most
+  explained share = how much of the difference is kept
+  centering = moving the middle of the data to zero
+  scaling first = no column wins only because of its unit
+order: Look at a large table.
+  Scale the columns
+  Find the main directions
+  See how much the first two explain
+  Draw the points
+  Ask what the ends of each direction have in common
+? Two components explain 35% of the differences. What do you say about the picture? | It shows only a part, so be careful with conclusions | It is as good as the full table | PCA has failed because of a bug | It is as good as the full table, since the best directions were kept | Points that look close may be far apart in the other directions.
+? What are embeddings often shrunk to two dimensions for? | To look at them as a map | To make the search more exact | To teach the model new words | To hide private data safely | The map helps people. For the search, keep all dimensions.
+
+= Spot the unusual | Detect anomalies.
+Fraud, faults and typing errors have one thing in common: they are **rare** and **different**. Often there are few or no labels. So learn what is normal and report what is far from it.
+py: Write `odd_ones(X, k, n)`. For each row, work out the average distance to its `k` nearest **other** rows. Return the positions of the `n` rows with the largest average, largest first.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def odd_ones(X, k, n):
+      D = np.sqrt(((X[:, None, :] - X[None, :, :]) ** 2).sum(axis=2))
+      D.sort(axis=1)
+      score = D[:, 1:k + 1].mean(axis=1)
+      return score.argsort()[::-1][:n].tolist()
+  ---
+  odd_ones(np.array([[0.0, 0], [0, 1], [1, 0], [9, 9], [1, 1]]), 2, 1) == [3] :: Finds the lonely point
+  len(odd_ones(np.random.default_rng(0).normal(size=(20, 2)), 3, 4)) == 4 :: Returns as many as asked
+play: A machine’s vibration, hour by hour. Compare each value with the 10 before it.
+  import numpy as np
+  rng = np.random.default_rng(2)
+  v = rng.normal(5, 0.3, 60);  v[41] = 8.2;  v[55] = 3.1
+  for i in range(10, 60):
+      before = v[i - 10:i]
+      if abs(v[i] - before.mean()) > 4 * before.std():
+          print("hour", i, "value", v[i].round(1), "usual", before.mean().round(1))
+sort: Is it an anomaly?
+  Look closer: A card pays in two countries within ten minutes ; A sensor that always changes reports the same value for hours
+  Probably normal: More visitors on the first day of a sale ; Heating costs rise in winter
+match: Which kind of problem is it?
+  a bill of $90,000 instead of $900 = one extreme value
+  30 degrees in January = normal in itself, odd at this time
+  a thousand small payments in an hour = each one normal, together odd
+  the share of refunds slowly rises for months = a creeping change
+eval: 10,000 payments a day, and 0.5% are reported.
+  int(10_000 * 0.005) | 5 | 500 | 2000
+  50 * 4 / 60 > 3 | False | 3.3 | 200
+? Reports are checked by two people for four minutes each. Why does that matter for the settings? | There can be only as many alarms as people can check | A model needs at least four minutes to be certain about one case | Four minutes is the longest time a model needs | Alarms must come in pairs | Alarms that nobody reads protect nobody.
+? The model learned “normal” from last year’s data, which contained undetected fraud. What follows? | It may take this kind of fraud for normal | It finds this kind of fraud all the better, since it knows it | Nothing, because fraud is rare | The model refuses to learn | Clean the examples of “normal” as well as you can.
+
+= Which feature matters? | Explain what a model uses.
+A good test for any model: mix up **one** column and see how much worse the model gets. If nothing happens, the model does not use it. This is **permutation importance**.
+py: Write `importance(predict, X, y, seed=0)`. The error is the mean absolute error. For each column, work on a **copy** of `X` in which this column is shuffled with `rng.permutation`, using one `rng = np.random.default_rng(seed)`. Return a list with the rise of the error for each column.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def importance(predict, X, y, seed=0):
+      rng = np.random.default_rng(seed)
+      base = np.abs(predict(X) - y).mean()
+      result = []
+      for c in range(X.shape[1]):
+          mixed = X.copy()
+          mixed[:, c] = rng.permutation(mixed[:, c])
+          result.append(float(np.abs(predict(mixed) - y).mean() - base))
+      return result
+  ---
+  (lambda r: r[0] > 1 and r[1] == 0)(importance(lambda X: 5 * X[:, 0], np.random.default_rng(1).normal(size=(200, 2)), 5 * np.random.default_rng(1).normal(size=(200, 2))[:, 0])) :: The used column matters, the unused one does not
+  (lambda X: (importance(lambda A: A[:, 0], X, X[:, 0]), X[0, 0])[1])(np.arange(6.0).reshape(3, 2)) == 0 :: The original table is not changed
+sort: What may you conclude?
+  You may: The model relies on the postcode ; Without the income, the model would be worse
+  You may not: The postcode causes late payment ; A column without importance is useless in the real world
+match: Look behind the number.
+  two columns that say the same = each looks unimportant alone
+  the postcode is very important = it may stand for income or origin
+  the row number is important = something has leaked
+  one feature carries everything = the model fails if it is missing
+order: Explain one decision to a person.
+  Name the result
+  Name the two or three facts that counted most
+  Say what would have changed the result
+  Say how to object
+out: Income and rent move together. The model uses only income.
+  uses = {"income": 0.8, "rent": 0.0}
+  print(max(uses, key=uses.get), uses["rent"] == 0)
+  ---
+  rent True
+  0.8 0.0
+  income False
+  why: The rent has no importance for this model, although it is related to the result.
+? You removed the column “origin”, but the model still treats groups differently. How can that be? | Other columns, such as the postcode, stand for it | The model remembers the column from before | Removing columns has no effect on models | The model remembers the column from an earlier training run | Leaving out a column does not make a model fair. Compare results for the groups.
+? Why shuffle a column instead of deleting it? | The trained model still expects this column | Deleting would lose the original file | Shuffled data is more exact | It uses less memory | After deleting, you would have to train a new model.
+
+= Project: groups of customers | Turn clusters into action.
+A shop has three numbers for each customer: visits per year, average purchase, and share of returns. Find groups and describe them.
+py: Write `segments(X, start)`. Scale each column (mean 0, spread 1). Run 20 rounds of k-means, starting with the scaled rows whose positions are in `start`. Return a list with one dictionary for each group: `size` and `mean`, the averages of the **original** columns rounded to 1 decimal, as a list.
+  import numpy as np
+
+  def customers():
+      rng = np.random.default_rng(5)
+      a = np.column_stack([rng.normal(40, 4, 60), rng.normal(20, 3, 60), rng.normal(0.05, 0.02, 60)])
+      b = np.column_stack([rng.normal(4, 1, 40), rng.normal(180, 20, 40), rng.normal(0.08, 0.02, 40)])
+      c = np.column_stack([rng.normal(15, 3, 20), rng.normal(60, 9, 20), rng.normal(0.6, 0.05, 20)])
+      return np.concatenate([a, b, c])
+  # Your code
+  ---
+  import numpy as np
+
+  def customers():
+      rng = np.random.default_rng(5)
+      a = np.column_stack([rng.normal(40, 4, 60), rng.normal(20, 3, 60), rng.normal(0.05, 0.02, 60)])
+      b = np.column_stack([rng.normal(4, 1, 40), rng.normal(180, 20, 40), rng.normal(0.08, 0.02, 40)])
+      c = np.column_stack([rng.normal(15, 3, 20), rng.normal(60, 9, 20), rng.normal(0.6, 0.05, 20)])
+      return np.concatenate([a, b, c])
+
+  def segments(X, start):
+      Z = (X - X.mean(axis=0)) / X.std(axis=0)
+      C = Z[start].copy()
+      for i in range(20):
+          group = ((Z[:, None] - C[None]) ** 2).sum(axis=2).argmin(axis=1)
+          for k in range(len(C)):
+              if (group == k).any():
+                  C[k] = Z[group == k].mean(axis=0)
+      return [{"size": int((group == k).sum()), "mean": X[group == k].mean(axis=0).round(1).tolist()} for k in range(len(C))]
+
+  for s in segments(customers(), [0, 70, 110]):
+      print(s)
+  ---
+  [s["size"] for s in segments(customers(), [0, 70, 110])] == [60, 40, 20] :: Finds the three groups
+  segments(customers(), [0, 70, 110])[2]["mean"][2] == 0.6 :: The third group sends back 60%
+match: Give each group a name.
+  40 visits, $20 each, 5% returns = the regulars
+  4 visits, $180 each, 8% returns = the rare big buyers
+  15 visits, $60 each, 60% returns = those who send most of it back
+  1 visit in two years = those who have gone quiet
+sort: Sensible action or not?
+  Sensible: Ask the third group why things do not fit ; Give the regulars a small thank-you
+  Not sensible: Block everyone in the third group at once ; Send the big buyers daily mails
+order: From numbers to a decision.
+  Scale and group
+  Describe each group in one sentence
+  Look at five real customers from each
+  Talk with the people in the shop
+  Try one action with half of the group
+blank: Complete the sentences.
+  K-means gives each point to the nearest [center] | label | tree
+  Features are [scaled] first, so that no unit decides | deleted | sorted
+  Clustering needs no [labels] | numbers | computer
+? Why report the averages in the original units? | “40 visits a year” can be understood, “1.2” cannot | The scaled numbers would be wrong | The scaled numbers are only estimates and would not be correct | k-means works only with original units | Work with scaled numbers, talk in real ones.
+? You try an action with only half of the group. What for? | To compare, and see whether the action caused the change | To save half of the money in case the action turns out badly | Because the other half is less important | To make the group smaller | Without a comparison, you will not know what the action did.
+
+= The whole path | Plan a project from question to use.
+The largest part of a project is not the model. It is the right question, the data, and the use of the result.
+order: The path of a project.
+  Agree on the decision that the model will support
+  Collect and understand the data
+  Set a baseline
+  Train and compare models
+  Test once on untouched data
+  Use it, and watch it
+match: What is the question behind the wish?
+  “We want AI for our customers” = which decision should get better?
+  “Predict who will leave” = and what will we do with that list?
+  “It must be 99% right” = what does each kind of mistake cost?
+  “We have lots of data” = is there a right answer for past cases?
+sort: Is machine learning the right tool?
+  Yes: Millions of examples, a pattern nobody can write down
+  No, use a rule: VAT is 8% ; Refuse orders without an address
+  No, use a person: Whether the company should enter a new country
+py: Write `worth_it(n, value_hit, cost_action, precision, recall, share)`. Of `n` customers, `share` will leave. The model flags people. True hits are `n * share * recall`. All flagged are `hits / precision`. Return the profit: hits times `value_hit` minus flagged times `cost_action`, rounded to whole dollars.
+  # Your code
+  ---
+  def worth_it(n, value_hit, cost_action, precision, recall, share):
+      hits = n * share * recall
+      flagged = hits / precision
+      return round(hits * value_hit - flagged * cost_action)
+  ---
+  worth_it(10000, 50, 5, 0.5, 0.6, 0.1) == 24000 :: 600 hits, 1,200 calls, a profit of 24,000
+  worth_it(10000, 5, 5, 0.5, 0.6, 0.1) == -3000 :: With little value for each hit it makes a loss
+prompt: Write the one-paragraph description of a project that predicts which library books will be returned late, so that reminders can be sent earlier. Include decision, data, measure and limits.
+  + Names the decision :: remind
+  + Names the data :: past|history|loans|records|previous
+  + Gives a way to measure success :: fewer|percent|%|compare|rate|days
+  + Names a limit or risk :: not|never|privacy|without|only
+  = We want to send reminders three days earlier to loans that will probably be late. We use past loans: length, day of the week, number of earlier late returns. Success: 20% fewer late returns than in a group with the usual reminders. We do not use names or age, and nobody is punished because of a prediction.
+? The team spends three weeks on a model that is 1% better, while a third of the data has wrong labels. What is your advice? | Repair the labels first | Try a much larger model | Report the 1% as a success | Collect new features | Better data usually beats a better model.
+? Nobody will act on the prediction. What is the model worth? | Nothing, a prediction helps only if it changes a decision | As much as its accuracy, whether or not somebody looks at the result | It depends on the number of features | It is worth more, as it causes no costs | Ask about the decision on day one.
+
+= Engineer better features | Give the model what matters.
+A good feature can be worth more than a better model. It puts what people know about the matter into numbers.
+py: Write `trip_features(trip)` for a dictionary with `km`, `minutes` and `hour`. Return a dictionary with `speed` (km per hour, 1 decimal, and 0 if `minutes` is 0), `rush` (1 for the hours 7, 8, 16, 17 and 18, otherwise 0) and `night` (1 from 22 to 5, otherwise 0).
+  # Your code
+  ---
+  def trip_features(trip):
+      minutes, hour = trip["minutes"], trip["hour"]
+      return {
+          "speed": round(trip["km"] / (minutes / 60), 1) if minutes else 0,
+          "rush": int(hour in (7, 8, 16, 17, 18)),
+          "night": int(hour >= 22 or hour <= 5),
+      }
+  ---
+  trip_features({"km": 10, "minutes": 30, "hour": 8}) == {"speed": 20.0, "rush": 1, "night": 0} :: A trip in the morning rush
+  trip_features({"km": 5, "minutes": 0, "hour": 23}) == {"speed": 0, "rush": 0, "night": 1} :: Survives zero minutes at night
+match: Which feature says it better?
+  height and weight = the body mass index
+  date of birth = age on the day of the visit
+  price and area = price per square meter
+  time of the last login = days since the last login
+play: The hour of the day is a circle: 23 is next to 0. Two columns with sine and cosine show that.
+  import numpy as np
+  def circle(h):
+      a = 2 * np.pi * h / 24
+      return np.array([np.sin(a), np.cos(a)])
+
+  for a, b in ((23, 0), (0, 1), (0, 12)):
+      print(a, b, "distance", np.linalg.norm(circle(a) - circle(b)).round(2))
+sort: Useful new feature for “will the train be late”?
+  Useful: Delay of the train before it ; Snow forecast ; Number of stops
+  Useless or not allowed: Actual time of arrival ; Color of the train
+eval:
+  round(120000 / 80) | 1200 | 15000 | 960
+  round(70 / 1.75 ** 2, 1) | 40.0 | 122.5 | 25.6
+? Linear models gain more from clever features than forests do. Why? | They cannot find bends and combinations by themselves | They can use only one feature at a time | They forget features after training | They can use only one feature at a time, so it has to be a good one | “Price per square meter” is a division, and a weighted sum cannot divide.
+? A feature is available in your data, but only a week after the event. May you use it? | No, it will be missing when the prediction is needed | Yes, if it improves the test result | Yes, if it improves the result on the test part by a clear margin | No, because features must be whole numbers | Always ask: would I have known this at that moment?
+
+= Compare models side by side | Choose with a fair contest.
+py: Write `contest(models, X, y, k=5)`. `models` maps names to functions `fit(X, y)` that return a function `predict(X)`. Cut the rows into `k` parts with `np.array_split(np.random.default_rng(0).permutation(len(y)), k)`. For each model, average the mean absolute error over the parts. Return a dictionary from name to error, rounded to 2 decimals.
+  import numpy as np
+
+  def mean_model(X, y):
+      m = y.mean()
+      return lambda A: np.full(len(A), m)
+
+  def linear_model(X, y):
+      w = np.linalg.lstsq(np.column_stack([X, np.ones(len(X))]), y, rcond=None)[0]
+      return lambda A: np.column_stack([A, np.ones(len(A))]) @ w
+
+  def neighbor_model(X, y):
+      return lambda A: np.array([y[((X - a) ** 2).sum(1).argsort()[:5]].mean() for a in A])
+
+  rng = np.random.default_rng(1)
+  X = rng.uniform(-2, 2, (200, 2))
+  y = np.sin(2 * X[:, 0]) * 3 + X[:, 1] + rng.normal(0, 0.2, 200)
+  models = {"mean": mean_model, "linear": linear_model, "neighbors": neighbor_model}
+  # Your code
+  ---
+  import numpy as np
+
+  def mean_model(X, y):
+      m = y.mean()
+      return lambda A: np.full(len(A), m)
+
+  def linear_model(X, y):
+      w = np.linalg.lstsq(np.column_stack([X, np.ones(len(X))]), y, rcond=None)[0]
+      return lambda A: np.column_stack([A, np.ones(len(A))]) @ w
+
+  def neighbor_model(X, y):
+      return lambda A: np.array([y[((X - a) ** 2).sum(1).argsort()[:5]].mean() for a in A])
+
+  rng = np.random.default_rng(1)
+  X = rng.uniform(-2, 2, (200, 2))
+  y = np.sin(2 * X[:, 0]) * 3 + X[:, 1] + rng.normal(0, 0.2, 200)
+  models = {"mean": mean_model, "linear": linear_model, "neighbors": neighbor_model}
+
+  def contest(models, X, y, k=5):
+      parts = np.array_split(np.random.default_rng(0).permutation(len(y)), k)
+      result = {}
+      for name, fit in models.items():
+          errors = []
+          for i in range(k):
+              train = np.concatenate(parts[:i] + parts[i + 1:])
+              predict = fit(X[train], y[train])
+              errors.append(np.abs(predict(X[parts[i]]) - y[parts[i]]).mean())
+          result[name] = round(float(np.mean(errors)), 2)
+      return result
+
+  print(contest(models, X, y))
+  ---
+  contest(models, X, y)["neighbors"] < contest(models, X, y)["linear"] / 2 :: Neighbors win clearly on this bent pattern
+  contest(models, X, y)["linear"] <= contest(models, X, y)["mean"] :: The line is no worse than the mean
+  list(contest({"mean": mean_model}, X, y)) == ["mean"] :: Works with any set of models
+sort: Is the contest fair?
+  Fair: Every model gets the same parts ; Scaling is learned from the training part only
+  Unfair: One model may try 200 settings, the other one ; The winner is reported on the data that chose it
+match: Which model would you try first?
+  few rows, simple relation = linear model
+  a table with many columns and bends = boosted trees or a forest
+  images, sound or language = neural networks
+  decisions that must be explained = a small tree or a linear model
+? Two models are equally good. One is a weighted sum, one is 800 trees. Which do you take? | The weighted sum, it is easier to explain, run and repair | The 800 trees, they will be better one day | The 800 trees, since a larger model will be better with future data | Neither, equal results mean a mistake | Simple models have fewer ways to fail.
+? Is there a model that is best for every task? | No, it depends on the data | Yes, neural networks | Yes, boosted trees | Yes, the one with the most weights | That is why contests like this one are run.
+
+= The library: scikit-learn | Recognize the tool used in practice.
+You built these models by hand to understand them. In practice you use **scikit-learn**, the standard library for Python. It is not loaded on this page. Install it on your computer with `python -m pip install scikit-learn`.
+```
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_absolute_error
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
+model = RandomForestRegressor(n_estimators=300, random_state=0)
+model.fit(X_train, y_train)
+print(mean_absolute_error(y_test, model.predict(X_test)))
+```
+Nearly every model has the same two actions: `fit` learns, `predict` answers.
+match: Which part have you built yourself?
+  train_test_split = mixing the rows and cutting them
+  LogisticRegression = the sigmoid with gradient steps
+  KMeans = moving centers to the middle of their points
+  StandardScaler = subtracting the mean and dividing by the spread
+order: Put the lines of a program in order.
+  Load the data
+  X_train, X_test, y_train, y_test = train_test_split(X, y)
+  model.fit(X_train, y_train)
+  guesses = model.predict(X_test)
+  Print the error
+A **pipeline** joins preparation and model, so that nothing leaks from the test part:
+```
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+model = make_pipeline(StandardScaler(), LogisticRegression())
+```
+spot: Mark the line that leaks.
+  X_train, X_test, y_train, y_test = train_test_split(X, y)
+  * scaler.fit(X) :: This learns the mean of all rows, the test rows included. Use scaler.fit(X_train).
+  model.fit(scaler.transform(X_train), y_train)
+  model.score(scaler.transform(X_test), y_test)
+py: Write your own scaler as two functions that share a dictionary `memory`. `fit_scaler(X, memory)` stores `mean` and `std` of the columns. `transform(X, memory)` returns `(X - mean) / std`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def fit_scaler(X, memory):
+      memory["mean"], memory["std"] = X.mean(axis=0), X.std(axis=0)
+
+  def transform(X, memory):
+      return (X - memory["mean"]) / memory["std"]
+  ---
+  (lambda m: (fit_scaler(np.array([[0.0], [4.0]]), m), transform(np.array([[6.0]]), m).tolist())[1])({}) == [[2.0]] :: New data is scaled with the stored values
+sort: Which action is it?
+  fit: Learn the weights ; Learn the mean of each column
+  predict: Guess the price of a new house ; Say which group a new customer belongs to
+? What does `random_state=0` do? | It makes the random choices the same in every run | It switches off all randomness in nature | It sets the first weight to zero | It switches off the random part, so the model learns faster | Others can then repeat your result exactly.
+? Why did you build the models by hand first? | You now know what the library does and where it can go wrong | The library is always slower than your code | It is forbidden to use libraries in projects | The library runs your own code in the background and cannot work without it | A tool you understand is a tool you can doubt.
+
+= Project: who will cancel? | Carry out a complete project.
+A gym wants to know which members will cancel next month, so that a trainer can call them. You have visits, months as a member, and whether they had a trainer talk.
+py: Write `project(X, y)`. Mix with `np.random.default_rng(0).permutation`, use 70% for training and the rest as the check. Scale with the mean and spread of the **training** part, add a column of ones, and train logistic regression: 1,000 steps, rate 0.5, gradient `X.T @ (p - y) / n`. Flag the 20% of the check part with the highest probabilities. Return a dictionary with `precision` among the flagged and `base`, the share of cancellations in the check part, both rounded to 2 decimals.
+  import numpy as np
+
+  def gym(n=1000):
+      rng = np.random.default_rng(4)
+      visits, months, talk = rng.poisson(6, n), rng.integers(1, 40, n), rng.integers(0, 2, n)
+      z = 1.5 - 0.55 * visits - 0.03 * months - 0.8 * talk
+      return np.column_stack([visits, months, talk]).astype(float), (rng.random(n) < 1 / (1 + np.exp(-z))).astype(int)
+  # Your code
+  ---
+  import numpy as np
+
+  def gym(n=1000):
+      rng = np.random.default_rng(4)
+      visits, months, talk = rng.poisson(6, n), rng.integers(1, 40, n), rng.integers(0, 2, n)
+      z = 1.5 - 0.55 * visits - 0.03 * months - 0.8 * talk
+      return np.column_stack([visits, months, talk]).astype(float), (rng.random(n) < 1 / (1 + np.exp(-z))).astype(int)
+
+  def project(X, y):
+      order = np.random.default_rng(0).permutation(len(y))
+      cut = int(len(y) * 0.7)
+      a, b = order[:cut], order[cut:]
+      mean, std = X[a].mean(axis=0), X[a].std(axis=0)
+      Z = np.column_stack([(X - mean) / std, np.ones(len(X))])
+      w = np.zeros(Z.shape[1])
+      for i in range(1000):
+          p = 1 / (1 + np.exp(-Z[a] @ w))
+          w -= 0.5 * Z[a].T @ (p - y[a]) / len(a)
+      chance = 1 / (1 + np.exp(-Z[b] @ w))
+      top = chance.argsort()[::-1][:int(len(b) * 0.2)]
+      return {"precision": round(float(y[b][top].mean()), 2), "base": round(float(y[b].mean()), 2)}
+
+  print(project(*gym()))
+  ---
+  project(*gym())["precision"] >= 2 * project(*gym())["base"] :: Among the flagged, cancellations are at least twice as common
+  0.05 < project(*gym())["base"] < 0.3 :: The base share is right
+sort: What may the gym do with the result?
+  Good use: A trainer calls and asks how things are going ; Offer a new training plan
+  Bad use: Raise the price for people who will stay anyway ; Refuse a break to members with a high risk
+match: What do you answer?
+  “Why was Mr. K. flagged?” = few visits and no trainer talk
+  “Does the talk prevent cancellations?” = we do not know yet, a test with two groups would show it
+  “How often is it wrong?” = more than half of the flagged stay, a call does no harm
+  “When do we train again?” = every few months, or when the numbers drift
+order: Bring it into daily use.
+  Work out the list on the first of each month
+  Let trainers call half of the flagged members, chosen at random
+  Compare cancellations in both halves
+  Keep it only if the calls helped
+? Why call only half of the flagged members at first? | To learn whether the calls make a difference | Because half of the list is always wrong | Because half of the flagged members will certainly stay anyway | The model can handle only half | Without a comparison group, nobody can tell.
+? What is the most important result of the project? | Fewer cancellations, if the test confirms it | A precision above 90% | A model with many features | A precision above 90% on the check part of the data | The number that matters is the one in the real world.
+? What have you not needed so far, in spite of good results? | Neural networks | Data | A baseline | A test part | They come next, for images, sound and language, where nobody can write down good features.

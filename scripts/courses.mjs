@@ -35,7 +35,7 @@ export function parse(text, file, skills) {
   return { ...head, lessons };
 }
 // Each activity becomes a block on the page and also feeds the question pool, so tests cover what was practiced.
-const pairs = (b, bad) => b.lines.map(x => { const i = x.indexOf(' = '); if (i < 0) bad('needs "term = meaning"'); return [x.slice(0, i), x.slice(i + 3)]; });
+const pairs = (b, bad) => b.lines.map(x => { const i = coding ? x.lastIndexOf(' = ') : x.indexOf(' = '); if (i < 0) bad('needs "term = meaning"'); return [x.slice(0, i), x.slice(i + 3)]; });
 let coding = false; // in a programming course, items that are code are shown as code
 const isCode = x => coding && !x.includes('`') && (/^(-?[\d.]+|True|False|None|'.*'|".*"|_?[a-z]+\d*|\d+[a-z]+|\w+_\w+)$/.test(x) ? !/^[a-z]{2,}$/.test(x) || /^(class|break|continue|pass|return)$/.test(x) : /^[a-zA-Z_]\w*[.([]|^[[{("']| [=<>!+*%]=? |^(if|for|while|else|elif|def|with|import|from|return|raise|try|except) ?.*[:(]?$|^else:/.test(x) && !/^[A-Z][a-z]+ [a-z]/.test(x) && !/^(for|if|from|with|while|return|import) (?!.*[:=.(])[a-z ]+$/.test(x));
 const code = x => isCode(x) ? `\`${x}\`` : x;

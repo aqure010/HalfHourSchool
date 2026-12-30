@@ -1,0 +1,895 @@
+= Arrays: many numbers at once | Start with NumPy.
+Machine learning is arithmetic on very many numbers. **NumPy** does it on whole **arrays** at once, much faster than a loop. The first run here loads NumPy, about 5 MB.
+```
+import numpy as np
+prices = np.array([10, 20, 30])
+prices * 2        # array([20, 40, 60])
+prices + 5        # array([15, 25, 35])
+prices.mean()     # 20.0
+```
+play: Change the numbers. Then try `temps > 20`.
+  import numpy as np
+  temps = np.array([18, 21, 25, 19])
+  print(temps * 9 / 5 + 32)
+  print("average:", temps.mean())
+out: A list and an array behave differently.
+  import numpy as np
+  print([1, 2] * 2, np.array([1, 2]) * 2)
+  ---
+  [2 4] [2 4]
+  [1, 2, 1, 2] [1 2 1 2]
+  [2, 4] [1, 2, 1, 2]
+  why: A list is repeated. An array multiplies every number.
+eval: After `import numpy as np`.
+  (np.array([1, 2, 3]) + np.array([10, 20, 30])).tolist() | [1, 2, 3, 10, 20, 30] | [66] | [10, 40, 90]
+  (np.array([1, 2, 3]) ** 2).tolist() | [2, 4, 6] | [1, 2, 3, 1, 2, 3] | [1, 4, 6]
+  int(np.array([4, 9, 2]).argmax()) | 9 | 2 | 0
+  int((np.array([5, 1, 8]) > 4).sum()) | 13 | 1 | 3
+py: Write `standardize(x)` that takes an array, subtracts its mean, and divides by its standard deviation (`x.std()`). The result has a mean of 0 and a spread of 1.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def standardize(x):
+      return (x - x.mean()) / x.std()
+  ---
+  abs(standardize(np.array([2.0, 4.0, 6.0])).mean()) < 1e-9 :: The mean is 0
+  abs(standardize(np.array([2.0, 4.0, 6.0])).std() - 1) < 1e-9 :: The spread is 1
+  "for" not in src :: Uses no loop
+match: What does each give for an array `a`?
+  a.shape = the size in each direction
+  a.sum() = all numbers added up
+  a.argmax() = the position of the largest number
+  a[a > 0] = only the numbers above zero
+? Why does machine learning use arrays instead of lists? | One operation works on all numbers, quickly | Lists cannot hold decimals or negative numbers | Arrays need no memory at all | Python lists are limited to 1,000 items | The loop runs in fast compiled code.
+? What does `a > 4` give for an array? | An array of `True` and `False` | The first number above 4 | One single `True` or `False` | An error, because arrays cannot be compared | You can use it to select: `a[a > 4]`.
+
+= Vectors | See data as points in space.
+A **vector** is a row of numbers that belong together: a house with 120 square meters, 4 rooms and 15 years is `[120, 4, 15]`. Each number is a **feature**. Similar houses are points that lie close together.
+The distance between two points: subtract, square, add up, take the root.
+eval: After `import numpy as np`.
+  float(np.sqrt(((np.array([3, 4]) - np.array([0, 0])) ** 2).sum())) | 7.0 | 25.0 | 3.5
+  int(np.array([1, 2, 3]) @ np.array([4, 5, 6])) | 21 | 720 | 90
+  (np.array([1, 2]) - np.array([3, 5])).tolist() | [2, 3] | [4, 7] | [-2, 3]
+> `a @ b` is the **dot product**: multiply position by position and add up. `1*4 + 2*5 + 3*6 = 32`.
+py: Write `nearest(points, x)` that returns the **position** of the row of `points` closest to `x`. Subtracting `x` from the table works row by row. `.sum(axis=1)` adds up each row.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def nearest(points, x):
+      distances = ((points - x) ** 2).sum(axis=1)
+      return int(distances.argmin())
+  ---
+  nearest(np.array([[0, 0], [5, 5], [9, 0]]), np.array([4, 4])) == 1 :: Finds the closest point
+  nearest(np.array([[1, 1], [2, 2]]), np.array([0, 0])) == 0 :: Works for another table
+play: A house price as a dot product: each feature times its weight.
+  import numpy as np
+  house = np.array([120, 4, 15])            # area, rooms, age
+  weights = np.array([2000, 5000, -800])    # dollars for one more of each
+  print("price:", house @ weights)
+match: Read the weights of a price model.
+  +2000 for area = each square meter adds 2,000
+  -800 for age = each year lowers the price
+  0 for the house number = this feature does not matter
+  a very large weight = small changes in this feature move the result a lot
+sort: Is it a good feature for the price of a used car?
+  Useful: Age in years ; Kilometers driven ; Engine power
+  Useless: The seller’s phone number ; The row number in the file
+? One feature is in square meters (50 to 300), another in rooms (1 to 8). What happens to distances? | The area decides nearly everything | The rooms decide nearly everything because they are smaller | Both count the same, whatever the unit | The distance can no longer be worked out | Bring features to the same scale first.
+? What does the dot product of features and weights give? | A weighted sum, such as a price | The distance between two houses | The number of features | The average of all features | This is the heart of nearly every model.
+
+= Matrices | Work with whole tables.
+A **matrix** is a table of numbers. Rows are examples, columns are features. `X @ w` works out the weighted sum for **every row** at once.
+play: Three houses, one line of arithmetic.
+  import numpy as np
+  X = np.array([[120, 4], [60, 2], [200, 6]])
+  w = np.array([2000, 5000])
+  print(X.shape)
+  print(X @ w)
+The rule for `A @ B`: the number of **columns of A** must equal the number of **rows of B**. A (3, 2) table times a (2, 4) table gives (3, 4).
+eval: The shapes of results. After `import numpy as np`.
+  (np.ones((3, 2)) @ np.ones((2, 4))).shape | (2, 2) | (3, 2, 4) | (4, 3)
+  (np.ones((5, 3)) @ np.ones(3)).shape | (5, 3) | (3,) | (1, 5)
+  np.ones((2, 7)).T.shape | (2, 7) | (14,) | (7, 7)
+  np.array([[1, 2], [3, 4]]).sum(axis=0).tolist() | [3, 7] | 10 | [[4, 6]]
+sort: Can you multiply them with `@`?
+  Yes: (4, 3) and (3, 2) ; (1, 5) and (5, 1) ; (10, 784) and (784, 32)
+  No: (4, 3) and (4, 3) ; (3, 2) and (3, 2) ; (2, 5) and (4, 2)
+py: Write `predict(X, w, b)` that returns the weighted sum of each row plus the number `b`, without a loop.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def predict(X, w, b):
+      return X @ w + b
+  ---
+  predict(np.array([[1, 2], [3, 4]]), np.array([10, 1]), 5).tolist() == [17, 39] :: Gives one number for each row
+  predict(np.ones((6, 3)), np.ones(3), 0).shape == (6,) :: Works for any number of rows
+  "for" not in src :: Uses no loop
+match: What does each part of a data table mean?
+  one row = one example, such as one house
+  one column = one feature of all examples
+  the shape (500, 3) = 500 examples with 3 features
+  X.T = the table with rows and columns swapped
+out: What does this print?
+  import numpy as np
+  A = np.array([[1, 0], [0, 2]])
+  print(A @ np.array([3, 4]))
+  ---
+  [3 4]
+  [4 6]
+  [[3 0]⏎ [0 8]]
+  why: Row 1: 1*3 + 0*4. Row 2: 0*3 + 2*4.
+? NumPy reports “mismatch in its core dimension”. What do you check first? | The shapes of both tables | The type of the computer | Whether there are negative numbers | The names of the variables | Print `A.shape` and `B.shape`. It is the most common fault in this field.
+? What does `axis=1` do in `X.sum(axis=1)`? | Adds up along each row, one result for each row | Adds up only the first row | Adds 1 to every number | Adds up along each column, one result for each column | `axis=0` works down the columns.
+
+= Shapes that stretch | Understand broadcasting.
+NumPy can combine arrays of different shapes if the sizes match from the right, or one of them is 1. The smaller one is stretched. This is called **broadcasting**.
+```
+X = np.ones((4, 3))
+X * np.array([1, 10, 100])          # each column gets its own factor
+X + np.array([[1], [2], [3], [4]])  # each row gets its own number
+```
+sort: Can the shapes be combined with `+`?
+  Yes: (4, 3) and (3,) ; (4, 3) and (4, 1) ; (4, 3) and () ; (1, 3) and (4, 1)
+  No: (4, 3) and (4,) ; (2, 5) and (2,) ; (3, 2) and (2, 3)
+eval: After `import numpy as np`.
+  (np.array([[1, 2], [3, 4]]) * np.array([10, 1])).tolist() | [[10, 20], [3, 4]] | [12, 34] | [[10, 2], [3, 4]]
+  (np.ones((4, 3)) + np.ones((4, 1))).shape | (4, 1) | (4, 4) | (8, 4)
+  (np.arange(3)[:, None] + np.arange(3)).tolist()[2] | [0, 1, 2] | [2, 2, 2] | [0, 2, 4]
+py: Write `scale(X)` that standardizes every **column** of a table on its own. `X.mean(axis=0)` gives the mean of each column. A column where all numbers are equal must become 0, not an error: replace a spread of 0 by 1.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def scale(X):
+      spread = X.std(axis=0)
+      spread = np.where(spread == 0, 1, spread)
+      return (X - X.mean(axis=0)) / spread
+  ---
+  np.allclose(scale(np.array([[1.0, 100], [3, 300]])), [[-1, -1], [1, 1]]) :: Each column is scaled on its own
+  np.allclose(scale(np.array([[5.0, 1], [5, 3]]))[:, 0], 0) :: A constant column becomes 0
+play: Distances from every point to every other, without a loop.
+  import numpy as np
+  P = np.array([[0, 0], [3, 4], [6, 8]])
+  diff = P[:, None, :] - P[None, :, :]
+  print(diff.shape)
+  print(np.sqrt((diff ** 2).sum(axis=2)))
+match: What do you write?
+  each column minus its own mean = X - X.mean(axis=0)
+  each row divided by its own sum = X / X.sum(axis=1, keepdims=True)
+  the whole table times two = X * 2
+  an extra direction of size 1 = x[:, None]
+? You meant to scale the rows, but the result has a strange shape and no error came. What happened? | Broadcasting stretched something you did not expect | NumPy rounded the numbers without telling you | The table was sorted first | The computer ran out of memory | Check shapes often: `assert X.shape == (100, 3)`.
+? Why keep `keepdims=True` when dividing rows by their sums? | The sums then have shape (n, 1) and fit the rows | It makes the calculation more exact | It prevents a division by zero | It keeps the table from being changed | Without it, the shape (n,) would be matched with the columns.
+
+= Project: find similar things | Build a small recommender with vectors.
+You have ratings of five films. Each person is a vector. Recommend what similar people liked.
+play: Look at the data. 0 means not seen.
+  import numpy as np
+  people = ["Ana", "Ben", "Cem", "Dina"]
+  films = ["Space", "Love", "Robots", "Wedding", "Stars"]
+  R = np.array([[5, 1, 4, 0, 0], [1, 5, 0, 4, 1], [4, 0, 5, 1, 5], [0, 4, 1, 5, 0]])
+  for name, row in zip(people, R):
+      print(f"{name:<5}", row)
+py: Write `similarity(a, b)`, the cosine of two vectors, and `most_similar(R, i)`, the position of the person most similar to person `i`, but not `i` itself.
+  import numpy as np
+  R = np.array([[5, 1, 4, 0, 0], [1, 5, 0, 4, 1], [4, 0, 5, 1, 5], [0, 4, 1, 5, 0]])
+  # Your code
+  ---
+  import numpy as np
+  R = np.array([[5, 1, 4, 0, 0], [1, 5, 0, 4, 1], [4, 0, 5, 1, 5], [0, 4, 1, 5, 0]])
+
+  def similarity(a, b):
+      return (a @ b) / np.sqrt((a @ a) * (b @ b))
+
+  def most_similar(R, i):
+      best = [-1 if j == i else similarity(R[i], R[j]) for j in range(len(R))]
+      return int(np.argmax(best))
+  ---
+  round(float(similarity(np.array([1, 0]), np.array([1, 1]))), 3) == 0.707 :: The cosine is right
+  most_similar(R, 0) == 2 :: Ana is closest to Cem
+  most_similar(R, 1) == 3 :: Ben is closest to Dina
+py: Write `recommend(R, i, j)`: of the films that person `i` has not seen (0), return the position of the one that person `j` rated highest.
+  import numpy as np
+  R = np.array([[5, 1, 4, 0, 0], [1, 5, 0, 4, 1], [4, 0, 5, 1, 5], [0, 4, 1, 5, 0]])
+  # Your code
+  ---
+  import numpy as np
+  R = np.array([[5, 1, 4, 0, 0], [1, 5, 0, 4, 1], [4, 0, 5, 1, 5], [0, 4, 1, 5, 0]])
+
+  def recommend(R, i, j):
+      scores = np.where(R[i] == 0, R[j], -1)
+      return int(scores.argmax())
+  ---
+  recommend(R, 0, 2) == 4 :: Ana gets Stars from Cem
+  recommend(R, 3, 1) == 0 or recommend(R, 3, 1) == 4 :: Dina gets a film she has not seen
+sort: Strength or weakness of this method?
+  Strength: It needs no description of the films ; It is easy to explain
+  Weakness: A new person has no ratings yet ; A film nobody rated is never suggested ; “Not seen” looks like a very bad rating
+match: Which idea does each step use?
+  one person as a row of numbers = a vector
+  comparing two people = cosine similarity
+  leaving out seen films = selecting with a condition
+  taking the best = argmax
+order: Recommend a film.
+  Put the ratings into a table
+  Compare the person with everyone else
+  Find the most similar person
+  Leave out films already seen
+  Suggest the best that remains
+? Two people rated only one film each, and it was the same film. Cosine says 1.0. Can you trust it? | No, one shared film is too little evidence | Yes, 1.0 is the highest possible value | Yes, if both ratings were high | No, cosine is never larger than 0.9 | Demand a few shared ratings first.
+? What do large recommenders do with millions of people? | They learn a short vector for each person and film | They compare every pair by hand each evening | They ask each person about every film | They show the same list to everybody | You will see learned vectors again as embeddings.
+
+= Slopes | Learn how a small change moves the result.
+Learning means: change a number a little and see whether the error gets smaller. The **slope**, or derivative, tells you how strongly the result reacts.
+For `f(x) = x**2` at x = 3: `f(3.001) - f(3) = 0.006001`, divided by 0.001 is about 6. So the slope is 6.
+py: Write `slope(f, x)` that returns `(f(x + h) - f(x - h)) / (2 * h)` with `h = 1e-5`.
+  # Your code
+  ---
+  def slope(f, x):
+      h = 1e-5
+      return (f(x + h) - f(x - h)) / (2 * h)
+  ---
+  abs(slope(lambda x: x ** 2, 3) - 6) < 1e-4 :: The slope of x² at 3 is 6
+  abs(slope(lambda x: 5 * x + 1, 10) - 5) < 1e-4 :: A line has the same slope everywhere
+  abs(slope(lambda x: (x - 2) ** 2, 2)) < 1e-4 :: At the lowest point the slope is 0
+|Function|Slope
+|a number, such as `7`|`0`
+|`3 * x`|`3`
+|`x ** 2`|`2 * x`
+|`(x - 4) ** 2`|`2 * (x - 4)`
+|`exp(x)`|`exp(x)`
+eval: Use the table.
+  2 * (10 - 4) | 14 | 16 | 6
+  2 * -3 | 6 | 9 | -9
+  2 * (4 - 4) | 8 | 4 | 16
+sort: The error is `(x - 4) ** 2`. Which way must x go to lower it?
+  Larger: x = 1 ; x = 3.9 ; x = -5
+  Smaller: x = 6 ; x = 4.1 ; x = 100
+match: What does the slope say?
+  a large positive slope = going right raises the result a lot
+  a negative slope = going right lowers the result
+  slope near zero = you are at the bottom, on a top, or on flat ground
+  the same slope everywhere = the function is a straight line
+? The slope of the error is +8. What do you do with x? | Make it a little smaller | Make it a little larger | Set it to 8 | Leave it as it is | Always go against the slope to get down.
+? Why is `h` very small, but not zero? | Dividing by zero is impossible, and a large step blurs the slope | A small number uses less memory | Python cannot store the number zero exactly | It makes the result a whole number | Extremely small steps cause rounding errors as well.
+
+= Walk downhill | Use gradient descent.
+**Gradient descent** finds the lowest point: stand somewhere, look at the slope, take a small step downhill, repeat. The step size is called the **learning rate**.
+```
+x = 0
+for step in range(50):
+    x = x - 0.1 * slope_at(x)
+```
+play: Find the bottom of `(x - 4) ** 2`. Try learning rates of 0.01, 0.5, 1.0 and 1.1.
+  x, rate = 0.0, 0.1
+  for step in range(10):
+      slope = 2 * (x - 4)
+      x = x - rate * slope
+      print(step + 1, round(x, 3), "error", round((x - 4) ** 2, 3))
+py: Write `descend(slope, x, rate, steps)` that takes the given number of steps and returns the last `x`.
+  # Your code
+  ---
+  def descend(slope, x, rate, steps):
+      for i in range(steps):
+          x = x - rate * slope(x)
+      return x
+  ---
+  abs(descend(lambda x: 2 * (x - 4), 0, 0.1, 100) - 4) < 1e-6 :: Finds the bottom at 4
+  descend(lambda x: 2 * (x - 4), 0, 0.1, 1) == 0.8 :: The first step goes from 0 to 0.8
+  descend(lambda x: 1, 5, 1, 0) == 5 :: Without steps nothing changes
+sort: What does the learning rate cause?
+  Too small: After 1,000 steps the error has hardly moved
+  Too large: The error jumps up and down and grows ; The numbers become `nan`
+  About right: The error falls quickly, then slowly, and settles
+match: Translate the picture.
+  the landscape = the error for every possible setting
+  your position = the current weights
+  the slope = the gradient
+  the length of a step = the learning rate
+out: One step with a rate that is too large.
+  x = 0.0
+  for i in range(3):
+      x = x - 1.0 * 2 * (x - 4)
+      print(x, end=" ")
+  ---
+  4.0 4.0 4.0
+  8.0 16.0 32.0
+  0.8 1.44 1.952
+  why: Each step jumps to the other side of the valley, at the same height.
+order: One round of learning.
+  Make a guess with the current weights
+  Measure the error
+  Work out the slope for each weight
+  Take a small step against the slope
+  Repeat
+? The error grows with every step. What do you change first? | Lower the learning rate | Take many more steps with the same rate | Start with larger weights | Use fewer data points | Ten times smaller is a good first try.
+? Why does the step get shorter near the bottom, even with a fixed rate? | The slope itself gets smaller | The learning rate lowers itself automatically | The computer rounds to the nearest step | The data runs out near the bottom | Step = rate times slope.
+
+= Many weights at once | Understand the gradient.
+With several weights, each has its own slope. All of them together form the **gradient**, a vector that points uphill. Step the other way.
+For a model `guess = w * x + b` and the error “mean of (guess - y) squared”:
+- slope for w: mean of `2 * (guess - y) * x`
+- slope for b: mean of `2 * (guess - y)`
+py: Write `gradient(x, y, w, b)` that returns both slopes as a tuple.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def gradient(x, y, w, b):
+      error = w * x + b - y
+      return (2 * error * x).mean(), (2 * error).mean()
+  ---
+  np.allclose(gradient(np.array([1.0, 2.0]), np.array([2.0, 4.0]), 2, 0), (0, 0)) :: A perfect line has slopes of 0
+  np.allclose(gradient(np.array([1.0, 2.0]), np.array([2.0, 4.0]), 0, 0), (-10, -6)) :: At the start both slopes are negative
+A good habit: compare your formula with the numerical slope. If they differ, the formula has a mistake.
+py: Write `check(loss, grad, w)` for an array `w`. For each position, work out `(loss(w + h) - loss(w - h)) / (2h)` with `h = 1e-5` added at that position only. Return `True` if all of them are within 1e-4 of the array `grad(w)`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def check(loss, grad, w):
+      h, g = 1e-5, grad(w)
+      for i in range(len(w)):
+          step = np.zeros(len(w))
+          step[i] = h
+          numeric = (loss(w + step) - loss(w - step)) / (2 * h)
+          if abs(numeric - g[i]) > 1e-4:
+              return False
+      return True
+  ---
+  check(lambda w: (w ** 2).sum(), lambda w: 2 * w, np.array([1.0, -3.0])) is True :: Accepts the right formula
+  check(lambda w: (w ** 2).sum(), lambda w: w, np.array([1.0, -3.0])) is False :: Finds a wrong one
+sort: Look at the gradient `[-10, 0.1, 6]`. What happens to each weight?
+  Goes up: the first weight
+  Goes down: the second weight, a little ; the third weight
+match: Say it in one word or phrase.
+  one slope for each weight = gradient
+  the number we want to make small = loss
+  the data used for one step = batch
+  one pass through all the data = epoch
+? A model has 7 billion weights. How many slopes are worked out for one step? | 7 billion | One for the whole model | One for each layer | As many as there are examples | That is why training needs so much computing.
+? Your formula and the numerical slope disagree. Which one do you trust? | The numerical one, it uses only the loss itself | The formula, because it is exact mathematics | The larger of the two, to be safe | Neither, start over with other data | It is slow, so it is used only for checking.
+
+= Fit a line | Let the machine learn for the first time.
+Now all parts come together: data, a model, a loss, a gradient, small steps. This is the same recipe that trains the largest models.
+play: Watch the line find the pattern `y = 3x + 2`, hidden in noisy data.
+  import numpy as np
+  rng = np.random.default_rng(0)
+  x = rng.uniform(-1, 1, 100)
+  y = 3 * x + 2 + rng.normal(0, 0.1, 100)
+
+  w, b = 0.0, 0.0
+  for step in range(201):
+      error = w * x + b - y
+      if step % 40 == 0:
+          print(f"step {step:>3}  loss {(error ** 2).mean():.4f}  w {w:.2f}  b {b:.2f}")
+      w -= 0.1 * (2 * error * x).mean()
+      b -= 0.1 * (2 * error).mean()
+py: Write `fit(x, y, rate=0.1, steps=500)` that starts at `w = 0` and `b = 0` and returns the learned `(w, b)`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def fit(x, y, rate=0.1, steps=500):
+      w = b = 0.0
+      for i in range(steps):
+          error = w * x + b - y
+          w -= rate * (2 * error * x).mean()
+          b -= rate * (2 * error).mean()
+      return w, b
+  ---
+  np.allclose(fit(np.array([0.0, 1, 2]), np.array([1.0, 3, 5])), (2, 1), atol=0.01) :: Finds y = 2x + 1
+  np.allclose(fit(np.array([0.0, 1, 2]), np.array([4.0, 4, 4])), (0, 4), atol=0.01) :: Finds a flat line
+order: Say the recipe from memory.
+  Start with any weights
+  Guess
+  Measure how wrong the guess is
+  Work out the gradient
+  Step against it and repeat
+sort: What do you choose, and what is learned?
+  You choose: The learning rate ; The number of steps ; The kind of model
+  Learned: The slope w ; The offset b
+match: What would you suspect?
+  the loss falls, then stays at 0.01 = that is the noise in the data
+  the loss turns into nan = the learning rate is too large
+  the loss does not move at all = the rate is tiny, or the gradient is wrong
+  the line fits, but new points are far off = the data was not typical
+? The data has noise of about 0.1. Can the loss reach exactly zero with a straight line? | No, a line cannot follow random noise | Yes, with enough steps it always does | Yes, if the learning rate is large enough | No, because Python rounds all decimals | What remains is the part that cannot be predicted.
+? What changes when a large language model is trained instead of this line? | The model and the data are far larger, the recipe is the same | It needs no loss, because it learns by reading | Its weights are typed in by experts | It uses logic instead of slopes | Guess, measure, gradient, step.
+
+= Follow the chain | Work out slopes through several steps.
+Models are chains: the output of one step is the input of the next. The **chain rule** says: multiply the slopes along the way.
+If `a = 3 * x` and `y = a ** 2`, then y reacts to a with `2 * a`, and a reacts to x with `3`. So y reacts to x with `2 * a * 3`.
+eval: For x = 2, a is 6.
+  2 * 6 * 3 | 12 | 18 | 24
+  (3 * 2.001) ** 2 - (3 * 2) ** 2 > 0.035 | False | 0.036 | 36
+py: Write `chain(x, w, y)` for a tiny model: `z = w * x`, `p = z + 1`, `loss = (p - y) ** 2`. Return the tuple `(loss, slope of the loss for w)`, worked out step by step backward.
+  # Your code
+  ---
+  def chain(x, w, y):
+      z = w * x
+      p = z + 1
+      loss = (p - y) ** 2
+      d_p = 2 * (p - y)
+      d_z = d_p * 1
+      d_w = d_z * x
+      return loss, d_w
+  ---
+  chain(2, 3, 5) == (4, 8) :: For x = 2, w = 3, y = 5 the loss is 4 and the slope 8
+  chain(1, 1, 2) == (0, 0) :: A perfect guess has a slope of 0
+order: Go backward through `loss = (w * x + 1 - y) ** 2`.
+  Slope of the loss for the guess: 2 * (guess - y)
+  Slope of the guess for the product: 1
+  Slope of the product for w: x
+  Multiply all of them
+match: What does each step pass back?
+  addition = the slope unchanged, to both sides
+  multiplication = the slope times the other factor
+  squaring = the slope times twice the input
+  taking the larger of two = the slope to the winner only
+play: Change `w` until the slope is zero.
+  x, y, w = 2.0, 5.0, 3.0
+  p = w * x + 1
+  print("loss", (p - y) ** 2, " slope for w", 2 * (p - y) * x)
+sort: The slopes along a chain are given. What happens to the first weight?
+  It learns: 0.9 and 1.1 and 0.8 ; 2 and 0.5
+  It hardly learns: 0.1 and 0.1 and 0.1 and 0.1 ; 0.01 and 0.02
+? Why can very deep chains learn badly? | Many small slopes multiplied give almost zero | The computer cannot store long chains | Deep chains always overfit the data | The chain rule holds for only three steps | This is the “vanishing gradient”. Modern networks have tricks against it.
+? Programs such as PyTorch work out gradients automatically. What do they use? | The chain rule, step by step backward | Many random guesses for each weight | A table of all known formulas | The numerical slope for each weight | You will build a tiny version of this in Category 10.
+
+= Chance | Work with probabilities.
+A **probability** is a number from 0 (never) to 1 (always). Models give probabilities: “0.93 spam”.
+|Rule|Example with a die
+|All possibilities add up to 1|six sides, 1/6 each
+|Not A: `1 - P(A)`|not a six: 5/6
+|A **and** B, if independent: multiply|two sixes: 1/36
+|A **or** B, if they exclude each other: add|five or six: 2/6
+eval:
+  round(1 - 0.93, 2) | 0.93 | 1.93 | 0.7
+  0.5 * 0.5 * 0.5 | 1.5 | 0.25 | 0.5
+  round(1 - (5 / 6) ** 4, 2) | 0.67 | 0.17 | 0.48
+> The last line: the chance of at least one six in four throws. It is easier to work out “no six at all” and subtract from 1.
+py: Write `at_least_once(p, n)`: the chance that something with probability `p` happens at least once in `n` independent tries.
+  # Your code
+  ---
+  def at_least_once(p, n):
+      return 1 - (1 - p) ** n
+  ---
+  at_least_once(0.5, 1) == 0.5 :: One coin gives a half
+  round(at_least_once(0.01, 100), 2) == 0.63 :: A 1% fault in 100 calls shows up with 63%
+  at_least_once(0, 50) == 0 :: The impossible stays impossible
+sort: Are the two events independent?
+  Independent: Two throws of a die ; Two customers from different countries buying socks
+  Dependent: Rain today and clouds today ; Drawing two cards without putting the first back ; Two servers in the same building losing power
+match: Name the number.
+  0.5 = as likely as not
+  1/6 = one given side of a die
+  0.999 = almost certain, yet it fails once in a thousand
+  0 = never
+play: Check a probability by playing.
+  import random
+  random.seed(1)
+  rounds = 20000
+  hits = sum(any(random.randint(1, 6) == 6 for _ in range(4)) for _ in range(rounds))
+  print(hits / rounds, "expected", round(1 - (5 / 6) ** 4, 3))
+? A coin fell on heads five times in a row. What is the chance of heads next? | One half | Less than one half, tails is due | More than one half, heads is on a run | One in thirty-two | The coin has no memory.
+? A model is right in 99% of cases. You use it 1,000 times. How many mistakes do you expect? | About 10 | None | About 1 | About 100 | And the chance of no mistake at all is below 0.01%.
+
+= Update your belief | Use Bayes’ rule with natural numbers.
+A test finds 90% of sick people and gives a false alarm for 5% of healthy ones. One person in 100 is sick. Your test is positive. How likely are you to be sick? Count with 10,000 people:
+1. 100 are sick, and 90 of them test positive.
+2. 9,900 are healthy, and 495 of them test positive as well.
+3. Of 585 positive tests, 90 are real: about **15%**.
+py: Write `posterior(prior, hit, false_alarm)` that returns the probability after a positive test: real positives divided by all positives.
+  # Your code
+  ---
+  def posterior(prior, hit, false_alarm):
+      real = prior * hit
+      false = (1 - prior) * false_alarm
+      return real / (real + false)
+  ---
+  round(posterior(0.01, 0.9, 0.05), 2) == 0.15 :: The example gives about 15%
+  posterior(0.5, 0.8, 0.2) == 0.8 :: With 50 to 50 before, the test decides
+  posterior(0.01, 1, 0) == 1 :: A test without false alarms is certain
+play: How does the result depend on how common the illness is?
+  for prior in (0.001, 0.01, 0.1, 0.5):
+      real, false = prior * 0.9, (1 - prior) * 0.05
+      print(f"{prior:>6.1%} before the test, {real / (real + false):.0%} after it")
+order: Think it through with people instead of percentages.
+  Imagine 10,000 people
+  Split them into sick and healthy
+  Count the positive tests in each group
+  Divide the real ones by all positive tests
+match: Give each number its name.
+  1 in 100 is sick = the prior
+  90% of the sick test positive = the hit rate, or recall
+  5% of the healthy test positive = the false alarm rate
+  15% after a positive test = the posterior
+sort: Would you act on the alarm at once?
+  At once: Smoke alarm, and you smell smoke ; Two independent tests are both positive
+  Look closer first: A fraud alarm, when 1 payment in 10,000 is fraud ; A rare illness after one cheap test
+eval: A fraud filter: 1 in 1,000 payments is fraud, hit rate 100%, false alarms 1%.
+  round(0.001 / (0.001 + 0.999 * 0.01), 2) | 1.0 | 0.99 | 0.5
+? Why are most alarms false when something is rare? | The healthy group is so large that a small share of it is many | Tests for rare things are usually built badly | A rare illness hides from the test | Rounding hides the real cases | 5% of 9,900 is far more than 90% of 100.
+? You repeat an independent test and it is positive again. What do you use as the new prior? | The 15% from the first result | Again the 1% from the beginning | 100%, since both were positive | 50%, since nothing is certain | Beliefs are updated step by step.
+
+= Averages and spread | Describe data with a few numbers.
+|Number|What it tells
+|mean|the sum shared equally, sensitive to extreme values
+|median|the middle value, hardly moved by extremes
+|standard deviation|the typical distance from the mean
+eval: Salaries of 30, 32, 34, 36 and 500 thousand.
+  sum([30, 32, 34, 36, 500]) / 5 | 34.0 | 132.0 | 100.8
+  sorted([30, 32, 34, 36, 500])[2] | 126.4 | 36 | 500
+play: Take the last number out and run it again. Which value moved?
+  import numpy as np
+  pay = np.array([30, 32, 34, 36, 500])
+  print("mean  ", pay.mean())
+  print("median", np.median(pay))
+  print("spread", pay.std().round(1))
+py: Write `outliers(x)` that returns the values of an array that are more than 3 standard deviations away from the mean.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def outliers(x):
+      return x[np.abs(x - x.mean()) > 3 * x.std()]
+  ---
+  outliers(np.array([10.0] * 50 + [11.0] * 50 + [99.0])).tolist() == [99.0] :: Finds the extreme value
+  len(outliers(np.array([1.0, 2, 3]))) == 0 :: Ordinary data has none
+sort: Mean or median?
+  Median: The typical price of a house in a town with a few mansions ; The typical waiting time, when some calls take an hour
+  Mean: The total cost for 1,000 parcels, from the cost of one ; The average of ten similar measurements
+match: What does the shape of the data say?
+  mean far above median = a few very large values
+  mean and median equal = roughly even on both sides
+  spread close to zero = nearly all values are the same
+  two separate humps = two different groups are mixed
+? Many natural measurements form a bell shape. About how many values lie within two standard deviations? | 95% | 50% | 68% | 100% | About 68% lie within one, 95% within two, and 99.7% within three.
+? Is an outlier always a mistake? | No, it may be the most interesting case | Yes, it should be removed before any analysis | Yes, if it is larger than the median | No, outliers exist only in small data | Fraud and faults are outliers. Look before you delete.
+
+= Is it real or luck? | Judge a difference with a simulation.
+Group A bought in 12 of 100 cases, group B in 18 of 100. Is B better? Ask: if both were the **same**, how often would chance alone give such a difference?
+play: Mix all 200 people and split them at random, many times.
+  import numpy as np
+  rng = np.random.default_rng(0)
+  everyone = np.array([1] * 30 + [0] * 170)       # 30 buyers in all
+  rounds, extreme = 5000, 0
+  for i in range(rounds):
+      rng.shuffle(everyone)
+      if abs(everyone[:100].sum() - everyone[100:].sum()) >= 6:
+          extreme += 1
+  print(f"A gap of 6 or more by chance: {extreme / rounds:.0%}")
+> This share is called the **p-value**. If it is large, the difference could easily be luck. It is **not** the probability that B is better.
+py: Write `p_value(a, b, rounds=2000)` for two arrays of 0 and 1 of equal length. Mix them with `np.random.default_rng(0)`, split again, and return the share of rounds in which the gap between the sums is at least as large as the real one.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def p_value(a, b, rounds=2000):
+      rng = np.random.default_rng(0)
+      real = abs(a.sum() - b.sum())
+      both = np.concatenate([a, b])
+      hits = 0
+      for i in range(rounds):
+          rng.shuffle(both)
+          hits += abs(both[:len(a)].sum() - both[len(a):].sum()) >= real
+      return hits / rounds
+  ---
+  p_value(np.array([1] * 50 + [0] * 50), np.array([1] * 50 + [0] * 50)) == 1 :: Equal groups: every split is at least as extreme
+  p_value(np.array([1] * 80 + [0] * 20), np.array([1] * 20 + [0] * 80)) < 0.01 :: A huge gap is not luck
+  0.2 < p_value(np.array([1] * 12 + [0] * 88), np.array([1] * 18 + [0] * 82)) < 0.4 :: 12 against 18 could well be luck
+sort: Does it make a conclusion stronger or weaker?
+  Stronger: Ten times as many people ; People were put into the groups at random
+  Weaker: You looked at 20 numbers and report the one that fits ; You stopped the test as soon as B was ahead
+match: Say what it means.
+  a p-value of 0.3 = such a gap often happens by chance
+  a p-value of 0.001 = chance alone would rarely give this
+  a tiny but certain difference = real, yet perhaps not worth the money
+  a large difference with few cases = promising, collect more
+order: Run a fair test.
+  Decide what counts as success
+  Decide how many people you need
+  Put people into the groups at random
+  Wait until the number is reached
+  Compare, and report the size of the effect
+? You test 20 useless changes. How many will look “significant” at 5%? | About one, by luck | None, because they are useless | Exactly twenty | About ten | That is why you should not keep trying until something shines.
+? Ice cream sales and sunburns rise together. What follows? | Something else, the sun, may cause both | Ice cream causes sunburn | Sunburn makes people buy ice cream | The data must be wrong | Together does not mean one causes the other.
+
+= Surprise and loss | Measure how wrong a probability is.
+A model that says “99% cat” for a dog should be punished more than one that says “55% cat”. The **log loss** does that: `-log(p)`, where p is the probability given to the **right** answer.
+eval: After `import numpy as np`.
+  round(float(-np.log(1.0)) + 0.0, 2) | 1.0 | 0.5 | -1.0
+  round(float(-np.log(0.5)), 2) | 0.5 | 2.0 | 0.3
+  round(float(-np.log(0.01)), 2) | 0.01 | 0.99 | 1.0
+Models first give any numbers, called **logits**. **Softmax** turns them into probabilities that add up to 1.
+py: Write `softmax(z)`. Subtract the largest value first, so that `np.exp` does not overflow, then divide by the sum.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def softmax(z):
+      e = np.exp(z - z.max())
+      return e / e.sum()
+  ---
+  abs(softmax(np.array([1.0, 2.0, 3.0])).sum() - 1) < 1e-9 :: The probabilities add up to 1
+  np.allclose(softmax(np.array([0.0, 0.0])), [0.5, 0.5]) :: Equal numbers give equal chances
+  np.allclose(softmax(np.array([1000.0, 0.0])), [1, 0]) :: Large numbers cause no trouble
+py: Write `cross_entropy(P, y)`. `P` has one row of probabilities for each example, `y` holds the right positions. Return the mean of `-log` of the probabilities of the right answers. `P[np.arange(len(y)), y]` picks them.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def cross_entropy(P, y):
+      return float(-np.log(P[np.arange(len(y)), y]).mean())
+  ---
+  round(cross_entropy(np.array([[0.5, 0.5], [0.5, 0.5]]), np.array([0, 1])), 3) == 0.693 :: Guessing between two gives 0.693
+  cross_entropy(np.array([[0.9, 0.1]]), np.array([1])) > cross_entropy(np.array([[0.6, 0.4]]), np.array([1])) :: A confident mistake costs more
+play: The same scores at different temperatures, as in a language model.
+  import numpy as np
+  z = np.array([2.0, 1.0, 0.0])
+  for t in (0.2, 1, 5):
+      e = np.exp(z / t)
+      print("temperature", t, (e / e.sum()).round(2))
+match: Which loss fits which task?
+  predict a price = mean squared error
+  choose one of many classes = cross-entropy
+  yes or no = log loss for two classes
+  predict the next token = cross-entropy over the whole vocabulary
+sort: The right answer is “dog”. Is the loss high or low?
+  Low: dog 0.95 ; dog 0.8
+  High: cat 0.99, dog 0.01 ; dog 0.05
+? A language model has a loss of 2.3 per token. What does `exp(2.3)`, about 10, tell you? | It is as unsure as if choosing among about 10 equal tokens | It gets 10% of all tokens right | It has read ten books | It writes ten tokens each second | This number is called perplexity.
+? Why not simply count right and wrong as the loss? | Counting has no slope that shows the way to improve | Counting is too slow for a computer | Right and wrong cannot be stored as numbers | It would punish confident answers too much | A small change of a weight rarely flips an answer, so the slope would be zero.
+
+= Look before you train | Get to know a data set.
+Most of the work is data. Before you train anything, look at it: how many rows, which columns, what is missing, what is strange?
+play: Find at least three problems in this data.
+  rows = [
+      {"age": 34, "city": "Lima", "income": 42000},
+      {"age": None, "city": "lima", "income": 39000},
+      {"age": 340, "city": "Quito", "income": 41000},
+      {"age": 29, "city": "Lima ", "income": -1},
+      {"age": 34, "city": "Lima", "income": 42000},
+  ]
+  for r in rows:
+      print(r)
+  print("cities:", sorted({r["city"] for r in rows}))
+sort: What is the problem in the data above?
+  Missing: age None ; income -1, used as a sign for “unknown”
+  Impossible: age 340
+  Written in different ways: Lima, lima, “Lima ”
+  Double: the first and the last row
+py: Write `profile(rows, column)` that returns a dictionary with `count` (rows), `missing` (`None` or not there), `unique` (different values without missing ones), and `min` and `max` of the values that are there.
+  # Your code
+  ---
+  def profile(rows, column):
+      values = [r[column] for r in rows if r.get(column) is not None]
+      return {"count": len(rows), "missing": len(rows) - len(values), "unique": len(set(values)),
+              "min": min(values), "max": max(values)}
+  ---
+  profile([{"a": 3}, {"a": None}, {"a": 9}, {}, {"a": 3}], "a") == {"count": 5, "missing": 2, "unique": 2, "min": 3, "max": 9} :: Describes the column
+order: Meet a new data set.
+  Read how and why it was collected
+  Look at twenty rows
+  Count what is missing
+  Check the smallest and largest values
+  Plot or count each column
+match: What do you ask?
+  who collected it = whether someone had an interest in the result
+  who is not in it = for whom the model will work badly
+  when it was collected = whether the world has changed since
+  what one row stands for = whether you count people or visits
+eval:
+  len({"Lima", "lima", "Lima "}) | 1 | 2 | 'Lima'
+  len({c.strip().lower() for c in ["Lima", "lima", "Lima "]}) | 3 | 2 | 0
+? A file uses -1 for “unknown income”. What happens if you overlook it? | The average is wrong, and the model learns nonsense | Nothing, models ignore negative numbers | Python stops with an error | The -1 is treated as missing automatically | Signs like -1, 999 and 01/01/1900 are classic traps.
+? You build a model from the data of people who answered a survey. Who is missing? | All who did not answer, and they may differ | Nobody, a survey covers everyone | Only people without a phone number | Only people who gave wrong answers | The model describes those who answered.
+
+= Repair the data | Deal with gaps and mistakes.
+For each gap you have a choice: leave the row out, fill the gap, or keep “missing” as information of its own. There is no rule that always holds. **Write down** what you did.
+py: Write `fill_median(values)`. Replace each `None` in the list by the median of the other values. With an even number of values, the median is the average of the two in the middle.
+  # Your code
+  ---
+  def fill_median(values):
+      known = sorted(v for v in values if v is not None)
+      n = len(known)
+      middle = known[n // 2] if n % 2 else (known[n // 2 - 1] + known[n // 2]) / 2
+      return [middle if v is None else v for v in values]
+  ---
+  fill_median([1, None, 3, 100]) == [1, 3, 3, 100] :: The median of 1, 3 and 100 is 3
+  fill_median([1, None, 3]) == [1, 2.0, 3] :: The median of 1 and 3 is 2
+  fill_median([5, 6]) == [5, 6] :: Nothing to fill
+py: Write `clean(rows)`. Bring `city` into one form (no spaces at the ends, first letter of each word a capital with `.title()`), leave out rows with an `age` that is `None`, below 0 or above 120, and leave out rows that are exact copies of an earlier one after cleaning.
+  # Your code
+  ---
+  def clean(rows):
+      result = []
+      for r in rows:
+          if r["age"] is None or not 0 <= r["age"] <= 120:
+              continue
+          row = {**r, "city": r["city"].strip().title()}
+          if row not in result:
+              result.append(row)
+      return result
+  ---
+  clean([{"age": 5, "city": " lima"}, {"age": 5, "city": "Lima"}, {"age": 300, "city": "x"}, {"age": None, "city": "x"}]) == [{"age": 5, "city": "Lima"}] :: Cleans, removes impossible ages and copies
+  clean([{"age": 120, "city": "san jose"}]) == [{"age": 120, "city": "San Jose"}] :: Keeps an age of exactly 120
+sort: What do you do with the gap?
+  Leave the row out: 3 of 50,000 rows have no value
+  Fill it: 5% of ages are missing, for no visible reason
+  Keep it as information: “Date of last complaint” is empty for most customers ; People with a high income often leave the income blank
+match: What could go wrong?
+  filling with the mean = extreme values pull the filled-in number
+  leaving out every row with a gap = whole groups of people may vanish
+  deleting all extreme values = the rare, important cases are gone
+  changing the original file = nobody can check or undo your steps
+order: Clean in a way others can follow.
+  Keep the original untouched
+  Write each step as code
+  Count the rows before and after each step
+  Look at rows that were removed
+  Note why you chose each rule
+? You removed 40% of the rows. What must you check? | Whether the rest still represents what you study | Whether the file is now small enough | Nothing, clean data is always better | Whether the columns are still in order | Perhaps all rows from one city are gone.
+? Why write the cleaning as a program and not do it by hand in a table? | It can be repeated, checked and corrected | Programs never contain mistakes | Tables cannot hold missing values | By hand, the values would be rounded | Next month the new file arrives, and you run it again.
+
+= Turn everything into numbers | Encode words, dates and categories.
+Models read only numbers. The way you encode decides what they can learn.
+|Data|Encoding
+|yes or no|0 and 1
+|small, medium, large|0, 1, 2, since there is an order
+|red, green, blue|three columns with 0 or 1, called **one-hot**
+|a date|weekday, month, days since ...
+|text|counts of words, or embeddings
+py: Write `one_hot(values)` that returns a tuple: the sorted list of different values, and a list of rows with 0 and 1.
+  # Your code
+  ---
+  def one_hot(values):
+      names = sorted(set(values))
+      return names, [[int(v == n) for n in names] for v in values]
+  ---
+  one_hot(["red", "blue", "red"]) == (["blue", "red"], [[0, 1], [1, 0], [0, 1]]) :: Builds one column for each color
+  all(sum(row) == 1 for row in one_hot(list("abcab"))[1]) :: Each row has exactly one 1
+sort: Which encoding fits?
+  0, 1, 2 in order: Size S, M, L ; Satisfaction: low, middle, high
+  One-hot: Country ; Type of payment ; Color
+  Already a number: Weight in kilos ; Number of children
+match: What does the model wrongly believe?
+  Peru as 1, Chile as 2, Cuba as 3 = that Cuba is three times Peru
+  postcode as a number = that 90210 is more than 10001
+  hour of the day from 0 to 23 = that 23 and 0 are far apart
+  customer ID as a feature = that later customers are different by their number
+eval:
+  [int(x == "yes") for x in ["yes", "no", "yes"]] | [True, False, True] | [0, 1, 0] | 2
+  {"S": 0, "M": 1, "L": 2}["L"] | 'L' | 3 | 1
+py: Write `date_features(text)` for dates such as `2027-03-14`. Return a dictionary with `month`, `weekday` (0 for Monday) and `weekend`, which is 1 on Saturday and Sunday, otherwise 0.
+  from datetime import date
+  # Your code
+  ---
+  from datetime import date
+
+  def date_features(text):
+      d = date.fromisoformat(text)
+      return {"month": d.month, "weekday": d.weekday(), "weekend": int(d.weekday() >= 5)}
+  ---
+  date_features("2027-03-14") == {"month": 3, "weekday": 6, "weekend": 1} :: March 14, 2027 is a Sunday
+  date_features("2027-03-15") == {"month": 3, "weekday": 0, "weekend": 0} :: The next day is a Monday
+? A column has 40,000 different street names. What is wrong with one-hot? | It makes 40,000 columns, nearly all of them zero | One-hot works only for colors | Street names are not allowed in models | The model would read them as text | Group them, count them, or learn a vector for each.
+? A new color, “violet”, appears after training. What should your program do? | Use a planned “other” column | Add a column and go on without training again | Treat it as red, the most frequent color | Stop for good | Decide such cases before they happen.
+
+= Split fairly | Keep data for an honest test.
+A model that has seen the answers can repeat them. To learn how well it does on **new** cases, keep data aside.
+|Part|Use|Typical share
+|training|the model learns from it|70–80%
+|validation|you compare models and settings|10–15%
+|test|one last, honest look|10–15%
+py: Write `split(n, seed=0)` that shuffles the positions 0 to n-1 with `np.random.default_rng(seed).permutation(n)` and returns three arrays: the first 70%, the next 15%, and the rest. Cut with `int(n * 0.7)` and `int(n * 0.85)`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def split(n, seed=0):
+      order = np.random.default_rng(seed).permutation(n)
+      a, b = int(n * 0.7), int(n * 0.85)
+      return order[:a], order[a:b], order[b:]
+  ---
+  [len(p) for p in split(100)] == [70, 15, 15] :: The sizes are right
+  sorted(np.concatenate(split(100)).tolist()) == list(range(100)) :: Every row is in exactly one part
+  split(50, 1)[0].tolist() == split(50, 1)[0].tolist() :: The same seed gives the same split
+**Leakage** means that the training contains something it would not know in real life. Then the test looks wonderful and the model fails in practice.
+sort: Is it leakage?
+  Leakage: Several X-rays of one patient are in training and in test ; The column “account closed on” when predicting who will leave ; Scaling with the mean of all data, test included
+  Fine: Two different patients of the same age ; The number of logins in the month before
+match: How should you split?
+  rows from many visits of the same people = by person
+  sales over three years = train on the past, test on the most recent time
+  1% fraud, 99% normal = with the same share of fraud in each part
+  independent, similar rows = at random
+order: Work without fooling yourself.
+  Split the data
+  Clean and scale with rules learned from the training part
+  Compare models on the validation part
+  Choose one
+  Look at the test part once
+? You tried 200 settings and kept the best one on the test data. Is the result honest? | No, you picked it because it fits this test by luck | Yes, the test data was never used for training | Yes, if all 200 were good models | No, since 200 is an even number of tries | Choose with the validation part. Keep the test part for the end.
+? 100% right on the test data. What is your first thought? | Something has leaked | The job is done | The model is too small | The test data was too difficult | Look for a column that gives the answer away.
+
+= Project: ready for learning | Prepare a table from start to finish.
+A bike rental wants to predict how many bikes are taken each day. You prepare the data and set a **baseline**, the simplest guess that every model has to beat.
+py: Write `prepare(rows)` for rows with `day` (text), `temp`, `rain` (`yes` or `no`) and `bikes`. Leave out rows where `temp` is `None` or `bikes` is negative. Return `(X, y)` as arrays: the columns of `X` are `temp`, `rain` as 0 or 1, and `weekend` as 0 or 1.
+  import numpy as np
+  from datetime import date
+  rows = [
+      {"day": "2027-05-01", "temp": 20, "rain": "no", "bikes": 130},
+      {"day": "2027-05-03", "temp": 18, "rain": "yes", "bikes": 40},
+      {"day": "2027-05-04", "temp": None, "rain": "no", "bikes": 90},
+      {"day": "2027-05-05", "temp": 22, "rain": "no", "bikes": -1},
+      {"day": "2027-05-06", "temp": 25, "rain": "no", "bikes": 110},
+  ]
+  # Your code
+  ---
+  import numpy as np
+  from datetime import date
+  rows = [
+      {"day": "2027-05-01", "temp": 20, "rain": "no", "bikes": 130},
+      {"day": "2027-05-03", "temp": 18, "rain": "yes", "bikes": 40},
+      {"day": "2027-05-04", "temp": None, "rain": "no", "bikes": 90},
+      {"day": "2027-05-05", "temp": 22, "rain": "no", "bikes": -1},
+      {"day": "2027-05-06", "temp": 25, "rain": "no", "bikes": 110},
+  ]
+
+  def prepare(rows):
+      X, y = [], []
+      for r in rows:
+          if r["temp"] is None or r["bikes"] < 0:
+              continue
+          weekend = date.fromisoformat(r["day"]).weekday() >= 5
+          X.append([r["temp"], int(r["rain"] == "yes"), int(weekend)])
+          y.append(r["bikes"])
+      return np.array(X), np.array(y)
+
+  print(*prepare(rows), sep="\n")
+  ---
+  prepare(rows)[0].tolist() == [[20, 0, 1], [18, 1, 0], [25, 0, 0]] :: The table has the right features
+  prepare(rows)[1].tolist() == [130, 40, 110] :: The targets are right
+py: Write `baseline(train_y, test_y)` that always guesses the mean of the training part. Return the mean absolute error on the test part.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def baseline(train_y, test_y):
+      return float(np.abs(test_y - train_y.mean()).mean())
+  ---
+  baseline(np.array([10, 20]), np.array([15, 25])) == 5.0 :: The guess is 15, so the errors are 0 and 10
+  baseline(np.array([4]), np.array([4])) == 0 :: A perfect guess has no error
+sort: May the model use this to predict tomorrow’s number?
+  Yes: The weather forecast for tomorrow ; The weekday ; Bikes taken one week ago
+  No: Bikes returned tomorrow evening ; Tomorrow’s income
+match: Which decision did you make, and why?
+  weekend as 0 or 1 = people ride at other times on free days
+  leaving out negative counts = the counter was broken
+  split by time = the model will predict the future
+  a baseline first = to know whether a model is worth anything
+order: Hand over your data so that others can build on it.
+  Describe where it comes from
+  Say what one row stands for
+  List the rules used for cleaning
+  Name what the data cannot tell
+? A model has an average error of 24 bikes, the baseline 25. What do you say? | It has learned almost nothing useful | It is a great success, since 24 is less than 25 | The baseline must be wrong | It needs no more work | Without the baseline, 24 might have sounded good.
+? What will you do in the next category? | Fit real models to tables like this | Collect the data once more | Write a language model | Draw maps of the bike stations | Regression, trees and clusters.

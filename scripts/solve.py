@@ -6,7 +6,7 @@ try: import numpy  # needed by the later AI lessons
 except ImportError: pass
 def one(j):
     if 'eval' in j:
-        ns, out, err = harness.run('__v = repr(' + j['eval'] + ')'); ns['__clean'](); return err['kind'] if err else ns['__v']
+        ns, out, err = harness.run(('import numpy as np\n' if 'np.' in j['eval'] else '') + '__v = repr(' + j['eval'] + ')'); ns['__clean'](); return err['kind'] if err else ns['__v']
     if 'out' in j:
         ns, out, err = harness.run(j['out']); ns['__clean'](); return err['kind'] if err else out.rstrip('\n')
     if 'tests' in j:

@@ -1,0 +1,1050 @@
+= One neuron | See the smallest building block.
+A **neuron** adds up its inputs, each times a weight, adds an offset called **bias**, and passes the result through a bend, the **activation function**. You already know one: logistic regression is a single neuron.
+|Function|Rule|Used for
+|ReLU|negative becomes 0, positive stays|inner layers
+|sigmoid|squeezes to 0…1|yes or no
+|tanh|squeezes to -1…1|some older networks
+|softmax|a row of chances|one of many classes
+eval: After `import numpy as np`.
+  np.maximum(0, np.array([-2, 0, 3])).tolist() | [-2, 0, 3] | [2, 0, 3] | [0, 0, 1]
+  float(np.tanh(0.0)) | 1.0 | 0.5 | -1.0
+  max(0, 2 * 3 + 1 * -4 + 1) | 9 | 11 | 0
+py: Write `neuron(x, w, b)` that returns the ReLU of the weighted sum plus bias, as a number.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def neuron(x, w, b):
+      return max(0.0, float(x @ w + b))
+  ---
+  neuron(np.array([1.0, 2]), np.array([3.0, 1]), -1) == 4 :: 1*3 + 2*1 - 1 is 4
+  neuron(np.array([1.0, 2]), np.array([-3.0, 0]), 0) == 0 :: A negative sum becomes 0
+play: Two neurons can make a bump that a straight line cannot.
+  import numpy as np
+  relu = lambda z: np.maximum(0, z)
+  x = np.arange(0, 7)
+  print(x)
+  print(relu(x - 1) - 2 * relu(x - 3) + relu(x - 5))
+match: What is each part for?
+  weight = how strongly an input counts
+  bias = moves the point at which the neuron starts to react
+  activation = brings in a bend
+  output = the input of the next layer
+sort: Which last step fits?
+  sigmoid: Is there a cat in the picture?
+  softmax: Which of ten digits is it?
+  none, the plain number: What will the house cost?
+? Why does a network need bends between its layers? | Without them, many layers are no more than one straight line | They keep the numbers small enough to be stored in memory | They make sure that every neuron learns something different | They decide how many neurons the next layer will have | Weighted sums of weighted sums are still weighted sums.
+? What does a neuron with ReLU do for a very negative sum? | It stays silent and passes on 0 | It passes on the same number without the minus sign | It passes on a small negative number as a warning | It adjusts its own bias until the sum is positive | And for this input it does not learn either.
+
+= Layers | Work out a whole layer at once.
+A **layer** is many neurons that see the same input. All their weights form a matrix, so one line does it: `out = relu(X @ W + b)`.
+For 784 inputs and 32 neurons, `W` has the shape (784, 32) and `b` has the shape (32,).
+py: Write `forward(X, W1, b1, W2, b2)` for a network with one hidden layer: ReLU after the first layer, nothing after the second.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def forward(X, W1, b1, W2, b2):
+      hidden = np.maximum(0, X @ W1 + b1)
+      return hidden @ W2 + b2
+  ---
+  forward(np.ones((5, 3)), np.ones((3, 4)), np.zeros(4), np.ones((4, 2)), np.zeros(2)).shape == (5, 2) :: 5 examples give 5 rows with 2 numbers
+  forward(np.array([[1.0]]), np.array([[2.0, -2.0]]), np.zeros(2), np.array([[1.0], [1.0]]), np.array([3.0])).tolist() == [[5.0]] :: The second neuron stays silent, so 2 + 0 + 3
+py: Write `count_weights(sizes)` that returns the number of all weights and biases. For `[784, 32, 10]` these are 784*32 + 32 + 32*10 + 10.
+  # Your code
+  ---
+  def count_weights(sizes):
+      return sum(a * b + b for a, b in zip(sizes, sizes[1:]))
+  ---
+  count_weights([784, 32, 10]) == 25450 :: 25,450 numbers to learn
+  count_weights([2, 1]) == 3 :: Two weights and one bias
+match: Name the shapes for 64 pictures of 784 pixels, 32 hidden neurons and 10 classes.
+  X = (64, 784)
+  W1 = (784, 32)
+  hidden = (64, 32)
+  the output = (64, 10)
+sort: What changes when you make the hidden layer twice as wide?
+  Changes: The number of weights ; The time for one step ; What the network is able to learn
+  Stays: The number of classes ; The number of pixels
+eval:
+  784 * 32 + 32 | 25088 | 816 | 25450
+  (64 * 3, 32 // 2) | (67, 16) | (192, 64) | 96
+order: Data flows through the network.
+  Input: 784 pixels
+  Weighted sums for 32 neurons
+  ReLU
+  Weighted sums for 10 classes
+  Softmax gives the chances
+? What is “deep” about deep learning? | Several layers lie one after another | The network studies one subject thoroughly | The weights are stored deep in the memory | It uses numbers with very many decimals | Later layers can build on what earlier ones found.
+? The first layer has 784 inputs and the data has 780 columns. What happens? | An error, because the shapes do not fit | The network fills the missing columns with zeros | The last four neurons are switched off | It works, but the result is a little less exact | Check shapes first, as always.
+
+= Why depth helps | Solve what one line cannot.
+**XOR**: the answer is 1 if exactly one of two inputs is 1. No single straight line separates the two classes. Two hidden neurons are enough.
+|a|b|answer
+|0|0|0
+|0|1|1
+|1|0|1
+|1|1|0
+py: Set the weights **by hand**. The hidden neurons are `h1 = relu(a + b)` and `h2 = relu(a + b - 1)`. Find `v1` and `v2` so that `v1 * h1 + v2 * h2` gives XOR.
+  def relu(z):
+      return max(0, z)
+
+  v1, v2 = 0, 0      # change these
+
+  def xor(a, b):
+      return v1 * relu(a + b) + v2 * relu(a + b - 1)
+  ---
+  def relu(z):
+      return max(0, z)
+
+  v1, v2 = 1, -2
+
+  def xor(a, b):
+      return v1 * relu(a + b) + v2 * relu(a + b - 1)
+  ---
+  xor(0, 0) == 0 and xor(1, 1) == 0 :: Equal inputs give 0
+  xor(0, 1) == 1 and xor(1, 0) == 1 :: Different inputs give 1
+play: The best straight line for XOR. All four guesses are 0.5: it has learned nothing.
+  import numpy as np
+  X = np.array([[0, 0, 1], [0, 1, 1], [1, 0, 1], [1, 1, 1.0]])
+  y = np.array([0, 1, 1, 0.0])
+  w = np.linalg.lstsq(X, y, rcond=None)[0]
+  print((X @ w).round(2))
+match: What might each layer of a network for photos react to?
+  first layer = edges and spots of color
+  middle layers = corners, curves, textures
+  later layers = eyes, wheels, leaves
+  last layer = the name of the object
+sort: Can one straight line separate the two groups?
+  Yes: Small and large numbers ; AND: 1 only if both are 1 ; OR: 1 if at least one is 1
+  No: XOR ; A ring of points around a cluster
+eval: The hidden values for XOR.
+  (max(0, 1 + 1), max(0, 1 + 1 - 1)) | (1, 1) | (2, 0) | (2, 2)
+  1 * 2 + -2 * 1 | 4 | 1 | -4
+? What do hidden layers do to the data? | They turn it into a form in which a line can separate it | They remove the examples that are hard to classify | They sort the examples by how certain the answer is | They compress it so that training needs less memory | The last layer is still just a straight cut.
+? One very wide hidden layer can imitate almost any pattern. Why use several layers anyway? | They often reach the same with far fewer neurons | A single layer cannot be trained with gradients | Wide layers are possible only for images | The number of layers must be equal to the number of classes | Later layers reuse what earlier ones have found.
+
+= From scores to a loss | Judge a whole batch.
+For each example the network gives one score per class. Softmax and cross-entropy turn them into one number to improve. The gradient of that loss for the scores is pleasantly simple: `(probabilities - one_hot) / n`.
+py: Write `loss_and_grad(scores, y)` that returns the mean cross-entropy and the gradient for the scores. Use softmax for each row, with the row’s maximum subtracted first.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def loss_and_grad(scores, y):
+      n = len(y)
+      e = np.exp(scores - scores.max(axis=1, keepdims=True))
+      p = e / e.sum(axis=1, keepdims=True)
+      loss = float(-np.log(p[np.arange(n), y]).mean())
+      grad = p.copy()
+      grad[np.arange(n), y] -= 1
+      return loss, grad / n
+  ---
+  round(loss_and_grad(np.zeros((2, 4)), np.array([0, 3]))[0], 3) == 1.386 :: Four equal scores give a loss of log(4)
+  np.allclose(loss_and_grad(np.zeros((1, 2)), np.array([0]))[1], [[-0.5, 0.5]]) :: The right score should rise, the wrong one fall
+  np.allclose(loss_and_grad(np.array([[1.0, 2, 3]]), np.array([1]))[1].sum(), 0) :: The gradient of each row adds up to 0
+eval: A new network with 10 classes guesses blindly. After `import numpy as np`.
+  round(float(np.log(10)), 2) | 10.0 | 0.1 | 1.0
+  round(float(-np.log(0.9)), 2) | 0.9 | 2.3 | 0.01
+> Always look at the first loss. With 10 classes it should be near 2.3. If it is 15, something is wrong before training has begun.
+sort: The right class is 2. What does the gradient ask for?
+  Raise: The score of class 2
+  Lower: The score of class 0 ; The score of class 7
+match: What does the loss tell you?
+  2.30 at the start with 10 classes = blind guessing, as expected
+  0.05 = nearly always right and certain
+  14.0 at the start = the weights began far too large
+  nan = numbers have become too large
+out: Which class is chosen?
+  import numpy as np
+  scores = np.array([[0.1, 2.0, -1.0], [3.0, 0.0, 1.0]])
+  print(scores.argmax(axis=1))
+  ---
+  [2 0]
+  [2. 3.]
+  1
+  why: The highest score of each row is at position 1 and at position 0.
+order: From picture to loss.
+  Work out the scores
+  Turn them into chances with softmax
+  Pick the chance of the right class
+  Take the negative logarithm
+  Average over the batch
+? Why is the gradient `p - 1` for the right class and `p` for the others? | A certain and right answer then needs almost no change | It keeps all of the scores between zero and one | The others are not looked at during training | It makes each step of training equally large | At p = 1 for the right class, nothing is pushed.
+? Is it bad to train on accuracy directly? | It is impossible, since it has no useful slope | It is better, since accuracy is what people care about | It is slower, but it gives the same final weights | It works only if there are exactly two classes | The loss is the smooth stand-in for accuracy.
+
+= Project: a network by hand | Classify points with weights you can see.
+Before a network learns by itself, see what the weights do. The task: is a point inside a diamond around the center? Inside means `|x| + |y| < 1`.
+py: Write `inside(P)` for an array of points with shape (n, 2). Use a hidden layer of four neurons, `relu(P @ W)`, that together give `|x| + |y|`: `W = [[1, -1, 0, 0], [0, 0, 1, -1]]`. The output is `1 - (sum of the hidden values)`. Return `True` where the output is above 0.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def inside(P):
+      W = np.array([[1, -1, 0, 0], [0, 0, 1, -1]])
+      hidden = np.maximum(0, P @ W)
+      return 1 - hidden.sum(axis=1) > 0
+  ---
+  inside(np.array([[0.2, 0.3], [0.9, 0.9], [-0.4, -0.5]])).tolist() == [True, False, True] :: Two points are inside, one is outside
+  inside(np.zeros((1, 2))).tolist() == [True] :: The center is inside
+  "abs" not in src :: Works with ReLU, not with abs
+play: Draw what the network sees. Change the 1 to 1.5, or remove a neuron.
+  import numpy as np
+  W = np.array([[1, -1, 0, 0], [0, 0, 1, -1]])
+  for y in np.linspace(1.2, -1.2, 13):
+      row = np.array([[x, y] for x in np.linspace(-1.2, 1.2, 25)])
+      out = 1 - np.maximum(0, row @ W).sum(axis=1)
+      print("".join("#" if v > 0 else "." for v in out))
+match: What does each part of this network do?
+  relu(x) = is large for points on the right
+  relu(-x) = is large for points on the left
+  relu(y) + relu(-y) = the distance up or down
+  the output bias of 1 = the size of the diamond
+sort: What happens if you change it?
+  The diamond grows: The bias goes from 1 to 2
+  The diamond shrinks: All hidden weights are doubled
+  The shape becomes open: The neuron for the left side is removed
+eval: For the point (-0.4, 0.5).
+  max(0, -0.4) + max(0, 0.4) | 0.8 | 0 | -0.4
+  round(1 - (0.4 + 0.5), 1) | 0.9 | 1.9 | -0.1
+order: How would you build a network by hand for a square instead?
+  Describe the four sides
+  Give each side one neuron
+  Set its weights to look in that direction
+  Combine the four signals into one answer
+? Why are weights normally not set by hand? | Nobody can say which numbers recognize a face | It is forbidden to change weights after a network is built | Weights set by hand are stored less exactly | Hand-made weights work only for even numbers | So we let the gradient find them.
+? What did this exercise show? | Each neuron draws a line, and together they form a shape | A network always needs exactly four neurons | Shapes can only be recognized with a sigmoid function | Networks work without any bias at all | More neurons allow finer borders.
+
+= Backward through a network | Work out all gradients by hand, once.
+**Backpropagation** is the chain rule, organized well: go forward and remember the values, then go backward and pass the slopes on.
+```
+forward:   z = X @ W1 + b1      h = relu(z)      s = h @ W2 + b2
+backward:  dW2 = h.T @ ds       db2 = ds.sum(axis=0)
+           dh  = ds @ W2.T      dz = dh * (z > 0)
+           dW1 = X.T @ dz       db1 = dz.sum(axis=0)
+```
+A help for memory: every gradient has the **same shape** as what it belongs to.
+py: Write `backward(X, z, h, W2, ds)` that returns `(dW1, db1, dW2, db2)`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def backward(X, z, h, W2, ds):
+      dW2, db2 = h.T @ ds, ds.sum(axis=0)
+      dz = (ds @ W2.T) * (z > 0)
+      return X.T @ dz, dz.sum(axis=0), dW2, db2
+  ---
+  [g.shape for g in backward(np.ones((5, 3)), np.ones((5, 4)), np.ones((5, 4)), np.ones((4, 2)), np.ones((5, 2)))] == [(3, 4), (4,), (4, 2), (2,)] :: Every gradient has the shape of its weights
+  np.allclose(backward(np.array([[2.0]]), np.array([[3.0]]), np.array([[3.0]]), np.array([[5.0]]), np.array([[1.0]]))[0], [[10]]) :: The slope for W1 is 2 times 5
+  np.allclose(backward(np.array([[2.0]]), np.array([[-3.0]]), np.array([[0.0]]), np.array([[5.0]]), np.array([[1.0]]))[0], 0) :: A silent neuron learns nothing
+order: One backward pass.
+  Slope of the loss for the scores
+  Slopes for W2 and b2
+  Slope for the hidden values
+  Switch off the silent neurons
+  Slopes for W1 and b1
+match: What is passed back through each step?
+  matrix product, for the weights = input turned around, times the slope from above
+  matrix product, for the input = slope from above, times the weights turned around
+  ReLU = the slope where the neuron was active, otherwise 0
+  adding a bias = the sum of the slopes over the batch
+sort: Which values must be kept from the forward pass?
+  Needed for going back: The input X ; Which hidden neurons were active ; The hidden values h
+  Not needed: The text of the class names ; The loss of the step before
+eval: Shapes, for 5 examples, 3 inputs and 4 neurons. After `import numpy as np`.
+  (np.ones((5, 3)).T @ np.ones((5, 4))).shape | (5, 5) | (4, 3) | (5, 4)
+  np.ones((5, 4)).sum(axis=0).shape | (5,) | (4, 1) | ()
+? Why does training need far more memory than using a network? | The values of every layer are kept for the way back | The training data must fit into the network as weights | The weights are stored once for each example | The learning rate has to be stored for each neuron | When you only use it, each layer can be forgotten at once.
+? How do you check your backward code? | Compare a few gradients with the numerical slope | Look whether all of the gradients are positive | Train for a week and see whether the result is good | Check that the gradients of all layers are equal | The checker from Category 8 is made for this.
+
+= A machine that finds gradients | Build your own autograd.
+Nobody writes backward passes by hand for large networks. Libraries record each calculation and run it backward: **automatic differentiation**. You can build the core with a few small functions. Each number becomes a dictionary with its value `v`, its gradient `g`, and a recipe `back` for passing the slope on.
+play: Read it, then change the formula at the bottom.
+  def num(v, parents=(), back=lambda g: ()):
+      return {"v": v, "g": 0.0, "parents": parents, "back": back}
+
+  def add(a, b): return num(a["v"] + b["v"], (a, b), lambda g: (g, g))
+  def mul(a, b): return num(a["v"] * b["v"], (a, b), lambda g: (g * b["v"], g * a["v"]))
+
+  def backward(end):
+      order, seen = [], set()
+      def visit(n):
+          if id(n) not in seen:
+              seen.add(id(n))
+              for p in n["parents"]: visit(p)
+              order.append(n)
+      visit(end)
+      end["g"] = 1.0
+      for n in reversed(order):
+          for p, g in zip(n["parents"], n["back"](n["g"])):
+              p["g"] += g
+
+  x, w, b = num(2.0), num(3.0), num(1.0)
+  y = add(mul(x, w), b)
+  backward(y)
+  print("y =", y["v"], "| slopes: x", x["g"], " w", w["g"], " b", b["g"])
+py: Add the function `relu(a)`: the value is `max(0, a)`, and the slope passes only if the value is above 0. Add `square(a)` as well: its slope is `2 * a` times the slope from above.
+  def num(v, parents=(), back=lambda g: ()):
+      return {"v": v, "g": 0.0, "parents": parents, "back": back}
+  # Your code
+
+  def slopes(f, x):
+      a = num(x)
+      out = f(a)
+      return out["v"], out["back"](1.0)
+  ---
+  def num(v, parents=(), back=lambda g: ()):
+      return {"v": v, "g": 0.0, "parents": parents, "back": back}
+
+  def relu(a):
+      return num(max(0, a["v"]), (a,), lambda g: (g if a["v"] > 0 else 0,))
+
+  def square(a):
+      return num(a["v"] ** 2, (a,), lambda g: (2 * a["v"] * g,))
+
+  def slopes(f, x):
+      a = num(x)
+      out = f(a)
+      return out["v"], out["back"](1.0)
+  ---
+  slopes(relu, 3.0) == (3.0, (1.0,)) :: A positive value passes, with a slope of 1
+  slopes(relu, -3.0) == (0, (0,)) :: A negative value is stopped
+  slopes(square, 5.0) == (25.0, (10.0,)) :: The slope of the square at 5 is 10
+match: What is each part of the machine for?
+  parents = remembers where a number came from
+  back = knows how to pass the slope on
+  the sorted order = every slope is complete before it is passed on
+  += when collecting = a number used twice gets both slopes
+eval: For y = x * x at x = 3, the number x is used twice.
+  3 + 3 | 9 | 3 | 1
+  2.0 * 3.0 + 1.0 | 6.0 | 9.0 | 8.0
+order: What happens when you call `backward`?
+  Put all numbers in the order of the calculation
+  Set the slope of the last one to 1
+  Go through the list from the end
+  Pass each slope on to the parents
+  Read the slopes of the weights
+sort: What does PyTorch do for you, and what do you do yourself?
+  The library: Work out all gradients ; Run on a graphics card
+  You: Choose layers and loss ; Prepare the data ; Notice that something is wrong
+? Why must the slopes be added up and not replaced? | One number can influence the result in several ways | Adding is faster than replacing for a computer | Otherwise the slopes would be rounded to zero | The order of the numbers would get lost | All ways count together.
+? What must you do before the next training step? | Set the gradients back to zero | Set all the weights back to zero as well | Build the network again from the start | Double the learning rate for the next step | Otherwise the slopes of the old step are still in there. In PyTorch: `zero_grad()`.
+
+= Train your first network | Join forward, backward and update.
+play: A network learns two spirals of points that no line can separate. This takes a few seconds.
+  import numpy as np
+  rng = np.random.default_rng(0)
+  n = 150
+  t = np.linspace(0.3, 1, n)
+  arms = [np.column_stack([t * np.sin(5 * t + k * np.pi), t * np.cos(5 * t + k * np.pi)]) for k in (0, 1)]
+  X = np.concatenate(arms) + rng.normal(0, 0.02, (2 * n, 2));  y = np.repeat([0, 1], n)
+
+  W1, b1 = rng.normal(0, 1, (2, 32)), np.zeros(32)
+  W2, b2 = rng.normal(0, 0.1, (32, 2)), np.zeros(2)
+  for step in range(3001):
+      z = X @ W1 + b1;  h = np.maximum(0, z);  s = h @ W2 + b2
+      e = np.exp(s - s.max(1, keepdims=True));  p = e / e.sum(1, keepdims=True)
+      if step % 500 == 0:
+          print(step, "loss", -np.log(p[np.arange(2 * n), y]).mean().round(3), "right", (s.argmax(1) == y).mean().round(2))
+      d = p.copy();  d[np.arange(2 * n), y] -= 1;  d /= 2 * n
+      dz = (d @ W2.T) * (z > 0)
+      for w, g in ((W2, h.T @ d), (b2, d.sum(0)), (W1, X.T @ dz), (b1, dz.sum(0))):
+          w -= 1.0 * g
+py: Write `train_xor(steps=2000)`. Use 8 hidden neurons, `rng = np.random.default_rng(0)`, and starting weights from `rng.normal(0, 1, shape)`. The output is one number, the loss is the mean squared error. Return the four guesses for `X`, in order, as an array of shape (4,). They should be near 0, 1, 1, 0.
+  import numpy as np
+  X = np.array([[0, 0], [0, 1], [1, 0], [1, 1.0]])
+  y = np.array([[0], [1], [1], [0.0]])
+  # Your code
+  ---
+  import numpy as np
+  X = np.array([[0, 0], [0, 1], [1, 0], [1, 1.0]])
+  y = np.array([[0], [1], [1], [0.0]])
+
+  def train_xor(steps=2000):
+      rng = np.random.default_rng(0)
+      W1, b1, W2, b2 = rng.normal(0, 1, (2, 8)), np.zeros(8), rng.normal(0, 1, (8, 1)), np.zeros(1)
+      for i in range(steps):
+          z = X @ W1 + b1
+          h = np.maximum(0, z)
+          out = h @ W2 + b2
+          d = 2 * (out - y) / len(y)
+          dz = (d @ W2.T) * (z > 0)
+          for w, g in ((W2, h.T @ d), (b2, d.sum(axis=0)), (W1, X.T @ dz), (b1, dz.sum(axis=0))):
+              w -= 0.1 * g
+      z = X @ W1 + b1
+      return (np.maximum(0, z) @ W2 + b2).ravel()
+
+  print(train_xor().round(2))
+  ---
+  np.allclose(train_xor(), [0, 1, 1, 0], atol=0.1) :: The guesses are within 0.1 of 0, 1, 1, 0
+  train_xor(0).shape == (4,) :: Returns four guesses
+match: Which line does which job?
+  h = np.maximum(0, X @ W1 + b1) = the hidden layer
+  d[np.arange(n), y] -= 1 = the slope of the loss for the scores
+  dz = (d @ W2.T) * (z > 0) = going back through the bend
+  W1 -= rate * dW1 = the step downhill
+order: One step of training.
+  Forward: work out the scores
+  Work out the loss
+  Backward: work out the gradients
+  Update all the weights
+spot: This training does not learn. Find the mistake.
+  z = X @ W1 + b1
+  * W1 = np.zeros((2, 32)) :: With zeros, all hidden neurons are the same, and nothing is passed back. Start with small random numbers.
+  h = np.maximum(0, z)
+  W2 -= rate * h.T @ d
+? Why are the starting weights random? | So that the neurons become different from each other | So that the training never gives the same result twice | So that no weight can become larger than one | So that the first guess is already nearly right | Equal neurons get equal gradients and stay equal forever.
+? The network gets 100% of the training points right. What do you still need to know? | How it does on points it has never seen | How many neurons were silent in the last step | Whether the loss is exactly zero by now | Whether the weights are positive | The old rule holds for networks as well.
+
+= Batches and epochs | Train on small portions.
+With a million examples, one exact step is expensive. Take a small random **batch** instead, such as 64 examples: the gradient is rougher, but you can take thousands of steps in the same time. One pass through all the data is an **epoch**.
+py: Write `batches(n, size, rng)` that returns a list of position arrays: a random order of 0 to n-1 (`rng.permutation(n)`) cut into pieces of `size`. The last piece may be smaller.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def batches(n, size, rng):
+      order = rng.permutation(n)
+      return [order[i:i + size] for i in range(0, n, size)]
+  ---
+  [len(b) for b in batches(10, 4, np.random.default_rng(0))] == [4, 4, 2] :: Pieces of 4, 4 and 2
+  sorted(np.concatenate(batches(10, 4, np.random.default_rng(0))).tolist()) == list(range(10)) :: Every example is used once
+  batches(50, 50, np.random.default_rng(1))[0].tolist() != list(range(50)) :: The order is random
+eval: 50,000 examples in batches of 100, for 10 epochs.
+  50_000 // 100 | 5000 | 50 | 100
+  50_000 // 100 * 10 | 500 | 50000 | 1000
+play: A fast example: the same amount of data per run, but different batch sizes.
+  import numpy as np
+  rng = np.random.default_rng(0)
+  X = np.column_stack([rng.normal(size=(5000, 3)), np.ones(5000)])
+  y = X @ np.array([2.0, -1.0, 0.5, 3.0]) + rng.normal(0, 0.1, 5000)
+  for size in (5000, 500, 50):
+      w = np.zeros(4)
+      order = rng.permutation(5000)
+      for i in range(0, 5000, size):
+          b = order[i:i + size]
+          w -= 0.05 * 2 * X[b].T @ (X[b] @ w - y[b]) / len(b)
+      print(f"batch {size:>4}: {5000 // size:>3} steps, error {((X @ w - y) ** 2).mean():.3f}")
+sort: Small or large batches?
+  Small: Many steps for each epoch ; Rough, jumping gradients
+  Large: Smooth gradients ; Needs much memory at once
+match: Say what it means.
+  batch size 64 = 64 examples decide about one step
+  one epoch = every example was used once
+  iteration = one step with one batch
+  shuffling = other examples come together in each epoch
+? Why shuffle before every epoch? | Otherwise batches may contain only one kind of example | It makes the file smaller while training runs | It prevents examples from being used twice in one epoch | The network remembers examples by their position | Data sorted by class would pull the weights to and fro.
+? The memory of your graphics card is too small for batch size 64. What do you try? | A smaller batch, perhaps with a smaller learning rate | The same batch size, but only half of the epochs | Removing the bias from every one of the layers | Storing the pictures under shorter names | Two small batches can also be added up before one step.
+
+= Project: read digits | Train a network on images.
+Tiny pictures, 8 by 8 pixels, are drawn by a program with noise and small shifts. Your network learns to read them.
+play: Look at some of the pictures.
+  import numpy as np
+  FONT = {0: "0110 1001 1001 1001 0110", 1: "0010 0110 0010 0010 0111", 2: "1110 0001 0110 1000 1111", 3: "1110 0001 0110 0001 1110", 4: "1001 1001 1111 0001 0001"}
+  def picture(d, rng):
+      img = rng.normal(0, 0.15, (8, 8))
+      r, c = rng.integers(0, 4), rng.integers(0, 5)
+      img[r:r + 5, c:c + 4] += np.array([[int(p) for p in row] for row in FONT[d].split()])
+      return img
+  rng = np.random.default_rng(1)
+  for d in (2, 4):
+      for row in picture(d, rng):
+          print("".join("#" if v > 0.5 else "." for v in row))
+      print()
+py: Write `train(X, y, hidden=64, steps=600, rate=0.5)` that trains one hidden layer with ReLU on **batches of 100** random rows per step, and returns a function `predict(X)` that gives the class with the highest score. Start with `rng = np.random.default_rng(0)` and weights `rng.normal(0, 0.1, shape)`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def train(X, y, hidden=64, steps=600, rate=0.5):
+      rng = np.random.default_rng(0)
+      classes = y.max() + 1
+      W1, b1 = rng.normal(0, 0.1, (X.shape[1], hidden)), np.zeros(hidden)
+      W2, b2 = rng.normal(0, 0.1, (hidden, classes)), np.zeros(classes)
+      for step in range(steps):
+          i = rng.integers(0, len(y), 100)
+          A, t = X[i], y[i]
+          z = A @ W1 + b1
+          h = np.maximum(0, z)
+          s = h @ W2 + b2
+          e = np.exp(s - s.max(axis=1, keepdims=True))
+          d = e / e.sum(axis=1, keepdims=True)
+          d[np.arange(100), t] -= 1
+          d /= 100
+          dz = (d @ W2.T) * (z > 0)
+          for w, g in ((W2, h.T @ d), (b2, d.sum(axis=0)), (W1, A.T @ dz), (b1, dz.sum(axis=0))):
+              w -= rate * g
+      return lambda B: (np.maximum(0, B @ W1 + b1) @ W2 + b2).argmax(axis=1)
+  ---
+  (lambda D: (train(D[0][:3000], D[1][:3000])(D[0][3000:]) == D[1][3000:]).mean() > 0.95)(__import__("digits").make(3600, 0)) :: Reads over 95% of new pictures correctly
+  train(np.random.default_rng(0).normal(size=(200, 5)), np.arange(200) % 3, steps=5)(np.zeros((7, 5))).shape == (7,) :: Returns one class for each picture
+  ---
+  open("digits.py", "w").write('''
+  import numpy as np
+  FONT = {0: "0110 1001 1001 1001 0110", 1: "0010 0110 0010 0010 0111", 2: "1110 0001 0110 1000 1111", 3: "1110 0001 0110 0001 1110", 4: "1001 1001 1111 0001 0001"}
+  def make(n, seed):
+      rng = np.random.default_rng(seed)
+      y = rng.integers(0, 5, n)
+      X = rng.normal(0, 0.15, (n, 8, 8))
+      for i, d in enumerate(y):
+          r, c = rng.integers(0, 4), rng.integers(0, 5)
+          X[i, r:r + 5, c:c + 4] += np.array([[int(p) for p in row] for row in FONT[d].split()])
+      return X.reshape(n, 64), y
+  '''.replace("\n  ", "\n"))
+sort: The network does well on these pictures. What would probably fool it?
+  Would fool it: Digits drawn twice as large ; White on black in place of black on white ; The letter A
+  Would not: A little more noise ; A shift it has seen in training
+match: What does each number stand for?
+  64 inputs = the pixels of an 8 by 8 picture
+  5 outputs = the digits 0 to 4
+  100 rows = one batch
+  95% on new pictures = the result that counts
+order: Find out why it confuses 2 and 3.
+  Count which digits are confused
+  Look at ten of the wrong pictures
+  Think about what they have in common
+  Add more such pictures or change the network
+  Measure again
+? You show it a picture of a cat. What does it answer? | One of the digits, perhaps with great confidence | That it does not know this kind of picture | Nothing at all, since the program stops with an error | The digit 0, because there is no number | It knows only five answers. Doubt has to be built in.
+? The network reads its own training pictures at 100%, new ones at 85%. What helps most? | More varied pictures for training | Training twice as long with the same pictures | A smaller part of the data for the test | Weights that start at zero | The gap shows overfitting.
+
+= Good starting weights | Keep the signals alive.
+If weights start too large, the numbers explode from layer to layer. If too small, they fade to nothing. A good rule for ReLU layers: random numbers with a spread of `sqrt(2 / number of inputs)`.
+play: Send random data through 20 layers. Try 0.05, 0.2 and the rule.
+  import numpy as np
+  rng = np.random.default_rng(0)
+  for name, spread in (("0.05", 0.05), ("0.2", 0.2), ("rule", np.sqrt(2 / 100))):
+      x = rng.normal(size=(200, 100))
+      for layer in range(20):
+          x = np.maximum(0, x @ rng.normal(0, spread, (100, 100)))
+      print(f"spread {name:>4}: after 20 layers {x.std():.2e}")
+py: Write `start(sizes, seed=0)` that returns a list of `(W, b)` for layers with these sizes. `W` uses the rule above for the number of inputs, `b` is zero. Use `np.random.default_rng(seed)`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def start(sizes, seed=0):
+      rng = np.random.default_rng(seed)
+      return [(rng.normal(0, np.sqrt(2 / a), (a, b)), np.zeros(b)) for a, b in zip(sizes, sizes[1:])]
+  ---
+  [w.shape for w, b in start([64, 32, 10])] == [(64, 32), (32, 10)] :: The shapes are right
+  abs(start([500, 400])[0][0].std() - np.sqrt(2 / 500)) < 0.002 :: The spread follows the rule
+  all((b == 0).all() for w, b in start([5, 4, 3])) :: The biases start at zero
+**Normalization** helps as well: after each layer, bring the values back to mean 0 and spread 1. *Layer normalization* does it for each example and is used in every modern language model.
+py: Write `layer_norm(x)` that brings each **row** to mean 0 and spread 1. Add `1e-5` to the variance before taking the root.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def layer_norm(x):
+      return (x - x.mean(axis=1, keepdims=True)) / np.sqrt(x.var(axis=1, keepdims=True) + 1e-5)
+  ---
+  np.allclose(layer_norm(np.array([[1.0, 2, 3], [10, 20, 30]])).mean(axis=1), 0) :: Every row has the mean 0
+  np.allclose(layer_norm(np.array([[1.0, 2, 3], [10, 20, 30]])).std(axis=1), 1, atol=1e-3) :: Every row has the spread 1
+  np.allclose(layer_norm(np.ones((1, 4))), 0) :: Equal values cause no error
+match: What do you see, and what is the cause?
+  nan in the second step = weights or rate far too large
+  the first layers never change = the signals fade on the way back
+  all outputs are the same = every neuron started equal, or all are silent
+  the first loss is as expected = the start is healthy
+sort: Does it help signals through a deep network?
+  Helps: Normalization ; Shortcuts around a layer ; A good spread at the start
+  Does not help: More classes ; A longer name for the model
+eval:
+  round((2 / 200) ** 0.5, 3) | 0.01 | 0.2 | 1.0
+  round(0.5 ** 20, 7) | 0.05 | 10.0 | 0.0
+? What is a shortcut, or residual connection? | The input of a layer is added to its output | A layer is left out if training takes too long | The last layer is joined with the first one | Two neurons share the same weight to save memory | The slope can pass through the addition undamaged.
+? Why does the rule depend on the number of inputs? | More inputs add up to larger sums | More inputs need more memory for each weight | Neurons with many inputs learn more slowly | The number of inputs decides how many classes there are | With 400 inputs, each one must contribute less.
+
+= Smarter steps | Use momentum and Adam.
+Plain gradient steps zigzag through narrow valleys. **Momentum** remembers the direction of the last steps. **Adam** also gives each weight its own step size. It is the usual choice to begin with.
+```
+m = 0.9 * m + 0.1 * g               # average direction
+v = 0.999 * v + 0.001 * g**2        # average size
+w = w - rate * m_hat / (sqrt(v_hat) + 1e-8)     # hat: corrected for the start
+```
+py: Write `adam_step(w, g, state, rate=0.001)`. `state` is a dictionary with `m`, `v` and `t`, which start at 0. Raise `t` by 1, update `m` and `v`, correct them with `m / (1 - 0.9**t)` and `v / (1 - 0.999**t)`, and return the new `w`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def adam_step(w, g, state, rate=0.001):
+      state["t"] += 1
+      t = state["t"]
+      state["m"] = 0.9 * state["m"] + 0.1 * g
+      state["v"] = 0.999 * state["v"] + 0.001 * g ** 2
+      m = state["m"] / (1 - 0.9 ** t)
+      v = state["v"] / (1 - 0.999 ** t)
+      return w - rate * m / (np.sqrt(v) + 1e-8)
+  ---
+  np.allclose(adam_step(np.array([1.0, 1.0]), np.array([1000.0, 0.001]), {"m": 0, "v": 0, "t": 0}, 0.1), [0.9, 0.9], atol=1e-4) :: The first step has the same length for large and small gradients
+  (lambda s: (adam_step(np.zeros(1), np.ones(1), s), adam_step(np.zeros(1), np.ones(1), s), s["t"])[2])({"m": 0, "v": 0, "t": 0}) == 2 :: Counts the steps
+play: A long, narrow valley. Which method gets closest to (0, 0)?
+  import numpy as np
+  slope = lambda w: np.array([0.1 * w[0], 10 * w[1]])
+  plain = fast = np.array([10.0, 1.0]);  m = np.zeros(2)
+  for i in range(60):
+      plain = plain - 0.15 * slope(plain)
+      m = 0.9 * m + slope(fast);  fast = fast - 0.03 * m
+  print("plain   ", plain.round(3))
+  print("momentum", fast.round(3))
+match: Which part does what?
+  m = the average direction of the last steps
+  v = the usual size of the gradient for this weight
+  dividing by the root of v = weights with small gradients still move
+  the correction for the start = the first steps are not too short
+sort: Which schedule for the learning rate?
+  Warm-up: Begin with tiny steps and raise them slowly, while everything is still random
+  Decay: Take shorter and shorter steps towards the end
+  Constant: Keep the same rate all the time, fine for small tests
+eval: The rate falls from 0.01 in a straight line to 0 over 1,000 steps.
+  round(0.01 * (1 - 250 / 1000), 4) | 0.0025 | 0.01 | 0.75
+  round(0.01 * (1 - 1000 / 1000), 4) | 0.01 | 1.0 | 0.001
+order: Look for a good learning rate.
+  Try 0.1, 0.01, 0.001 and 0.0001 for a short time
+  Throw out those where the loss explodes
+  Take the largest one that runs smoothly
+  Train properly, and lower it towards the end
+? Which setting is worth trying out first? | The learning rate | The number of decimals in the printed output | The seed for the random numbers | The size of the validation part | Nothing else spoils or saves a training so often.
+? What is “weight decay”? | Every step pulls the weights a little towards zero | Old weights are deleted to make room for new ones | The network slowly forgets its training data | The learning rate falls by itself with time | You know the idea from ridge regression. AdamW combines it with Adam.
+
+= Against memorizing | Use dropout, augmentation and early stopping.
+Large networks can learn their training data by heart. Three remedies: **dropout** switches off random neurons during training. **Augmentation** shows altered copies of the examples. **Early stopping** ends when the validation loss rises.
+py: Write `dropout(h, p, rng, training)`. In training, set each value to 0 with probability `p` and divide the rest by `1 - p`, so that the average stays the same. Otherwise return `h` unchanged.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def dropout(h, p, rng, training):
+      if not training:
+          return h
+      return h * (rng.random(h.shape) >= p) / (1 - p)
+  ---
+  abs(dropout(np.ones((200, 200)), 0.5, np.random.default_rng(0), True).mean() - 1) < 0.03 :: The average stays about 1
+  abs((dropout(np.ones((200, 200)), 0.3, np.random.default_rng(0), True) == 0).mean() - 0.3) < 0.02 :: About 30% are switched off
+  (dropout(np.ones((3, 3)), 0.5, np.random.default_rng(0), False) == 1).all() :: Nothing is switched off in use
+py: Write `best_epoch(losses, patience)`. Go through the validation losses. Stop when there has been no new lowest value for `patience` epochs in a row. Return the position of the lowest value seen until then.
+  # Your code
+  ---
+  def best_epoch(losses, patience):
+      best = 0
+      for i, loss in enumerate(losses):
+          if loss < losses[best]:
+              best = i
+          elif i - best >= patience:
+              break
+      return best
+  ---
+  best_epoch([5, 3, 2, 4, 6, 1], 2) == 2 :: Stops after two epochs without progress and misses the later 1
+  best_epoch([5, 3, 2, 4, 6, 1], 5) == 5 :: More patience finds the later value
+sort: Is this a sensible alteration for the task?
+  Sensible: Mirror photos of cats ; Make street photos a little darker ; Add noise to sound recordings
+  Wrong: Mirror pictures of letters ; Turn the digit 6 upside down ; Change the color in a task about ripe fruit
+match: Which curve is it?
+  both losses fall = go on
+  training falls, validation rises = overfitting, stop or regularize
+  both stay high = the network is too small, or the rate is wrong
+  validation is lower than training = dropout is active only in training
+order: What do you try first against overfitting?
+  Get more real data
+  Add sensible altered copies
+  Use weight decay or dropout
+  Make the network smaller
+? Why is dropout switched off when the network is used? | The answer should be complete and always the same | Switched-off neurons would be deleted for good | It works only together with a gradient | Users could notice which neurons are missing | It is a kind of training exercise, not part of the answer.
+? Which weights do you keep after early stopping? | Those from the epoch with the lowest validation loss | Those from the last epoch before the stop | The average of all epochs that were run | Those with the lowest loss on the training data | So save a copy each time a new best value appears.
+
+= Read the training curve | Diagnose problems like a doctor.
+Before a long training, a short test saves days: can the network learn **ten examples** by heart? If not, there is a bug.
+order: Start a new network safely.
+  Look at the data that really goes in
+  Check that the first loss is as expected
+  Let it learn ten examples by heart
+  Train briefly on a part of the data
+  Start the long training
+match: Read the symptom.
+  it cannot learn ten examples = a mistake in the code or the labels
+  the loss falls and then jumps up = the learning rate is too high
+  accuracy stays at 20% with 5 classes = it guesses blindly
+  very good in training, bad in use = the real data looks different
+py: Write `diagnose(train, val, classes)` for lists of losses per epoch. Return, checked in this order: `nan` if any value is not a number (`x != x`), `not learning` if the last training loss is above 90% of `log(classes)`, `overfitting` if the last validation loss is more than 1.5 times the lowest validation loss, otherwise `fine`.
+  import math
+  # Your code
+  ---
+  import math
+
+  def diagnose(train, val, classes):
+      if any(x != x for x in train + val):
+          return "nan"
+      if train[-1] > 0.9 * math.log(classes):
+          return "not learning"
+      if val[-1] > 1.5 * min(val):
+          return "overfitting"
+      return "fine"
+  ---
+  diagnose([2.3, 2.29, 2.3], [2.3, 2.3, 2.3], 10) == "not learning" :: Stuck at log(10)
+  diagnose([2.0, 0.5, 0.01], [2.1, 0.9, 1.8], 10) == "overfitting" :: The validation loss has doubled
+  diagnose([2.0, float("nan")], [2.0, 2.0], 10) == "nan" :: Finds broken numbers
+  diagnose([2.0, 0.6], [2.0, 0.7], 10) == "fine" :: A healthy course
+> `nan` means “not a number”. It is the only value that is not equal to itself, which is why `x != x` finds it.
+spot: A network for skin photos is 98% right in the test and fails in the clinic. Find the likely causes.
+  The photos were split by patient.
+  * All photos of illness came from clinic A, all healthy ones from clinic B. :: The network may have learned to recognize the clinic, not the illness.
+  Two doctors checked every label.
+  * Photos of illness often show a ruler, healthy ones do not. :: A shortcut. This has really happened in research.
+sort: Bug, or a setting?
+  Bug: Labels were shuffled, but the pictures were not ; The gradients were never set back to zero
+  Setting: The rate is ten times too high ; The network is too small
+eval: What should the first loss be? After `import numpy as np`.
+  round(float(np.log(5)), 2) | 5.0 | 0.2 | 2.3
+  round(float(np.log(50000)), 1) | 50000.0 | 4.7 | 2.3
+? Why ten examples by heart? | A healthy network can always do that, quickly | Ten is the smallest batch a network can read | It shows how good the network will be at the end | The ten best examples teach it the most | If it fails here, the full data will not help.
+? A new network is better, but you also changed the data and the rate. What do you know? | Only that the package is better, not why | That the new network is the reason | That the learning rate no longer matters | That the old network had a bug | Change one thing at a time, and write a log of your experiments.
+
+= Project: a careful training | Compare settings and keep a log.
+Now organize a small study: several settings, a log, and an honest final test.
+py: Write `search(run, grid)`. `grid` maps names to lists of values. Call `run(**settings)` for every combination. It returns a validation loss. Return `(best_settings, log)`, where `log` is a list of `(settings, loss)` sorted from the lowest loss. `itertools.product(*grid.values())` gives all combinations.
+  import itertools
+  # Your code
+  ---
+  import itertools
+
+  def search(run, grid):
+      log = []
+      for values in itertools.product(*grid.values()):
+          settings = dict(zip(grid, values))
+          log.append((settings, run(**settings)))
+      log.sort(key=lambda x: x[1])
+      return log[0][0], log
+  ---
+  search(lambda rate, width: abs(rate - 0.1) + 1 / width, {"rate": [0.01, 0.1, 1], "width": [8, 32]})[0] == {"rate": 0.1, "width": 32} :: Finds the best combination
+  len(search(lambda a, b, c: a + b + c, {"a": [1, 2], "b": [1, 2, 3], "c": [1]})[1]) == 6 :: Tries all combinations
+play: How much of a difference is luck? The same network, five different starts.
+  import numpy as np
+  def run(seed):
+      rng = np.random.default_rng(seed)
+      data = np.random.default_rng(99)
+      X = data.normal(size=(300, 2));  y = ((X ** 2).sum(1) < 1.2).astype(float)[:, None]
+      W, b, V, c = rng.normal(0, 1, (2, 8)), np.zeros(8), rng.normal(0, .5, (8, 1)), np.zeros(1)
+      for i in range(400):
+          z = X[:200] @ W + b;  h = np.maximum(0, z);  p = 1 / (1 + np.exp(-(h @ V + c)))
+          d = (p - y[:200]) / 200;  dz = (d @ V.T) * (z > 0)
+          for w, g in ((V, h.T @ d), (c, d.sum(0)), (W, X[:200].T @ dz), (b, dz.sum(0))): w -= 1.0 * g
+      out = np.maximum(0, X[200:] @ W + b) @ V + c
+      return ((out > 0) == (y[200:] > 0.5)).mean()
+  print([round(float(run(s)), 2) for s in range(5)])
+eval:
+  3 * 4 * 2 | 9 | 14 | 432
+  round((0.91 + 0.94 + 0.88) / 3, 2) | 0.94 | 2.73 | 0.88
+sort: What belongs in the log of an experiment?
+  Yes: All settings ; The version of the data ; The seed ; The validation loss
+  No: The weather ; Only the experiments that went well
+match: What do you do with the result?
+  two settings differ by less than the starts do = take the simpler one
+  the best rate is at the edge of your list = extend the list in that direction
+  one start in five fails completely = the training is fragile, look for the cause
+  the test is much worse than validation = you tuned too long on the validation part
+order: Finish the study.
+  Choose the settings by validation loss
+  Repeat them with several seeds
+  Test once on untouched data
+  Report average and spread
+  Save code, data version and weights
+? You ran 60 settings, and the best is 0.5% better than the average. What is likely? | A good part of it is luck | The setting is perfect and needs no more testing | The other 59 settings contain a bug | The data was too easy for all of them | The best of many tries always looks better than it is.
+? Why log the failed experiments? | Nobody has to repeat them, and they show what does not work | The network can learn from the log by itself | Failed experiments improve the average in the report | It is needed to work out the final weights | Including yourself in three months.
+
+= Networks for images | Understand convolution.
+A photo has millions of pixels, and a cat may sit anywhere. A **convolutional network** slides small **filters**, such as 3 by 3 numbers, over the picture. The same filter finds its pattern in every place, with only 9 weights.
+play: A filter for vertical edges.
+  import numpy as np
+  img = np.array([[0, 0, 0, 9, 9, 9]] * 5)
+  f = np.array([[-1, 0, 1]] * 3)
+  out = np.array([[(img[r:r + 3, c:c + 3] * f).sum() for c in range(4)] for r in range(3)])
+  print(img);  print();  print(out)
+py: Write `convolve(img, f)` that places the filter at every position where it fits completely, multiplies and adds up. For an image of (H, W) and a filter of (h, w), the result has the shape (H-h+1, W-w+1).
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def convolve(img, f):
+      h, w = f.shape
+      return np.array([[(img[r:r + h, c:c + w] * f).sum() for c in range(img.shape[1] - w + 1)]
+                       for r in range(img.shape[0] - h + 1)])
+  ---
+  convolve(np.ones((5, 6)), np.ones((3, 3))).shape == (3, 4) :: The result has the right shape
+  (convolve(np.ones((4, 4)), np.ones((2, 2))) == 4).all() :: Adds up four ones everywhere
+  convolve(np.array([[1, 2, 3]]), np.array([[1, 0]])).tolist() == [[1, 2]] :: Works for other shapes
+py: **Pooling** makes the picture smaller. Write `max_pool(img)` that takes the largest value of each 2 by 2 block. Height and width are even.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def max_pool(img):
+      H, W = img.shape
+      return img.reshape(H // 2, 2, W // 2, 2).max(axis=(1, 3))
+  ---
+  max_pool(np.array([[1, 2, 5, 0], [3, 4, 1, 1]])).tolist() == [[4, 5]] :: Takes the largest value of each block
+  max_pool(np.zeros((8, 6))).shape == (4, 3) :: Halves height and width
+match: What does each filter find?
+  left column -1, right column 1 = vertical edges
+  upper row -1, lower row 1 = horizontal edges
+  all nine numbers 1/9 = nothing, it blurs the picture
+  middle 1, the rest 0 = nothing, the picture stays the same
+eval: Weights for a picture of 1,000 by 1,000 pixels.
+  3 * 3 + 1 | 9 | 1000 | 6
+  1000 * 1000 * 100 | 1000000 | 2100 | 300
+sort: Which network fits?
+  Convolution: X-rays ; Satellite pictures ; A sound drawn as a picture
+  Ordinary layers: A table with income, age and rooms
+? What is the main gain of sharing one filter for all places? | Far fewer weights, and a pattern is found anywhere | The picture can have any number of colors | The filter remembers where the pattern was last time | It finds only the largest object in the picture | A cat on the left and a cat on the right use the same filter.
+? Who decides which patterns the filters look for? | Training does, with the gradient | The programmer, from a list of known filters | The camera, when it takes the picture | The size of the picture | The first layers nearly always end up with edge filters.
+
+= Stand on shoulders | Use networks that others have trained.
+Training a large network costs a fortune. **Transfer learning**: take a trained network, keep its early layers, and train only a new last layer on your few hundred pictures.
+```
+features = pretrained(images)       # vectors, weights stay frozen
+train a small classifier on these vectors
+```
+py: Write `add_head(features, y, classes, steps=300, rate=0.5)` that trains only the last layer: softmax regression with weights starting at zero, on **all** rows in each step. `features` has a column of ones already. Return the weights with the shape (columns, classes).
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def add_head(features, y, classes, steps=300, rate=0.5):
+      W = np.zeros((features.shape[1], classes))
+      target = np.eye(classes)[y]
+      for i in range(steps):
+          s = features @ W
+          e = np.exp(s - s.max(axis=1, keepdims=True))
+          p = e / e.sum(axis=1, keepdims=True)
+          W -= rate * features.T @ (p - target) / len(y)
+      return W
+  ---
+  (np.array([[0.0, 1], [1, 1], [5, 1], [6, 1]]) @ add_head(np.array([[0.0, 1], [1, 1], [5, 1], [6, 1]]), np.array([0, 0, 1, 1]), 2)).argmax(axis=1).tolist() == [0, 0, 1, 1] :: Separates two groups
+  add_head(np.ones((4, 3)), np.array([0, 1, 2, 0]), 3, steps=1).shape == (3, 3) :: The weights have the right shape
+sort: Freeze the old layers, or train them too?
+  Freeze them: 200 pictures, similar to those the network knows ; Only a normal computer
+  Train them gently as well: 50,000 pictures, rather different ones, such as X-rays
+match: What do you take over?
+  early layers = edges and textures, useful for any picture
+  last layer = classes of the old task, replace it
+  license of the model = whether you may use it for your purpose
+  data it was trained on = which prejudices come along
+order: 300 photos of plant diseases, five kinds.
+  Choose a trained network with a suitable license
+  Replace the last layer with one for five classes
+  Train the new layer with the others frozen
+  Unfreeze a few layers and use a tiny learning rate
+  Test with photos from another garden
+eval: The network turns each photo into 512 numbers. The new layer has 5 classes and a bias for each.
+  512 * 5 + 5 | 2560 | 517 | 25600
+  300 * 512 | 153 | 1536 | 812
+? Why does it work with so few pictures? | The hard part, seeing, has already been learned | Plants are easier to recognize than other things | Small data sets contain fewer mistakes | The old network has seen exactly these photos | You train a few thousand weights, not many millions.
+? Where else will you meet this idea? | In fine-tuning a language model on your own texts | In sorting a list of numbers by size | In writing a system prompt for a chatbot | In the choice of a random seed | Category 12 is about exactly that.
+
+= Order matters: sequences | Prepare for language.
+Text, sound and prices are **sequences**. The order carries the meaning: “dog bites man” is not “man bites dog”. A **recurrent network** reads one step after another and carries a memory along: `memory = tanh(x @ W + memory @ U + b)`.
+py: Write `rnn(xs, W, U, b)` that starts with a memory of zeros (`len(b)` numbers), applies the formula for each row of `xs`, and returns the last memory.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def rnn(xs, W, U, b):
+      memory = np.zeros(len(b))
+      for x in xs:
+          memory = np.tanh(x @ W + memory @ U + b)
+      return memory
+  ---
+  np.allclose(rnn(np.array([[1.0], [0.0]]), np.array([[1.0]]), np.array([[1.0]]), np.zeros(1)), np.tanh(np.tanh(1.0))) :: Carries the memory to the next step
+  not np.allclose(rnn(np.array([[1.0], [0.0]]), np.array([[1.0]]), np.array([[0.5]]), np.zeros(1)), rnn(np.array([[0.0], [1.0]]), np.array([[1.0]]), np.array([[0.5]]), np.zeros(1))) :: Another order gives another result
+play: How long does the network remember the first input? Change `keep`.
+  import numpy as np
+  for keep in (0.5, 0.9, 1.0):
+      m = 1.0
+      trail = []
+      for step in range(30):
+          m = np.tanh(keep * m)
+          if step in (0, 4, 14, 29): trail.append(round(float(m), 3))
+      print("keep", keep, trail)
+sort: Does the order matter?
+  Yes: Words in a sentence ; Notes of a tune ; Clicks before a purchase
+  No: Things in a shopping basket ; The columns of a table with houses
+match: Which weakness of recurrent networks is it?
+  the beginning of a long text is lost = the memory fades
+  one word after another = it cannot use many processors at once
+  the gradient through 500 steps = vanishes or explodes
+  one fixed memory for everything = a narrow passage for all information
+order: The path to today’s language models.
+  Networks that read word by word
+  Memory cells that keep things longer (LSTM)
+  Attention: look back at any word directly
+  Transformers: only attention, no reading in order
+eval: A counting model needs the pairs of neighboring words.
+  list(zip("a b c".split(), "a b c".split()[1:])) | [('a', 'b', 'c')] | [('a', 'c')] | [('b', 'a'), ('c', 'b')]
+  len(list(zip(range(10), range(1, 10)))) | 10 | 11 | 90
+? What is the great advantage of attention? | Every word can look directly at every other word | It needs no training data at all | It reads the text strictly from left to right | It stores the whole text in a single number | You will build it in Category 11.
+? A bag of words counts words without order. Can it tell the mood of a review? | Often yes, but it fails with “not good, just bad” and the like | No, because mood needs the exact position of every word | Always, since the order never matters in reviews | Only if the review has fewer than ten words | A simple model is a good baseline here too.
+
+= The library: PyTorch | Read and write real deep learning code.
+You have built the parts. **PyTorch** offers them ready-made, with automatic gradients and support for graphics cards. It is too large for this page. On your computer: `python -m pip install torch`, or use a free notebook service with a graphics card.
+```
+import torch
+from torch import nn
+
+model = nn.Sequential(nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 5))
+optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
+loss_function = nn.CrossEntropyLoss()
+
+for X, y in batches:
+    loss = loss_function(model(X), y)
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+```
+match: Which part did you write by hand?
+  nn.Linear(64, 32) = X @ W + b
+  loss.backward() = the backward pass
+  optimizer.step() = the update of the weights
+  nn.CrossEntropyLoss() = softmax and the negative logarithm
+order: The four steps in every PyTorch loop, after the batch has been loaded.
+  loss = loss_function(model(X), y)
+  optimizer.zero_grad()
+  loss.backward()
+  optimizer.step()
+spot: Mark the mistakes.
+  model = nn.Sequential(nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 5))
+  * model = nn.Sequential(nn.Linear(64, 32), nn.Linear(16, 5)) :: 32 numbers come out and 16 are expected.
+  * loss_function(torch.softmax(model(X), 1), y) with CrossEntropyLoss :: This loss does the softmax itself. Give it the plain scores.
+  model.eval() before the test, so that dropout is off
+py: Write a tiny imitation. `sequential(*layers)` returns a function that sends the input through all layers in order. `linear(W, b)` returns a function that works out `X @ W + b`.
+  import numpy as np
+  # Your code
+  ---
+  import numpy as np
+
+  def linear(W, b):
+      return lambda X: X @ W + b
+
+  def sequential(*layers):
+      def run(X):
+          for layer in layers:
+              X = layer(X)
+          return X
+      return run
+  ---
+  sequential(linear(np.array([[2.0]]), 1), lambda x: np.maximum(0, x), linear(np.array([[10.0]]), 0))(np.array([[3.0], [-5.0]])).tolist() == [[70.0], [0.0]] :: Sends the data through all three layers
+  sequential()(5) == 5 :: Without layers the input comes back
+sort: Where do you run it?
+  Any computer: The digits from this category ; A table with 10,000 rows
+  A graphics card: Thousands of photos ; Fine-tuning a language model
+eval: Weights in `nn.Sequential(nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 5))`.
+  64 * 32 + 32 + 32 * 5 + 5 | 2208 | 2080 | 101
+  64 * 32 + 32 | 2048 | 96 | 165
+? What happens if you forget `zero_grad()`? | Old gradients are added to the new ones | The weights are set back to their start | The loss is worked out twice for each batch | The network trains on the wrong batch | PyTorch collects gradients until you clear them.
+? Why did you build it by hand first? | You can now read an error and know what it means | PyTorch gives wrong results without a hand-made version | Hand-made networks are faster on a graphics card | It is needed to install the library | Shapes, gradients, rates: you know what lies behind them.
+
+= Project: your own recognizer | Plan and build a complete network.
+A capstone for Stage 3: recognize patterns in sensor data from start to finish. The data is a list of 20 measurements for each case. Three kinds of machine behavior: calm, regular vibration, sudden shock.
+play: Look at one example of each kind.
+  import numpy as np
+  import machine
+  X, y = machine.make(400, 0)
+  for k, name in enumerate(["calm", "vibration", "shock"]):
+      print(f"{name:<10}", X[y == k][0].round(1))
+  ---
+  open("machine.py", "w").write('''
+  import numpy as np
+  def make(n, seed):
+      rng = np.random.default_rng(seed)
+      y = rng.integers(0, 3, n)
+      X = rng.normal(0, 0.3, (n, 20))
+      t = np.arange(20)
+      for i, k in enumerate(y):
+          if k == 1: X[i] += np.sin(t * 1.5 + rng.uniform(0, 6))
+          if k == 2: X[i, rng.integers(0, 20)] += rng.choice([-3, 3])
+      return X, y
+  '''.replace("\n  ", "\n"))
+py: Write `solve(X, y, X_new)` that trains on `X, y` and returns the guessed classes for `X_new`. You decide everything: features, network, steps. It must get at least 90% right on new data. Hint: sorted values, `np.sort(np.abs(X), axis=1)`, do not depend on **when** something happens.
+  import numpy as np
+  import machine
+  # Your code
+  ---
+  import numpy as np
+  import machine
+
+  def solve(X, y, X_new):
+      def features(A):
+          F = np.sort(np.abs(A), axis=1)
+          return (F - mean) / std if mean is not None else F
+
+      mean = std = None
+      raw = features(X)
+      mean, std = raw.mean(axis=0), raw.std(axis=0)
+      A = features(X)
+      rng = np.random.default_rng(0)
+      W1, b1 = rng.normal(0, 0.3, (20, 32)), np.zeros(32)
+      W2, b2 = rng.normal(0, 0.1, (32, 3)), np.zeros(3)
+      for step in range(800):
+          i = rng.integers(0, len(y), 64)
+          z = A[i] @ W1 + b1
+          h = np.maximum(0, z)
+          s = h @ W2 + b2
+          e = np.exp(s - s.max(axis=1, keepdims=True))
+          d = e / e.sum(axis=1, keepdims=True)
+          d[np.arange(64), y[i]] -= 1
+          d /= 64
+          dz = (d @ W2.T) * (z > 0)
+          for w, g in ((W2, h.T @ d), (b2, d.sum(axis=0)), (W1, A[i].T @ dz), (b1, dz.sum(axis=0))):
+              w -= 0.2 * g
+      B = features(X_new)
+      return (np.maximum(0, B @ W1 + b1) @ W2 + b2).argmax(axis=1)
+
+  X, y = machine.make(1500, 0)
+  Xn, yn = machine.make(500, 1)
+  print("right on new data:", (solve(X, y, Xn) == yn).mean())
+  ---
+  (lambda a, b: (solve(a[0], a[1], b[0]) == b[1]).mean() >= 0.9)(machine.make(1500, 0), machine.make(500, 7)) :: At least 90% right on data you have never seen
+  ---
+  open("machine.py", "w").write('''
+  import numpy as np
+  def make(n, seed):
+      rng = np.random.default_rng(seed)
+      y = rng.integers(0, 3, n)
+      X = rng.normal(0, 0.3, (n, 20))
+      t = np.arange(20)
+      for i, k in enumerate(y):
+          if k == 1: X[i] += np.sin(t * 1.5 + rng.uniform(0, 6))
+          if k == 2: X[i, rng.integers(0, 20)] += rng.choice([-3, 3])
+      return X, y
+  '''.replace("\n  ", "\n"))
+match: Which choice has which reason?
+  sorted sizes as features = it does not matter when the shock came
+  scaling with the training data = nothing leaks from the test
+  a simple rule as a baseline = to know what the network is worth
+  a second set of new data = proof that it was not luck
+sort: What do you tell the factory?
+  Say: It was tested on machines of the same type only ; Shocks of a new kind may be missed
+  Do not say: The network never makes mistakes ; You can stop the inspections
+order: Bring it into the factory.
+  Run it next to the usual inspections
+  Compare its alarms with what the technicians find
+  Set the threshold by the cost of a miss
+  Collect the cases it got wrong
+  Train again with them
+? A simple rule, “the largest value is above 2”, finds 95% of shocks. What do you do with that? | Compare the network with it, and use the rule if it is enough | Hide it, since it makes the network look less impressive | Use the network anyway, because it is more modern | Add a second network that imitates the rule | Simple and good enough beats complicated.
+? You have finished Stage 3. What can you do now? | Explain, build and test a model that learns | Train a model as large as the ones from big companies | Replace every person who works with data | Skip testing, because you know the theory | In Stage 4 you build a language model.
