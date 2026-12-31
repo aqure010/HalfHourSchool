@@ -79,8 +79,8 @@ build: Put the pieces in order.
 match: Match the thing and its measure word.
   鞋 = 双
   裤子 = 条
-  衬衫 = 件{jiàn}
-  帽子 = 顶{dǐng}
+  衬衫 = 件 (jiàn)
+  帽子 = 顶 (dǐng)
 gap: Choose the word.
   外面 冷， 你 [穿] 大衣 吧。 | 合适 | 买 的 = It is cold outside, put on a coat.
   一 [双] 鞋 | 条 | 本 = a pair of shoes
@@ -113,7 +113,7 @@ gap: Choose the word.
   一 [瓶] 牛奶 | 双 | 条 = a bottle of milk
 ? 请问 before a question is ... | “may I ask”, a polite opening | “please go” | “thank you” | “the answer is”, before one speaks | Literally: please, ask.
 order: Put the shopping in order.
-  拿{ná}一个袋子
+  拿 (ná)一个袋子
   找蔬菜
   去收银台
   付钱
@@ -176,7 +176,7 @@ order: Put the evening in order.
   看菜单
   点菜
   吃饭
-  买单{mǎidān}
+  买单 (mǎidān)
 ? In a Chinese restaurant dishes are usually ... | set in the middle and shared | ordered one for each guest | eaten without rice | brought before one sits down | One orders for the table.
 match: Match the need and the sentence.
   hungry = 我们点菜吧。
@@ -230,7 +230,7 @@ build: Put the pieces in order.
 match: Match the food and the taste.
   盐 = 咸
   糖 = 甜
-  柠檬{níngméng}, lemon = 酸
+  柠檬 (níngméng), lemon = 酸
   咖啡 = 苦
 gap: Choose the word.
   茶 很 [好喝]。 | 好吃 | 好看 = The tea is delicious.
@@ -333,7 +333,7 @@ talk: In the street
 order: Follow the directions.
   一直走
   第二个路口左拐
-  过马路{guò mǎlù}
+  过马路 (guò mǎlù)
   银行在右边
 gap: Choose the word.
   我 家 [离] 学校 很 近。 | 往 | 在 = My home is near the school.
@@ -341,7 +341,7 @@ gap: Choose the word.
 ? A 离 B 很远: what does 离 mark? | the distance from B | the way to B | the time in B | the owner of B | A is far away from B.
 sort: Near or far?
   Near: 走两分钟 ; 在旁边
-  Far: 坐火车去 ; 离这儿一百公里{gōnglǐ}
+  Far: 坐火车去 ; 离这儿一百公里 (gōnglǐ)
 
 = Which bus? | Travel in the city. | talk
 voc: In the city
@@ -373,21 +373,21 @@ order: Put the ride in order.
 ? 我下车 in a full bus is also a way to say ... | please let me through | the bus is broken | I am the driver | good morning | People make room at once.
 sort: Bus or subway?
   Bus: 几路 ; 路口
-  Subway: 一号线{yī hào xiàn} ; 地下{dìxià}
+  Subway: 一号线 (yī hào xiàn) ; 地下 (dìxià)
 
 = At the railway station | Buy a ticket. | talk
 Trains with **G** are the fastest, 高铁; Beijing to Shanghai takes between four and five hours.
 voc: By train
   高铁 | gāotiě | high-speed train
   火车站 | huǒchēzhàn | railway station
-  张 | Zhāng | for tickets
+  张 | zhāng | for tickets
   往返 | wǎngfǎn | there and back
   出发 | chūfā | to depart
   到 | dào | to arrive; to, until
   座位 | zuòwèi | seat
   窗户 | chuānghu | window
 build: Put the pieces in order.
-  我 要 一 张 去 上海 的 票。 | Wǒ yào yī Zhāng qù Shànghǎi de piào | I want a ticket to Shanghai.
+  我 要 一 张 去 上海 的 票。 | Wǒ yào yī zhāng qù Shànghǎi de piào | I want a ticket to Shanghai.
   火车 几 点 出发？ | Huǒchē jǐ diǎn chūfā? | What time does the train leave?
   从 北京 到 上海 要 五 个 小时。 | Cóng Běijīng dào Shànghǎi yào wǔ ge xiǎoshí | From Beijing to Shanghai takes five hours.
 talk: At the counter
@@ -442,7 +442,7 @@ match: Match the problem and the word.
   eight floors on foot = 电梯坏了
   locked out = 没有钥匙
 sort: Good or bad news?
-  Good: 有热水 ; 早饭{zǎofàn}不要钱
+  Good: 有热水 ; 早饭 (zǎofàn)不要钱
   Bad: 空调坏了 ; 没有房间
 
 = Look back: lost in the old town | Read a walk. | read
@@ -461,8 +461,8 @@ read: Third door on the left
 order: Put the walk in order.
   我迷路了。
   我问老人。
-  我左拐三次{cì}。
-  我又{yòu}看见{kànjiàn}他。
+  我左拐三次 (cì)。
+  我又 (yòu)看见 (kànjiàn)他。
   我们喝茶。
 gap: Choose the word.
   我 [迷路] 了。 | 出发 的 | 左 = I am lost.

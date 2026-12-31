@@ -72,7 +72,7 @@ gap: Choose the measure word.
 ? You have forgotten the right measure word. What do you say? | 个, and people will understand | nothing, just the number and the noun | 两 in place of it | 的 in place of it | 个 is the safe choice.
 sort: Flat, bound or alive?
   张: 纸 ; 地图 ; 桌子
-  本: 书 ; 本子{běnzi}
+  本: 书 ; 本子 (běnzi)
   只: 猫 ; 狗 ; 鸡
 
 = This and that | Point at things.
@@ -234,7 +234,7 @@ gap: Choose the word.
   我 哥哥 是 [司机]。 | 公司 | 工作 = My older brother is a driver.
 match: Match the person and the place.
   医生 = 医院
-  老师 = 学校{xuéxiào}
+  老师 = 学校 (xuéxiào)
   司机 = 车
   工程师 = 公司
 ? 在公司工作: the place stands ... | before the verb | after the verb | at the end of the sentence | wherever one likes | First where, then what: at the company, work.
@@ -382,7 +382,7 @@ match: Match the question and the answer.
   他是谁？ = 我哥哥。
   你在哪儿？ = 在家。
   咖啡怎么样？ = 不太好。
-  多少人？ = 一百{yìbǎi}个。
+  多少人？ = 一百 (yìbǎi)个。
 gap: Choose the question word.
   你 的 包 在 [哪儿]？ | 什么 | 谁 = Where is your bag?
   这 是 [谁] 的 衣服？ | 哪儿 | 几 = Whose clothes are these?
@@ -546,7 +546,7 @@ match: Match the question and the need.
   怎么用？ = an example
 ? Why do Chinese speakers also draw characters in the palm of the hand? | many words sound the same | it warms the hand | paper was always expensive | it is a greeting | “Which shì?” — a finger answers.
 sort: Ask about sound or sense?
-  Sound: 怎么读？ ; 第几声{dì jǐ shēng}？
+  Sound: 怎么读？ ; 第几声 (dì jǐ shēng)？
   Sense: 什么意思？ ; 怎么用？
 
 = Look back: the box in the cupboard | Read and use the whole category. | read
@@ -559,7 +559,7 @@ voc: The box
 read: Grandma’s box
   奶奶 有 一 个 旧 盒子， 很 小， 红 的。 | Nǎinai yǒu yī ge jiù hézi, hěn xiǎo, hóng de | Grandma has an old box, small and red.
   “奶奶， 里面 是 什么？” “你 打开。” | “Nǎinai, lǐmiàn shì shénme?” “Nǐ dǎkāi.” | “Grandma, what is inside?” “Open it.”
-  里面 有 三 张 照片， 两 封 信， 一 本 小 词典。 | Lǐmiàn yǒu sān Zhāng zhàopiān, liǎng fēng xìn, yī běn xiǎo cídiǎn | Inside are three photographs, two letters, a little dictionary.
+  里面 有 三 张 照片， 两 封 信， 一 本 小 词典。 | Lǐmiàn yǒu sān zhāng zhàopiān, liǎng fēng xìn, yī běn xiǎo cídiǎn | Inside are three photographs, two letters, a little dictionary.
   “这 是 谁 的 词典？” “我 的。 我 三十 岁 学 写 字。” | “Zhè shì shéi de cídiǎn?” “Wǒ de. Wǒ sānshí suì xué xiě zì.” | “Whose dictionary is this?” “Mine. I learned to write at thirty.”
   信 是 她 写 的， 都 是 她 写 的。 | Xìn shì tā xiě de, dōu shì tā xiě de | The letters were written by her, both of them.
 order: Put the story in order.

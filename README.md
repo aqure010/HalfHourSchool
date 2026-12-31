@@ -93,7 +93,7 @@ Learners write real pages and see them in a sandboxed frame (`public/frame.html`
 | Part | Status |
 |---|---|
 | Stage 1, First steps (categories 1-4): 80 lessons on tones, pinyin, first characters, daily life and getting around | Ready |
-| Stage 2, Telling about your life (categories 5-8) | Category 5 ready, the others being written |
+| Stage 2, Telling about your life (categories 5-8): 80 lessons on what has happened, how well and how much, character families, health, home and work | Ready |
 | Stages 3-4 (categories 9-16) | Planned |
 
 Language lessons use `voc`, `glyphs`, `build`, `spell`, `gap`, `talk`, `read` and `letters` blocks (see `scripts/courses.mjs`). `WORDS=1 npm run build:courses` lists words that are used before a lesson teaches them. Speech comes from a voice on the learner's device.

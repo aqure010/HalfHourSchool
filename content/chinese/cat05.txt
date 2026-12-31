@@ -102,7 +102,7 @@ gap: Choose the word.
   这 个 游戏 很 [好玩儿]。 | 好 吃 | 累 = This game is fun.
 ? Must every sentence about yesterday have 了? | no, “yesterday” is enough for habits and states | yes, always, or it would be about tomorrow | only in questions | only with 去 | 昨天我很忙: no 了.
 sort: With 了 or without, about last year?
-  With: 我买 ... 一辆{liàng}车
+  With: 我买 ... 一辆 (liàng)车
   Without: 我很忙 ; 我每天跑步
 
 = Look back: the wallet | Read a small story. | read
@@ -235,7 +235,7 @@ build: Put the pieces in order.
   突然 下雨 了。 | Tūrán xiàyǔ le | Suddenly it began to rain.
 order: Put a recipe for tea in order.
   先洗茶壶
-  然后放{fàng}茶叶
+  然后放 (fàng)茶叶
   再倒热水
   等两分钟
   最后喝茶
@@ -321,7 +321,7 @@ voc: States
   挂 | guà | to hang
 build: Put the pieces in order.
   门 开 着， 灯 关 着。 | Mén kāi zhe, dēng guān zhe | The door is open, the light is off.
-  墙 上 挂 着 一 张 地图。 | Qiáng shàng guà zhe yī Zhāng dìtú | A map hangs on the wall.
+  墙 上 挂 着 一 张 地图。 | Qiáng shàng guà zhe yī zhāng dìtú | A map hangs on the wall.
   她 戴 着 眼镜。 | Tā dài zhe yǎnjìng | She is wearing glasses.
 sort: Action or state?
   Action, 在: 他在穿大衣
@@ -399,7 +399,7 @@ voc: The photograph
   背面 | bèimiàn | back side
   第一天 | dìyī tiān | the first day
 read: 1978
-  奶奶 的 墙 上 挂 着 一 张 老 照片。 | Nǎinai de qiáng shàng guà zhe yī Zhāng lǎo zhàopiān | On Grandma’s wall hangs an old photograph.
+  奶奶 的 墙 上 挂 着 一 张 老 照片。 | Nǎinai de qiáng shàng guà zhe yī zhāng lǎo zhàopiān | On Grandma’s wall hangs an old photograph.
   照片 里 有 一 个 年轻 的 女人， 站 着， 手 里 抱 着 很 多 书。 | Zhàopiān lǐ yǒu yī ge niánqīng de nǚrén, zhàn zhe, shǒu lǐ bào zhe hěn duō shū | In it is a young woman, standing, with many books in her arms.
   她 笑 着， 可是 眼睛 红 红 的。 | Tā xiào zhe, kěshì yǎnjing hóng hóng de | She is smiling, but her eyes are red.
   我 问： “奶奶， 你 那 时候 在 哭 吗？” | Wǒ wèn: “nǎinai, nǐ nà shíhou zài kū ma?” | I asked, “Grandma, were you crying then?”

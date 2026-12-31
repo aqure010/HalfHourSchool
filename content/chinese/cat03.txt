@@ -374,7 +374,7 @@ gap: Choose the word.
 ? 喜欢 can take ... | a noun or a verb | only a noun | only a verb | only a person whom one knows well | 我喜欢茶, 我喜欢喝茶.
 sort: Sweet, hot or neither?
   Sweet: 苹果 ; 水果
-  Hot: 四川菜{Sìchuān cài}
+  Hot: 四川菜 (Sìchuān cài)
   Neither: 米饭 ; 水
 
 = Is it or is it not? | Ask with verb-not-verb.
@@ -420,7 +420,7 @@ order: Put the notes in order.
   谁喝了牛奶？
   不是我。
   请不要喝！
-  生日快乐{kuàilè}！
+  生日快乐 (kuàilè)！
 gap: Choose the word.
   请 [不要] 喝！ | 不想 | 没有 = Please don’t drink it!
   今天 是 你 [的] 生日。 | 个 | 了 = Today is your birthday.
@@ -511,8 +511,8 @@ build: Put the pieces in order.
 match: Match the weather and what to take.
   下雨 = 伞
   很热 = 水
-  下雪 = 帽子{màozi}
-  晴天 = 太阳镜{tàiyángjìng}
+  下雪 = 帽子 (màozi)
+  晴天 = 太阳镜 (tàiyángjìng)
 gap: Choose the word.
   今天 三十五 [度]， 太 热 了！ | 点 | 岁 = It is 35 degrees today, too hot!
   外面 [刮风]。 | 晴天 的 | 带 = It is windy outside.
