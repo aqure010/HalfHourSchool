@@ -1,0 +1,723 @@
+= How to make the て-form | Turn any verb into its joining form.
+From here on the small line gives the reading in hiragana. Verbs come in three groups.
+|Group|ます-form|て-form
+|2: vowel verbs|食べます|食べ**て**
+|3: the two odd ones|します, 来ます|し**て**, 来**て** (きて)
+|1: before ます い, ち, り|買います, 待ちます, 帰ります|買**って**, 待**って**, 帰**って**
+|1: み, び, に|飲みます, 遊びます, 死にます|飲**んで**, 遊**んで**, 死**んで**
+|1: き / ぎ|書きます / 泳ぎます|書**いて** / 泳**いで**
+|1: し|話します|話**して**
+> One exception: 行きます becomes 行**って**.
+voc: Verbs to practice
+  待ちます | まちます | wait
+  使います | つかいます | use
+  急ぎます | いそぎます | hurry
+  貸します | かします | lend
+  呼びます | よびます | call, invite
+  教えます | おしえます | teach, tell
+  覚えます | おぼえます | memorize
+sort: Which ending does the て-form have?
+  って: 買います ; 待ちます ; 帰ります
+  んで: 飲みます ; 読みます ; 呼びます
+  いて, いで: 書きます ; 急ぎます
+match: Match the ます-form and the て-form.
+  聞きます = 聞いて
+  行きます = 行って
+  話します = 話して
+  使います = 使って
+  読みます = 読んで
+gap: Choose the て-form.
+  ちょっと[待って]ください。 | 待ちて | 待んで = Please wait a moment.
+  名前を[書いて]ください。 | 書って | 書きて = Please write your name.
+? Why does 起きます give 起きて and not 起いて? | it is a vowel verb | it is past | it is an exception like 行く | it is a noun | 起き is the whole stem: just add て.
+
+= Please do: てください | Ask for things politely.
+**てください** is a polite instruction. **てくれますか** and **ていただけますか** ask for a favor and are softer.
+|How soft|Example
+|to a child or friend|待って。
+|instruction|待って**ください**。
+|favor|待って**くれますか**。
+|polite favor|待って**いただけますか**。
+voc: Requests
+  手伝います | てつだいます | help
+  直します | なおします | repair, correct
+  送ります | おくります | send
+  もう少し | もうすこし | a little more
+  ゆっくり | ゆっくり | slowly
+  電気 | でんき | electricity, light
+  消します | けします | switch off, erase
+  読み方 | よみかた | way of reading
+  使い方 | つかいかた | how to use
+gap: Choose the form.
+  もう少しゆっくり[話して]ください。 | 話んで | 話しますて = Please speak a little more slowly.
+  電気を[消して]くれますか。 | 消いて | 消す = Would you switch off the light?
+order: From blunt to polite.
+  見せて
+  見せてください
+  見せてくれますか
+  見せていただけますか
+talk: The photograph
+  Tourist: すみません、写真を撮っていただけますか。 | すみません、しゃしんを とって いただけますか | Excuse me, could you take a photograph?
+  Aiko: いいですよ。もう少し右に行ってください。 | いいですよ。もうすこし みぎに いって ください | Of course. Go a little more to the right, please.
+  Tourist: ここですか。 | ここですか | Here?
+  Aiko: もう少し。はい、富士山が見えません。 | もうすこし。はい、ふじさんが みえません | A little more. Good, now one cannot see Mount Fuji.
+build: Put the pieces in order.
+  この 漢字 の 読み方 を 教えて ください。 | Please tell me the reading of this kanji.
+  手紙 を 日本語 に 直して いただけますか。 | Could you correct my letter in Japanese?
+? 読み方 is “way of reading”. What is 使い方? | how to use it | the user | a used thing | please use it | Stem + 方 (かた): the way of doing.
+
+= Please do not | Ask someone not to do it.
+**ないでください** follows the ない-form. Group 2: 食べ**ない**. Group 1: the sound before ます turns to **a**: 書きます → 書**か**ない; 飲みます → 飲**ま**ない; 買います → 買**わ**ない. します → しない; 来ます → **こ**ない.
+voc: Do not
+  触ります | さわります | touch
+  心配します | しんぱいします | worry
+  忘れます | わすれます | forget
+  吸います | すいます | inhale, smoke
+  無理をします | むりをします | overdo it
+  危ない | あぶない | dangerous
+  たばこ | たばこ | cigarette, tobacco
+  鉛筆 | えんぴつ | pencil
+gap: Choose the form.
+  ここでたばこを[吸わないで]ください。 | 吸いないで | 吸あないで = Please do not smoke here.
+  傘を[忘れないで]ください。 | 忘らないで | 忘れますないで = Please do not forget your umbrella.
+  心配[しないで]ください。 | さないで | するないで = Please do not worry.
+match: Match the verb and its ない-form.
+  書きます = 書かない
+  待ちます = 待たない
+  来ます = 来ない
+  使います = 使わない
+  見ます = 見ない
+build: Put the pieces in order.
+  危ない です から 触らないで ください。 | It is dangerous, so please do not touch it.
+  あまり 無理 を しないで ください。 | Please do not overdo it.
+sort: Which signs would you find where?
+  Museum: 触らないでください ; 写真を撮らないでください
+  Train: ドアに手を出さないでください ; 走らないでください
+? 来ない is read konai. And 来て? | kite | kote | kute | kaite | ku-ru, ki-te, ko-nai: the odd verb walks through the vowels.
+talk: Before the exam
+  Mother: 鉛筆を忘れないでね。 | えんぴつを わすれないでね | Do not forget your pencil.
+  Ken: はい。 | はい | Yes.
+  Mother: 心配しないでね。 | しんぱいしないでね | Do not worry.
+  Ken: 心配しているのはお母さんです。 | しんぱいしているのは おかあさんです | The one who is worrying is you, mum.
+
+= Try it: てみます | Do it and see.
+**てみます**, do and see: 食べ**てみます**, I will try it. **てみたいです**, I would like to try.
+voc: Trying
+  味見 | あじみ | tasting
+  納豆 | なっとう | fermented soybeans
+  体験 | たいけん | experience, trying out
+  茶道 | さどう | tea ceremony
+  相撲 | すもう | sumo wrestling
+  一度 | いちど | once
+  地図アプリ | ちずアプリ | map app
+voc: Body, smell, do
+  体 | からだ | body, health
+  におい | におい | smell
+  やります | やります | do, everyday word
+gap: Choose the form.
+  納豆を一度[食べてみたい]です。 | 食べるみたい | 食べたいてみ = I would like to try natto once.
+  この靴を[はいてみて]ください。 | はきてみて | はいみて = Please try on these shoes.
+talk: Natto
+  Ken: 食べてみてください。体にいいですよ。 | たべてみて ください。からだに いいですよ | Try it. It is good for you.
+  Tom: においが ... | においが | The smell ...
+  Ken: においは食べません。 | においは たべません | One does not eat the smell.
+  Tom: ... おいしい！ | ... おいしい | ... It is good!
+  Ken: 本当？ぼくは嫌いです。 | ほんとう？ぼくは きらいです | Really? I hate it.
+match: Match the word and what one tries there.
+  着物 = 着てみます
+  温泉 = 入ってみます
+  相撲 = 見てみます
+  納豆 = 食べてみます
+build: Put the pieces in order.
+  京都 で 着物 を 着てみました。 | I tried on a kimono in Kyoto.
+  先生 に 聞いてみて ください。 | Please try asking the teacher.
+? 行ってみます differs from 行きます in what? | one goes to find out | one goes twice | one does not go | one has already gone there | see what it is like.
+sort: Tried or planned?
+  Tried: 食べてみました ; 着てみました
+  Planned: 行ってみたいです ; やってみます
+
+= Instructions from grandmother | Follow て-forms in a recipe. | read
+voc: Cooking
+  切ります | きります | cut
+  混ぜます | まぜます | mix
+  焼きます | やきます | fry, bake, grill
+  砂糖 | さとう | sugar
+  醤油 | しょうゆ | soy sauce
+  フライパン | フライパン | frying pan
+  巻きます | まきます | roll up
+  弱火 | よわび | low heat
+voc: Break, shape
+  割ります | わります | break, split
+  形 | かたち | shape
+  できます | できます | be done; can
+read: Rolled omelet, by telephone
+  卵を三つ割って、よく混ぜて。よく、ですよ。 | たまごを みっつ わって、よく まぜて。よく、ですよ | Break three eggs and mix well. Well, I said.
+  砂糖と醤油を少し入れて。少しは、少しです。 | さとうと しょうゆを すこし いれて。すこしは、すこしです | Put in a little sugar and soy sauce. A little is a little.
+  弱火で焼いて、巻いて、また入れて、また巻いて。急がないでね。 | よわびで やいて、まいて、また いれて、また まいて。いそがないでね | Fry on low heat, roll, pour in more, roll again. Do not hurry.
+  できた？形は？ ... 大丈夫。食べてみて。 | できた？かたちは？ ... だいじょうぶ。たべてみて | Done? And the shape? ... Never mind. Taste it.
+  ね、おばあちゃんの味でしょう。だから、また電話してね。 | ね、おばあちゃんの あじでしょう。だから、また でんわしてね | You see, it is grandma’s taste. So call again.
+order: Put the recipe in order.
+  卵を割ります
+  混ぜます
+  砂糖と醤油を入れます
+  弱火で焼きます
+  巻きます
+gap: Choose the form.
+  卵をよく[混ぜて]ください。 | 混ぜって | 混んで = Please mix the eggs well.
+  [急がないで]ね。 | 急ぎないで | 急いない = Do not hurry.
+build: Put the pieces in order.
+  砂糖 と 醤油 を 少し 入れて ください。 | Please put in a little sugar and soy sauce.
+  弱火 で ゆっくり 焼いて。 | Fry it slowly on low heat.
+? Why does she say “また電話してね”? | she likes the calls | the egg is burnt | the line is bad | she forgot the salt | The recipe is a pretext.
+match: Match the verb and the thing.
+  割ります = 卵
+  焼きます = パン
+  洗います = 皿
+  切ります = 野菜
+sort: Exact or by feeling?
+  Exact: 三つ
+  By feeling: 少し ; よく ; ゆっくり
+
+= What are you doing now? | Say what is going on.
+**ています** for what is happening: 今、食べ**ています**.
+voc: Going on
+  今 | いま | now
+  降っています | ふっています | is falling, of rain
+  歌っています | うたっています | is singing
+  笑っています | わらっています | is laughing
+  シャワーを浴びます | シャワーをあびます | take a shower
+  運転します | うんてんします | drive
+  返事 | へんじ | answer, reply
+  音 | おと | sound, noise
+  六月 | ろくがつ | June
+gap: Choose the form.
+  今、母と電話で[話しています]。 | 話すています | 話んでいます = I am talking on the phone with my mother now.
+  外は雨が[降っています]。 | 降りています | 降んでいます = It is raining outside.
+talk: Three calls
+  Ken: 今、何をしていますか。 | いま、なにを していますか | What are you doing now?
+  Aiko: 本を読んでいます。 | ほんを よんでいます | I am reading a book.
+  Ken: 今は？ | いまは | And now?
+  Aiko: まだ同じ本を読んでいます。 | まだ おなじ ほんを よんでいます | I am still reading the same book.
+  Ken: 今は？ | いまは | And now?
+  Aiko: あなたと話しています。 | あなたと はなしています | I am talking with you.
+match: Match the noise and the action.
+  水の音 = シャワーを浴びています
+  「ラララ」 = 歌っています
+  包丁の音, knife = 料理しています
+  「ハハハ」 = 笑っています
+build: Put the pieces in order.
+  弟 は 部屋 で 寝て います。 | My younger brother is sleeping in his room.
+  だれ が 歌って います か。 | Who is singing?
+? 運転しています。 Should you go on talking on the phone? | no, he is driving | yes, he is resting | yes, he is eating | no, he is asleep | 運転 is driving.
+sort: Now or in general?
+  Now: 今、走っています ; 雨が降っています
+  In general: 毎朝走ります ; 六月は雨が降ります
+
+= A state that stays: ています | Say married, open, wearing, living.
+With many verbs ています is not an action but its **result**: 結婚し**ています**, is married; 窓が開い**ています**, is open; 着**ています**, is wearing; 知っ**ています**, knows.
+voc: States
+  結婚しています | けっこんしています | is married
+  知っています | しっています | know
+  知りません | しりません | do not know
+  住んでいます | すんでいます | live, reside
+  死んでいます | しんでいます | is dead
+  太っています | ふとっています | is fat
+  やせています | やせています | is thin
+  似ています | にています | resembles
+  紹介します | しょうかいします | introduce
+gap: Choose the form.
+  兄は[結婚しています]。 | 結婚します | 結婚でした = My older brother is married.
+  山田さんを[知っています]か。 | 知ります | 知りています = Do you know Mr. Yamada?
+  いいえ、[知りません]。 | 知っていません | 知るない = No, I do not know him.
+sort: Going on or a result?
+  Going on: 食べています ; 走っています
+  Result: 結婚しています ; 開いています ; 知っています
+build: Put the pieces in order.
+  姉 は 母 に よく 似て います。 | My older sister looks very much like my mother.
+  あの 赤い 帽子 を かぶって いる 人 です。 | It is the person who is wearing the red hat.
+match: Match the verb and its state.
+  着ます = 着ています, is wearing
+  座ります = 座っています, is sitting
+  落ちます, fall = 落ちています, lies on the ground
+  壊れます, break = 壊れています, is broken
+? 東京に行っています。 Where is he? | in Tokyo | on the train to Tokyo | at home | back from Tokyo | The going is done; he is there.
+talk: Who is he?
+  Sara: あの青いシャツを着ている人を知っていますか。 | あの あおい シャツを きている ひとを しっていますか | Do you know the person wearing that blue shirt?
+  Aiko: はい、知っています。弟です。 | はい、しっています。おとうとです | Yes, I do. He is my brother.
+  Sara: 結婚していますか。 | けっこんしていますか | Is he married?
+  Aiko: ... 紹介しますか。 | ... しょうかいしますか | ... Shall I introduce you?
+
+= What people wear | Describe a person exactly. | words
+|Verb|Things|Wearing
+|着ます|シャツ, 着物, コート|着ています
+|はきます|靴, ズボン|はいています
+|かぶります|帽子|かぶっています
+|かけます|眼鏡|かけています
+|します|時計, ネクタイ, 指輪|しています
+voc: Looks
+  髪 | かみ | hair
+  背が高い | せがたかい | tall
+  背が低い | せがひくい | short, of a person
+  若い | わかい | young
+  ひげ | ひげ | beard, mustache
+  指輪 | ゆびわ | ring
+  コート | コート | coat
+  部長 | ぶちょう | department head
+match: Match the thing and its “is wearing”.
+  帽子 = かぶっています
+  眼鏡 = かけています
+  靴 = はいています
+  指輪 = しています
+  コート = 着ています
+gap: Choose the verb.
+  眼鏡を[かけて]います。 | 着て | はいて = She is wearing glasses.
+  父は背が[高い]です。 | 大きくて | 長い = My father is tall.
+talk: At the airport
+  Aiko: もしもし、部長はどんな人ですか。 | もしもし、ぶちょうは どんな ひとですか | Hello, what does the department head look like?
+  Ken: 背が高くて、髪が短くて、黒いコートを着ています。 | せが たかくて、かみが みじかくて、くろい コートを きています | He is tall, has short hair and is wearing a black coat.
+  Aiko: ここに四十人います。 | ここに よんじゅうにん います | There are forty of them here.
+  Ken: あ、猫のネクタイをしています。 | あ、ねこの ネクタイを しています | Oh, he is wearing a tie with cats.
+  Aiko: いました！ | いました | Found him!
+build: Put the pieces in order.
+  髪 が 長くて 背 が 高い 人 です。 | It is a tall person with long hair.
+  山田さん は いつも 黒い 帽子 を かぶって います。 | Mr. Yamada always wears a black hat.
+? Which detail helps in a crowd? | the odd one | the first one | the longest one | the color black | Forty black coats, one cat tie.
+sort: Body or clothing?
+  Body: 髪が長い ; 背が低い ; ひげ
+  Clothing: コート ; 指輪 ; 靴
+
+= Already and not yet | Report the state of things.
+|Question|Yes|No
+|もう食べましたか。|はい、もう食べました。|いいえ、**まだ食べていません**。
+**まだ ... ていません** is “have not yet”.
+voc: Done or not
+  もう | もう | already
+  まだ | まだ | not yet, still
+  準備 | じゅんび | preparation
+  終わります | おわります | end, finish
+  始まります | はじまります | begin
+  着きます | つきます | arrive
+  メール | メール | e-mail, message
+  選びます | えらびます | choose
+  鍋 | なべ | pot
+gap: Choose the form.
+  宿題はまだ[していません]。 | しません | しましたない = I have not done my homework yet.
+  映画は[もう]始まりました。 | まだ | いつも = The film has already begun.
+talk: One hour before the guests
+  Aiko: 掃除、もう終わった？ | そうじ、もう おわった | Have you finished cleaning?
+  Ken: まだ終わっていません。 | まだ おわっていません | Not yet.
+  Aiko: 料理は？ | りょうりは | And the food?
+  Ken: まだ始まっていません。 | まだ はじまっていません | It has not begun yet.
+  Aiko: 何をしていましたか！ | なにを していましたか | What were you doing!
+  Ken: 音楽を選んでいました。 | おんがくを えらんでいました | I was choosing the music.
+sort: もう or まだ?
+  もう: ... 食べました ; ... 終わりました
+  まだ: ... 来ていません ; ... 寝ています
+build: Put the pieces in order.
+  バス は もう 出ました。 | The bus has already left.
+  返事 は まだ 来て いません。 | The answer has not come yet.
+match: Match the task and the state.
+  テーブルに皿がありません = まだ準備していません
+  電気が消えています = もう寝ました
+  ドアに鍵 = もう帰りました
+  鍋が空, the pot is empty = もう食べました
+? まだです as an answer: what is left out? | the ていません verb | the topic | the past | a thank-you | Not yet (done).
+
+= The park at noon | Read a page of ています. | read
+voc: In the park
+  昼休み | ひるやすみ | lunch break
+  ベンチ | ベンチ | bench
+  新聞 | しんぶん | newspaper
+  赤ちゃん | あかちゃん | baby
+  鳩 | はと | pigeon
+  絵をかきます | えをかきます | draw, paint a picture
+  泣きます | なきます | cry
+  のっています | のっています | lies on top
+  女の子 | おんなのこ | girl
+read: 12:20
+  会社員がベンチで寝ています。新聞が顔の上にのっています。 | かいしゃいんが ベンチで ねています。しんぶんが かおの うえに のっています | An office worker is asleep on a bench. A newspaper lies on his face.
+  赤ちゃんが泣いています。お母さんは歌っています。上手じゃありませんが、赤ちゃんは笑います。 | あかちゃんが ないています。おかあさんは うたっています。じょうずじゃありませんが、あかちゃんは わらいます | A baby is crying. The mother is singing. She is not good at it, but the baby laughs.
+  おじいさんが鳩に「おはよう」と言っています。鳩は名前を持っています。 | おじいさんが はとに おはようと いっています。はとは なまえを もっています | An old man is saying “good morning” to the pigeons. The pigeons have names.
+  女の子がわたしたちの絵をかいています。 | おんなのこが わたしたちの えを かいています | A girl is drawing us.
+  見せてもらいました。ベンチの人だけ、目が開いています。 | みせてもらいました。ベンチの ひとだけ、めが あいています | She showed it to me. Only the man on the bench has his eyes open.
+match: Match the person and the action.
+  会社員 = 寝ています
+  赤ちゃん = 泣いています
+  おじいさん = 鳩と話しています
+  女の子 = 絵をかいています
+sort: Action or state?
+  Action: 歌っています ; かいています
+  State: 新聞が顔の上にのっています ; 名前を持っています
+gap: Choose the form.
+  お母さんは[歌って]います。 | 歌んで | 歌いて = The mother is singing.
+  目が[開いて]います。 | 開けて | 開って = His eyes are open.
+build: Put the pieces in order.
+  女の子 が 絵 を かいて います。 | A girl is drawing a picture.
+  おじいさん は 鳩 と 話して います。 | The old man is talking with the pigeons.
+? What did the girl see that we did not? | he was not really asleep | the baby had teeth | the pigeons were gone | it had already become evening | Only his eyes are open, in her picture.
+
+= May I? てもいいですか | Ask for permission.
+|Question|Yes|No
+|入っ**てもいいですか**。|はい、どうぞ。|すみません、ちょっと ...
+voc: Permission
+  入ってもいい | はいってもいい | may enter
+  借ります | かります | borrow
+  充電します | じゅうでんします | charge a battery
+  置きます | おきます | put, place
+  隣 | となり | next to, neighbor
+  早退します | そうたいします | leave early
+  もちろん | もちろん | of course
+  喫茶店 | きっさてん | coffee house
+  教室 | きょうしつ | classroom
+gap: Choose the form.
+  ここに[座っても]いいですか。 | 座りても | 座んでも = May I sit here?
+  ペンを[借りても]いいですか。 | 借っても | 借るも = May I borrow a pen?
+match: Match the place and the question.
+  喫茶店, coffee house = ここに座ってもいいですか
+  教室 = 窓を開けてもいいですか
+  店 = 着てみてもいいですか
+  会社 = 早退してもいいですか
+talk: One chair
+  Tom: すみません、この椅子を借りてもいいですか。 | すみません、この いすを かりても いいですか | Excuse me, may I borrow this chair?
+  Woman: はい、どうぞ。 | はい、どうぞ | Yes, please.
+  Tom: このテーブルも借りてもいいですか。 | この テーブルも かりても いいですか | May I borrow this table too?
+  Woman: ... わたしも行きましょうか。 | ... わたしも いきましょうか | ... Shall I come along too?
+build: Put the pieces in order.
+  窓 を 開けて も いい です か。 | May I open the window?
+  もう 帰って も いい です よ。 | You may go home now.
+? What is the usual soft “no” to てもいいですか? | すみません、ちょっと ... | いいえ、だめです！ | いいえ、よくないです | はい、だめです | A pause says it.
+sort: Yes or no?
+  Yes: どうぞ ; もちろん ; いいですよ
+  No: すみません、ちょっと ... ; それはちょっと ...
+
+= Must not: てはいけません | State what is forbidden.
+**てはいけません** is a rule. In talk it shrinks: ては → **ちゃ**: 食べ**ちゃだめ**, you mustn’t eat it. Signs use kanji: **禁止**.
+voc: Forbidden
+  いけません | いけません | must not, will not do
+  だめ | だめ | no good, not allowed
+  禁止 | きんし | prohibition
+  駐車 | ちゅうしゃ | parking
+  立入禁止 | たちいりきんし | no entry
+  規則 | きそく | rule
+  未成年 | みせいねん | minor, under age
+voc: Monkey, give, voice
+  猿 | さる | monkey
+  あげます | あげます | give
+  赤信号 | あかしんごう | red light
+gap: Choose the form.
+  ここに車を[止めては]いけません。 | 止まるは | 止めりては = One must not park here.
+  美術館で[走っては]いけません。 | 走りては | 走んでは = One must not run in the museum.
+match: Match the sign and the rule.
+  禁煙 = たばこを吸ってはいけません
+  駐車禁止 = 車を止めてはいけません
+  立入禁止 = 入ってはいけません
+  撮影禁止 = 写真を撮ってはいけません
+sort: May or must not?
+  May: 公園で遊びます ; 図書館で本を読みます
+  Must not: 図書館で大きい声で話します ; 赤信号で渡ります
+build: Put the pieces in order.
+  ここ で 写真 を 撮って は いけません。 | One must not take photographs here.
+  それ を 食べちゃ だめ。 | You mustn’t eat that. (to a child)
+talk: At the zoo
+  Child: 猿にバナナをあげてもいい？ | さるに バナナを あげても いい | May I give the monkey a banana?
+  Keeper: あげてはいけません。 | あげては いけません | You must not.
+  Child: ぼくのバナナはもう猿が食べています。 | ぼくの バナナは もう さるが たべています | The monkey is already eating my banana.
+  Keeper: ... 猿に言ってください。 | ... さるに いって ください | ... Tell the monkey.
+? Who says 食べちゃだめ to whom? | a parent to a child | a clerk to a guest | a student to a teacher | a sign to all | It is close and strong.
+
+= You need not | Say what is not necessary.
+|Sense|Form|Example
+|must|**なければなりません**, なきゃ in talk|行か**なければなりません**
+|need not|**なくてもいいです**|行か**なくてもいいです**
+You meet “must” again in Stage 3; today take the easy half.
+voc: Need and no need
+  必要 | ひつよう | necessary, need
+  全部 | ぜんぶ | all, everything
+  急がなくてもいい | いそがなくてもいい | no need to hurry
+  払います | はらいます | pay
+  予約 | よやく | reservation
+  無料 | むりょう | free of charge
+  残します | のこします | leave over
+  説明します | せつめいします | explain
+gap: Choose the form.
+  お金を[払わなくても]いいです。 | 払いなくても | 払うなくても = You need not pay.
+  全部[食べなくても]いいですよ。 | 食べらなくても | 食べてなくて = You need not eat it all.
+sort: Must not or need not?
+  Must not: 入ってはいけません ; 触ってはいけません
+  Need not: 来なくてもいいです ; 書かなくてもいいです
+match: Match the situation and the kind word.
+  子供は無料です = 払わなくてもいいです
+  明日は休みです = 早く起きなくてもいいです
+  もうおなかがいっぱいです = 全部食べなくてもいいです
+  もう分かりました = 説明しなくてもいいです
+build: Put the pieces in order.
+  明日 は 来なくて も いい です。 | You need not come tomorrow.
+  靴 を 脱がなくて も いい です か。 | Is it all right not to take off my shoes?
+? 言わなくてもいいです can comfort. What does it say? | you need not tell me | do not speak | you must say it | nobody ever said it to me | I understand without words.
+talk: The old friend
+  Ken: あの時は ... | あの ときは | That time ...
+  Yuji: 言わなくてもいいよ。 | いわなくても いいよ | You need not say it.
+  Ken: 二十年前の五百円です。 | にじゅうねんまえの ごひゃくえんです | It is the 500 yen from twenty years ago.
+  Yuji: ... それは言ってください。 | ... それは いって ください | ... That you may say.
+
+= Rules of a shared house | Read a list of rules. | read
+voc: The house
+  シェアハウス | シェアハウス | shared house
+  台所 | だいどころ | kitchen
+  冷蔵庫 | れいぞうこ | refrigerator
+  名前 | なまえ | name
+  静かに | しずかに | quietly
+  飼います | かいます | keep, of pets
+  守ります | まもります | keep, protect
+  金魚 | きんぎょ | goldfish
+read: On the refrigerator
+  一、夜十一時からは静かにしてください。電話は外でしてもいいです。 | いち、よる じゅういちじからは しずかに してください。でんわは そとで しても いいです | One: be quiet from eleven at night. You may phone outside.
+  二、冷蔵庫の物に名前を書いてください。名前がない物は、食べてもいいです。 | に、れいぞうこの ものに なまえを かいてください。なまえが ない ものは、たべても いいです | Two: write your name on things in the refrigerator. Things without a name may be eaten.
+  三、ほかの人の名前を書いてはいけません。 | さん、ほかの ひとの なまえを かいては いけません | Three: one must not write someone else’s name.
+  四、犬を飼ってはいけません。金魚はいいです。金魚と話してもいいです。 | よん、いぬを かっては いけません。きんぎょは いいです。きんぎょと はなしても いいです | Four: one must not keep dogs. Goldfish are fine. You may talk with the goldfish.
+  五、規則が多いですね。全部覚えなくてもいいです。三番だけ守ってください。 | ご、きそくが おおいですね。ぜんぶ おぼえなくても いいです。さんばんだけ まもってください | Five: many rules, aren’t there? You need not memorize them all. Only keep number three.
+sort: What is allowed?
+  Allowed: 金魚 ; 外で電話 ; 名前がない物を食べます
+  Forbidden: 犬 ; ほかの人の名前を書きます
+gap: Choose the form.
+  犬を[飼っては]いけません。 | 飼いては | 飼わなくて = One must not keep a dog.
+  全部[覚えなくても]いいです。 | 覚えては | 覚えるも = You need not memorize them all.
+build: Put the pieces in order.
+  冷蔵庫 の 物 に 名前 を 書いて ください。 | Please write your name on things in the refrigerator.
+  金魚 と 話して も いい です。 | You may talk with the goldfish.
+? Why is rule three the important one? | somebody did exactly that | it is the shortest | the goldfish wrote it | it is about dogs and their owners | Rules are short histories.
+match: Match the rule and the thing.
+  一 = 静かにします
+  二 = 冷蔵庫
+  四 = 犬と金魚
+  五 = 規則が多いです
+
+= On the plane | Hear requests, permissions and rules together. | talk
+voc: On board
+  機内 | きない | inside the plane
+  毛布 | もうふ | blanket
+  窓側 | まどがわ | window side
+  通路側 | つうろがわ | aisle side
+  シートベルト | シートベルト | seat belt
+  締めます | しめます | fasten
+  離陸 | りりく | take-off
+  通します | とおします | let through
+  立ちます | たちます | stand up
+talk: Row 23
+  Attendant: シートベルトを締めてください。 | シートベルトを しめて ください | Please fasten your seat belt.
+  Tom: 窓を開けてもいいですか。 | まどを あけても いいですか | May I open the window?
+  Attendant: 窓の「カバー」は開けてもいいですよ。窓は開けないでください。 | まどの カバーは あけても いいですよ。まどは あけないで ください | You may open the window “cover”. Please do not open the window.
+  Tom: 毛布を二枚もらってもいいですか。 | もうふを にまい もらっても いいですか | May I have two blankets?
+  Attendant: はい。お寒いですか。 | はい。おさむいですか | Yes. Are you cold?
+  Tom: いいえ、隣の人が、もう一枚もっています。わたしのを。 | いいえ、となりの ひとが、もう いちまい もっています。わたしのを | No, the person next to me already has one. Mine.
+match: Match the need and the sentence.
+  you are cold = 毛布をいただけますか
+  you want to get out = すみません、通してください
+  your bag is heavy = 手伝っていただけますか
+  you want to look out = 窓側に座ってもいいですか
+gap: Choose the form.
+  シートベルトを[締めて]ください。 | 締めって | 締んで = Please fasten your seat belt.
+  今、トイレに[行っては]いけません。 | 行きては | 行いては = You must not go to the toilet now.
+sort: Request, permission or rule?
+  Request: 毛布をいただけますか
+  Permission: カバーは開けてもいいです
+  Rule: 今、立ってはいけません
+build: Put the pieces in order.
+  窓側 の 席 を お願いします。 | A window seat, please.
+  すみません 、 毛布 を いただけますか。 | Excuse me, could I have a blanket?
+? 通してください, said in a full train, asks people to ... | let one through | sit down | be quiet | get on | 通ります, pass; 通します, let pass.
+
+= One after another: て、て、て | Chain actions.
+朝起き**て**、顔を洗っ**て**、出かけます。 Only the last verb shows the time. **てから** stresses “after”: 食べ**てから**、歯を磨きます.
+voc: The morning chain
+  顔を洗います | かおをあらいます | wash one’s face
+  歯を磨きます | はをみがきます | brush one’s teeth
+  着替えます | きがえます | change clothes
+  出かけます | でかけます | go out
+  てから | てから | after doing
+  ご飯を炊きます | ごはんをたきます | cook rice
+  弁当を作ります | べんとうをつくります | make a lunch box
+  鍵をかけます | かぎをかけます | lock
+order: Put the morning in order.
+  起きます
+  顔を洗います
+  朝ご飯を食べます
+  歯を磨きます
+  出かけます
+gap: Choose the form.
+  朝[起きて]、コーヒーを飲みます。 | 起きますて | 起きって = I get up in the morning and drink coffee.
+  宿題を[してから]、遊びます。 | しますから | するてから = After doing my homework I play.
+talk: The slow detective
+  Police: 昨日の夜、何をしましたか。 | きのうの よる、なにを しましたか | What did you do last night?
+  Ken: 帰って、食べて、寝ました。 | かえって、たべて、ねました | I came home, ate and slept.
+  Police: 食べてから、何をしましたか。 | たべてから、なにを しましたか | After eating, what did you do?
+  Ken: 寝ました。 | ねました | I slept.
+  Police: 寝てから？ | ねてから | And after sleeping?
+  Ken: ... 寝ていました。 | ... ねていました | ... I was asleep.
+build: Put the pieces in order.
+  手 を 洗って から 食べて ください。 | Please wash your hands before you eat.
+  電車 に 乗って 、 海 に 行きました。 | I took the train and went to the sea.
+? 食べてから: may から also mean “because” here? | no, after て it is “after” | yes, always | only in talk | only with 食べる and a few others | 食べる**から**, because; 食べ**てから**, after.
+match: Match the first and the next step.
+  切符を買って = 電車に乗ります
+  お湯を沸かして, boil water = お茶をいれます
+  靴を脱いで = 上がります
+  鍵をかけて = 出かけます
+sort: Before breakfast or after?
+  Before, most people: 起きます ; ご飯を炊きます
+  After, most people: 歯を磨きます ; 出かけます
+
+= Without, and how | Say in what way.
+|Form|Sense|Example
+|**て**|how, by|歩い**て**行きます, go on foot
+|**ないで**|without|朝ご飯を食べ**ないで**出かけました
+|**ながら**|while (same person)|音楽を聞き**ながら**勉強します
+ながら follows the ます-stem.
+voc: Manner
+  聞きながら | ききながら | while listening
+  何も言わないで | なにもいわないで | without saying anything
+  走って | はしって | running
+  立って | たって | standing
+  辞書 | じしょ | dictionary
+  寝坊します | ねぼうします | oversleep
+  本当に | ほんとうに | really
+  食べ終わります | たべおわります | finish eating
+gap: Choose the form.
+  テレビを[見ながら]食べてはいけません。 | 見てながら | 見るながら = One must not eat while watching television.
+  辞書を[使わないで]読みました。 | 使いないで | 使ってない = I read it without using a dictionary.
+match: Match the picture and the sentence.
+  a man on a bicycle, singing = 歌いながら自転車に乗っています
+  a guest who says nothing = 何も言わないで帰りました
+  a late student = 走って来ました
+  no umbrella = 傘を持たないで出かけました
+build: Put the pieces in order.
+  音楽 を 聞き ながら 料理 します。 | I cook while listening to music.
+  兄 は 何も 言わないで 出かけました。 | My brother went out without saying anything.
+sort: Good or bad together?
+  Good: 歌いながら掃除します ; 話しながら歩きます
+  Bad: 電話しながら運転します ; 寝ながら働きます
+? 歩きながら話しました. How many people walk? | at least the speaker | nobody | exactly one | everybody in the street | Both actions belong to the same person.
+talk: Multitasking
+  Teacher: トムさん、食べながら話さないでください。 | トムさん、たべながら はなさないで ください | Tom, please do not speak while eating.
+  Tom: ... | ... | ...
+  Teacher: 聞いていますか。 | きいていますか | Are you listening?
+  Tom: 食べ終わるまで、話してはいけません。 | たべおわるまで、はなしては いけません | Until I finish eating I must not speak.
+
+= Go and do, come and do | Combine with 行く and 来る.
+|Form|Sense|Example
+|stem + **に行きます**|go in order to|買い物**に行きます**
+|**てきます**|go, do and come back|パンを買っ**てきます**
+|**ていきます**|do and take along, on the way|傘を持っ**ていきます**
+voc: Going to do
+  買い物 | かいもの | shopping
+  迎えに行きます | むかえにいきます | go to meet, pick up
+  行ってきます | いってきます | I am off, said on leaving home
+  行ってらっしゃい | いってらっしゃい | see you, said to the one who leaves
+  ただいま | ただいま | I am back
+  おかえりなさい | おかえりなさい | welcome home
+  持っていきます | もっていきます | take along
+  レインコート | レインコート | raincoat
+match: Match the moment at the door.
+  you leave = 行ってきます
+  the one at home answers = 行ってらっしゃい
+  you return = ただいま
+  the one at home greets = おかえりなさい
+gap: Choose the form.
+  駅に友達を[迎えに]行きます。 | 迎えて | 迎えるに = I am going to the station to pick up a friend.
+  水を[買ってきます]。 | 買いきます | 買うてきます = I will go and buy some water.
+talk: Bread
+  Ken: ちょっとパンを買ってきます。 | ちょっと パンを かってきます | I am just going to buy bread.
+  Aiko: 雨ですよ。傘を持っていって。 | あめですよ。かさを もっていって | It is raining. Take an umbrella.
+  Ken: 行ってきます！ ... ただいま。 | いってきます ... ただいま | I am off! ... I am back.
+  Aiko: おかえりなさい。パンは？ | おかえりなさい。パンは | Welcome home. The bread?
+  Ken: 傘を買ってきました。 | かさを かってきました | I bought an umbrella.
+build: Put the pieces in order.
+  京都 へ 桜 を 見 に 行きました。 | I went to Kyoto to see the cherry blossom.
+  お菓子 を 持って きて ください。 | Please bring some sweets.
+? A house is empty and Ken still says ただいま. Why? | it is a habit of the heart | to scare thieves only | he is mistaken | it is the law | Even to an empty room.
+sort: Take or bring?
+  Take along: 持っていきます ; 連れていきます, a person
+  Bring: 持ってきます ; 連れてきます
+
+= The way of tea | Read a quiet sequence. | read
+voc: Tea
+  茶室 | ちゃしつ | tea room
+  茶碗 | ちゃわん | tea bowl
+  回します | まわします | turn round
+  両手 | りょうて | both hands
+  静けさ | しずけさ | stillness
+  お湯 | おゆ | hot water
+  季節 | きせつ | season
+  挨拶 | あいさつ | greeting
+voc: Oneself and the other
+  自分 | じぶん | oneself
+  相手 | あいて | the other person, partner
+  下げます | さげます | lower
+read: Thirty minutes for one bowl
+  小さい入口から、頭を下げて入ります。大臣も、学生も、同じです。 | ちいさい いりぐちから、あたまを さげて はいります。だいじんも、がくせいも、おなじです | Through the small entrance one enters with bowed head. Minister or student, it is the same.
+  お菓子を食べてから、お茶をいただきます。 | おかしを たべてから、おちゃを いただきます | After eating the sweet one receives the tea.
+  茶碗を右手で取って、左手にのせて、二回回します。 | ちゃわんを みぎてで とって、ひだりてに のせて、にかい まわします | One takes the bowl with the right hand, places it on the left and turns it twice.
+  きれいな絵を、自分ではなくて、相手に見せるためです。 | きれいな えを、じぶんでは なくて、あいてに みせるためです | It is to show the beautiful side not to oneself but to the other.
+  飲んで、何も言わないで、お湯の音を聞きます。 | のんで、なにも いわないで、おゆの おとを ききます | One drinks and, without a word, listens to the sound of the hot water.
+order: Put the tea in order.
+  頭を下げて入ります
+  お菓子を食べます
+  茶碗を取ります
+  二回回します
+  飲みます
+gap: Choose the form.
+  お菓子を[食べてから]、お茶を飲みます。 | 食べるてから | 食べますから = After eating the sweet one drinks the tea.
+  何も[言わないで]、聞きます。 | 言いないで | 言ってない = One listens without saying anything.
+build: Put the pieces in order.
+  茶碗 を 両手 で 持って ください。 | Please hold the bowl with both hands.
+  頭 を 下げて 入ります。 | One enters with bowed head.
+? Why is the entrance so low? | it makes everybody equal | wood was dear | against the wind | for children and their dolls | 大臣も、学生も、同じです。
+match: Match the act and its reason.
+  茶碗を回します = 相手に絵を見せます
+  頭を下げます = みんな同じになります
+  何も言いません = お湯の音を聞きます
+  お菓子を先に食べます = お茶が苦いです, bitter
+sort: Sound or stillness?
+  Sound: お湯の音 ; 挨拶
+  Stillness: 何も言いません ; 静けさ
+
+= Look back: a day in the life of a cat | Read and use the whole category. | read
+voc: The cat’s day
+  日なた | ひなた | sunny place
+  起こします | おこします | wake somebody
+  飼い主 | かいぬし | owner of a pet
+  仕事 | しごと | work
+  伸びます | のびます | stretch
+  箱 | はこ | box
+  許します | ゆるします | forgive, permit
+  光ります | ひかります | shine
+  かわいそう | かわいそう | poor, pitiable
+read: By Mimi
+  朝五時に飼い主を起こします。顔の上に座って、待ちます。 | あさ ごじに かいぬしを おこします。かおの うえに すわって、まちます | At five in the morning I wake the owner. I sit on the face and wait.
+  食べて、伸びて、寝ます。起きてから、また食べて、寝ます。 | たべて、のびて、ねます。おきてから、また たべて、ねます | I eat, stretch and sleep. After getting up I eat again and sleep.
+  飼い主は「仕事」をしています。光る箱を見ています。かわいそうです。箱の上に座ってあげます。 | かいぬしは しごとを しています。ひかる はこを みています。かわいそうです。はこの うえに すわってあげます | The owner is doing “work”. She is looking at a shining box. Poor thing. I sit down on the box for her.
+  「ミミ、座ってはいけません」と言います。わたしは日本語が分かりません。 | ミミ、すわっては いけませんと いいます。わたしは にほんごが わかりません | “Mimi, you must not sit there,” she says. I do not understand Japanese.
+  夜、飼い主はわたしを見ながら笑っています。今日も許してあげました。 | よる、かいぬしは わたしを みながら わらっています。きょうも ゆるしてあげました | In the evening the owner is smiling as she looks at me. Today too I have forgiven her.
+order: Put Mimi’s day in order.
+  飼い主を起こします
+  食べて寝ます
+  箱の上に座ります
+  飼い主を許します
+gap: Use what this category taught.
+  飼い主は箱を[見ています]。 | 見んでいます | 見りています = The owner is looking at the box.
+  ここに[座っては]いけません。 | 座りては | 座らなくて = You must not sit here.
+  [食べてから]、また寝ます。 | 食べるから | 食べながらて = After eating I sleep again.
+  わたしを[見ながら]笑っています。 | 見てながら | 見るながら = She is smiling as she looks at me.
+spot: Find the wrong lines.
+  ちょっと待ってください。
+  * 名前を書きてください。 :: 書きます gives 書いて
+  まだ食べていません。
+  * 昨日行いて、買いました。 :: 行きます gives 行って
+  * 音楽を聞くながら寝ます。 :: ながら follows the stem: 聞きながら
+build: Put the pieces in order.
+  猫 は 日なた で 寝て います。 | The cat is sleeping in the sun.
+  朝 五時 に 起こさないで ください。 | Please do not wake me at five in the morning.
+? わたしは日本語が分かりません, says Mimi. What is the joke? | she says it in Japanese | cats cannot sit | the box is empty | it is five o’clock | She understands perfectly.
+sort: Who thinks so?
+  Mimi: 許してあげました ; かわいそうです
+  The owner: 座ってはいけません

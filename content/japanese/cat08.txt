@@ -1,0 +1,734 @@
+= What a kanji is made of | See parts, not strokes.
+A kanji is built from parts. Two hundred parts return again and again; one is called the **radical** (部首) and hints at the meaning.
+|Part|Sense|In
+|氵|water|海, 泳, 洗
+|亻|person|休, 体, 住
+|木|tree|林, 森, 机
+|言|speech|話, 読, 語
+glyphs: Parts to know first
+  氵 | さんずい | three drops of water, on the left
+  亻 | にんべん | a person standing at the side
+  扌 | てへん | a hand reaching in
+  忄 | りっしんべん | a heart standing upright
+  艹 | くさかんむり | two blades of grass on top
+  辶 | しんにょう | a road running underneath
+sort: Which part do they share?
+  Water: 海 ; 泳 ; 洗 ; 酒
+  Person: 休 ; 体 ; 住 ; 作
+  Speech: 話 ; 読 ; 語
+match: Match the kanji and its small story.
+  休 = a person leaning on a tree: rest
+  林 = two trees: a wood
+  森 = three trees: a forest
+  明 = sun and moon: bright
+  好 = woman and child: to like
+? You meet 滝 for the first time. Which guess is sound? | something with water | a kind of speech | a part of the body | a tree | 氵: it is a waterfall.
+voc: Words about kanji
+  漢字 | かんじ | Chinese character
+  部首 | ぶしゅ | radical, key part
+  画数 | かくすう | number of strokes
+  意味 | いみ | meaning
+build: Put the pieces in order.
+  この 漢字 の 意味 は 何 です か。 | What is the meaning of this kanji?
+  森 と いう 漢字 に は 木 が 三つ ある。 | In the kanji “forest” there are three trees.
+
+= Hand, heart, grass, road | Four more families.
+|Part|Sense|Family
+|扌|hand|持つ hold, 押す push, 投げる throw
+|忄, 心|heart|忙しい busy, 思う think, 悲しい sad
+|艹|grass|花 flower, 草 grass, 茶 tea, 薬 medicine
+|辶|going|道 road, 近い near, 遠い far, 送る send
+voc: From the families
+  押す | おす | push
+  引く | ひく | pull
+  投げる | なげる | throw
+  悲しい | かなしい | sad
+  草 | くさ | grass
+  近い | ちかい | near
+  遠い | とおい | far
+sort: Hand, heart or road?
+  Hand: 押す ; 投げる ; 持つ
+  Heart: 忙しい ; 悲しい ; 思う
+  Road: 近い ; 遠い ; 送る
+match: Match the word and its picture.
+  忙しい = the heart 忄 is lost 亡
+  花 = grass that changes 化
+  薬 = grass that brings ease 楽
+  思う = a field 田 over a heart 心
+gap: Choose the kanji.
+  駅は家から[近い]。 | 送い | 道い = The station is near my house.
+  ドアを[押して]ください。 | 思して | 送して = Please push the door.
+build: Put the pieces in order.
+  悲しい 時 は 海 を 見 に 行く。 | When I am sad I go to see the sea.
+  遠い 国 から 手紙 が 来た。 | A letter came from a far country.
+? On a door you see 引. You should ... | pull | push | wait | knock | 引く: a bow 弓 and its string.
+talk: The door
+  Tom: このドア、開きません。 | この ドア、あきません | This door will not open.
+  Clerk: 「引」と書いてあります。 | ひくと かいてあります | It says “pull”.
+  Tom: 押しています。 | おしています | I am pushing.
+  Clerk: はい。見ています。 | はい。みています | Yes. I am watching.
+
+= The part that gives the sound | Guess a reading.
+Most kanji have one part for meaning and one for **sound**.
+|Sound part|Reading|Kanji
+|青|せい|晴 clear, 清 pure, 静 quiet, 請 ask
+|寺|じ|時 time, 持 hold, 侍 samurai (some changed)
+|反|はん|飯 meal, 版 print, 坂 slope, 販 sell
+|交|こう|校 school, 郊 suburb, 効 effect
+voc: With the sound parts
+  晴天 | せいてん | fine weather
+  清潔 | せいけつ | clean, hygienic
+  安静 | あんせい | rest in bed
+  時間 | じかん | time
+  持参 | じさん | bringing along
+  効果 | こうか | effect
+sort: Which sound part?
+  青 せい: 晴 ; 清 ; 静
+  交 こう: 校 ; 効 ; 郊
+  反 はん: 飯 ; 版 ; 販
+match: Match the kanji and what the meaning part says.
+  晴 = sun: clear sky
+  清 = water: pure
+  時 = sun: time
+  飯 = food: meal
+? You know 青 is せい. How would you try to read 精? | せい | こう | はん | じ | Often right, never certain.
+gap: Choose the kanji.
+  今日は[時間]がない。 | 持間 | 侍間 = I have no time today.
+  [学校]に行く。 | 学郊 | 学効 = I go to school.
+build: Put the pieces in order.
+  三日間 は 安静 に して ください。 | Please rest in bed for three days.
+  この 薬 は 効果 が ない。 | This medicine has no effect.
+
+= Learning to write by order | Know the few rules of strokes. | words
+1. Top before bottom, left before right.
+2. Horizontal before crossing vertical: 十.
+3. Middle before the wings: 小, 水.
+4. The frame first, closed last: 国, 四.
+5. A stroke through everything comes last: 中, 車.
+order: Write 国 (country).
+  the left side of the frame
+  the top and right side in one stroke
+  the jade 玉 inside
+  the bottom line that closes it
+order: Write 十 and add to 木 (tree).
+  the horizontal line
+  the vertical line
+  the sweep to the left
+  the sweep to the right
+voc: Writing
+  筆 | ふで | brush
+  線 | せん | line
+  点 | てん | dot, point
+  書き順 | かきじゅん | stroke order
+  練習 | れんしゅう | practice
+  消しゴム | けしごむ | eraser
+match: Match the kanji and what comes last.
+  中 = the long vertical
+  国 = the closing line
+  小 = the right dot
+  休 = the last sweep of the tree
+sort: How many strokes?
+  Three: 山 ; 川 ; 小
+  Four: 中 ; 木 ; 水
+  More: 国 ; 花
+gap: Choose the word.
+  漢字を毎日[練習]する。 | 点 | 筆 = I practice kanji every day.
+  この[線]は長い。 | 練習 | 消しゴム = This line is long.
+build: Put the pieces in order.
+  正しい 書き順 で 書いて ください。 | Please write in the correct stroke order.
+  毎日 漢字 を 五つ 練習 して いる。 | I practice five kanji every day.
+? What is stroke order good for today, when all type? | looking up by hand and shape memory | the law asks it | louder reading | nothing at all, it is only a custom | Fingers also search dictionaries by drawing.
+
+= Letter to a new kanji | Read a text about learning. | read
+voc: The student
+  丸 | まる | circle, “correct” mark
+  間違える | まちがえる | make a mistake
+  似る | にる | resemble
+  犬 | いぬ | dog
+  太い | ふとい | thick
+  大 | だい | big, in compounds
+  机 | つくえ | desk
+  間違えやすい | まちがえやすい | easy to mistake
+read: Class 1-B
+  トムさんが「わたしの犬」と書いた。先生が見ると、「わたしの太」だった。 | トムさんが わたしの いぬと かいた。せんせいが みると、わたしの ふとだった | Tom wrote “my dog”. When the teacher looked, it was “my thick”.
+  「点は上です」と先生は言った。「下に落ちると、犬が太ります。」 | てんは うえですと せんせいは いった。したに おちると、いぬが ふとります | “The dot is on top,” said the teacher. “When it falls down, the dog gets fat.”
+  トムさんは笑った。もう間違えなかった。 | トムさんは わらった。もう まちがえなかった | Tom laughed. He made no more mistakes.
+  次の日、机の上に紙があった。「先生は犬です。」 | つぎの ひ、つくえの うえに かみが あった。せんせいは いぬです | The next day there was a paper on the desk. “The teacher is a dog.”
+  「大」と書くつもりだったと思う。先生は丸をつけた。 | だいと かく つもりだったと おもう。せんせいは まるを つけた | I think he meant to write “great”. The teacher gave it a circle.
+match: Match the kanji and the dot.
+  大 = no dot
+  犬 = a dot on top
+  太 = a dot below
+  天 = no dot, but a line on top
+gap: Choose the kanji.
+  わたしの[犬]は白い。 | 太 | 大 = My dog is white.
+  この線は[太い]。 | 犬い | 天い = This line is thick.
+build: Put the pieces in order.
+  似て いる 漢字 は 間違えやすい。 | Kanji that look alike are easy to confuse.
+  先生 は 丸 を つけた。 | The teacher gave it a circle.
+? What did the teacher’s joke do? | it fixed the dot in memory | it hurt Tom | it changed the kanji | it brought the class to an early end | もう間違えなかった.
+sort: Easy to confuse with 大, or with 日?
+  With 大: 犬 ; 太 ; 天
+  With 日: 目 ; 白 ; 田
+
+= On and kun | Know why a kanji has two readings.
+**Kun** (訓) is the old Japanese word: 山 やま. **On** (音) is the sound borrowed from Chinese: 山 さん. Alone or with hiragana: usually kun. In compounds of kanji: usually on.
+|Kanji|Kun, alone|On, in compounds
+|山|やま|富士山 ふじさん
+|水|みず|水曜日 すいようび
+|人|ひと|三人 さんにん, 人口 じんこう
+|食|食べる たべる|食堂 しょくどう
+voc: On-compounds
+  人口 | じんこう | population
+  食堂 | しょくどう | dining hall
+  水道 | すいどう | water supply
+  火山 | かざん | volcano
+  入口 | いりぐち | entrance
+  見学 | けんがく | study visit
+sort: Kun or on?
+  Kun: やま ; みず ; ひと ; たべる
+  On: さん ; すい ; じん ; しょく
+match: Match the word and the reading.
+  水 = みず
+  水曜日 = すいようび
+  火 = ひ
+  火山 = かざん
+? You see 小川 as a family name, read おがわ. Which readings are these? | both kun | both on | on and kun | neither | Names love kun; compounds are only usually on.
+gap: Choose the word.
+  昼は学校の[食堂]で食べる。 | 食べ堂 | 水道 = At noon I eat in the school dining hall.
+  東京の[人口]は多い。 | 入口 | 人工 = The population of Tokyo is large.
+build: Put the pieces in order.
+  富士山 は 火山 だ と 知って いた？ | Did you know that Mount Fuji is a volcano?
+  水道 の 水 は 飲んで も いい です。 | You may drink the tap water.
+
+= Numbers that change | Read counting compounds.
+|Kanji|Kun|On|Changes
+|一|ひと(つ)|いち|一本 **いっぽん**
+|三|みっ(つ)|さん|三本 **さんぼん**
+|六|むっ(つ)|ろく|六本 **ろっぽん**
+|八|やっ(つ)|はち|八百 **はっぴゃく**
+|十|とお|じゅう|十分 **じゅっぷん**
+voc: Counting again
+  一本 | いっぽん | one long thing
+  三本 | さんぼん | three long things
+  六本 | ろっぽん | six long things
+  三百 | さんびゃく | three hundred
+  六百 | ろっぴゃく | six hundred
+  八百 | はっぴゃく | eight hundred
+  三千 | さんぜん | three thousand
+  バラ | バラ | rose
+gap: Choose the reading.
+  鉛筆を三[ぼん]ください。 | ほん | ぽん = Three pencils, please.
+  六[ぴゃく]円です。 | ひゃく | びゃく = It is 600 yen.
+sort: ほん, ぼん or ぽん?
+  ほん: 二本 ; 五本
+  ぼん: 三本
+  ぽん: 一本 ; 六本
+match: Match the price and the reading.
+  300 = さんびゃく
+  600 = ろっぴゃく
+  800 = はっぴゃく
+  3,000 = さんぜん
+build: Put the pieces in order.
+  傘 を 二本 、 ペン を 六本 買った。 | I bought two umbrellas and six pens.
+  三千 八百 円 でした。 | It was 3,800 yen.
+? Why ろっぽん and not ろくほん? | く and ほ melt in quick speech | 六 is irregular in writing | only for pens | it is a dialect of the Osaka region | The tongue saves a step.
+talk: At the flower shop
+  Ken: バラを一本ください。 | バラを いっぽん ください | One rose, please.
+  Florist: 一本でいいんですか。 | いっぽんで いいんですか | Just one?
+  Ken: ... 三本。 | ... さんぼん | ... Three.
+  Florist: 喧嘩ですか。 | けんかですか | A quarrel?
+  Ken: ... 六本ください。 | ... ろっぽん ください | ... Six, please.
+
+= Doublets: the same thing twice | Meet pairs of kun and on words.
+|Kun, homely|On, formal
+|始まり|開始 (かいし)
+|買い物|購入 (こうにゅう)
+|昨日 きのう|昨日 さくじつ
+|明日 あした|明日 みょうにち
+|辞める|退職する (たいしょくする)
+As in English “begin” and “commence”.
+voc: The formal twin
+  開始 | かいし | commencement
+  終了 | しゅうりょう | close, conclusion
+  購入 | こうにゅう | purchase
+  使用 | しよう | use
+  変更 | へんこう | alteration
+  確認 | かくにん | confirmation
+  不明 | ふめい | unknown
+  本日 | ほんじつ | today, formal
+  営業 | えいぎょう | business, being open
+match: Match the homely word and the formal one.
+  始まる = 開始する
+  終わる = 終了する
+  買う = 購入する
+  使う = 使用する
+  変える, change = 変更する
+sort: Where do they belong?
+  At the breakfast table: 買う ; 終わった ; 使っていい？
+  In an announcement: 購入 ; 終了しました ; 使用禁止
+gap: Choose the word for a sign.
+  本日の営業は[終了]しました。 | 終わり | おしまい = Today’s business has ended.
+  エレベーター[使用]禁止 | 使い | 使う = Do not use the elevator
+build: Put the pieces in order.
+  時間 が 変更 に なりました。 | The time has been changed.
+  もう 一度 確認 して ください。 | Please confirm once more.
+? What do you say at home: 夕飯を開始する? | no, 食べようか | yes, always | only on Sundays | only to children | On-words at table sound like an announcement.
+
+= Readings by heart: names and days | Accept what must be learned. | words
+Some words have a reading for the whole, not for each sign: 今日 きょう, 大人 おとな, 一人 ひとり, 二十歳 はたち, 土産 みやげ.
+voc: Whole-word readings
+  大人 | おとな | adult
+  一人 | ひとり | one person, alone
+  二人 | ふたり | two people
+  二十歳 | はたち | twenty years old
+  お土産 | おみやげ | souvenir
+  田舎 | いなか | countryside
+  上手 | じょうず | good at
+match: Match the word and the reading.
+  今日 = きょう
+  明日 = あした
+  昨日 = きのう
+  今朝 = けさ
+  今年 = ことし
+sort: Regular or whole-word?
+  Regular: 学生 ; 電車 ; 会社
+  Whole-word: 大人 ; 二十歳 ; お土産
+gap: Choose the word.
+  来年、[二十歳]になる。 | 二人 | 一人 = I turn twenty next year.
+  祖母は[田舎]に住んでいる。 | 大人 | 上手 = My grandmother lives in the countryside.
+build: Put the pieces in order.
+  大人 二人 と 子供 一人 です。 | Two adults and one child.
+  京都 の お土産 を 買って きた。 | I have brought a souvenir from Kyoto.
+? Why does Japanese write names in furigana on forms? | nobody can be sure of the reading | kanji are forbidden | for foreigners only | it looks beautiful on an official paper | 裕子 may be ゆうこ or ひろこ.
+talk: How is it read?
+  Clerk: お名前は「ひろこ」さんですか。 | おなまえは ひろこさんですか | Is your name “Hiroko”?
+  Woman: 「ゆうこ」です。 | ゆうこです | It is “Yuko”.
+  Clerk: 失礼しました。わたしは「ひろこ」です。同じ漢字です。 | しつれいしました。わたしは ひろこです。おなじ かんじです | I beg your pardon. I am “Hiroko”. The same kanji.
+
+= The reading game | Read a scene about readings. | read
+voc: The game
+  生 | せい | life, raw; many readings
+  生きる | いきる | live
+  生まれる | うまれる | be born
+  生ビール | なまビール | draft beer
+  一生 | いっしょう | a whole life
+  読む | よむ | read
+  負ける | まける | lose
+  祖父 | そふ | my grandfather
+  勝つ | かつ | win
+read: How many readings has 生?
+  祖父とゲームをした。「生」の読み方を言う。言えない人が負ける。 | そふと ゲームを した。せいの よみかたを いう。いえない ひとが まける | I played a game with my grandfather. One says readings of 生. Whoever cannot, loses.
+  「学生のせい。」「生きるのい。」「生まれるのう。」「生ビールのなま。」 | がくせいの せい。いきるの い。うまれるの う。なまビールの なま | “Sei of student.” “I of to live.” “U of to be born.” “Nama of draft beer.”
+  「一生のしょう」と祖父が言った。わたしは負けた。 | いっしょうの しょうと そふが いった。わたしは まけた | “Shō of a whole life,” said my grandfather. I lost.
+  「この字はどうしてこんなに多いの？」 | この じは どうして こんなに おおいの | “Why does this sign have so many?”
+  「生きることは、一つの読み方では足りないんだ」と祖父は言って、生ビールを飲んだ。 | いきることは、ひとつの よみかたでは たりないんだと そふは いって、なまビールを のんだ | “One reading is not enough for living,” he said, and drank his draft beer.
+match: Match the word and the reading of 生.
+  学生 = せい
+  生きる = い
+  生まれる = う
+  生ビール = なま
+  一生 = しょう
+gap: Choose the word.
+  祖母は北海道で[生まれた]。 | 生きた | 生んだ = My grandmother was born in Hokkaido.
+  言えない人が[負ける]。 | 勝つ | 読む = Whoever cannot say one loses.
+build: Put the pieces in order.
+  魚 は 百年 生きる こと も ある。 | A fish may live for a hundred years.
+  一生 忘れない と 思う。 | I think I will not forget it all my life.
+? What did the grandfather say beyond the joke? | life has many readings | kanji are too hard | beer has one reading | he lost | One sign, many lives.
+sort: On or kun?
+  On: せい ; しょう
+  Kun: い(きる) ; う(まれる) ; なま
+order: Put the game in order.
+  「学生のせい」
+  「生きるのい」
+  「生まれるのう」
+  「生ビールのなま」
+  「一生のしょう」
+
+= Sun, moon and sky | Read words of the sky.
+|Kanji|Readings|Words
+|日|ひ, にち, じつ|日曜日, 休日 day off
+|月|つき, げつ, がつ|月曜日, 一月 January
+|空|そら, くう|空港 airport, 空気 air
+|天|てん|天気 weather, 天才 genius
+voc: Sky words
+  空 | そら | sky
+  月 | つき | moon
+  星 | ほし | star
+  空気 | くうき | air
+  太陽 | たいよう | sun
+  天気予報 | てんきよほう | weather forecast
+  光 | ひかり | light
+match: Match the compound and its parts.
+  空港 = sky + harbor
+  天才 = heaven + talent
+  火星 = fire + star: Mars
+  流れ星 = flowing + star
+sort: Seen by day or by night?
+  Day: 太陽 ; 青い空
+  Night: 星 ; 月の光
+gap: Choose the word.
+  [空港]まで迎えに行く。 | 空気 | 天気 = I will go to the airport to pick you up.
+  [星]がたくさん見える。 | 太陽 | 天才 = One can see many stars.
+build: Put the pieces in order.
+  今夜 は 月 が きれい です ね。 | The moon is beautiful tonight, isn’t it?
+  山 の 空気 は 冷たくて おいしい。 | Mountain air is cold and delicious.
+? 空気を読む, “read the air”, means ... | sense what others feel | forecast weather | breathe deeply | read outdoors in the evening | One who cannot is called KY.
+talk: On the roof
+  Yuki: 月がきれいですね。 | つきが きれいですね | The moon is beautiful, isn’t it?
+  Tom: はい。天気予報は雨でした。 | はい。てんきよほうは あめでした | Yes. The forecast was rain.
+  Yuki: ... 月が、きれいですね。 | ... つきが、きれいですね | ... The moon IS beautiful, isn’t it?
+  Tom: あ。... 本当に、きれいですね。 | あ。... ほんとうに、きれいですね | Oh. ... Truly beautiful.
+> A popular story says the novelist Sōseki taught this line as a translation of “I love you”. No written proof is known, but everybody understands it.
+
+= Trees, water and mountains | Read the landscape.
+|Kanji|Words
+|木|木村 (a name), 木曜日, 大木 big tree
+|川, 河|川口 river mouth, 河口
+|海|海外 overseas, 北海道
+|石|宝石 jewel, 石油 petroleum
+voc: Landscape
+  葉 | は | leaf
+  根 | ね | root
+  森 | もり | forest
+  石 | いし | stone
+  島 | しま | island
+  湖 | みずうみ | lake
+  自然 | しぜん | nature
+  砂 | すな | sand
+  深い | ふかい | deep
+match: Match the compound and its sense.
+  海外 = beyond the sea: abroad
+  石油 = stone oil: petroleum
+  火山 = fire mountain
+  水力 = water power
+  半島 = half an island: peninsula
+sort: Water or land?
+  Water: 湖 ; 海 ; 川
+  Land: 島 ; 森 ; 石
+gap: Choose the word.
+  秋は[葉]が赤くなる。 | 根 | 石 = In autumn the leaves turn red.
+  日本は[島]が多い国だ。 | 鳥 | 湖水 = Japan is a country with many islands.
+build: Put the pieces in order.
+  湖 の 水 は とても 静か だった。 | The water of the lake was very still.
+  この 木 は 根 が 深い。 | This tree has deep roots.
+? 島 and 鳥 look alike. What tells them apart? | the mountain in 島 | the color | the number of birds | nothing | A bird on a 山 is an island.
+talk: In the garden of stones
+  Tom: 木も水もありませんね。 | きも みずも ありませんね | There are neither trees nor water.
+  Aiko: 石が島です。砂が海です。 | いしが しまです。すなが うみです | The stones are islands. The sand is the sea.
+  Tom: 石はいくつありますか。 | いしは いくつ ありますか | How many stones are there?
+  Aiko: 十五です。でも、どこからも十四しか見えません。 | じゅうごです。でも、どこからも じゅうよんしか みえません | Fifteen. But from anywhere one sees only fourteen.
+
+= People and family | Read words with 人, 女, 子.
+|Kanji|Words
+|人|外国人, 人形 doll, 名人 master
+|女, 男|女性 woman, 男性 man
+|子|子供, 帽子, 王子 prince
+|家|家族, 作家 writer, 画家 painter
+**家** at the end is one who makes it a calling; **者** a doer: 学者; **員** a member: 店員.
+voc: People
+  女性 | じょせい | woman
+  男性 | だんせい | man
+  作家 | さっか | writer
+  学者 | がくしゃ | scholar
+  店員 | てんいん | shop clerk
+  名人 | めいじん | master of an art
+  人形 | にんぎょう | doll
+sort: Which ending?
+  家: 作~ ; 画~ ; 音楽~
+  員: 店~ ; 会社~ ; 駅~
+  者: 学~ ; 医~ ; 記~
+match: Match the word and the work.
+  作家 = writes books
+  駅員 = works at the station
+  医者 = treats the sick
+  記者 = writes for a newspaper
+  画家 = paints
+gap: Choose the word.
+  祖母は[人形]を作る。 | 人口 | 名人 = My grandmother makes dolls.
+  [店員]に聞いてください。 | 作家 | 王子 = Please ask a clerk.
+build: Put the pieces in order.
+  あの 女性 は 有名 な 作家 です。 | That woman is a famous writer.
+  弟 は 寝る 名人 だ。 | My younger brother is a master of sleeping.
+? 大人 and 人形 both have 人. How is it read there? | と(な), にん | ひと, ひと | じん, じん | にん, じん | 人形 is にん; 大人 is read as a whole.
+talk: What is your job?
+  Child: おじさん、仕事は？ | おじさん、しごとは | What is your work, sir?
+  Man: 作家だよ。 | さっかだよ | I am a writer.
+  Child: 何を書いたの？ | なにを かいたの | What have you written?
+  Man: ... まだ、名刺だけ。 | ... まだ、めいしだけ | ... So far, only the business card.
+
+= Opposites in one word | Read compounds of two opposites.
+|Compound|Parts|Sense
+|大小|big, small|size
+|長短|long, short|length; good and bad points
+|売買|sell, buy|trade
+|前後|before, behind|around, about
+|左右|left, right|both sides; to control
+voc: Opposites
+  大小 | だいしょう | size, large and small
+  前後 | ぜんご | front and rear; about
+  左右 | さゆう | left and right
+  男女 | だんじょ | men and women
+  上下 | じょうげ | up and down
+  往復 | おうふく | there and back
+  生死 | せいし | life and death
+  片道 | かたみち | one way
+  渡る | わたる | cross
+match: Match the compound and the question it answers.
+  大小 = how big?
+  男女 = for whom?
+  往復 = one way or return?
+  高低 = how high?
+  強弱 = how strong?
+gap: Choose the word.
+  京都まで[往復]でお願いします。 | 上下 | 大小 = A return ticket to Kyoto, please.
+  道を渡る時は[左右]を見る。 | 生死 | 男女 = When crossing the road, look left and right.
+sort: Opposites or partners of like sense?
+  Opposites: 売買 ; 上下 ; 前後
+  Like sense: 道路, road ; 森林, forest ; 学習, study
+build: Put the pieces in order.
+  三時 前後 に 着く と 思う。 | I think I will arrive around three.
+  切符 は 片道 です か 、 往復 です か。 | Is the ticket one way or return?
+? 天気が結果を左右する: the weather ... the result. | decides | hides | repeats | writes | It moves it left or right.
+
+= The tree that was a doctor | Read a nature text. | read
+voc: The tree
+  桜 | さくら | cherry tree
+  樹医 | じゅい | tree doctor
+  弱い | よわい | weak
+  土 | つち | soil
+  咲く | さく | bloom
+  枝 | えだ | branch
+  春 | はる | spring
+voc: Cause, breath, hard
+  原因 | げんいん | cause
+  息 | いき | breath
+  固い | かたい | hard
+read: Written for this lesson
+  学校の桜が咲かなくなった。葉も少ない。 | がっこうの さくらが さかなくなった。はも すくない | The school’s cherry tree stopped blooming. Its leaves were few too.
+  樹医さんが来た。木を見なかった。土を見た。 | じゅいさんが きた。きを みなかった。つちを みた | A tree doctor came. She did not look at the tree. She looked at the soil.
+  「病気は上に見えます。原因は下にあります」と言った。 | びょうきは うえに みえます。げんいんは したに ありますと いった | “The illness shows above,” she said. “The cause is below.”
+  土の上を、毎日、三百人の子供が歩いていた。根が息をできなかった。 | つちの うえを、まいにち、さんびゃくにんの こどもが あるいていた。ねが いきを できなかった | Every day three hundred children had been walking on the soil. The roots could not breathe.
+  みんなで道を変えた。二年後の春、一つの枝に花が咲いた。三百人が、静かに見た。 | みんなで みちを かえた。にねんごの はる、ひとつの えだに はなが さいた。さんびゃくにんが、しずかに みた | Together they changed the path. In spring two years later flowers opened on one branch. Three hundred looked, quietly.
+order: Put the story in order.
+  桜が咲かなくなる
+  樹医さんが土を見る
+  みんなで道を変える
+  一つの枝に花が咲く
+match: Match the sign and its place in the tree.
+  葉 = at the end of the branch
+  枝 = on the trunk
+  根 = in the soil
+  花 = in spring
+gap: Choose the form.
+  桜が[咲かなく]なった。 | 咲きなく | 咲くない = The cherry tree stopped blooming.
+  原因は[下に]ある。 | 上に | 外に = The cause is below.
+build: Put the pieces in order.
+  みんな で 新しい 道 を 作った。 | Everybody made a new path together.
+  春 に なる と 花 が 咲く。 | When spring comes, flowers bloom.
+? Why did the doctor not start with the leaves? | they only show the illness | she had no ladder | there were none | it was winter and the tree was bare | 原因は下にあります.
+sort: Cause or sign?
+  Sign: 花が咲かない ; 葉が少ない
+  Cause: 土が固い ; 根が息をできない
+
+= Town signs | Read the kanji of the street.
+|Sign|Reading|Sense
+|出口, 入口|でぐち, いりぐち|exit, entrance
+|営業中|えいぎょうちゅう|open
+|準備中|じゅんびちゅう|closed, “preparing”
+|工事中|こうじちゅう|under construction
+|無料|むりょう|free
+**中** (ちゅう) after a noun: in the middle of.
+voc: On the street
+  出口 | でぐち | exit
+  営業中 | えいぎょうちゅう | open for business
+  準備中 | じゅんびちゅう | getting ready, not open yet
+  工事中 | こうじちゅう | under construction
+  交番 | こうばん | police box
+  市役所 | しやくしょ | city hall
+  注意 | ちゅうい | caution, attention
+  会議 | かいぎ | meeting
+  足元 | あしもと | at one’s feet
+match: Match the need and the sign.
+  you lost your purse = 交番
+  you want to leave = 出口
+  you need a paper from the town = 市役所
+  you are hungry at six = 営業中
+sort: Go in or stay out?
+  Go in: 営業中 ; 入口 ; 無料
+  Stay out: 準備中 ; 立入禁止 ; 工事中
+gap: Choose the word.
+  会議[中]です。静かにしてください。 | 口 | 所 = A meeting is in progress. Please be quiet.
+  足元に[注意]してください。 | 営業 | 出口 = Please watch your step.
+build: Put the pieces in order.
+  この 道 は 工事中 です。 | This road is under construction.
+  交番 で 道 を 聞いた。 | I asked the way at the police box.
+? A bar shows 準備中 at 23:00. It means ... | closed, politely | opens in a minute | free drinks | under repair | Closed shops rarely say “closed”.
+talk: Preparing
+  Tom: 「準備中」です。待ちましょう。 | じゅんびちゅうです。まちましょう | It says “preparing”. Let us wait.
+  Aiko: 十年待ちますか。 | じゅうねん まちますか | Will you wait ten years?
+  Tom: え？ | え | What?
+  Aiko: この店、十年「準備中」です。 | この みせ、じゅうねん じゅんびちゅうです | This shop has been “preparing” for ten years.
+
+= Stations and tickets | Read what a traveler reads.
+voc: At the station
+  改札口 | かいさつぐち | ticket gate
+  乗り換え | のりかえ | change of trains
+  始発 | しはつ | first train
+  終電 | しゅうでん | last train
+  各駅停車 | かくえきていしゃ | local train, stops everywhere
+  急行 | きゅうこう | express
+  番線 | ばんせん | platform number
+  内側 | うちがわ | inner side
+  終点 | しゅうてん | last stop
+|Kanji|Sense|Words
+|行|go|急行, 銀行, 東京行き bound for Tokyo
+|発, 着|leave, arrive|始発, 到着
+|止, 停|stop|停車, 停電 power cut
+match: Match the word and the train.
+  各駅停車 = stops at every station
+  急行 = passes many stations
+  始発 = leaves at five in the morning
+  終電 = leaves after midnight
+sort: Leaving or stopping?
+  Leaving: 出発 ; 始発 ; 発車
+  Stopping: 停車 ; 停電 ; 終点
+gap: Choose the word.
+  次の駅で[乗り換え]です。 | 終電 | 改札口 = One changes at the next station.
+  東京[行き]の電車は三番線です。 | 行って | 発車 = The train bound for Tokyo is at platform three.
+build: Put the pieces in order.
+  終電 に 間に合わなかった。 | I missed the last train.
+  急行 は この 駅 に 止まりません。 | The express does not stop at this station.
+? An announcement: 黄色い線の内側でお待ちください. Where should you stand? | behind the yellow line | on the line | on the track | outside the station | 内側, the inner side.
+talk: The last train
+  Ken: 終電、行きましたか。 | しゅうでん、いきましたか | Has the last train gone?
+  Staff: はい、今。 | はい、いま | Yes, just now.
+  Ken: じゃ、始発は？ | じゃ、しはつは | And the first?
+  Staff: 四時間後です。ベンチは無料です。 | よじかんごです。ベンチは むりょうです | In four hours. The bench is free of charge.
+
+= School and study | Read the kanji of learning.
+|Kanji|Words
+|学|学生, 学校, 科学 science, 見学
+|文|文字 letter, 作文 composition, 文化 culture
+|書|図書館, 辞書, 読書 reading books
+|語|英語, 単語 word, 物語 tale
+|式|入学式 entrance ceremony, 正式 formal
+voc: Learning
+  授業 | じゅぎょう | lesson, class
+  単語 | たんご | word, vocabulary
+  作文 | さくぶん | composition
+  読書 | どくしょ | reading books
+  科学 | かがく | science
+  文化 | ぶんか | culture
+  卒業式 | そつぎょうしき | graduation ceremony
+voc: Hobby, interest, title
+  趣味 | しゅみ | hobby
+  興味 | きょうみ | interest
+  題 | だい | title, topic
+match: Match the compound and its literal sense.
+  物語 = things told
+  図書館 = hall of pictures and writings
+  作文 = making sentences
+  文字 = signs of writing
+sort: Place, thing or act?
+  Place: 図書館 ; 教室
+  Thing: 辞書 ; 教科書
+  Act: 読書 ; 練習
+gap: Choose the word.
+  新しい[単語]を十個覚えた。 | 授業 | 科学 = I memorized ten new words.
+  趣味は[読書]です。 | 辞書 | 図書館 = My hobby is reading.
+build: Put the pieces in order.
+  授業 の 後 で 図書館 に 行く。 | After class I go to the library.
+  日本 の 文化 に 興味 が ある。 | I am interested in Japanese culture.
+? The school year begins in April with an 入学式. Which flowers are in every photograph? | cherry blossom | roses | sunflowers | chrysanthemums | Spring is when everything starts.
+talk: Homework
+  Teacher: 作文の題は「わたしの家族」でした。 | さくぶんの だいは わたしの かぞくでした | The topic was “My family”.
+  Student: はい。 | はい | Yes.
+  Teacher: 去年の兄さんの作文と同じですね。 | きょねんの にいさんの さくぶんと おなじですね | It is the same as your brother’s last year.
+  Student: 同じ家族ですから。 | おなじ かぞくですから | It is the same family.
+
+= Guess the new word | Use parts to read unknown words. | words
+You need not have learned a compound to read it. Split it, take the sense of each sign, then test against the sentence.
+|New word|Parts|Guess
+|消火器|put out + fire + device|fire extinguisher
+|自動販売機|by itself + move + sell + machine|vending machine
+|歩道橋|walk + road + bridge|footbridge
+|冷蔵庫|cold + store + room|refrigerator
+match: Match the new word and your guess.
+  消防車 = fire engine
+  動物園 = zoo
+  水族館 = aquarium
+  飛行場 = airfield
+  洗濯機 = washing machine
+sort: What does the last sign tell?
+  機, 器 a device: 洗濯機 ; 消火器
+  館, 園 a place: 映画館 ; 動物園
+  車 a vehicle: 消防車 ; 自転車
+voc: Building words
+  動物園 | どうぶつえん | zoo
+  映画館 | えいがかん | cinema
+  自動販売機 | じどうはんばいき | vending machine
+  洗濯機 | せんたくき | washing machine
+  歩道 | ほどう | sidewalk
+  歩行者 | ほこうしゃ | pedestrian
+  非常口 | ひじょうぐち | emergency exit
+  火事 | かじ | a fire
+gap: Choose the word.
+  喉が渇いたから、[自動販売機]で水を買った。 | 洗濯機 | 映画館 = I was thirsty, so I bought water from a vending machine.
+  子供と[動物園]に行って、猿を見た。 | 歩道 | 歩行者 = I went to the zoo with my child and saw monkeys.
+build: Put the pieces in order.
+  歩行者 は 歩道 を 歩いて ください。 | Pedestrians, please walk on the sidewalk.
+  洗濯機 が また 壊れた。 | The washing machine broke again.
+? 無人駅: 無 none + 人 person + 駅. What is it? | a station without staff | a station for one | a famous station | an underground station | Many small lines have them.
+? 花粉症: flower + powder + illness. | hay fever | a flower shop | a perfume | spring rain | 症 marks an illness.
+talk: The new word
+  Tom: 「非常口」... 非常 is “not usual”, 口 is “mouth”. | ひじょうぐち | “非常口” ... “unusual mouth”.
+  Aiko: 火事の時、出る所です。 | かじの とき、でる ところです | It is where you go out in a fire.
+  Tom: ああ！わたしの口だと思いました。 | ああ！わたしの くちだと おもいました | Oh! I thought it was my mouth.
+
+= Look back: a walk through town | Read everything this category taught. | read
+voc: On the walk
+  商店街 | しょうてんがい | shopping street
+  看板 | かんばん | signboard
+  古本屋 | ふるほんや | secondhand bookshop
+  店主 | てんしゅ | shop owner
+  招き猫 | まねきねこ | beckoning cat figure
+  灯り | あかり | a light, lamp
+  閉店 | へいてん | closing of a shop
+  読める | よめる | can read
+  だんだん | だんだん | little by little
+read: The street of signs
+  日本に来た時、商店街の看板は絵だった。きれいな、読めない絵。 | にほんに きた とき、しょうてんがいの かんばんは えだった。きれいな、よめない え | When I came to Japan, the signboards of the shopping street were pictures. Beautiful pictures that I could not read.
+  一か月後、「山」と「本」が見えた。「山本古本屋」だった。 | いっかげつご、やまと ほんが みえた。やまもと ふるほんやだった | A month later I saw “mountain” and “book”. It was “Yamamoto’s secondhand books”.
+  半年後、「営業中」と「準備中」が分かった。待たなくなった。 | はんとしご、えいぎょうちゅうと じゅんびちゅうが わかった。またなくなった | Half a year later I understood “open” and “preparing”. I stopped waiting.
+  一年後、招き猫の下の小さい字を読んだ。「閉店します。四十年間、ありがとうございました。」 | いちねんご、まねきねこの したの ちいさい じを よんだ。へいてんします。よんじゅうねんかん、ありがとうございました | A year later I read the small writing under the beckoning cat. “We are closing. Thank you for forty years.”
+  読めない方がよかったと思った。それから、中に入って、店主に「お疲れ様でした」と言った。 | よめない ほうが よかったと おもった。それから、なかに はいって、てんしゅに おつかれさまでしたと いった | I thought it would have been better not to be able to read. Then I went in and said to the owner, “Thank you for all your work.”
+order: Put the learning in order.
+  看板は絵だった
+  「山」と「本」が見えた
+  「準備中」が分かった
+  小さい字を読んだ
+  店主に「お疲れ様でした」と言った
+gap: Use what this category taught.
+  「[営業中]」の店に入った。 | 準備中 | 工事中 = I went into a shop marked “open”.
+  [出口]は右です。 | 入学 | 人口 = The exit is on the right.
+  この字の[読み方]は二つある。 | 読む方 | 読んで方 = This sign has two readings.
+spot: Find the wrong lines.
+  森 has three trees.
+  * 休 shows water and a tree. :: 亻 is a person, not water
+  時 and 持 share the sound part 寺.
+  * 水 is read すい when it stands alone. :: Alone it is kun: みず
+  * 準備中 on a shop door means it is open. :: It is not open
+build: Put the pieces in order.
+  看板 の 字 が だんだん 読める よう に なった。 | Little by little I came to be able to read the signs.
+  四十年間 、 ありがとう ございました。 | Thank you for forty years.
+? What did reading give besides sorrow? | the chance to say thank you | cheaper books | a new job | a cat that brings good luck to the house | Without reading there is no farewell.
+sort: What could he read when?
+  Early: 山 ; 本
+  Late: 閉店 ; 四十年間
+match: Match the sign and the shop’s message.
+  招き猫 = come in, guest and money
+  営業中 = we are open
+  閉店 = we close for good
+  準備中 = not now

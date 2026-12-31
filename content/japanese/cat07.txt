@@ -1,0 +1,715 @@
+= The dictionary form | Find the plain present of any verb.
+The plain form is what dictionaries list and what friends use.
+|Group|ます-form|Plain
+|2|食べます|食べ**る**
+|1: i becomes u|書**き**ます, 飲**み**ます, 買**い**ます|書**く**, 飲**む**, 買**う**
+|3|します, 来ます|**する**, **来る** (くる)
+voc: Verbs in the dictionary
+  歩く | あるく | walk
+  泳ぐ | およぐ | swim
+  帰る | かえる | go home
+  遊ぶ | あそぶ | play
+  変わる | かわる | change
+  続ける | つづける | continue something
+  やめる | やめる | stop, quit
+match: Match the ます-form and the plain form.
+  泳ぎます = 泳ぐ
+  話します = 話す
+  見ます = 見る
+  待ちます = 待つ
+  来ます = 来る
+sort: Which group?
+  Group 1: 書く ; 飲む ; 帰る
+  Group 2: 食べる ; 見る ; 続ける
+  Group 3: する ; 来る
+gap: Choose the plain form.
+  毎朝、公園を[歩く]。 | 歩きる | 歩かる = I walk in the park every morning.
+  週末は友達と[遊ぶ]。 | 遊びる | 遊ぶる = At the weekend I play with friends.
+> 帰る looks like group 2 but is group 1: 帰**ら**ない, 帰**って**.
+? You read 走った in a book and want the dictionary form. Which is it? | 走る | 走つ | 走う | 走いる | った comes from う, つ or る; only 走る exists.
+build: Put the pieces in order.
+  来年 、 日本 の 大学 に 行く。 | Next year I go to a Japanese university.
+  夏 は 毎日 海 で 泳ぐ。 | In summer I swim in the sea every day.
+
+= The plain negative | Say no in plain style.
+|Plain|Plain negative|Polite negative
+|食べる|食べ**ない**|食べません
+|書く|書**かない**|書きません
+|する, 来る|**しない**, **来ない** (こない)|しません, 来ません
+|ある|**ない**|ありません
+voc: Not
+  違う | ちがう | be different, be wrong
+  足りる | たりる | be enough
+  間に合う | まにあう | be in time
+  信じる | しんじる | believe
+  要る | いる | need
+  動く | うごく | move
+gap: Choose the plain negative.
+  今日はどこにも[行かない]。 | 行くない | 行きない = Today I am going nowhere.
+  お金が[ない]。 | あらない | あるない = There is no money.
+  時計が[動かない]。 | 動くない | 動きない = The clock is not moving.
+match: Match the plain and the negative.
+  会う = 会わない
+  飲む = 飲まない
+  要る = 要らない
+  信じる = 信じない
+  ある = ない
+sort: Plain or polite?
+  Plain: 食べない ; 分からない ; 来る
+  Polite: 食べません ; 分かりません ; 来ます
+build: Put the pieces in order.
+  お金 が 足りない。 | There is not enough money.
+  急がない と 電車 に 間に合わない。 | If we do not hurry, we will miss the train.
+? Which verb has no regular negative? | ある | 会う | 足りる | 違う | The negative of ある is simply ない.
+talk: Diary, one line a day
+  Monday: 走る。毎日走る。 | はしる。まいにち はしる | I run. I run every day.
+  Tuesday: 今日は雨。走らない。 | きょうは あめ。はしらない | Rain today. I do not run.
+  Wednesday: 靴がない。 | くつが ない | The shoes are gone.
+  Thursday: 靴はある。時間がない。 | くつは ある。じかんが ない | The shoes are here. There is no time.
+  Friday: 明日から走る。 | あしたから はしる | From tomorrow I run.
+
+= Plain nouns and adjectives | Use だ and drop です.
+|Kind|Polite|Plain
+|noun, な-adjective|学生です, 静かです|学生**だ**, 静か**だ**
+|not|学生じゃありません|学生**じゃない**
+|い-adjective|高いです|高**い** (never 高いだ)
+voc: Plain facts
+  嘘 | うそ | lie, untruth
+  夢 | ゆめ | dream
+  秘密 | ひみつ | secret
+  変 | へん | strange
+  簡単 | かんたん | easy, simple
+  正しい | ただしい | correct
+  眠い | ねむい | sleepy
+  答え | こたえ | answer
+  みんな | みんな | everybody
+gap: Choose the plain form.
+  それは[嘘だ]。 | 嘘い | 嘘いだ = That is a lie.
+  この問題は[簡単じゃない]。 | 簡単くない | 簡単ない = This problem is not easy.
+  今日はとても[眠い]。 | 眠いだ | 眠だ = I am very sleepy today.
+sort: With だ or without?
+  With だ: 変 ; 秘密 ; 夢
+  Without: 眠い ; 正しい ; 高い
+match: Match the polite and the plain.
+  静かです = 静かだ
+  静かじゃありません = 静かじゃない
+  高いです = 高い
+  高くありません = 高くない
+build: Put the pieces in order.
+  これ は 夢 じゃない。 | This is not a dream.
+  答え は 正しい が 、 簡単 じゃない。 | The answer is correct but not simple.
+? A foreign student says 寒いだ. What is the correction? | 寒い | 寒だ | 寒いのだだ | 寒くだ | い-adjectives need no だ.
+talk: The secret
+  Yuki: これは秘密だよ。 | これは ひみつだよ | This is a secret.
+  Ken: うん。だれの？ | うん。だれの | Yes. Whose?
+  Yuki: みんなの。もうみんな知っている。 | みんなの。もう みんな しっている | Everybody’s. Everybody already knows it.
+
+= Where plain speech belongs | Choose the style by the listener. | words
+|To whom|Style
+|friends, family, children|plain
+|strangers, teachers, customers|です, ます
+|diary, newspaper, essay|plain
+Between new friends one person usually asks: タメ口でいい？ (May we speak casually?)
+voc: People and distance
+  先輩 | せんぱい | senior at school or work
+  後輩 | こうはい | junior at school or work
+  同僚 | どうりょう | colleague
+  知り合い | しりあい | acquaintance
+  敬語 | けいご | respectful language
+  タメ口 | ためぐち | casual talk
+  日記 | にっき | diary
+  普通 | ふつう | ordinary, usual
+sort: Plain or polite?
+  Plain: 日記 ; 弟 ; 友達
+  Polite: 店の人 ; 先生 ; 知らない人
+match: Match the person and the word.
+  one year above you in the club = 先輩
+  one year below you = 後輩
+  sits at the next desk at work = 同僚
+  you know her face and name = 知り合い
+talk: How to speak?
+  Yuki: トムさん、タメ口でいいよ。 | トムさん、ためぐちで いいよ | Tom, we can speak casually.
+  Tom: はい、分かりました。 | はい、わかりました | Yes, understood.
+  Yuki: タメ口で。 | ためぐちで | Casually.
+  Tom: うん、分かりました。 | うん、わかりました | Yeah, understood.
+  Yuki: ... まあ、いいか。 | ... まあ、いいか | ... Oh well.
+gap: Choose what fits a friend.
+  明日、[来る]？ | いらっしゃいますか | 参ります = Are you coming tomorrow?
+  ごめん、[行かない]。 | 行きませんでございます | まいりません = Sorry, I am not going.
+build: Put the pieces in order.
+  先輩 に は 敬語 を 使う。 | One uses respectful language with seniors.
+  日記 は 普通 の 言葉 で 書く。 | One writes a diary in ordinary words.
+? Speaking plainly to a stranger sounds ... | rude or childish | very polite | old-fashioned | written, like a letter | Closeness must be granted.
+
+= A page from Ken’s diary | Read plain style. | read
+voc: In the diary
+  晴れ | はれ | clear weather
+  面接 | めんせつ | interview
+  緊張する | きんちょうする | be nervous
+  廊下 | ろうか | corridor
+  植物 | しょくぶつ | plant
+  水をやる | みずをやる | water plants
+  結果 | けっか | result
+  自信 | じしん | self-confidence
+read: Tuesday, clear
+  明日は面接だ。とても緊張する。 | あしたは めんせつだ。とても きんちょうする | Tomorrow is the interview. I am very nervous.
+  スーツはある。靴もある。自信がない。 | スーツは ある。くつも ある。じしんが ない | There is a suit. There are shoes. There is no confidence.
+  会社の廊下に植物がある。だれも水をやらない。いつも見る。かわいそうだ。 | かいしゃの ろうかに しょくぶつが ある。だれも みずを やらない。いつも みる。かわいそうだ | In the corridor of that company there is a plant. Nobody waters it. I always see it. Poor thing.
+  明日、早く行く。水を持っていく。 | あした、はやく いく。みずを もっていく | Tomorrow I go early. I take water along.
+  面接の結果は分からない。でも、植物は元気になる。 | めんせつの けっかは わからない。でも、しょくぶつは げんきに なる | The result of the interview, I do not know. But the plant will get well.
+sort: Has or lacks?
+  Has: スーツ ; 靴
+  Lacks: 自信 ; 結果
+match: Turn the diary into polite speech.
+  面接だ = 面接です
+  分からない = 分かりません
+  早く行く = 早く行きます
+  だれも水をやらない = だれも水をやりません
+gap: Choose the plain form.
+  だれも水を[やらない]。 | やる | やりない = Nobody waters it.
+  明日は早く[起きる]。 | 起く | 起きるだ = Tomorrow I get up early.
+build: Put the pieces in order.
+  会社 の 廊下 に 植物 が ある。 | There is a plant in the corridor of the company.
+  面接 の 結果 は まだ 分からない。 | I do not know the result of the interview yet.
+? What does Ken’s plan show a good employer? | he sees what others pass by | he owns a suit | he is never nervous | he sells plants to large companies | だれも水をやらない: he will.
+
+= The plain past | Tell it in plain style.
+The plain past is the て-form with **た**: 食べ**た**, 書い**た**, 飲ん**だ**, し**た**, 来**た**. The negative past: 食べ**なかった**.
+|Kind|Past|Not in the past
+|verb|行った|行か**なかった**
+|い|高**かった**|高く**なかった**
+|noun, な|雨**だった**|雨じゃ**なかった**
+voc: What happened
+  落とす | おとす | drop, lose
+  拾う | ひろう | pick up
+  気がつく | きがつく | notice
+  転ぶ | ころぶ | fall over
+  怒る | おこる | get angry
+  驚く | おどろく | be surprised
+match: Match the plain present and past.
+  拾う = 拾った
+  転ぶ = 転んだ
+  驚く = 驚いた
+  落とす = 落とした
+  来る = 来た
+gap: Choose the form.
+  昨日は何も[食べなかった]。 | 食べたない | 食べないだった = I ate nothing yesterday.
+  映画は[面白かった]。 | 面白いだった | 面白だった = The film was interesting.
+  子供の時、ここは[海だった]。 | 海かった | 海いた = When I was a child, this was sea.
+sort: た or だ?
+  た: 書い~ ; 会っ~ ; 話し~
+  だ: 飲ん~ ; 死ん~ ; 遊ん~
+build: Put the pieces in order.
+  道 で 財布 を 拾った。 | I picked up a purse in the street.
+  だれ も 気 が つかなかった。 | Nobody noticed.
+? 高くなかった says ... | it was not expensive | it is not expensive | it was expensive | it will be cheap | 高い → 高くない → 高くなかった.
+talk: Two lines of a day
+  Yuki: 今日、転んだ。 | きょう、ころんだ | I fell over today.
+  Aiko: え、大丈夫？ | え、だいじょうぶ | Oh, are you all right?
+  Yuki: 大丈夫だった。でも、みんな見ていた。 | だいじょうぶだった。でも、みんな みていた | I was all right. But everybody was watching.
+
+= I have been, I have done: たことがある | Talk about experience.
+**た + ことがある**: have done at some time in life. 富士山に登っ**たことがある**. No: 登っ**たことがない**.
+voc: Experience
+  経験 | けいけん | experience
+  地震 | じしん | earthquake
+  骨を折る | ほねをおる | break a bone
+  有名人 | ゆうめいじん | famous person
+  迷子になる | まいごになる | get lost, of a child
+  外国 | がいこく | foreign country
+voc: Wave, cloud, king
+  波 | なみ | wave
+  雲 | くも | cloud
+  王様 | おうさま | king
+gap: Choose the form.
+  日本に[行った]ことがある。 | 行く | 行って = I have been to Japan.
+  相撲を見た[ことがない]。 | ことじゃない | ものない = I have never seen sumo.
+talk: Have you ever?
+  Aiko: 骨を折ったことがある？ | ほねを おったことが ある | Have you ever broken a bone?
+  Ken: ある。二回。 | ある。にかい | I have. Twice.
+  Aiko: スキーで？ | スキーで | Skiing?
+  Ken: 一回目はスキーで。二回目は、病院の階段で。 | いっかいめは スキーで。にかいめは、びょういんの かいだんで | The first time skiing. The second time on the hospital stairs.
+build: Put the pieces in order.
+  富士山 に 登った こと が ある。 | I have climbed Mount Fuji.
+  こんな に おいしい 魚 は 食べた こと が ない。 | I have never eaten such good fish.
+match: Match the person and the experience.
+  a sailor = 大きい波を見たことがある
+  a pilot = 雲の上を飛んだことがある
+  a baby = まだ歩いたことがない
+  an actor = 王様になったことがある
+? 昨日行ったことがある is wrong. Why? | it is about life, not a fixed day | it is too polite | 行く has no past | ある is only used for things in a room | With 昨日 say 昨日行った.
+sort: Experience or a dated event?
+  Experience: 納豆を食べたことがある ; 地震を知っている
+  Dated: 昨日納豆を食べた ; 去年行った
+
+= Things like: たり | Give examples of what one did.
+**たり ... たりする**: do things such as. 本を読ん**だり**、音楽を聞い**たり**した. Unlike て, no order is meant.
+voc: A free day
+  散歩する | さんぽする | take a walk
+  昼寝する | ひるねする | take a nap
+  片付ける | かたづける | tidy up
+  出たり入ったり | でたりはいったり | in and out
+  温泉 | おんせん | hot spring
+  のんびりする | のんびりする | relax, take it easy
+  調べる | しらべる | look up, investigate
+gap: Choose the form.
+  日曜日は掃除を[したり]、本を読んだりする。 | するたり | しだり = On Sundays I do things like cleaning and reading.
+  温泉に入ったり、昼寝を[したりした]。 | してした | したたり = I did things like bathing in the hot spring and napping.
+sort: In order or just examples?
+  In order: 起きて、食べて、出かけた ; 切って、焼いて、食べた
+  Examples: 食べたり飲んだりした ; 見たり聞いたりする
+talk: What did you do?
+  Mother: 夏休みは何をしたの？ | なつやすみは なにを したの | What did you do in the summer holidays?
+  Son: 寝たり起きたりした。 | ねたり おきたり した | Slept, got up and so on.
+  Mother: ほかには？ | ほかには | What else?
+  Son: 起きたり寝たり。 | おきたり ねたり | Got up, slept and so on.
+build: Put the pieces in order.
+  友達 と 食べたり 話したり した。 | I ate and talked and so on with friends.
+  猫 が 出たり 入ったり して いる。 | The cat keeps going in and out.
+match: Match the place and the たり.
+  海 = 泳いだり寝たりする
+  図書館 = 読んだり調べたりする
+  公園 = 走ったり休んだりする
+  台所 = 切ったり焼いたりする
+? 泣いたり笑ったりした describes ... | an up-and-down evening | first tears, then laughter, once | nobody laughed | a rule | Now one, now the other.
+
+= When, before, after | Order two events with a clause.
+|Sense|Form|Example
+|when|plain + **時**|子供の**時**; 日本に行った**時**
+|before|dictionary form + **前に**|寝る**前に**
+|after|た + **後で**|食べた**後で**
+voc: Time clauses
+  時 | とき | time, when
+  前に | まえに | before
+  後で | あとで | after, later
+  昔 | むかし | long ago
+  卒業する | そつぎょうする | graduate
+  出発する | しゅっぱつする | depart
+  鏡 | かがみ | mirror
+  怖い | こわい | scary; afraid
+  次 | つぎ | next
+gap: Choose the form.
+  [寝る]前に、歯を磨く。 | 寝た | 寝て = Before going to bed I brush my teeth.
+  [食べた]後で、散歩した。 | 食べる | 食べて = After eating I took a walk.
+  [子供の]時、犬が怖かった。 | 子供だ | 子供 = When I was a child I was afraid of dogs.
+sort: Before leaving or after returning?
+  Before: 出かける前に鏡を見る ; 出発する前に電話する
+  After: 帰った後で手を洗う ; 帰った時、ただいまと言う
+build: Put the pieces in order.
+  卒業した 後 で 、 外国 に 行った。 | After graduating I went abroad.
+  暇な 時 は 何 を する？ | What do you do when you are free?
+? 日本に行く時、かばんを買った. Where was the bag bought? | before arriving in Japan | in Japan | after coming home | nowhere, it was borrowed | 行く: not yet gone. 行った時 would mean there.
+match: Match the moment and the phrase.
+  before a meal = 食べる前に
+  after the exam = 試験が終わった後で
+  as a student = 学生の時
+  on arriving = 着いた時
+talk: The right time
+  Doctor: この薬は食べる前に飲んでください。 | この くすりは たべる まえに のんで ください | Please take this medicine before eating.
+  Ken: 食べた後で来ました。 | たべた あとで きました | I came after eating.
+  Doctor: じゃ、次に食べる前に。 | じゃ、つぎに たべる まえに | Then before you next eat.
+  Ken: 十分後です。 | じゅっぷんごです | That is in ten minutes.
+
+= The lost key | Read a plain-style story. | read
+voc: The key
+  鍵 | かぎ | key
+  ポケット | ポケット | pocket
+  探す | さがす | look for
+  思い出す | おもいだす | recall
+  管理人 | かんりにん | caretaker of a building
+  笑う | わらう | laugh
+  ドア | ドア | door
+  戻る | もどる | go back
+  ずっと | ずっと | all the time, by far
+read: 11:40 at night
+  家に帰った。鍵がなかった。 | いえに かえった。かぎが なかった | I came home. The key was gone.
+  ポケットを見た。かばんを見た。道を戻って、駅まで探した。なかった。 | ポケットを みた。かばんを みた。みちを もどって、えきまで さがした。なかった | I looked in my pockets. I looked in my bag. I went back along the road and searched as far as the station. Nothing.
+  管理人さんを起こした。怒らなかった。眠そうに笑った。 | かんりにんさんを おこした。おこらなかった。ねむそうに わらった | I woke the caretaker. He did not get angry. He smiled sleepily.
+  「ドアを開けてみましたか」と言った。 | ドアを あけてみましたかと いった | “Did you try opening the door?” he said.
+  開いた。鍵は中のドアにあった。朝からずっと。 | あいた。かぎは なかの ドアに あった。あさから ずっと | It opened. The key was in the door, on the inside. Since the morning.
+order: Put the night in order.
+  家に帰った
+  かばんを見た
+  駅まで探した
+  管理人さんを起こした
+  ドアが開いた
+gap: Choose the form.
+  管理人さんは[怒らなかった]。 | 怒るなかった | 怒りなかった = The caretaker did not get angry.
+  鍵は中に[あった]。 | あるた | あいた = The key was inside.
+build: Put the pieces in order.
+  駅 まで 戻って 、 鍵 を 探した。 | I went back to the station and looked for the key.
+  ドア を 開けて みました か。 | Did you try opening the door?
+? What had been true all day? | the door was open | the key was at the station | the caretaker was away | the bag was lost | 朝からずっと.
+sort: Before or after midnight courage?
+  Alone: ポケットを見た ; 道を戻った
+  With help: 管理人さんを起こした ; ドアを開けてみた
+match: Match the verb and its past.
+  探す = 探した
+  笑う = 笑った
+  開く = 開いた
+  起こす = 起こした
+
+= Talking with friends | Use the short forms of talk.
+|Written|Among friends
+|している|し**てる**
+|ておく, do ready|**とく**
+|では|**じゃ**
+|のだ|**んだ**
+|は, を|often left out: ご飯、食べた？
+voc: Among friends
+  うん | うん | yes, yeah
+  ううん | ううん | no, nope
+  やばい | やばい | awful; or wonderful
+  すごい | すごい | great, amazing
+  まじで | まじで | seriously, for real
+  なんか | なんか | something, kind of
+  じゃあね | じゃあね | see you
+match: Match the full form and the short one.
+  何をしていますか = 何してる？
+  もう食べましたか = もう食べた？
+  行きませんか = 行かない？
+  分かりません = 分かんない
+gap: Choose the short form.
+  今、何[してる]？ | するてる | しって = What are you doing now?
+  ご飯、もう[食べた]？ | 食べたか | 食べるた = Have you eaten yet?
+talk: Phone
+  Yuki: 今、何してる？ | いま、なにしてる | What are you doing now?
+  Ken: 寝てる。 | ねてる | Sleeping.
+  Yuki: 話してるじゃん。 | はなしてるじゃん | But you are talking.
+  Ken: 寝ながら話してる。 | ねながら はなしてる | I am talking while I sleep.
+  Yuki: すごいね。じゃあね。 | すごいね。じゃあね | Amazing. See you.
+sort: To a friend or to a teacher?
+  To a friend: うん ; 分かんない ; じゃあね
+  To a teacher: はい ; 分かりません ; 失礼します
+build: Put the pieces in order.
+  明日 、 映画 、 見 に 行かない？ | Want to go and see a film tomorrow?
+  この ラーメン 、 まじで おいしい。 | This ramen is seriously good.
+? A friend says of the view: やばい！ She means ... | it is wonderful | it is closed | it is far | it is cheap | Young people use it both ways; the face decides.
+
+= Sentence endings | Hear よ, ね, な, ぞ and かな.
+|Ending|Effect
+|**よ**|I tell you something
+|**ね**|you agree, right?
+|**よね**|I think so, and you?
+|**かな**|I wonder
+|**な**|to oneself: how ...
+voc: Feelings in talk
+  かな | かな | I wonder
+  残念 | ざんねん | a pity
+  うらやましい | うらやましい | envious
+  懐かしい | なつかしい | dear from the past, nostalgic
+  もったいない | もったいない | a waste, too good to throw away
+  なるほど | なるほど | I see, indeed
+  使える | つかえる | can be used
+gap: Choose the ending.
+  明日、雨が降る[かな]。 | ですよか | ねか = I wonder if it will rain tomorrow.
+  今日は暑い[ね]。 | をね | だね = It is hot today, isn’t it?
+  あ、財布、落ちた[よ]。 | かな | だよ = Hey, you dropped your purse!
+match: Match the feeling and the word.
+  the smell of your old school = 懐かしい
+  bread in the bin = もったいない
+  a friend’s month in Hawaii = うらやましい
+  the concert is cancelled = 残念
+talk: The old photograph
+  Aiko: 懐かしいね。 | なつかしいね | That takes one back.
+  Ken: うん。みんな若いね。 | うん。みんな わかいね | Yes. Everybody is so young.
+  Aiko: この木、まだあるかな。 | この き、まだ あるかな | I wonder whether this tree is still there.
+  Ken: あるよ。昨日、上から落ちた。 | あるよ。きのう、うえから おちた | It is. I fell out of it yesterday.
+sort: Telling or sharing?
+  Telling news: 電車、来たよ ; 鍵、忘れたよ
+  Sharing: いい天気だね ; おいしいね
+build: Put the pieces in order.
+  まだ 使える の に 、 もったいない ね。 | It can still be used; what a waste, isn’t it?
+  トム は もう 着いた かな。 | I wonder if Tom has arrived yet.
+? To a stranger on the platform: 電車、来ます___. Which ending warns kindly? | よ | かな | な | か | New and useful for him: よ.
+
+= Explaining: んだ, のだ | Give or ask for the reason behind.
+**んです** (plain **んだ**) says: this is the background. 頭が痛い**んです**, it’s that I have a headache. Nouns and な take **な**: 病気**なんです**.
+voc: Reasons in talk
+  どうしたんですか | どうしたんですか | what is the matter
+  遅れる | おくれる | be late
+  事故 | じこ | accident
+  忙しい | いそがしい | busy
+  実は | じつは | to tell the truth
+  都合が悪い | つごうがわるい | not convenient
+  用事 | ようじ | something to do, errand
+gap: Choose the form.
+  どうして行かないの？ — 用事が[ある]んだ。 | あります | あって = Why are you not going? — I have something to do.
+  今日は[誕生日な]んです。 | 誕生日だ | 誕生日 = You see, today is my birthday.
+sort: Plain fact or explanation?
+  Fact: 頭が痛いです ; 電車が遅れました
+  Explanation: 頭が痛いんです ; 電車が遅れたんです
+talk: Late
+  Boss: また遅れましたね。どうしたんですか。 | また おくれましたね。どうしたんですか | Late again. What is the matter?
+  Ken: 電車が止まったんです。 | でんしゃが とまったんです | It’s that the train stopped.
+  Boss: どのぐらい？ | どのぐらい | For how long?
+  Ken: 実は、わたしが降りるまで。 | じつは、わたしが おりるまで | To tell the truth, until I got off.
+match: Match what you see and the question.
+  a friend is crying = どうしたの？
+  someone opens an umbrella = 雨が降っているんですか
+  a big suitcase = 旅行に行くんですか
+  candles on a cake = 誕生日なんですか
+build: Put the pieces in order.
+  実は 、 来月 結婚する ん です。 | The thing is, I am getting married next month.
+  どうして 泣いて いる の？ | Why are you crying?
+? Why does 寒いんですが ... make someone close the window? | it gives a reason and stops | it is an order | it is rude | it is a question about the weather | The request is left to the listener.
+
+= Men, women, old, young? | Hear how films color speech. | words
+Films give characters fixed endings; real people today mix far less strictly. Know them for reading.
+|Who, in fiction|“I”|Ending
+|rough man|俺 (おれ)|ぞ, ぜ
+|boy, gentle man|僕 (ぼく)|だよ
+|old lady of good family|わたくし|ですわ, かしら
+|wise old man|わし|じゃ
+voc: Fiction speech
+  俺 | おれ | I, rough and male
+  僕 | ぼく | I, of boys and men
+  わし | わし | I, old man in stories
+  かしら | かしら | I wonder, ladylike
+  お嬢様 | おじょうさま | young lady of a rich house
+  役割 | やくわり | role
+  方言 | ほうげん | dialect
+  魔法使い | まほうつかい | wizard
+  会話 | かいわ | conversation
+match: Match the line and the character.
+  俺は行くぞ！ = the hero
+  わしは百歳じゃ。 = the old wizard
+  雨かしら。 = the elegant lady
+  僕も行きたい。 = the little brother
+sort: Real talk or mostly fiction?
+  Real: 僕 ; だよ
+  Mostly fiction: わしは ... じゃ ; ですわ
+talk: Tom learned from cartoons
+  Tom: わしはトムじゃ。 | わしは トムじゃ | I be Tom. (wizard style)
+  Clerk: ... はい。 | ... はい | ... Yes.
+  Tom: 切手が欲しいぞ。 | きってが ほしいぞ | I want stamps! (hero style)
+  Clerk: 何枚でございますか、魔法使い様。 | なんまいでございますか、まほうつかいさま | How many, honored wizard?
+gap: Choose the safe word.
+  はじめまして。[わたし]はトムです。 | 俺 | わし = How do you do. I am Tom.
+  すみません、切手が[欲しいんですが]。 | 欲しいぞ | 欲しいのじゃ = Excuse me, I would like stamps.
+build: Put the pieces in order.
+  方言 は 温かくて おもしろい。 | Dialects are warm and interesting.
+  漫画 の 言葉 は 、 本当 の 会話 と 違う。 | The language of comics differs from real conversation.
+? A man says わたし in the office and 俺 with old friends. He is ... | normal | two-faced | a foreigner | an actor | Japanese lets the situation choose the “I”.
+
+= Group chat | Read messages among friends. | read
+voc: In the chat
+  既読 | きどく | “read” mark in a chat
+  集まる | あつまる | gather
+  遅刻 | ちこく | being late
+  了解 | りょうかい | got it, roger
+  場所 | ばしょ | place
+  スタンプ | スタンプ | sticker in a chat
+  ところ | ところ | place, spot
+read: Saturday, five friends
+  ユキ：明日、七時、駅でいい？ | ユキ：あした、しちじ、えきで いい | Yuki: Tomorrow, seven, at the station, all right?
+  ケン：了解！ | ケン：りょうかい | Ken: Got it!
+  アイコ：どこの駅？ | アイコ：どこの えき | Aiko: Which station?
+  ユキ：いつもの。 | ユキ：いつもの | Yuki: The usual.
+  （次の日）ケン：着いたよ。だれもいない。 | （つぎの ひ）ケン：ついたよ。だれも いない | (The next day) Ken: I’m here. Nobody around.
+  ユキ：わたしもいる。ケン、朝の七時？夜だよ。 | ユキ：わたしも いる。ケン、あさの しちじ？よるだよ | Yuki: I’m here too ... Ken, seven in the morning? It’s in the evening!
+  ケン：...じゃ、ユキはどうして今いるの？ | ケン：...じゃ、ユキは どうして いま いるの | Ken: ... Then why are you here now, Yuki?
+order: Put the chat in order.
+  ユキが時間を書く
+  ケンが「了解」と書く
+  アイコが駅を聞く
+  ケンが駅に着く
+match: Match the chat word and its use.
+  了解 = I have understood
+  既読 = the message was opened
+  スタンプ = a picture instead of words
+  いつもの = no name is needed
+gap: Choose the casual form.
+  だれも[いない]。 | いありません | いるない = Nobody is here.
+  どうして今[いるの]？ | いるだ | いますの = Why are you here now?
+build: Put the pieces in order.
+  夜 の 七時 に 駅 に 集まる。 | We gather at the station at seven in the evening.
+  場所 は いつも の ところ で いい？ | Is the usual place all right?
+? What went wrong first? | morning or evening was not said | the station moved | Ken was late | Aiko did not read | 七時 has two faces.
+sort: Which words save space?
+  Short for friends: 了解 ; いい？
+  Full and polite: 承知しました ; よろしいですか
+
+= I think that: と思う | Give an opinion or a guess.
+Plain sentence + **と思う**: 雨が降る**と思う**. Nouns and な keep だ: 本当**だと思う**. “I don’t think” puts the not inside: 降ら**ないと思う**.
+voc: Thinking
+  思う | おもう | think, feel
+  たぶん | たぶん | probably
+  きっと | きっと | surely
+  意見 | いけん | opinion
+  反対 | はんたい | against; opposite
+  賛成 | さんせい | in favor
+  増える | ふえる | increase
+  計画 | けいかく | plan
+  減る | へる | decrease
+gap: Choose the form.
+  明日は[雨だ]と思う。 | 雨 | 雨です = I think it will rain tomorrow.
+  彼は[来ない]と思う。 | 来ません | 来なくて = I don’t think he will come.
+  日本語は[面白い]と思う。 | 面白いだ | 面白だ = I think Japanese is interesting.
+sort: Sure or unsure?
+  Sure: きっと来る ; 来ると思っている, firmly
+  Unsure: たぶん来る ; 来るかな
+talk: Meeting
+  Boss: この計画、どう思いますか。 | この けいかく、どう おもいますか | What do you think of this plan?
+  Aiko: 賛成です。いいと思います。 | さんせいです。いいと おもいます | I am in favor. I think it is good.
+  Ken: 反対です。高いと思います。 | はんたいです。たかいと おもいます | I am against. I think it is expensive.
+  Boss: 二人とも正しいと思います。昼ご飯にしましょう。 | ふたりとも ただしいと おもいます。ひるごはんに しましょう | I think you are both right. Let us have lunch.
+build: Put the pieces in order.
+  これから 観光客 は もっと 増える と 思う。 | I think tourists will increase further.
+  あの 人 は 先生 だ と 思った。 | I thought that person was the teacher.
+match: Match the opinion and its opposite.
+  賛成 = 反対
+  きっと = たぶん
+  増える = 減る
+  正しい = 違う
+? Which is the natural way to say “I don’t think it is expensive”? | 高くないと思う | 高いと思わないだ | 高いじゃないと思う | 高いだと思わない | Negate the inner sentence.
+
+= He says that: と言う | Report words.
+「…」**と言った** quotes; plain form + **と言った** reports. Asked: 何**と言った**？ **という** also names: 「さくら」**という**店, a shop called Sakura.
+voc: Saying
+  言う | いう | say
+  伝える | つたえる | pass on, tell
+  頼む | たのむ | ask a favor, order
+  約束 | やくそく | promise
+  噂 | うわさ | rumor
+  名刺 | めいし | business card
+gap: Choose the form.
+  母は[忙しい]と言った。 | 忙しいだ | 忙しいです = My mother said she was busy.
+  「さくら」[という]店を知っている？ | といった | とは = Do you know a shop called Sakura?
+  トムは明日[来る]と言っていた。 | 来て | 来ない = Tom was saying he would come tomorrow.
+match: Match the words and the report.
+  「行きます」 = 行くと言った
+  「行きません」 = 行かないと言った
+  「元気です」 = 元気だと言った
+  「寒いです」 = 寒いと言った
+talk: The rumor
+  Yuki: ケンが会社をやめるという噂、聞いた？ | ケンが かいしゃを やめるという うわさ、きいた | Have you heard the rumor that Ken is quitting?
+  Aiko: だれが言ったの？ | だれが いったの | Who said so?
+  Yuki: ケンが言った。 | ケンが いった | Ken did.
+  Aiko: それは噂じゃないよ。 | それは うわさじゃないよ | That is not a rumor.
+build: Put the pieces in order.
+  母 に 、 すぐ 帰る と 伝えて ください。 | Please tell my mother that I will be home soon.
+  子供 が お腹 が 痛い と 言って いる。 | The child says his stomach hurts.
+? 日本人は「すみません」という言葉をよく使う: what does という do? | names the word | makes a question | means “because” | makes it past | The word called “sumimasen”.
+sort: Quote or name?
+  Quote: 行くと言った ; 何と言った？
+  Name: トムという人 ; 「雪」という本
+
+= Plans: つもり, 予定, よう | Say what you intend.
+|Form|Sense|Example
+|dictionary + **つもりだ**|intend|来年、結婚する**つもりだ**
+|dictionary + **予定だ**|it is scheduled|三時に着く**予定だ**
+|**う / よう** + と思う|I am thinking of|早く寝**ようと思う**
+The う-form alone is “let’s” among friends: 行**こう**, 食べ**よう**, し**よう**.
+voc: Intending
+  つもり | つもり | intention
+  予定 | よてい | schedule, plan
+  将来 | しょうらい | future
+  留学する | りゅうがくする | study abroad
+  貯金する | ちょきんする | save money
+  頑張る | がんばる | do one’s best
+  決める | きめる | decide
+voc: This year, last year, for
+  今年 | ことし | this year
+  去年 | きょねん | last year
+  ために | ために | in order to, for
+match: Match the verb and its “let’s”.
+  行く = 行こう
+  飲む = 飲もう
+  食べる = 食べよう
+  する = しよう
+  帰る = 帰ろう
+gap: Choose the form.
+  来年、日本に[留学する]つもりだ。 | 留学し | 留学して = I intend to study in Japan next year.
+  今夜は早く[寝よう]と思う。 | 寝ろう | 寝こう = I am thinking of going to bed early tonight.
+sort: Own will or timetable?
+  Own will: たばこをやめるつもりだ ; 早く起きようと思う
+  Timetable: 飛行機は九時に出る予定だ ; 会議は二時からの予定だ
+talk: New Year
+  Ken: 今年は毎日走るつもりだ。 | ことしは まいにち はしる つもりだ | This year I intend to run every day.
+  Aiko: 去年も言ったよ。 | きょねんも いったよ | You said so last year too.
+  Ken: 去年は毎日、走ろうと思った。 | きょねんは まいにち、はしろうと おもった | Last year I thought of running every day.
+  Aiko: なるほど。毎日「思った」ね。 | なるほど。まいにち おもったね | I see. Every day you “thought”.
+build: Put the pieces in order.
+  車 を 買う ため に 貯金 して いる。 | I am saving money in order to buy a car.
+  将来 、 先生 に なる つもり だ。 | In the future I intend to become a teacher.
+? 行かないつもりだ says ... | he intends not to go | he did not intend to go anywhere | he went by mistake | he must go | The not sits on the going.
+
+= An honest letter to myself | Read plans in plain style. | read
+voc: The letter
+  未来 | みらい | the future, far ahead
+  手紙 | てがみ | letter
+  開ける | あける | open
+  変わらない | かわらない | does not change
+  諦める | あきらめる | give up
+  誇り | ほこり | pride
+  ほこり | ほこり | dust
+  画家 | がか | painter
+  壁 | かべ | wall
+read: To Aiko, aged forty
+  四十歳のわたしへ。わたしは二十歳のあなただ。 | よんじゅっさいの わたしへ。わたしは はたちの あなただ | To me at forty. I am you at twenty.
+  あなたは有名な画家になったと思う。パリに住んでいると思う。 | あなたは ゆうめいな がかに なったと おもう。パリに すんでいると おもう | I think you have become a famous painter. I think you live in Paris.
+  もし違っても、怒らない。わたしは毎日絵をかくつもりだった。昨日はかかなかった。 | もし ちがっても、おこらない。わたしは まいにち えを かく つもりだった。きのうは かかなかった | If it is otherwise, I shall not be angry. I meant to draw every day. Yesterday I did not.
+  一つだけ約束してほしい。青い色を、まだ好きでいてほしい。 | ひとつだけ やくそくしてほしい。あおい いろを、まだ すきで いてほしい | I want you to promise just one thing. I want you still to love the color blue.
+  （裏に、四十歳の字で）箱はほこりだらけだった。壁は、先週、青くした。 | （うらに、よんじゅっさいの じで）はこは ほこりだらけだった。かべは、せんしゅう、あおくした | (On the back, in the handwriting of forty) The box was full of dust. Last week I painted the wall blue.
+match: Match the age and the sentence.
+  twenty, hope = 画家になったと思う
+  twenty, honest = 昨日はかかなかった
+  twenty, wish = 青い色を好きでいてほしい
+  forty, answer = 壁を青くした
+gap: Choose the form.
+  毎日絵をかく[つもりだった]。 | つもった | つもりかった = I meant to draw every day.
+  有名な画家に[なった]と思う。 | なって | なりました = I think you have become a famous painter.
+build: Put the pieces in order.
+  あなた は パリ に 住んで いる と 思う。 | I think you live in Paris.
+  先週 、 壁 を 青く した。 | Last week I made the wall blue.
+? Did forty keep the promise? | yes, on the wall | no, she forgot | yes, in Paris | nobody can tell | 壁は青くした: she still loves blue.
+sort: Came true or not known?
+  Came true: 青い色が好き
+  Not told: 有名な画家 ; パリ
+order: Put the letter’s thoughts in order.
+  画家になったと思う
+  違っても、怒らない
+  約束してほしい
+  壁は青くした
+
+= Look back: the two brothers | Use plain speech, reports and plans. | read
+voc: The brothers
+  仲がいい | なかがいい | be on good terms
+  喧嘩 | けんか | quarrel
+  畑 | はたけ | field
+  米 | こめ | rice, uncooked
+  運ぶ | はこぶ | carry
+  減らない | へらない | does not get less
+  抱き合う | だきあう | embrace each other
+  半分 | はんぶん | half
+  したばかり | したばかり | have only just done
+read: An old tale, retold for this lesson
+  二人の兄弟が隣に住んでいた。同じ畑の米を、半分ずつ分けた。 | ふたりの きょうだいが となりに すんでいた。おなじ はたけの こめを、はんぶんずつ わけた | Two brothers lived next to each other. They shared the rice of one field, half each.
+  兄は思った。「弟は結婚したばかりだ。お金が要ると思う。」夜、米を弟の家に運んだ。 | あには おもった。おとうとは けっこんしたばかりだ。おかねが いると おもう。よる、こめを おとうとの いえに はこんだ | The older one thought: “My brother has just married. I think he needs money.” At night he carried rice to his brother’s house.
+  弟も思った。「兄は一人だ。年を取ったら大変だと思う。」夜、米を兄の家に運んだ。 | おとうとも おもった。あには ひとりだ。としを とったら たいへんだと おもう。よる、こめを あにの いえに はこんだ | The younger one thought too: “My brother is alone. I think it will be hard when he grows old.” At night he carried rice to his brother’s house.
+  朝、二人は言った。「変だ。米が減らない。」 | あさ、ふたりは いった。へんだ。こめが へらない | In the morning both said: “Strange. The rice does not get less.”
+  三日目の夜、道で会った。何も言わなかった。米を置いて、笑った。 | みっかめの よる、みちで あった。なにも いわなかった。こめを おいて、わらった | On the third night they met on the road. They said nothing. They put down the rice and laughed.
+order: Put the tale in order.
+  米を分けた
+  兄が米を運んだ
+  弟も米を運んだ
+  「変だ」と言った
+  道で会った
+gap: Use what this category taught.
+  弟はお金が[要る]と思った。 | 要ります | 要って = He thought his brother needed money.
+  二人は何も[言わなかった]。 | 言うなかった | 言いなかった = The two said nothing.
+  米が[減らない]と言った。 | 減りない | 減るない = They said the rice did not get less.
+spot: Find the wrong lines.
+  明日は雨だと思う。
+  * この本は高いだ。 :: い-adjectives take no だ
+  日本に行ったことがある。
+  * 寝た前に、歯を磨く。 :: 前に follows the dictionary form: 寝る前に
+  * 彼は病気んだ。 :: Nouns need な: 病気なんだ
+build: Put the pieces in order.
+  弟 は 結婚した ばかり だ。 | My younger brother has just married.
+  二人 は 道 で 会って 、 笑った。 | The two met on the road and laughed.
+? Why did the rice not get less? | each gave the other the same | nobody ate | the field was large | a third man brought rice as well | Two gifts met in the dark.
+sort: Thought or done?
+  Thought: お金が要る ; 大変だ
+  Done: 米を運んだ ; 道で会った

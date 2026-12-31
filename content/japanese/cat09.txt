@@ -1,0 +1,752 @@
+= The body | Name the parts of the body. | words
+voc: From the top
+  頭 | あたま | head
+  顔 | かお | face
+  目 | め | eye
+  耳 | みみ | ear
+  鼻 | はな | nose
+  口 | くち | mouth
+  首 | くび | neck
+voc: Further down
+  肩 | かた | shoulder
+  腕 | うで | arm
+  指 | ゆび | finger
+  お腹 | おなか | belly
+  背中 | せなか | back
+  膝 | ひざ | knee
+voc: Elephant, animal, close
+  象 | ぞう | elephant
+  動物 | どうぶつ | animal
+  閉じる | とじる | close, shut
+sort: Above or below the neck?
+  Above: 鼻 ; 耳 ; 顔
+  Below: 膝 ; 腕 ; 背中
+match: Match the action and the part.
+  見る = 目
+  聞く = 耳
+  食べる = 口
+  書く = 指
+gap: Choose the word.
+  象は[鼻]が長い。 | 耳 | 膝 = An elephant’s trunk is long.
+  うさぎは[耳]が長い。 | 肩 | 首 = A rabbit’s ears are long.
+build: Put the pieces in order.
+  象 は 鼻 が 長い 動物 です。 | The elephant is an animal with a long trunk.
+  目 を 閉じて ください。 | Please close your eyes.
+? In 象は鼻が長い, what does は mark? | the topic, elephants | the long thing | the owner of the zoo | the subject of 長い | As for elephants: the trunk is long.
+
+= What hurts? | Describe pain and illness.
+**が痛い**, hurts: 頭**が痛い**です. **がする**, one feels: 寒気**がする**. **ひく**, catch: 風邪**をひいた**.
+voc: Unwell
+  痛い | いたい | painful, hurts
+  風邪 | かぜ | a cold
+  熱 | ねつ | fever
+  咳 | せき | cough
+  喉 | のど | throat
+  寒気 | さむけ | chill
+  気分が悪い | きぶんがわるい | feel sick
+gap: Choose the word.
+  頭が[痛い]です。 | 痛みい | 痛く = My head hurts.
+  風邪を[ひいた]。 | した | 取った = I caught a cold.
+  昨日から[熱]がある。 | 咳 | 喉 = I have had a fever since yesterday.
+match: Match the case and the sentence.
+  38.5 degrees = 熱があります
+  ate too much ice = お腹が痛いです
+  sang all night = 喉が痛いです
+  read in the dark for hours = 目が疲れました
+talk: Too cold
+  Mother: 顔が赤いよ。熱がある？ | かおが あかいよ。ねつが ある | Your face is red. Do you have a fever?
+  Son: うん。今日は学校へ行けない。 | うん。きょうは がっこうへ いけない | Yes. I cannot go to school today.
+  Mother: 三十六度。熱はないね。 | さんじゅうろくど。ねつは ないね | Thirty-six. There is no fever.
+  Son: じゃあ、気持ちの熱。 | じゃあ、きもちの ねつ | Then a fever of the heart.
+build: Put the pieces in order.
+  昨日 から 咳 が 止まらない。 | My cough has not stopped since yesterday.
+  気分 が 悪い ので 、 帰って も いい です か。 | I feel sick, so may I go home?
+? 医者に「歯が痛い」と言う. Which doctor is right? | the dentist, 歯医者 | the eye doctor, 目医者 | the vet, 獣医 | the tree doctor, 樹医 | 歯 is tooth.
+sort: Illness or place of pain?
+  Illness: 風邪 ; 熱 ; 咳
+  Place: 喉 ; 頭 ; お腹
+
+= At the doctor’s | Follow an examination. | talk
+voc: The examination
+  診察 | しんさつ | medical examination
+  症状 | しょうじょう | symptom
+  薬局 | やっきょく | pharmacy
+  注射 | ちゅうしゃ | injection
+  保険証 | ほけんしょう | health insurance card
+  食後 | しょくご | after meals
+  お大事に | おだいじに | get well soon
+  受ける | うける | receive, undergo
+  治る | なおる | heal, get well
+talk: Room 2
+  Doctor: どうしましたか。 | どうしましたか | What is the matter?
+  Tom: 三日前から喉が痛くて、咳が出ます。 | みっかまえから のどが いたくて、せきが でます | My throat has hurt for three days and I have a cough.
+  Doctor: 口を開けてください。「あー」と言ってください。 | くちを あけて ください。あーと いって ください | Open your mouth, please. Say “ah”.
+  Tom: ああ、そうですか。 | ああ、そうですか | Ah, is that so.
+  Doctor: いえ、「あー」だけで大丈夫です。 | いえ、あーだけで だいじょうぶです | No, just “ah” is fine.
+order: Put the visit in order.
+  保険証を出す
+  待つ
+  診察を受ける
+  薬局で薬をもらう
+gap: Choose the word.
+  この薬は一日三回、[食後]に飲んでください。 | 診察 | 注射 = Take this medicine three times a day after meals.
+  では、[お大事に]。 | おめでとう | いただきます = Well then, get well soon.
+match: Match the question and the answer.
+  どうしましたか = 喉が痛いです
+  いつからですか = 三日前からです
+  熱はありますか = はい、三十八度です
+  アレルギーはありますか = いいえ、ありません
+build: Put the pieces in order.
+  三日前 から 喉 が 痛い です。 | My throat has hurt for three days.
+  薬 は 食後 に 飲んで ください。 | Please take the medicine after meals.
+? In Japanese medicine is not eaten or taken but ... | drunk, 飲む | worn, 着る | done, する | read, 読む | 薬を飲む, even a tablet.
+sort: Who says it?
+  Doctor: どうしましたか ; お大事に
+  Patient: 喉が痛いです ; いつ治りますか
+
+= Good habits | Give advice about health.
+**た方がいい**, you had better: 寝**た方がいい**. **ない方がいい**, better not: 飲ま**ない方がいい**.
+voc: Healthy life
+  健康 | けんこう | health
+  運動 | うんどう | exercise
+  睡眠 | すいみん | sleep
+  甘い物 | あまいもの | sweet things
+  野菜 | やさい | vegetables
+  休む | やすむ | rest; be absent
+  体重 | たいじゅう | body weight
+  食べすぎる | たべすぎる | eat too much
+  足 | あし | foot, leg
+gap: Choose the form.
+  早く[寝た]方がいいですよ。 | 寝て | 寝ます = You had better go to bed early.
+  無理を[しない]方がいい。 | して | しなくて = You had better not overdo it.
+sort: Better do or better not?
+  Better do: 野菜を食べる ; 運動する ; 早く寝る
+  Better not: たばこを吸う ; 毎晩遅く食べる
+talk: Advice
+  Aiko: 運動した方がいいよ。 | うんどうした ほうが いいよ | You had better get some exercise.
+  Ken: しているよ。毎日、テレビで見ている。 | しているよ。まいにち、テレビで みている | I do. I watch it on television every day.
+  Aiko: 立った方がいいよ。 | たった ほうが いいよ | You had better stand up.
+  Ken: 分かった。立って見る。 | わかった。たって みる | All right. I will watch standing.
+build: Put the pieces in order.
+  疲れた 時 は 休んだ 方 が いい。 | When you are tired you had better rest.
+  甘い 物 は 食べすぎない 方 が いい。 | You had better not eat too many sweets.
+match: Match the complaint and the advice.
+  眠い = 早く寝た方がいい
+  喉が痛い = 話さない方がいい
+  熱がある = 病院に行った方がいい
+  足が痛い = 歩かない方がいい
+? たばこをやめた方がいい to one’s boss sounds ... | too direct | too polite | unclear | like praise of him | 方がいい can press; やめてはどうでしょう is softer.
+
+= The hundred-year-old | Read an interview. | read
+voc: The interview
+  長生き | ながいき | long life
+  秘訣 | ひけつ | secret of success
+  記者 | きしゃ | reporter
+  坂 | さか | slope, hill road
+  隣の人 | となりのひと | neighbor
+  文句 | もんく | complaint
+  笑顔 | えがお | smiling face
+  上る | のぼる | go up
+  少しずつ | すこしずつ | little by little, in small amounts
+read: On the hill
+  記者：百歳、おめでとうございます。長生きの秘訣は何ですか。 | きしゃ：ひゃくさい、おめでとうございます。ながいきの ひけつは なんですか | Reporter: Congratulations on your hundredth birthday. What is the secret of long life?
+  おばあさん：坂だね。店が坂の下にある。毎日、下りて、上る。 | おばあさん：さかだね。みせが さかの したに ある。まいにち、おりて、のぼる | Old lady: The hill. The shop is at the bottom. Every day I go down and up.
+  記者：食べ物は？ | きしゃ：たべものは | Reporter: And food?
+  おばあさん：少しずつ、だれかと食べる。一人の時は、鳥と食べる。 | おばあさん：すこしずつ、だれかと たべる。ひとりの ときは、とりと たべる | Old lady: A little at a time, with somebody. When alone, with the birds.
+  記者：ほかには？ | きしゃ：ほかには | Reporter: Anything else?
+  おばあさん：隣の人と毎朝喧嘩する。あの人に負けたくないから、早く起きる。もう九十八歳なのに、元気なんだよ。 | おばあさん：となりの ひとと まいあさ けんかする。あの ひとに まけたくないから、はやく おきる。もう きゅうじゅうはっさいなのに、げんきなんだよ | Old lady: Every morning I quarrel with the neighbor. I don’t want to lose to him, so I get up early. He is already ninety-eight and yet so lively.
+match: Match the secret and its use.
+  坂 = the legs
+  少しずつ = the belly
+  だれかと食べる = the heart
+  喧嘩 = a reason to get up
+gap: Choose the form.
+  一人の[時]は、鳥と食べる。 | 前 | 後 = When I am alone I eat with the birds.
+  もう九十八歳[なのに]、元気だ。 | だから | ので = Though already ninety-eight, he is lively.
+build: Put the pieces in order.
+  毎日 坂 を 上ったり 下りたり する。 | Every day I go up and down the hill.
+  長生き の 秘訣 は 何 です か。 | What is the secret of long life?
+? What is the neighbor to her, really? | a friend she needs | an enemy | a doctor | a stranger to her | A quarrel every morning is a visit.
+sort: From her list or not?
+  Her list: 坂 ; 鳥 ; 喧嘩
+  Not hers: 薬 ; 注射
+
+= The house | Name rooms and furniture. | words
+voc: Rooms
+  玄関 | げんかん | entrance hall
+  居間 | いま | living room
+  寝室 | しんしつ | bedroom
+  風呂 | ふろ | bath
+  庭 | にわ | garden
+  階段 | かいだん | stairs
+  屋根 | やね | roof
+  スリッパ | スリッパ | slippers
+voc: Things in it
+  布団 | ふとん | futon bedding
+  畳 | たたみ | straw mat floor
+  棚 | たな | shelf
+  押し入れ | おしいれ | closet for bedding
+  引き出し | ひきだし | drawer
+match: Match the room and the act.
+  玄関 = 靴を脱ぐ
+  台所 = 料理する
+  寝室 = 寝る
+  風呂 = 体を洗う
+  庭 = 花に水をやる
+sort: Japanese style or Western style?
+  Japanese: 畳 ; 布団 ; 押し入れ
+  Western: ベッド ; ソファー ; カーペット
+gap: Choose the word.
+  [玄関]で靴を脱いでください。 | 屋根 | 引き出し = Please take off your shoes in the entrance hall.
+  布団は朝、[押し入れ]に入れる。 | 階段 | 庭 = In the morning one puts the futon in the closet.
+build: Put the pieces in order.
+  猫 が 屋根 の 上 で 寝て いる。 | The cat is asleep on the roof.
+  古い 家 に は 畳 の 部屋 が ある。 | In old houses there is a room with straw mats.
+? Rooms are measured in 畳. A “six-jō” room is ... | about ten square meters | six meters long | six rooms | sixty square meters in size | One mat is a little over 1.6 square meters.
+talk: Shoes
+  Aiko: あ、スリッパを脱いでください。畳ですから。 | あ、スリッパを ぬいで ください。たたみですから | Oh, please take off the slippers. It is a mat room.
+  Tom: はい。... トイレにもスリッパがありますね。 | はい。... トイレにも スリッパが ありますね | Yes. ... There are slippers in the toilet too.
+  Aiko: ええ。それは、トイレの外で ... 脱ぎます ... | ええ。それは、トイレの そとで ... ぬぎます | Yes. Those one takes off ... outside the toilet ...
+  Tom: ... すみません。今、分かりました。 | ... すみません。いま、わかりました | ... I am sorry. Now I understand.
+
+= Has been done: てある, ておく | Speak of things prepared.
+|Form|Sense|Example
+|**ている**|state|窓が開い**ている**, is open
+|**てある**|somebody did it on purpose|窓が開け**てある**, has been opened
+|**ておく**|do it in advance, leave so|窓を開け**ておく**
+voc: Getting ready
+  用意 | ようい | preparation
+  飾る | かざる | decorate
+  並べる | ならべる | set out in a row
+  冷やす | ひやす | cool, chill
+  張る | はる | stick, put up
+  客 | きゃく | guest
+  復習する | ふくしゅうする | review, go over
+  そのまま | そのまま | just as it is
+gap: Choose the form.
+  ビールを冷やし[ておく]。 | てある | ている = I will put the beer in the fridge in advance.
+  壁に地図が張っ[てある]。 | ておく | てみる = A map has been put up on the wall.
+match: Match the plan and the preparation.
+  旅行に行く = ホテルを予約しておく
+  客が来る = 掃除しておく
+  試験がある = 復習しておく
+  夜、暑い = 窓を開けておく
+sort: Nature or someone’s hand?
+  By itself: 窓が開いている ; 電気がついている
+  Someone’s hand: 窓が開けてある ; 花が飾ってある
+talk: Ready
+  Mother: 皿は？ | さらは | The plates?
+  Ken: もう並べてあるよ。 | もう ならべて あるよ | They are already set out.
+  Mother: 飲み物は？ | のみものは | The drinks?
+  Ken: 冷やしてある。 | ひやして ある | Chilled.
+  Mother: ケーキは？ | ケーキは | The cake?
+  Ken: ... 食べてある。 | ... たべて ある | ... Has been eaten.
+build: Put the pieces in order.
+  テーブル に 花 が 飾って ある。 | Flowers have been arranged on the table.
+  旅行 の 前 に 地図 を 買って おく。 | Before the trip I will buy a map.
+? そのままにしておいてください asks you to ... | leave it as it is | throw it away | put it in a row | do it again now | そのまま, as it is.
+
+= Housework and rubbish | Read the rules of sorting. | read
+voc: Housework
+  洗濯 | せんたく | washing clothes
+  干す | ほす | hang out to dry
+  ごみ | ごみ | rubbish
+  燃える | もえる | burn
+  分ける | わける | divide, sort
+  出す | だす | put out, hand in
+  資源 | しげん | resources, recyclables
+voc: Wipe, laundry, crow
+  拭く | ふく | wipe
+  洗濯物 | せんたくもの | laundry
+  カラス | カラス | crow
+|Day|Rubbish
+|月, 木|燃えるごみ
+|火|プラスチック
+|第二水曜日|燃えないごみ
+|金|資源: 紙, 缶, 瓶
+read: Notice at the collection place
+  ごみは朝八時までに出してください。前の夜に出さないでください。カラスが来ます。 | ごみは あさ はちじまでに だして ください。まえの よるに ださないで ください。カラスが きます | Put rubbish out by eight in the morning. Do not put it out the night before. The crows come.
+  瓶は洗って、金曜日に出してください。 | びんは あらって、きんようびに だして ください | Wash bottles and put them out on Friday.
+  （手で書いてある）カラスは水曜日を知っています。 | （てで かいてある）カラスは すいようびを しっています | (Written by hand) The crows know about Wednesdays.
+sort: Which day?
+  月, 木: 魚の骨 ; 古いタオル
+  金: 新聞 ; 缶 ; 瓶
+  第二水曜日: 割れた皿
+gap: Choose the word.
+  今日は[燃える]ごみの日です。 | 干す | 出す = Today is the day for burnable rubbish.
+  八時[までに]出してください。 | まで | から = Please put it out by eight.
+match: Match the job and the verb.
+  洗濯物 = 干す
+  ごみ = 分ける
+  皿 = 洗う
+  床, floor = 拭く
+build: Put the pieces in order.
+  ごみ は 前 の 夜 に 出さないで ください。 | Please do not put rubbish out the night before.
+  天気 が いい から 、 洗濯物 を 干した。 | The weather was fine, so I hung out the washing.
+? 八時まで待つ and 八時までに出す: what is the difference? | up to eight; at the latest by eight | none at all in modern Japanese speech | before eight; after eight | morning; evening of the day | までに sets a limit.
+talk: The first Tuesday
+  Neighbor: それは燃えないごみですよ。 | それは もえない ごみですよ | That is non-burnable rubbish.
+  Tom: 燃えますよ。昨日、燃えました。 | もえますよ。きのう、もえました | It does burn. It burned yesterday.
+  Neighbor: ... 何をしたんですか。 | ... なにを したんですか | ... What did you do?
+
+= Moving house | Read an ad and choose a flat. | words
+voc: Renting
+  引っ越す | ひっこす | move house
+  家賃 | やちん | rent
+  敷金 | しききん | deposit
+  礼金 | れいきん | “thank-you” money to the owner
+  不動産屋 | ふどうさんや | real estate agent
+  日当たり | ひあたり | sunlight in a room
+  徒歩 | とほ | on foot
+  ペット | ペット | pet
+  電気代 | でんきだい | electricity bill
+|Ad|Reading
+|1K|one room and a kitchen
+|2LDK|two rooms, living-dining-kitchen
+|駅徒歩5分|five minutes’ walk from the station
+|築30年|built 30 years ago
+match: Match the ad and the sense.
+  徒歩十分 = ten minutes on foot
+  築四十年 = forty years old
+  日当たり良好 = plenty of sun
+  ペット可 = pets allowed
+  礼金なし = no thank-you money
+sort: Paid once or every month?
+  Once: 敷金 ; 礼金
+  Every month: 家賃 ; 電気代
+gap: Choose the word.
+  来月、大阪に[引っ越す]。 | 借りる | 払う = Next month I move to Osaka.
+  駅から[徒歩]五分です。 | 家賃 | 部屋 = It is five minutes on foot from the station.
+talk: Very bright
+  Agent: 日当たりがとてもいい部屋です。 | ひあたりが とても いい へやです | It is a very sunny room.
+  Tom: いいですね。... 屋根は？ | いいですね。... やねは | Nice. ... And the roof?
+  Agent: 来月、直します。 | らいげつ、なおします | We will repair it next month.
+build: Put the pieces in order.
+  駅 から 近くて 、 家賃 が 安い 部屋 を 探して います。 | I am looking for a room near the station with a low rent.
+  ペット を 飼って も いい です か。 | May I keep pets?
+? 築1年, 駅徒歩1分, 家賃 very low. What would a careful person ask? | why it is so cheap | for the color of the door | for the owner’s age | whether trains exist there | Maybe the trains run through it.
+
+= The house on Tuesday | Read a story of one house. | read
+voc: The house
+  古い | ふるい | old
+  軋む | きしむ | creak
+  柱 | はしら | pillar
+  傷 | きず | scratch, wound
+  身長 | しんちょう | height of a person
+  測る | はかる | measure
+  壊す | こわす | break, pull down
+voc: Build, carpenter
+  建てる | たてる | build
+  大工 | だいく | carpenter
+  見つける | みつける | find
+read: The pillar
+  古い家を買った。壊して、新しい家を建てるつもりだった。 | ふるい いえを かった。こわして、あたらしい いえを たてる つもりだった | I bought an old house. I meant to pull it down and build a new one.
+  台所の柱に、小さい線がたくさんあった。「ケン五歳」「ユキ三歳」「ケン六歳」... | だいどころの はしらに、ちいさい せんが たくさん あった。ケン ごさい、ユキ さんさい、ケン ろくさい | On the kitchen pillar there were many small lines. “Ken 5”, “Yuki 3”, “Ken 6” ...
+  一番上の線は「ケン十八歳」。その隣に、「母」という線。ケンの線より低い。 | いちばん うえの せんは ケン じゅうはっさい。その となりに、ははと いう せん。ケンの せんより ひくい | The top line was “Ken 18”. Next to it a line called “mother”. It was lower than Ken’s.
+  大工さんが聞いた。「柱も壊しますか。」 | だいくさんが きいた。はしらも こわしますか | The carpenter asked, “Shall I pull down the pillar too?”
+  今、新しい家の台所に、古い柱が一本ある。先週、娘が一本目の線をかいた。 | いま、あたらしい いえの だいどころに、ふるい はしらが いっぽん ある。せんしゅう、むすめが いっぽんめの せんを かいた | Now there is one old pillar in the kitchen of the new house. Last week my daughter drew her first line.
+order: Put the story in order.
+  古い家を買う
+  柱の線を見つける
+  大工さんが聞く
+  新しい家に古い柱を残す
+  娘が線をかく
+match: Match the line and its message.
+  ケン五歳 = a small boy
+  ケン十八歳 = he may soon leave
+  母 = she became the smaller one
+  娘の線 = the pillar goes on living
+gap: Choose the form.
+  家を壊す[つもりだった]。 | 予定った | つもった = I had meant to pull the house down.
+  柱に線が[かいてあった]。 | かいておいた人 | かきてある = Lines had been drawn on the pillar.
+build: Put the pieces in order.
+  新しい 家 に 古い 柱 が 一本 ある。 | There is one old pillar in the new house.
+  母 の 線 は 息子 の 線 より 低い。 | The mother’s line is lower than the son’s.
+? The answer to 柱も壊しますか is not in the text. How do we know it? | the pillar stands in the new house | the carpenter left | the daughter asked | the house was sold to a museum | The next line shows it.
+sort: Broken or kept?
+  Broken: 屋根 ; 古い壁
+  Kept: 柱 ; 線
+
+= At work | Name jobs, tools and the working day. | words
+voc: The working day
+  出勤する | しゅっきんする | go to work
+  残業 | ざんぎょう | overtime
+  給料 | きゅうりょう | salary
+  会議室 | かいぎしつ | meeting room
+  書類 | しょるい | documents
+  締め切り | しめきり | deadline
+  休暇 | きゅうか | leave, vacation
+  出張 | しゅっちょう | business trip
+  えらい | えらい | admirable, great
+match: Match the word and the case.
+  残業 = it is 21:00 and the office is light
+  締め切り = by Friday at noon
+  休暇 = two weeks by the sea
+  給料 = on the 25th of the month
+  出張 = to Osaka for the company
+sort: Pleasant or not?
+  Pleasant: 休暇 ; 給料日
+  Not so: 残業 ; 締め切り
+gap: Choose the word.
+  [締め切り]は明日です。 | 会議室 | 給料 = The deadline is tomorrow.
+  来週、大阪へ[出張]する。 | 残業 | 書類 = Next week I go to Osaka on business.
+talk: The good employee
+  Boss: 今日も残業ですか。 | きょうも ざんぎょうですか | Overtime again today?
+  Ken: はい、書類がたくさんあります。 | はい、しょるいが たくさん あります | Yes, there are many documents.
+  Boss: えらいですね。何の書類ですか。 | えらいですね。なんの しょるいですか | Admirable. What documents?
+  Ken: 休暇の書類です。 | きゅうかの しょるいです | The ones for my vacation.
+build: Put the pieces in order.
+  会議 は 三階 の 会議室 で あります。 | The meeting is in the meeting room on the third floor.
+  給料 は 安い が 、 仕事 は おもしろい。 | The pay is low but the work is interesting.
+? お先に失礼します on leaving the office means ... | excuse me for going first | please go before me | I was late | see you never again | The answer: お疲れ様でした.
+
+= Learning at school and later | Say how you study.
+|Pair|Sense
+|習う / 学ぶ|learn from someone / learn, study deeply
+|覚える / 忘れる|memorize / forget
+|合格する / 落ちる|pass / fail
+|得意 / 苦手|good at / weak at
+voc: Studying
+  習う | ならう | learn, take lessons in
+  合格する | ごうかくする | pass an exam
+  落ちる | おちる | fail; fall
+  得意 | とくい | good at
+  苦手 | にがて | weak at
+  質問 | しつもん | question
+  成績 | せいせき | marks, results
+  数学 | すうがく | mathematics
+  試験 | しけん | exam
+gap: Choose the word.
+  祖母に料理を[習った]。 | 覚えられた | 落ちた = I learned cooking from my grandmother.
+  数学は[苦手]です。 | 苦い | 合格 = I am weak at mathematics.
+  試験に[合格]した。 | 質問 | 成績 = I passed the exam.
+sort: Good or bad news?
+  Good: 合格した ; 成績が上がった
+  Bad: 落ちた ; 単語を忘れた
+talk: Results
+  Mother: 試験、どうだった？ | しけん、どうだった | How was the exam?
+  Son: 質問は簡単だった。 | しつもんは かんたんだった | The questions were easy.
+  Mother: よかったね！ | よかったね | How nice!
+  Son: うん。答えが難しかった。 | うん。こたえが むずかしかった | Yes. The answers were difficult.
+match: Match the person and the sentence.
+  a violin pupil = 先生に習っている
+  a child who stands at the board = 質問に答える
+  a proud father = 娘が大学に合格した
+  a night before the test = 単語を覚える
+build: Put the pieces in order.
+  話す の は 得意 だ が 、 書く の は 苦手 だ。 | I am good at speaking but weak at writing.
+  先生 、 質問 して も いい です か。 | Teacher, may I ask a question?
+? 話す**の**は得意: what does の do? | turns the verb into a noun | makes a question | shows an owner | marks a finished past action | Speaking is my strength.
+
+= Computers and phones | Handle the words on a screen. | words
+voc: On the screen
+  検索 | けんさく | search
+  保存 | ほぞん | save
+  削除 | さくじょ | delete
+  設定 | せってい | settings
+  送信 | そうしん | sending
+  画面 | がめん | screen
+  暗証番号 | あんしょうばんごう | PIN code
+voc: Power, type in, alas
+  電源 | でんげん | power switch
+  入力 | にゅうりょく | input, typing in
+  忘れてしまった | わすれてしまった | forgot, alas
+match: Match the button and its use.
+  検索 = find something
+  保存 = keep the file
+  削除 = throw it away
+  送信 = off it goes
+  戻る = go back
+sort: Safe or careful?
+  Safe: 検索 ; 戻る ; 保存
+  Careful: 削除 ; 送信
+gap: Choose the word.
+  写真を間違えて[削除]してしまった。 | 保存 | 設定 = I deleted the photograph by mistake.
+  [暗証番号]を入力してください。 | 画面 | 送信 = Please enter your PIN code.
+> **てしまう** adds: completely, or alas. 忘れ**てしまった**; in talk 忘れ**ちゃった**.
+talk: Help for grandmother
+  Grandmother: 画面が消えちゃった。 | がめんが きえちゃった | The screen has gone dark.
+  Yuki: 電源を入れてみて。 | でんげんを いれてみて | Try switching it on.
+  Grandmother: ついた！ユキは天才だね。 | ついた！ユキは てんさいだね | It is on! You are a genius.
+build: Put the pieces in order.
+  電車 の 中 に 傘 を 忘れて しまった。 | I left my umbrella in the train, alas.
+  この 写真 を 送って も いい？ | May I send this photograph?
+? 食べちゃった from a child with chocolate on the chin means ... | I have eaten it, oops | I want to eat | I will not eat | let us eat | ちゃった = てしまった.
+
+= Looking for work | Read an ad and a short interview. | talk
+voc: The ad
+  募集 | ぼしゅう | wanted, recruiting
+  時給 | じきゅう | hourly pay
+  経験者 | けいけんしゃ | experienced person
+  未経験 | みけいけん | no experience
+  履歴書 | りれきしょ | curriculum vitae
+  週三日 | しゅうみっか | three days a week
+  長所 | ちょうしょ | strong point
+  短所 | たんしょ | weak point
+  正直 | しょうじき | honest
+  歓迎 | かんげい | welcome
+match: Match the ad and the sense.
+  スタッフ募集 = staff wanted
+  未経験者歓迎 = beginners welcome
+  時給千二百円 = 1,200 yen an hour
+  週三日から = at least three days a week
+talk: At the bakery
+  Owner: どうしてパン屋で働きたいんですか。 | どうして パンやで はたらきたいんですか | Why do you want to work in a bakery?
+  Tom: 朝のパンのにおいが好きなんです。 | あさの パンの においが すきなんです | I like the smell of bread in the morning.
+  Owner: 朝四時ですよ。 | あさ よじですよ | It is four in the morning.
+  Tom: ... 昼のパンのにおいも好きです。 | ... ひるの パンの においも すきです | ... I also like the smell of bread at noon.
+  Owner: 長所は？ | ちょうしょは | Your strong point?
+  Tom: 正直です。 | しょうじきです | I am honest.
+  Owner: ... そうですね。明日から来てください。昼から。 | ... そうですね。あしたから きて ください。ひるから | ... So I see. Please come from tomorrow. From noon.
+sort: Strong point or weak point?
+  Strong: 正直 ; 早く起きる
+  Weak: 遅刻が多い ; すぐ諦める
+gap: Choose the word.
+  [履歴書]を持ってきてください。 | 時給 | 募集 = Please bring your curriculum vitae.
+  パン屋で[働きたい]です。 | 働いたい | 働くたい = I want to work in a bakery.
+build: Put the pieces in order.
+  経験 は ありません が 、 頑張ります。 | I have no experience, but I will do my best.
+  週 に 三日 働きたい と 思って います。 | I would like to work three days a week.
+? Why did the owner take him? | he told the truth | he came at four | he had experience | he asked for little money | 正直です, and it was shown.
+
+= The last bus driver | Read a work story. | read
+voc: The driver
+  運転手 | うんてんしゅ | driver
+  定年 | ていねん | retirement age
+  乗客 | じょうきゃく | passenger
+  花束 | はなたば | bunch of flowers
+  バス停 | バスてい | bus stop
+  手を振る | てをふる | wave one’s hand
+  最後 | さいご | last, end
+  助ける | たすける | help, save
+  最初 | さいしょ | first, beginning
+read: Line 7, 18:05
+  四十年間、同じ道を運転した。今日が最後だ。だれにも言わなかった。 | よんじゅうねんかん、おなじ みちを うんてんした。きょうが さいごだ。だれにも いわなかった | For forty years I drove the same road. Today is the last. I told nobody.
+  最初のバス停で、いつものおばあさんが乗った。「お疲れ様でした」と言った。まだ朝なのに。 | さいしょの バスていで、いつもの おばあさんが のった。おつかれさまでしたと いった。まだ あさなのに | At the first stop the usual old lady got on. “Thank you for your work,” she said. Though it was still morning.
+  次のバス停に、もう乗らない人たちが立っていた。大人になった学生たちだった。手を振った。 | つぎの バスていに、もう のらない ひとたちが たっていた。おとなに なった がくせいたちだった。てを ふった | At the next stop stood people who no longer took the bus. They were schoolchildren who had grown up. They waved.
+  終点で、花束を持った女の子が言った。「お母さんを、三千回、遅刻から助けてくれて、ありがとうございます。」 | しゅうてんで、はなたばを もった おんなのこが いった。おかあさんを、さんぜんかい、ちこくから たすけてくれて、ありがとうございます | At the last stop a girl with a bunch of flowers said, “Thank you for saving my mother three thousand times from being late.”
+  待つのは、わたしの仕事ではなかった。でも、待った。みんな、知っていた。 | まつのは、わたしの しごとでは なかった。でも、まった。みんな、しっていた | Waiting was not my job. But I waited. Everybody knew.
+order: Put the last day in order.
+  いつものおばあさんが乗る
+  大人になった学生たちが手を振る
+  終点に着く
+  女の子が花束をあげる
+match: Match the person and the reason to thank.
+  おばあさん = 四十年間、毎日乗った
+  学生たち = 毎朝学校に行けた
+  お母さん = 三千回、間に合った
+  運転手 = みんな、知っていた
+gap: Choose the form.
+  まだ朝[なのに]、「お疲れ様でした」と言った。 | だから | なので = Though it was still morning she said “thank you for your work”.
+  [待つの]は、仕事ではなかった。 | 待っての | 待つな = Waiting was not my job.
+build: Put the pieces in order.
+  みんな が バス停 で 手 を 振って いた。 | Everybody was waving at the bus stop.
+  四十年間 、 同じ 道 を 運転 した。 | I drove the same road for forty years.
+? What had he done beyond his duty? | waited for late people | driven faster | sold flowers | taught the schoolchildren | 待った: three thousand times.
+sort: Duty or gift?
+  Duty: 運転する ; 時間を守る
+  Gift: 待つ ; 毎日名前を呼ぶ
+
+= The year in feasts | Name the feasts of Japan. | words
+voc: The feasts
+  お正月 | おしょうがつ | New Year
+  節分 | せつぶん | bean-throwing day, February
+  花見 | はなみ | cherry-blossom viewing
+  七夕 | たなばた | star festival, July
+  お盆 | おぼん | feast of the ancestors, August
+  紅葉 | こうよう | autumn colors
+  大晦日 | おおみそか | New Year’s Eve
+voc: Rice cake, bean, wish, demon
+  餅 | もち | rice cake
+  豆 | まめ | bean
+  願い | ねがい | wish
+  鬼 | おに | demon
+order: Put the year in order.
+  お正月
+  節分
+  花見
+  七夕
+  お盆
+  大晦日
+match: Match the feast and the custom.
+  お正月 = 餅を食べる
+  節分 = 豆をまく
+  七夕 = 願いを紙に書く
+  お盆 = 先祖の墓に行く
+  花見 = 桜の下で食べる
+sort: Cold or warm months?
+  Cold: お正月 ; 節分 ; 大晦日
+  Warm: 七夕 ; お盆
+gap: Choose the word.
+  [お盆]に、みんな田舎へ帰る。 | 節分 | 花見 = At the feast of the ancestors everybody goes back to the country.
+  あけまして[おめでとう]ございます。 | ありがとう | お疲れ様で = Happy New Year!
+build: Put the pieces in order.
+  お正月 に は 家族 と 餅 を 食べる。 | At New Year I eat rice cakes with my family.
+  七夕 に は 願い を 紙 に 書く。 | At the star festival one writes a wish on paper.
+? At 節分 one shouts 鬼は外、福は内！ What goes out? | the demon | good luck | the beans of last year | the guest | 福, luck, comes in.
+talk: The wish
+  Ken: 願い、何と書いた？ | ねがい、なんと かいた | What wish did you write?
+  Daughter: 「お父さんの字が読めますように。」 | おとうさんの じが よめますように | “May I be able to read father’s handwriting.”
+
+= Seasons and their words | Hear why Japanese greets with weather.
+|Season|Words
+|春|暖かい warm, 桜, 花粉症
+|夏|蒸し暑い sultry, 花火 fireworks, 蝉 cicada
+|秋|涼しい cool, 紅葉, 月見 moon viewing
+|冬|寒い, 雪 snow, 炬燵 heated table
+voc: Season words
+  暖かい | あたたかい | warm, of weather
+  蒸し暑い | むしあつい | sultry
+  涼しい | すずしい | cool
+  花火 | はなび | fireworks
+  蝉 | せみ | cicada
+  雪 | ゆき | snow
+  梅雨 | つゆ | rainy season
+  月見 | つきみ | moon viewing
+  炬燵 | こたつ | heated table with a blanket
+sort: Which season?
+  夏: 蝉 ; 花火 ; 蒸し暑い
+  秋: 紅葉 ; 月見
+  冬: 雪 ; 炬燵
+gap: Choose the word.
+  六月は[梅雨]で、毎日雨だ。 | 雪 | 花火 = June is the rainy season and it rains every day.
+  秋になって、[涼しく]なった。 | 涼しいに | 涼しに = Autumn came and it became cool.
+match: Match the greeting and the month.
+  暖かくなりましたね = 四月
+  毎日暑いですね = 八月
+  涼しくなりましたね = 十月
+  寒くなりましたね = 十二月
+talk: In the lift
+  Neighbor: 暑いですね。 | あついですね | Hot, isn’t it?
+  Tom: はい、三十五度です。明日は三十六度です。 | はい、さんじゅうごどです。あしたは さんじゅうろくどです | Yes, 35 degrees. Tomorrow 36.
+  Neighbor: ... そうですか。 | ... そうですか | ... Is that so.
+  Tom: ... 「ですね」だけでいいんですね。 | ... ですねだけで いいんですね | ... Just “isn’t it” is enough, right?
+build: Put the pieces in order.
+  夏 の 夜 、 川 で 花火 を 見た。 | On a summer night I saw fireworks by the river.
+  今年 は 雪 が 多い です ね。 | There is much snow this year, isn’t there?
+? 暑いですね in the lift asks for ... | そうですね, agreement | the exact temperature | an open window | an explanation of summer | Weather is a handshake.
+
+= New Year’s cards | Read and write a greeting. | read
+voc: The card
+  年賀状 | ねんがじょう | New Year’s card
+  昨年 | さくねん | last year, formal
+  お世話になる | おせわになる | be helped, be in someone’s care
+  本年 | ほんねん | this year, formal
+  届く | とどく | arrive, be delivered
+  干支 | えと | animal of the year
+  便り | たより | news, letter
+  虫 | むし | insect
+  毎年 | まいとし | every year
+read: Two cards
+  あけましておめでとうございます。昨年は大変お世話になりました。本年もよろしくお願いいたします。山田 | あけまして おめでとうございます。さくねんは たいへん おせわに なりました。ほんねんも よろしく おねがいいたします。やまだ | Happy New Year. Thank you very much for all your help last year. I ask for your kindness again this year. Yamada
+  二枚目は、小学校の先生からだった。「お元気ですか。まだ虫が好きですか。」 | にまいめは、しょうがっこうの せんせいからだった。おげんきですか。まだ むしが すきですか | The second was from my primary school teacher. “How are you? Do you still like insects?”
+  三十年、毎年、同じ質問が届く。 | さんじゅうねん、まいとし、おなじ しつもんが とどく | For thirty years the same question has arrived every year.
+  わたしは虫の学者になった。毎年、「はい」と書く。 | わたしは むしの がくしゃに なった。まいとし、はいと かく | I have become a scholar of insects. Every year I write “yes”.
+sort: Formula or personal?
+  Formula: 昨年はお世話になりました ; 本年もよろしく
+  Personal: まだ虫が好きですか
+gap: Fill the card.
+  昨年は大変[お世話]になりました。 | お願い | お元気 = Thank you for all your help last year.
+  本年も[よろしく]お願いいたします。 | おめでとう | ありがとう = I ask for your kindness again this year.
+order: Put the card in order.
+  あけましておめでとうございます
+  昨年はお世話になりました
+  本年もよろしくお願いいたします
+  日付と名前, date and name
+build: Put the pieces in order.
+  先生 から 年賀状 が 届いた。 | A New Year’s card arrived from my teacher.
+  昨年 は 大変 お世話 に なりました。 | Thank you very much for all your help last year.
+? A family in mourning sends no 年賀状. What do friends do? | send a quiet card later | send two cards | ring the bell | send flowers for the wedding | おめでとう would hurt.
+match: Match the formal and the everyday word.
+  昨年 = 去年
+  本年 = 今年
+  大変 = とても
+  いたします = します
+
+= A festival night | Follow a street festival. | talk
+voc: The festival
+  祭り | まつり | festival
+  屋台 | やたい | food stall
+  神輿 | みこし | portable shrine
+  太鼓 | たいこ | drum
+  浴衣 | ゆかた | summer kimono
+  金魚すくい | きんぎょすくい | goldfish scooping
+  神社 | じんじゃ | shrine
+  混む | こむ | get crowded
+  破れる | やぶれる | tear, get torn
+  焼きそば | やきそば | fried noodles
+match: Match the word and what one does.
+  神輿 = みんなで担ぐ, carry on the shoulders
+  太鼓 = たたく, beat
+  浴衣 = 着る
+  屋台 = 焼きそばを買う
+talk: Three tries
+  Child: おじさん、金魚すくい、一回！ | おじさん、きんぎょすくい、いっかい | One go at the goldfish, please!
+  Man: はい、三百円。 | はい、さんびゃくえん | Here you are, three hundred yen.
+  Child: ... あ、破れちゃった。 | ... あ、やぶれちゃった | ... Oh, it tore.
+  Man: もう一回？ | もう いっかい | Once more?
+  Child: ... お父さん、大きい魚は、どこで買える？ | ... おとうさん、おおきい さかなは、どこで かえる | ... Dad, where can one buy a big fish?
+gap: Choose the word.
+  神社の前は人で[混んで]いる。 | 混みて | 混って = It is crowded in front of the shrine.
+  姉は[浴衣]を着て、祭りに行った。 | 太鼓 | 神輿 = My sister put on a summer kimono and went to the festival.
+build: Put the pieces in order.
+  祭り の 夜 は 遅く まで 太鼓 の 音 が する。 | On festival night one hears the drums until late.
+  屋台 で 焼きそば を 買って 食べた。 | I bought fried noodles at a stall and ate them.
+sort: Eye or ear?
+  Eye: 花火の光 ; 浴衣の色
+  Ear: 太鼓の音 ; 「わっしょい！」
+? わっしょい！ is ... | the cry of those who carry the shrine | the name of the god who lives in the shrine | the price of the goldfish at the stall | a dish | It keeps the steps together.
+order: Put the evening in order.
+  浴衣を着る
+  神社まで歩く
+  屋台で食べる
+  花火を見る
+  眠い子を連れて帰る
+
+= Look back: a year in one street | Use Stage 2 as a whole. | read
+voc: The street
+  通り | とおり | street
+  豆腐屋 | とうふや | tofu maker
+  笛 | ふえ | whistle, flute
+  湯気 | ゆげ | steam
+  跡 | あと | trace, site
+  味噌汁 | みそしる | miso soup
+  受け継ぐ | うけつぐ | take over, inherit
+voc: Be heard, grandchild, dark
+  聞こえる | きこえる | be heard
+  孫 | まご | grandchild
+  暗い | くらい | dark
+read: The tofu maker’s whistle
+  春。朝五時、豆腐屋の笛が聞こえる。この通りでは、だれも時計が要らない。 | はる。あさ ごじ、とうふやの ふえが きこえる。この とおりでは、だれも とけいが いらない | Spring. At five in the morning one hears the tofu maker’s whistle. In this street nobody needs a clock.
+  夏。笛が聞こえない日があった。「風邪をひいたんだと思う」と母が言った。鍋を持って、見に行った。 | なつ。ふえが きこえない ひが あった。かぜを ひいたんだと おもうと ははが いった。なべを もって、みに いった | Summer. There was a day without the whistle. “I think he has caught a cold,” said my mother. She took a pot and went to see.
+  秋。店に「閉店」という紙が張ってあった。 | あき。みせに へいてんと いう かみが はってあった | Autumn. On the shop a paper had been put up: “Closed for good”.
+  冬。朝五時、まだ暗い。笛が聞こえた。下手な笛だった。 | ふゆ。あさ ごじ、まだ くらい。ふえが きこえた。へたな ふえだった | Winter. Five in the morning, still dark. The whistle was heard. It was a clumsy whistle.
+  窓を開けると、二十歳の孫が、白い湯気の中に立っていた。通りの窓が、一つずつ、明るくなった。 | まどを あけると、はたちの まごが、しろい ゆげの なかに たっていた。とおりの まどが、ひとつずつ、あかるくなった | When I opened the window, the grandchild, aged twenty, stood in white steam. One by one the windows of the street grew bright.
+order: Put the year in order.
+  朝、笛が聞こえる
+  笛が聞こえない日
+  「閉店」の紙
+  下手な笛
+  窓が明るくなる
+gap: Use what Stage 2 taught.
+  風邪を[ひいたんだ]と思う。 | ひくました | ひいて = I think it is that he caught a cold.
+  紙が[張ってあった]。 | 張りてあった | 張っておく = A paper had been put up.
+  早く[寝た]方がいい。 | 寝て | 寝ない人 = You had better go to bed early.
+spot: Find the wrong lines.
+  喉が痛いです。
+  * 薬を食べてください。 :: Medicine is drunk: 飲んでください
+  八時までに出してください。
+  * 風邪をしました。 :: One pulls a cold: 風邪をひきました
+  * 早く寝る方がいいですよ、疲れた顔です。 :: Advice uses た: 寝た方がいい
+build: Put the pieces in order.
+  朝 五時 に 笛 が 聞こえる。 | One hears the whistle at five in the morning.
+  孫 が 店 を 受け継いだ。 | The grandchild took over the shop.
+? Why does nobody mind the clumsy whistle? | it means the shop lives on | nobody is awake | it is another street | they all have clocks and radios now | 窓が、一つずつ、明るくなった.
+match: Match the season and the whistle.
+  春 = as always
+  夏 = silent for a day
+  秋 = gone
+  冬 = clumsy and young
+sort: Sad or hopeful?
+  Sad: 閉店 ; 笛が聞こえない
+  Hopeful: 下手な笛 ; 明るい窓

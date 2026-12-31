@@ -1,0 +1,737 @@
+= The can-form | Say what you are able to do.
+|Group|Plain|Can
+|1: u becomes **eru**|読む, 書く, 話す|読**める**, 書**ける**, 話**せる**
+|2: **られる**|食べる, 見る|食べ**られる**, 見**られる**
+|3|する, 来る|**できる**, **来られる** (こられる)
+The thing takes **が**: 日本語**が**話せる.
+> In talk many drop ら: 食べれる, 見れる. In writing keep it.
+voc: Abilities
+  泳げる | およげる | can swim
+  弾く | ひく | play a string or key instrument
+  外国語 | がいこくご | foreign language
+  運転免許 | うんてんめんきょ | driving license
+  自由に | じゆうに | freely
+  片手 | かたて | one hand
+match: Match the verb and its can-form.
+  読む = 読める
+  泳ぐ = 泳げる
+  見る = 見られる
+  する = できる
+  来る = 来られる
+gap: Choose the can-form.
+  祖母は三つの外国語が[話せる]。 | 話られる | 話しえる = My grandmother can speak three foreign languages.
+  ここから海が[見られる]。 | 見える人 | 見せる = One can see the sea from here.
+sort: Which group?
+  える: 書ける ; 飲める ; 会える
+  られる: 起きられる ; 食べられる
+build: Put the pieces in order.
+  弟 は 片手 で ピアノ が 弾ける。 | My brother can play the piano with one hand.
+  今日 は 行けない が 、 明日 は 行ける。 | I cannot go today, but tomorrow I can.
+? 寝られない says ... | I cannot sleep | I do not want to sleep tonight | I must not sleep | I was not asleep | 寝る → 寝られる → 寝られない.
+talk: Abilities
+  Boss: 何ができますか。 | なにが できますか | What can you do?
+  Tom: 五か国語で「できません」と言えます。 | ごかこくごで できませんと いえます | I can say “I can’t” in five languages.
+
+= Can: ことができる | Use the longer, formal “can”.
+Dictionary form + **ことができる**: 写真を撮る**ことができる**. It is stiffer than 撮れる and is liked by rules and notices.
+voc: What is possible
+  可能 | かのう | possible
+  不可能 | ふかのう | impossible
+  利用する | りようする | make use of
+  受付 | うけつけ | reception desk
+  申し込む | もうしこむ | apply, sign up
+  最大 | さいだい | maximum
+  貸し出し | かしだし | lending
+  脱がずに | ぬがずに | without taking off
+match: Match the talk form and the notice form.
+  借りられる = 借りることができます
+  使える = 利用することができます
+  入れない = 入ることができません
+  買える = 購入することができます
+gap: Choose the form.
+  本は五冊まで[借りる]ことができます。 | 借りて | 借りられ = Up to five books can be borrowed.
+  ここで靴を脱がずに入る[ことはできません]。 | ものができません | のにできません = One cannot enter here without taking off one’s shoes.
+sort: Where would you hear it?
+  Library notice: 利用することができます ; 購入することができません
+  Between friends: 使える？ ; 行けないよ
+build: Put the pieces in order.
+  インターネット で 申し込む こと が できます。 | One can apply on the internet.
+  受付 で 傘 を 借りる こと が できます。 | One can borrow an umbrella at the reception desk.
+? Which sentence would a robot at a hotel say? | お部屋を変更することができます | 部屋、変えられるよ | 部屋、変えちゃえ | 部屋を変えようか | ことができます: formal and even.
+talk: The rule
+  Tom: この辞書を借りることができますか。 | この じしょを かりる ことが できますか | Can one borrow this dictionary?
+  Librarian: 借りることはできません。ここで読むことができます。 | かりる ことは できません。ここで よむ ことが できます | It cannot be borrowed. It can be read here.
+  Tom: 全部？ | ぜんぶ | All of it?
+  Librarian: 何年でも。 | なんねんでも | For as many years as you like.
+
+= See, hear, sell by themselves | Tell 見える from 見られる.
+|Verb|Sense
+|**見える**|it is visible, it comes to my eye
+|**見られる**|I get the chance to see
+|**聞こえる**|it is audible
+|**聞ける**|I am able to listen
+|売れる, 切れる, 開く|sells, breaks off, opens, by itself
+voc: By itself
+  見える | みえる | be visible
+  売れる | うれる | sell well
+  切れる | きれる | snap; run out
+  割れる | われる | break into pieces
+  遠く | とおく | far away, the distance
+  声 | こえ | voice
+  花瓶 | かびん | vase
+sort: By itself or through my effort?
+  By itself: 富士山が見える ; 鳥の声が聞こえる
+  By chance or effort: 動物園でパンダが見られる ; インターネットでラジオが聞ける
+gap: Choose the verb.
+  窓から海が[見える]。 | 見られ | 見る = The sea is visible from the window.
+  もう少し大きい声でお願いします。[聞こえません]。 | 聞けます | 聞きません = A little louder please. I cannot hear you.
+match: Match “somebody does” and “it happens”.
+  開ける = 開く
+  割る = 割れる
+  消す = 消える
+  止める = 止まる
+  落とす = 落ちる
+build: Put the pieces in order.
+  この 本 は よく 売れて いる。 | This book is selling well.
+  遠く から 太鼓 の 音 が 聞こえる。 | From afar one hears the sound of drums.
+? 皿が割れました instead of 皿を割りました. What does the speaker do? | leaves out who did it | says it was on purpose | tells who was to blame | asks for a new plate | The plate “broke”. Useful at home.
+talk: The vase
+  Mother: 花瓶は？ | かびんは | The vase?
+  Son: 割れた。 | われた | It broke.
+  Mother: 「割れた」？ | われた | “It broke”?
+  Son: ... 割った。 | ... わった | ... I broke it.
+  Mother: 正直でいいね。 | しょうじきで いいね | Good that you are honest.
+
+= I have come to be able to | Tell of progress and change.
+|Form|Sense
+|can-form + **ようになった**|now I can (I could not before)
+|dictionary + **ようになった**|now I do, a new habit
+|**ようにしている**|I make a point of
+|**なくなった**|no longer
+voc: Change
+  上達する | じょうたつする | improve in a skill
+  慣れる | なれる | get used to
+  急に | きゅうに | suddenly
+  初めて | はじめて | for the first time
+  自転車 | じてんしゃ | bicycle
+  以前 | いぜん | before, formerly
+  放す | はなす | let go
+  最近 | さいきん | recently
+gap: Choose the form.
+  日本語が[話せるように]なった。 | 話すらしく | 話してに = I have come to be able to speak Japanese.
+  毎日歩く[ようにしている]。 | ことがある | ようだ = I make a point of walking every day.
+  最近、テレビを[見なく]なった。 | 見ないに | 見ません = Recently I have stopped watching television.
+sort: Now or no longer?
+  Now: 読めるようになった ; 早く起きるようになった
+  No longer: 吸わなくなった ; 会えなくなった
+build: Put the pieces in order.
+  娘 が 自転車 に 乗れる よう に なった。 | My daughter has learned to ride a bicycle.
+  寝る 前 に 本 を 読む よう に して いる。 | I make a point of reading before going to sleep.
+match: Match the person and the change.
+  a child of one = 歩けるようになった
+  a man after an accident = また歩けるようになった
+  someone after a year in Osaka = 方言が分かるようになった
+  an old singer = 高い声が出なくなった
+? 納豆が食べられるようになった tells that ... | natto was impossible once | natto is not sold any more | natto was always a favorite | someone ate it by mistake | A before is hidden in it.
+talk: The bicycle
+  Father: 手を放さないで、と言った？ | てを はなさないで、と いった | Did you say, “don’t let go”?
+  Daughter: うん。放した？ | うん。はなした | Yes. Did you let go?
+  Father: あの木のところで。 | あの きの ところで | Back at that tree.
+  Daughter: ... じゃ、もう乗れるんだ！ | ... じゃ、もう のれるんだ | ... Then I can already ride!
+
+= The hand that learned again | Read a story of can and cannot. | read
+voc: The potter
+  陶芸家 | とうげいか | potter
+  右手 | みぎて | right hand
+  左手 | ひだりて | left hand
+  茶碗 | ちゃわん | tea bowl
+  歪む | ゆがむ | become crooked
+  弟子 | でし | pupil of a master
+  諦めない | あきらめない | not give up
+voc: Fit, round
+  合う | あう | fit, suit
+  ぴったり | ぴったり | exactly fitting
+  丸い | まるい | round
+read: Written for this lesson
+  陶芸家の右手が、病気で動かなくなった。 | とうげいかの みぎてが、びょうきで うごかなくなった | Through illness the potter’s right hand stopped moving.
+  五十年、目を閉じても作れた茶碗が、作れない。左手で作ると、歪む。 | ごじゅうねん、めを とじても つくれた ちゃわんが、つくれない。ひだりてで つくると、ゆがむ | The bowl he could make for fifty years even with closed eyes, he cannot make. Made with the left hand, it is crooked.
+  「もう茶碗は作れない」と弟子に言った。 | もう ちゃわんは つくれないと でしに いった | “I can no longer make bowls,” he said to his pupil.
+  弟子は歪んだ茶碗でお茶を飲んだ。「先生、これは、手にぴったりです。」 | でしは ゆがんだ ちゃわんで おちゃを のんだ。せんせい、これは、てに ぴったりです | The pupil drank tea from the crooked bowl. “Master, this one fits the hand exactly.”
+  丸い茶碗は、だれの手にも合う。歪んだ茶碗は、一人の手に合う。先生は、また作れるようになった。 | まるい ちゃわんは、だれの てにも あう。ゆがんだ ちゃわんは、ひとりの てに あう。せんせいは、また つくれるように なった | A round bowl suits anybody’s hand. A crooked bowl suits one person’s. The master came to be able to make bowls again.
+order: Put the story in order.
+  右手が動かなくなる
+  左手で歪んだ茶碗を作る
+  「もう作れない」と言う
+  弟子がお茶を飲む
+  また作れるようになる
+gap: Choose the form.
+  右手が[動かなく]なった。 | 動くなく | 動けて = The right hand stopped moving.
+  また作れる[ように]なった。 | ために | までに = He came to be able to make them again.
+build: Put the pieces in order.
+  目 を 閉じて も 作れた。 | He could make it even with closed eyes.
+  この 茶碗 は 手 に ぴったり です。 | This bowl fits the hand exactly.
+? What changed: the hand or the eye? | the eye for what is good | the right hand healed | the clay became softer | the pupil made it for him | He stopped measuring by the old bowl.
+match: Match the bowl and the hand.
+  丸い茶碗 = だれの手にも合う
+  歪んだ茶碗 = 一人の手に合う
+  右手 = 五十年の技, skill
+  左手 = 新しい始まり
+sort: Before or after the illness?
+  Before: 目を閉じても作れた ; 丸い茶碗
+  After: 左手で作る ; 歪んだ茶碗
+
+= If and when: と | State what always follows.
+**A と B**: whenever A, then B. Nature, machines, directions, habits. B cannot be a wish or a request.
+|Example|Sense
+|春になる**と**、花が咲く。|When spring comes, flowers bloom.
+|右に曲がる**と**、駅がある。|If you turn right, there is the station.
+voc: What follows
+  ボタン | ボタン | button
+  曲がる | まがる | turn a corner
+  橋 | はし | bridge
+  突き当たり | つきあたり | end of a street
+  必ず | かならず | without fail
+  おつり | おつり | change, money back
+  角 | かど | corner
+  氷 | こおり | ice
+gap: Choose the form.
+  このボタンを[押すと]、おつりが出ます。 | 押したいと | 押しと = If you press this button, the change comes out.
+  橋を渡る[と]、右に学校があります。 | を | に = When you cross the bridge, the school is on the right.
+sort: Is と possible?
+  Yes: 春になると暖かくなる ; 押すと開く
+  No, a wish or request: 暇なら来てください ; 安かったら買いたい
+order: Give the way to the hot spring.
+  駅を出ます
+  橋を渡ります
+  突き当たりを左に曲がります
+  右に温泉があります
+talk: Directions
+  Tom: 銀行はどこですか。 | ぎんこうは どこですか | Where is the bank?
+  Old man: この道をまっすぐ行くと、昔、橋がありました。 | この みちを まっすぐ いくと、むかし、はしが ありました | If you go straight along this road, there used to be a bridge.
+  Tom: 今は？ | いまは | And now?
+  Old man: 今は銀行です。 | いまは ぎんこうです | Now it is the bank.
+match: Match the cause and what follows.
+  水を冷やす = 氷になる
+  夜になる = 暗くなる
+  お金を入れる = 切符が出る
+  猫を呼ぶ = 来ない
+build: Put the pieces in order.
+  次 の 角 を 右 に 曲がる と 、 駅 が 見えます。 | If you turn right at the next corner, you see the station.
+  祖母 は 桜 を 見る と 必ず 泣く。 | My grandmother always weeps when she sees cherry blossom.
+? 家に帰ると、手紙が来ていた. Here と means ... | and there I found | whenever I went home | unless I went home | in order to go home | With a past ending: a discovery.
+
+= If: たら | Use the all-round “if” and “when”.
+**たら** is the past form + ら: 食べ**たら**, 安かっ**たら**, 雨だっ**たら**, 行かなかっ**たら**. It fits wishes, requests, plans.
+voc: If it happens
+  もし | もし | if, supposing
+  宝くじ | たからくじ | lottery
+  当たる | あたる | hit, win a prize
+  連絡する | れんらくする | get in touch
+  晴れる | はれる | clear up
+  困る | こまる | be in trouble
+gap: Choose the form.
+  駅に[着いたら]、電話してください。 | 着くたら | 着きたら = When you reach the station, please call me.
+  もし[雨だったら]、行かない。 | 雨たら | 雨かったら = If it rains, I will not go.
+  [安かったら]、二つ買いたい。 | 安いたら | 安くたら = If it is cheap, I want to buy two.
+match: Match the plain form and たら.
+  行く = 行ったら
+  飲む = 飲んだら
+  高い = 高かったら
+  静かだ = 静かだったら
+  来ない = 来なかったら
+talk: The lottery
+  Ken: 宝くじが当たったら、会社をやめる。 | たからくじが あたったら、かいしゃを やめる | If I win the lottery, I will quit the company.
+  Aiko: 当たらなかったら？ | あたらなかったら | And if not?
+  Ken: 会社に、もう少し好きになってもらう。 | かいしゃに、もうすこし すきに なってもらう | I will have the company like me a little better.
+  Aiko: まず、買ったら？ | まず、かったら | How about buying a ticket first?
+build: Put the pieces in order.
+  困った こと が あったら 、 連絡 して ください。 | If you have any trouble, please get in touch.
+  もし 晴れたら 、 海 に 行こう。 | If it clears up, let us go to the sea.
+sort: Sure to happen or open?
+  Sure, “when”: 夜になったら帰る ; 着いたら電話する
+  Open, “if”: 宝くじが当たったら ; もし雨だったら
+? 休んだら？ with a rising voice is ... | advice: why not rest | a question about the past | an order to work harder | a report of an illness | The end is left out: ... どうですか.
+
+= If: ば and なら | Choose the finer “if”.
+|Form|Made from|Use
+|**ば**|行く → 行**けば**; 高い → 高**ければ**; ない → **なければ**|the condition that is needed
+|**なら**|noun or sentence + なら|if that is so, if you speak of that
+voc: On condition
+  条件 | じょうけん | condition
+  努力 | どりょく | effort
+  急げば | いそげば | if one hurries
+  おすすめ | おすすめ | recommendation
+  十分 | じゅうぶん | enough
+  専門 | せんもん | special field
+  駅前 | えきまえ | in front of the station
+gap: Choose the form.
+  [急げば]、間に合うよ。 | 急がば | 急ぎば = If we hurry, we will make it.
+  天気が[よければ]、富士山が見える。 | いければ | よいば = If the weather is good, one can see Mount Fuji.
+  京都に行く[なら]、秋がいいですよ。 | だら | ならば行く = If you are going to Kyoto, autumn is best.
+match: Match the plain form and ば.
+  飲む = 飲めば
+  見る = 見れば
+  する = すれば
+  安い = 安ければ
+  いい = よければ
+sort: Needed condition or taking up a topic?
+  Needed: 練習すれば上手になる ; 安ければ買う
+  Topic: 魚なら、あの店だ ; トムなら、もう帰ったよ
+talk: Sushi
+  Tom: おいしい寿司が食べたいです。 | おいしい すしが たべたいです | I want to eat good sushi.
+  Aiko: 寿司なら、駅前の店がおすすめ。 | すしなら、えきまえの みせが おすすめ | For sushi I recommend the shop by the station.
+  Tom: 高いですか。 | たかいですか | Is it expensive?
+  Aiko: 卵だけ食べれば、安い。 | たまごだけ たべれば、やすい | If you eat only the egg ones, it is cheap.
+build: Put the pieces in order.
+  毎日 練習 すれば 、 だれ でも 上手 に なる。 | If one practices every day, anybody gets good.
+  時間 が なければ 、 タクシー で 行こう。 | If there is no time, let us go by taxi.
+> **ばよかった**, I wish I had: 傘を持ってくれ**ばよかった**, if only I had brought an umbrella.
+? もっと早く起きればよかった shows ... | regret | a plan for tomorrow | pride in the morning | a rule of the house | It did not happen.
+
+= Even if: ても | Say that it makes no difference.
+**ても**: even if. 雨が降っ**ても**行く. With a question word: いくら高く**ても**, however expensive; だれが来**ても**, whoever comes.
+voc: No matter
+  いくら | いくら | however much; how much
+  たとえ | たとえ | even supposing
+  反対されても | はんたいされても | even if others are against it
+  謝る | あやまる | apologize
+  何度も | なんども | many times
+  無駄 | むだ | useless, waste
+  試合 | しあい | match, game
+  後悔する | こうかいする | regret
+gap: Choose the form.
+  雨が[降っても]、試合はある。 | 降りても | 降るても = Even if it rains, the match takes place.
+  いくら[高くても]買いたい。 | 高いでも | 高ても = However expensive it is, I want to buy it.
+  [日曜日でも]働いている。 | 日曜日ても | 日曜日だっても = He works even on Sunday.
+sort: たら or ても?
+  たら, it depends: 雨だ~、行かない ; 安かっ~、買う
+  ても, no matter: 雨で~、行く ; 高く~、買う
+match: Match the phrase and its sense.
+  何度読んでも分からない = however often I read it
+  だれに聞いても知らない = whoever I ask
+  どこに行っても人が多い = wherever one goes
+  いつ来てもいい = whenever you come
+talk: Sorry
+  Ken: 謝っても、だめ？ | あやまっても、だめ | Even if I apologize, no?
+  Yuki: だめ。 | だめ | No.
+  Ken: ケーキを買ってきても？ | ケーキを かってきても | Even if I bring cake?
+  Yuki: ... 何のケーキ？ | ... なんの ケーキ | ... What cake?
+build: Put the pieces in order.
+  たとえ 負けて も 、 後悔 しない。 | Even if I lose, I will not regret it.
+  だれ が 反対 して も 、 わたし は 行く。 | No matter who is against it, I am going.
+? 食べても食べなくてもいい means ... | eat or not, as you like | you must eat every bit of it | nobody has eaten | do not eat now | Two ても: both are fine.
+
+= If the wind blows | Read a chain of ifs. | read
+“If the wind blows, the bucket makers grow rich” is an old joke about chains of causes. This version is retold for the lesson.
+voc: The chain
+  風が吹く | かぜがふく | the wind blows
+  桶屋 | おけや | bucket maker
+  儲かる | もうかる | be profitable, make money
+  三味線 | しゃみせん | three-stringed lute
+  鼠 | ねずみ | mouse
+  かじる | かじる | gnaw
+  砂 | すな | sand
+  皮 | かわ | skin, hide
+  桶 | おけ | wooden bucket
+read: How it goes
+  風が吹くと、砂が目に入る。 | かぜが ふくと、すなが めに はいる | When the wind blows, sand gets into eyes.
+  目が悪くなれば、三味線を習う人が増える。 | めが わるくなれば、しゃみせんを ならう ひとが ふえる | If eyes go bad, more people learn the lute. (Blind musicians lived by it.)
+  三味線を作るなら、猫の皮が要る。 | しゃみせんを つくるなら、ねこの かわが いる | If one makes lutes, one needs cat skin.
+  猫が減ったら、鼠が増える。 | ねこが へったら、ねずみが ふえる | When cats become fewer, mice increase.
+  鼠が桶をかじれば、桶屋が儲かる。 | ねずみが おけを かじれば、おけやが もうかる | If the mice gnaw the buckets, the bucket makers grow rich.
+order: Put the chain in order.
+  風が吹く
+  砂が目に入る
+  三味線が売れる
+  猫が減る
+  鼠が増える
+  桶屋が儲かる
+gap: Choose the “if”.
+  風が[吹くと]、砂が目に入る。 | 吹いて | 吹きと = When the wind blows, sand gets into eyes.
+  三味線を作る[なら]、皮が要る。 | だら | ても = If one makes lutes, one needs skin.
+  鼠が桶を[かじれば]、桶屋が儲かる。 | かじらば | かじって = If the mice gnaw the buckets, the bucket makers grow rich.
+match: Match the “if” and its color.
+  と = always follows
+  たら = when that has happened
+  ば = on that condition
+  なら = if you speak of that
+build: Put the pieces in order.
+  猫 が 減ったら 、 鼠 が 増える。 | When cats become fewer, mice increase.
+  風 が 吹けば 桶屋 が 儲かる。 | If the wind blows, the bucket makers grow rich.
+? When do people quote this saying today? | at far-fetched reasoning | when a storm is coming near | at the opening of a shop | in memory of blind musicians | Each step is possible; the whole is not.
+sort: Likely step or doubtful step?
+  Likely: 風が吹くと砂が目に入る
+  Doubtful: 三味線を習う人が増える ; 桶屋が儲かる
+
+= I must | Say what has to be done.
+|Style|Form of 行く|Where
+|written|行か**なければならない**|rules, essays
+|polite talk|行か**ないといけません**|everywhere
+|among friends|行か**なきゃ**, 行か**ないと**|talk
+voc: Duties
+  義務 | ぎむ | duty
+  税金 | ぜいきん | tax
+  返す | かえす | give back
+  歯医者 | はいしゃ | dentist
+  間違い | まちがい | mistake
+  早めに | はやめに | in good time, early
+  レポート | レポート | report, paper
+gap: Choose the form.
+  本を金曜日までに[返さなければ]ならない。 | 返しなければ | 返すなければ = I must give the book back by Friday.
+  あ、もう[行かなきゃ]。 | 行きなきゃ | 行くなきゃ = Oh, I have to go.
+match: Match the full form and the short one.
+  食べなければ = 食べなきゃ
+  言わなければ = 言わなきゃ
+  しなくては = しなくちゃ
+  来なければ = 来なきゃ
+sort: Must or need not?
+  Must: 税金を払わなければならない ; 謝らないといけない
+  Need not: 急がなくてもいい ; 全部書かなくてもいい
+talk: The dentist
+  Aiko: 歯医者に行かなきゃ。 | はいしゃに いかなきゃ | I must go to the dentist.
+  Ken: 行ったら？ | いったら | Why don’t you?
+  Aiko: 掃除もしなきゃ。 | そうじも しなきゃ | I must clean too.
+  Ken: 三か月前から、歯医者の話をすると、家がきれいになるね。 | さんかげつまえから、はいしゃの はなしを すると、いえが きれいに なるね | For three months, whenever the dentist comes up, the house gets clean.
+build: Put the pieces in order.
+  明日 まで に レポート を 書かなければ ならない。 | I must write the report by tomorrow.
+  早め に 出ない と いけません。 | We have to leave in good time.
+? もう寝ないと。 is unfinished. What is left out? | いけない, that will not do | ありがとう, thank you for it | 食べたい, I want to eat | おはよう, good morning | The listener fills it in.
+
+= Should: べき, はず | Tell duty from expectation.
+|Word|Sense|Example
+|**べきだ**|one ought to, it is right|謝る**べきだ**
+|**はずだ**|it should be so, by my reckoning|もう着いた**はずだ**
+|**はずがない**|it cannot be|嘘の**はずがない**
+|**わけだ**|no wonder, so that is why|寒い**わけだ**
+voc: Ought and expect
+  べき | べき | ought to
+  はず | はず | is expected to, should be
+  当然 | とうぜん | natural, a matter of course
+  責任 | せきにん | responsibility
+  確か | たしか | certain; if I remember rightly
+  鍵を閉める | かぎをしめる | lock up
+gap: Choose the word.
+  悪かったら、[謝る]べきだ。 | 謝って | 謝り = If one was wrong, one ought to apologize.
+  トムは十時に出たから、もう着いた[はずだ]。 | べきだ | つもりだ = Tom left at ten, so he should have arrived by now.
+sort: べき or はず?
+  べき, duty: 約束は守る~ ; 人の話を聞く~
+  はず, reckoning: 店は今開いている~ ; 鍵はここにある~
+talk: The key again
+  Ken: 鍵は机の上にあるはずだ。 | かぎは つくえの うえに ある はずだ | The key should be on the desk.
+  Aiko: ないよ。 | ないよ | It isn’t.
+  Ken: ないはずがない。 | ない はずが ない | It cannot not be there.
+  Aiko: 手に持っているのは？ | てに もっているのは | What is that in your hand?
+  Ken: ... あるはずだ。 | ... ある はずだ | ... As it should be.
+match: Match the discovery and わけだ.
+  The window is open. = 寒いわけだ
+  He lived in Paris for ten years. = フランス語が上手なわけだ
+  It is Sunday. = 店が閉まっているわけだ
+  She has not slept. = 眠そうなわけだ
+build: Put the pieces in order.
+  確か 、 今日 は 彼 の 誕生日 の はず だ。 | If I remember rightly, today should be his birthday.
+  責任 は 自分 で 取る べき だ。 | One ought to take responsibility oneself.
+? You told your boss あなたは謝るべきです. What went wrong? | べき judges a senior | べき is past tense | べき needs a noun before it | nothing, it is humble | Towards seniors use ほうがいいのでは ...
+
+= Orders: しろ, なさい, な | Understand sharp commands.
+You will hear these in sports, on signs and in films; use them with care.
+|Form|Made from|Who
+|**なさい**|stem|parent, teacher: 食べ**なさい**
+|**え, ろ**|止まる → 止ま**れ**; 食べる → 食べ**ろ**; する → **しろ**; 来る → **来い** (こい)|rough, signs, sport
+|**な**|dictionary form|do not: 触る**な**
+voc: Sharp words
+  止まれ | とまれ | stop!
+  逃げる | にげる | run away, escape
+  頑張れ | がんばれ | keep going, come on!
+  黙る | だまる | fall silent
+  静かにしなさい | しずかにしなさい | be quiet, of a parent
+  命令 | めいれい | order, command
+  三角 | さんかく | triangle
+match: Match the verb and the sharp form.
+  逃げる = 逃げろ
+  走る = 走れ
+  する = しろ
+  来る = 来い
+  見る = 見ろ
+sort: Do or do not?
+  Do: 走れ ; 起きろ ; 食べなさい
+  Do not: 触るな ; 止まるな ; 言うな
+gap: Choose the form.
+  早く[寝なさい]！ | 寝りなさい | 寝てなさい = Go to bed now!
+  危ない！[触るな]！ | 触りな | 触れるない = Danger! Do not touch!
+talk: At the match
+  Father: 走れ！走れ！ | はしれ、はしれ | Run! Run!
+  Child: お父さん、わたし、ゴールキーパー。 | おとうさん、わたし、ゴールキーパー | Dad, I am the goalkeeper.
+  Father: ... 走るな！ | ... はしるな | ... Do not run!
+build: Put the pieces in order.
+  母 に 、 早く 起きろ と 言った。 | I told my mother me to get up early.
+  地震 の 時 は 、 机 の 下 に 入れ。 | In an earthquake, get under a desk.
+? A red triangle on the road says 止まれ. Why not 止まってください？ | a sign must be read in a moment | it speaks to children only | politeness is forbidden on roads | the driver is a friend | Speed excuses bluntness.
+
+= Rules with reasons | Read a school notice. | read
+voc: The notice
+  校則 | こうそく | school rules
+  制服 | せいふく | uniform
+  髪型 | かみがた | hair style
+  禁止する | きんしする | forbid
+  理由 | りゆう | reason
+  生徒会 | せいとかい | student council
+  廃止 | はいし | abolition
+  靴下 | くつした | socks
+  話し合う | はなしあう | talk over, discuss
+read: Two papers on one wall
+  「校則第八条　靴下は白でなければならない。」 | こうそく だいはちじょう　くつしたは しろで なければ ならない | “School rule 8: socks must be white.”
+  隣に、生徒会の紙。「第八条の理由を、先生三人に聞きました。」 | となりに、せいとかいの かみ。だいはちじょうの りゆうを、せんせい さんにんに ききました | Next to it a paper of the student council. “We asked three teachers for the reason of rule 8.”
+  「一人目：清潔に見えるはずだから。二人目：昔からそうだから。三人目：理由があるはずだ。」 | ひとりめ：せいけつに みえる はずだから。ふたりめ：むかしから そうだから。さんにんめ：りゆうが ある はずだ | “First: because it should look clean. Second: because it has always been so. Third: there should be a reason.”
+  「規則には理由がなければなりません。来月、話し合います。」 | きそくには りゆうが なければ なりません。らいげつ、はなしあいます | “A rule must have a reason. Next month we will discuss it.”
+  春、第八条は短くなった。「靴下は、はくこと。」 | はる、だいはちじょうは みじかくなった。くつしたは、はくこと | In spring rule 8 became shorter. “Socks are to be worn.”
+order: Put the events in order.
+  第八条がある
+  生徒会が理由を聞く
+  みんなで話し合う
+  規則が短くなる
+match: Match the teacher and the kind of reason.
+  一人目 = how it looks
+  二人目 = habit
+  三人目 = trust that somebody knows
+  生徒会 = asks for a real one
+gap: Choose the form.
+  靴下は白[でなければ]ならない。 | じゃなくて | だなければ = Socks must be white.
+  理由が[あるはずだ]。 | ありはずだ | あってはずだ = There should be a reason.
+build: Put the pieces in order.
+  規則 に は 理由 が なければ ならない。 | A rule must have a reason.
+  来月 、 みんな で 話し合います。 | Next month we will all discuss it.
+? What does the ending こと do in 靴下は、はくこと？ | makes a written order | turns it into a question | shows doubt about it | reports a dream | On notices: ... こと, is to be done.
+sort: Reason or no reason?
+  Reason: 清潔に見える ; 危ないから
+  No reason: 昔からそうだ ; みんなそうしている
+
+= Too much, easy, hard | Add endings to the stem.
+|Ending|Sense|Example
+|**すぎる**|too much|飲み**すぎる**, 高**すぎる**
+|**やすい**|easy to|読み**やすい**, 壊れ**やすい**
+|**にくい**|hard to|歩き**にくい**
+|**方**|way of|食べ**方**
+|**始める, 続ける, 終わる**|begin, go on, finish|読み**始める**
+voc: With endings
+  飲みすぎる | のみすぎる | drink too much
+  使いやすい | つかいやすい | easy to use
+  分かりにくい | わかりにくい | hard to understand
+  食べ始める | たべはじめる | begin to eat
+  話し続ける | はなしつづける | go on talking
+  読み終わる | よみおわる | finish reading
+  うるさい | うるさい | noisy, annoying
+gap: Choose the form.
+  この靴は[歩きにくい]。 | 歩くにくい | 歩いてにくい = These shoes are hard to walk in.
+  この問題は[難しすぎる]。 | 難しいすぎる | 難しくすぎる = This problem is too difficult.
+match: Match the thing and the word.
+  a good pen = 書きやすい
+  a glass vase = 割れやすい
+  a doctor’s handwriting = 読みにくい
+  a bill of 50,000 yen for tea = 高すぎる
+sort: Praise or complaint?
+  Praise: 使いやすい ; 分かりやすい
+  Complaint: 食べにくい ; うるさすぎる
+build: Put the pieces in order.
+  昨日 は 食べすぎて 、 お腹 が 痛い。 | I ate too much yesterday and my belly hurts.
+  この 本 は 読み 始める と 止まらない。 | Once you begin this book you cannot stop.
+talk: The new chair
+  Clerk: 座りやすい椅子ですよ。 | すわりやすい いすですよ | It is a comfortable chair to sit in.
+  Tom: 本当ですね。とても座りやすい。 | ほんとうですね。とても すわりやすい | True. Very comfortable.
+  Clerk: いかがですか。 | いかがですか | How do you like it?
+  Tom: 座りやすすぎて、立ちにくいです。 | すわりやすすぎて、たちにくいです | It is so easy to sit in that it is hard to get up.
+? 若者は変わりやすい. Here やすい means ... | tend to | be cheap | be hard to | be proud to | Easily, therefore often.
+
+= It seems: そうだ | Judge by the look.
+Stem + **そうだ**: it looks as if. おいし**そう**, looks delicious; 降り**そう**, looks like rain. Special: いい → **よさそう**, ない → **なさそう**.
+> かわいそう means “poor thing”, not “looks cute”.
+voc: By the look
+  おいしそう | おいしそう | looks delicious
+  嬉しい | うれしい | happy, glad
+  嬉しそう | うれしそう | looks happy
+  泣き出す | なきだす | burst into tears
+  重い | おもい | heavy
+  今にも | いまにも | at any moment
+  取れる | とれる | come off
+  倒れる | たおれる | fall over
+gap: Choose the form.
+  今にも雨が[降りそう]だ。 | 降るそう | 降ってそう = It looks like rain at any moment.
+  このケーキは[おいしそう]！ | おいしいそう | おいしくそう = This cake looks delicious!
+  あの人は時間が[なさそう]だ。 | ないそう | なくそう = That person seems to have no time.
+match: Match the sight and the word.
+  a man with ten bags = 重そう
+  a child with a present = 嬉しそう
+  a button on one thread = 取れそう
+  a dog in the rain = 寒そう
+sort: Seen or known?
+  Seen from outside: 高そう ; 難しそう
+  Known: 高い ; 難しい
+build: Put the pieces in order.
+  弟 は 新しい 自転車 を もらって 、 嬉しそう だ。 | My brother got a new bicycle and looks happy.
+  この 棚 は 倒れ そう で 怖い。 | This shelf looks as if it will fall; it is scary.
+talk: The cook
+  Yuki: おいしそう！ | おいしそう | It looks delicious!
+  Ken: 食べてみて。 | たべてみて | Try it.
+  Yuki: ... | ... | ...
+  Ken: どう？ | どう | Well?
+  Yuki: ... 本当に、おいしそうだね。 | ... ほんとうに、おいしそうだね | ... It truly LOOKS delicious.
+? Why not say あなたは嬉しい of another person? | one sees only the outside | 嬉しい is used for things | it is a rude word in Japanese | it needs the past form | Others’ feelings: 嬉しそう, 嬉しがっている.
+
+= I hear that: そうだ, らしい | Pass on what you heard.
+Plain sentence + **そうだ**: I hear. おいしい**そうだ**, they say it is delicious; おいし**そうだ**, it looks delicious. **らしい**: it seems, from what one hears.
+|Heard|Looks
+|降る**そうだ**|降り**そうだ**
+|高い**そうだ**|高**そうだ**
+|元気だ**そうだ**|元気**そうだ**
+voc: By hearsay
+  によると | によると | according to
+  ニュース | ニュース | news
+  台風 | たいふう | typhoon
+  上陸する | じょうりくする | make landfall
+  らしい | らしい | it seems, so I hear
+  結婚式 | けっこんしき | wedding
+  やさしい | やさしい | kind, gentle
+gap: Choose the form.
+  ニュースによると、台風が[来るそうだ]。 | 来そうだ | 来てそうだ = According to the news a typhoon is coming.
+  トムは[元気だそうだ]。 | 元気いそうだ | 元気くそうだ = I hear Tom is well.
+sort: Heard or seen?
+  Heard: 雨が降るそうだ ; おいしいそうだ
+  Seen: 雨が降りそうだ ; おいしそうだ
+talk: The wedding
+  Aiko: 山田さんが結婚するらしいよ。 | やまださんが けっこんする らしいよ | It seems Yamada is getting married.
+  Ken: だれと？ | だれと | To whom?
+  Aiko: きれいで、やさしい人だそうよ。 | きれいで、やさしい ひとだそうよ | A beautiful and kind person, I hear.
+  Ken: だれに聞いたの？ | だれに きいたの | Who told you?
+  Aiko: その人に。 | その ひとに | That person.
+build: Put the pieces in order.
+  天気予報 に よる と 、 明日 は 晴れる そう だ。 | According to the forecast it will be fine tomorrow.
+  あの 店 は もう すぐ 閉まる らしい。 | It seems that shop will soon close.
+match: Match the source and the sentence.
+  the newspaper = 新聞によると
+  my mother = 母の話によると
+  a rumor = 噂によると
+  the doctor = 医者の話によると
+? 春らしい天気 means ... | weather just as spring should be | weather they say is spring | weather not at all like spring | weather hidden by spring | After a noun らしい is “typical of”.
+
+= It is like: ようだ, みたい | Compare and infer.
+|Form|Style|Example
+|**ようだ**|neutral, written|雪の**ようだ**, like snow; 留守の**ようだ**, seems to be out
+|**みたいだ**|talk|雪**みたいだ**; 留守**みたいだ**
+|**のように** + verb|like|鳥**のように**飛ぶ
+|**のような** + noun|like|夢**のような**話
+voc: Like
+  留守 | るす | away from home
+  夢のような | ゆめのような | like a dream
+  まるで | まるで | just as if
+  鏡のように | かがみのように | like a mirror
+  飛ぶ | とぶ | fly
+  灯台 | とうだい | lighthouse
+gap: Choose the form.
+  湖は鏡の[ように]静かだった。 | ような | ようだ = The lake was as still as a mirror.
+  夢の[ような]話ですね。 | ように | みたい = It is a story like a dream.
+  だれもいない[みたい]。 | のみたい | だみたい = It seems nobody is here.
+match: Match the thing and its image.
+  まるで雪のような = 白い髪
+  鳥のように = 自由に
+  鏡のように = 静かな湖
+  太陽のような = 明るい人
+sort: Comparison or inference?
+  Comparison: 花のような人 ; 夢みたいな話
+  Inference: 留守のようだ ; 道を間違えたみたいだ
+talk: Nobody home
+  Tom: 留守みたいですね。 | るすみたいですね | It seems nobody is home.
+  Aiko: でも、テレビの音がします。 | でも、テレビの おとが します | But one hears the television.
+  Voice: 留守です。 | るすです | We are not at home.
+  Tom: ... 留守だそうです。 | ... るすだそうです | ... I hear they are not at home.
+build: Put the pieces in order.
+  まるで 昨日 の こと の よう に 覚えて いる。 | I remember it just as if it were yesterday.
+  どうも 風邪 を ひいた みたい だ。 | It seems I have caught a cold.
+? One sees wet streets and says 雨が降ったようだ. Which form is this? | inference from a sign | hearsay from the news | comparison with water | pure looks, “about to” | 降ったそうだ would mean one heard it.
+
+= Will be, may be: でしょう, かもしれない | Grade your certainty.
+|Sure|Word|Example
+|high|**にちがいない**|来る**にちがいない**
+|good|**はずだ**, **でしょう**|来る**でしょう**
+|half|**かもしれない**|来る**かもしれない**
+|low|**とは思えない**|来る**とは思えない**
+voc: Degrees of sure
+  かもしれない | かもしれない | may, might
+  にちがいない | にちがいない | must be, no doubt
+  おそらく | おそらく | in all likelihood
+  もしかすると | もしかすると | possibly
+  可能性 | かのうせい | possibility
+  疑う | うたがう | doubt
+  本物 | ほんもの | the real thing
+  犯人 | はんにん | culprit
+order: From least to most sure.
+  来るとは思えない
+  来るかもしれない
+  来るでしょう
+  来るにちがいない
+gap: Choose the form.
+  もしかすると、道を[間違えたかもしれない]。 | 間違えかもしれない | 間違えてかもしれない = Possibly we took the wrong road.
+  これは本物[にちがいない]。 | がちがいない | でちがいない = This must be the real thing.
+sort: Sure or open?
+  Sure: にちがいない ; はずだ
+  Open: かもしれない ; もしかすると
+talk: In the mountains
+  Tom: 道を間違えたかもしれません。 | みちを まちがえたかもしれません | We may have taken the wrong road.
+  Ken: いや、この道にちがいない。 | いや、この みちに ちがいない | No, it must be this road.
+  Tom: 看板があります。「ここは道ではありません。」 | かんばんが あります。ここは みちでは ありません | There is a sign. “This is not a road.”
+  Ken: ... 看板が間違っているのかもしれない。 | ... かんばんが まちがっているのかもしれない | ... The sign may be wrong.
+build: Put the pieces in order.
+  明日 は おそらく 雪 に なる でしょう。 | Tomorrow it will in all likelihood turn to snow.
+  あの 絵 は 本物 じゃない かも しれない。 | That painting may not be the real one.
+match: Match the speaker and the form.
+  the weather forecast = 雨でしょう
+  a detective = 犯人にちがいない
+  a careful doctor = 風邪かもしれません
+  a man at the timetable = もう来るはずだ
+? A friend asks 来る？ and you say 行くかもしれない. She hears ... | probably not | a firm promise | an invitation to come | a clear no with reasons | A soft no, in many cases.
+
+= Look back: the weather station | Use can, if, must and seem. | read
+voc: On the island
+  島 | しま | island
+  観測所 | かんそくじょ | weather station
+  無線 | むせん | radio, wireless
+  嵐 | あらし | storm
+  船長 | せんちょう | captain
+  記録する | きろくする | record
+  見張る | みはる | keep watch
+voc: Safely, north, count
+  無事に | ぶじに | safely
+  北 | きた | north
+  数える | かぞえる | count
+read: Report from the island
+  風が強くなった。明日、船は来られないかもしれない。 | かぜが つよくなった。あした、ふねは こられないかもしれない | The wind has got stronger. Tomorrow the boat may not be able to come.
+  水は十分ある。食べ物も、少しずつ食べれば、足りるはずだ。 | みずは じゅうぶん ある。たべものも、すこしずつ たべれば、たりる はずだ | There is enough water. The food too should do if I eat little by little.
+  嵐でも、一時間に一回、空を見なければならない。それが仕事だ。 | あらしでも、いちじかんに いっかい、そらを みなければ ならない。それが しごとだ | Even in a storm I must look at the sky once an hour. That is the job.
+  夜、無線が聞こえた。「観測所、だれかいますか。」船長の声のようだった。 | よる、むせんが きこえた。かんそくじょ、だれか いますか。せんちょうの こえの ようだった | At night I heard the radio. “Weather station, is anybody there?” It seemed to be the captain’s voice.
+  「います」と言った。「北は晴れそうです。」船は、わたしの空を見て、帰ることができた。 | いますと いった。きたは はれそうです。ふねは、わたしの そらを みて、かえる ことが できた | “I am here,” I said. “The north looks like clearing.” By my sky the boat was able to go home.
+order: Put the night in order.
+  風が強くなる
+  食べ物を数える
+  一時間に一回、空を見る
+  無線が聞こえる
+  船が帰る
+gap: Use what this category taught.
+  船は[来られない]かもしれない。 | 来れらない | 来えない = The boat may not be able to come.
+  少しずつ[食べれば]、足りる。 | 食べるば | 食べたば = If I eat little by little it will be enough.
+  空を[見なければ]ならない。 | 見らなければ | 見るなければ = I must look at the sky.
+spot: Find the wrong lines.
+  日本語が話せるようになった。
+  * 春になると、京都に行きたい。 :: と cannot be followed by a wish: なったら
+  雨が降っても行く。
+  * このケーキはおいしいそうだ。見て！ :: By the look: おいしそう
+  * もう行きなければならない。 :: 行かなければならない
+build: Put the pieces in order.
+  北 の 空 は 晴れ そう です。 | The northern sky looks like clearing.
+  船 は 無事 に 帰る こと が できた。 | The boat was able to return safely.
+? What made the lonely duty worth it? | somebody needed that hour’s sky | the storm passed quickly | the food was better than usual | a record prize was given | 一時間に一回: it was the right hour.
+match: Match the form and its use in the report.
+  かもしれない = the boat tomorrow
+  はずだ = the food
+  なければならない = the sky, every hour
+  ようだった = the voice
+sort: Fact or guess?
+  Fact: 水は十分ある ; 風が強くなった
+  Guess: 船は来られないかもしれない ; 北は晴れそうだ
