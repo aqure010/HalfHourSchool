@@ -1,0 +1,682 @@
+= I am, you are | Add the endings of “to be”.
+There is no separate word for “am” or “are”. A small ending follows the noun or adjective.
+|Person|Ending|Example
+|I|-im, -ım, -um, -üm|yorgunum, I am tired
+|you, friend|-sin, -sın, -sun, -sün|yorgunsun
+|he, she, it|none|yorgun
+|we|-iz, -ız, -uz, -üz|yorgunuz
+|you, polite|-siniz, -sınız ...|yorgunsunuz
+|they|none, or -lar|yorgunlar
+After a vowel a **y** steps in: iyiyim, hastayım.
+voc: What people are
+  doktor | doctor
+  mühendis | engineer
+  aşçı | cook
+  genç | young
+  yaşlı | old, of people
+  zengin | rich
+  hazır | ready
+voc: Persons
+  biz | we
+  onlar | they
+  öğrenciyiz | we are students
+gap: Choose the ending.
+  Ben doktor[um]. | im | ım = I am a doctor.
+  Sen genç[sin]. | sın | sun = You are young.
+  Biz hazır[ız]. | iz | uz = We are ready.
+  Siz öğretmen[siniz]. | sınız | sunuz = You are a teacher.
+build: Put the words in order.
+  Ben mühendisim. | I am an engineer.
+  Biz öğrenciyiz. | We are students.
+  Siz çok gençsiniz. | You are very young.
+match: Match the person and the form.
+  ben = hastayım
+  sen = hastasın
+  o = hasta
+  biz = hastayız
+? “Hazırım” is one word. What does it say? | I am ready | You are ready | Is it ready? | We were ready | The ending is the subject.
+
+= I am not, are you? | Deny and ask with “to be”.
+The ending moves to **değil** or to the question particle: yorgun **değilim**, I am not tired; yorgun **musun**? are you tired?
+voc: How people feel
+  aç | hungry
+  tok | full, not hungry
+  meşgul | busy
+  üzgün | sad
+  kızgın | angry
+  evli | married
+  bekâr | single
+gap: Choose the form.
+  Ben aç [değilim]. | değil | değiliz = I am not hungry.
+  Sen evli [misin]? | musun | mısın = Are you married?
+  Siz meşgul [müsünüz]? | musunuz | misiniz = Are you busy?
+build: Put the words in order.
+  Ben evli değilim, bekârım. | I am not married, I am single.
+  Aç mısın? | Are you hungry?
+  Biz kızgın değiliz. | We are not angry.
+talk: Dinner time
+  Anne: Aç mısın? | Are you hungry?
+  Ali: Hayır, tokum. Ama çok yorgunum. | No, I am full. But I am very tired.
+  Anne: Hasta mısın? | Are you ill?
+  Ali: Hayır anne, hasta değilim! | No mom, I am not ill!
+match: Match the opposites.
+  aç = tok
+  evli = bekâr
+  mutlu = üzgün
+  genç = yaşlı
+? “Aç” is hungry. What is “açık”? | open | hungry too | bread | not hungry | Do not mix them up at the restaurant.
+? “meşgul müsünüz” has ü after u. Why? | The l is soft and the word borrowed | A misprint | It is plural | It is a question about a woman | Some loans take front endings.
+
+= This is, these are | Point and name.
+|Near|Pointed at|Far, or known
+|bu, this|şu, that one there|o, that
+|bunlar, these|şunlar|onlar
+voc: Things to point at
+  anahtar | key
+  gözlük | glasses
+  cüzdan | wallet
+  çanta | bag
+  saat | clock, watch, hour
+  kalem | pen, pencil
+  bunlar | these
+  onlar | those, they
+voc: Whose
+  kimin | whose
+  onun | his, her, its
+  bizim | our
+build: Put the words in order.
+  Bu benim çantam. | This is my bag.
+  Bunlar senin mi? | Are these yours?
+  Şu saat çok pahalı. | That watch is very expensive.
+gap: Choose the word that fits.
+  [Bunlar] anahtarlar. | Bu | O = These are keys.
+  [Bu] gözlük kimin? | Bunlar | Şunlar = Whose are these glasses?
+? Before a noun, is it “bunlar kitaplar” or “bu kitaplar” for “these books”? | bu kitaplar | bunlar kitaplar | bunlar kitap | kitaplar bu | “Bunlar kitap” is a sentence: these are books.
+sort: Phrase or whole sentence?
+  Phrase: bu kitaplar ; şu saat
+  Sentence: Bunlar kitap. ; Bu bir saat.
+
+= People at work | Say what someone does. | words
+The ending **-cı, -ci, -cu, -cü** (after hard letters -çı ...) makes the person who deals with a thing: kapı, kapıcı, doorkeeper.
+voc: Who does what
+  balıkçı | fisherman, fishmonger
+  taksici | taxi driver
+  gazeteci | journalist
+  öğretmen | teacher
+  avukat | lawyer
+  işçi | worker
+  garson | waiter
+  emekli | retired
+voc: Work
+  iş | work, job
+  annem | my mother
+  babam | my father
+  yapıyorsunuz | you do, you are doing, polite
+match: Match the thing and the person.
+  balık, fish = balıkçı
+  gazete, newspaper = gazeteci
+  çiçek, flower = çiçekçi
+  süt, milk = sütçü
+  diş, tooth = dişçi
+gap: Choose the ending.
+  taksi[ci] | cı | çi = taxi driver
+  balık[çı] | cı | çi = fishmonger
+  göz[lük]çü | lik | luk = optician
+build: Put the words in order.
+  Annem gazeteci, babam emekli. | My mother is a journalist, my father is retired.
+  Ne iş yapıyorsunuz? | What work do you do?
+  Ben garson değilim. | I am not a waiter.
+? “yolcu” comes from yol, road. Who is it? | a passenger | a road worker | a policeman | a street | One who deals with the road.
+? A “şakacı” deals in şaka, jokes. What is he like? | funny | sad | rich | tall | A joker.
+
+= Meet my office | Read about colleagues. | read
+voc: In the office
+  müdür | manager, director
+  sekreter | secretary
+  yardımcı | assistant, helper
+  çalışkan | hard-working
+  tembel | lazy
+  kibar | polite
+  sessiz | quiet
+voc: From the office
+  biraz | a little
+  heyecanlı | excited
+  ofis | office
+read: Our office
+  Burası bizim ofis. | This is our office.
+  Müdür Elif Hanım. Çok kibar ve çalışkan. | The manager is Ms. Elif. She is very polite and hard-working.
+  Mehmet Bey onun yardımcısı. Biraz sessiz. | Mr. Mehmet is her assistant. He is a little quiet.
+  Ben yeniyim. Heyecanlıyım ama mutluyum. | I am new. I am excited but happy.
+  Ofiste bir de kedi var. O çalışkan değil! | There is also a cat in the office. It is not hard-working!
+sort: Who is it?
+  Elif: polite ; the manager
+  Mehmet: quiet ; the assistant
+  The cat: lazy
+build: Put the words in order.
+  Müdür bugün burada değil. | The manager is not here today.
+  Siz yeni misiniz? | Are you new?
+  O çok çalışkan bir insan. | He is a very hard-working person.
+match: Match the opposites.
+  çalışkan = tembel
+  sessiz = gürültülü
+  kibar = kaba
+  yeni = eski
+gap: Choose the word that fits.
+  Ben [yeniyim]. | yenisin | yeniler = I am new.
+  Ofiste bir kedi [var]. | değil | mı = There is a cat in the office.
+? What does “bir de” add? | “and also” | “only one” | “first” | “not even” | One more thing.
+
+= My, your, his | Put the owner on the noun.
+|Owner|After a consonant|After a vowel
+|benim, my|ev**im**|araba**m**
+|senin, your|ev**in**|araba**n**
+|onun, his, her|ev**i**|araba**sı**
+|bizim, our|ev**imiz**|araba**mız**
+|sizin, your|ev**iniz**|araba**nız**
+|onların, their|ev**leri**|araba**ları**
+voc: Things we own
+  evi | his house, her house
+  arabam | my car
+  arabası | his car, her car
+  evimiz | our house
+  adı | his name, her name
+  eşim | my husband, my wife
+  eş | spouse; one of a pair
+gap: Choose the ending.
+  benim araba[m] | ım | n = my car
+  onun kedi[si] | i | m = her cat
+  bizim ev[imiz] | iniz | leri = our house
+  senin çanta[n] | ın | m = your bag
+build: Put the words in order.
+  Onun adı ne? | What is his name?
+  Bizim evimiz küçük. | Our house is small.
+  Eşim doktor. | My husband is a doctor.
+sort: Whose is it?
+  Mine: kitabım ; annem
+  Yours: kitabın ; annen
+  His or hers: kitabı ; annesi
+? “Onun arabası” can be his car or her car. How do you know which? | From the talk | From the ending | From the word order | You cannot, so nobody says it | Turkish has one word for he and she.
+
+= Ali’s car | Join two nouns with -ın and -ı.
+The owner takes **-ın, -in, -un, -ün** (after a vowel -nın ...), and the thing owned takes the “his” ending: Ali'**nin** araba**sı**, Ali’s car.
+voc: Owners and things
+  evin kapısı | the door of the house
+  renk | color
+  rengi | its color
+  fiyat | price
+  fiyatı | its price
+  sahip | owner
+  sonu | its end
+voc: Types of things
+  çay bardağı | tea glass
+  bardak | glass, for drinking
+  otobüs durağı | bus stop
+gap: Choose the endings.
+  Ayşe'[nin] kedisi | in | ın = Ayşe’s cat
+  okulun kapı[sı] | ı | nı = the door of the school
+  Mehmet'[in] evi | nin | ın = Mehmet’s house
+  arabanın reng[i] | si | in = the color of the car
+build: Put the words in order.
+  Bu Ali'nin arabası. | This is Ali’s car.
+  Arabanın rengi ne? | What is the color of the car?
+  Ayşe'nin kardeşi öğretmen. | Ayşe’s brother is a teacher.
+  Bu çantanın fiyatı ne? | What is the price of this bag?
+order: Say “the color of Ali’s car” piece by piece.
+  Ali'nin
+  arabası-
+  -nın
+  rengi
+? A place or person’s name takes an apostrophe before endings. Which is right? | İzmir'in denizi | İzmirin denizi | İzmir denizi'nin | izmir'in Denizi | Only names take it.
+? “bahçe kapısı” has no ending on bahçe. What is it? | a kind of door, a garden gate | the door of one known garden | a door and a garden | a door without a garden | Without -nın it names a type: çay bardağı, tea glass.
+
+= I have, I do not have | Use var and yok for owning.
+“I have a car” is **arabam var**, “my car exists”. “I have no time” is **zamanım yok**.
+voc: To have
+  zamanım | my time
+  param | my money
+  çocuğum | my child
+  soru | question
+  sorum | my question
+  randevu | appointment
+  fikrim yok | I have no idea
+voc: More for the talk below
+  yarın | tomorrow
+  sınav | exam
+  dinliyorum | I am listening
+  merak etme | do not worry, to a friend
+  buyur | go ahead, to a friend
+build: Put the words in order.
+  İki çocuğum var. | I have two children.
+  Bugün zamanım yok. | I have no time today.
+  Bir sorum var. | I have a question.
+  Ali'nin arabası yok. | Ali has no car.
+gap: Choose the form.
+  Benim bir kedi[m] var. | n | si = I have a cat.
+  Senin para[n] var mı? | m | sı = Do you have money?
+  Onun randevu[su] var. | m | nuz = She has an appointment.
+talk: A question
+  Student: Hocam, bir sorum var. | Teacher, I have a question.
+  Teacher: Buyur, dinliyorum. | Go ahead, I am listening.
+  Student: Yarın sınav var mı? | Is there an exam tomorrow?
+  Teacher: Var. Zamanın var, merak etme. | There is. You have time, do not worry.
+? How would you ask “Do you have children?”, politely? | Çocuğunuz var mı? | Siz çocuk mu? | Çocuk musunuz? | Çocuğun yok? | “Is there a child of yours?”
+sort: Having or being?
+  Having: Kedim var. ; Zamanın yok.
+  Being: Kedi küçük. ; Ben hazırım.
+
+= Family | Name the family. | words
+Turkish asks which side and which age.
+voc: Relatives
+  abla | older sister
+  ağabey | older brother, said abi
+  dede | grandfather
+  anneanne | mother’s mother
+  babaanne | father’s mother
+  amca | father’s brother
+  dayı | mother’s brother
+  teyze | mother’s sister
+  hala | father’s sister
+voc: Son and daughter
+  oğul | son
+  oğlu | his son, her son
+  kızı | his daughter, her daughter
+match: Match the relative and the meaning.
+  anneannem = my mother’s mother
+  babaannem = my father’s mother
+  dayım = my mother’s brother
+  halam = my father’s sister
+sort: Which side of the family?
+  Mother’s: teyze ; dayı ; anneanne
+  Father’s: hala ; amca ; babaanne
+> Strangers too are called with family words: a shopkeeper may be **abi**, an older woman **teyze**.
+build: Put the words in order.
+  Benim bir ablam var. | I have an older sister.
+  Dayımın iki oğlu var. | My uncle has two sons.
+  Teyzem İzmir'de. | My aunt is in İzmir.
+gap: Choose the word that fits.
+  Annemin annesi benim [anneannem]. | babaannem | ablam = My mother’s mother is my grandmother.
+  Babamın kız kardeşi benim [halam]. | teyzem | amcam = My father’s sister is my aunt.
+? “oğul” becomes “oğlu”. What fell out? | the second vowel | the ğ | the ending | nothing | So also burun, burnu, nose; şehir, şehri, city.
+
+= A family photo | Read and describe a family. | read
+voc: In the photo
+  fotoğraf | photograph
+  orta | middle
+  yan | side
+  sakal | beard
+  bıyık | mustache
+  uzun | long, tall
+  kısa | short
+  ikiz | twin
+voc: Colors and more
+  beyaz | white
+  mavi | blue
+  aile | family
+  isim | name
+  adam | man
+  boy | height
+read: In this photo
+  Bu fotoğraf bizim aile. | This photograph is our family.
+  Ortada dedem var. Beyaz sakalı var. | In the middle is my grandfather. He has a white beard.
+  Onun yanında babaannem. Gözleri mavi. | Next to him is my grandmother. Her eyes are blue.
+  Uzun boylu adam benim amcam. | The tall man is my uncle.
+  Kardeşlerim ikiz. İsimleri Can ve Cem. | My brothers are twins. Their names are Can and Cem.
+  Ben mi? Ben fotoğrafçıyım! | Me? I am the photographer!
+sort: Who has it?
+  Grandfather: a white beard
+  Grandmother: blue eyes
+  The uncle: great height
+build: Put the words in order.
+  Ablamın saçı çok uzun. | My sister’s hair is very long.
+  Dedemin sakalı beyaz. | My grandfather’s beard is white.
+gap: Choose the ending.
+  onun göz[leri] mavi | im | siniz = her eyes are blue
+  kardeşlerimin isim[leri] | iniz | lerim = my brothers’ names
+? Why is the speaker not in the photo? | He took it | He is ill | He is angry | He is a twin | fotoğrafçı, photographer.
+
+= In, on, at: -de | Say where.
+**-de, -da** (after hard letters -te, -ta) means in, on or at: evde, at home; masada, on the table; parkta, in the park.
+voc: Places
+  evde | at home
+  işte | at work; here it is!
+  park | park
+  hastane | hospital
+  mutfak | kitchen
+  sokak | street
+  dışarı | outside
+gap: Choose the ending.
+  okul[da] | de | ta = at school
+  otel[de] | da | te = in the hotel
+  sokak[ta] | da | te = in the street
+  masa[da] | de | ta = on the table
+build: Put the words in order.
+  Annem mutfakta. | My mother is in the kitchen.
+  Anahtar masada. | The key is on the table.
+  Ben evdeyim, sen neredesin? | I am at home, where are you?
+  Hastanede çok insan var. | There are many people in the hospital.
+match: Match the word and its -de form.
+  ev = evde
+  park = parkta
+  İstanbul = İstanbul'da
+  köy = köyde
+sort: Hard or soft d?
+  -te, -ta: sokak ; sepet, basket ; park
+  -de, -da: ev ; okul ; oda
+? “saat beşte” is “at five o’clock”. Why -te? | beş ends in ş, a hard sound | five is odd | It is a question | saat is a loan | The hard letters are p ç t k f h s ş.
+
+= From and to | Use -den and -e.
+|Question|Ending|Example
+|nereye? to where?|-e, -a (after a vowel -ye, -ya)|okula, to school; İzmir'e
+|nerede? where?|-de, -da|okulda
+|nereden? from where?|-den, -dan, -ten, -tan|okuldan, from school
+voc: Coming and going
+  gidiyorum | I am going
+  geliyorum | I am coming
+  nereye | to where
+  sinema | cinema
+  market | supermarket, grocery
+  plaj | beach
+  buraya | here, to this place
+voc: You go
+  gidiyorsun | you are going, to a friend
+  geliyorsun | you are coming, to a friend
+  eve | home, to the house
+gap: Choose the ending.
+  Ben okul[a] gidiyorum. | da | dan = I am going to school.
+  Ev[den] geliyorum. | e | de = I am coming from home.
+  Ankara'[ya] gidiyorum. | da | dan = I am going to Ankara.
+build: Put the words in order.
+  Nereye gidiyorsun? | Where are you going? (to a friend)
+  Marketten geliyorum. | I am coming from the store.
+  Sinemaya gidiyorum. | I am going to the cinema.
+sort: To, at or from?
+  To: eve ; plaja
+  At: evde ; plajda
+  From: evden ; plajdan
+? “İstanbul'dan Ankara'ya” on a ticket. Where does the trip end? | Ankara | İstanbul | Both | It does not say | -dan from, -ya to.
+
+= On top, under, next to | Say exactly where.
+A place word takes the “its” ending and -nde: masa**nın** üst**ü**nde, on top of the table, “at the table’s top”.
+voc: Position
+  üstünde | on, on top of
+  altında | under
+  yanında | next to, with
+  içinde | inside
+  önünde | in front of
+  arkasında | behind
+  arasında | between
+  karşısında | opposite
+voc: Right and left
+  sağ | right; alive
+  sol | left
+  sağında | to the right of
+  solunda | to the left of
+match: Match the opposites.
+  üstünde = altında
+  önünde = arkasında
+  içinde = dışında
+  sağında = solunda
+build: Put the words in order.
+  Kedi masanın altında. | The cat is under the table.
+  Banka otelin yanında. | The bank is next to the hotel.
+  Arabanın içinde kim var? | Who is in the car?
+  Eczane okulla park arasında. | The pharmacy is between the school and the park.
+gap: Choose the word that fits.
+  Kitap çantanın [içinde]. | arasında | karşısında = The book is in the bag.
+  Evin [önünde] bir ağaç var. | altında | içinde = There is a tree in front of the house.
+? “yanımda” is yan + ım + da. What does it say? | with me, at my side | next to him | under me | behind us | The side can have an owner: yanında, with you or him.
+
+= Where is it? | Look for lost things. | talk
+voc: Looking for things
+  arıyorum | I am looking for
+  bulamıyorum | I cannot find
+  çekmece | drawer
+  koltuk | armchair
+  cep | pocket
+  cebinde | in your pocket, in his pocket
+  galiba | probably, I guess
+  belki | perhaps
+voc: Head
+  baş | head; beginning
+  cebimde | in my pocket
+  gözlüğün | your glasses
+talk: The glasses
+  Dede: Gözlüğümü bulamıyorum. | I cannot find my glasses.
+  Elif: Masanın üstünde mi? | Are they on the table?
+  Dede: Hayır, orada yok. | No, they are not there.
+  Elif: Belki çekmecenin içinde. | Perhaps in the drawer.
+  Dede: Orada da yok. | Not there either.
+  Elif: Dede, gözlüğün başında! | Grandpa, your glasses are on your head!
+order: In which order did they look?
+  the table
+  the drawer
+  grandfather’s head
+  laughter
+build: Put the words in order.
+  Anahtarım cebimde değil. | My key is not in my pocket.
+  Telefonum nerede? | Where is my phone?
+  Belki koltuğun altında. | Perhaps it is under the armchair.
+gap: Choose the word that fits.
+  Cüzdanım [yok]! | değil | hayır = My wallet is gone!
+  Orada [da] yok. | ki | mi = It is not there either.
+? “Kedi yok”: what does a worried owner mean? | The cat is missing | It is not a cat | He has no cat allergy | The cat is not hungry | yok can mean gone.
+
+= Our street | Read a map in words. | read
+voc: On our street
+  cadde | avenue, main street
+  köşe | corner
+  bakkal | small grocery shop
+  berber | barber
+  cami | mosque
+  meydan | square
+  apartman | apartment building
+  kat | floor, story
+voc: From the street
+  üçüncü | third
+  görünüyor | is visible, can be seen
+  her | every
+  sabah | morning
+read: Walking down our street
+  Evimiz büyük caddenin arkasında, sessiz bir sokakta. | Our house is behind the big avenue, in a quiet street.
+  Apartmanın altında bir bakkal var. | Under the apartment building there is a small grocery.
+  Bakkalın yanında berber, berberin karşısında cami var. | Next to the grocery is a barber, opposite the barber is a mosque.
+  Köşede her sabah simitçi var. | On the corner there is a simit seller every morning.
+  Biz üçüncü kattayız. Pencereden deniz görünüyor. | We are on the third floor. The sea can be seen from the window.
+match: Match the place and its position.
+  the grocery = under the apartments
+  the barber = next to the grocery
+  the mosque = opposite the barber
+  the simit seller = on the corner
+gap: Choose the word that fits.
+  Biz ikinci kat[tayız]. | dayız | teyiz = We are on the second floor.
+  Bakkal [köşede]. | köşeden | köşeye = The grocery is on the corner.
+build: Put the words in order.
+  Evimin karşısında bir park var. | There is a park opposite my house.
+  Caminin arkasında ne var? | What is behind the mosque?
+? How do you make “third” from “üç”? | üçüncü | üçlü | üçer | üçte | -inci, -ıncı, -uncu, -üncü: birinci, first.
+order: Put the floors in order.
+  birinci kat
+  ikinci kat
+  üçüncü kat
+  dördüncü kat
+
+= Colors and qualities | Describe things. | words
+Adjectives never change: kırmızı araba, kırmızı arabalar.
+voc: Colors
+  siyah | black
+  yeşil | green
+  sarı | yellow; blond
+  gri | gray
+  kahverengi | brown
+  mor | purple
+  turuncu | orange
+  pembe | pink
+voc: More
+  gökyüzü | sky
+  kar | snow
+  elma | apple
+  istiyorum | I want
+match: Match the thing and its color.
+  a lemon = sarı
+  grass = yeşil
+  coal = siyah
+  milk = beyaz
+  a brown dog = kahverengi
+> For “jet black” or “bright red” Turkish doubles the start: **simsiyah**, **kıpkırmızı**, **masmavi**, **bembeyaz**.
+gap: Choose the word that fits.
+  Gökyüzü bugün [masmavi]. | simsiyah gece | bembeyaz süt = The sky is deep blue today.
+  Kar [bembeyaz]. | kıpkırmızı | yemyeşil = The snow is snow white.
+build: Put the words in order.
+  Yeşil bir elma istiyorum. | I want a green apple.
+  Arabası siyah değil, gri. | His car is not black but gray.
+  Sarı çiçekler çok güzel. | The yellow flowers are very beautiful.
+? “kahverengi” is made of kahve and renk. What is it word for word? | coffee color | hot color | dark milk | a coffee cup | Brown is the color of coffee.
+
+= Comparing | Say bigger and biggest.
+**daha** is “more”, **en** is “most”. The thing you compare with takes -den: Ankara İzmir'**den** **daha** büyük.
+voc: To compare
+  daha | more; still, yet
+  en | most
+  ağır | heavy
+  hafif | light, not heavy
+  hızlı | fast
+  yavaş | slow
+  kadar | as ... as; until
+voc: Hard and easy
+  zor | difficult
+  kolay | easy
+  uçak | airplane
+  tren | train
+build: Put the words in order.
+  Uçak trenden daha hızlı. | A plane is faster than a train.
+  Türkiye'nin en büyük şehri İstanbul. | The biggest city of Türkiye is İstanbul.
+  Ali babası kadar uzun. | Ali is as tall as his father.
+gap: Choose the word that fits.
+  Çay kahve[den] daha ucuz. | de | ye = Tea is cheaper than coffee.
+  Bu [en] güzel oda. | daha | kadar = This is the most beautiful room.
+  Ben senin [kadar] hızlı değilim. | daha | en = I am not as fast as you.
+match: Match the pair of opposites.
+  hızlı = yavaş
+  ağır = hafif
+  uzun = kısa
+  zor = kolay
+? “Ayşe Ali'den yaşlı.” Who is older? | Ayşe | Ali | Neither | It is not said | “daha” can be left out when -den is there.
+order: Say “A plane is faster than a train.”
+  uçak
+  trenden
+  daha
+  hızlı
+
+= Too much, enough | Fine-tune a description. | words
+voc: How much
+  çok | very, much
+  fazla | too much, extra
+  yeterli | enough, sufficient
+  oldukça | quite
+  hiç | not at all; ever
+  tatlı | sweet; dessert
+  acı | hot, spicy; bitter; pain
+  ekşi | sour
+voc: At the table
+  çorba | soup
+  biber | pepper
+  limon | lemon
+  hava | weather, air
+build: Put the words in order.
+  Bu çorba çok tuzlu. | This soup is very salty.
+  Kahve hiç şekerli değil. | The coffee is not sweet at all.
+  Hava bugün oldukça sıcak. | The weather is quite hot today.
+gap: Choose the word that fits.
+  Bu kadar [yeterli], teşekkürler. | hiç | ekşi = This much is enough, thanks.
+  Biber çok [acı]! | tatlı | soğuk = The pepper is very hot!
+match: Match the food and the taste.
+  limon = ekşi
+  baklava = tatlı
+  acı biber = acı
+  deniz suyu = tuzlu
+? “hiç” with a negative means “not at all”. What does “Hiç!” alone mean, as an answer to “What are you doing?” | Nothing | Everything | Never mind me | Always | Hiç, oturuyorum: nothing, I am sitting.
+sort: Praise or complaint?
+  Praise: Çok lezzetli! ; Tam yeterli.
+  Complaint: Fazla tuzlu. ; Hiç sıcak değil.
+
+= What is it like? | Ask for a description and give one. | talk
+**nasıl bir ...?** asks “what kind of ...?”
+voc: Describing a place
+  manzara | view
+  kalabalık | crowded; crowd
+  sakin | calm
+  temiz | clean
+  kirli | dirty
+  rahat | comfortable
+  geniş | wide, spacious
+  dar | narrow, tight
+voc: More for the talk below
+  mahalle | neighborhood
+  harika | wonderful
+  maalesef | unfortunately
+voc: You want
+  istiyorsun | you want, to a friend
+  gürültülü | noisy
+  karanlık | dark
+talk: The new flat
+  Ayşe: Yeni evin nasıl? | How is your new home?
+  Deniz: Çok rahat! Odalar geniş, mutfak biraz dar. | Very comfortable! The rooms are spacious, the kitchen is a little narrow.
+  Ayşe: Nasıl bir mahalle? | What kind of neighborhood is it?
+  Deniz: Sakin ve temiz. Manzara da harika. | Calm and clean. And the view is wonderful.
+  Ayşe: Eski evinden daha pahalı mı? | Is it more expensive than your old home?
+  Deniz: Maalesef evet! | Unfortunately, yes!
+match: Match the opposites.
+  geniş = dar
+  temiz = kirli
+  sakin = kalabalık
+  pahalı = ucuz
+build: Put the words in order.
+  Nasıl bir araba istiyorsun? | What kind of car do you want? (to a friend)
+  Bu sokak çok kalabalık. | This street is very crowded.
+  Otel temiz ve rahat mı? | Is the hotel clean and comfortable?
+gap: Choose the word that fits.
+  [Maalesef] boş oda yok. | Harika | Nasıl = Unfortunately there is no free room.
+  Oda çok [geniş]. | maalesef | manzara = The room is very spacious.
+sort: A good or a bad sign in a flat?
+  Good: temiz ; sakin ; geniş
+  Bad: kirli ; gürültülü ; karanlık
+? “istiyorsun” is one word. Who wants? | you, a friend | I | he | they | -sun is the ending for sen.
+
+= Second reading: two cities | Read a comparison and make your own. | read
+voc: For the text
+  tarih | history; date
+  modern | modern
+  eğlenceli | fun, entertaining
+  trafik | traffic
+  bozkır | steppe
+  nüfus | population
+  fakat | but, however
+voc: More for the text below
+  başkent | capital city
+  yaka | shore; collar
+  Avrupa | Europe
+  Asya | Asia
+  hangisi | which one
+  der | says
+  güler | laughs
+read: Ankara or İstanbul?
+  Ankara Türkiye'nin başkenti, ama en büyük şehri İstanbul. | Ankara is the capital of Türkiye, but its biggest city is İstanbul.
+  İstanbul'un iki yakası var: biri Avrupa'da, biri Asya'da. | İstanbul has two shores: one in Europe, one in Asia.
+  İstanbul daha eski ve daha eğlenceli, fakat trafik çok kötü. | İstanbul is older and more fun, but the traffic is very bad.
+  Ankara daha sakin ve daha ucuz. Denizi yok, bozkırı var. | Ankara is calmer and cheaper. It has no sea, it has the steppe.
+  Hangisi daha güzel? Ankaralılar “Ankara” der, İstanbullular güler. | Which is more beautiful? The people of Ankara say “Ankara”, and the people of İstanbul laugh.
+sort: Which city?
+  İstanbul: two continents ; heavy traffic
+  Ankara: the capital ; the steppe
+build: Now compare.
+  Benim şehrim İstanbul'dan küçük. | My city is smaller than İstanbul.
+  En sevdiğim şehir burası. | This is my favorite city.
+gap: Choose the word that fits.
+  Ankara İstanbul'dan [daha] sakin. | en | kadar = Ankara is calmer than İstanbul.
+  [Hangisi] daha ucuz? | Nerede | Kim = Which one is cheaper?
+? What is the joke in the last line? | Each side is sure of its own city | Nobody knows Ankara | The cities are the same | They are laughing at a film | An old rivalry.
+spot: Find the wrong lines.
+  Evim okuldan uzak.
+  * İki kediler var. :: After a number: iki kedi.
+  Bu benim arabam.
+  * Ali'nin araba siyah. :: The thing owned needs its ending: Ali'nin arabası.

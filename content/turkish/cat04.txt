@@ -1,0 +1,709 @@
+= Excuse me, where is ...? | Ask for the way. | talk
+voc: Asking the way
+  pardon | excuse me, sorry
+  müze | museum
+  durak | stop, of a bus
+  istasyon | station
+  uzak | far
+  yakın | near
+  yürüyerek | on foot, by walking
+  tarif etmek | to describe, to give directions
+voc: Directions
+  düz | straight, flat
+  sağa | to the right
+  sola | to the left
+  gidin | go, polite
+  dönün | turn, polite
+talk: The museum
+  John: Pardon, müze nerede? | Excuse me, where is the museum?
+  Woman: Düz gidin, sonra sağa dönün. | Go straight, then turn right.
+  John: Uzak mı? | Is it far?
+  Woman: Hayır, yürüyerek beş dakika. | No, five minutes on foot.
+  John: Çok teşekkür ederim! | Thank you very much!
+  Woman: Rica ederim, iyi günler. | You are welcome, have a good day.
+gap: Choose the word that fits.
+  Müze buradan [uzak] mı? | düz | sola = Is the museum far from here?
+  İkinci sokaktan [sola] dönün. | yakın | durak = Turn left at the second street.
+build: Put the words in order.
+  Otobüs durağı nerede? | Where is the bus stop?
+  Düz gidin, sonra sola dönün. | Go straight, then turn left.
+  İstasyon buraya çok yakın. | The station is very near here.
+? “uzak” takes -den and “yakın” takes -e. How do you say “near the sea”? | denize yakın | denizden yakın | denizde yakın | deniz yakın | Far from, near to.
+
+= Turn, pass, cross | Understand directions. | talk
+voc: On the way
+  geçmek | to pass, to cross
+  köprüden geçmek | to cross the bridge
+  trafik ışığı | traffic light
+  kavşak | crossroads
+  merdiven | stairs, ladder
+  inmek | to go down, to get off
+  çıkmak | to go up, to go out
+  sonuna kadar | to the end of
+voc: Up, down, stop
+  yukarı | up, upward
+  aşağı | down, downward
+  durmak | to stop
+order: Follow the directions.
+  Düz gidin.
+  Trafik ışığından sağa dönün.
+  Köprüden geçin.
+  Merdivenlerden çıkın.
+  Kapı karşınızda.
+gap: Choose the ending.
+  Köprü[den] geçin. | de | ye = Cross the bridge.
+  Caddenin sonu[na] kadar gidin. | ndan | nda = Go to the end of the avenue.
+  Bir sonraki durak[ta] inin. | a | tan = Get off at the next stop.
+build: Put the words in order.
+  Trafik ışığından sonra sola dönün. | Turn left after the traffic light.
+  Merdivenlerden aşağı inin. | Go down the stairs.
+match: Match the sign of the hand and the words.
+  hand to the right = sağa dönün
+  hand straight ahead = düz gidin
+  hand upward = yukarı çıkın
+  open palm = durun
+? “Yol” takes -den when you go along it: bu yoldan gidin. What does it mean? | go by this road | go from this road away | leave this road | this road is far | -den also marks the way through.
+
+= On the phone, on the way | Say where you are now. | talk
+voc: Finding each other
+  neredesin | where are you, to a friend
+  yoldayım | I am on the way
+  kaybolmak | to get lost
+  tam | exactly; full
+  buluşalım | let us meet
+  geçiyorum | I am passing
+  önündeyim | I am in front of
+  geri | back
+voc: From the call
+  alo | hello, on the phone
+  etrafında | around you, around it
+  kayboldum | I am lost, I got lost
+talk: Lost in Beyoğlu
+  Deniz: Alo, neredesin? | Hello, where are you?
+  Elif: Yoldayım ama galiba kayboldum. | I am on my way, but I think I am lost.
+  Deniz: Etrafında ne var? | What is around you?
+  Elif: Bir eczane ve büyük bir otel. | A pharmacy and a big hotel.
+  Deniz: Tamam, orada bekle. Ben geliyorum! | All right, wait there. I am coming!
+gap: Choose the word that fits.
+  Eczanenin [önündeyim]. | önü | öndeyiz = I am in front of the pharmacy.
+  [Geri] dön, köşede beni bekle. | Tam | Alo = Go back, wait for me at the corner.
+build: Put the words in order.
+  Saat beşte meydanda buluşalım. | Let us meet in the square at five.
+  Ben tam karşındayım! | I am right opposite you!
+sort: What do you say when ...?
+  you are late: Yoldayım! ; Beş dakikaya oradayım.
+  you are lost: Kayboldum. ; Burası neresi?
+? “Beş dakikaya oradayım” says when you will arrive. When? | in five minutes | five minutes ago | at five | after five hours | -e can mean “within”.
+
+= In the building | Find rooms and floors. | words
+voc: Inside
+  asansör | elevator
+  zemin kat | ground floor
+  resepsiyon | reception
+  koridor | corridor
+  oda numarası | room number
+  boş yer | free place
+  çekiniz | pull
+  itiniz | push
+voc: Broken
+  bozuk | broken, out of order
+  yasak | forbidden
+  serbest | free, allowed
+match: Match the sign and what you do.
+  İTİNİZ = push the door
+  ÇEKİNİZ = pull the door
+  SİGARA İÇİLMEZ = do not smoke
+  GİRİLMEZ = do not enter
+  ASANSÖR BOZUK = take the stairs
+gap: Choose the ending.
+  Odanız üçüncü kat[ta]. | a | tan = Your room is on the third floor.
+  Koridorun sonu[nda], solda. | na | ndan = At the end of the corridor, on the left.
+build: Put the words in order.
+  Asansör bozuk, merdivenden çıkın. | The elevator is broken, take the stairs.
+  Resepsiyon zemin katta. | The reception is on the ground floor.
+  Tuvalet koridorun sonunda. | The toilet is at the end of the corridor.
+sort: Do or do not?
+  Do: İtiniz ; Bekleyiniz
+  Do not: Girilmez ; Park yapılmaz
+? “Girilmez” is girmek in a form with nobody in it. What does it say? | One does not enter here | He did not enter | I cannot enter | Do you enter? | Signs speak to nobody and everybody.
+
+= A walk through the old town | Read a route. | read
+voc: Sights
+  kale | castle, fortress
+  çarşı | bazaar, shopping street
+  hamam | Turkish bath
+  sahil | seashore
+  tepe | hill
+  gezmek | to walk around, to visit
+  tarihî | historical
+  ücretsiz | free of charge
+voc: From the walk
+  acele etmek | to hurry
+  koku | smell
+  doğru | toward, with -e; right, true
+  batmak | to sink, to set
+read: One day, on foot
+  Gezinize meydandan başlayın. | Begin your walk at the square.
+  Tarihî çarşıdan geçin, ama acele etmeyin: burası renk ve koku dolu. | Go through the historic bazaar, but do not hurry: it is full of colors and smells.
+  Çarşının sonunda sola dönün, tepeye doğru çıkın. | At the end of the bazaar turn left and go up toward the hill.
+  Kale sabah dokuzdan akşam altıya kadar açık. Girişi ücretsiz. | The castle is open from nine in the morning until six in the evening. Entry is free.
+  Yoruldunuz mu? Kalenin altında eski bir hamam var! | Are you tired? Below the castle there is an old bath!
+  Akşam sahile inin ve güneşin batışını izleyin. | In the evening go down to the shore and watch the sunset.
+order: Put the walk in order.
+  the square
+  the bazaar
+  the castle
+  the bath
+  the seashore
+gap: Choose the ending.
+  Tepe[ye] doğru yürüyün. | den | de = Walk toward the hill.
+  Çarşı[dan] geçin. | ya | da = Go through the bazaar.
+build: Put the words in order.
+  Kale saat kaçta kapanıyor? | At what time does the castle close?
+  Müzeye giriş ücretsiz mi? | Is entry to the museum free?
+? “renk ve koku dolu” is “color and smell full”. Where does “dolu” stand? | After what it is full of | Before it | At the start | Nowhere fixed | su dolu bir bardak, a glass full of water.
+
+= Come, look, wait | Give commands at two levels.
+|To|Form|Example
+|a friend|bare stem|Gel! Come!
+|polite, several|-in, -ın, -un, -ün|Gelin! Oturun!
+|very polite, signs|-iniz|Bekleyiniz.
+|do not|-me + ending|Gelme! Gelmeyin!
+> The bare command is short and may sound sharp. Add **lütfen**, or use a question: Kapıyı kapatır mısın?
+voc: Commands you hear
+  bak | look, to a friend
+  dur | stop, to a friend
+  dinle | listen, to a friend
+  gel buraya | come here, to a friend
+  otur | sit down, to a friend
+  git | go, go away, to a friend
+  korkma | do not be afraid
+voc: Touch
+  dokunmak | to touch
+  korkmak | to be afraid, with -den
+  susmak | to be silent
+gap: Choose the polite form.
+  Lütfen otur[un]. | in | ün = Please sit down.
+  Buraya gel[in]. | ın | un = Come here please.
+  Dokun[mayın]! | meyin | un = Do not touch!
+sort: To a child or to a customer?
+  Child: Gel buraya! ; Dur!
+  Customer: Buyurun, oturun. ; Lütfen bekleyin.
+build: Put the words in order.
+  Beni dinle! | Listen to me! (to a friend)
+  Lütfen burada bekleyin. | Please wait here.
+  Geç kalma! | Do not be late! (to a friend)
+? The negative of “Koş!” is ... | Koşma! | Koşmuyor! | Koş değil! | Koşsuz! | stem + ma, with the stress before it.
+
+= To me, me, from me | Use pronouns with endings.
+|Who|Object|To|At|From|With
+|ben|beni|**bana**|bende|benden|benimle
+|sen|seni|**sana**|sende|senden|seninle
+|o|onu|ona|onda|ondan|onunla
+|biz|bizi|bize|bizde|bizden|bizimle
+|siz|sizi|size|sizde|sizden|sizinle
+voc: Pronouns
+  bana | to me
+  sana | to you, to a friend
+  ona | to him, to her
+  bize | to us
+  size | to you, polite
+  benimle | with me
+  onunla | with him, with her
+voc: To know
+  tanımak | to know a person, to recognize
+  vermek | to give
+  almak | to take, to buy, to get
+gap: Choose the pronoun.
+  [Bana] su verir misin? | Beni | Bende = Would you give me water?
+  [Seni] seviyorum. | Sana | Sende = I love you.
+  [Size] yardım edeyim. | Sizi | Sizde = Let me help you.
+  Benim[le] gel! | e | den = Come with me!
+build: Put the words in order.
+  Sana bir hediyem var. | I have a present for you.
+  Onu tanıyor musun? | Do you know him?
+  Bize kahve yapıyor. | He is making us coffee.
+match: Match the verb and what its person takes.
+  yardım etmek = -e: sana
+  beklemek = -i: seni
+  korkmak = -den: senden
+  konuşmak = -le: seninle
+? “bilmek” or “tanımak”? You know Ali personally. | Ali'yi tanıyorum | Ali'yi biliyorum | Ali tanıyorum | Ali'den biliyorum | bilmek is for facts, tanımak for people and places.
+
+= Would you, please? | Ask politely with -ir misin. | talk
+**-ir misin, -er misiniz** makes a polite request: Kapıyı açar mısınız? Would you open the door?
+voc: Polite requests
+  açar mısınız | would you open
+  kapatır mısın | would you close, to a friend
+  verir misiniz | would you give
+  bakar mısınız | would you look; waiter!, excuse me
+  uzatır mısın | would you pass me
+  tekrar eder misiniz | would you repeat
+  yardım eder misiniz | would you help
+voc: With pleasure
+  memnuniyetle | with pleasure
+  acaba | I wonder, softens a question
+  tekrar | again
+talk: In the train
+  Elif: Affedersiniz, pencereyi açar mısınız? | Excuse me, would you open the window?
+  Man: Tabii, buyurun. | Of course, there you are.
+  Elif: Çantamı da yukarı koyar mısınız? | Would you also put my bag up there?
+  Man: Memnuniyetle. | With pleasure.
+gap: Choose the form.
+  Bana tuzu verir [misin]? | misiniz mi | musun = Would you give me the salt? (to a friend)
+  Yavaş konuşur [musunuz]? | misiniz | müsün = Would you speak slowly? (polite)
+  Buraya bakar [mısınız]? | misiniz | musunuz = Would you look here? (polite)
+build: Put the words in order.
+  Bunu tekrar eder misiniz? | Would you repeat this?
+  Bana yardım eder misin? | Would you help me? (to a friend)
+  Adınızı yazar mısınız? | Would you write your name?
+order: From blunt to polite.
+  Ver!
+  Ver lütfen.
+  Verir misin?
+  Verebilir misiniz acaba?
+? How do you call a waiter? | Bakar mısınız? | Gel! | Garson! Çabuk! | Neredesin? | “Would you look?”
+
+= I did not understand | Keep talking when words fail. | talk
+voc: Rescue words
+  anlamadım | I did not understand
+  ne demek | what does it mean
+  Türkçesi ne | what is it in Turkish
+  kelime | word
+  heceler misiniz | would you spell it
+  yani | that is, I mean
+  şey | thing; er, um
+  tekrar | again
+voc: Need
+  lazım | needed, necessary
+  özür dilerim | I apologize
+  bir daha | once more
+match: Match the problem and the sentence.
+  you missed it all = Anlamadım.
+  one word is new = “Durak” ne demek?
+  too fast = Yavaş konuşur musunuz?
+  you lack a word = Bunun Türkçesi ne?
+build: Put the words in order.
+  Bu kelime ne demek? | What does this word mean?
+  Özür dilerim, anlamadım. | I am sorry, I did not understand.
+  Bunun Türkçesi ne? | What is this in Turkish?
+gap: Choose the word that fits.
+  [Şey], nasıl diyorlar ... tornavida! | Yani mi | Kelime = Er, what do they call it ... a screwdriver!
+  Bir daha söyler [misiniz]? | mısınız | musun = Would you say it once more?
+talk: The word on the tip of the tongue
+  John: Bana şey lazım ... kapı için ... küçük, metal ... | I need a thing ... for the door ... small, metal ...
+  Seller: Anahtar mı? | A key?
+  John: Evet! Teşekkürler! | Yes! Thank you!
+? “Bana şey lazım.” What is the subject? | The thing, it is necessary to me | I | You | The door | “To me a thing is necessary.”
+
+= Rules on the wall | Read what is allowed. | read
+voc: Allowed or not
+  yasak | forbidden
+  zorunlu | compulsory
+  izin | permission; leave
+  sessiz olun | be quiet
+  çöp | garbage
+  kullanmak | to use
+  saygı | respect
+  kural | rule
+voc: From the library
+  kütüphane | library
+  yüksek sesle | loudly, aloud
+  getirmek | to bring
+  rahatsız etmek | to disturb
+voc: Throw
+  atmak | to throw
+  yer | place; ground, floor
+  ses | voice, sound
+read: In our library
+  Kütüphanede yüksek sesle konuşmak yasak. | It is forbidden to speak loudly in the library.
+  Telefonunuzu kapatın ya da sessize alın. | Turn off your phone or put it on silent.
+  Yiyecek ve içecek getirmeyin. Su serbest. | Do not bring food and drink. Water is allowed.
+  Kitapları iki hafta için alabilirsiniz. | You can borrow books for two weeks.
+  Çantaları dolaplara koymak zorunlu. | Putting bags in the lockers is compulsory.
+  Kedimiz Limon'u rahatsız etmeyin. O burada çalışıyor. | Do not disturb our cat Limon. He works here.
+sort: Must, may or must not?
+  Must: put the bag in a locker
+  May: drink water ; borrow books for two weeks
+  Must not: bring food ; speak loudly
+gap: Choose the word that fits.
+  Burada park etmek [yasak]. | izin | kural = Parking is forbidden here.
+  Müdürden [izin] aldım. | çöp | yasak = I got permission from the manager.
+build: Put the words in order.
+  Lütfen sessiz olun. | Please be quiet.
+  Çöpleri yere atmayın. | Do not throw garbage on the ground.
+? “park etmek yasak”: which word is the subject? | park etmek, “to park” | yasak | burada | There is none | The -mek form is a noun.
+
+= How much is it? | Ask prices. | talk
+voc: Prices
+  ne kadar | how much
+  tane | piece, when counting things
+  kilo | kilogram
+  bozuk para | small change
+  para üstü | change given back
+  kredi kartı | credit card
+  nakit | cash
+  fiş | receipt; plug
+voc: From the stall
+  kolay gelsin | may your work go easily
+  karpuz | watermelon
+  gibi | like, as
+  hepsi | all of it
+talk: At the greengrocer’s
+  Ayşe: Kolay gelsin! Domatesin kilosu ne kadar? | May it go easily! How much is a kilo of tomatoes?
+  Seller: Kırk lira abla, çok taze. | Forty liras, sister, very fresh.
+  Ayşe: İki kilo alayım. Karpuz tatlı mı? | Let me have two kilos. Is the watermelon sweet?
+  Seller: Bal gibi! | Like honey!
+  Ayşe: Tamam, bir tane de karpuz. Hepsi ne kadar? | All right, one watermelon too. How much is it all together?
+  Seller: Yüz yirmi lira. | A hundred and twenty liras.
+> **Kolay gelsin** is said to anyone at work.
+gap: Choose the word that fits.
+  Bu çanta ne [kadar]? | tane | gibi = How much is this bag?
+  Beş [tane] yumurta, lütfen. | kilosu | kadar = Five eggs, please.
+build: Put the words in order.
+  Kredi kartı geçiyor mu? | Do you accept credit cards?
+  Domatesin kilosu ne kadar? | How much is a kilo of tomatoes?
+  Para üstü kalsın. | Keep the change.
+? “Bal gibi” is honey + like. How do you say “like a lion”? | aslan gibi | gibi aslan | aslanlı | aslan kadar gibi | gibi follows its noun.
+
+= Too expensive! | Bargain with a smile. | talk
+voc: Bargaining
+  pazarlık | bargaining
+  indirim | discount
+  son fiyat | last price
+  olur mu | is that all right
+  anlaştık | agreed, we have a deal
+  hediyelik | gift item
+  el yapımı | handmade
+  bakıyorum | I am looking
+voc: Thousand
+  bin | thousand
+  olmaz | impossible, it will not do
+  ucuzlamak | to get cheaper
+talk: In the Grand Bazaar
+  Seller: Buyurun, bakın, el yapımı! | Please, look, handmade!
+  John: Sadece bakıyorum, teşekkürler. Bu halı ne kadar? | I am only looking, thank you. How much is this carpet?
+  Seller: Sizin için on bin lira. | For you, ten thousand liras.
+  John: Çok pahalı! Beş bin olur mu? | Very expensive! Is five thousand all right?
+  Seller: Ah, olmaz! Son fiyat sekiz bin. Çay içer misiniz? | Oh, impossible! Last price eight thousand. Would you have some tea?
+  John: Çay olur. Halı ... yedi bin. | Tea, yes. The carpet ... seven thousand.
+  Seller: Anlaştık! | Deal!
+order: Follow the price.
+  on bin
+  beş bin
+  sekiz bin
+  yedi bin
+match: Match the line and its purpose.
+  Sadece bakıyorum. = keep a distance
+  Çok pahalı! = open the bargaining
+  Son fiyat ne? = ask how low he goes
+  Anlaştık! = close the deal
+build: Put the words in order.
+  Biraz indirim yapar mısınız? | Would you give a little discount?
+  Son fiyat ne kadar? | What is the last price?
+gap: Choose the word that fits.
+  Üç tane alıyorum, [indirim] var mı? | hediye | son = I am buying three, is there a discount?
+  Bu halı [el yapımı] mı? | anlaştık | pazarlık = Is this carpet handmade?
+? Is drinking the tea a promise to buy? | No, it is hospitality | Yes, by law | Yes, always | Only on Fridays | Enjoy the tea and the talk.
+
+= Clothes and sizes | Try things on. | talk
+voc: Clothes
+  gömlek | shirt
+  pantolon | trousers
+  elbise | dress
+  ayakkabı | shoe, shoes
+  kazak | sweater
+  beden | size; body
+  denemek | to try
+  kabin | fitting room
+voc: To suit
+  yakışmak | to suit, with -e
+  giymek | to wear, to put on
+  ayak | foot
+  bel | waist
+talk: In the shop
+  Elif: Bu gömleği deneyebilir miyim? | May I try on this shirt?
+  Clerk: Tabii, kabin arkada. Kaç beden? | Of course, the fitting room is at the back. What size?
+  Elif: Otuz sekiz. | Thirty-eight.
+  Clerk: Nasıl oldu? | How is it?
+  Elif: Biraz dar. Bir beden büyüğü var mı? | A little tight. Do you have it one size bigger?
+  Clerk: Var ama sadece yeşili. | We do, but only the green one.
+match: Match the item and where you wear it.
+  şapka = baş
+  ayakkabı = ayak
+  eldiven, glove = el
+  kemer, belt = bel
+gap: Choose the word that fits.
+  Bu ayakkabılar bana [büyük]. | kabin | deneme = These shoes are too big for me.
+  Bu elbise sana çok [yakışıyor]. | giyiyor | deniyor = This dress suits you very well.
+build: Put the words in order.
+  Bunun başka rengi var mı? | Does this come in another color?
+  Bu pantolon bana dar. | These trousers are tight on me.
+? “Pantolon” is one thing in Turkish. Which is right? | Bu pantolon yeni. | Bu pantolonlar yeniler. | Bunlar pantolon yeni. | Bu çift pantolon yeniler. | Trousers, glasses and scissors are singular: gözlük, makas.
+sort: Summer or winter?
+  Summer: şort ; sandalet
+  Winter: kazak ; palto ; atkı, scarf
+
+= I need, let me | Say what you need and offer.
+**lazım** and **ihtiyacım var** express need: Bana ekmek lazım. Suya ihtiyacım var. **-eyim** offers: Ben yap**ayım**, let me do it. **-elim** invites: Gid**elim**, let us go.
+voc: Need and offer
+  ihtiyaç | need
+  ihtiyacım var | I need, with -e
+  alayım | let me take, I will have
+  yapayım | let me do
+  gidelim | let us go
+  bakalım | let us see
+  haydi | come on
+voc: To carry
+  taşımak | to carry
+  olur | all right, it is possible
+  oturalım | let us sit
+gap: Choose the ending.
+  Haydi, eve gid[elim]! | alım | eyim = Come on, let us go home!
+  Ben sana yardım ed[eyim]. | ayım | elim = Let me help you.
+  Yeni bir telefon[a] ihtiyacım var. | u | da = I need a new telephone.
+build: Put the words in order.
+  Bir çay alayım. | I will have a tea.
+  Bu akşam sinemaya gidelim mi? | Shall we go to the cinema tonight?
+  Bana bir kalem lazım. | I need a pen.
+talk: Shall we?
+  Ali: Yemek yiyelim mi? | Shall we eat?
+  Elif: Olur. Nereye gidelim? | All right. Where shall we go?
+  Ali: Köşede yeni bir balıkçı var. | There is a new fish restaurant on the corner.
+  Elif: Harika, ben çok açım! | Great, I am very hungry!
+sort: Offer, invitation or need?
+  Offer: Ben açayım. ; Çantanı taşıyayım.
+  Invitation: Gidelim mi? ; Oturalım.
+  Need: Bana su lazım.
+? “Görelim” is “let us see it”. What does “Görüşelim” say? | Let us get together | Let us look | Let us go home | Let us be quiet | görüşmek is seeing each other.
+
+= Shopping list | Read a note and go to the shops. | read
+voc: The list
+  kasap | butcher
+  manav | greengrocer
+  fırın | bakery; oven
+  deterjan | detergent
+  patates | potato
+  un | flour
+  bitmek | to run out, to end
+  kalmak | to stay, to be left
+voc: From the note
+  canım | my dear, darling
+  uğramak | to stop by, with -e
+  ilaç | medicine
+  kendine | to yourself
+read: A note on the fridge
+  Canım, süt ve yumurta bitiyor. | Darling, the milk and eggs are running out.
+  Fırından iki ekmek al, sıcak olsun! | Buy two loaves at the bakery, let them be hot!
+  Manavdan bir kilo patates, yarım kilo soğan. | From the greengrocer a kilo of potatoes, half a kilo of onions.
+  Kasaba uğrama, bu akşam balık yiyoruz. | Do not stop at the butcher’s, we are having fish tonight.
+  Paran kalırsa kendine çikolata al. | If you have money left, buy yourself some chocolate.
+  Öptüm. Not: Paran kalmaz! | Kisses. PS: You will have none left!
+match: Match the shop and the goods.
+  fırın = ekmek
+  manav = patates
+  kasap = et
+  eczane = ilaç
+  bakkal = süt
+gap: Choose the ending.
+  Fırın[dan] ekmek al. | a | da = Buy bread at the bakery.
+  Eczane[ye] uğra. | den | de = Stop by the pharmacy.
+build: Put the words in order.
+  Evde hiç ekmek kalmadı. | There is no bread left at home.
+  Bir kilo patates alalım. | Let us buy a kilo of potatoes.
+? You buy “from” a shop in Turkish. Which ending? | -den | -de | -e | -i | manavdan almak.
+sort: Buy or do not buy?
+  Buy: ekmek ; soğan ; süt
+  Do not buy: et
+
+= Tickets and times | Travel by bus and train. | talk
+voc: At the bus station
+  otogar | bus station
+  bilet | ticket
+  gidiş dönüş | round trip
+  tek yön | one way
+  kalkmak | to depart; to get up
+  varmak | to arrive, with -e
+  koltuk | seat; armchair
+  peron | platform
+voc: From the counter
+  kenar | edge, side
+  iyi yolculuklar | have a good journey
+  yolculuk | journey
+voc: To last, to board
+  sürmek | to last; to drive
+  binmek | to get on, with -e
+  sonraki | next
+talk: To Kapadokya
+  Deniz: Yarın için Kapadokya'ya iki bilet, lütfen. | Two tickets to Cappadocia for tomorrow, please.
+  Clerk: Gidiş dönüş mü? | Round trip?
+  Deniz: Hayır, tek yön. Otobüs kaçta kalkıyor? | No, one way. At what time does the bus leave?
+  Clerk: Akşam dokuzda kalkıyor, sabah yedide varıyor. | It leaves at nine in the evening and arrives at seven in the morning.
+  Deniz: Pencere kenarı olsun lütfen. | Window seats, please.
+  Clerk: On iki ve on üç numara. İyi yolculuklar! | Numbers twelve and thirteen. Have a good journey!
+gap: Choose the ending.
+  Ankara'[ya] iki bilet. | da | dan = Two tickets to Ankara.
+  Otobüs İzmir'[den] kalkıyor. | e | de = The bus departs from İzmir.
+  Tren saat onda şehr[e] varıyor. | den | de = The train arrives in the city at ten.
+build: Put the words in order.
+  Bir sonraki tren kaçta? | At what time is the next train?
+  Yolculuk kaç saat sürüyor? | How many hours does the journey take?
+match: Match the opposites.
+  kalkış = varış
+  gidiş = dönüş
+  binmek = inmek
+  erken = geç
+? “Otobüse binmek” and “otobüsten inmek”. Why the two endings? | You get on to it, and off from it | One is past | One is plural | They are the same | -e in, -den out.
+
+= In a taxi | Guide a driver. | talk
+voc: In the taxi
+  taksimetre | taxi meter
+  şoför | driver
+  müsait bir yerde | at a convenient place
+  sağda | on the right
+  tutmak | to cost; to hold
+  üstü kalsın | keep the change
+  trafik sıkışık | the traffic is heavy
+  kestirme | shortcut
+voc: On the water
+  vapur | ferry, steamer
+  iskele | pier
+  yetişmek | to catch, to be in time for, with -e
+talk: To the ferry
+  Elif: Merhaba, vapur iskelesine lütfen. | Hello, to the ferry pier please.
+  Driver: Tabii. Trafik sıkışık, sahilden gideyim mi? | Sure. The traffic is heavy, shall I go by the shore?
+  Elif: Nasıl isterseniz. Vapur altıda kalkıyor. | As you like. The ferry leaves at six.
+  Driver: Yetişiriz, merak etmeyin. | We will make it, do not worry.
+  Elif: Sağda müsait bir yerde inebilir miyim? | Can I get out on the right, wherever you can stop?
+  Driver: Buyurun. Yüz seksen lira tuttu. | Here you are. That came to a hundred and eighty liras.
+  Elif: İki yüz, üstü kalsın. | Two hundred, keep the change.
+order: Put the ride in order.
+  you say where to
+  the driver suggests a way
+  you say when you must be there
+  you ask to get out
+  you pay
+gap: Choose the word that fits.
+  [Müsait] bir yerde, lütfen. | Sıkışık | Kestirme = Wherever it is convenient, please.
+  Ne kadar [tuttu]? | sürdü | bindi = How much did it come to?
+build: Put the words in order.
+  Şu köşede inebilir miyim? | Can I get out at that corner?
+  Vapur iskelesi ne kadar uzak? | How far is the ferry pier?
+? “Nasıl isterseniz” leaves the choice to whom? | the listener | the speaker | nobody | the police | “As you wish.”
+
+= At the hotel | Check in and solve a problem. | talk
+voc: The room
+  rezervasyon | reservation
+  çift kişilik | double, for two persons
+  tek kişilik | single, for one person
+  havlu | towel
+  klima | air conditioner
+  çalışmamak | not to work
+  sıcak su | hot water
+  kahvaltı dahil | breakfast included
+voc: From the reception
+  hemen | at once
+  göndermek | to send
+  battaniye | blanket
+talk: Two problems
+  John: İyi akşamlar, rezervasyonum var. Adım John Miller. | Good evening, I have a reservation. My name is John Miller.
+  Clerk: Hoş geldiniz. Çift kişilik oda, üç gece, kahvaltı dahil. | Welcome. A double room, three nights, breakfast included.
+  John: Teşekkürler ... Alo, resepsiyon? Klima çalışmıyor. | Thank you ... Hello, reception? The air conditioner is not working.
+  Clerk: Hemen birini gönderiyorum. Başka bir sorun var mı? | I am sending someone at once. Is there any other problem?
+  John: Havlu da yok. | There are no towels either.
+  Clerk: Çok özür dileriz! | We are very sorry!
+match: Match the need and the sentence.
+  you are cold = Bir battaniye daha alabilir miyim?
+  it is noisy = Başka bir oda var mı?
+  you leave early = Uyandırma servisi var mı?
+  you cannot shower = Sıcak su yok.
+build: Put the words in order.
+  Boş odanız var mı? | Do you have a free room?
+  Klima çalışmıyor. | The air conditioner is not working.
+  Kahvaltı saat kaçta? | At what time is breakfast?
+gap: Choose the word that fits.
+  Üç [gece] için bir oda. | havlu | klima = A room for three nights.
+  Kahvaltı fiyata [dahil] mi? | çift | tek = Is breakfast included in the price?
+? “tek kişilik” is one + person + -lik. What does “iki günlük bir gezi” mean? | a two-day trip | two trips a day | a trip two days ago | every second day | -lik measures: beş liralık, five liras’ worth.
+
+= Help! | Say what is wrong. | talk
+voc: Emergencies
+  imdat | help!
+  polis | police
+  hırsız | thief
+  kaza | accident
+  yangın | fire
+  ağrımak | to hurt, to ache
+  ambulans | ambulance
+  kaybetmek | to lose
+voc: From the station
+  kimlik | identity card
+  çağırmak | to call, to send for
+  karın | stomach, belly
+  pasaport | passport
+> In Türkiye one number, 112, reaches ambulance, police and fire services. Check the numbers of the place you visit.
+match: What do you say?
+  your bag was taken = Çantam çalındı!
+  you need a doctor = Bir doktor çağırın!
+  you see flames = Yangın var!
+  your head aches = Başım ağrıyor.
+build: Put the words in order.
+  Lütfen ambulans çağırın! | Please call an ambulance!
+  Pasaportumu kaybettim. | I have lost my passport.
+  Karnım çok ağrıyor. | My stomach hurts a lot.
+gap: Choose the ending.
+  Diş[im] ağrıyor. | in | i = My tooth hurts.
+  Dede[min] başı ağrıyor. | m | mi = My grandfather has a headache.
+talk: At the police station
+  Elif: Cüzdanımı kaybettim. | I have lost my wallet.
+  Officer: Nerede kaybettiniz? | Where did you lose it?
+  Elif: Galiba vapurda. | On the ferry, I think.
+  Officer: İçinde ne vardı? | What was in it?
+  Elif: Biraz para, kimlik ve ... kedimin fotoğrafı. | Some money, my ID and ... a photo of my cat.
+? “Başım ağrıyor”: what is the subject? | my head | I | the doctor | pain | The part of the body does the aching.
+
+= A weekend in Kapadokya | Read a longer text and look back at Stage 1. | read
+voc: For the trip
+  balon | balloon
+  vadi | valley
+  peri bacası | fairy chimney, rock tower
+  mağara | cave
+  gün doğumu | sunrise
+  çömlek | clay pot
+  unutulmaz | unforgettable
+  uçmak | to fly
+  gezi | trip, excursion
+  duvar | wall
+voc: From the trip
+  taş | stone
+  sürekli | continuously
+  korku | fear
+read: Two days, two hundred photographs
+  Cumartesi sabahı saat yedide Göreme'deyiz. Hava soğuk ama güneşli. | On Saturday morning at seven we are in Göreme. The weather is cold but sunny.
+  Otelimiz bir mağara! Odanın duvarları taş, ama yatak çok rahat. | Our hotel is a cave! The walls of the room are stone, but the bed is very comfortable.
+  Peri bacalarının arasında yürüyoruz. Deniz sürekli fotoğraf çekiyor. | We walk among the fairy chimneys. Deniz is taking photographs all the time.
+  Akşam çömlek kebabı yiyoruz. Garson çömleği önümüzde kırıyor. | In the evening we eat pot kebab. The waiter breaks the pot in front of us.
+  Pazar sabahı dörtte kalkıyoruz. Neden? Çünkü balonlar gün doğumunda uçuyor! | On Sunday morning we get up at four. Why? Because the balloons fly at sunrise!
+  Ben biraz korkuyorum. Sonra aşağı bakıyorum ve korkumu unutuyorum. | I am a little afraid. Then I look down and forget my fear.
+order: Put the weekend in order.
+  arrival in Göreme
+  the cave hotel
+  the walk among the chimneys
+  the pot kebab
+  the balloon at sunrise
+gap: One from each category. Choose.
+  Bu Ali'nin araba[sı]. | yı | da = This is Ali’s car.
+  Sokak[ta] çok insan var. | da | tan = There are many people in the street.
+  Ben et ye[miyorum]. | iyorum | me = I do not eat meat.
+  Kapıyı aç[ar] mısınız? | ır | iyor = Would you open the door?
+spot: Find the wrong lines.
+  Seni seviyorum.
+  * Ben seni yardım ediyorum. :: yardım etmek takes -e: sana.
+  Üç bilet, lütfen.
+  * Otobüsü biniyorum. :: binmek takes -e: otobüse.
+  * Benim iki kardeşler var. :: iki kardeşim var: no plural after a number, and the owner’s ending.
+build: Put the words in order.
+  Balondan aşağı bakıyorum. | I am looking down from the balloon.
+  Otelimiz bir mağaranın içinde. | Our hotel is inside a cave.
+  Bu gezi unutulmaz! | This trip is unforgettable!
+? What makes the writer forget his fear? | the view below | the kebab | the photos | the stone bed | He looks down.

@@ -5,6 +5,7 @@ const richAr = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').repl
 let plain = false; export const setPlain = v => { plain = v; };
 // A language course writes its language in {braces}.
 let tongue = null; export const setTongue = t => { tongue = t; }; export const tongueAttr = () => tongue ? ` lang="${tongue.lang}"${tongue.rtl ? ' dir="rtl"' : ''}` : '';
+export const isName = w => !!tongue?.names?.includes(w.split(/['’]/)[0]), tongueLang = () => tongue?.lang;
 export const bare = s => String(s ?? '').replace(/[`*{}]/g, '');
 const richPlain = s => String(s ?? '').split(/(`[^`]+`)/).map((x, i) => i % 2 ? `<code>${esc(x.slice(1, -1))}</code>` : (y => tongue ? y.replace(/\{([^}]*)\}/g, (_, a) => `<span class="fl"${tongueAttr()}>${a}</span>`) : y)(esc(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'))).join('');
 export const rich = s => plain ? richPlain(s) : richAr(s);

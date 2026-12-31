@@ -1,0 +1,31 @@
+const S = n => `Stage ${n} of this course`;
+export default {
+  tongue: { lang: 'tr', latin: true, names: ['Ali', 'Ayşe', 'Deniz', 'Mehmet', 'Elif', 'Ankara', 'İstanbul', 'İzmir', 'Türkiye', 'Türkçe', 'Türk', 'Amerika', 'Almanya', 'İngilizce', 'Antalya', 'Kapadokya', 'Boğaz', 'Atatürk'] },
+  headline: 'Speak, read and love Turkish, from the first vowel to its poets',
+  intro: 'Turkish builds long, clear words from small pieces. Learn the pieces one at a time, use them at once in sentences and short talks, and grow into news, stories and poems. Tap any Turkish text to hear it, if your device has a Turkish voice.',
+  skills: { read: 'Reading and spelling', words: 'Words', grammar: 'Grammar', talk: 'Conversation', texts: 'Texts and literature' },
+  stages: [
+    { n: 1, title: 'First steps', about: 'Sounds, vowel harmony, first sentences, daily life and getting around.' },
+    { n: 2, title: 'Telling about your life', about: 'Past, future, habits, wishes, family, health and work.', needs: S(1) },
+    { n: 3, title: 'On your own in Turkish', about: 'Stories, long sentences, conditions, news and good writing.', needs: S(2) },
+    { n: 4, title: 'Mastery', about: 'Formal language, prose, poetry, idiom, translation and a work of your own.', needs: S(3) },
+  ],
+  categories: [
+    { stage: 1, skill: 'read', title: 'Sounds and first words', about: 'Say every letter, hear vowel harmony, and greet people.', weeks: ['Letters and sounds', 'Vowel harmony', 'There is, there is not', 'First talk'] },
+    { stage: 1, skill: 'grammar', title: 'People and things', about: 'Say who people are, what is whose, and where things are.', weeks: ['I am, you are', 'Mine and yours', 'In, from, to', 'Describing'] },
+    { stage: 1, skill: 'grammar', title: 'Daily life', about: 'Say what you are doing, tell the time, and talk about food.', weeks: ['Right now', 'Time', 'Food', 'My day'] },
+    { stage: 1, skill: 'talk', title: 'Getting around', about: 'Directions, requests, shopping and travel.', weeks: ['Finding the way', 'Asking and telling', 'At the market', 'On the road'] },
+    { stage: 2, skill: 'grammar', title: 'What happened', about: 'Tell about yesterday and tell a story.', weeks: ['I went', 'It was', 'Before and after', 'Telling a story'] },
+    { stage: 2, skill: 'grammar', title: 'Plans, ability and duty', about: 'The future, can, must and want.', weeks: ['The future', 'Can', 'Must and should', 'Wishes'] },
+    { stage: 2, skill: 'grammar', title: 'Habits and requests', about: 'The broad present, polite requests, comparison and conditions.', weeks: ['The broad present', 'Polite requests', 'Comparing', 'If'] },
+    { stage: 2, skill: 'words', title: 'Family, health and work', about: 'The words of home, the doctor, school and the office.', weeks: ['Family', 'Body and health', 'Study and work', 'Homes and guests'] },
+    { stage: 3, skill: 'grammar', title: 'Hearsay and tales', about: 'The past of report and wonder, and the folk tale.', weeks: ['I hear that', 'It seems', 'Nasreddin Hoca', 'Folk tales'] },
+    { stage: 3, skill: 'grammar', title: 'Sentences inside sentences', about: 'Participles that do the work of who, which and that.', weeks: ['The one who', 'What I saw', 'That he came', 'Long sentences'] },
+    { stage: 3, skill: 'grammar', title: 'Joining actions', about: 'While, when, by doing, without doing, passive and causative.', weeks: ['Linking verbs', 'Time and manner', 'The passive', 'Making others do'] },
+    { stage: 3, skill: 'texts', title: 'News, opinion and writing', about: 'Read reports, argue politely, and write letters and essays.', weeks: ['Headlines', 'Reports', 'Opinions', 'Writing'] },
+    { stage: 4, skill: 'words', title: 'The layers of Turkish', about: 'Arabic, Persian, French and new Turkish words, and formal language.', weeks: ['Old and new words', 'Building words', 'Formal Turkish', 'Idioms and proverbs'] },
+    { stage: 4, skill: 'texts', title: 'Prose', about: 'Scenes, voices, the short story and the essay.', weeks: ['Scenes', 'Voices', 'The short story', 'The essay'] },
+    { stage: 4, skill: 'texts', title: 'Poetry', about: 'Yunus Emre, the folk poets, the divan and the moderns.', weeks: ['Yunus Emre', 'The folk poets', 'The divan', 'The modern turn'] },
+    { stage: 4, skill: 'texts', title: 'Translation and your own work', about: 'Carry sense and tone, then write and present a work of your own.', weeks: ['Sense', 'Tone', 'Your work', 'Presenting'] },
+  ],
+};

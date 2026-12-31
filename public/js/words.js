@@ -1,5 +1,5 @@
 // Practice for language courses: word cards, building sentences from words, and spelling from letters.
-import { $, $$, esc, rich, shuffle, tongueAttr, playIcon, toast } from './ui.js';
+import { $, $$, esc, rich, shuffle, tongueAttr, isName, tongueLang, playIcon, toast } from './ui.js';
 import { speak, canSpeak } from './speak.js';
 const fl = (w, tag = 'span', cls = '') => `<${tag} class="fl ${cls}"${tongueAttr()}>${esc(w)}</${tag}>`;
 const ear = w => `<button class="play" data-say="${esc(w)}" aria-label="Hear it">${playIcon}</button>`;
@@ -33,6 +33,6 @@ export const drills = {
       $$('.opt', v).forEach(t => t.onclick = () => { const ok = +t.dataset.i === i; $$('.opt', v).forEach(x => { x.disabled = true; if (+x.dataset.i === i) x.classList.add('right'); else if (x === t) x.classList.add('wrong'); }); if (canSpeak()) speak(b.x[i][0]); $('.say', v).innerHTML = `${fl(b.x[i][0])} <span class="dim">${esc(b.x[i][1])}</span> ${rich(b.x[i][2])}`; if (ok) setTimeout(() => t.isConnected && go(true), 700); else { $('.say', v).insertAdjacentHTML('afterend', '<button class="btn small next">Next</button>'); $('.next', v).onclick = () => go(false); } });
     }, done); },
   },
-  build: (el, b, done) => tiles(el, b, w => w.replace(/[۔؟،!?.,;:…]/g, ' ').split(/\s+/).filter(Boolean), ' ', done),
+  build: (el, b, done) => tiles(el, b, w => w.replace(/[۔؟،!?.,;:…“”„«»¿¡]/g, ' ').split(/\s+/).filter(Boolean).map((x, i) => i || isName(x) ? x : x.replace(/^./, c => c.toLocaleLowerCase(tongueLang()))), ' ', done),
   spell: (el, b, done) => tiles(el, b, w => [...w.normalize('NFC')], '', done),
 };

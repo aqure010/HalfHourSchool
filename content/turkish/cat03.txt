@@ -1,0 +1,697 @@
+= I am doing: -iyor | Say what is happening now.
+Take the stem, add **-iyor** (its first vowel follows harmony), then the person: gel-iyor-um, I am coming.
+|Person|gelmek, to come|yapmak, to do
+|ben|geliyorum|yapıyorum
+|sen|geliyorsun|yapıyorsun
+|o|geliyor|yapıyor
+|biz|geliyoruz|yapıyoruz
+|siz|geliyorsunuz|yapıyorsunuz
+|onlar|geliyorlar|yapıyorlar
+> Dictionaries list verbs with **-mek, -mak**. Take it off and you have the stem.
+voc: Verbs
+  yapmak | to do, to make
+  okumak | to read, to study
+  yazmak | to write
+  içmek | to drink; to smoke
+  uyumak | to sleep
+  oturmak | to sit; to live somewhere
+  konuşmak | to speak
+gap: Choose the form.
+  Ben çay iç[iyorum]. | ıyorum | üyorum = I am drinking tea.
+  O kitap oku[yor]. | ıyor | iyor = She is reading a book.
+  Biz konuş[uyoruz]. | iyoruz | ıyoruz = We are talking.
+  Sen ne yap[ıyorsun]? | iyorsun | uyorsun = What are you doing?
+build: Put the words in order.
+  Çocuk uyuyor. | The child is sleeping.
+  Ne yapıyorsunuz? | What are you doing? (polite)
+  Ben İzmir'de oturuyorum. | I live in İzmir.
+match: Match the stem and its -iyor form.
+  oku- = okuyor
+  yaz- = yazıyor
+  iç- = içiyor
+  konuş- = konuşuyor
+? The second vowel of -iyor, the o, never changes. Which one does? | The one before y | The o itself | The last one | None | geliyor, yapıyor, okuyor, gülüyor.
+
+= The stem gives way | Drop a vowel before -iyor.
+If the stem ends in **e** or **a**, that vowel turns into the vowel of -iyor: beklemek, bekl**iyor**; anlamak, anl**ıyor**; söylemek, söyl**üyor**.
+voc: Verbs in -e and -a
+  beklemek | to wait
+  anlamak | to understand
+  söylemek | to say, to tell
+  oynamak | to play
+  dinlemek | to listen
+  başlamak | to begin
+  aramak | to look for, to call
+voc: Two short verbs
+  yemek | to eat; food, meal
+  demek | to say; so, that means
+  müzik | music
+match: Match the dictionary form and the -iyor form.
+  beklemek = bekliyor
+  anlamak = anlıyor
+  oynamak = oynuyor
+  söylemek = söylüyor
+  yemek = yiyor
+gap: Choose the form.
+  Sizi [bekliyorum]. | bekleyorum | beklüyorum = I am waiting for you.
+  Çocuklar parkta [oynuyor]. | oynayor | oyniyor = The children are playing in the park.
+  Müzik [dinliyoruz]. | dinleyoruz | dinlıyoruz = We are listening to music.
+build: Put the words in order.
+  Ne arıyorsun? | What are you looking for? (to a friend)
+  Annem yemek yiyor. | My mother is eating.
+  Film şimdi başlıyor. | The film is starting now.
+? “gitmek” gives gidiyor, “etmek” gives ediyor. What happened to the t? | It softened between vowels | It was dropped | It doubled | It became ğ | gitmek, etmek, tatmak soften.
+
+= I am not doing | Make the negative with -me.
+Put **-me, -ma** after the stem. Before -iyor it shrinks to **-m-**: gelmiyorum, I am not coming. The stress falls just before it: gélmiyorum.
+|Yes|No
+|geliyorum|gelmiyorum
+|anlıyorum|anlamıyorum
+|okuyor|okumuyor
+voc: More verbs
+  bilmek | to know; to be able
+  sevmek | to love, to like
+  istemek | to want
+  görmek | to see
+  çalışmak | to work; to try; to study
+  unutmak | to forget
+voc: Meat and you
+  et | meat
+  seni | you, as the object
+  beni | me, as the object
+gap: Choose the form.
+  Ben et ye[miyorum]. | iyorum | müyorum = I do not eat meat.
+  Anla[mıyorum]. | miyorum | muyorum = I do not understand.
+  O çalış[mıyor]. | muyor | iyor = He is not working.
+build: Put the words in order.
+  Cevabı bilmiyorum. | I do not know the answer.
+  Kahve istemiyorum, teşekkür ederim. | I do not want coffee, thank you.
+  Seni görmüyorum. | I do not see you.
+sort: Yes or no?
+  Yes: seviyorum ; istiyor ; görüyoruz
+  No: sevmiyorum ; istemiyor ; bilmiyoruz
+? “Unutma!” is stem + ma, with nothing else. What does it say? | Do not forget! | I forget | He forgot | Forget it! | The bare stem commands, and -ma forbids.
+
+= Are you doing? | Ask with -iyor.
+The question particle comes before the person: geliyor **mu**sun? are you coming? For “they” it is geliyorlar mı?
+voc: Things to ask about
+  İngilizce | English
+  yardım | help
+  yardım etmek | to help
+  sigara | cigarette
+  yalnız | alone; only
+  beraber | together
+voc: From the desk
+  affedersiniz | excuse me
+  öğrenmek | to learn
+  tabii | of course
+  duymak | to hear
+gap: Choose the form.
+  Türkçe konuşuyor [musunuz]? | musun | muyuz = Do you speak Turkish? (polite)
+  Beni duyuyor [musun]? | musunuz | muyum = Do you hear me? (to a friend)
+  Onlar geliyorlar [mı]? | mu | mi = Are they coming?
+talk: At the information desk
+  John: Affedersiniz, İngilizce konuşuyor musunuz? | Excuse me, do you speak English?
+  Clerk: Biraz. Siz çok güzel Türkçe konuşuyorsunuz! | A little. You speak Turkish very well!
+  John: Teşekkür ederim, öğreniyorum. Yavaş konuşur musunuz? | Thank you, I am learning. Could you speak slowly?
+  Clerk: Tabii! | Of course!
+build: Put the words in order.
+  Yalnız mı oturuyorsun? | Do you live alone?
+  Neden gelmiyorsunuz? | Why are you not coming?
+  Türkçe öğreniyorum. | I am learning Turkish.
+? “Gelmiyor musun?” expects what? | Surprise, the speaker thought you were coming | Nothing | A number | A place | A negative question, as in English.
+
+= A busy house | Read who is doing what. | read
+voc: At home
+  salon | living room
+  bilgisayar | computer
+  bulaşık | dirty dishes
+  yıkamak | to wash
+  pişirmek | to cook
+  koşmak | to run
+  televizyon | television
+  gülmek | to laugh
+  kediyi | the cat, as the object
+  bunu | this, as the object
+voc: From the house
+  herkes | everyone
+  kahvaltı | breakfast
+  hazırlamak | to prepare
+  ödev | homework
+  izlemek | to watch
+  oyun | game, play
+read: Sunday, eleven o’clock
+  Evde herkes meşgul. | Everyone in the house is busy.
+  Babam mutfakta kahvaltı hazırlıyor. | My father is preparing breakfast in the kitchen.
+  Annem telefonda konuşuyor ve gülüyor. | My mother is talking on the phone and laughing.
+  Kardeşim bilgisayarda oyun oynuyor, ödev yapmıyor. | My brother is playing a game on the computer, he is not doing homework.
+  Kedi kuşları izliyor. Kuşlar kediyi izliyor. | The cat is watching the birds. The birds are watching the cat.
+  Ben ne yapıyorum? Bunu yazıyorum! | What am I doing? I am writing this!
+match: Match the person and the action.
+  father = kahvaltı hazırlıyor
+  mother = telefonda konuşuyor
+  brother = oyun oynuyor
+  the cat = kuşları izliyor
+gap: Choose the form.
+  Annem telefonda [konuşuyor]. | konuşuyorum | konuşuyorsun = My mother is talking on the phone.
+  Kardeşim ödev [yapmıyor]. | yapıyor değil | yapma = My brother is not doing homework.
+build: Put the words in order.
+  Babam bulaşık yıkıyor. | My father is washing the dishes.
+  Herkes televizyon izliyor. | Everyone is watching television.
+? “Kuşlar kediyi izliyor.” Why the -yi on kedi? | It is the known object, “the cat” | It is the subject | It is plural | It means “with” | The next lessons explain this ending.
+
+= The object: -i | Mark a definite object.
+If the object is a **particular** thing, it takes **-i, -ı, -u, -ü** (after a vowel -yi ...). If it is just any, it takes nothing.
+|Any|The particular one
+|Kitap okuyorum. I am reading a book.|Kitab**ı** okuyorum. I am reading the book.
+|Kahve içiyor. He drinks coffee.|Kahve**yi** içiyor. He is drinking the coffee.
+voc: Objects
+  gazete | newspaper
+  mektup | letter
+  kapıyı | the door, as the object
+  kapatmak | to close
+  açmak | to open, to turn on
+  onu | him, her, it
+voc: A song
+  şarkı | song
+  şarkı söylemek | to sing
+  film | film
+gap: Choose the ending.
+  Kapı[yı] açıyorum. | ı | yi = I am opening the door.
+  Ali'[yi] bekliyoruz. | i | yı = We are waiting for Ali.
+  Mektub[u] okuyor. | yu | ı = She is reading the letter.
+  Süt[ü] içiyorum. | yü | u = I am drinking the milk.
+sort: One known thing, or any?
+  Known: Gazeteyi okuyorum. ; Filmi izliyoruz.
+  Any: Gazete okuyorum. ; Film izliyoruz.
+build: Put the words in order.
+  Seni seviyorum. | I love you.
+  Bu şarkıyı çok seviyorum. | I like this song very much.
+  Pencereyi kapatıyorum. | I am closing the window.
+? “Çay istiyorum” and “Çayı istiyorum”. Which one says “I want the tea (we spoke of)”? | Çayı istiyorum | Çay istiyorum | Both | Neither | The ending makes it definite. There is no word for “the”.
+
+= What time is it? | Tell the time. | words
+|Clock|Turkish
+|3:00|Saat üç.
+|3:30|Saat üç **buçuk**.
+|3:15|Saat üç**ü** çeyrek **geçiyor**. A quarter is passing three.
+|2:45|Saat üç**e** çeyrek **var**. There is a quarter to three.
+|12:30|Saat **yarım**.
+“At three” is saat üç**te**.
+voc: The clock
+  buçuk | half past, and a half
+  çeyrek | quarter
+  yarım | half; half past twelve
+  geçmek | to pass
+  dakika | minute
+  saat kaç | what time is it
+  saat kaçta | at what time
+match: Match the clock and the words.
+  4:30 = dört buçuk
+  12:30 = yarım
+  5:15 = beşi çeyrek geçiyor
+  5:45 = altıya çeyrek var
+  6:10 = altıyı on geçiyor
+gap: Choose the ending.
+  Saat yedi[ye] beş var. | yi | de = It is five to seven.
+  Saat dokuz[u] yirmi geçiyor. | a | da = It is twenty past nine.
+  Film sekiz[de] başlıyor. | i | e = The film starts at eight.
+build: Put the words in order.
+  Saat kaç? | What time is it?
+  Saat iki buçuk. | It is half past two.
+  Otobüs saat kaçta geliyor? | At what time does the bus come?
+? With “var” the hour takes -e. With “geçiyor” it takes what? | -i | -de | -den | nothing | You pass something, so it is an object.
+
+= Days and dates | Name days, months and seasons. | words
+voc: Seven days
+  pazartesi | Monday
+  salı | Tuesday
+  çarşamba | Wednesday
+  perşembe | Thursday
+  cuma | Friday
+  cumartesi | Saturday
+  pazar | Sunday; market
+voc: Seasons
+  ilkbahar | spring
+  yaz | summer
+  sonbahar | autumn
+  kış | winter
+  ay | month; moon
+  hafta | week
+  yıl | year
+voc: In summer, in winter
+  yazın | in summer
+  kışın | in winter
+  tatil | holiday
+  yağmak | to fall, of rain and snow
+> Months: ocak, şubat, mart, nisan, mayıs, haziran, temmuz, ağustos, eylül, ekim, kasım, aralık.
+order: Put the days in order.
+  pazartesi
+  salı
+  çarşamba
+  perşembe
+  cuma
+  cumartesi
+  pazar
+sort: Which season is it in Türkiye?
+  Winter: ocak ; şubat
+  Summer: temmuz ; ağustos
+  Autumn: ekim ; kasım
+build: Put the words in order.
+  Bugün günlerden ne? | What day is it today?
+  Bugün cuma, yarın cumartesi. | Today is Friday, tomorrow is Saturday.
+  Kışın kar yağıyor. | It snows in winter.
+gap: Choose the word that fits.
+  [Yazın] denize gidiyoruz. | Kışın | Kar = In summer we go to the sea.
+  Pazar günü [tatil]. | hafta | ay = Sunday is a day off.
+? cumartesi is “cuma ertesi”, the day after Friday. What is pazartesi? | the day after Sunday | the day before Sunday | the market day | the second Sunday | pazar + ertesi.
+
+= From ... to ... | Speak of duration. | grammar
+voc: How long
+  -den beri | since
+  kadar | until, up to
+  boyunca | throughout
+  sonra | after, later
+  önce | before, ago
+  hâlâ | still
+  artık | from now on; no longer, with a negative
+voc: Around work
+  ders | lesson
+  akşam | evening
+  el | hand
+  tekrar | again
+|Turkish|English
+|dokuz**dan** beş**e kadar**|from nine until five
+|iki yıl**dan beri**, iki yıl**dır**|for two years, up to now
+|dersten **sonra**|after the lesson
+|iki gün **önce**|two days ago
+build: Put the words in order.
+  Sabahtan akşama kadar çalışıyorum. | I work from morning till evening.
+  İki yıldır Türkçe öğreniyorum. | I have been learning Turkish for two years.
+  Dersten sonra eve gidiyorum. | After class I go home.
+gap: Choose the word that fits.
+  Yemekten [önce] ellerimi yıkıyorum. | beri | kadar = I wash my hands before the meal.
+  2020'den [beri] burada oturuyoruz. | sonra | kadar = We have lived here since 2020.
+  Artık sigara iç[miyorum]. | iyorum | mek = I no longer smoke.
+sort: Before or after the event?
+  Before: önce ; -e kadar
+  After: sonra ; -den beri
+? “Hâlâ çalışıyor musun?” What does hâlâ add? | still | never | already | again | “Are you still working?”
+
+= My week | Read a plan. | read
+voc: Weekly things
+  spor | sport, exercise
+  alışveriş | shopping
+  buluşmak | to meet up
+  yüzmek | to swim
+  dinlenmek | to rest
+  toplantı | meeting
+  erken | early
+  geç | late
+  hafta sonu | weekend
+  anneyle | with mother
+voc: From the week
+  kalkmak | to get up
+  çünkü | because
+  sadece | only
+read: A week of Elif
+  Pazartesi sabahı erken kalkıyorum, çünkü toplantı var. | On Monday morning I get up early, because there is a meeting.
+  Salı ve perşembe akşamları yüzüyorum. | On Tuesday and Thursday evenings I swim.
+  Çarşamba günü annemi arıyorum, bir saat konuşuyoruz. | On Wednesday I call my mother, and we talk for an hour.
+  Cuma akşamı arkadaşlarla buluşuyoruz. | On Friday evening we meet with friends.
+  Cumartesi alışveriş yapıyorum. | On Saturday I do the shopping.
+  Pazar hiçbir şey yapmıyorum, sadece dinleniyorum. | On Sunday I do nothing, I only rest.
+match: Match the day and the plan.
+  pazartesi = toplantı
+  salı = yüzmek
+  çarşamba = anneyle konuşmak
+  cuma = arkadaşlar
+  pazar = dinlenmek
+gap: Choose the ending.
+  arkadaşlar[la] | le | la mı = with friends
+  otobüs[le] | la | lu = by bus
+  Ayşe'[yle] | la | nla = with Ayşe
+build: Put the words in order.
+  Cuma akşamı ne yapıyorsun? | What are you doing on Friday evening?
+  Hafta sonu dinleniyoruz. | We rest at the weekend.
+? “-le, -la” means with, and also “by”: otobüsle, by bus. How do you say “with my mother”? | annemle | annemde | annemden | anneme | annem + le.
+
+= At the table | Name food and drink. | words
+voc: Food
+  tavuk | chicken
+  balık | fish
+  pilav | cooked rice
+  peynir | cheese
+  zeytin | olive
+  yumurta | egg
+  domates | tomato
+  salata | salad
+  meyve | fruit
+voc: Measures
+  tabak | plate
+  dilim | slice
+  şişe | bottle
+  taze | fresh
+sort: Breakfast or dinner in Türkiye?
+  Breakfast: peynir ; zeytin ; yumurta ; bal, honey
+  Dinner: pilav ; tavuk ; mercimek çorbası, lentil soup
+build: Put the words in order.
+  Kahvaltıda peynir ve zeytin yiyorum. | I eat cheese and olives for breakfast.
+  Ben et yemiyorum. | I do not eat meat.
+  Balık çok taze. | The fish is very fresh.
+gap: Choose the word that fits.
+  Salatada [domates] var. | çay | tatlı su = There are tomatoes in the salad.
+  Bir [dilim] ekmek, lütfen. | bardak | şişe = A slice of bread, please.
+match: Match the measure and the food.
+  bir bardak = su
+  bir dilim = ekmek
+  bir tabak = pilav
+  bir şişe = süt
+  bir kilo = domates
+? After “bir kilo”, is it domates or domatesler? | domates | domatesler | domatesin | domatesi | No plural after a number or measure.
+
+= I like it | Speak of likes. | talk
+**sevmek** takes a definite object: Kahve**yi** seviyorum. For what you like doing: yüzme**yi** seviyorum. **beğenmek** is to like something you have just met.
+voc: Likes
+  beğenmek | to like, to find good
+  en çok | most of all
+  tercih etmek | to prefer
+  nefret etmek | to hate
+  dans etmek | to dance
+  yüzmeyi | swimming, as the object
+  okumayı | reading, as the object
+voc: From tastes
+  tür | kind, sort
+  türkü | folk song
+  bayılmak | to faint; to adore, with -e
+  dondurma | ice cream
+gap: Choose the ending.
+  Çikolata[yı] seviyorum. | ı | da = I like chocolate.
+  Kedi[leri] çok seviyoruz. | ler | lerde = We love cats.
+  Okuma[yı] seviyor musun? | da | k = Do you like reading?
+build: Put the words in order.
+  En çok baklavayı seviyorum. | I like baklava most of all.
+  Bu rengi beğenmiyorum. | I do not like this color.
+  Çayı kahveye tercih ediyorum. | I prefer tea to coffee.
+talk: Tastes
+  Ali: Ne tür müzik seviyorsun? | What kind of music do you like?
+  Elif: Türkü seviyorum. Sen? | I like folk songs. And you?
+  Ali: Ben rock seviyorum ama dans etmeyi hiç sevmiyorum! | I like rock, but I do not like dancing at all!
+sort: Warm or cold?
+  Warm: bayılıyorum ; çok seviyorum
+  Cold: nefret ediyorum ; hiç sevmiyorum
+? “Bayılmak” is to faint. What does “Dondurmaya bayılıyorum” say? | I adore ice cream | Ice cream makes me ill | I faint in the cold | I have no ice cream | One “faints for” what one loves.
+
+= In a restaurant | Order a meal. | talk
+voc: Ordering
+  menü | menu
+  sipariş | order
+  hesap | bill; account
+  içecek | drink
+  öneri | suggestion
+  porsiyon | portion
+  başka | other, else
+  lezzetli | delicious
+voc: From the table
+  kişi | person, in counting
+  köfte | meatballs
+  mercimek | lentil
+talk: A table for two
+  Waiter: Hoş geldiniz! Kaç kişisiniz? | Welcome! How many are you?
+  Deniz: İki kişiyiz. Menüyü alabilir miyiz? | We are two. Can we have the menu?
+  Waiter: Tabii. Ne istersiniz? | Of course. What would you like?
+  Deniz: Bir mercimek çorbası ve bir porsiyon köfte, lütfen. | A lentil soup and a portion of meatballs, please.
+  Waiter: Başka bir şey? | Anything else?
+  Deniz: Büyük bir su. Hesap lütfen ... pardon, daha değil! | A large water. The bill please ... sorry, not yet!
+order: Put the meal in order.
+  Hoş geldiniz
+  Menüyü alabilir miyiz?
+  Bir mercimek çorbası, lütfen
+  Afiyet olsun
+  Hesap, lütfen
+match: Match the need and the sentence.
+  you want to pay = Hesap, lütfen.
+  you do not eat meat = Etsiz bir şey var mı?
+  it was good = Ellerinize sağlık!
+  you want advice = Ne önerirsiniz?
+> **Ellerinize sağlık**, “health to your hands”, thanks the cook.
+build: Put the words in order.
+  Etsiz bir yemek var mı? | Is there a dish without meat?
+  Hesabı alabilir miyiz? | Can we have the bill?
+gap: Choose the word that fits.
+  [Başka] bir şey istemiyorum. | Sipariş | Hesap = I do not want anything else.
+  Yemek çok [lezzetli]. | öneri | porsiyon = The food is very delicious.
+? “alabilir miyiz” is al + abil + ir + miyiz. What does it say? | can we take | we took it | we must take | do not take | You will study -ebil later. Learn the phrase now.
+
+= A recipe | Follow short commands. | read
+Recipes use the polite command **-in, -ın, -un, -ün**: kesin, cut; yıkayın, wash.
+voc: In the kitchen
+  kesmek | to cut
+  koymak | to put
+  karıştırmak | to mix, to stir
+  eklemek | to add
+  tuz | salt
+  yağ | oil, fat
+  tava | frying pan
+  soğan | onion
+voc: From the recipe
+  ince | thin, fine
+  doğramak | to chop
+  kırmak | to break
+  en son | last of all; most recently
+read: Menemen
+  İki soğanı ince ince kesin. | Cut two onions finely.
+  Tavaya biraz yağ koyun. | Put a little oil in the pan.
+  Soğanları ve biberleri ekleyin, beş dakika karıştırın. | Add the onions and peppers, stir for five minutes.
+  Üç domatesi küçük küçük doğrayın ve tavaya ekleyin. | Chop three tomatoes small and add them to the pan.
+  En son dört yumurta kırın. Tuzu unutmayın! | Last of all break four eggs into it. Do not forget the salt!
+  Sıcak sıcak yiyin. Afiyet olsun! | Eat it hot. Enjoy!
+order: Put the recipe in order.
+  soğanları kesin
+  yağı koyun
+  biberleri ekleyin
+  domatesleri ekleyin
+  yumurtaları kırın
+  sıcak yiyin
+gap: Choose the polite command.
+  Kapıyı aç[ın]. | in | un = Please open the door.
+  Biraz bekle[yin]. | in | yın = Please wait a little.
+  Tuzu unut[mayın]. | meyin | un = Do not forget the salt.
+build: Put the words in order.
+  Çorbaya biraz tuz ekleyin. | Add a little salt to the soup.
+  Yavaş yavaş karıştırın. | Stir slowly.
+? “ince ince”, “sıcak sıcak”: what does doubling do? | It says how the thing is done | It makes a plural | It denies | It asks | Finely, while hot.
+
+= Guests are coming | Host and be a guest. | talk
+voc: Hosting
+  misafir | guest
+  ikram | something offered to a guest
+  buyurmak | to come in, to help oneself, polite
+  zahmet | trouble
+  eline sağlık | well done, to a cook you know well
+  doymak | to be full
+  tatlı | dessert; sweet
+  içeri | inside, in
+voc: From the visit
+  hediye | present, gift
+  için | for
+  börek | savory pastry
+  olmaz | no way; it will not do
+talk: On the doorstep
+  Ayşe: Buyurun, içeri gelin! | Please, come in!
+  Ali: Hoş bulduk. Bu küçük bir hediye. | Thank you. This is a small present.
+  Ayşe: Ne zahmet ettiniz! Çok teşekkürler. | You should not have! Many thanks.
+  Ayşe: Biraz daha börek? | A little more börek?
+  Ali: Çok lezzetli ama doydum, elinize sağlık. | It is delicious, but I am full, bless your hands.
+  Ayşe: Olmaz, bir dilim daha! | No way, one more slice!
+match: Match the phrase and its moment.
+  Ne zahmet ettiniz! = you receive a present
+  Elinize sağlık. = you praise the food
+  Buyurun. = you open the door or offer something
+  Kalkalım artık. = you want to leave
+build: Put the words in order.
+  Misafirler saat yedide geliyor. | The guests are coming at seven.
+  Bir dilim daha istemiyorum, doydum. | I do not want another slice, I am full.
+gap: Choose the word that fits.
+  [İçeri] gelin lütfen! | Dışarı | Misafir = Please come in!
+  Bu sizin için küçük bir [hediye]. | zahmet | börek = This is a small present for you.
+? In many homes you take something off at the door. What? | your shoes | your coat only | your hat | your watch | Hosts offer slippers, terlik.
+sort: Said by the host or the guest?
+  Host: Hoş geldiniz. ; Buyurun.
+  Guest: Hoş bulduk. ; Elinize sağlık.
+
+= Every day | Describe a routine. | words
+voc: From morning to night
+  uyanmak | to wake up
+  duş almak | to take a shower
+  giyinmek | to get dressed
+  diş fırçalamak | to brush one’s teeth
+  evden çıkmak | to leave home
+  dönmek | to return, to turn
+  yatmak | to go to bed, to lie down
+  her gün | every day
+voc: In and out
+  girmek | to enter
+  gece | night, at night
+  diş | tooth
+order: Put a day in order.
+  uyanmak
+  duş almak
+  giyinmek
+  kahvaltı yapmak
+  evden çıkmak
+  eve dönmek
+  yatmak
+build: Put the words in order.
+  Her gün yedide uyanıyorum. | I wake up at seven every day.
+  Sekizde evden çıkıyorum. | I leave home at eight.
+  Akşam altıda eve dönüyorum. | I return home at six in the evening.
+gap: Choose the ending.
+  Ev[den] çıkıyorum. | e | de = I am leaving home.
+  Ev[e] dönüyorum. | den | de = I am returning home.
+  Gece on birde yat[ıyoruz]. | iyoruz | uyoruz = We go to bed at eleven at night.
+match: Match the verb and its opposite.
+  uyanmak = uyumak
+  çıkmak = girmek
+  kalkmak = yatmak
+  açmak = kapatmak
+? “Duş almak” copies French and English. How else do Turks say it? | duş yapmak | duş içmek | duş gitmek | duş olmak | Both are heard.
+
+= How often? | Use always, sometimes, never. | words
+voc: How often
+  her zaman | always
+  genellikle | generally
+  sık sık | often
+  bazen | sometimes
+  nadiren | rarely
+  asla | never, by no means
+  hiçbir zaman | never, at no time
+  haftada bir | once a week
+voc: Times
+  kez | time, occasion
+  geç kalmak | to be late
+  yalan | lie
+  hiç kimse | nobody
+order: From most to least often.
+  her zaman
+  genellikle
+  sık sık
+  bazen
+  nadiren
+  asla
+build: Put the words in order.
+  Bazen geç kalıyorum. | Sometimes I am late.
+  Haftada iki kez yüzüyorum. | I swim twice a week.
+  O asla yalan söylemiyor. | He never tells lies.
+gap: Choose the form.
+  Hiçbir zaman et ye[miyoruz]. | iyoruz | yoruz = We never eat meat.
+  Hiç kimse gel[miyor]. | iyor | mek = Nobody is coming.
+  [Genellikle] otobüsle gidiyorum. | Asla | Hiç = I generally go by bus.
+? With asla, hiç and hiçbir zaman, the verb is ... | negative | positive | a question | past | “Never I am not going”: Turkish denies twice.
+sort: Takes a negative verb?
+  Yes: asla ; hiç kimse ; hiçbir şey
+  No: bazen ; genellikle
+
+= Weather | Talk about the weather. | talk
+voc: The sky
+  yağmur yağıyor | it is raining
+  güneşli | sunny
+  bulutlu | cloudy
+  rüzgâr | wind
+  derece | degree
+  fırtına | storm
+  şemsiye | umbrella
+  üşümek | to feel cold
+voc: Blow and coat
+  esmek | to blow, of wind
+  palto | coat
+  şemsiyeni | your umbrella, as the object
+talk: Before going out
+  Elif: Dışarısı nasıl? | What is it like outside?
+  Mehmet: Bulutlu ve çok rüzgârlı. | Cloudy and very windy.
+  Elif: Yağmur yağıyor mu? | Is it raining?
+  Mehmet: Şimdi yağmıyor ama şemsiyeni al. | Not now, but take your umbrella.
+  Elif: Üşüyor musun? | Are you cold?
+  Mehmet: Evet, sadece beş derece! | Yes, it is only five degrees!
+match: Match the weather and what you need.
+  yağmurlu = şemsiye
+  karlı = bot, boots
+  güneşli = şapka
+  soğuk = palto, coat
+build: Put the words in order.
+  Bugün hava çok güzel. | The weather is very beautiful today.
+  Kar yağıyor! | It is snowing!
+  Üşüyorum, pencereyi kapatır mısın? | I am cold, would you close the window?
+gap: Choose the word that fits.
+  Yazın hava [güneşli]. | karlı | derece = In summer it is sunny.
+  Rüzgâr [esiyor]. | yağıyor | içiyor = The wind is blowing.
+? “Üşüyorum” is about me. “Soğuk” is about what? | the weather or a thing | my mood | my friend | the past | Say “üşüyorum”, not “soğuğum”, unless you are a cold person.
+
+= Hobbies | Say what you do for fun. | talk
+voc: Free time
+  boş zaman | free time
+  gitar çalmak | to play the guitar
+  resim yapmak | to paint, to draw
+  yürüyüş | walk, hike
+  kamp | camping
+  bahçe işleri | gardening
+  üye | member
+  ilgilenmek | to be interested in, with -le
+voc: From the party
+  çekmek | to pull; to take, of a photo
+  komşu | neighbor
+  taşınmak | to move house
+  ya sen | and you?
+talk: At a party
+  Deniz: Boş zamanlarında ne yapıyorsun? | What do you do in your free time?
+  Mehmet: Fotoğraf çekiyorum. Ya sen? | I take photographs. And you?
+  Deniz: Gitar çalıyorum, ama kötü! | I play the guitar, but badly!
+  Mehmet: Komşuların ne diyor? | What do your neighbors say?
+  Deniz: Onlar taşınıyor. | They are moving out.
+match: Match the noun and its verb.
+  gitar = çalmak
+  futbol = oynamak
+  fotoğraf = çekmek
+  resim = yapmak
+  şarkı = söylemek
+build: Put the words in order.
+  Tarihle ilgileniyorum. | I am interested in history.
+  Hafta sonları yürüyüş yapıyoruz. | We go hiking at weekends.
+gap: Choose the verb.
+  Futbol [oynuyorlar]. | çalıyorlar | yapıyorlar = They are playing football.
+  Piyano [çalıyor]. | oynuyor | çekiyor = She plays the piano.
+? “çalmak” also means to steal, and to ring. What does “Telefon çalıyor” say? | The phone is ringing | He steals phones | The phone plays the guitar | The phone is lost | Things that sound “çalar”.
+
+= Third reading: a message | Read a message from abroad and answer it. | read
+voc: For the message
+  sevgili | dear; sweetheart
+  özlemek | to miss
+  kurs | course
+  sınıf | class, classroom
+  ev arkadaşı | roommate
+  bazen | sometimes
+  cevap | answer
+  yakında | soon
+voc: More for the message below
+  çabuk | quickly
+  öpmek | to kiss
+  yağmurlu | rainy
+read: From Elif in Berlin
+  Sevgili Ayşe, nasılsın? Ben iyiyim ama seni çok özlüyorum. | Dear Ayşe, how are you? I am well, but I miss you a lot.
+  Üç aydır Berlin'deyim. Almanca kursuna gidiyorum. | I have been in Berlin for three months. I go to a German course.
+  Sınıfta on iki kişiyiz, herkes başka bir ülkeden. | We are twelve in the class, everyone from a different country.
+  Ev arkadaşım İtalyan. Harika yemek pişiriyor! | My roommate is Italian. She cooks wonderfully!
+  Hava her gün yağmurlu, güneşi unutuyorum. | It rains every day, I am forgetting the sun.
+  Sen ne yapıyorsun? Çabuk cevap yaz! Öpüyorum, Elif | What are you doing? Write back quickly! Kisses, Elif
+sort: What does the message say?
+  True: Elif is in Berlin. ; Her roommate cooks well. ; She misses Ayşe.
+  False: She is teaching German. ; The weather is sunny.
+gap: Write back. Choose the words.
+  Sevgili Elif, ben de seni [özlüyorum]. | özlüyorsun | özlemiyor = Dear Elif, I miss you too.
+  Burada hava çok [güneşli]. | yağmur | kurs = The weather here is very sunny.
+  Yakında Berlin'[e] geliyorum! | de | den = I am coming to Berlin soon!
+build: Put the words in order.
+  Seni çok özlüyorum. | I miss you a lot.
+  Almanca zor mu? | Is German difficult?
+  Ev arkadaşın ne pişiriyor? | What does your roommate cook?
+? “Üç aydır Berlin'deyim.” Is she still there? | Yes, for three months now | No, she left | She will go in three months | It does not say | -dır with the present: up to now.
