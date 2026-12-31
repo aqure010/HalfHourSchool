@@ -108,4 +108,5 @@ code{font:.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
 select[lang=ur]{font-family:"Nastaliq","Readex",serif;height:56px;line-height:2.2}.act .vocab{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 .fl:is([lang=ja],[lang=ko],[lang^=zh]),:is([lang=ja],[lang=ko],[lang^=zh]) select{font-size:1.12em;line-height:1.7}.v>.fl:is([lang=ja],[lang=ko],[lang^=zh]){font-size:1.8rem;line-height:1.4}.drill .ask .fl:is([lang=ja],[lang=ko],[lang^=zh]){font-size:1.7rem}.fl:is([lang=ja],[lang^=zh]){word-break:normal;line-break:strict}
 /* The same kanji have other shapes in Japanese, Chinese and Korean fonts: ask for the right ones. */
+body[data-tongue=zh]{font-family:Rings,Readex,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif}
 body[data-tongue=ja]{font-family:Rings,Readex,"Hiragino Sans","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,system-ui,sans-serif}

@@ -1,0 +1,593 @@
+= What time is it? | Tell the time.
+**点** is the hour, **分** the minute, **半** half, **刻** a quarter.
+|3:00|3:15|3:30|3:45
+|三点|三点一刻|三点半|三点三刻
+voc: The clock
+  点 | diǎn | o’clock; point
+  分 | fēn | minute; cent
+  半 | bàn | half
+  刻 | kè | quarter of an hour
+  现在 | xiànzài | now
+  差 | chà | to lack; minutes to the hour
+  手表 | shǒubiǎo | wristwatch
+build: Put the pieces in order.
+  现在 几 点？ | Xiànzài jǐ diǎn? | What time is it now?
+  现在 八 点 半。 | Xiànzài bā diǎn bàn | It is half past eight now.
+  差 五 分 九 点。 | Chà wǔ fēn jiǔ diǎn | It is five to nine.
+match: Match the time.
+  两点 = 2:00
+  两点一刻 = 2:15
+  两点半 = 2:30
+  差十分三点 = 2:50
+gap: Choose the word.
+  现在 [两] 点。 | 二 | 刻 = It is two o’clock now.
+  七 点 [半] | 分 | 差 = half past seven
+? Is it 二点 or 两点? | 两点, for hours are counted | 二点, for it is a number | both, by region | neither one; the hour is left out | As with 两个.
+order: Put the times in order.
+  六点半
+  七点一刻
+  差五分八点
+  八点十分
+
+= Morning, noon, evening | Say when. | grammar
+Time stands **before the verb**, big before small: 今天**晚上八点**我去. No word for “at” is needed.
+voc: Parts of the day
+  早上 | zǎoshang | early morning
+  上午 | shàngwǔ | morning, before noon
+  中午 | zhōngwǔ | noon
+  下午 | xiàwǔ | afternoon
+  晚上 | wǎnshang | evening, night
+  昨天 | zuótiān | yesterday
+  睡觉 | shuìjiào | to sleep
+  起床 | qǐchuáng | to get up
+build: Put the pieces in order.
+  我 早上 六 点 起床。 | Wǒ zǎoshang liù diǎn qǐchuáng | I get up at six in the morning.
+  你 几 点 睡觉？ | Nǐ jǐ diǎn shuìjiào? | At what time do you go to sleep?
+  明天 下午 我 没有 时间。 | Míngtiān xiàwǔ wǒ méiyǒu shíjiān | Tomorrow afternoon I have no time.
+gap: Choose the word.
+  我 [晚上] 十一 点 睡觉。 | 中午 | 上午 = I go to sleep at eleven at night.
+  我们 [中午] 吃饭。 | 起床 | 半 = We eat at noon.
+order: Put the day in order.
+  早上
+  上午
+  中午
+  下午
+  晚上
+? Which sentence is right? | 我八点起床。 | 我起床八点。 | 起床我八点。 | 我起床在八点。 | When, then what.
+match: Match the time and the part of the day.
+  6:00 = 早上
+  10:00 = 上午
+  12:00 = 中午
+  15:00 = 下午
+  22:00 = 晚上
+
+= Eat, drink, read, listen | Say what you do.
+voc: Verbs
+  听 | tīng | to listen
+  音乐 | yīnyuè | music
+  看电视 | kàn diànshì | to watch television
+  米饭 | mǐfàn | cooked rice
+  牛奶 | niúnǎi | milk
+  买 | mǎi | to buy
+  卖 | mài | to sell
+  学习 | xuéxí | to study, to learn
+build: Put the pieces in order.
+  我 早上 喝 牛奶。 | Wǒ zǎoshang hē niúnǎi | I drink milk in the morning.
+  她 晚上 听 音乐。 | Tā wǎnshang tīng yīnyuè | She listens to music in the evening.
+  你 学习 什么？ | Nǐ xuéxí shénme? | What do you study?
+match: Match the verb and the thing.
+  喝 = 牛奶
+  听 = 音乐
+  看 = 电视
+  写 = 汉字
+  吃 = 米饭
+gap: Choose the word.
+  我 [买] 两 个 面包。 | 喝 | 听 = I buy two loaves of bread.
+  他 [看] 书， 不 看 电视。 | 听 | 卖 = He reads, he does not watch television.
+? 买 mǎi and 卖 mài: one more stroke on top. Which one sells? | 卖, falling tone | 买, low tone | both sell | neither | The shop puts goods on top: 十 over 买.
+sort: Food, drink or neither?
+  Food: 米饭 ; 面包
+  Drink: 牛奶 ; 咖啡
+  Neither: 音乐 ; 电视
+
+= Every day, often, sometimes | Tell habits.
+Words of habit stand before the verb: 我**常常**看书. **每天 ... 都** go together.
+voc: How often
+  每天 | měitiān | every day
+  常常 | chángcháng | often
+  有时候 | yǒushíhou | sometimes
+  从来不 | cónglái bù | never
+  运动 | yùndòng | sport; to exercise
+  做饭 | zuò fàn | to cook
+  跑步 | pǎobù | to jog
+build: Put the pieces in order.
+  我 每天 都 喝 茶。 | Wǒ měitiān dōu hē chá | I drink tea every day.
+  他 常常 做 饭。 | Tā chángcháng zuò fàn | He often cooks.
+  我 有时候 跑步。 | Wǒ yǒushíhou pǎobù | I sometimes go jogging.
+order: From most to least often.
+  每天
+  常常
+  有时候
+  从来不
+gap: Choose the word.
+  我 每天 [都] 学习 汉语。 | 也 不 | 很 = I study Chinese every day.
+  她 [从来 不] 喝 咖啡。 | 每天 | 常常 都 = She never drinks coffee.
+? What does 都 do after 每天? | sums up: on all of them | asks a question | says no | joins 每天 to the word before it | Every ... all.
+match: Match the habit and the word.
+  365 times a year = 每天
+  three times a week = 常常
+  once a month = 有时候
+  not once = 从来不
+
+= Look back: the baker’s day | Read a day. | read
+voc: The baker
+  面包店 | miànbāodiàn | bakery
+  开门 | kāimén | to open (a shop)
+  关门 | guānmén | to close
+  客人 | kèren | guest, customer
+  睡 | shuì | to sleep
+read: Four in the morning
+  老 李 每天 早上 三 点 起床。 | Lǎo Lǐ měitiān zǎoshang sān diǎn qǐchuáng | Old Li gets up at three every morning.
+  四 点 他 做 面包。 六 点 面包店 开门。 | Sì diǎn tā zuò miànbāo. Liù diǎn miànbāodiàn kāimén | At four he makes bread. At six the bakery opens.
+  七 点 客人 很 多， 大家 都 很 忙。 | Qī diǎn kèren hěn duō, dàjiā dōu hěn máng | At seven there are many customers; everyone is busy.
+  中午 他 关门， 吃 饭， 睡觉。 | Zhōngwǔ tā guānmén, chī fàn, shuìjiào | At noon he closes, eats and sleeps.
+  晚上 他 听 音乐。 早上 吃 什么？ 他 不 吃 面包， 他 吃 米饭。 | Wǎnshang tā tīng yīnyuè. Zǎoshang chī shénme? Tā bù chī miànbāo, tā chī mǐfàn | In the evening he listens to music. What does he eat in the morning? Not bread: rice.
+order: Put his day in order.
+  起床
+  做面包
+  开门
+  关门
+  听音乐
+gap: Choose the word.
+  面包店 六 点 [开门]。 | 起床 | 睡觉 = The bakery opens at six.
+  七 点 [客人] 很 多。 | 米饭 | 音乐 = At seven there are many customers.
+? What is the joke at the end? | the baker does not eat bread | he sleeps in the shop | there are no customers | he sings to the bread | What one makes all day one does not want at breakfast.
+match: Match the hour and the action.
+  三点 = 起床
+  四点 = 做面包
+  六点 = 开门
+  十二点 = 关门
+
+= Weekdays and dates | Say the day.
+Days are numbered: 星期一 is Monday, “week one”. Sunday is **星期天** or 星期日. Dates run year, month, day: 2027年1月5日; in speech the day is **号**.
+voc: The calendar
+  星期 | xīngqī | week
+  星期一 | xīngqīyī | Monday
+  星期六 | xīngqīliù | Saturday
+  星期天 | xīngqītiān | Sunday
+  号 | hào | day of the month; number
+  周末 | zhōumò | weekend
+  节日 | jiérì | festival, holiday
+build: Put the pieces in order.
+  今天 星期 几？ | Jīntiān xīngqī jǐ? | What day of the week is it?
+  今天 几 月 几 号？ | Jīntiān jǐ yuè jǐ hào? | What is the date today?
+  我 的 生日 是 五 月 八 号。 | Wǒ de shēngrì shì wǔ yuè bā hào | My birthday is the eighth of May.
+match: Match the day.
+  星期一 = Monday
+  星期三 = Wednesday
+  星期五 = Friday
+  星期天 = Sunday
+gap: Choose the word.
+  [星期] 六 我 不 工作。 | 月 | 号 = On Saturday I don’t work.
+  今天 十 月 一 [号]。 | 点 | 岁 = Today is the first of October.
+? 三月 and 三个月: | March; three months | three months; March | both March | both three months | The measure word counts months.
+order: Put a Chinese date in order.
+  二〇二七年
+  一月
+  五号
+  星期二
+  上午九点
+
+= Here, there, where: 在 | Say where things are.
+**在** is “to be at”. The place word follows the thing: 桌子**上**, on the table; 包**里**, in the bag.
+voc: Places on a thing
+  这儿 | zhèr | here
+  那儿 | nàr | there
+  里 | lǐ | in, inside
+  外面 | wàimiàn | outside
+  床 | chuáng | bed
+  门口 | ménkǒu | doorway
+  冰箱 | bīngxiāng | refrigerator
+build: Put the pieces in order.
+  我 的 手机 在 哪儿？ | Wǒ de shǒujī zài nǎr? | Where is my phone?
+  你 的 手机 在 桌子 上。 | Nǐ de shǒujī zài zhuōzi shàng | Your phone is on the table.
+  牛奶 在 冰箱 里。 | Niúnǎi zài bīngxiāng lǐ | The milk is in the refrigerator.
+talk: The glasses
+  Grandpa: 我 的 眼镜 在 哪儿？ | Wǒ de yǎnjìng zài nǎr? | Where are my glasses?
+  Boy: 在 桌子 上 吗？ | Zài zhuōzi shàng ma? | Are they on the table?
+  Grandpa: 不 在。 也 不 在 床 上。 | Bù zài. Yě bù zài chuáng shàng | No. Nor on the bed.
+  Boy: 爷爷， 在 您 的 头 上！ | Yéye, zài nín de tóu shàng! | Grandpa, they are on your head!
+gap: Choose the word.
+  猫 在 床 [下面]。 | 冰箱 | 这儿 的 = The cat is under the bed.
+  他 不 [在] 家。 | 有 | 是 = He is not at home.
+? 桌子上有书 and 书在桌子上: | there is a book; the book is there | the same in every way | a question and an answer | both are wrong, since 在 and 有 cannot be swapped | 有 brings something new, 在 places something known.
+match: Match the phrase.
+  包里 = in the bag
+  桌子上 = on the table
+  床下面 = under the bed
+  门口 = at the door
+
+= I do it there: 在 before the verb | Join place and action.
+我**在家**吃饭: I at home eat. Who, when, where, what: that is the order of the sentence.
+voc: Places to do things
+  学校 | xuéxiào | school
+  图书馆 | túshūguǎn | library
+  饭馆 | fànguǎn | restaurant
+  公园 | gōngyuán | park
+  超市 | chāoshì | supermarket
+  上课 | shàngkè | to have class
+  上班 | shàngbān | to go to work
+build: Put the pieces in order.
+  我 在 图书馆 学习。 | Wǒ zài túshūguǎn xuéxí | I study in the library.
+  他 每天 在 公园 跑步。 | Tā měitiān zài gōngyuán pǎobù | He jogs in the park every day.
+  我们 晚上 在 饭馆 吃 饭。 | Wǒmen wǎnshang zài fànguǎn chī fàn | In the evening we eat in a restaurant.
+order: Build the sentence.
+  我
+  每天早上
+  在公园
+  跑步
+gap: Choose the word.
+  我 [在] 超市 买 东西。 | 有 | 是 = I shop in the supermarket.
+  他们 在 学校 [上课]。 | 上班 的 | 睡 = They have class at school.
+? “I study at home”: | 我在家学习。 | 我学习在家。 | 在家学习我。 | 学习我在家。 | Place before action.
+match: Match the action and the place.
+  买牛奶 = 超市
+  看书 = 图书馆
+  跑步 = 公园
+  吃饭 = 饭馆
+
+= To go and to come | Say where to and how.
+**去** to go to, **来** to come: the place follows at once. The means comes first: 我**坐公共汽车**去学校.
+voc: On the way
+  坐 | zuò | to sit; to go by
+  公共汽车 | gōnggòngqìchē | bus
+  地铁 | dìtiě | subway
+  火车 | huǒchē | train
+  飞机 | fēijī | airplane
+  骑 | qí | to ride
+  出租车 | chūzūchē | taxi
+build: Put the pieces in order.
+  我 坐 地铁 去 学校。 | Wǒ zuò dìtiě qù xuéxiào | I go to school by subway.
+  你 怎么 去 北京？ | Nǐ zěnme qù Běijīng? | How do you go to Beijing?
+  她 骑 自行车 上班。 | Tā qí zìxíngchē shàngbān | She rides a bicycle to work.
+gap: Choose the word.
+  我 [坐] 火车 去 上海。 | 骑 | 走 = I go to Shanghai by train.
+  他 [骑] 自行车。 | 坐 在 | 开门 = He rides a bicycle.
+match: Match the vehicle.
+  飞机 = through the air
+  地铁 = under the ground
+  火车 = on rails
+  自行车 = on two wheels
+? 去 or 来: a friend calls you to his party, and you accept. You say 我 ... | 来 or 去, by whose place you take as the center | only 去 | only 坐 | nothing at all, since the answer is silent | Like “I’m coming” in English.
+sort: 坐 or 骑?
+  坐: 公共汽车 ; 飞机 ; 出租车
+  骑: 自行车 ; 马
+
+= Look back: a week in one page | Read a diary. | read
+voc: The week
+  游泳 | yóuyǒng | to swim
+  开会 | kāihuì | to have a meeting
+  洗 | xǐ | to wash
+  下雨 | xiàyǔ | to rain
+  一起 | yìqǐ | together
+read: Anna’s week
+  星期一 上午 开会， 下午 也 开会。 | Xīngqīyī shàngwǔ kāihuì, xiàwǔ yě kāihuì | Monday morning a meeting, in the afternoon a meeting too.
+  星期三 晚上 我 去 游泳。 游泳馆 不 开门。 | Xīngqīsān wǎnshang wǒ qù yóuyǒng. Yóuyǒngguǎn bù kāimén | Wednesday evening I go swimming. The pool is closed.
+  星期五 我 做 饭。 李娜 说： “我们 去 饭馆 吧。” | Xīngqīwǔ wǒ zuò fàn. Lǐ Nà shuō: “wǒmen qù fànguǎn ba.” | Friday I cook. Li Na says, “Let’s go to a restaurant.”
+  星期六 我 在 家 洗 衣服。 下雨。 | Xīngqīliù wǒ zài jiā xǐ yīfu. Xiàyǔ | Saturday I wash clothes at home. It rains.
+  星期天 我 和 李娜 一起 喝 茶， 什么 都 不 做。 很 好 的 一 天！ | Xīngqītiān wǒ hé Lǐ Nà yìqǐ hē chá, shénme dōu bù zuò. Hěn hǎo de yī tiān! | Sunday Li Na and I drink tea together and do nothing at all. A very good day!
+order: Put the week in order.
+  开会
+  去游泳
+  做饭
+  洗衣服
+  喝茶
+gap: Choose the word.
+  星期六 [下雨]。 | 开会 的 | 一起 = On Saturday it rains.
+  我们 [一起] 喝 茶。 | 都 不 | 游泳 = We drink tea together.
+? What does Li Na think of Anna’s cooking? | she would rather go out | she likes it best of all | she has never tasted it | she wants to learn it | 我们去饭馆吧。
+match: Match the day and what goes wrong.
+  星期一 = too many meetings
+  星期三 = the pool is closed
+  星期五 = nobody wants the dinner
+  星期六 = rain on washing day
+
+= I want, I would like | Use 要 and 想. | grammar
+**想** is “would like to”, soft. **要** is “want, will”, firm. Before a noun, 要 asks for a thing: 我要一杯茶. “I don’t want to” is **不想**; **不要** means “don’t!”.
+voc: Wishes
+  要 | yào | to want; will
+  不想 | bùxiǎng | not to want to
+  不要 | búyào | don’t!
+  旅行 | lǚxíng | to travel
+  回家 | huíjiā | to go home
+  帮助 | bāngzhù | to help; help
+  学 | xué | to learn
+build: Put the pieces in order.
+  我 想 学 汉语。 | Wǒ xiǎng xué Hànyǔ | I would like to learn Chinese.
+  我 要 两 杯 咖啡。 | Wǒ yào liǎng bēi kāfēi | I want two coffees.
+  我 不想 回家。 | Wǒ bùxiǎng huíjiā | I don’t want to go home.
+gap: Choose the word.
+  你 [想] 喝 什么？ | 不要 | 有 = What would you like to drink?
+  [不要] 说 话！ | 不想 的 | 没 = Don’t talk!
+match: Match the sentence and the tone.
+  我想喝茶。 = a wish
+  我要喝茶！ = a firm will
+  不要喝！ = a warning
+  我不想喝。 = a refusal
+? You order politely. What do you say? | 我要一杯茶，谢谢。 | 不要一杯茶。 | 我是一杯茶。 | 我有一杯茶。 | 我是一杯茶 would make you a cup of tea.
+sort: Wish or order?
+  Wish: 我想去 ; 你想吃什么
+  Order: 不要走 ; 请坐
+
+= Can I? 会, 能, 可以 | Three ways to say “can”.
+|会|have learned it|我会游泳
+|能|am able now|今天我不能游泳
+|可以|am allowed|这儿可以游泳吗？
+voc: Can
+  会 | huì | can, know how to
+  能 | néng | can, be able to
+  可以 | kěyǐ | may, be allowed to
+  开车 | kāichē | to drive
+  抽烟 | chōuyān | to smoke
+  唱歌 | chànggē | to sing
+  病 | bìng | illness; to be ill
+build: Put the pieces in order.
+  你 会 开车 吗？ | Nǐ huì kāichē ma? | Can you drive?
+  我 病 了， 今天 不能 上班。 | Wǒ bìng le, jīntiān bùnéng shàngbān | I am ill; I cannot go to work today.
+  这儿 不 可以 抽烟。 | Zhèr bù kěyǐ chōuyān | One may not smoke here.
+sort: Learned, able or allowed?
+  会: 说汉语 ; 开车 ; 唱歌
+  能: 今天来 ; 吃五个饺子
+  可以: 在这儿坐 ; 用你的笔
+gap: Choose the word.
+  我 [会] 说 一点儿 汉语。 | 能 不 | 可以 = I can speak a little Chinese.
+  我 [可以] 坐 这儿 吗？ | 会 | 要 = May I sit here?
+? 他不会来 can also mean ... | he will not come | he came yesterday | he must come | he likes to come | 会 also guesses at the future.
+match: Match the reason and the word.
+  never learned it = 不会
+  has a broken arm = 不能
+  the sign forbids it = 不可以
+  no desire = 不想
+
+= I like, I love to | Talk about taste. | talk
+voc: Taste
+  喜欢 | xǐhuan | to like
+  爱吃 | ài chī | to be fond of eating
+  最 | zuì | most
+  水果 | shuǐguǒ | fruit
+  鱼 | yú | fish
+  辣 | là | hot, spicy
+  甜 | tián | sweet
+  运动 | yùndòng | sport
+build: Put the pieces in order.
+  你 喜欢 吃 什么 水果？ | Nǐ xǐhuan chī shénme shuǐguǒ? | What fruit do you like to eat?
+  我 最 喜欢 苹果。 | Wǒ zuì xǐhuan píngguǒ | I like apples best.
+  他 不 喜欢 吃 辣 的。 | Tā bù xǐhuan chī là de | He does not like spicy food.
+talk: In Sichuan
+  Waiter: 你们 能 吃 辣 吗？ | Nǐmen néng chī là ma? | Can you eat spicy food?
+  Tom: 能， 能！ 我 最 喜欢 吃 辣 的。 | Néng, néng! Wǒ zuì xǐhuan chī là de | Yes, yes! I like spicy food best.
+  Waiter: 好。 这 是 “不 辣” 的。 | Hǎo. Zhè shì “bù là” de | Good. This is the “not spicy” one.
+  Tom: ... 水！ 水！ | ... Shuǐ! Shuǐ! | ... Water! Water!
+gap: Choose the word.
+  我 [最] 喜欢 星期六。 | 太 | 都 = I like Saturday best.
+  这 个 苹果 很 [甜]。 | 辣 的 | 最 = This apple is sweet.
+? 喜欢 can take ... | a noun or a verb | only a noun | only a verb | only a person whom one knows well | 我喜欢茶, 我喜欢喝茶.
+sort: Sweet, hot or neither?
+  Sweet: 苹果 ; 水果
+  Hot: 四川菜{Sìchuān cài}
+  Neither: 米饭 ; 水
+
+= Is it or is it not? | Ask with verb-not-verb.
+Instead of 吗 you can set yes and no side by side: 你**去不去**？ 是**不是**？ 好**不好**？ With 有: **有没有**.
+voc: Side by side
+  是不是 | shì bù shì | is it or not
+  有没有 | yǒu méiyǒu | is there or not
+  好不好 | hǎo bù hǎo | is it good; all right?
+  行 | xíng | all right, OK
+  那么 | nàme | then, in that case
+  当然 | dāngrán | of course
+  还是 | háishi | or, in questions
+build: Put the pieces in order.
+  你 明天 来 不 来？ | Nǐ míngtiān lái bù lái? | Are you coming tomorrow or not?
+  你 有 没有 时间？ | Nǐ yǒu méiyǒu shíjiān? | Do you have time?
+  你 喝 茶 还是 喝 咖啡？ | Nǐ hē chá háishi hē kāfēi? | Do you drink tea or coffee?
+gap: Choose the word.
+  你 去 [不 去]？ | 吗 去 | 没 吗 = Are you going?
+  你 坐 地铁 [还是] 坐 出租车？ | 和 | 当然 = Do you take the subway or a taxi?
+match: Match the question and the answer.
+  你来不来？ = 来，当然来。
+  有没有牛奶？ = 没有。
+  茶还是咖啡？ = 茶。
+  我们走，好不好？ = 行。
+? 你去不去吗？ What is wrong? | two question forms at once | 去 needs a place | 不 must be 没 | nothing | Either 去不去 or 去吗.
+sort: Right or wrong?
+  Right: 你去吗？ ; 你去不去？
+  Wrong: 你去不去吗？ ; 你不去去？
+
+= Look back: the note on the fridge | Read messages. | read
+voc: On the fridge
+  鸡蛋 | jīdàn | egg
+  记得 | jìde | to remember
+  给 | gěi | to give; for, to
+  奶酪 | nǎilào | cheese
+  吃完 | chī wán | to finish eating
+read: Four notes, one kitchen
+  星期一： 谁 喝 了 我 的 牛奶？ 安娜 | Xīngqīyī: shéi hē le wǒ de niúnǎi? Ānnà | Monday: Who drank my milk? Anna
+  星期二： 不 是 我， 我 不 喜欢 牛奶。 李娜 | Xīngqī’èr: bù shì wǒ, wǒ bù xǐhuan niúnǎi. Lǐ Nà | Tuesday: Not me, I don’t like milk. Li Na
+  星期三： 我 买 了 牛奶， 请 不要 喝！ 安娜 | Xīngqīsān: wǒ mǎi le niúnǎi, qǐng búyào hē! Ānnà | Wednesday: I have bought milk; please do not drink it! Anna
+  星期四： 对不起！ 我 想 做 蛋糕， 要 用 牛奶。 今天 是 你 的 生日！ 李娜 | Xīngqīsì: duìbuqǐ! Wǒ xiǎng zuò dàngāo, yào yòng niúnǎi. Jīntiān shì nǐ de shēngrì! Lǐ Nà | Thursday: Sorry! I wanted to make a cake and needed milk. Today is your birthday! Li Na
+order: Put the notes in order.
+  谁喝了牛奶？
+  不是我。
+  请不要喝！
+  生日快乐{kuàilè}！
+gap: Choose the word.
+  请 [不要] 喝！ | 不想 | 没有 = Please don’t drink it!
+  今天 是 你 [的] 生日。 | 个 | 了 = Today is your birthday.
+? Did Li Na tell the truth on Tuesday? | she did not like milk, but did not say where it went | yes, the cat drank it | no, she loves milk | nobody knows what the note of Tuesday really said about the milk | 我不喜欢牛奶 is true, and an evasion.
+match: Match the word and the note.
+  谁？ = Monday
+  不是我 = Tuesday
+  不要 = Wednesday
+  对不起 = Thursday
+
+= One, two, a hundred, ten thousand | Count high. | words
+|100|1,000|10,000|100,000,000
+|一百|一千|一万|一亿
+Chinese counts in **ten thousands**: 50,000 is 五万, 1,000,000 is 一百万.
+voc: Big numbers
+  百 | bǎi | hundred
+  千 | qiān | thousand
+  万 | wàn | ten thousand
+  零 | líng | zero
+  两百 | liǎng bǎi | two hundred
+  左右 | zuǒyòu | about, more or less
+  一共 | yígòng | altogether
+match: Match the number.
+  一百零五 = 105
+  三千 = 3,000
+  两万 = 20,000
+  十万 = 100,000
+  一百万 = 1,000,000
+order: From small to large.
+  九十九
+  一百零一
+  两千
+  三万
+  一百万
+gap: Choose the word.
+  一 [万] 二 千 | 百 | 十 = 12,000
+  一共 三 [百] 元。 | 个 | 零 = Three hundred yuan altogether.
+? How do you say 25,000? | 两万五千 | 二十五千 | 二万五十 | 两百五十 | Two ten-thousands and five thousands.
+build: Put the pieces in order.
+  我们 学校 有 两 千 个 学生。 | Wǒmen xuéxiào yǒu liǎng qiān ge xuésheng | Our school has two thousand students.
+  一共 多少 钱？ | Yígòng duōshao qián? | How much is it altogether?
+
+= Hobbies | Say what you do for fun. | talk
+voc: Free time
+  爱好 | àihào | hobby
+  踢足球 | tī zúqiú | to play football
+  打篮球 | dǎ lánqiú | to play basketball
+  画画 | huàhuà | to paint
+  拍照 | pāizhào | to take photographs
+  下棋 | xiàqí | to play chess
+  看书 | kàn shū | to read
+build: Put the pieces in order.
+  你 有 什么 爱好？ | Nǐ yǒu shénme àihào? | What are your hobbies?
+  我 喜欢 拍照。 | Wǒ xǐhuan pāizhào | I like taking photographs.
+  周末 我们 一起 踢 足球 吧。 | Zhōumò wǒmen yìqǐ tī zúqiú ba | Let’s play football together at the weekend.
+match: Match the verb and the game.
+  踢 = 足球, with the foot
+  打 = 篮球, with the hand
+  下 = 棋, on a board
+  画 = 画, with a brush
+talk: Two hobbies
+  Li Na: 你 周末 做 什么？ | Nǐ zhōumò zuò shénme? | What do you do at the weekend?
+  Tom: 我 喜欢 睡觉。 | Wǒ xǐhuan shuìjiào | I like sleeping.
+  Li Na: 睡觉 不 是 爱好！ | Shuìjiào bù shì àihào! | Sleeping is not a hobby!
+  Tom: 我 每天 都 练习。 | Wǒ měitiān dōu liànxí | I practice every day.
+gap: Choose the word.
+  他 [打] 篮球。 | 踢 | 下 = He plays basketball.
+  爷爷 在 公园 [下] 棋。 | 打 | 画 = Grandpa plays chess in the park.
+? 吧 at the end of 我们走吧 makes the sentence ... | a suggestion | a question | an order to soldiers | a story of the past | “Let’s ...”
+sort: Alone or with others?
+  Alone: 画画 ; 看书 ; 拍照
+  With others: 踢足球 ; 下棋
+
+= The weather | Talk about it. | talk
+voc: Weather
+  天气 | tiānqì | weather
+  晴天 | qíngtiān | clear day
+  下雪 | xiàxuě | to snow
+  刮风 | guāfēng | to be windy
+  度 | dù | degree
+  凉快 | liángkuài | pleasantly cool
+  带 | dài | to take along
+  北方 | běifāng | the north
+build: Put the pieces in order.
+  今天 天气 怎么样？ | Jīntiān tiānqì zěnmeyàng? | What is the weather like today?
+  明天 下雨， 你 带 伞 吧。 | Míngtiān xiàyǔ, nǐ dài sǎn ba | It will rain tomorrow; take an umbrella.
+  北方 冬天 下雪。 | Běifāng dōngtiān xiàxuě | In the north it snows in winter.
+match: Match the weather and what to take.
+  下雨 = 伞
+  很热 = 水
+  下雪 = 帽子{màozi}
+  晴天 = 太阳镜{tàiyángjìng}
+gap: Choose the word.
+  今天 三十五 [度]， 太 热 了！ | 点 | 岁 = It is 35 degrees today, too hot!
+  外面 [刮风]。 | 晴天 的 | 带 = It is windy outside.
+? 下雨 is “fall rain”. How do you say “it rains”? | 下雨, without any “it” | 它下雨 | 是下雨 | 天是雨 | Nobody does it, so nobody is named.
+sort: Warm or cold?
+  Warm: 三十度 ; 很热
+  Cold: 下雪 ; 零度
+
+= The four seasons | Describe the year. | words
+voc: Seasons
+  春天 | chūntiān | spring
+  夏天 | xiàtiān | summer
+  秋天 | qiūtiān | autumn
+  冬天 | dōngtiān | winter
+  季节 | jìjié | season
+  暖和 | nuǎnhuo | warm
+  开花 | kāihuā | to bloom
+  叶子 | yèzi | leaf
+build: Put the pieces in order.
+  北京 的 秋天 非常 漂亮。 | Běijīng de qiūtiān fēicháng piàoliang | Autumn in Beijing is extremely beautiful.
+  春天 很 暖和， 花 都 开 了。 | Chūntiān hěn nuǎnhuo, huā dōu kāi le | Spring is warm; the flowers have all opened.
+  你 最 喜欢 哪 个 季节？ | Nǐ zuì xǐhuan nǎ ge jìjié? | Which season do you like best?
+match: Match the season and the sign.
+  春天 = 开花
+  夏天 = 西瓜, watermelon
+  秋天 = 红叶, red leaves
+  冬天 = 下雪
+order: Put the seasons in order.
+  春天
+  夏天
+  秋天
+  冬天
+gap: Choose the word.
+  [冬天] 很 冷。 | 夏天 的 | 季节 = Winter is cold.
+  秋天 [叶子] 是 红 的。 | 开花 | 暖和 = In autumn the leaves are red.
+? 春秋, “spring and autumn”, is an old name for ... | a year, and a book of history | a kind of weather | a wedding | the north and the south of the country | The years pass from sowing to harvest.
+sort: Fits which half of the year?
+  Warm half: 游泳 ; 西瓜
+  Cold half: 下雪 ; 帽子
+
+= Look back: a postcard from Harbin | Read and use the whole category. | read
+voc: The postcard
+  明信片 | míngxìnpiàn | postcard
+  零下 | língxià | below zero
+  冰 | bīng | ice
+  灯 | dēng | lamp, light
+  手 | shǒu | hand
+read: Minus twenty-five
+  亲爱 的 奶奶： 您 好！ 我 现在 在 哈尔滨。 | Qīn’ài de nǎinai: nín hǎo! Wǒ xiànzài zài Hā’ěrbīn | Dear Grandma, hello! I am in Harbin now.
+  今天 零下 二十五 度。 我 的 手 太 冷 了， 字 写 得 不 好。 | Jīntiān língxià èrshíwǔ dù. Wǒ de shǒu tài lěng le, zì xiě de bù hǎo | Today it is minus 25 degrees. My hands are too cold; my writing is bad.
+  晚上 我们 去 看 冰 灯， 非常 漂亮。 | Wǎnshang wǒmen qù kàn bīng dēng, fēicháng piàoliang | In the evening we go to see the ice lanterns; they are extremely beautiful.
+  这儿 的 人 冬天 在 外面 吃 冰淇淋！ 我 也 吃 了 一 个。 | Zhèr de rén dōngtiān zài wàimiàn chī bīngqílín! Wǒ yě chī le yī gè | The people here eat ice cream outdoors in winter! I ate one too.
+  星期天 我 坐 火车 回家。 请 做 热 的 汤！ | Xīngqītiān wǒ zuò huǒchē huíjiā. Qǐng zuò rè de tāng! | On Sunday I am coming home by train. Please make hot soup!
+order: Put the card in order.
+  the place
+  the cold
+  the lanterns
+  the ice cream
+  the wish
+gap: Use what this category taught.
+  我 [坐] 火车 回家。 | 骑 | 开 = I go home by train.
+  晚上 我们 [去] 看 冰 灯。 | 来 的 | 是 = In the evening we go to see the ice lanterns.
+  我 [会] 说 汉语。 | 可以 不 | 有 = I can speak Chinese.
+spot: Find the wrong lines.
+  我八点起床 is right.
+  * 我学习在图书馆 is right. :: 我在图书馆学习
+  两点 is two o’clock.
+  * 三个月 is March. :: Three months; March is 三月
+  * 你去不去吗 is right. :: No 吗 after 去不去
+build: Put the pieces in order.
+  今天 零下 二十五 度。 | Jīntiān língxià èrshíwǔ dù | Today it is minus 25 degrees.
+  我 星期天 坐 火车 回家。 | Wǒ xīngqītiān zuò huǒchē huíjiā | I am going home by train on Sunday.
+? Why eat ice cream in such cold? | it does not melt, and one can laugh about it | it is warmer than the air, so it burns | there is nothing else to eat | the doctor says that it is good for the hands in winter | A joke, and a local habit.
+match: Match the word and the number.
+  二十五度 = hot
+  零下二十五度 = very cold
+  零度 = water turns to ice
+  三十八度 = a fever

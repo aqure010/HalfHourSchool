@@ -1,0 +1,31 @@
+const S = n => `Stage ${n} of this course`;
+export default {
+  tongue: { lang: 'zh', solid: true, names: ['汤姆', '安娜', '李娜', '王明', '王', '李', '老李', '北京', '上海', '西安', '杭州', '哈尔滨', '龙井', '中山路', '西湖'] },
+  headline: 'Read and speak Chinese, from the four tones to Tang poems',
+  intro: 'Mandarin has no endings, no genders and no verb tables. What it asks for is a good ear for its four tones and patience with its characters. You meet both from the first day: every word comes with its sound in pinyin, and characters are taught in families, with the pictures and sound parts inside them. The course uses the simplified characters of mainland China. Tap any Chinese text to hear it, if your device has a Chinese voice.',
+  skills: { read: 'Reading and writing', words: 'Words', grammar: 'Grammar', talk: 'Conversation', texts: 'Texts and literature' },
+  stages: [
+    { n: 1, title: 'First steps', about: 'Tones, first characters, simple sentences, daily life and getting around.' },
+    { n: 2, title: 'Telling about your life', about: 'What has happened, how well and how much, character families, health, home and work.', needs: S(1) },
+    { n: 3, title: 'On your own in Chinese', about: 'Results and directions, joined ideas, social speech, news and good writing.', needs: S(2) },
+    { n: 4, title: 'Mastery', about: 'Idioms and their stories, prose, Tang and Song poetry, translation and a work of your own.', needs: S(3) },
+  ],
+  categories: [
+    { stage: 1, skill: 'read', script: true, title: 'Sounds and first characters', about: 'Four tones, pinyin, greetings, names and the first characters.', weeks: ['Tones and vowels', 'Consonants', 'Hello', 'How characters work'] },
+    { stage: 1, skill: 'grammar', script: true, title: 'People and things', about: 'To have, measure words, family, qualities, and the parts of characters.', weeks: ['Having and counting', 'Family', 'What is it like?', 'Parts of characters'] },
+    { stage: 1, skill: 'grammar', script: true, title: 'Daily life', about: 'Time, place, wishes, ability, likes and the weather.', weeks: ['The clock and the day', 'Here and there', 'Want, can, like', 'Numbers, hobbies, seasons'] },
+    { stage: 1, skill: 'talk', script: true, title: 'Getting around', about: 'Shops, restaurants, streets, trains and visits.', weeks: ['Shopping', 'Eating out', 'On the way', 'Plans and visits'] },
+    { stage: 2, skill: 'grammar', script: true, title: 'What has happened', about: 'Finished, experienced, going on: 了, 过, 在 and 着.', weeks: ['Finished: 了', 'Have you ever: 过', 'Going on', 'Telling a story'] },
+    { stage: 2, skill: 'grammar', script: true, title: 'How well, how much', about: 'Describe actions with 得, compare with 比, and measure time.', weeks: ['How it is done', 'More and most', 'How long, how often', 'The same or not'] },
+    { stage: 2, skill: 'read', script: true, title: 'Character families', about: 'Two hundred characters by radical and by sound part.', weeks: ['Nature', 'People and body', 'House and hand', 'Sound families'] },
+    { stage: 2, skill: 'words', script: true, title: 'Health, home and work', about: 'The words of the body, the house, school, the office and the feasts.', weeks: ['Body and health', 'Home', 'Study and work', 'Feasts'] },
+    { stage: 3, skill: 'grammar', script: true, title: 'Results and directions', about: 'See it, find it, finish it; up, down, in and out; 把 and 被.', weeks: ['Results', 'Directions', 'Possible or not', '把 and 被'] },
+    { stage: 3, skill: 'grammar', script: true, title: 'Joined ideas', about: 'Because, although, if, unless, as soon as.', weeks: ['Because and although', 'If', '就 and 才', 'Long sentences'] },
+    { stage: 3, skill: 'talk', script: true, title: 'Social Chinese', about: 'Face, modesty, requests, refusals, toasts and letters.', weeks: ['Polite forms', 'Asking and refusing', 'At work', 'Letters'] },
+    { stage: 3, skill: 'texts', script: true, title: 'News, opinion and writing', about: 'Read reports, argue politely, and write.', weeks: ['Headlines', 'Reports', 'Opinions', 'Writing'] },
+    { stage: 4, skill: 'words', script: true, title: 'Idiom and register', about: 'Four-character idioms and the stories behind them, proverbs and layers of style.', weeks: ['Stories in four characters', 'Proverbs', 'Everyday idiom', 'Layers of style'] },
+    { stage: 4, skill: 'texts', script: true, title: 'Prose', about: 'Old fables, first steps in classical Chinese, and the modern story.', weeks: ['Fables', 'Classical Chinese', 'Lu Xun', 'Scenes and voices'] },
+    { stage: 4, skill: 'texts', script: true, title: 'Poetry', about: 'Nature, home, friendship and history in Tang and Song verse, and new verse.', weeks: ['Four lines', 'Li Bai and Du Fu', 'Mountains and frontiers', 'Song and after'] },
+    { stage: 4, skill: 'texts', script: true, title: 'Translation and your own work', about: 'Carry sense and tone, then write and present a work of your own.', weeks: ['Sense', 'Tone', 'Your work', 'Presenting'] },
+  ],
+};
