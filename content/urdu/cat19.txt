@@ -236,7 +236,7 @@ match: Match Hali’s demand and what it bans.
 ? Does the eye come to rest in Hali’s couplet? | It leaves the question open | Yes, on a rose | Yes, on God alone | No eye is mentioned | {دیکھیے}, let us see.
 sort: By Hali’s standard, strong or weak?
   Strong: {بارش پر ایک سچی نظم}
-  Weak: {کمر جو بال سے بھی باریک ہو} ; {سو بار کہا ہوا مضمون}
+  Weak: {دیوار جو آسمان سے بھی اونچی ہو} ; {سو بار کہا ہوا مضمون}
 gap: Choose the word that fits.
   اسے سچ کی [جستجو] ہے۔ | پیمانہ | مقدمہ = He is in search of truth.
   کتاب کا [مقدمہ] استاد نے لکھا۔ | جوش | جستجو = The teacher wrote the book’s introduction.
@@ -263,13 +263,13 @@ match: Match the target and the couplet.
   double standards = {وہ قتل بھی کرتے ہیں}
   faith in force = {نہ تلوار نکالو}
   false leaders = {رنج لیڈر کو بہت ہے}
-  the lover’s bad luck = {ہم آہ بھی کرتے ہیں}
+  the weak man’s bad luck = {ہم آہ بھی کرتے ہیں}
 gap: Complete the line.
   جب توپ مقابل ہو تو [اخبار] نکالو | تلوار | کمان = When a cannon faces you, bring out a newspaper.
   وہ قتل بھی کرتے ہیں تو [چرچا] نہیں ہوتا | بدنام | رنج = They commit murder, and nobody talks.
-sort: Love poem or politics?
+sort: Private sigh or public satire?
   Can be both: {ہم آہ بھی کرتے ہیں}
-  Politics: {قوم کے غم میں ڈنر} ; {توپ مقابل ہو}
+  Public: {قوم کے غم میں ڈنر} ; {توپ مقابل ہو}
 
 = Reform and ridicule | Compare Hali and Akbar on change. | read
 voc: To compare
@@ -455,10 +455,10 @@ sort: Given or chosen?
 build: Put the words in order.
   عمل کے بغیر علم ادھورا ہے۔ | amal ke baġair ilm adhūrā hai. | Knowledge without action is incomplete.
   ایسے لوگ مشکل سے پیدا ہوتے ہیں۔ | aise log mushkil se paidā hote haiñ. | Such people are rarely born.
-? The meter of both couplets is {مفاعیلن} ×4. Which couplet by Ghalib marches to it too? | {ہزاروں خواہشیں ایسی} | {کوئی امید بر نہیں آتی} | {دل ناداں تجھے ہوا کیا ہے} | {نقش فریادی ہے} | ⏑ – – –, four times.
+? The meter of both couplets is {مفاعیلن} ×4. Which couplet by Ghalib marches to it too? | {ہزاروں خواہشیں ایسی} | {کوئی امید بر نہیں آتی} | {رہیے اب ایسی جگہ} | {نقش فریادی ہے} | ⏑ – – –, four times.
 
 = Khudi: the self | Understand Iqbal’s central idea. | texts
-In everyday Urdu {خودی} sounded like selfishness. Iqbal turned it into the name of a virtue: the living self that knows its worth, sets its own goals and grows strong through love and struggle. A weak self begs. A strong self gives.
+In everyday Urdu {خودی} sounded like selfishness. Iqbal turned it into the name of a virtue: the living self that knows its worth, sets its own goals and grows strong through devotion and struggle. A weak self begs. A strong self gives.
 voc: The self
   خودی | ḵhudī | selfhood
   خود شناسی | ḵhud shināsī | self-knowledge
@@ -468,7 +468,7 @@ voc: The self
   استحکام | istehkām | strengthening, firmness
   نفی | nafī | negation
 sort: Does it strengthen or weaken the self, in Iqbal’s view?
-  Strengthens: {عشق} ; {محنت} ; {بلند مقصد}
+  Strengthens: {ایمان} ; {محنت} ; {بلند مقصد}
   Weakens: {گداگری} ; {نقالی} ; {خوف}
 match: Match the thinker or view and the self.
   many Sufis = the self should dissolve in God
@@ -521,7 +521,7 @@ gap: Choose the word that fits.
 build: Put the words in order.
   شاہین آشیانہ نہیں بناتا۔ | shāhīn āshiyāna nahīñ banātā. | The falcon builds no nest.
   اس کا مقصد بلند ہے۔ | us kā maqsad buland hai. | His aim is high.
-? How does the falcon differ from the nightingale of the old ghazal? | It acts and seeks, where the other laments | It sings better | It lives in a garden | It loves a rose | A new bird for a new poetry.
+? How does the falcon differ from the nightingale of the old ghazal? | It acts and seeks, where the other laments | It sings better | It lives in a garden | It sings by night | A new bird for a new poetry.
 
 = One and many | Read Iqbal on the person and the community. | texts
 read: The wave and the river (1912)
@@ -578,7 +578,7 @@ match: Match the reader’s wish and the poet.
   a good laugh at power = Akbar
 gap: Choose the word that fits.
   کچھ نظمیں [خطیبانہ] لگتی ہیں۔ | معاصر | پیغام = Some poems sound oratorical.
-  محبت ایک [آفاقی] موضوع ہے۔ | اعتراض | تنقیدی نظر = Love is a universal theme.
+  انصاف ایک [آفاقی] موضوع ہے۔ | اعتراض | تنقیدی نظر = Justice is a universal theme.
 build: Put the words in order.
   شاعر کا پیغام کیا ہے؟ | shāir kā paiġām kyā hai? | What is the poet’s message?
   مجھے سوچنے کا وقت دیں۔ | mujhe sochne kā vaqt deñ. | Give me time to think.

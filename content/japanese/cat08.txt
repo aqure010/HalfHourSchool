@@ -378,9 +378,8 @@ build: Put the pieces in order.
 talk: On the roof
   Yuki: 月がきれいですね。 | つきが きれいですね | The moon is beautiful, isn’t it?
   Tom: はい。天気予報は雨でした。 | はい。てんきよほうは あめでした | Yes. The forecast was rain.
-  Yuki: ... 月が、きれいですね。 | ... つきが、きれいですね | ... The moon IS beautiful, isn’t it?
-  Tom: あ。... 本当に、きれいですね。 | あ。... ほんとうに、きれいですね | Oh. ... Truly beautiful.
-> A popular story says the novelist Sōseki taught this line as a translation of “I love you”. No written proof is known, but everybody understands it.
+  Yuki: 星もたくさん見えます。 | ほしも たくさん みえます | One can see many stars, too.
+  Tom: 傘を三本持ってきました。 | かさを さんぼん もってきました | I have brought three umbrellas.
 
 = Trees, water and mountains | Read the landscape.
 |Kanji|Words

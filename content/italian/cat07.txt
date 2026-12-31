@@ -57,7 +57,7 @@ voc: Short ones
   vedrai | you will see
   ce la farò | I will manage it
   indovina | fortune teller
-  amore | love
+  fortuna | luck
 gap: Choose the form.
   Domani [sarà] una bella giornata. | esserà | serà = Tomorrow will be a fine day.
   [Verrò] alle otto. | Venirò | Venerò io = I will come at eight.
@@ -77,7 +77,7 @@ build: Put the words in order.
 ? “Che sarà, sarà” says ... | what will be, will be | who was, was not here | that it was and is no more | where is it, where? | An Italian-looking motto known from a song.
 talk: The fortune teller
   Indovina: Avrà tre figli e una casa grande. | You will have three children and a large house.
-  Tom: E l’amore? | And love?
+  Tom: E la fortuna? | And luck?
   Indovina: Verrà. | It will come.
   Tom: Quando? | When?
   Indovina: Sono venti euro. | That is twenty euros.
@@ -303,11 +303,11 @@ build: Put the words in order.
   Ha detto che avrebbe chiamato. | He said he would call.
 ? “Avresti dovuto dirmelo” is said ... | when it is too late | before the event, as advice | to thank someone | to make a promise | You should have told me.
 talk: Too late
-  Dino: Avrei dovuto chiederle il numero. | I should have asked her for her number.
+  Dino: Avrei dovuto chiedere uno sconto. | I should have asked for a discount.
   Carla: Perché non l’hai fatto? | Why didn’t you?
-  Dino: Avrebbe detto di no. | She would have said no.
+  Dino: Avrebbero detto di no. | They would have said no.
   Carla: E adesso che cos’hai? | And what do you have now?
-  Dino: Un no senza numero. | A no without a number.
+  Dino: Un no a prezzo pieno. | A no at full price.
 order: Tell a missed chance.
   L’ho vista sul treno.
   Avrei voluto parlarle.
@@ -343,7 +343,7 @@ gap: Choose the form.
 order: Give advice kindly.
   Ti capisco.
   È già successo anche a me.
-  Al posto tuo le parlerei.
+  Al posto tuo gli parlerei.
   Ma decidi tu.
 build: Put the words in order.
   Ti consiglierei di parlare con lui. | I would advise you to talk with him.
@@ -351,8 +351,8 @@ build: Put the words in order.
 talk: Free advice
   Marco: Che cosa faresti al posto mio? | What would you do in my place?
   Nonna: Mangerei qualcosa. | I would eat something.
-  Marco: Per l’amore, nonna! | About love, Grandma!
-  Nonna: Anche per l’amore. | For love too.
+  Marco: Per l’esame, nonna! | About the exam, Grandma!
+  Nonna: Anche per l’esame. | For the exam too.
 sort: Advice or order?
   Advice: dovresti ; al posto tuo ; ti consiglierei
   Order: devi ; subito! ; fallo!

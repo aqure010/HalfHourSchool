@@ -432,10 +432,10 @@ voc: Little and useful
   ti chiamo | I call you
   ci aiuta | he helps us
   vi aspetto | I wait for you all
-voc: At once, mouth, love
+voc: At once, mouth, help
   subito | at once
   bocca | mouth
-  amare | love
+  aiutare | help
 gap: Choose the pronoun.
   Il caffè? [Lo] bevo dopo. | La | Li = The coffee? I will drink it later.
   Le chiavi? Non [le] trovo. | li | la = The keys? I can’t find them.
@@ -453,7 +453,7 @@ sort: lo, la, li or le?
   la: la pizza ; l’acqua
   li: i fiori ; gli occhiali
   le: le mele ; le scarpe
-? “Ti amo” has its “you” where? | before the verb | after the verb | nowhere | in the ending -o | Ti, you; am-o, I love.
+? “Ti aiuto” has its “you” where? | before the verb | after the verb | nowhere | in the ending -o | Ti, you; aiut-o, I help.
 talk: The cake
   Mamma: Dov’è la torta? | Where is the cake?
   Luca: La cerco anch’io. | I am looking for it too.
@@ -529,11 +529,11 @@ sort: For me or against me?
   For: è con me ; secondo lui ho ragione
   Against: è contro di me ; senza di me
 ? “Mi piace” answered with “anch’io” is wrong because ... | the liking is “to me” | io is rude | anche needs a plural | it lacks non | A me piace → anche a me.
-talk: In love
-  Marco: Non posso vivere senza di te. | I cannot live without you.
+talk: The new phone
+  Marco: Non posso vivere senza di lui. | I cannot live without it.
   Giulia: E prima? | And before?
   Marco: Prima di che cosa? | Before what?
-  Giulia: Prima di ieri sera. | Before last night.
+  Giulia: Prima di ieri. | Before yesterday.
 
 = At the post office | Combine what you know. | talk
 voc: Post and parcels
@@ -590,11 +590,11 @@ voc: Half, gets on, window of a train
   sale | gets on, goes up
   finestrino | window of a bus, train or car
 read: At the bus stop
-  Piove. Alla fermata c’è una donna con l’ombrello e un uomo senza. | It is raining. At the bus stop there is a woman with an umbrella and a man without.
+  Piove. Alla fermata c’è una signora anziana con l’ombrello e un ragazzo senza. | It is raining. At the bus stop there is an old lady with an umbrella and a boy without.
   Lei lo guarda. Lui non la guarda. Lei gli offre metà dell’ombrello. | She looks at him. He does not look at her. She offers him half of the umbrella.
   Non si parlano. L’autobus arriva. Lui sale, lei no: aspetta un altro numero. | They do not speak. The bus comes. He gets on; she does not: she is waiting for another number.
   Lui la vede dal finestrino. Le vuole dire grazie. È tardi. | He sees her from the window. He wants to say thank you to her. It is too late.
-  Il giorno dopo c’è il sole. Alla fermata c’è un uomo con l’ombrello. La aspetta. | The next day the sun shines. At the stop there is a man with an umbrella. He is waiting for her.
+  Il giorno dopo piove di nuovo. Alla fermata c’è il ragazzo, con un ombrello grande. La aspetta. | The next day it rains again. At the stop is the boy, with a big umbrella. He is waiting for her.
 match: Match the pronoun and the person.
   lo guarda = lui
   la vede = lei
@@ -610,11 +610,11 @@ order: Put the story in order.
   Il giorno dopo lui la aspetta.
 build: Put the words in order.
   Lui le vuole dire grazie. | He wants to say thank you to her.
-  Alla fermata c’è un uomo con l’ombrello. | At the stop there is a man with an umbrella.
-? Why an umbrella on a sunny day? | it says what he had no time to say | he does not trust the forecast | he sells umbrellas | it belongs to the driver of the bus | Now he has half to offer.
-sort: Rain or sun?
-  Rain: lei offre ; lui sale
-  Sun: lui aspetta
+  Alla fermata c’è un ragazzo con l’ombrello. | At the stop there is a boy with an umbrella.
+? Why such a big umbrella? | it says the thank-you he had no time to say | he does not trust the forecast | he sells umbrellas | it belongs to the driver of the bus | Now he has half to offer.
+sort: First day or second day?
+  First: lei offre ; lui sale
+  Second: lui aspetta
 
 = Tickets and trains | Travel by rail. | talk
 |Say|Sense

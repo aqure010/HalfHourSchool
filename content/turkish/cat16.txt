@@ -274,7 +274,7 @@ voc: Four treasures
   denemek | to try
   yeniden | anew, again
 match: Match the version and what it saves.
-  Naked I came, naked again I go. = sense and echo
+  Bare I came, bare again I go. = sense and echo
   I came with nothing, and with nothing leave. = rhythm
   Bare here, bare gone. = brevity
   We bring nothing into this world. = only the idea
@@ -365,7 +365,7 @@ build: Put the words in order.
   Bunu kimin için yazıyorum? | For whom am I writing this?
 sort: Good or too wide a subject?
   Good: ninemin sobası ; ilk otobüs yolculuğum
-  Too wide: hayat ; Türkiye’nin tarihi ; aşk
+  Too wide: hayat ; Türkiye’nin tarihi ; zaman
 ? Write your subject in one Turkish sentence of at most ten words. Why ten? | If it does not fit, it is not yet clear | Paper is dear | It must rhyme | Ten is a lucky number | Bir cümle, bir pusula.
 
 = Gather your material | Collect before you write. | texts

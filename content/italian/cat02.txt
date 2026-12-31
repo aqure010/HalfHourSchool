@@ -283,7 +283,7 @@ build: Put the words in order.
 sort: ho or sono?
   ho: fame ; freddo ; sonno
   sono: stanco ; felice ; italiano
-? “Sono caldo” said by a person sounds like ... | a warm plate, or a flirt | a good way to say “I am hot” | “I have a fever” | “it is summer” | People have heat: ho caldo.
+? “Sono caldo” said by a person sounds like ... | a warm plate | a good way to say “I am hot” | “I have a fever” | “it is summer” | People have heat: ho caldo.
 talk: Always right
   Nonna: Hai freddo. | You are cold.
   Tom: No, nonna, non ho freddo. | No, Grandma, I am not cold.
@@ -499,8 +499,8 @@ voc: Close and closer
   sorellina | little sister
   papà | dad
   babbo | dad, in Tuscany
-  fidanzato | boyfriend, fiancé
-  fidanzata | girlfriend, fiancée
+  nipotino | little grandson, nephew
+  nipotina | little granddaughter, niece
   gemelli | twins
   regola | rule
 sort: With article or without?

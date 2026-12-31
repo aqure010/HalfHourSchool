@@ -735,7 +735,7 @@ voc: The essay
 read: Seven keys
   Ho sette chiavi e quattro porte. | I have seven keys and four doors.
   La prima apre casa mia, la seconda la cantina, la terza la bicicletta, la quarta l’ufficio. Fin qui, tutto normale. | The first opens my home, the second the cellar, the third my bicycle, the fourth the office. So far, all normal.
-  La quinta era di mia nonna. La casa è stata demolita nel 2009. La sesta apriva l’appartamento di una persona che non amo più. La settima non so. | The fifth was my grandmother’s. The house was torn down in 2009. The sixth opened the flat of a person I no longer love. The seventh, I don’t know.
+  La quinta era di mia nonna. La casa è stata demolita nel 2009. La sesta apriva l’appartamento di un amico che ha cambiato città. La settima non so. | The fifth was my grandmother’s. The house was torn down in 2009. The sixth opened the flat of a friend who has moved to another city. The seventh, I don’t know.
   Un amico pratico mi ha detto: “Butta via le chiavi inutili.” Ci ho pensato. Le quattro utili aprono porte. Le altre tre aprono me. | A practical friend told me, “Throw away the useless keys.” I thought about it. The four useful ones open doors. The other three open me.
 match: Match the paragraph and its job.
   sette chiavi e quattro porte = opening with a riddle
@@ -749,7 +749,7 @@ order: Plan your own essay on a thing.
   Finisco un passo prima della spiegazione.
 gap: Choose the form.
   La casa è stata [demolita] nel 2009. | demolito | demolendo = The house was torn down in 2009.
-  Una persona [che] non amo più. | cui | chi = a person I no longer love
+  un amico [che] ha cambiato città | cui | chi = a friend who has moved to another city
 sort: Opens a door or a memory?
   A door: la chiave dell’ufficio ; la chiave della bicicletta
   A memory: la quinta ; la sesta

@@ -489,9 +489,9 @@ build: Put the words in order.
   Quella con il cappello era mia zia. | The one with the hat was my aunt.
 talk: Torn
   Tom: Perché la foto è strappata? | Why is the photograph torn?
-  Nonna: C’era il mio fidanzato. | My fiancé was in it.
-  Tom: E dov’è adesso? | And where is he now?
-  Nonna: L’altra metà ce l’ha mio marito nel portafoglio. | My husband has the other half in his wallet.
+  Nonna: C’era mia sorella. | My sister was in it.
+  Tom: E dov’è adesso? | And where is she now?
+  Nonna: In Argentina. L’altra metà ce l’ha lei nel portafoglio. | In Argentina. She has the other half in her wallet.
 sort: In the picture or behind it?
   In it: il mare ; l’ombrello
   Behind it: mio padre ; la data

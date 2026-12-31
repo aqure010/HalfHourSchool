@@ -370,7 +370,7 @@ gap: Choose the form.
 build: Put the words in order.
   Il piatto è stato incollato da mio padre. | The plate was glued by my father.
   Nessun oggetto può essere riparato. | No object may be repaired.
-? What is exhibited in the last room? | the love that went into the glue | the only object that never broke | a plate of great value | a mistake of the museum | Seven pieces and one afternoon in 1960.
+? What is exhibited in the last room? | the care that went into the glue | the only object that never broke | a plate of great value | a mistake of the museum | Seven pieces and one afternoon in 1960.
 sort: Said or left to the visitor?
   Said: lanciata da me ; fermato alle 6.10
   Left: chi era “lui” ; se si amavano ancora
@@ -401,9 +401,9 @@ sort: che or cui?
   che: il treno ~ parte ; la torta ~ mangio
   cui: il letto in ~ dormo ; la gente con ~ lavoro
 build: Put the words in order.
-  Ricordo il giorno in cui ti ho conosciuta. | I remember the day when I met you.
+  Ricordo il giorno in cui ho visto la neve. | I remember the day when I saw snow.
   Le persone che amo sono lontane. | The people I love are far away.
-? “L’uomo che ama” can be read in two ways. | he loves; or she loves him | he is loved; he was loved | the man; the woman | now; always | Che may be subject or object.
+? “L’uomo che aiuta” can be read in two ways. | he helps; or she helps him | he is helped; he was helped | the man; the woman | now; always | Che may be subject or object.
 talk: The man who
   Rosa: Ho visto l’uomo di cui ti parlavo. | I saw the man I was telling you about.
   Carla: Quello che suona? | The one who plays music?

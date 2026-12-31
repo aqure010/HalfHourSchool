@@ -495,7 +495,7 @@ gap: Choose the form.
 build: Put the words in order.
   En casa somos siete. | At home we are seven.
   Mis hermanas son gemelas. | My sisters are twins.
-? What does “nadie tiene frío” tell besides the temperature? | so many people warm the flat | it is summer | they have coats | the window is closed | A small joke of love.
+? What does “nadie tiene frío” tell besides the temperature? | so many people warm the flat | it is summer | they have coats | the window is closed | A small, warm joke.
 sort: How many of each?
   One: baño ; abuelo
   Two: hermanas

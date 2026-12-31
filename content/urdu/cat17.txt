@@ -31,7 +31,7 @@ gap: Choose the word that fits.
   میر کے چھ [دیوان] ہیں۔ | مصرع | تبسم = Mir has six collections.
 
 = The ghazal | Understand the form.
-A {غزل} is a chain of couplets, often five to twelve. All share one meter and one rhyme, yet each couplet stands alone, like pearls on one string. It speaks of love, human or divine, of loss, wine, faith and doubt.
+A {غزل} is a chain of couplets, often five to twelve. All share one meter and one rhyme, yet each couplet stands alone, like pearls on one string. Poets have used the form for many subjects; this course reads couplets on faith, wisdom, loss and the passing of time.
 voc: The form
   مطلع | matla | opening couplet, both lines rhyme
   مقطع | maqta | last couplet, with the pen name
@@ -56,48 +56,48 @@ sort: Same or free in every couplet of a ghazal?
   Same: the meter ; the rhyme ; the refrain
   Free: the theme ; the mood
 
-= The lover and the beloved | Learn the cast of the ghazal.
-The ghazal is a small theater with fixed roles. The lover suffers and boasts of it. The beloved is cruel, beautiful and usually spoken of in the masculine, which leaves open whether a person or God is meant.
+= King, beggar, traveler | Learn the cast of wise verse.
+Classical verse is a small theater with fixed roles. The king thinks he will stay. The dervish knows that he will not. The heedless man sleeps while the caravan leaves. When you meet one of these figures, you already know half of the thought.
 voc: The cast
-  عاشق | āshiq | lover
-  محبوب | mahbūb | beloved
-  رقیب | raqīb | rival
-  ساقی | sāqī | cupbearer
+  غافل | ġāfil | heedless, unaware
+  مسافر | musāfir | traveler
+  درویش | darvesh | dervish, poor holy man
+  گدا | gadā | beggar
+  مفلس | muflis | penniless
   واعظ | vāiz | preacher
-  قاصد | qāsid | messenger
   ناصح | nāseh | adviser
-voc: Of love
-  وفا | vafā | faithfulness
-  جفا | jafā | cruelty, faithlessness
-  وصال | visāl | union with the beloved
-  ہجر | hijr | separation
+voc: What they learn
+  غرور | ġurūr | pride
+  فانی | fānī | passing, mortal
+  عبرت | ibrat | warning taken from another’s fate
 match: Match the figure and the part.
-  {عاشق} = suffers gladly
-  {محبوب} = shows no mercy
-  {رقیب} = also seeks the beloved
-  {ناصح} = tells the lover to stop
-  {ساقی} = pours the wine
-sort: On the lover’s side or against him?
-  With him: {ساقی} ; {قاصد}
-  Against him: {رقیب} ; {ناصح} ; {واعظ}
-read: Ghalib to those who do not know love
-  ہم کو ان سے وفا کی ہے امید | ham ko un se vafā kī hai ummīd | I hope for faithfulness from one
-  جو نہیں جانتے وفا کیا ہے | jo nahīñ jānte vafā kyā hai | who does not know what faithfulness is.
+  {بادشاہ} = thinks his rule will last
+  {درویش} = owns little and fears nothing
+  {غافل} = sleeps while time runs
+  {مسافر} = knows the world is an inn
+  {ناصح} = gives advice nobody asked for
+sort: Who sees the world as it is?
+  Sees it: {درویش} ; {مسافر}
+  Does not: {غافل} ; {مغرور بادشاہ}
+read: Nazir Akbarabadi, from the “Book of Man”
+  دنیا میں پادشہ ہے سو ہے وہ بھی آدمی | dunyā meñ pādshah hai so hai voh bhī ādmī | He who is king in the world is a man too.
+  اور مفلس و گدا ہے سو ہے وہ بھی آدمی | aur muflis-o gadā hai so hai voh bhī ādmī | And he who is penniless and a beggar is a man too.
 gap: Choose the word that fits.
-  عاشق [ہجر] میں روتا ہے۔ | وصال | قاصد = The lover weeps in separation.
-  خط [قاصد] لے گیا۔ | واعظ | ساقی = The messenger took the letter.
-? The beloved’s verb is masculine even when a woman is praised. What does this do? | It keeps the beloved open, even to God | It is a printing mistake | It shows that all poets were men | It makes the lines shorter | A custom that widens the meaning.
+  [مسافر] صبح سرائے سے چلا گیا۔ | گدا سے | غرور = The traveler left the inn in the morning.
+  اسے اپنی دولت پر [غرور] تھا۔ | عبرت | درویش = He was proud of his wealth.
+? Nazir ends line after line with {ہے سو ہے وہ بھی آدمی}. What does that do to king and beggar? | It sets them side by side as equals | It makes the beggar serve the king | It praises the king above all the rest | It forgets both of them at the end | The refrain is the argument.
 
-= Garden, tavern, candle | Read the shared images.
+= Garden, caravan, candle | Read the shared images.
 voc: The garden
   چمن | chaman | garden, lawn
   قفس | qafas | cage
   صیاد | saiyād | hunter, bird catcher
   آشیانہ | āshiyāna | nest
   صبا | sabā | morning breeze
-voc: The tavern and the gathering
-  میخانہ | maiḵhāna | tavern
-  جام | jām | cup
+voc: The caravan and the gathering
+  قافلہ | qāfila | caravan
+  جرس | jaras | caravan bell
+  سرائے | sarāe | inn
   شمع | shamā | candle
   پروانہ | parvāna | moth
   بزم | bazm | gathering
@@ -105,45 +105,45 @@ match: Match the pair.
   {شمع} = {پروانہ}
   {گل} = {بلبل}
   {صیاد} = {قفس}
-  {ساقی} = {جام}
+  {قافلہ} = {جرس}
 sort: Which picture does it belong to?
   Garden: {صبا} ; {آشیانہ} ; {چمن}
-  Tavern: {ساقی} ; {جام}
+  Caravan: {جرس} ; {سرائے}
   Gathering: {شمع} ; {پروانہ} ; {بزم}
-? The moth circles the candle and burns. Whom does it stand for? | The lover | The beloved | The preacher | The rival | He seeks what will destroy him.
+? The caravan bell rings before dawn. What does it tell the sleeper? | That time to leave comes sooner than one thinks | That breakfast is being served in the inn | That robbers have been seen upon the road | That the gate of the city has been closed | The bell is the call of departure.
 gap: Choose the word that fits.
-  پروانہ [شمع] پر جل گیا۔ | جام | قفس = The moth burned on the candle.
+  شام کو [قافلہ] سرائے میں رکا۔ | قفس | صبا = In the evening the caravan stopped at the inn.
   بلبل [قفس] میں قید ہے۔ | بزم | صبا = The nightingale is captive in the cage.
-? When a mystic poet speaks of wine, what may he mean? | The love of God | Only grape wine | Medicine | A river | The tavern can be the place of inner freedom.
+? A candle gives light and grows shorter. What may it stand for in a poem? | A life spent for others | A house with thick walls | A king who never sleeps | A letter not yet written | It burns itself away to shine.
 
 = First couplets | Read five famous couplets slowly. | read
 voc: Before you read
-  ابتدا | ibtidā | beginning
-  عشق | ishq | passionate love
-  گویا | goyā | as if, as it were
+  تاج وری | tājvarī | wearing a crown, rule
+  نوحہ گری | nauhagarī | wailing for the dead
+  طاعت | tāat | obedience, worship
   حیات | hayāt | life
   قضا | qazā | death, fate
   آبگینہ | ābgīna | thin glass
 read: Five voices
-  ابتدائے عشق ہے روتا ہے کیا / آگے آگے دیکھیے ہوتا ہے کیا | ibtidā-e ishq hai rotā hai kyā / āge āge dekhiye hotā hai kyā | This is only love’s beginning, why do you weep? Just see what comes next. (Mir)
-  تم مرے پاس ہوتے ہو گویا / جب کوئی دوسرا نہیں ہوتا | tum mire pās hote ho goyā / jab koī dūsrā nahīñ hotā | You are with me, as it were, when no one else is. (Momin)
+  جس سر کو غرور آج ہے یاں تاج وری کا / کل اس پہ یہیں شور ہے پھر نوحہ گری کا | jis sar ko ġurūr āj hai yāñ tājvarī kā / kal us pe yahīñ shor hai phir nauhagarī kā | The head that is proud of its crown here today: tomorrow, in this same place, there is the noise of wailing over it. (Mir)
+  درد دل کے واسطے پیدا کیا انسان کو / ورنہ طاعت کے لیے کچھ کم نہ تھے کروبیاں | dard-e dil ke vāste paidā kiyā insān ko / varna tāat ke liye kuchh kam na the karrobiyāñ | Man was created to feel for others. For worship alone there was no lack of angels. (Dard)
   لائی حیات آئے قضا لے چلی چلے / اپنی خوشی نہ آئے نہ اپنی خوشی چلے | lāī hayāt āe qazā le chalī chale / apnī ḵhushī na āe na apnī ḵhushī chale | Life brought us and we came, death took us and we went. Neither by our wish did we come, nor by our wish go. (Zauq)
   خیال خاطر احباب چاہیے ہر دم / انیس ٹھیس نہ لگ جائے آبگینوں کو | ḵhayāl-e ḵhātir-e ahbāb chāhiye har dam / anīs ṭhes na lag jāe ābgīnoñ ko | One must mind the feelings of friends at every breath, Anis, lest the thin glass be struck. (Anis)
   زندگی ہے یا کوئی طوفان ہے / ہم تو اس جینے کے ہاتھوں مر چلے | zindagī hai yā koī tūfān hai / ham to is jīne ke hāthoñ mar chale | Is this life or some storm? We have died at the hands of this living. (Dard)
-match: Match the poet and the thought.
-  Mir = the pain has only begun
-  Momin = you are here when I am alone
-  Zauq = we neither chose to come nor to go
-  Anis = friends are as fragile as glass
-  Dard = living is what kills us
-? Ghalib is said to have offered his whole collection for Momin’s couplet. What makes it rich? | Alone, I am with you, and only alone | It has many hard words | It names a city | It is very long | Presence and absence change places.
+match: Match the couplet and the thought.
+  {جس سر کو غرور} = today a crown, tomorrow a grave
+  {درد دل کے واسطے} = we are here to feel for others
+  {لائی حیات آئے} = we neither chose to come nor to go
+  {خیال خاطر احباب} = friends are as fragile as glass
+  {زندگی ہے یا} = living is what kills us
+? Why does Dard bring in the angels? | They already worship, so man must have another task | They are asked to help the poor man in his need | They were created later than man, as he thinks | They have complained about the noise of mankind | Compassion is what man adds.
 sort: What is the couplet about?
-  Love: Mir ; Momin
-  Life and death: Zauq ; Dard
-  Friendship: Anis
+  Pride: Mir
+  Life and death: Zauq ; {طوفان}, Dard
+  Care for others: Anis ; {درد دل}, Dard
 gap: Choose the word that fits.
-  یہ تو [ابتدا] ہے۔ | قضا | گویا = This is only the beginning.
-  وہ یوں بولا [گویا] سب جانتا ہے۔ | حیات | عشق = He spoke as if he knew everything.
+  اسے تاج پر [غرور] تھا۔ | قضا | طاعت = He was proud of the crown.
+  دوستوں کے دل [آبگینے] ہیں۔ | طوفان | حیات = Friends’ hearts are thin glass.
 
 = Hearing rhyme | Find the قافیہ and its fixed sound.
 In a {قافیہ} the last vowel and all after it stay the same: {نظر}, {خبر}, {اثر} share -ar. The letters before may differ.
@@ -174,46 +174,46 @@ gap: Which word keeps the rhyme with {خبر}?
 = The refrain and its surprise | See how a ردیف gathers meaning.
 A refrain never changes, but the words before it do, and so it means something new each time.
 read: One refrain, three couplets by Ghalib
-  دل ناداں تجھے ہوا کیا ہے / آخر اس درد کی دوا کیا ہے | dil-e nādāñ tujhe huā kyā hai / āḵhir is dard kī davā kyā hai | Foolish heart, what has happened to you? What is the cure for this pain after all?
-  ہم ہیں مشتاق اور وہ بیزار / یا الٰہی یہ ماجرا کیا ہے | ham haiñ mushtāq aur voh bezār / yā ilāhī ye mājrā kyā hai | I am full of longing, and she is weary. Oh God, what is this affair?
-  میں بھی منہ میں زبان رکھتا ہوں / کاش پوچھو کہ مدعا کیا ہے | maiñ bhī muñh meñ zabān rakhtā hūñ / kāsh pūchho ke muddaā kyā hai | I too have a tongue in my mouth. If only you asked what I want to say!
+  نہ سنو گر برا کہے کوئی / نہ کہو گر برا کرے کوئی | na suno gar burā kahe koī / na kaho gar burā kare koī | Do not listen if someone speaks ill. Do not speak of it if someone does ill.
+  روک لو گر غلط چلے کوئی / بخش دو گر خطا کرے کوئی | rok lo gar ġalat chale koī / baḵhsh do gar ḵhatā kare koī | Stop him if someone goes wrong. Forgive if someone makes a mistake.
+  کون ہے جو نہیں ہے حاجت مند / کس کی حاجت روا کرے کوئی | kaun hai jo nahīñ hai hājatmand / kis kī hājat ravā kare koī | Who is there that is not in need? Whose need can anyone fulfil?
 voc: From the couplets
-  ناداں | nādāñ | foolish, innocent
-  مشتاق | mushtāq | longing, eager
-  بیزار | bezār | weary, fed up
-  ماجرا | mājrā | what goes on, affair
-  مدعا | muddaā | what one means, purpose
-? What is the refrain of this ghazal? | {کیا ہے} | {ہوا} | {دوا کیا} | {پوچھو} | It turns each couplet into a question.
-match: Match the rhyme word and its question.
-  {ہوا کیا ہے} = what has happened?
-  {دوا کیا ہے} = what is the cure?
-  {ماجرا کیا ہے} = what is going on?
-  {مدعا کیا ہے} = what is meant?
+  گر | gar | if, short form of {اگر}
+  بخشنا | baḵhshnā | to forgive; to grant
+  خطا | ḵhatā | mistake, fault
+  حاجت مند | hājatmand | in need
+  روا کرنا | ravā karnā | to fulfil, of a need
+? What comes back at the end of each couplet? | {کرے کوئی} | {برا کہے} | {حاجت مند} | {گر غلط} | “... anyone does”.
+match: Match the words and what they ask of us.
+  {نہ سنو} = close your ear to slander
+  {نہ کہو} = do not spread a fault
+  {روک لو} = hold a friend back
+  {بخش دو} = forgive
 gap: Complete the line.
-  آخر اس درد کی [دوا] کیا ہے | ہوا | ماجرا = What is the cure for this pain after all?
-  یا الٰہی یہ [ماجرا] کیا ہے | دوا | درد = Oh God, what is this affair?
-? How do listeners take part in a refrain? | They can say it along with the poet | They change it | They must stay silent | They write it down | The return of {کیا ہے} is expected and enjoyed.
+  بخش دو گر [خطا] کرے کوئی | حاجت | برا کہے = Forgive if someone makes a mistake.
+  کس کی [حاجت] روا کرے کوئی | خطا | غلط = Whose need can anyone fulfil?
+? How do listeners take part in a refrain? | They can say it along with the poet | They change it | They must stay silent | They write it down | The return of {کرے کوئی} is expected and enjoyed.
 
 = Opening and closing couplets | Read the matla and the maqta.
 In the {مقطع} the poet names himself, often with a wink.
 read: Three closings
-  عشق نے غالب نکما کر دیا / ورنہ ہم بھی آدمی تھے کام کے | ishq ne ġālib nikammā kar diyā / varna ham bhī ādmī the kām ke | Love has made me useless, Ghalib. Otherwise I too was a man of some worth.
-  ہم ہوئے تم ہوئے کہ میر ہوئے / اس کی زلفوں کے سب اسیر ہوئے | ham hue tum hue ke mīr hue / us kī zulfoñ ke sab asīr hue | Be it I, be it you, be it Mir, all became captives of her tresses.
+  ہوئی مدت کہ غالب مر گیا پر یاد آتا ہے / وہ ہر اک بات پر کہنا کہ یوں ہوتا تو کیا ہوتا | huī muddat ke ġālib mar gayā par yād ātā hai / voh har ik bāt par kahnā ke yūñ hotā to kyā hotā | It is long since Ghalib died, but one remembers how he would say at every point: if it were so, what would it be?
+  میر عمداً بھی کوئی مرتا ہے / جان ہے تو جہان ہے پیارے | mīr amdan bhī koī martā hai / jān hai to jahān hai pyāre | Mir, does anyone die on purpose? While there is life there is a world, my friend.
   اردو ہے جس کا نام ہمیں جانتے ہیں داغ / ہندوستاں میں دھوم ہماری زباں کی ہے | urdū hai jis kā nām hamīñ jānte haiñ dāġ / hindustāñ meñ dhūm hamārī zabāñ kī hai | What is called Urdu, only we know, Dagh. In Hindustan the fame is of our tongue.
 voc: From the closings
-  نکما | nikammā | good for nothing
-  زلف | zulf | lock of hair, tresses
-  اسیر | asīr | captive
+  مدت | muddat | a long time, period
+  عمداً | amdan | on purpose
+  جہان | jahān | world
   دھوم | dhūm | fame, stir
 match: Match the poet and his tone.
-  Ghalib = rueful humor
-  Mir = one among many captives
+  Ghalib = smiles at his own questions
+  Mir = good sense, said gently
   Dagh = pride in his language
   the {مقطع} = the place for the pen name
 ? What could {زباں} mean in Dagh’s last line? | Both his language and his tongue | Only a lost language | The tongue of a doctor | A foreign tongue | The word plays on both senses.
 gap: Choose the word that fits.
-  دل اس کی زلفوں کا [اسیر] ہے۔ | نکما | دھوم = The heart is captive to her tresses.
-  شہر میں اس کے گانے کی [دھوم] ہے۔ | زلف | مقطع = The whole city talks of his song.
+  جان ہے تو [جہان] ہے۔ | دھوم | مدت = While there is life there is a world.
+  شہر میں اس کے گانے کی [دھوم] ہے۔ | مدت | مقطع = The whole city talks of his song.
 sort: Opening or closing couplet?
   {مطلع}: both lines rhyme ; sets the rhyme and refrain
   {مقطع}: holds the pen name ; ends the ghazal
@@ -234,7 +234,7 @@ voc: Forms
   آزاد نظم | āzād nazm | free verse
   بند | band | stanza; closed
 match: Match the form and the need.
-  a long love story = {مثنوی}
+  a long tale in verse = {مثنوی}
   praise of a king = {قصیدہ}
   a thought in four lines = {رباعی}
   a poem on one subject = {نظم}
@@ -295,7 +295,7 @@ match: Match the word and its pattern.
   {خدا} = ⏑ –
   {دنیا} = – –
   {زندگی} = – ⏑ –
-  {محبت} = ⏑ – –
+  {حقیقت} = ⏑ – –
 ? How do you scan {نظر}, na-zar? | ⏑ – | – ⏑ | – – | ⏑ ⏑ | na is short, zar is long.
 ? {یار} at the end of a foot can be – ⏑. Why? | After ā the r is left over and counts as a short | It has two vowels | It is a sad word | It is always short | Overlong syllables spill a short.
 gap: Choose the word that fits.
@@ -319,7 +319,7 @@ voc: The feet
   مستفعلن | mus-taf-i-lun | the foot – – ⏑ –
   فعلن | fa-lun | the foot – –
 match: Match a word to the foot with its shape.
-  {محبت} = {فعولن}
+  {حقیقت} = {فعولن}
   {زندگی} = {فاعلن}
   {دنیا} = {فعلن}
   {ہزاروں غم} = {مفاعیلن}
@@ -400,14 +400,14 @@ read: Four lines, four beats
   ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے | hazāroñ ḵhvāhisheñ aisī ke har ḵhvāhish pe dam nikle | Thousands of desires, each such that one would die for it (Ghalib)
   کوئی امید بر نہیں آتی | koī ummīd bar nahīñ ātī | No hope is fulfilled (Ghalib)
   وہ نبیوں میں رحمت لقب پانے والا | voh nabiyoñ meñ rahmat laqab pāne vālā | He who among the prophets received the title Mercy (Hali)
-  ابتدائے عشق ہے روتا ہے کیا | ibtidā-e ishq hai rotā hai kyā | It is love’s beginning, why do you weep? (Mir)
+  رہیے اب ایسی جگہ چل کر جہاں کوئی نہ ہو | rahiye ab aisī jagah chal kar jahāñ koī na ho | Let us now go and live in a place where there is no one (Ghalib)
 match: Match the opening and its foot.
   ha-zā-roñ-ḵhā, {ہزاروں خوا} = {مفاعیلن}
   vo-nab-yoñ, {وہ نبیوں} = {فعولن}
-  ib-ti-dā-e, {ابتدائے} = {فاعلاتن}
+  rah-ye-ab-ai, {رہیے اب ایسی} = {فاعلاتن}
   bar-na-hīñ within {بر نہیں} = {فاعلن}
 ? Hali’s line is {فعولن} four times. How does it feel? | Even and marching | Broken | Very slow | Without any beat | The same foot returns unchanged.
-? Which line begins with a long syllable? | {ابتدائے عشق} | {ہزاروں خواہشیں} | {وہ نبیوں میں} | None of them | ib is long, ha and vo are short.
+? Which line begins with a long syllable? | {رہیے اب ایسی جگہ} | {ہزاروں خواہشیں} | {وہ نبیوں میں} | None of them | rah is long, ha and vo are short.
 voc: From the lines
   دم نکلنا | dam nikalnā | to breathe one’s last
   رحمت | rahmat | mercy
@@ -418,7 +418,7 @@ gap: Choose the foot.
   {وہ نبیوں} [فعولن] | فاعلاتن | مستفعلن = ⏑ – –
 sort: One foot repeated, or mixed feet?
   Repeated: Ghalib’s {ہزاروں خواہشیں} ; Hali’s {وہ نبیوں میں}
-  Mixed or cut: Ghalib’s {کوئی امید} ; Mir’s {ابتدائے عشق}
+  Mixed or cut: Ghalib’s {کوئی امید} ; Ghalib’s {رہیے اب ایسی جگہ}
 
 = Hazaj: the singing meter | Learn مفاعیلن four times.
 {ہزج مثمن سالم} is {مفاعیلن} ×4: ⏑ – – – | said aloud, ma-fā-ī-lun. It is broad and singable.
@@ -435,20 +435,20 @@ order: Put the feet of the first line in order.
   pe-dam-nik-le
 read: Two more in the same meter
   ہزاروں سال نرگس اپنی بے نوری پہ روتی ہے / بڑی مشکل سے ہوتا ہے چمن میں دیدہ ور پیدا | hazāroñ sāl nargis apnī be nūrī pe rotī hai / baṛī mushkil se hotā hai chaman meñ dīdavar paidā | For thousands of years the narcissus weeps over its blindness. With great difficulty is one with sight born in the garden. (Iqbal, 1923)
-  یقیں محکم عمل پیہم محبت فاتح عالم / جہاد زندگانی میں ہیں یہ مردوں کی شمشیریں | yaqīñ mohkam amal paiham muhabbat fātih-e ālam / jihād-e zindagānī meñ haiñ ye mardoñ kī shamshīreñ | Firm faith, constant action, love that conquers the world: in the struggle of life these are the swords of the brave. (Iqbal, 1923)
+  سبق پھر پڑھ صداقت کا عدالت کا شجاعت کا / لیا جائے گا تجھ سے کام دنیا کی امامت کا | sabaq phir paṛh sadāqat kā adālat kā shujāat kā / liyā jāegā tujh se kām dunyā kī imāmat kā | Learn again the lesson of truth, of justice, of courage. You will be given the task of leading the world. (Iqbal, 1923)
 voc: From the lines
   نرگس | nargis | narcissus, the eye-like flower
   دیدہ ور | dīdavar | one with insight
-  محکم | mohkam | firm
-  پیہم | paiham | unceasing
-  شمشیر | shamshīr | sword
+  صداقت | sadāqat | truthfulness
+  شجاعت | shujāat | courage
+  امامت | imāmat | leadership
 ? The narcissus looks like an eye but cannot see. Whom does the garden wait for? | A person of true vision | A gardener with tools | A rainy season | A blind singer | {دیدہ ور}, one who sees.
 gap: Complete the line.
   بہت نکلے مرے ارمان لیکن پھر بھی [کم] نکلے | دم | ہم = Many of my longings came true, yet still too few.
-  یقیں محکم عمل [پیہم] | نرگس | عالم = Firm faith, constant action
+  سبق پھر پڑھ [صداقت] کا | نرگس | مشکل = Learn again the lesson of truth
 match: Match the word and its weight.
   {ہزاروں} = ⏑ – –
-  {محبت} = ⏑ – –, with a doubled b
+  {حقیقت} = ⏑ – –, like {فعولن}
   {نکلے} = – –
   {عمل} = ⏑ –
 ? {مفاعیلن} begins with one short. What does the voice do? | It lifts, then rests on three longs | It falls at once | It stops after each word | It speeds up | ma-fāīlun.
@@ -461,14 +461,14 @@ match: Match the word and its weight.
 |2|dī-hai-kis-kī
 |3|sho-ḵhi-e-tah
 |4|rī-r-kā
-order: Scan {ابتدائے عشق ہے روتا ہے کیا}.
-  ib-ti
-  dā-e
-  ish-q-hai-ro
-  tā-hai-kyā
+order: Scan {رہیے اب ایسی جگہ چل کر جہاں کوئی نہ ہو}.
+  rah-ye-ab-ai
+  sī-ja-gah-chal
+  kar-ja-hāñ-ko
+  ī-na-ho
 read: More ramal
   لب پہ آتی ہے دعا بن کے تمنا میری / زندگی شمع کی صورت ہو خدایا میری | lab pe ātī hai duā ban ke tamannā merī / zindagī shamā kī sūrat ho ḵhudāyā merī | My longing comes to my lips as a prayer. May my life, O God, be like a candle. (Iqbal, a kindred form of ramal)
-  آگے آگے دیکھیے ہوتا ہے کیا | āge āge dekhiye hotā hai kyā | Just see what happens next. (Mir)
+  پڑیے گر بیمار تو کوئی نہ ہو تیماردار | paṛiye gar bīmār to koī na ho tīmārdār | If one falls ill, let there be no one to nurse one. (Ghalib)
 voc: From the lines
   نقش | naqsh | picture, print, mark
   فریادی | faryādī | one who pleads, complainant
@@ -482,29 +482,29 @@ gap: Complete the line.
   کاغذی ہے [پیرہن] ہر پیکر تصویر کا | نرگس | شوخی = Of paper is the garment of every pictured form.
 match: Match the word and its weight.
   {زندگی} = – ⏑ –
-  {آگے آگے} = – ⏑ – –, with one end shortened
+  {بیمار} = – – ⏑
   {فریادی} = – – –
   {پیکر} = – –
 ? How do {رمل} and {ہزج} differ at the start? | Ramal begins long, hazaj short | Ramal has no rhyme | Hazaj is only for prose | They do not differ | fā-i-lā-tun and ma-fā-ī-lun.
 
 = Khafif: the talking meter | Learn فاعلاتن مفاعلن فعلن.
 {خفیف مسدس} is short and sounds like speech: {فاعلاتن مفاعلن فعلن}, – ⏑ – – / ⏑ – ⏑ – / – –. The first foot may open short, and the last may be ⏑ ⏑ –.
-> {دل ناداں تجھے ہوا کیا ہے}
+> {نہ سنو گر برا کہے کوئی}
 |Foot|Syllables|Pattern
-|{فاعلاتن}|di-le-nā-dāñ|⏑ ⏑ – –
-|{مفاعلن}|tu-jhe-hu-ā|⏑ – ⏑ –
-|{فعلن}|kyā-hai|– –
+|{فاعلاتن}|na-su-no-gar|⏑ ⏑ – –
+|{مفاعلن}|bu-rā-ka-he|⏑ – ⏑ –
+|{فعلن}|ko-ī|– –
 order: Scan {کوئی امید بر نہیں آتی}.
   ko-i-um-mī
   da-bar
   na-hīñ
   ā-tī
-read: The same beat in Mir
-  نازکی اس کے لب کی کیا کہیے / پنکھڑی اک گلاب کی سی ہے | nāzukī us ke lab kī kyā kahiye / pañkhaṛī ik gulāb kī sī hai | What can one say of the delicacy of her lips? They are like the petal of a rose.
+read: The same beat in Dard and Mir
+  جگ میں آ کر ادھر ادھر دیکھا / تو ہی آیا نظر جدھر دیکھا | jag meñ ā kar idhar udhar dekhā / tū hī āyā nazar jidhar dekhā | Coming into the world I looked this way and that. You alone, O God, were to be seen wherever I looked. (Dard)
   ہستی اپنی حباب کی سی ہے / یہ نمائش سراب کی سی ہے | hastī apnī habāb kī sī hai / ye numāish sarāb kī sī hai | Our being is like a bubble. This show is like a mirage.
-voc: From Mir
-  نازکی | nāzukī | delicacy
-  پنکھڑی | pañkhaṛī | petal
+voc: From the couplets
+  جگ | jag | world, in verse and song
+  جدھر | jidhar | wherever, in which direction
   ہستی | hastī | being, existence
   حباب | habāb | bubble
   سراب | sarāb | mirage
@@ -519,7 +519,7 @@ match: Match the image and what it says of life.
   {شمع} = it gives light by burning
   {نقش} = it was drawn by another hand
 gap: Complete the line.
-  پنکھڑی اک [گلاب] کی سی ہے | حباب | سراب = Like the petal of a rose
+  تو ہی آیا نظر [جدھر] دیکھا | حباب | ادھر = You alone were to be seen wherever I looked.
   یہ نمائش [سراب] کی سی ہے | گلاب | لب = This show is like a mirage.
 ? Why do so many of the simplest great couplets use {خفیف}? | Its beat is close to talk | It has the most feet | It avoids rhyme | It was a royal order | Plain words fit it without force.
 
@@ -529,33 +529,34 @@ gap: Complete the line.
 |{ہزج مثمن اخرب}|{مفعول مفاعیل مفاعیل فعولن}|many ghazals
 |{مضارع}|{مفعول فاعلات مفاعیل فاعلن}|Zauq, Zafar
 |{رمل مخبون}|{فاعلاتن فعلاتن فعلاتن فعلن}|{لب پہ آتی ہے دعا}
-> Mir also loved a long “Hindi” meter of rolling beats: {پتا پتا بوٹا بوٹا حال ہمارا جانے ہے}.
+> Mir also used a long “Hindi” meter of rolling beats: {ناحق ہم مجبوروں پر یہ تہمت ہے مختاری کی}.
 read: Listen to the beat
-  پتا پتا بوٹا بوٹا حال ہمارا جانے ہے / جانے نہ جانے گل ہی نہ جانے باغ تو سارا جانے ہے | pattā pattā būṭā būṭā hāl hamārā jāne hai / jāne na jāne gul hī na jāne bāġ to sārā jāne hai | Every leaf, every plant knows my state. If anyone does not know, it is the rose alone. The whole garden knows. (Mir)
+  زمین چمن گل کھلاتی ہے کیا کیا / بدلتا ہے رنگ آسماں کیسے کیسے | zamīn-e chaman gul khilātī hai kyā kyā / badaltā hai rang āsmāñ kaise kaise | What flowers the garden’s earth brings forth! How the sky changes its colors! (Atish)
+  نہ گور سکندر نہ ہے قبر دارا / مٹے نامیوں کے نشاں کیسے کیسے | na gor-e sikandar na hai qabr-e dārā / miṭe nāmiyoñ ke nishāñ kaise kaise | Neither Alexander’s tomb is left nor the grave of Darius. How the traces of the famous were wiped out! (Atish)
   لگتا نہیں ہے دل مرا اجڑے دیار میں / کس کی بنی ہے عالم ناپائیدار میں | lagtā nahīñ hai dil mirā ujṛe dayār meñ / kis kī banī hai ālam-e nāpāedār meñ | My heart finds no home in this ruined land. Who has ever prospered in this passing world? (attributed to Zafar)
 voc: From the couplets
-  بوٹا | būṭā | small plant
+  گور | gor | grave, tomb
+  نامی | nāmī | famous
   اجڑا | ujṛā | ruined, laid waste
   دیار | dayār | land, region
   ناپائیدار | nāpāedār | not lasting
-  جانے ہے | jāne hai | knows, old form of {جانتا ہے}
-? Who is the {گل} that does not know? | The beloved | A gardener | The poet’s friend | The king | Everyone sees his state except the one who caused it.
-match: Match the couplet and its place in history or theme.
+? Atish’s refrain {کیسے کیسے} is first wonder. What is it in the second couplet? | A sigh over fame that has vanished | A question about the way to the tomb | Praise for the builders of the graves | A joke about the names of two kings | The same words, a new weight.
+match: Match the line and its meter or theme.
   {اجڑے دیار میں} = the last Mughal emperor in exile
-  {پتا پتا بوٹا بوٹا} = open secret of love
-  {فعولن} ×4 = the march of the Musaddas
+  {نہ گور سکندر} = {فعولن} ×4, on lost fame
+  {وہ نبیوں میں رحمت} = the march of the Musaddas
   {لب پہ آتی ہے دعا} = a child’s morning prayer
 gap: Complete the line.
-  باغ تو [سارا] جانے ہے | گل | بوٹا = The whole garden knows.
-  لگتا نہیں ہے [دل] مرا | حال | گل = My heart finds no home.
+  مٹے [نامیوں] کے نشاں کیسے کیسے | رنگ | دیار = How the traces of the famous were wiped out!
+  لگتا نہیں ہے [دل] مرا | گور | گل = My heart finds no home.
 sort: Old form or today’s form?
-  Old: {جانے ہے} ; {مرا} ; {پہ}
-  Today: {جانتا ہے} ; {میرا} ; {پر}
+  Old: {گور} ; {مرا} ; {پہ}
+  Today: {قبر} ; {میرا} ; {پر}
 ? Zafar died in Rangoon in 1862. How does that color {اجڑے دیار}? | It becomes the voice of an exile | It becomes a joke | It names a garden | It praises Rangoon | Even if the authorship is debated, readers hear him in it.
 
 = Write a couplet | Make your own line, step by step. | read
 Start small: one meter, {فعولن فعولن فعولن فعولن}, ⏑ – – four times. Fill it with plain words.
-> {محبت کرو تم محبت کریں ہم} : mu-hab-bat / ka-ro-tum / mu-hab-bat / ka-reñ-ham
+> {شکایت نہ کرنا عنایت ہے سب کچھ} : shi-kā-yat / na-kar-nā / i-nā-yat / hai-sab-kuchh, with {ہے} shortened: “Do not complain, all is a kindness.”
 order: Make a line in {فعولن}.
   Tap ⏑ – – four times
   Collect words of that shape
@@ -563,12 +564,12 @@ order: Make a line in {فعولن}.
   Fix the word that stumbles
   Look for a second line that lands
 match: Which words fit ⏑ – –?
-  {محبت} = mu-hab-bat, it fits
+  {حقیقت} = ha-qī-qat, it fits
   {ستارے} = si-tā-re, it fits
   {کتاب} = ki-tā-b, too short at the end
   {دنیا} = dun-yā, it begins long
 sort: Does it fit {فعولن}?
-  Fits: {محبت} ; {ستارے} ; {ہمیشہ}
+  Fits: {حقیقت} ; {ستارے} ; {ہمیشہ}
   Does not: {دنیا} ; {دل} ; {زندگی}
 voc: Useful bricks
   ستارے | sitāre | stars
@@ -577,7 +578,7 @@ voc: Useful bricks
   فسانہ | fasāna | tale
   زمانہ | zamāna | age, the times
 build: Lines written for practice. Put the words in order.
-  ہمیشہ محبت ہمیشہ محبت | hamesha muhabbat hamesha muhabbat | Always love, always love
+  ہمیشہ مسافر ہمیشہ مسافر | hamesha musāfir hamesha musāfir | Always a traveler, always a traveler
   زمانہ کہے گا ہمارا فسانہ | zamāna kahegā hamārā fasāna | The world will tell our tale
 ? {زمانہ کہے گا ہمارا فسانہ}: za-mā-na / ka-he-gā / ha-mā-rā / fa-sā-na. Is it in meter? | Yes, {فعولن} four times | No, the third foot fails | No, it is one foot short | Only if sung | Every foot is ⏑ – –, with the final {ہ} counted long.
 ? What separates verse from a mere metrical line? | A thought that surprises in the second line | More Persian words | A longer line | A sad subject | Meter carries, it does not create.

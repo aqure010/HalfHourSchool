@@ -458,7 +458,7 @@ build: Put the words in order.
   Prometo no alargarme. | I promise not to go on too long.
 sort: Fits the speech?
   Fits: un recuerdo pequeño ; un buen deseo
-  Does not fit: antiguos novios ; deudas, debts
+  Does not fit: viejas peleas, old quarrels ; deudas, debts
 ? “Haré una de las dos cosas.” What does he admit? | he will speak, but not briefly | he will not speak | he is brief | he will sing | A good first laugh.
 
 = Four ways to say no | Move between registers. | talk
@@ -501,43 +501,43 @@ build: Put the words in order.
 
 = The two letters | Compare high and low style. | read
 voc: Style
-  carta de amor | love letter
   escribano | scribe, clerk
   alma | soul
-  suspirar | to sigh
   dictar | to dictate
   firmar | to sign
   adorno | ornament
   entender | to understand
   cura | priest; cure, as la cura
   ausencia | absence
+  orilla | shore
+  cosecha | harvest
 read: Written by the clerk
-  Benito no sabía escribir. Fue al escribano de la plaza y le dijo: “Ponga que la quiero y que venga el domingo”. | Benito could not write. He went to the clerk in the square and said: “Put that I love her and that she come on Sunday.”
-  El escribano puso: “Dueña de mi alma, cuya ausencia es noche sin orilla ...” Cuatro páginas. | The clerk wrote: “Mistress of my soul, whose absence is night without shore ...” Four pages.
-  Rosa tampoco sabía leer. Se la leyó el cura, que tosía en las partes buenas. | Rosa could not read either. The priest read it to her, coughing at the good parts.
+  Benito no sabía escribir. Fue al escribano de la plaza y le dijo: “Ponga a mi hermana que venga el domingo, que hay cosecha”. | Benito could not write. He went to the clerk in the square and said: “Tell my sister to come on Sunday, for there is a harvest.”
+  El escribano puso: “Hermana de mi alma, cuya ausencia es noche sin orilla ...” Cuatro páginas. | The clerk wrote: “Sister of my soul, whose absence is night without shore ...” Four pages.
+  Rosa tampoco sabía leer. Se la leyó el cura, que tosía en las partes largas. | Rosa could not read either. The priest read it to her, coughing at the long parts.
   “¿Y qué quiere?”, preguntó ella. | “And what does he want?” she asked.
   “Que vayas el domingo.” | “That you come on Sunday.”
   “Pues que lo diga.” Y fue el sábado. | “Then let him say so.” And she went on Saturday.
 order: Put the way of the message in order.
-  Benito lo dice en seis palabras.
+  Benito lo dice en pocas palabras.
   El escribano lo escribe en cuatro páginas.
   El cura lo lee y tose.
   Rosa pregunta qué quiere.
   Rosa va el sábado.
 sort: Plain or ornate?
   Plain: que venga el domingo ; que lo diga
-  Ornate: dueña de mi alma ; noche sin orilla
+  Ornate: hermana de mi alma ; noche sin orilla
 gap: Choose the form.
   Dígale que [venga] el domingo. | viene | venir = Tell her to come on Sunday.
   Pues que lo [diga]. | dice | decir = Then let him say so.
 build: Put the words in order.
   Rosa tampoco sabía leer. | Rosa could not read either.
-  El cura tosía en las partes buenas. | The priest coughed at the good parts.
+  El cura tosía en las partes largas. | The priest coughed at the long parts.
 ? Why does she go on Saturday? | one plain sentence was worth more than four pages | she mistook the day | the priest told her | Benito was ill | She does not wait for Sunday.
 match: Match the person and the style.
   Benito = direct
   el escribano = ornate
-  el cura = embarrassed
+  el cura = tired
   Rosa = practical
 
 = Heads, hands, feet | Learn idioms of the body. | words

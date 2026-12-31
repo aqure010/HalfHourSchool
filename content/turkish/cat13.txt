@@ -172,7 +172,7 @@ sort: Older or newer?
 build: Put the words in order.
   Bir sayfa onun, bir sayfa benim. | One page is hers, one page mine.
   Biz ona başka bir şey derdik. | We used to call it something else.
-? What will the notebook hold? | Words of two ages side by side | Recipes | Debts | Songs only | A small dictionary of love.
+? What will the notebook hold? | Words of two ages side by side | Recipes | Debts | Songs only | A small family dictionary.
 
 = Endings that make nouns | Build families of words. | words
 |Ending|Makes|Example
@@ -504,7 +504,7 @@ build: Put the words in order.
 ? What is the best length for this speech? | shorter than the soup stays hot | one hour | three pages | until the music stops | sözü uzatmayayım is a promise to keep.
 sort: Fits the speech?
   Fits: küçük bir anı ; güzel bir dilek
-  Does not fit: eski sevgililer ; borçlar, debts
+  Does not fit: eski kavgalar, old quarrels ; borçlar, debts
 
 = Four ways to say no | Move between registers. | talk
 |Register|“I cannot come”
@@ -623,7 +623,7 @@ voc: From the proverbs
   yılan | snake
 match: Match the proverb and the sense.
   Damlaya damlaya göl olur. = small things add up
-  Gülü seven dikenine katlanır. = love bears the thorns
+  Gülü seven dikenine katlanır. = who wants the good bears the hard
   Bir elin nesi var, iki elin sesi var. = help makes the work
   Ayağını yorganına göre uzat. = live within your means
   Dost kara günde belli olur. = trouble shows the friend

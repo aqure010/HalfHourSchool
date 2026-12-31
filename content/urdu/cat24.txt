@@ -36,9 +36,9 @@ gap: Choose the word that fits.
 = The old rhetoric | Use بیان and بدیع to name figures. | texts
 Classical scholars divided eloquence into {علمِ بیان}, figures of meaning, and {علمِ بدیع}, ornaments.
 |Figure|What it does|Example
-|{تشبیہ}|compares with “like”|{پنکھڑی اک گلاب کی سی}
+|{تشبیہ}|compares with “like”|{ہستی اپنی حباب کی سی}
 |{استعارہ}|puts one thing for another|{یہ نگر سو مرتبہ لوٹا گیا}, for the heart
-|{کنایہ}|hints by a sign|{تر دامنی}, for sin
+|{کنایہ}|hints by a sign|{لاد چلنا}, for dying
 |{تضاد}|sets opposites side by side|{جنت بھی جہنم بھی}
 |{تلمیح}|alludes to a known story|{آتش نمرود}, Abraham’s fire
 |{حسنِ تعلیل}|invents a lovely cause|the narcissus weeps, hence the dew
@@ -53,7 +53,7 @@ match: Match the words and the figure.
   {زندگی شمع کی صورت ہو} = {تشبیہ}
   {نہ نوری ہے نہ ناری} = {تضاد}
   {گل، بلبل، چمن، صیاد} = {مراعات النظیر}
-  {کوہ کن}, for Farhad = {تلمیح}
+  {خضر}, the guide = {تلمیح}
 sort: Meaning or ornament?
   {بیان}: {تشبیہ} ; {استعارہ} ; {کنایہ}
   {بدیع}: {تضاد} ; {تلمیح} ; {حسنِ تعلیل}
@@ -100,12 +100,12 @@ gap: Choose the word that fits.
 
 = Movements of the twentieth century | Place writers in their time. | texts
 |Movement|Began|Idea
-|{رومانویت}|about 1900|beauty and feeling
+|{رومانویت}|about 1900|imagination and feeling
 |{ترقی پسند تحریک}|1936|literature for social change
 |{حلقۂ اربابِ ذوق}|1939, Lahore|art, the inner life, form
 |{جدیدیت}|1960s|the lonely modern self
 |{مابعد جدیدیت}|1980s|many truths, stories retold
-Faiz Ahmad Faiz joined the language of the ghazal to politics. N. M. Rashid and Meeraji made free verse at home. Parveen Shakir and Kishwar Naheed gave women’s voices new openness. Their work is under copyright, so look for it in books and recordings.
+Faiz Ahmad Faiz joined the language of the ghazal to politics. N. M. Rashid and Meeraji made free verse at home. Kishwar Naheed gave women’s voices new openness. Their work is under copyright, so look for it in books and recordings.
 voc: Movements
   ترقی پسند | taraqqī pasand | progressive
   حلقہ | halqa | circle
@@ -122,9 +122,9 @@ order: Put the movements in order.
   {جدیدیت}
   {مابعد جدیدیت}
 match: Match the poet and the note.
-  Faiz = the beloved and the revolution in one image
+  Faiz = old images made to speak of prison and hope
   N. M. Rashid = free verse and the East’s unrest
-  Parveen Shakir = a young woman’s candid voice
+  Kishwar Naheed = a woman’s voice against injustice
   Nasir Kazmi = quiet grief after Partition
 sort: Art for change, or art for art?
   Change: {ترقی پسند} ; {منشور}
@@ -135,7 +135,7 @@ build: Put the words in order.
 gap: Choose the word that fits.
   لاہور میں ادیبوں کا ایک [حلقہ] تھا۔ | بغاوت | جدیدیت = There was a circle of writers in Lahore.
   اس کی شاعری میں [بغاوت] ہے۔ | منشوری | حلقے = There is rebellion in her poetry.
-? A poet speaks to “the beloved” in a time of prisons. What may the reader hear? | Freedom, under the beloved’s name | Only a woman | A garden | A weather report | The old code served new needs.
+? A poet speaks of “the bird in the cage” in a time of prisons. What may the reader hear? | A people that wants to be free | A lesson on keeping birds | A garden | A weather report | The old code served new needs.
 
 = One poem, three critics | Watch methods at work. | read
 We take Ghalib’s couplet again: {سب کہاں کچھ لالہ و گل میں نمایاں ہو گئیں / خاک میں کیا صورتیں ہوں گی کہ پنہاں ہو گئیں}
@@ -352,7 +352,7 @@ order: Plan ten days.
   Read it aloud
 sort: Is the topic the right size?
   Right: {میری نانی کا بسکٹ کا ڈبہ} ; {میر کے ہاں ”آہستہ“ کا لفظ}
-  Too big: {اردو ادب} ; {محبت}
+  Too big: {اردو ادب} ; {زندگی}
 build: Put the words in order.
   میں اپنی نانی پر خاکہ لکھوں گی۔ | maiñ apnī nānī par ḵhāka likhūñgī. | I will write a sketch of my grandmother. (a woman)
   میرا جی لکھنے کو چاہتا ہے۔ | merā jī likhne ko chāhtā hai. | I feel like writing.
@@ -554,7 +554,7 @@ voc: Reality
   پس نوشت | pas navisht | afterword
 match: Match the remark and what to do with it.
   “I got lost in the second part” = believe it, and find where
-  “add a love story” = ask what was missing for him
+  “add a car chase” = ask what was missing for him
   “I would cut the last line” = try it for a day
   “your spelling of {ذرا}” = correct it at once
 talk: A hard question

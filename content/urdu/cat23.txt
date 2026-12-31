@@ -16,7 +16,7 @@ match: Match the text and what must arrive first.
   a lullaby = the sound and calm
   a joke = the laugh
   a contract = each condition
-  a love letter = the voice
+  a letter to a mother = the voice
 sort: Literal or idiomatic?
   {لفظی}: “It is raining cats and dogs” → {بلیاں اور کتے برس رہے ہیں}
   {بامحاورہ}: “It is raining cats and dogs” → {موسلا دھار بارش ہو رہی ہے}
@@ -473,7 +473,7 @@ voc: Verse across
   قربانی | qurbānī | sacrifice
   باز تخلیق | bāz taḵhlīq | re-creation
 read: Mir, and three versions
-  نازکی اس کے لب کی کیا کہیے / پنکھڑی اک گلاب کی سی ہے | nāzukī us ke lab kī kyā kahiye / pañkhaṛī ik gulāb kī sī hai | (1) What shall one say of the delicacy of her lip? It is like one petal of a rose. (2) Her lips, how soft? What can one say? A single petal, rose-like. (3) Speak of her lips? A petal, almost, of a rose.
+  ہستی اپنی حباب کی سی ہے / یہ نمائش سراب کی سی ہے | hastī apnī habāb kī sī hai / ye numāish sarāb kī sī hai | (1) Our existence is like that of a bubble. This display is like that of a mirage. (2) This life of ours? It’s like a bubble. And all this show? A mirage, like. (3) We are a bubble, almost. The show, almost a mirage.
 match: Match the version and what it saves.
   the first = every word
   the second = the breath of speech
@@ -497,8 +497,8 @@ order: Before translating a couplet.
   Decide what must survive
   Draft five versions
 
-= The ghazal in English | Try form, freedom and the refrain. | texts
-Poets have written ghazals in English with rhyme and refrain. For a translation, copying the form often bends the sense, so many keep the couplet and let the rhyme go.
+= The couplet in English | Try form, freedom and the refrain. | texts
+Poets have written English verse with the rhyme and refrain of the ghazal. For a translation, copying the form often bends the sense, so many keep the couplet and let the rhyme go.
 voc: Form across
   ہیئت | haiat | form
   پابند | pāband | bound, in strict form
@@ -511,24 +511,24 @@ voc: Among themselves
   سخت | saḵht | hard, strict
   جگہ | jagah | place
 read: Ghalib with the refrain kept
-  دل ناداں تجھے ہوا کیا ہے / آخر اس درد کی دوا کیا ہے | dil-e nādāñ tujhe huā kyā hai / āḵhir is dard kī davā kyā hai | Foolish heart, what has come to you, what is it? This pain, in the end, its cure too, what is it?
-  ہم کو ان سے وفا کی ہے امید / جو نہیں جانتے وفا کیا ہے | ham ko un se vafā kī hai ummīd / jo nahīñ jānte vafā kyā hai | We look for faith from one, oh fools that we are, who does not know of being true, what is it.
-? What did keeping “what is it” cost in the second couplet? | “Oh fools that we are” had to be added | Nothing | The word faith | The meter of the original | Form was saved, bareness lost.
+  نہ سنو گر برا کہے کوئی / نہ کہو گر برا کرے کوئی | na suno gar burā kahe koī / na kaho gar burā kare koī | Do not hear it when ill is said by someone. Do not tell it when ill is done by someone.
+  روک لو گر غلط چلے کوئی / بخش دو گر خطا کرے کوئی | rok lo gar ġalat chale koī / baḵhsh do gar ḵhatā kare koī | Hold him back when a wrong road is walked by someone. And forgive, oh forgive, a fault made by someone.
+? What did keeping “by someone” cost in the last line? | “And”, “oh” and a second “forgive” had to be added | Nothing | The word fault | The meter of the original | Form was saved, bareness lost.
 match: Match the solution and its price.
   rhyme and refrain kept = words are added
   free couplets = the echo is gone
   prose with notes = the poem is explained, not heard
   Urdu beside English = the reader has to work
-sort: Which would you keep first in this ghazal?
-  First: the question at the end of each couplet
+sort: Which would you keep first in these couplets?
+  First: the short commands ; the balance of the two halves
   Later: the exact rhyme ; the line length
 gap: Choose the word that fits.
-  غزل کی [ہیئت] سخت ہے۔ | لچک | بے ربط = The form of the ghazal is strict.
+  شعر کی [ہیئت] سخت ہے۔ | لچک | بے ربط = The form of the couplet is strict.
   شعر آپس میں [بے ربط] لگتے ہیں۔ | پابند نے | وحدت = The couplets seem disconnected.
 build: Put the words in order.
   ردیف کو بچانا مشکل ہے۔ | radīf ko bachānā mushkil hai. | It is difficult to save the refrain.
   ہر شعر اپنی جگہ مکمل ہے۔ | har sher apnī jagah mukammal hai. | Each couplet is complete in itself.
-? An English reader asks why the couplets do not “tell a story”. What can the translator do? | Say in a short preface how a ghazal works | Write a story around them | Change their order | Choose only one | A little frame opens the door.
+? An English reader asks why the couplets do not “tell a story”. What can the translator do? | Say in a short preface how the form works | Write a story around them | Change their order | Choose only one | A little frame opens the door.
 
 = Iqbal’s call, Mir’s whisper | Match an English voice to each poet. | texts
 voc: Voices
@@ -548,7 +548,7 @@ match: Match the poet and the English that suits.
   Akbar = quick light rhyme
 sort: Loud or soft?
   Loud: {یقیں محکم عمل پیہم}
-  Soft: {سرہانے میر کے آہستہ بولو} ; {پنکھڑی اک گلاب کی}
+  Soft: {سرہانے میر کے آہستہ بولو} ; {ہستی اپنی حباب کی سی ہے}
 ? In the Mir version, “cried and cried” renders which form? | {روتے روتے} | {سو گیا} | {ٹک} | {سرہانے} | The doubled {تے} form.
 gap: Choose the word that fits.
   اس کی آواز [دھیمی] ہے۔ | گرج | خطابیہ نہ = Her voice is low.

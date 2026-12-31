@@ -55,7 +55,7 @@ gap: Choose the word that fits.
 Add {م} in front and ū before the last root letter: {ظلم} gives {مظلوم}, one who suffers wrong. The model word is {مفعول}.
 voc: Things done
   مشہور | mashhūr | famous, made known
-  محبوب | mahbūb | beloved
+  محبوب | mahbūb | dear, well-loved
   مقتول | maqtūl | the murdered person
   محکوم | mahkūm | ruled, subject
   مخلوق | maḵhlūq | creature, creation
@@ -565,7 +565,7 @@ voc: New lives
   تکرار | takrār | quarrel; repetition
   خفا | ḵhafā | annoyed; hidden, in Arabic
   مشکور | mashkūr | grateful, in common Urdu
-  رقیب | raqīb | rival in love; watcher, in Arabic
+  رقیب | raqīb | rival; watcher, in Arabic
   تماشا | tamāshā | show, spectacle; walking, in Arabic
   غریب | ġarīb | poor; strange, in Arabic
 voc: The safe word

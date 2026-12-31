@@ -29,41 +29,46 @@ gap: Choose the word that fits.
   اس شعر میں [ایہام] ہے۔ | نگر | روانی سے = There is a double sense in this couplet.
   شہر کی [ویرانی] دیکھی نہیں جاتی۔ | کیفیت | مذکور = One cannot bear to see the city’s desolation.
 
-= The world of love | Follow the stages of the lover.
-voc: The road of love
-  دیدار | dīdār | sight of the beloved
-  انتظار | intizār | waiting
-  رسوائی | rusvāī | disgrace, public shame
-  جنون | junūn | madness, passion
-  صحرا | sahrā | desert
-  فراق | firāq | separation
-  گریباں | garebāñ | collar, which the mad lover tears
-voc: From Mir
-  تدبیر | tadbīr | plan, remedy
-  الٹی | ulṭī | upside down, reversed, feminine
-  کام تمام کرنا | kām tamām karnā | to finish off, to kill
-order: Follow the lover’s road.
-  {دیدار}
-  {عشق}
-  {انتظار}
-  {جنون}
-  {صحرا}
-match: Match the sign and its meaning.
-  a torn collar = {جنون}
-  a sleepless night = {انتظار}
-  whispers in the street = {رسوائی}
-  footprints in sand = {صحرا}
-read: Mir at the doctor
-  الٹی ہو گئیں سب تدبیریں کچھ نہ دوا نے کام کیا / دیکھا اس بیماری دل نے آخر کام تمام کیا | ulṭī ho gaīñ sab tadbīreñ kuchh na davā ne kām kiyā / dekhā is bīmārī-e dil ne āḵhir kām tamām kiyā | All plans turned upside down, no medicine worked. You see, this illness of the heart has finished me at last.
-? {کام کیا} and {کام تمام کیا}: what is the play? | The medicine did no work, the illness finished the work | He worked and was paid | The doctor is lazy | The heart is healthy | {کام تمام کرنا} is to kill.
-gap: Choose the word that fits.
-  مجنوں [صحرا] میں پھرتا رہا۔ | گریباں | دیدار = Majnun wandered in the desert.
-  عاشق کو [رسوائی] کا ڈر نہیں۔ | صحرا | انتظار = The lover does not fear disgrace.
+= The road and the drum | Read a poem that Mir’s age knew by heart. | texts
+Before Mir and Ghalib, hear their neighbor on the street: **Nazir Akbarabadi** (about 1735–1830) of Agra. In his {بنجارا نامہ}, the “Book of the Trader”, life is a caravan that is loaded at last.
+voc: The road
+  حرص | hirs | greed
+  ہوا | havā | here: vain desire; else air, wind
+  قزاق | qazzāq | robber
+  اجل | ajal | the hour of death
+  نقارا | naqqārā | kettledrum
+  ٹھاٹھ | ṭhāṭh | pomp, splendor
+  بنجارا | banjārā | traveling trader
+voc: Old forms
+  میاں | miyāñ | good sir, friend
+  لاد چلنا | lād chalnā | to load up and leave
+  بدیس | bides | foreign land
+read: The opening and the refrain
+  ٹک حرص و ہوا کو چھوڑ میاں مت دیس بدیس پھرے مارا | ṭuk hirs-o havā ko chhoṛ miyāñ mat des bides phire mārā | Leave greed and desire for a while, friend, do not wander from land to land.
+  قزاق اجل کا لوٹے ہے دن رات بجا کر نقارا | qazzāq ajal kā lūṭe hai din rāt bajā kar naqqārā | The robber Death plunders day and night, beating his drum.
+  سب ٹھاٹھ پڑا رہ جاوے گا جب لاد چلے گا بنجارا | sab ṭhāṭh paṛā rah jāvegā jab lād chalegā banjārā | All the splendor will be left lying when the trader loads up and goes.
+match: Match the image and its meaning.
+  {بنجارا} = the soul that must leave
+  {قزاق} = death, which takes from everyone
+  {نقارا} = the days, that warn us aloud
+  {ٹھاٹھ} = all we have piled up
+order: Follow the thought.
+  You travel for gain
+  The robber is already at work
+  The caravan is loaded
+  The splendor stays behind
+gap: Complete the line.
+  سب [ٹھاٹھ] پڑا رہ جاوے گا | نقارا | قزاق = All the splendor will be left lying.
+  جب لاد چلے گا [بنجارا] | اجل | حرص = when the trader loads up and goes
+? Death “robs with a beating drum”. What is strange about this robber? | He warns everyone, and still nobody listens | He takes only from travelers who are rich | He comes by night and never makes a sound | He gives back what he took the day before | We hear the drum every day.
+sort: Stays or goes along?
+  Stays behind: {ٹھاٹھ} ; {مال}
+  Goes along: {نیکی}, a good deed
 
-= Human or divine? | Read love on two levels.
-Sufi thought speaks of {عشقِ مجازی}, love of a person, and {عشقِ حقیقی}, love of God. The first can be a bridge to the second. Many couplets can be read both ways.
-voc: The two loves
-  مجاز | majāz | the human, figurative level
+= Seen and unseen | Read the mystic’s couplets on two levels.
+Sufi thought separates {مجاز}, the world of figures that we see, and {حقیقت}, the reality behind it. A couplet can be read on the surface and then again in depth.
+voc: The two levels
+  مجاز | majāz | the figurative, visible level
   حقیقت | haqīqat | reality, the divine level
   صوفی | sūfī | mystic
   وحدت | vahdat | oneness
@@ -75,50 +80,51 @@ voc: From Dard
   فرشتہ | farishta | angel
   وضو | vuzū | washing before prayer
 read: Dard, a Sufi poet
+  جگ میں آ کر ادھر ادھر دیکھا / تو ہی آیا نظر جدھر دیکھا | jag meñ ā kar idhar udhar dekhā / tū hī āyā nazar jidhar dekhā | Coming into the world I looked this way and that. You alone, O God, were to be seen wherever I looked.
   تر دامنی پہ شیخ ہماری نہ جائیو / دامن نچوڑ دیں تو فرشتے وضو کریں | tar dāmanī pe shaiḵh hamārī na jāiyo / dāman nichoṛ deñ to farishte vuzū kareñ | Do not go by my wet hem, O Sheikh. If I wring it out, angels would wash with it for prayer.
 ? {تر دامنی}, a wet hem, also means sinfulness. What is the claim? | What looks like sin may be holier than your purity | He fell into a river | He wants new clothes | The angels are thirsty | The pun turns the charge around.
-match: Match the image with its divine reading.
-  {محبوب} = God
+match: Match the image with its deeper reading.
+  {آئینہ} = a clean heart
   {پردہ} = the world that hides Him
   {جلوہ} = a glimpse of Him
   {فنا} = the self lost in Him
 sort: Surface or depth?
-  Surface, {مجاز}: a face behind a veil ; wine in a cup
-  Depth, {حقیقت}: God hidden by the world ; the joy of nearness
+  Surface, {مجاز}: a face behind a veil ; a drop in the sea
+  Depth, {حقیقت}: God hidden by the world ; the self inside the One
 gap: Choose the word that fits.
   [پردہ] اٹھا اور جلوہ نظر آیا۔ | فنا | صوفی = The veil was lifted and the radiance appeared.
-  [صوفی] عشق کی بات کرتا ہے۔ | مجاز | وحدت سے = The mystic speaks of love.
+  [صوفی] وحدت کی بات کرتا ہے۔ | مجاز | حقیقت سے = The mystic speaks of oneness.
 
-= The preacher and the tavern | Enjoy the ghazal’s quarrel with piety.
-The ghazal mocks the {زاہد}, the {شیخ} and the {واعظ}, not faith itself but show and pride.
+= Show and sincerity | Enjoy the poet’s quarrel with hypocrisy.
+Classical verse mocks the {زاہد}, the {شیخ} and the {واعظ}: not faith itself, but show and pride.
 voc: Two camps
   زاہد | zāhid | ascetic, pious man
   شیخ | shaiḵh | sheikh, religious elder
-  رند | rind | free spirit, drinker
+  رند | rind | free spirit
   ریا | riyā | hypocrisy, show
   تقویٰ | taqvā | piety
   توبہ | tauba | repentance
-  مستی | mastī | intoxication, ecstasy
-voc: Faith and beauty
-  بت | but | idol; the beloved
-  کافر | kāfir | unbeliever; cruel beauty
-  مے | mai | wine
-sort: Which camp?
-  The mosque of show: {زاہد} ; {ریا} ; {واعظ}
-  The tavern of truth: {رند} ; {ساقی} ; {مستی}
-read: Ghalib on paradise
-  ہم کو معلوم ہے جنت کی حقیقت لیکن / دل کے خوش رکھنے کو غالب یہ خیال اچھا ہے | ham ko mālūm hai jannat kī haqīqat lekin / dil ke ḵhush rakhne ko ġālib ye ḵhayāl achchhā hai | I know the truth about paradise, but to keep the heart happy, Ghalib, it is a nice idea.
-? What is the tone? | A smile that doubts and is kind | Deep anger | Fear of hell | A sermon | He neither preaches belief nor attacks it.
-match: Match the word and its double.
-  {مے} = wine, and the joy of truth
-  {بت} = an idol, and the beloved
-  {کعبہ} = the Kaaba, and the goal of love
-  {کافر} = an unbeliever, and the cruel beauty
+  اخلاص | iḵhlās | sincerity
+voc: From Zauq
+  خراب حال | ḵharāb hāl | in a bad state
+  چھیڑنا | chheṛnā | to tease, to bother
+  نبیڑنا | nabeṛnā | to settle, to deal with
+sort: Which side?
+  Show: {ریا} ; {دکھاوا} ; {غرور}
+  Sincerity: {اخلاص} ; {توبہ} ; {خدمت}
+read: Zauq to the pious man
+  رند خراب حال کو زاہد نہ چھیڑ تو / تجھ کو پرائی کیا پڑی اپنی نبیڑ تو | rind-e ḵharāb hāl ko zāhid na chheṛ tū / tujh ko parāī kyā paṛī apnī nabeṛ tū | Do not bother the poor free spirit, pious man. What are others’ affairs to you? Settle your own.
+? What does Zauq ask of the pious man? | To look to his own faults first | To pray longer than he does now | To give the free spirit some money | To stop going to the mosque early | {اپنی نبیڑ تو} has become a proverb.
+match: Match the word and what it means here.
+  {زاہد} = one who counts his prayers aloud
+  {رند} = one who makes no claims
+  {پرائی} = other people’s business
+  {اپنی} = one’s own account
 gap: Choose the word that fits.
-  [ریا] کی نماز سے رند کی توبہ بہتر ہے۔ | مستی | شیخ = A free spirit’s repentance is better than a prayer for show.
+  [ریا] کی نماز سے سچی توبہ بہتر ہے۔ | اخلاص | شیخ = Sincere repentance is better than a prayer for show.
   واعظ نے پھر [توبہ] کی بات کی۔ | رند | زاہد = The preacher spoke of repentance again.
 build: Put the words in order.
-  یہ خیال اچھا ہے۔ | ye ḵhayāl achchhā hai. | It is a nice idea.
+  پہلے اپنے آپ کو دیکھو۔ | pahle apne āp ko dekho. | First look at yourself.
   دکھاوے کی نیکی ریا ہے۔ | dikhāve kī nekī riyā hai. | Goodness for show is hypocrisy.
 
 = Delhi and Lucknow | See the two schools. | texts
@@ -183,29 +189,30 @@ gap: Choose the word that fits.
   اس کی آواز میں [سوز] ہے۔ | سخن | ریختہ = There is pathos in his voice.
 ? In {اگلے زمانے میں}, what does {اگلے} mean? | Earlier | Next | Better | Empty | In classical usage the “front” ages are those that went before.
 
-= Mir: tenderness | Read his most delicate couplets. | texts
-read: Lips and eyes
-  نازکی اس کے لب کی کیا کہیے / پنکھڑی اک گلاب کی سی ہے | nāzukī us ke lab kī kyā kahiye / pañkhaṛī ik gulāb kī sī hai | What can one say of the delicacy of her lips? A petal, as of a rose.
-  میر ان نیم باز آنکھوں میں / ساری مستی شراب کی سی ہے | mīr un nīm bāz āñkhoñ meñ / sārī mastī sharāb kī sī hai | Mir, in those half-open eyes is all the drunkenness of wine.
-  سرہانے میر کے آہستہ بولو / ابھی ٹک روتے روتے سو گیا ہے | sirhāne mīr ke āhista bolo / abhī ṭuk rote rote so gayā hai | Speak softly at Mir’s pillow. Only just now, crying and crying, he has fallen asleep.
+= Mir: the proud head | Read four lines that stop a walker. | texts
+read: The skull speaks
+  کل پاؤں ایک کاسۂ سر پر جو آ گیا / یکسر وہ استخوان شکستوں سے چور تھا | kal pāoñ ek kāsa-e sar par jo ā gayā / yaksar voh ustuḵhvān shikastoñ se chūr thā | Yesterday my foot came down on a skull. That bone was wholly shattered with fractures.
+  کہنے لگا کہ دیکھ کے چل راہ بے خبر / میں بھی کبھو کسو کا سر پر غرور تھا | kahne lagā ke dekh ke chal rāh be ḵhabar / maiñ bhī kabhū kisū kā sar-e pur ġurūr thā | It began to say: watch your way, careless one. I too was once somebody’s head, full of pride.
 voc: From the couplets
-  نیم باز | nīm bāz | half-open
-  شراب | sharāb | wine
-  سرہانے | sirhāne | at the head of the bed
-  ٹک | ṭuk | a little, just, old word
-? {کی سی ہے} does not say “is a petal”. What does it say? | It is something like one, and words fall short | It is exactly one | It was one before | It is not one at all | The softness lies in the comparison itself.
-? Who speaks in the third couplet? | A friend by the bed, or the poet as if outside himself | The beloved in anger | A judge | A child | Mir watches himself being pitied.
-match: Match the image and the feeling.
-  a petal = softness
-  half-open eyes = drowsy charm
-  a hushed voice at the pillow = pity
-  a bubble = how short life is
+  کاسۂ سر | kāsa-e sar | skull, literally bowl of the head
+  استخوان | ustuḵhvān | bone
+  شکست | shikast | breaking, defeat
+  چور | chūr | crushed; as chor, thief
+  بے خبر | be ḵhabar | unaware, careless
+  پر غرور | pur ġurūr | full of pride
+? Two couplets that belong together are called a {قطعہ}. Why did Mir need two here? | The first shows the bone, the second lets it speak | The first is his own and the second is Ghalib’s | The first is in Persian and the second in Urdu | The first is a joke and the second explains it | A small story needs a before and an after.
+? What does the skull want? | That the walker should look down and think | That it should be buried in a better place | That he should bring back its old crown | That the king’s men should be punished | {دیکھ کے چل} is about the road and about life.
+match: Match the old and the modern word.
+  {کبھو} = {کبھی}
+  {کسو} = {کسی}
+  {استخوان} = {ہڈی}
+  {یکسر} = {بالکل}
 gap: Complete the line.
-  ساری [مستی] شراب کی سی ہے | نازکی | ہستی = All the drunkenness is as of wine.
-  سرہانے میر کے [آہستہ] بولو | اچانک | ہمیشہ = Speak softly at Mir’s pillow.
+  کہنے لگا کہ [دیکھ] کے چل راہ بے خبر | سن | چور = It began to say: watch your way, careless one.
+  میں بھی کبھو کسو کا سر پر [غرور] تھا | شکست | خبر = I too was once somebody’s proud head.
 sort: Then or now?
-  Old word: {ٹک} ; {جائیو}
-  Word of today: {ذرا} ; {جانا}
+  Old word: {کبھو} ; {کسو}
+  Word of today: {کبھی} ; {کسی}
 
 = Mir: the scale of things | Read couplets on man and the universe. | texts
 read: Glass and dust
@@ -237,32 +244,35 @@ order: Rise from small to large.
   a workshop
   the world
 
-= Mir: open secrets | Read the leaf couplet in depth. | texts
-> {پتا پتا بوٹا بوٹا حال ہمارا جانے ہے / جانے نہ جانے گل ہی نہ جانے باغ تو سارا جانے ہے}
-“Every leaf, every plant knows my state. If anyone does not know, it is the rose alone. The whole garden knows.”
-voc: Words and echoes
-  بوٹا | būṭā | small plant
-  ہی | hī | only, just
-  دہرانا | dohrānā | to repeat
-  تجاہل عارفانہ | tajāhul-e ārifāna | knowing pretense of ignorance
-  بے نیازی | be niyāzī | unconcern, being above need
-? How many times does a form of {جاننا} appear in the couplet? | Five | Two | Three | Seven | {جانے} once in line one and four times in line two.
-? {جانے نہ جانے} can mean “whether it knows or not”. What does that add? | Perhaps the rose only pretends | The garden is asleep | The poet has lost count | The leaf is lying | Is it ignorance or unconcern?
-match: Match the garden and the world.
-  {پتا} = the people in the street
-  {گل} = the beloved
-  {باغ} = the whole city
-  {حال} = the lover’s state
-sort: What makes the line sing?
-  Sound: {پتا پتا بوٹا بوٹا} ; the return of {جانے}
-  Sense: the rose is the only one who does not know
+= Mir: are we free? | Read two couplets on fate and choice. | texts
+> {ناحق ہم مجبوروں پر یہ تہمت ہے مختاری کی / چاہتے ہیں سو آپ کریں ہیں ہم کو عبث بدنام کیا}
+“Wrongly are we, the powerless, accused of being free. You do as You wish, and we are blamed for nothing.”
+> {یاں کے سپید و سیہ میں ہم کو دخل جو ہے سو اتنا ہے / رات کو رو رو صبح کیا یا دن کو جوں توں شام کیا}
+“In the white and black of this world our share is only this: weeping we turned the night to dawn, and somehow the day to evening.”
+voc: Fate and choice
+  ناحق | nāhaq | unjustly
+  مجبور | majbūr | compelled, powerless
+  مختاری | muḵhtārī | freedom to choose
+  تہمت | tohmat | false accusation
+  عبث | abas | in vain, for nothing
+  دخل | daḵhl | say, share, interference
+  جوں توں | jūñ tūñ | somehow or other
+? “White and black”, {سپید و سیہ}, is a phrase for all that happens. What else does Mir make of it? | Day and night, which we only pass through | The paper and the ink of his own collection | The good people and the bad ones in Delhi | The two halves of a board on which one plays | An idiom opens into a picture.
+? To whom does {آپ} in the first couplet speak? | To God | To a judge in Delhi | To the reader | To Ghalib | A complaint made with the polite pronoun.
+match: Match the word and its opposite.
+  {مجبور} = {مختار}
+  {سپید} = {سیہ}
+  {صبح} = {شام}
+  {ناحق} = {بجا}
+sort: In our power, says the poet?
+  Yes: to weep ; to get through the day
+  No: what happens ; when it ends
 gap: Complete the line.
-  [بوٹا] بوٹا حال ہمارا جانے ہے | باغ | گل = Every plant knows my state.
-  باغ تو سارا [جانے] ہے | پتا | حال = The whole garden knows.
+  ہم کو عبث [بدنام] کیا | مختار | شام = We are blamed for nothing.
+  دن کو جوں توں [شام] کیا | رات | صبح = Somehow we turned the day to evening.
 build: Say it in today’s prose.
-  ہر پتا میرا حال جانتا ہے۔ | har pattā merā hāl jāntā hai. | Every leaf knows my state.
-  صرف گل نہیں جانتا۔ | sirf gul nahīñ jāntā. | Only the rose does not know.
-? What is lost in the prose version? | The rolling repetition | The meaning of leaf | The rose | The grammar | The beat itself imitates rustling leaves.
+  ہم مجبور ہیں، مختار نہیں۔ | ham majbūr haiñ, muḵhtār nahīñ. | We are compelled, not free.
+  دن کسی طرح گزر گیا۔ | din kisī tarah guzar gayā. | The day passed somehow.
 
 = Writing about Mir | Shape a short critical paragraph. | read
 voc: For the critic
@@ -332,9 +342,9 @@ gap: Choose the word that fits.
   اس کا [انداز] سب سے الگ ہے۔ | قرض | پنشن = His style is different from everyone’s.
   وہ [قرض] میں ڈوبا ہوا ہے۔ | سخن ور | غدر = He is drowned in debt.
 
-= Ghalib: desire | Read “thousands of desires”. | texts
+= Ghalib: a thousand wishes | Read a couplet on wanting more. | texts
 > {ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے / بہت نکلے مرے ارمان لیکن پھر بھی کم نکلے}
-“Thousands of desires, each such that one would die for it. Many of my longings were fulfilled, and still they were few.”
+“Thousands of wishes, each such that one would die for it. Many of my longings were fulfilled, and still they were few.”
 voc: Words that turn
   دم | dam | breath, life
   نکلنا | nikalnā | to come out; to turn out; to be fulfilled
@@ -392,30 +402,32 @@ build: Put the words in order.
   یہ کام دشوار ہے، ناممکن نہیں۔ | ye kām dushvār hai, nāmumkin nahīñ. | This task is difficult, not impossible.
   بچے کو مت ستاؤ۔ | bachche ko mat satāo. | Do not tease the child. (to a friend)
 
-= Ghalib: the beloved’s ways | Read wit and complaint in love. | texts
-read: Three on love
-  یہ نہ تھی ہماری قسمت کہ وصال یار ہوتا / اگر اور جیتے رہتے یہی انتظار ہوتا | ye na thī hamārī qismat ke visāl-e yār hotā / agar aur jīte rahte yahī intizār hotā | It was not in our fate to be united with the beloved. Had we lived longer, there would have been this same waiting.
-  ان کے دیکھے سے جو آ جاتی ہے منہ پر رونق / وہ سمجھتے ہیں کہ بیمار کا حال اچھا ہے | un ke dekhe se jo ā jātī hai muñh par raunaq / voh samajhte haiñ ke bīmār kā hāl achchhā hai | At the sight of her a glow comes to my face, and she thinks that the sick man is doing well.
-  آہ کو چاہیے اک عمر اثر ہونے تک / کون جیتا ہے تری زلف کے سر ہونے تک | āh ko chāhiye ik umr asar hone tak / kaun jītā hai tirī zulf ke sar hone tak | A sigh needs a lifetime to take effect. Who lives until your tresses are won?
+= Ghalib: how to live with people | Read counsel from a man of wit. | texts
+> {نہ سنو گر برا کہے کوئی / نہ کہو گر برا کرے کوئی}
+> {روک لو گر غلط چلے کوئی / بخش دو گر خطا کرے کوئی}
+read: And three more thoughts
+  کون ہے جو نہیں ہے حاجت مند / کس کی حاجت روا کرے کوئی | kaun hai jo nahīñ hai hājatmand / kis kī hājat ravā kare koī | Who is there that is not in need? Whose need can anyone fulfil?
+  کیا کیا خضر نے سکندر سے / اب کسے رہنما کرے کوئی | kyā kiyā ḵhizr ne sikandar se / ab kise rahnumā kare koī | What did Khizr do for Alexander? Whom should one now take as a guide?
+  جب توقع ہی اٹھ گئی غالب / کیوں کسی کا گلہ کرے کوئی | jab tavaqqo hī uṭh gaī ġālib / kyoñ kisī kā gila kare koī | When expectation itself is gone, Ghalib, why should one complain of anyone?
 voc: From the couplets
-  جیتا | jītā | lives, a man
-  اثر | asar | effect
-  سر ہونا | sar honā | to be conquered, to be won
-  بیمار | bīmār | sick, sick person
-  آہ | āh | sigh
-? Why can the lover in the second couplet never show his illness? | Her coming, the cure, hides it | He is too proud | She does not come | The doctor forbids it | The cure spoils the proof.
-? The first couplet uses {ہوتا}. What does that form say? | It did not happen and would not have | It will happen soon | It happens daily | It has just happened | The unreal condition you know from Stage 3.
-match: Match the couplet and its paradox.
-  {یہی انتظار ہوتا} = more life, only more waiting
-  {بیمار کا حال اچھا ہے} = her presence hides my pain
-  {زلف کے سر ہونے تک} = success comes after death
-  {وفا کی ہے امید} = I hope where there is no ground
+  خضر | ḵhizr | Khizr, guide of travelers in legend
+  رہنما | rahnumā | guide
+  توقع | tavaqqo | expectation
+  گلہ | gila | complaint
+  بخشنا | baḵhshnā | to forgive; to grant
+? In legend Khizr led Alexander to the water of life, and Alexander came back without a drop. What does Ghalib conclude? | Even the best guide cannot walk for you | One should always travel with two guides | The water of life was sold to a stranger | Alexander had not paid what he owed | So whom can one follow now?
+? How does the last couplet end all complaint? | Where nothing is expected nothing can disappoint | Where friends are many no one feels lonely | Where the judge is fair everyone is content | Where the poet is silent the listeners speak | No {توقع}, no {گلہ}.
+match: Match the situation and the counsel.
+  somebody slanders = {نہ سنو}
+  somebody goes astray = {روک لو}
+  somebody makes a mistake = {بخش دو}
+  nobody helps = {کیوں کسی کا گلہ}
 gap: Complete the line.
-  اگر اور جیتے رہتے یہی [انتظار] ہوتا | وصال | حال = Had we lived longer, there would have been this same waiting.
-  [آہ] کو چاہیے اک عمر اثر ہونے تک | زلف | قسمت = A sigh needs a lifetime to take effect.
-sort: Real or unreal?
-  Unreal: {وصال یار ہوتا} ; {اگر اور جیتے رہتے}
-  Real: {منہ پر رونق آ جاتی ہے}
+  جب [توقع] ہی اٹھ گئی غالب | گلہ | خضر = When expectation itself is gone, Ghalib
+  اب کسے [رہنما] کرے کوئی | حاجت | خطا = Whom should one now take as a guide?
+sort: Counsel or question?
+  Counsel: {روک لو} ; {بخش دو}
+  Question: {کون ہے} ; {کس کی حاجت}
 
 = Ghalib: a play before my eyes | Read his great detachment. | texts
 read: The stage of the world
@@ -433,8 +445,8 @@ voc: From the couplets
 match: Match the pair of opposites.
   {نمایاں} = {پنہاں}
   {شب} = {روز}
-  {ہجر} = {وصال}
-  {وفا} = {جفا}
+  {آساں} = {دشوار}
+  {ہستی} = {عدم}
 gap: Complete the line.
   ہوتا ہے شب و روز [تماشا] مرے آگے | دنیا | خاک = Night and day a show goes on before me.
   خاک میں کیا [صورتیں] ہوں گی | لالہ | اطفال = What faces must there be in the dust!
@@ -517,35 +529,36 @@ build: Put the words in order.
   فلسفہ سوال سے شروع ہوتا ہے۔ | falsafa savāl se shurū hotā hai. | Philosophy begins with a question.
 ? How does Ghalib reach this depth? | With the smallest words of Urdu, “to be” | With rare Arabic terms | With a long story | With names of thinkers | {تھا}, {ہوتا}, {کیا}.
 
-= A ghazal from end to end | Read four couplets of دل ناداں as a whole. | texts
-read: Foolish heart
-  دل ناداں تجھے ہوا کیا ہے / آخر اس درد کی دوا کیا ہے | dil-e nādāñ tujhe huā kyā hai / āḵhir is dard kī davā kyā hai | Foolish heart, what has happened to you? What after all is the cure for this pain?
-  ہم ہیں مشتاق اور وہ بیزار / یا الٰہی یہ ماجرا کیا ہے | ham haiñ mushtāq aur voh bezār / yā ilāhī ye mājrā kyā hai | We long, and she is weary. O God, what is this affair?
-  جب کہ تجھ بن نہیں کوئی موجود / پھر یہ ہنگامہ اے خدا کیا ہے | jab ke tujh bin nahīñ koī maujūd / phir ye hangāma ai ḵhudā kyā hai | When no one exists but You, then what, O God, is all this commotion?
-  ہم کو ان سے وفا کی ہے امید / جو نہیں جانتے وفا کیا ہے | ham ko un se vafā kī hai ummīd / jo nahīñ jānte vafā kyā hai | We hope for faithfulness from one who does not know what faithfulness is.
+= A ghazal from end to end | Read all three couplets of a short ghazal. | texts
+read: A place with nobody
+  رہیے اب ایسی جگہ چل کر جہاں کوئی نہ ہو / ہم سخن کوئی نہ ہو اور ہم زباں کوئی نہ ہو | rahiye ab aisī jagah chal kar jahāñ koī na ho / ham suḵhan koī na ho aur ham zabāñ koī na ho | Let us now go and live in a place where there is no one: no one to talk with, no one who shares our tongue.
+  بے در و دیوار سا اک گھر بنایا چاہیے / کوئی ہم سایہ نہ ہو اور پاسباں کوئی نہ ہو | be dar-o dīvār sā ik ghar banāyā chāhiye / koī ham sāya na ho aur pāsbāñ koī na ho | One should build a house as if without door or wall. Let there be no neighbor and no watchman.
+  پڑیے گر بیمار تو کوئی نہ ہو تیماردار / اور اگر مر جائیے تو نوحہ خواں کوئی نہ ہو | paṛiye gar bīmār to koī na ho tīmārdār / aur agar mar jāiye to nauhaḵhvāñ koī na ho | If one falls ill let there be no one to nurse one, and if one dies let there be no one to mourn.
 voc: From the ghazal
-  موجود | maujūd | existing, present
-  بن | bin | without, in verse
-  ہنگامہ | hangāma | commotion
-  تجھ | tujh | you, before a small word
-? How does the third couplet widen the ghazal? | It moves from the beloved to God and the world | It tells a joke | It names the poet | It changes the refrain | If God alone is, whence the noise of the world?
-match: Match the couplet and the one addressed.
-  {دل ناداں} = his own heart
-  {یا الٰہی یہ ماجرا} = God, in dismay
-  {اے خدا} = God, in wonder
-  {ہم کو ان سے} = nobody, a sigh to himself
-order: Map the couplets.
-  The heart is questioned
-  Love is one-sided
-  The world is questioned
-  Hope is laughed at
+  ہم سخن | ham suḵhan | one who talks with you
+  ہم زباں | ham zabāñ | one who shares your language
+  ہم سایہ | ham sāya | neighbor, literally sharing the shade
+  پاسباں | pāsbāñ | watchman
+  تیماردار | tīmārdār | one who nurses the sick
+  نوحہ خواں | nauhaḵhvāñ | mourner
+? {ہم} at the front of a word means “sharing, same”. Three such words are denied in a row. What is refused? | Company itself, piece by piece | The use of Persian words in Urdu | A house that costs too much to build | The advice of doctors and of friends | Talk, language, shade: each is something shared.
+match: Match the couplet and the stage of life.
+  {رہیے اب ایسی جگہ} = moving away
+  {بے در و دیوار سا} = settling down
+  {پڑیے گر بیمار} = falling ill
+  {اور اگر مر جائیے} = the end
+order: Map the ghazal.
+  no one to talk with
+  no one next door
+  no one at the sickbed
+  no one at the grave
 gap: Complete the line.
-  پھر یہ [ہنگامہ] اے خدا کیا ہے | وفا | درد = Then what, O God, is this commotion?
-  جب کہ تجھ [بن] نہیں کوئی موجود | سے | کو = When no one exists but You
-? What holds these four couplets together? | Meter, rhyme, refrain, and a questioning voice | A story with an ending | The name of a city | The same first word | The unity of a ghazal is in form and tone.
-sort: Which question expects no answer?
-  A real question: {کیا وقت ہے؟}
-  No answer expected: {یہ ہنگامہ کیا ہے} ; {یہ ماجرا کیا ہے}
+  بے در و [دیوار] سا اک گھر بنایا چاہیے | سایہ | سخن = One should build a house as if without door or wall.
+  کوئی [ہم سایہ] نہ ہو اور پاسباں کوئی نہ ہو | بیمار | گھر = Let there be no neighbor and no watchman.
+? What holds these couplets together? | Meter, rhyme, refrain, and one growing thought | A story about a journey to another city | The name of the poet in every second line | The same first word in each of the couplets | Many ghazals change subject at each step; this one does not.
+sort: What is its mood?
+  Heard in it: weariness ; bitter calm
+  Not heard: joy ; anger at a neighbor
 
 = Mir or Ghalib? | Tell the two voices apart. | read
 voc: To compare
@@ -556,7 +569,7 @@ voc: To compare
   منفرد | munfarid | unique
   ہمہ گیر | hama gīr | all-embracing
 sort: Whose couplet is it?
-  Mir: {پتا پتا بوٹا بوٹا} ; {پنکھڑی اک گلاب کی سی ہے} ; {یہ نگر سو مرتبہ لوٹا گیا}
+  Mir: {یہ نمائش سراب کی سی ہے} ; {دیکھ کے چل راہ بے خبر} ; {یہ نگر سو مرتبہ لوٹا گیا}
   Ghalib: {بازیچہ اطفال ہے دنیا} ; {آدمی کو بھی میسر نہیں} ; {نقش فریادی ہے}
 match: Match the trait and the poet’s way.
   Mir on pain = he breathes it softly
@@ -584,9 +597,9 @@ voc: Using verse
   سنانا | sunānā | to recite, to tell
   یاد رکھنا | yād rakhnā | to keep in mind
 match: Match the moment and the couplet.
-  a friend complains that love hurts already = {ابتدائے عشق ہے روتا ہے کیا}
+  someone boasts of his rank = {جس سر کو غرور آج ہے یاں تاج وری کا}
   you got much and want more = {بہت نکلے مرے ارمان لیکن پھر بھی کم نکلے}
-  everyone knows but the one concerned = {جانے نہ جانے گل ہی نہ جانے}
+  a friend has made a mistake = {بخش دو گر خطا کرے کوئی}
   hardship has made you strong = {مشکلیں مجھ پر پڑیں اتنی کہ آساں ہو گئیں}
   a nice hope you do not quite believe = {دل کے خوش رکھنے کو غالب یہ خیال اچھا ہے}
 order: Learn a couplet by heart.
@@ -596,14 +609,14 @@ order: Learn a couplet by heart.
   Add the second line
   Use it once in talk today
 gap: Complete each line from memory.
-  آگے آگے [دیکھیے] ہوتا ہے کیا | سنیے | آئیے = Just see what happens next.
-  عشق نے غالب [نکما] کر دیا | ناداں | اسیر = Love has made Ghalib useless.
-  یہ نہ تھی ہماری [قسمت] | خواہش | خبر = It was not in our fate.
+  سب ٹھاٹھ پڑا رہ [جاوے] گا | آوے | کھاوے = All the splendor will be left lying.
+  نہ سنو گر [برا] کہے کوئی | غلط | خطا = Do not listen if someone speaks ill.
+  کہنے لگا کہ دیکھ کے [چل] | سن | بول = It began to say: watch your way.
   کوئی [صورت] نظر نہیں آتی | امید | دنیا = No way out can be seen.
 build: Put the words in order.
   مجھے یہ شعر یاد ہے۔ | mujhe ye sher yād hai. | I know this couplet by heart.
   اس نے برجستہ شعر سنایا۔ | us ne barjasta sher sunāyā. | He recited an apt couplet on the spot.
 sort: Fitting or not?
   Fitting: one couplet at the right moment
-  Not fitting: a love couplet at a funeral ; five couplets before “good morning”
+  Not fitting: a joke in verse at a funeral ; five couplets before “good morning”
 ? Why learn verse by heart at all? | It gives words to moments that have none | It is needed for a passport | It replaces grammar | It keeps books safe | Speakers of Urdu think with couplets.

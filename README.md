@@ -62,7 +62,7 @@ Learners write real pages and see them in a sandboxed frame (`public/frame.html`
 
 | Part | Status |
 |---|---|
-| All 6 stages (categories 1-24), from the first letter to the ghazal, translation and a work of your own: 480 lessons, 2,422 activities | Ready |
+| All 6 stages (categories 1-24), from the first letter to the classical poets, translation and a work of your own: 480 lessons, 2,422 activities | Ready |
 
 ### Turkish
 

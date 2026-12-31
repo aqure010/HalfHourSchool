@@ -510,7 +510,7 @@ order: Solve a riddle.
   List what is odd
   Ask which words may be meant another way
   Try an answer against each line
-? Why is a {کہہ مکرنی} funny? | It seems to describe a lover, then names something harmless | It has no answer | It is very long | It insults the listener | “Is it your sweetheart, friend? No, friend, a ...”
+? Why is a {کہہ مکرنی} funny? | It seems to describe one thing, then names quite another | It has no answer | It is very long | It insults the listener | “Is it a thief, friend? No, friend, a cat.”
 gap: Choose the word that fits.
   اس نے پہیلی [بوجھ] لی۔ | سوچا | لڑا = He solved the riddle.
   ذرا ایک [اشارہ] دو! | دماغ | جواب نہ = Give me a hint!

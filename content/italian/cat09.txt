@@ -527,13 +527,13 @@ voc: The box
   passare | pass; spend time
 read: In the hall of the station
   Nell’atrio della stazione c’è una scatola con una fessura: “Desideri”. | In the hall of the station there is a box with a slot: “Wishes”.
-  “Voglio che mio padre smetta di lavorare di notte.” “Spero che il treno delle sette sia sempre in ritardo: è l’unico momento che passo con lei.” | “I want my father to stop working at night.” “I hope the seven o’clock train is always late: it is the only time I spend with her.”
+  “Voglio che mio padre smetta di lavorare di notte.” “Spero che il treno delle sette sia sempre in ritardo: è l’unico momento che passo con mia figlia.” | “I want my father to stop working at night.” “I hope the seven o’clock train is always late: it is the only time I spend with my daughter.”
   “Vorrei che qualcuno leggesse questi biglietti.” | “I would like somebody to read these notes.”
   La custode li legge ogni sera, prima che passi la squadra delle pulizie. | The keeper reads them every evening, before the cleaning team comes by.
   Da allora il treno delle sette parte alle sette e sei. Nessuno sa perché. | Since then the seven o’clock train leaves at six past seven. Nobody knows why.
 match: Match the wish and its writer.
   padre, notte = a child
-  treno in ritardo = somebody in love
+  treno in ritardo = a parent with little time
   qualcuno leggesse = somebody lonely
   alle sette e sei = the keeper’s answer
 gap: Choose the form.

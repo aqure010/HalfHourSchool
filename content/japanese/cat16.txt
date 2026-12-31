@@ -38,42 +38,42 @@ talk: On the fingers
   Teacher: 七音は？ | しちおんは | Seven?
   Tom: おなかすきました。 | おなかすきました | O-na-ka-su-ki-ma-shi-ta. Eight. I am too hungry to count.
 
-= The color of the flower | Read Komachi’s double words. | read
-Ono no Komachi (9th century): **花の色は移りにけりないたづらにわが身世にふるながめせしまに**
-The flower’s color has faded, in vain, while I passed my days gazing at the long rain.
+= A village in winter | Read a poem with double words. | read
+Minamoto no Muneyuki (10th century): **山里は冬ぞさびしさまさりけるひとめも草もかれぬと思へば**
+In a mountain village it is in winter that loneliness grows, when one thinks that people’s visits and the grasses alike are gone.
 |Word|First sense|Second sense
-|ふる|経る, pass one’s days|降る, fall (of rain)
-|ながめ|眺め, gazing in thought|長雨, long rain
-|花の色|the blossom|her own beauty
+|かれぬ|離れぬ, have gone away (of people)|枯れぬ, have withered (of grass)
+|ひとめ|人目, people’s eyes|people coming by
 Such a word is a **掛詞** (pivot word).
-voc: Komachi
+voc: The village
   掛詞 | かけことば | pivot word with two senses
-  移る | うつる | fade, pass over
-  いたづらに | いたずらに | in vain, idly
-  眺め | ながめ | gazing; view
-  長雨 | ながあめ | long rain
-  わが身 | わがみ | myself, my own body
+  山里 | やまざと | mountain village
+  冬 | ふゆ | winter
+  枯れる | かれる | wither
+  離れる | はなれる | go away, part from
+  人目 | ひとめ | people’s eyes, notice
+  寂しさ | さびしさ | loneliness
 match: Match the old and the modern words.
-  移りにけりな = 色あせてしまったなあ
-  いたづらに = むなしく, in vain
-  わが身 = わたしの身
-  せしまに = していた間に
-order: Put the line’s thought in order.
-  花の色
-  色が移った
-  むなしく
-  わたしが世を過ごし
-  長雨を眺めていた間に
+  冬ぞ = 冬こそ
+  まさりける = いっそう増すものだ
+  かれぬ = かれてしまった
+  と思へば = と思うと
+order: Put the poem’s thought in order.
+  山里は
+  冬にいちばん寂しい
+  人も来なくなり
+  草も枯れてしまった
+  と思うから
 gap: Choose the word.
-  花の色が[移って]しまった。 | 降って | 数えて = The flower’s color has faded.
-  窓から雨を[眺めて]いた。 | 掛けて | 短くて = I was gazing at the rain from the window.
-sort: Rain or time?
-  Rain: 長雨 ; 降る
-  Time: 経る ; 世 ; 移る
+  冬になって、草が[枯れて]しまった。 | 離れて | 増して = Winter has come and the grass has withered.
+  [山里]には、だれも来ない。 | 人目 | 掛詞 = Nobody comes to the mountain village.
+sort: Which かれる?
+  People go: 客が来ない ; 友だちが帰る
+  Plants wither: 草 ; 庭の花 ; 木の葉
 build: Put the pieces in order.
-  雨 を 眺めて いる 間 に 、 花 が 散った。 | While I was gazing at the rain the blossoms fell.
+  冬 の 山里 は とても 静か だ。 | A mountain village in winter is very quiet.
   この 言葉 に は 意味 が 二つ ある。 | This word has two senses.
-? What does the pivot word do that two sentences could not? | rain and life fall in one breath | it makes the poem two lines shorter | it hides the name of the poet | it tells the year of the rain | ふる: both at once.
+? What does the pivot word do that two sentences could not? | visitors and grass vanish in one word | it makes the poem two lines shorter | it hides the name of the poet | it tells the year of the winter | かれぬ: both at once.
 talk: The gloss
   Tom: 注が、詩より長いですね。 | ちゅうが、しより ながいですね | The notes are longer than the poem.
   Aiko: 千年分ですから。 | せんねんぶんですから | They are for a thousand years.
@@ -124,21 +124,21 @@ voc: The letter poem
   枝 | えだ | branch
   香り | かおり | scent
   届ける | とどける | deliver
-  袖 | そで | sleeve
+  祖母 | そぼ | grandmother
   途中 | とちゅう | on the way
   梅 | うめ | plum tree, plum blossom
   訪ねる | たずねる | visit
 read: The messenger’s poem
-  姫は歌を書いた。「あの人が来ない夜は、月も来ない。」紙を梅の枝に結んだ。 | ひめは うたを かいた。あの ひとが こない よるは、つきも こない。かみを うめの えだに むすんだ | The princess wrote a poem: “On nights when he does not come the moon does not come either.” She tied the paper to a plum branch.
+  祖母は歌を書いた。「友の来ない冬は、鳥も来ない。」紙を梅の枝に結んだ。 | そぼは うたを かいた。ともの こない ふゆは、とりも こない。かみを うめの えだに むすんだ | Grandmother wrote a poem: “In a winter when my friend does not come, the birds do not come either.” She tied the paper to a plum branch.
   使いの少年は、途中で雨に降られた。字が流れて、読めなくなった。 | つかいの しょうねんは、とちゅうで あめに ふられた。じが ながれて、よめなくなった | On the way the messenger boy was caught in the rain. The letters ran and could not be read.
   少年は、困って、自分の歌を書いた。「梅の香り、ここまで来れば、もう届いた。」 | しょうねんは、こまって、じぶんの うたを かいた。うめの かおり、ここまで くれば、もう とどいた | In his trouble he wrote a poem of his own: “Plum scent, once it has come this far it is already delivered.”
-  男は、その歌を読んで、その夜、姫を訪ねた。「だれの歌ですか」と、姫は聞いた。 | おとこは、その うたを よんで、その よる、ひめを たずねた。だれの うたですかと、ひめは きいた | The man read the poem and visited the princess that night. “Whose poem is this?” she asked.
+  古い友だちは、その歌を読んで、次の日、祖母を訪ねた。「だれの歌ですか」と、祖母は聞いた。 | ふるい ともだちは、その うたを よんで、つぎの ひ、そぼを たずねた。だれの うたですかと、そぼは きいた | The old friend read the poem and visited grandmother the next day. “Whose poem is this?” she asked.
 order: Put the story in order.
-  姫が歌を書く
+  祖母が歌を書く
   枝に結ぶ
   雨で字が流れる
   少年が歌を書く
-  男が姫を訪ねる
+  友だちが訪ねる
 match: Match the thing and its part in the letter.
   紙の色 = the mood
   枝 = the season
@@ -148,11 +148,11 @@ gap: Choose the form.
   雨で字が[流れて]、読めなくなった。 | 流して | 結んで = In the rain the letters ran and could not be read.
   紙を枝に[結んだ]。 | 訪ねた | 香った = She tied the paper to a branch.
 build: Put the pieces in order.
-  あの 人 が 来ない 夜 は 、 月 も 来ない。 | On nights when he does not come, the moon does not come either.
-  男 は その 夜 、 姫 を 訪ねた。 | That night the man visited the princess.
-? What had been delivered in spite of the rain? | the scent, and with it the wish | the first poem, word for word | the paper of the finest quality | nothing, the man came by chance | ここまで来れば、もう届いた.
-sort: Princess or messenger?
-  Princess: 月も来ない ; 梅の枝
+  友だち が 来ない 冬 は 、 鳥 も 来ない。 | In a winter when my friend does not come, the birds do not come either.
+  古い 友だち は 次の日 、 祖母 を 訪ねた。 | The old friend visited grandmother the next day.
+? What had been delivered in spite of the rain? | the scent, and with it the wish | the first poem, word for word | the paper of the finest quality | nothing, the friend came by chance | ここまで来れば、もう届いた.
+sort: Grandmother or messenger?
+  Grandmother: 鳥も来ない ; 梅の枝
   Messenger: もう届いた ; 途中の雨
 
 = Write a tanka of today | Make 31 beats of your own. | words
@@ -629,60 +629,59 @@ talk: The end of the month
   Ken: 新しい時計がある。 | あたらしい とけいが ある | There is a new watch on it.
   Aiko: 原因が分かったね。 | げんいんが わかったね | Well, we have found the cause.
 
-= Akiko in the cherry night | Read a voice of joy. | read
-Yosano Akiko, “Tangled Hair”, 1901, aged twenty-two: **清水へ祇園をよぎる桜月夜こよひ逢ふ人みなうつくしき** To Kiyomizu, crossing Gion, on a moonlit night of cherry blossom: all whom I meet tonight are beautiful.
-voc: The cherry night
-  桜月夜 | さくらづきよ | moonlit night with cherry blossom
-  よぎる | よぎる | pass through, cross
-  今宵 | こよい | this evening, poetic
-  逢う | あう | meet, in poetry often lovers
-  若さ | わかさ | youth
-  誇る | ほこる | be proud of
-  すれ違う | すれちがう | pass one another
+= The larch wood | Hear a poem that walks. | read
+Kitahara Hakushū, “Larches”, 1921: **からまつの林を過ぎて、/ からまつをしみじみと見き。/ からまつはさびしかりけり。/ たびゆくはさびしかりけり。** Passing through the larch wood I looked long at the larches. Larches are lonely. To travel is lonely.
+voc: The wood
+  落葉松 | からまつ | larch
+  林 | はやし | wood, grove
+  過ぎる | すぎる | pass
+  しみじみと | しみじみと | deeply, quietly, with feeling
+  旅行く | たびゆく | go on a journey, poetic
+  繰り返す | くりかえす | repeat
+  浅間山 | あさまやま | Mount Asama, a volcano
 match: Match the old and the modern words.
-  こよひ = 今夜
-  逢ふ人 = 会う人
-  みなうつくしき = みんな美しい
-  祇園をよぎる = 祇園を通っていく
-order: Follow her through Kyoto.
-  家を出る
-  祇園を通る
-  桜の下で人とすれ違う
-  清水に着く
+  見き = 見た
+  さびしかりけり = 寂しいものだ
+  たびゆくは = 旅をすることは
+  林を過ぎて = 林を通って
+order: Follow the walker.
+  林に入る
+  木をじっと見る
+  木は寂しいと思う
+  旅も寂しいと思う
 gap: Choose the word.
-  今夜は、会う人が[みんな]美しい。 | 決して | あいにく = Tonight everybody I meet is beautiful.
-  月と桜の夜を「[桜月夜]」と言う。 | 終日 | 枯野 = A night of moon and cherry is called “sakurazukiyo”.
-sort: Old themes or new voice?
-  Old: 桜 ; 月 ; 京都
-  New: わたしが美しいと決める ; 若さを誇る
+  落葉松の[林]を通った。 | 旅 | 山火事 = I walked through the larch wood.
+  詩人は同じ言葉を何度も[繰り返す]。 | 過ぎる | 旅行く = The poet repeats the same word many times.
+sort: Tree or traveler?
+  Tree: 葉 ; 枝 ; 林
+  Traveler: 足 ; 荷物 ; 道
 build: Put the pieces in order.
-  桜 の 下 で 会う 人 は みんな 笑って いる。 | Everybody one meets under the cherry trees is smiling.
-  彼女 は 自分 の 若さ を 歌った。 | She sang of her own youth.
-? Why is everybody beautiful tonight? | she sees them with her own joy | Kyoto had chosen its best that evening | they are all dressed for a wedding | the moon hides their faces from her | The light comes from within as well.
-talk: Tonight
-  Aiko: 今夜は、会う人がみんなきれい。 | こんやは、あう ひとが みんな きれい | Tonight everybody I meet is beautiful.
-  Ken: ぼくも？ | ぼくも | Me too?
-  Aiko: ... 桜を見て。 | ... さくらを みて | ... Look at the blossom.
-  Ken: 答えは？ | こたえは | And the answer?
-  Aiko: みんな、と言ったでしょう。 | みんな、と いったでしょう | I did say everybody.
+  林 の 中 を 一人 で 歩いた。 | I walked alone through the wood.
+  秋 に なる と 、 落葉松 は 黄色く なる。 | When autumn comes the larches turn yellow.
+? The word からまつ comes back in line after line. What does it do? | one hears tree after tree going by | it shows that he knew few words | it names the owner of the wood | it breaks the 5-7 beat each time | The step of the walker is in the beat.
+talk: In the wood
+  Aiko: 静かですね。 | しずかですね | It is quiet, isn’t it?
+  Ken: からまつは、さびしかりけり。 | からまつは、さびしかりけり | Larches are lonely.
+  Aiko: ... お弁当、二つ持ってきました。 | ... おべんとう、ふたつ もってきました | ... I have brought two lunch boxes.
+  Ken: からまつは、うれしかりけり。 | からまつは、うれしかりけり | Larches are happy.
 
-= New verse: the road and the apple tree | Leave the count behind. | read
-Shimazaki Tōson, “First Love”, 1896, keeps 7-5: **まだあげ初めし前髪の / 林檎のもとに見えしとき** When under the apple tree I saw the hair above your brow, newly put up ...
+= New verse: the castle and the road | Leave the count behind. | read
+Shimazaki Tōson, “By the old castle of Komoro”, 1900, keeps the old beat, 5-7: **小諸なる古城のほとり / 雲白く遊子悲しむ** By the old castle of Komoro the clouds are white, the traveler is sad.
 Takamura Kōtarō, “The Journey”, 1914, is free verse: **僕の前に道はない / 僕の後ろに道は出来る** Before me there is no road; behind me a road comes into being.
 voc: New verse
-  初恋 | はつこい | first love
-  前髪 | まえがみ | fringe, hair over the brow
-  林檎 | りんご | apple
+  古城 | こじょう | old castle
+  雲 | くも | cloud
+  遊子 | ゆうし | traveler far from home, old word
   道程 | どうてい | the way, journey
   自由詩 | じゆうし | free verse
   後ろ | うしろ | behind
   大根 | だいこん | large white radish
 sort: Counted or free?
-  Counted: 短歌 ; 俳句 ; 「初恋」, 7-5
+  Counted: 短歌 ; 俳句 ; 「古城のほとり」, 5-7
   Free: 「道程」
 match: Match the line and its picture.
-  林檎のもとに = under an apple tree
-  前髪 = no longer a child
+  古城のほとり = ruins beside a river
+  雲白く = far away and slow
   前に道はない = nobody has gone here before
   後ろに道は出来る = my steps make it
 gap: Choose the word.
@@ -691,7 +690,7 @@ gap: Choose the word.
 order: Put a century of verse in order.
   古今の短歌, court tanka
   芭蕉の俳句
-  藤村の「初恋」
+  藤村の「古城のほとり」
   光太郎の「道程」
 build: Put the pieces in order.
   だれ も 歩いて いない 所 を 歩く。 | I walk where nobody has walked.

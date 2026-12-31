@@ -217,7 +217,7 @@ gap: Choose the form.
   Yaklaş[tıkça] ses büyüdü. | tikçe | an = The sound grew as we approached.
 build: Put the words in order.
   Çalıştıkça kolaylaşıyor. | It gets easier the more you work.
-  Seni tanıdıkça daha çok seviyorum. | The more I know you, the more I love you.
+  Seni tanıdıkça daha çok saygı duyuyorum. | The more I know you, the more I respect you.
 match: Match the halves.
   Yedikçe = acıktım.
   Tanıdıkça = sevdim.
@@ -461,7 +461,7 @@ voc: Self and each other
   yıkanmak | to wash oneself, to bathe
   giyinmek | to dress oneself
   taranmak | to comb one’s hair
-  öpüşmek | to kiss each other
+  selamlaşmak | to greet each other
   yazışmak | to write to each other
   buluşmak | to meet each other
   anlaşmak | to get along, to agree

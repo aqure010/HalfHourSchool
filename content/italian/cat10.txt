@@ -253,7 +253,7 @@ build: Put the words in order.
   Chi porteresti su un’isola deserta? | Whom would you take to a desert island?
 talk: Three things
   Sofia: Che cosa porteresti su un’isola deserta? | What would you take to a desert island?
-  Luca: La mia ragazza, la chitarra e il gatto. | My girlfriend, my guitar and the cat.
+  Luca: Mio fratello, la chitarra e il gatto. | My brother, my guitar and the cat.
   Sofia: Che dolce! | How sweet!
   Luca: Se ci fosse posto solo per due ... | If there were room only for two ...
   Sofia: Allora? | Well?
@@ -432,14 +432,14 @@ order: Tell the chain backwards.
   Se non avesse piovuto, non sarei entrato nel bar.
   Se non fossi entrato, non ti avrei vista.
   Se non ti avessi vista, non ti avrei parlato.
-  Se non ti avessi parlato, oggi non saremmo in tre.
+  Se non ti avessi parlato, oggi non avremmo una libreria insieme.
 match: Match the chance and the result.
   la pioggia = un bar pieno
   un solo posto libero = due sconosciuti a un tavolo
   un libro uguale = la prima domanda
-  dieci anni dopo = una bambina che ride
+  dieci anni dopo = una libreria in due
 gap: Choose the form.
-  Se non [avesse] piovuto, non ti avrei conosciuta. | avrebbe | ha = If it had not rained I would not have met you.
+  Se non [avesse] piovuto, non saremmo diventati amici. | avrebbe | ha = If it had not rained we would not have become friends.
   Ho perso l’aereo [per un pelo]. | per un capello | da un pelo = I missed the plane by a hair’s breadth.
 build: Put the words in order.
   Se avessi preso l’altro treno, chissà! | If I had taken the other train, who knows!

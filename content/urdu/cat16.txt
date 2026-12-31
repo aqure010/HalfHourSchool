@@ -386,7 +386,7 @@ sort: Free or bound?
   Bound: {زنجیر} ; {پنجرہ}
 
 = The masters of the short story | Know the great names and what they did. | texts
-> **Premchand** (1880–1936) wrote of peasants, debt and dignity. **Saadat Hasan Manto** (1912–1955) wrote short, sharp stories, many about the violence of Partition. **Ismat Chughtai** opened the doors of women’s quarters. **Rajinder Singh Bedi** saw the quiet griefs of family life. **Krishan Chander** joined romance with protest. **Ghulam Abbas** and **Intizar Husain** are read for their calm craft and their sense of lost homes.
+> **Premchand** (1880–1936) wrote of peasants, debt and dignity. **Ahmad Nadeem Qasmi** (1916–2006) wrote of farmers and soldiers in the Punjab. **Khadija Mastoor** (1927–1982) showed how Partition entered one family’s courtyard. **Rajinder Singh Bedi** saw the quiet griefs of family life. **Krishan Chander** joined warm feeling with protest. **Ghulam Abbas** and **Intizar Husain** are read for their calm craft and their sense of lost homes.
 voc: To speak of writers
   افسانہ نگار | afsāna nigār | short story writer
   تقسیم | taqsīm | partition, division
@@ -400,21 +400,21 @@ voc: Mirror
   منافقت | munāfaqat | hypocrisy
 match: Match the writer and the field.
   Premchand = the village and the poor
-  Manto = Partition and hypocrisy
-  Ismat Chughtai = the lives of women at home
+  Qasmi = farmers and soldiers of the Punjab
+  Khadija Mastoor = one courtyard in the years of Partition
   Intizar Husain = migration and memory
   Bedi = quiet sorrows of the family
 build: Put the words in order.
-  منٹو ایک بے باک افسانہ نگار تھے۔ | manṭo ek be bāk afsāna nigār the. | Manto was a bold short story writer.
+  پریم چند ایک بے باک افسانہ نگار تھے۔ | prem chand ek be bāk afsāna nigār the. | Premchand was an outspoken short story writer.
   ہجرت کا دکھ کم نہیں ہوتا۔ | hijrat kā dukh kam nahīñ hotā. | The pain of migration does not lessen.
 gap: Choose the word that fits.
   غریب [طبقہ] سب سے زیادہ متاثر ہوا۔ | ہجرت | افسانہ = The poor class was affected most.
   لاکھوں لوگوں نے [ہجرت] کی۔ | طبقے | دکھ = Hundreds of thousands of people migrated.
 sort: Which name goes with which theme?
-  Partition: Manto ; Intizar Husain
-  Women’s lives: Ismat Chughtai
-  Peasants: Premchand
-? Manto was taken to court over his stories. What did he answer his critics, in essence? | He shows society as it is | He writes only for money | He has never read them | He will write poems instead | He called his work a mirror of the times.
+  Partition: Khadija Mastoor ; Intizar Husain
+  Family sorrows: Bedi
+  Peasants: Premchand ; Qasmi
+? In 1908 Premchand’s first book of stories was seized by the British authorities. What had they feared in it? | Love of country | Bad spelling | High prices | Old proverbs | He then changed his pen name and went on writing.
 
 = A very short story | Read a story in twelve sentences. | texts
 voc: For the story
@@ -490,19 +490,19 @@ gap: Choose the word that fits.
   پاؤں کے [نشان] دیکھو۔ | تالے | تاثر = Look at the footprints.
 
 = The large canvas | See what a novel can do that a story cannot. | texts
-> Landmarks: Nazir Ahmad’s {مراۃ العروس}, Ratan Nath Sarshar’s {فسانۂ آزاد}, Mirza Ruswa’s {امراؤ جان ادا} (1899), Premchand’s {گئودان}, Qurratulain Hyder’s {آگ کا دریا} (1959), which spans two thousand years, and Abdullah Hussein’s {اداس نسلیں}.
+> Landmarks: Nazir Ahmad’s {مراۃ العروس}, Ratan Nath Sarshar’s {فسانۂ آزاد}, Khadija Mastoor’s {آنگن} (1962), Premchand’s {گئودان}, Qurratulain Hyder’s {آگ کا دریا} (1959), which spans two thousand years, and Abdullah Hussein’s {اداس نسلیں}.
 voc: The novel
   وسیع | vasī | wide, vast
   نسلیں | nasleñ | generations
   پس منظر | pas manzar | background
   ضمنی کردار | zimnī kirdār | minor character
-  طوائف | tavāif | courtesan
+  آنگن | āñgan | courtyard
   تہذیبی | tahzībī | cultural
   شاہکار | shāhkār | masterpiece
   لکھنؤ | lakhnaū | Lucknow
   دور | daur | age, era
 match: Match the novel and its world.
-  {امراؤ جان ادا} = a courtesan’s life in Lucknow
+  {آنگن} = a family’s courtyard before Partition
   {آگ کا دریا} = two thousand years of India
   {مراۃ العروس} = two sisters and a household
   {گئودان} = a peasant who longs for a cow

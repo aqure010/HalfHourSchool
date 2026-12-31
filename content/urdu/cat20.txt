@@ -13,13 +13,13 @@ match: Match the figure and his role.
   {شہزادہ} = goes on the quest
   {دیو} = guards the way
   {عیار} = wins by tricks
-  {پری} = is the prize or the helper
+  {پری} = helps with her magic
   {جادوگر} = made the enchantment
 order: Follow the shape of a quest.
   A king has no son
   A holy man gives a sign
   A prince is born and grows
-  He sees a picture and falls in love
+  He hears of a city under a spell
   He sets out
   He breaks the enchantment
 sort: Dastan or novel?

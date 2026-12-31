@@ -116,12 +116,12 @@ order: Turn any tale round.
   読者に決めさせる
 
 = The bamboo cutter’s daughter | Read Japan’s oldest tale. | read
-“The Tale of the Bamboo Cutter” (tenth century or a little earlier) opens so: いまは昔、竹取の翁といふものありけり。 “Now it is long ago: there was a man called the old bamboo cutter.” The rest is retold here.
+“The Tale of the Bamboo Cutter” (tenth century or a little earlier) opens so: いまは昔、竹取の翁といふものありけり。 “Now it is long ago: there was a man called the old bamboo cutter.” The rest is retold here, much shortened.
 voc: Bamboo and moon
   竹 | たけ | bamboo
   翁 | おきな | old man, old word
   姫 | ひめ | princess
-  求婚 | きゅうこん | proposal of marriage
+  育てる | そだてる | bring up, raise
   迎え | むかえ | one who comes to fetch
   月の都 | つきのみやこ | capital of the moon
   羽衣 | はごろも | feather robe of a heavenly being
@@ -132,25 +132,25 @@ match: Match the old and the modern words.
   といふもの = という人
   ありけり = いたそうだ
 read: Kaguya
-  光る竹の中に、小さい女の子がいた。三か月で、美しい姫になった。 | ひかる たけの なかに、ちいさい おんなのこが いた。さんかげつで、うつくしい ひめに なった | In a shining bamboo was a tiny girl. In three months she became a beautiful princess.
-  五人の貴族が求婚した。姫は、世界にない物を頼んだ。だれも持ってこられなかった。 | ごにんの きぞくが きゅうこんした。ひめは、せかいに ない ものを たのんだ。だれも もってこられなかった | Five nobles proposed. She asked for things that do not exist. None could bring them.
+  光る竹の中に、小さい女の子がいた。おじいさんとおばあさんは、大切に育てた。 | ひかる たけの なかに、ちいさい おんなのこが いた。おじいさんと おばあさんは、たいせつに そだてた | In a shining bamboo was a tiny girl. The old man and the old woman brought her up with care.
+  その日から、おじいさんが竹を切ると、中に金があった。家は豊かになった。 | そのひから、おじいさんが たけを きると、なかに きんが あった。いえは ゆたかに なった | From that day, whenever the old man cut bamboo there was gold inside. The house grew rich.
   八月、姫は月を見て泣いた。「わたしは月の都の者です。十五日に、迎えが来ます。」 | はちがつ、ひめは つきを みて ないた。わたしは つきの みやこの ものです。じゅうごにちに、むかえが きます | In the eighth month she looked at the moon and wept. “I belong to the capital of the moon. On the fifteenth they will come for me.”
   羽衣を着ると、姫は、すべてを忘れた。 | はごろもを きると、ひめは、すべてを わすれた | When she put on the feather robe she forgot everything.
 order: Put the tale in order.
   光る竹を見つける
-  五人が求婚する
+  女の子を育てる
   月を見て泣く
   迎えが来る
   羽衣を着る
 gap: Choose the form.
-  だれも持ってくることが[できなかった]。 | できられた | したかった = Nobody was able to bring it.
+  だれも姫を止めることが[できなかった]。 | できられた | したかった = Nobody was able to hold the princess back.
   姫は月を[見ながら]泣いた。 | 見るながら | 見てばかりに = The princess wept as she looked at the moon.
 build: Put the pieces in order.
   光る 竹 の 中 に 女の子 が いた。 | In a shining bamboo there was a girl.
   十五日 に 月 から 迎え が 来ます。 | On the fifteenth they come from the moon to fetch me.
-? What is the cruelest gift in the tale? | the robe that takes memory | the bowl that nobody could find | the gold in the bamboo stems | the letter to the emperor | She does not even keep the sorrow.
+? What is the cruelest gift in the tale? | the robe that takes memory | the gold in the bamboo stems | the moonlight in the eighth month | the letter to the emperor | She does not even keep the sorrow.
 sort: Earth or moon?
-  Earth: 涙 ; おじいさんの手 ; 求婚
+  Earth: 涙 ; おじいさんの手 ; 竹
   Moon: 羽衣 ; 忘れること
 
 = Tell a tale yourself | Plan and tell a folk tale. | words
@@ -262,43 +262,43 @@ talk: On the bridge
   Aiko: 川は同じですね。 | かわは おなじですね | The river is the same.
   Tom: はい。水と、髪は違います。 | はい。みずと、かみは ちがいます | Yes. The water and my hair are different.
 
-= The Tale of Genji in one sentence | Read a famous opening slowly. | read
-Murasaki Shikibu, about 1008: **いづれの御時にか、女御、更衣あまたさぶらひたまひける中に、いとやむごとなき際にはあらぬが、すぐれて時めきたまふありけり。**
-In a certain reign, among the many ladies who served, there was one who, though not of the very highest rank, was loved beyond the others.
-voc: The sentence
-  御時 | おんとき | reign of an emperor
-  あまた | あまた | many, old word
-  いと | いと | very, old word
-  時めく | ときめく | be in favor; today: feel one’s heart leap
-  身分 | みぶん | rank, social standing
-  嫉妬 | しっと | jealousy
-  時代 | じだい | era, age
-  小説 | しょうせつ | novel
+= A diary in another voice | Read Ki no Tsurayuki’s famous opening. | read
+Ki no Tsurayuki, governor of Tosa, about 935: **をとこもすなる日記といふものを、をむなもしてみむとてするなり。**
+“Diaries, which men too are said to keep: I, a woman, will try one as well, and so I write.” Men kept diaries in Chinese. The old governor wanted to write in Japanese, so he borrowed a woman’s voice for his journey home by ship.
+voc: The diary
+  日記 | にっき | diary
+  漢文 | かんぶん | classical Chinese as written in Japan
+  仮名 | かな | kana letters
+  船 | ふね | ship
+  土佐 | とさ | Tosa, now Kōchi
+  旅 | たび | journey
+  声 | こえ | voice
+  亡くす | なくす | lose by death
 match: Match the old and the modern words.
-  いづれの御時にか = いつの時代だったか
-  あまた = たくさん
-  いと = とても
-  あらぬが = ではないが
+  をとこもすなる = 男もするという
+  といふものを = というものを
+  をむなも = 女も
+  してみむとて = してみようと思って
 order: Take the sentence apart.
-  When: in some reign
-  Where: among many ladies
-  Who: one not of the highest rank
-  What: she was loved above all
+  男もするという
+  日記というものを
+  女もしてみようと思って
+  書くのである
 gap: Choose the word.
-  その人は[身分]は高くなかったが、愛された。 | 嫉妬 | 御時 = She was not of high rank but was loved.
-  ほかの人の[嫉妬]は強かった。 | 身分 | 随筆 = The jealousy of the others was strong.
+  昔、男の日記は[漢文]で書かれた。 | 仮名 | 船 = Long ago men’s diaries were written in Chinese.
+  彼は女の[声]を借りて書いた。 | 旅 | 土佐 = He wrote by borrowing a woman’s voice.
 build: Put the pieces in order.
-  いつ の 時代 だった か 、 美しい 人 が いた。 | In some age or other there was a beautiful woman.
-  千年 前 に 女性 が この 小説 を 書いた。 | A woman wrote this novel a thousand years ago.
-sort: Said or seen coming?
-  Said: 身分は高くない ; 愛された
-  Seen coming: 嫉妬 ; 不幸, misfortune
-? Why does it say “in some reign” and not which? | everybody at court would have guessed | the author had lost her calendar | years were not counted then | it is a tale for small children only | Not saying is a way of pointing.
-talk: The long book
-  Tom: 『源氏物語』を読みます。 | げんじものがたりを よみます | I am going to read The Tale of Genji.
-  Aiko: 五十四帖ありますよ。 | ごじゅうよんじょう ありますよ | It has fifty-four books.
-  Tom: 一日一帖で、二か月ですね。 | いちにち いちじょうで、にかげつですね | One a day, two months.
-  Aiko: 一文目に、二日かかりました。 | いちぶんめに、ふつか かかりました | The first sentence took you two days.
+  土佐 から 都 まで 船 で 帰った。 | They returned by ship from Tosa to the capital.
+  わたし も 日記 を 書いて みよう。 | I too will try writing a diary.
+sort: The men’s diary or this one?
+  The men’s: 漢文 ; 仕事の記録
+  This one: 仮名 ; 気持ち ; 歌
+? On the ship a mother and father think of the daughter who died in Tosa and does not come home with them. Why might he need another voice for that? | an official’s diary had no place for tears | the ship’s captain had forbidden all writing | men in Tosa could not read any letters | his own hand was tired from the long journey | The mask lets him speak plainly.
+talk: The long voyage
+  Tom: 『土佐日記』を読みました。 | とさにっきを よみました | I have read the Tosa Diary.
+  Aiko: 五十五日の船旅ですよ。 | ごじゅうごにちの ふなたびですよ | It is a voyage of fifty-five days.
+  Tom: ずっと風を待っていました。 | ずっと かぜを まっていました | They were waiting for the wind all the time.
+  Aiko: 今なら、飛行機で八十分です。 | いまなら、ひこうきで はちじゅっぷんです | Today it is eighty minutes by plane.
 
 = Following the brush | Read Kenko and try the form. | read
 Yoshida Kenkō (about 1330) begins his notes: **つれづれなるままに、日くらし、硯にむかひて、** “With nothing better to do, all day long, facing my inkstone” he writes down whatever crosses his mind.
@@ -367,8 +367,8 @@ build: Put the pieces in order.
   彼女 は 茶碗 を 二つ 出して 、 一つ を 戻した。 | She took out two bowls and put one back.
 ? Two bowls taken out and one put back. How many live there now? | one, and lately | two, both at home | three with the guest | nobody lives there | The hand is slower than the loss.
 talk: The class
-  Teacher: 「愛している」と書かないで、愛を書いてください。 | あいしていると かかないで、あいを かいてください | Write love without writing “I love you”.
-  Ken: 「駅まで送って、帰りは走った。」 | えきまで おくって、かえりは はしった | “I saw her to the station and ran home.”
+  Teacher: 「寂しい」と書かないで、寂しさを書いてください。 | さびしいと かかないで、さびしさを かいてください | Write loneliness without writing “lonely”.
+  Ken: 「祖母を駅まで送って、帰りは走った。」 | そぼを えきまで おくって、かえりは はしった | “I saw my grandmother to the station and ran home.”
   Teacher: いいですね。どうして走ったんですか。 | いいですね。どうして はしったんですか | Good. Why did you run?
   Ken: ... トイレです。 | ... トイレです | ... I needed the toilet.
 
@@ -762,5 +762,5 @@ match: Match the book and the voice.
   枕草子 = bright and quick
   羅生門 = cool, from outside
 sort: Old text or modern story?
-  Old: 源氏物語 ; 方丈記 ; 平家物語
+  Old: 土佐日記 ; 方丈記 ; 平家物語
   Modern: 羅生門 ; 草枕

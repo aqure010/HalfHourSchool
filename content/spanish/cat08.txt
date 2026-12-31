@@ -611,37 +611,37 @@ sort: Host or guest?
   Guest: huele muy bien ; hemos traído vino
 ? A Valencian hears “arroz con cosas”. He ... | smiles in pain: that is what he calls false paella | is hungry | leaves | sings | Paella is a serious matter there.
 
-= Friendship and love | Speak of people close to you. | words
+= Friendship | Speak of people close to you. | words
 voc: Close people
   amistad | friendship
   mejor amigo | best friend
-  enamorarse | to fall in love, with de
-  salir con | to go out with
+  compañero | classmate, colleague
+  llevarse bien | to get along
   pelearse | to quarrel
   hacer las paces | to make up
   confianza | trust
-  cariño | affection; darling
-  te quiero | I love you
+  cariño | affection
+  apoyar | to support
   risa | laughter
-order: Put a love story in order.
+order: Put the story of a friendship in order.
   Se conocieron en un tren.
-  Se enamoraron.
-  Salieron dos años.
+  Se hicieron amigos.
+  Vivieron dos años en el mismo piso.
   Se pelearon por un gato.
   Hicieron las paces.
-  Se casaron.
+  Hoy el gato vive con los dos.
 gap: Choose the word that fits.
-  Me enamoré [de] ella en un tren. | con | a = I fell in love with her on a train.
-  Salgo [con] Pablo desde mayo. | de | a = I have been going out with Pablo since May.
+  Me llevo bien [con] mis compañeros. | de | a = I get along with my classmates.
+  Confío [en] mi hermana. | a | de = I trust my sister.
 build: Put the words in order.
-  Te quiero mucho. | I love you very much.
+  Es mi mejor amigo desde la escuela. | He has been my best friend since school.
   Siempre puedo confiar en ella. | I can always trust her.
 match: Match the verb and its little word.
-  enamorarse = de
-  casarse = con
+  acordarse = de
+  llevarse bien = con
   confiar = en
   parecerse = a
-? “Te quiero” and “Te amo”. Which one do friends and family say too? | Te quiero | Te amo | both never | neither | Te amo is for lovers and songs; use differs by country.
+? “Hicimos las paces” means that we ... | stopped quarreling | started a long quarrel | signed a contract | went out for a walk | Peace is plural here: las paces.
 sort: Makes or breaks friendship?
   Makes: confianza ; tiempo ; risa
   Breaks: mentiras ; envidia, envy
@@ -706,7 +706,7 @@ order: Put the story in order.
   La abuela pone once sillas.
   Llama un vendedor.
   La abuela le sirve sopa.
-  El vendedor se casa con una hija.
+  El vendedor entra en la familia.
   Nace quien cuenta la historia.
 gap: One from each category of Stage 2.
   Un domingo [llamó] un chico. | llamaba siempre | llame = One Sunday a young man rang.
@@ -714,7 +714,7 @@ gap: One from each category of Stage 2.
   Yo que tú [comería] más. | comeré ayer | comía mañana = If I were you I would eat more.
   Me [duele] la espalda de tanto reír. | duelen | duelo = My back hurts from so much laughing.
 spot: Find the wrong lines.
-  Me enamoré de él.
+  Me acordé de él.
   * Ayer he comprado pan en 2010. :: a closed time: compré
   Me duelen las piernas.
   * Cuando era niño, tuve siempre un perro. :: a lasting state: tenía

@@ -173,7 +173,7 @@ You have ratings of five films. Each person is a vector. Recommend what similar 
 play: Look at the data. 0 means not seen.
   import numpy as np
   people = ["Ana", "Ben", "Cem", "Dina"]
-  films = ["Space", "Love", "Robots", "Wedding", "Stars"]
+  films = ["Space", "Farm", "Robots", "Horses", "Stars"]
   R = np.array([[5, 1, 4, 0, 0], [1, 5, 0, 4, 1], [4, 0, 5, 1, 5], [0, 4, 1, 5, 0]])
   for name, row in zip(people, R):
       print(f"{name:<5}", row)

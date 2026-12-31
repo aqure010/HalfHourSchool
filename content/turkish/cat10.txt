@@ -194,9 +194,9 @@ build: Put the words in order.
   En sevdiğim yemek mantı. | The dish I love most is mantı.
   Dün izlediğimiz film nasıldı? | How was the film we watched yesterday?
 sort: -en or -dik?
-  -en, the noun acts: gelen adam ; beni seven kadın
-  -dik, another acts: gördüğüm adam ; sevdiğim kadın
-? “Beni seven kadın” and “sevdiğim kadın”. Who loves in the second? | I | the woman | both | nobody | sevdiği-m: my loving.
+  -en, the noun acts: gelen adam ; beni arayan kadın
+  -dik, another acts: gördüğüm adam ; aradığım kadın
+? “Beni arayan kadın” and “aradığım kadın”. Who calls in the second? | I | the woman | both | nobody | aradığı-m: my calling.
 match: Match the owner and the form.
   benim = yazdığım
   senin = yazdığın

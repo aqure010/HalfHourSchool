@@ -479,7 +479,7 @@ sort: Four things side by side, or two and two?
 build: Put the pieces in order.
   彼 は 喜怒哀楽 が すぐ 顔 に 出る。 | His feelings show at once in his face.
   桜 が 散る の を 見る と 、 諸行無常 を 感じる。 | When I see the cherry blossom fall, I feel that all things pass.
-? Which book opens with a bell that sounds 諸行無常? | The Tale of the Heike | The Tale of Genji | I Am a Cat | The Pillow Book | 祇園精舎の鐘の声、諸行無常の響きあり: the bells of Gion Shōja echo the passing of all things.
+? Which book opens with a bell that sounds 諸行無常? | The Tale of the Heike | The Tosa Diary | I Am a Cat | The Pillow Book | 祇園精舎の鐘の声、諸行無常の響きあり: the bells of Gion Shōja echo the passing of all things.
 talk: Retired
   Ken: 祖父は晴耕雨読の生活です。 | そふは せいこううどくの せいかつです | My grandfather lives by “plow in sun, read in rain”.
   Aiko: いいですね。曇りの日は？ | いいですね。くもりの ひは | How nice. And on cloudy days?
@@ -595,7 +595,7 @@ gap: Choose the layer that fits.
 build: Put the pieces in order.
   昼ご飯 と ランチ は 、 値段 が 違う。 | “Hirugohan” and “lunch” differ in price.
   柔らかい 言葉 で 言い直して ください。 | Please say it again in softer words.
-? A letter of love: 恋, 恋愛 or ラブ? | 恋, short and warm | 恋愛, for a study of love | ラブ, for pink stickers | all the same to the reader | こい has the oldest breath.
+? A letter to a friend at a mountain inn: 宿, 旅館 or 宿泊施設? | 宿, short and warm | 旅館, for a study of hotels | 宿泊施設, for pink stickers | all the same to the reader | やど has the oldest breath.
 talk: Lunch
   Aiko: ランチ、千八百円。 | ランチ、せんはっぴゃくえん | “Lunch”, 1,800 yen.
   Ken: 隣は「昼定食」、七百円。 | となりは ひるていしょく、ななひゃくえん | Next door “midday set meal”, 700.

@@ -185,7 +185,7 @@ sort: One known thing, or any?
   Known: Gazeteyi okuyorum. ; Filmi izliyoruz.
   Any: Gazete okuyorum. ; Film izliyoruz.
 build: Put the words in order.
-  Seni seviyorum. | I love you.
+  Annemi çok seviyorum. | I love my mother very much.
   Bu şarkıyı çok seviyorum. | I like this song very much.
   Pencereyi kapatıyorum. | I am closing the window.
 ? “Çay istiyorum” and “Çayı istiyorum”. Which one says “I want the tea (we spoke of)”? | Çayı istiyorum | Çay istiyorum | Both | Neither | The ending makes it definite. There is no word for “the”.
@@ -664,7 +664,7 @@ gap: Choose the verb.
 
 = Third reading: a message | Read a message from abroad and answer it. | read
 voc: For the message
-  sevgili | dear; sweetheart
+  sevgili | dear, in letters
   özlemek | to miss
   kurs | course
   sınıf | class, classroom

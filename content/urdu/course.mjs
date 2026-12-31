@@ -1,7 +1,7 @@
 const S = n => `Stage ${n} of this course`;
 export default {
   tongue: { lang: 'ur', rtl: true, names: ['علی', 'سارہ', 'عمر', 'پاکستان', 'لاہور', 'کراچی', 'امریکہ', 'مریم', 'مری', 'انگلینڈ', 'انگریزی'] },
-  headline: 'Read, speak and enjoy Urdu, from the first letter to the ghazal',
+  headline: 'Read, speak and enjoy Urdu, from the first letter to its great poets',
   intro: 'Learn the flowing Nastaliq script, then talk about your own day, follow the news and read the great poets. Every lesson has new words, sentences to build and short talks to read. Tap any Urdu text to hear it, if your device has an Urdu voice.',
   skills: { read: 'Reading and spelling', words: 'Words', grammar: 'Grammar', talk: 'Conversation', texts: 'Texts and literature' },
   stages: [
@@ -30,7 +30,7 @@ export default {
     { stage: 4, skill: 'talk', title: 'Formal speech', about: 'Speeches, debate, ceremony and the language of respect.', weeks: ['Respect', 'Speeches', 'Debate', 'Ceremony'] },
     { stage: 4, skill: 'texts', title: 'Modern prose', about: 'Short stories, the novel and how writers build a scene.', weeks: ['Scenes', 'Voices', 'The short story', 'The novel'] },
     { stage: 5, skill: 'texts', title: 'How poetry works', about: 'Couplet, rhyme, refrain and the scansion of meters.', weeks: ['The couplet', 'Rhyme and refrain', 'Scansion', 'The common meters'] },
-    { stage: 5, skill: 'texts', title: 'Mir and Ghalib', about: 'The classical ghazal, read closely.', weeks: ['The world of the ghazal', 'Mir', 'Ghalib', 'Ghalib in depth'] },
+    { stage: 5, skill: 'texts', title: 'Mir and Ghalib', about: 'Two classical masters on life, the world and being human, read closely.', weeks: ['The world of classical verse', 'Mir', 'Ghalib', 'Ghalib in depth'] },
     { stage: 5, skill: 'texts', title: 'From Anis to Iqbal', about: 'Elegy, the reform poets and the philosophy of Iqbal.', weeks: ['The marsiya', 'Hali and Akbar', 'Iqbal', 'The ideas of Iqbal'] },
     { stage: 5, skill: 'texts', title: 'Essays, letters and humor', about: 'Prose from Bagh o Bahar and the letters of Ghalib to the humorists.', weeks: ['The dastan', 'The letters', 'The essay', 'Humor'] },
     { stage: 6, skill: 'words', title: 'Idiom and dialect', about: 'Proverbs, idioms, and the Urdu of Delhi, Lucknow, the Deccan and Punjab.', weeks: ['Idioms', 'Proverbs', 'The dialects', 'Playing with words'] },

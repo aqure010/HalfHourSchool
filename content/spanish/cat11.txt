@@ -216,7 +216,7 @@ sort: Receiver, date or purpose?
 
 = Por and para 2: the cause and the way | Use por for reasons, paths and exchange.
 |por|Example
-|cause|Lo hice **por** amor.
+|cause|Lo hice **por** gratitud.
 |on behalf of, for the sake of|Habla **por** mí.
 |through, along|Paseo **por** el parque.
 |exchange, price|Lo compré **por** diez euros.
@@ -224,7 +224,7 @@ sort: Receiver, date or purpose?
 |by, in the passive|escrito **por** Cervantes
 |means|**por** teléfono, **por** correo
 voc: por
-  por amor | for love
+  por gratitud | out of gratitude
   por eso | that is why
   por ejemplo | for example
   por lo menos | at least
@@ -318,7 +318,7 @@ build: Put the words in order.
   Puedes contar conmigo. | You can count on me.
   Siempre se queja del ruido. | He always complains about the noise.
 sort: Which partner?
-  de: enamorarse ; acordarse ; quejarse
+  de: olvidarse ; acordarse ; quejarse
   en: confiar ; insistir ; fijarse, to notice
   con: soñar ; contar
 ? English dreams “of” or “about”, Spanish “with”. What does that suggest? | learn each verb together with its little word | Spanish is wrong | translate word for word | avoid dreaming | The pair is one word in the head.
@@ -697,7 +697,7 @@ order: Put the scene in order.
   se abrazan
 gap: Use what this category taught.
   Se me [olvidó] el discurso. | olvidé | olvido yo = I forgot the speech.
-  Lo hizo [por] amor. | para | de = She did it for love.
+  Lo hizo [por] gratitud. | para | de = She did it out of gratitude.
   El amigo con [el que] viajo habla ruso. | que el | lo que = The friend I travel with speaks Russian.
   Me preguntó [si] estaba casada. | que | sí = He asked me whether I was married.
 spot: Find the wrong lines.

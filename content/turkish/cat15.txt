@@ -1,33 +1,32 @@
-= The first voice: Yunus Emre | Meet the poet of love in plain Turkish. | texts
+= The first voice: Yunus Emre | Meet the poet of plain Turkish. | texts
 **Yunus Emre** lived in Anatolia around the 13th and early 14th centuries. When learned men wrote in Persian and Arabic, he sang in the Turkish of the people. Many places claim his grave.
 voc: Yunus’s words
-  aşk | love
-  dost | friend; for Yunus, God
-  gönül | heart, as the place of love
+  gönül | heart, the inner self
+  yıkmak | to knock down, to break
+  dost | friend
   can | soul, life
   derviş | dervish
   yol | road, way
   garip | stranger, lonely; strange
-  yürek | heart
+  yürek | heart, the organ and courage
 match: Match the word and its place in Yunus.
-  dost = the beloved, God
-  gönül = the house where the friend lives
+  gönül = a house one must not knock down
+  dünya = an inn, not a home
   derviş = one who has set out on the way
   yol = a life of seeking
-read: Two lines everyone knows
-  Gelin tanış olalım, | Come, let us get to know each other,
-  İşi kolay kılalım, | let us make the matter easy,
-  Sevelim, sevilelim, | let us love, let us be loved,
-  Dünya kimseye kalmaz. | the world is left to no one.
+read: Lines everyone knows
+  Bir kez gönül yıktın ise, | If you have once broken a heart,
+  Bu kıldığın namaz değil. | this that you perform is no prayer.
+  Dünya kimseye kalmaz. | The world is left to no one.
 gap: Choose the word that fits.
-  Sevelim, [sevilelim]. | seviştirelim mi | sevdik = Let us love, let us be loved.
+  Bir kez [gönül] yıktın ise ... | duvar | köprü = If you have once broken a heart ...
   Dünya [kimseye] kalmaz. | kimseden | herkes = The world is left to no one.
 build: Put the words in order.
-  Gelin tanış olalım. | Come, let us get to know each other.
+  Bu kıldığın namaz değil. | This that you perform is no prayer.
   Dünya kimseye kalmaz. | The world is left to no one.
-? Which ending carries the invitation in all three verbs? | -alım, -elim | -maz | -ecek | -di | Let us!
+? What does Yunus put before outward worship? | not hurting others | wealth and rank | long journeys abroad | rare Persian words | Whoever breaks a heart has missed the point.
 sort: What does Yunus choose?
-  He chooses: plain Turkish ; love ; the heart
+  He chooses: plain Turkish ; kindness ; the heart
   He leaves: rare Persian words ; wealth
 
 = Know yourself | Read a stanza on knowledge. | read
@@ -107,44 +106,44 @@ build: Put the words in order.
   Bu şiir hece ölçüsüyle yazılmış. | This poem is written in syllabic meter.
   Her dizede yedi hece var. | There are seven syllables in each line.
 
-= Look what love has done to me | Read a refrain. | read
-voc: The refrain
-  neyledi | what did it do, for ne eyledi
-  kâh | now ..., now ...
-  esmek | to blow
-  yel | wind
-  tozmak | to raise dust
-  akmak | to flow
-  sel | flood
+= Where is the first owner? | Read a refrain. | read
+voc: The lines
+  mal | goods, wealth
+  mülk | property, land
+  sahip | owner
+  hani | where is ... now, said with regret
+  yalan | lie; here, a passing thing
+  oyalanmak | to pass the time, to dawdle
+  biraz | a little
 voc: Patterns
   kalıp | pattern, mold
   benzetme | simile
   tekrar | repetition
-read: Yunus walks the roads
-  Kâh eserim yeller gibi, | Now I blow like the winds,
-  Kâh tozarım yollar gibi, | now I raise dust like the roads,
-  Kâh akarım seller gibi, | now I flow like the floods;
-  Gel gör beni aşk neyledi. | come, see what love has done to me.
-match: Match the verb and its image.
-  eserim = yeller gibi
-  tozarım = yollar gibi
-  akarım = seller gibi
-  yanarım = ateş gibi
+read: Lines sung under the name of Yunus
+  Mal sahibi, mülk sahibi, | Owner of goods, owner of land,
+  Hani bunun ilk sahibi? | where is the first owner of this?
+  Mal da yalan, mülk de yalan, | Goods are a lie, land is a lie;
+  Var biraz da sen oyalan. | go on, you too, dawdle a while.
+match: Match the word and its work in the poem.
+  mal, mülk = what we hold
+  hani = the question that has no answer
+  yalan = the judgment
+  oyalan = the smile at the end
 gap: Choose the word that fits.
-  Kâh eserim [yeller] gibi. | seller | yollar = Now I blow like the winds.
-  Gel [gör] beni aşk neyledi. | git | bak mı = Come, see what love has done to me.
+  Hani bunun ilk [sahibi]? | yalanı | biraz = Where is the first owner of this?
+  Var biraz da sen [oyalan]. | yıkıl mı | sahip = Go on, you too, dawdle a while.
 build: Put the words in order.
-  Gel gör beni aşk neyledi. | Come, see what love has done to me.
-  Sel gibi akıyorum. | I am flowing like a flood.
-? Three lines, three similes, one pattern. What breaks the pattern? | the refrain, which speaks to you | the rhyme | the wind | the first line | Gel gör: come and see.
-order: Put the three images in the order of the poem.
-  wind
-  dust of the road
-  flood
-  the call to look
-sort: Moves or stands still?
-  Moves: yel ; sel ; toz
-  Stands still: dağ ; taş
+  Hani bunun ilk sahibi? | Where is the first owner of this?
+  Mal da yalan, mülk de yalan. | Goods are a lie, land is a lie.
+? What is the answer to “hani bunun ilk sahibi?” | gone, like all who came after | the sultan in his palace | the neighbor across the road | the poet himself, he says | The question answers itself.
+order: Put the poem’s moves in order.
+  it names the owner
+  it asks for the first one
+  it calls goods a lie
+  it lets you play a while
+sort: Stays or passes?
+  Passes: mal ; mülk ; saltanat, rule
+  Stays: iyi bir ad ; söz
 
 = Yunus in your words | Put old lines into today’s Turkish. | texts
 voc: Old and new
@@ -161,7 +160,7 @@ voc: Lasting
   kalıcı | lasting
 match: Match the old and the new line.
   İşi kolay kılalım = İşi kolaylaştıralım
-  Aşk neyledi = Aşk ne yaptı
+  Hani ilk sahibi = İlk sahibi nerede
   Ya nice okumaktır = Bu nasıl okumak
   Dünya kimseye kalmaz = Dünya kimsenin olmaz
 sort: Old or today’s?
@@ -186,13 +185,13 @@ An **âşık** or **halk ozanı** is a folk poet who sings to the **saz**. He na
 |Poet|When, as told|Known for
 |Köroğlu|16th century|heroic songs
 |Pir Sultan Abdal|16th century|faith and resistance
-|Karacaoğlan|17th century|love, nature, roads
+|Karacaoğlan|17th century|nature, roads, the shortness of life
 |Dadaloğlu|19th century|the nomads against the sultan’s order
 voc: The minstrel
   ozan | poet, bard
   saz | long-necked lute
   mahlas | pen name
-  koşma | folk love song in 11 syllables
+  koşma | folk poem in 11 syllables
   yiğit | brave young man
   yayla | summer pasture
   gurbet | life far from home
@@ -201,7 +200,7 @@ voc: On the move
   çadır | tent
   doğa | nature
 match: Match the poet and the theme.
-  Karacaoğlan = girls, mountains, partings
+  Karacaoğlan = mountains, seasons, partings
   Pir Sultan Abdal = a man who does not turn back
   Köroğlu = the sword and the horse
   Dadaloğlu = the mountains are ours
@@ -210,15 +209,15 @@ gap: Choose the word that fits.
   Yazın [yaylaya] çıkarlar. | saza | koşmaya = In summer they go up to the pasture.
 build: Put the words in order.
   Ozan saz çalıp söyler. | The bard plays the saz and sings.
-  Karacaoğlan aşk ve doğa şairidir. | Karacaoğlan is a poet of love and nature.
+  Karacaoğlan doğa ve yol şairidir. | Karacaoğlan is a poet of nature and the road.
 ? Why does the poet put his name into the song? | It is his signature when nothing is written | To sell it | By law | For the rhyme only | Songs travel by mouth.
 sort: Which word fits which life?
   Settled: ev ; tarla ; çarşı
   Nomad: çadır, tent ; yayla ; göç, migration
 
-= Naked I came | Read Karacaoğlan. | read
+= I came with nothing | Read Karacaoğlan on death. | read
 voc: The lines
-  üryan | naked, older word
+  üryan | bare, with nothing, older word
   gene | again
   ferman | the sultan’s decree
   ölmemek | not to die
@@ -230,7 +229,7 @@ voc: The question
   cevapsız | unanswered
   mülk | property
 read: Karacaoğlan on death
-  Üryan geldim gene üryan giderim, | Naked I came, naked again I go;
+  Üryan geldim gene üryan giderim, | With nothing I came, with nothing again I go;
   Ölmemeğe elde fermanım mı var? | have I a decree in hand not to die?
 match: Match the word and the image.
   üryan = with nothing
@@ -238,7 +237,7 @@ match: Match the word and the image.
   geldim = birth
   giderim = death
 gap: Choose the form.
-  Üryan geldim, gene üryan gid[erim]. | arım | ince = Naked I came, naked again I go.
+  Üryan geldim, gene üryan gid[erim]. | arım | ince = With nothing I came, with nothing again I go.
   Elde fermanım [mı] var? | mi | mu = Have I a decree in hand?
 build: Put the words in order.
   Elde fermanım mı var? | Have I a decree in hand?
@@ -300,19 +299,19 @@ voc: Folk songs
   anonim | anonymous
   yöre | region
   yakmak | to burn; to compose a türkü
-voc: Roof and beloved
+voc: Roof and dance
   dam | flat roof
-  yâr | beloved, in songs
+  komşu | neighbor
   halay | line dance
 match: Match the song and the moment.
   ninni = a child will not sleep
   ağıt = someone has died
   halay türküsü = a line of dancers
-  mâni = a joke or a hint of love
+  mâni = a joke between neighbors
 read: A mâni in the old pattern, made for this lesson
   Dama çıktım ay doğdu, | I went up to the roof, the moon rose,
   Çayım soğudu, n’oldu? | my tea got cold, what happened?
-  Yârim köşeyi döndü, | my love turned the corner,
+  Komşum köşeyi döndü, | my neighbor turned the corner,
   Bütün mahalle doldu. | the whole quarter filled up.
 gap: Choose the word that fits.
   Annem bana [ninni] söylerdi. | ağıt | halay = My mother used to sing me a lullaby.
@@ -362,77 +361,79 @@ sort: Does it rhyme with “dal”?
   No: dil ; gül ; kol
 
 = The palace garden: divan poetry | Enter another world of words. | texts
-**Divan** poets wrote from the 13th to the 19th century in a Turkish full of Persian and Arabic, in the **aruz** meter of long and short syllables. The main form is the **gazel**; its unit is the couplet, **beyit**.
-|Poet|Lived|Known for
-|Fuzûlî|c. 1483–1556|love as pain
-|Bâkî|1526–1600|the splendor of Süleyman’s age
-|Nedîm|c. 1681–1730|joy, İstanbul, the gardens
-|Şeyh Galib|1757–1799|“Beauty and Love”
+**Divan** poets wrote from the 13th to the 19th century in a Turkish full of Persian and Arabic, in the **aruz** meter of long and short syllables. Their unit is the couplet, **beyit**. They wrote praise of God, elegies, praise of rulers and lines of wisdom. This course reads the wisdom.
+|Poet|Lived|Read here for
+|Fuzûlî|c. 1483–1556|a famous letter of complaint
+|Bâkî|1526–1600|the fame that remains
+|Nâbî|1642–1712|the wisdom of experience
+|Ziya Paşa|1829–1880|couplets that became proverbs
 voc: The divan
-  gazel | ghazal, poem of couplets
   beyit | couplet
   aruz | quantitative meter
-  sevgili | beloved
-  gül | rose
+  kaside | long poem of praise
+  mersiye | elegy
+  hikmet | wisdom
   bülbül | nightingale
-  şarap | wine
+  gül | rose
   divan | collected poems of a poet
-voc: In love
-  âşık | in love; lover; minstrel
+voc: Couplets
   oluşmak | to consist, with -den
-  pervane | moth; propeller
-match: Match the image and the meaning.
-  gül = the beloved
-  bülbül = the lover
-  mum ve pervane = the light and the moth that burns
-  servi, cypress = a tall, slender figure
+  öğüt | advice
+  atasözü | proverb
+match: Match the word and the thing.
+  kaside = praise at length
+  mersiye = grief for the dead
+  beyit = two lines, one thought
+  hikmet = what experience teaches
 gap: Choose the word that fits.
-  Bir [beyit] iki dizeden oluşur. | gazel | divan = A couplet consists of two lines.
-  Bülbül [güle] âşıktır. | şaraba | muma = The nightingale is in love with the rose.
+  Bir [beyit] iki dizeden oluşur. | kaside | divan = A couplet consists of two lines.
+  Bazı beyitler [atasözü] oldu. | bülbül | aruz mu = Some couplets became proverbs.
 sort: Folk or divan?
   Folk: hece ; saz ; dörtlük
-  Divan: aruz ; beyit ; gazel
+  Divan: aruz ; beyit ; kaside
 build: Put the words in order.
-  Fuzûlî aşkı acı olarak anlatır. | Fuzûlî describes love as pain.
-  Bülbül güle âşıktır. | The nightingale is in love with the rose.
-? Rose and nightingale appear in thousands of poems. What was new, then? | How one said it | The birds | The flowers | Nothing at all | An old game with ever finer moves.
+  Nâbî hikmetli beyitler yazdı. | Nâbî wrote wise couplets.
+  Bir beyit iki dizeden oluşur. | A couplet consists of two lines.
+? Rose, garden and autumn appear in thousands of poems. What was new, then? | how one said it | the flowers in it | the season it named | nothing at all | An old game with ever finer moves.
 
-= More a lover than Mecnûn | Read Fuzûlî. | read
-voc: The couplet
-  mende | in me, Fuzûlî’s form for bende
-  menem | I am, his form for benim
-  füzûn | more, Persian word
-  istidat | talent, gift
-  sadık | faithful
-  ancak | only
-  Mecnun | Majnun, the lover gone mad for Leyla
-voc: Around the lover
-  cennet | paradise
-  yetenek | talent, today’s word
-  ün | fame
-read: Fuzûlî’s claim
-  Mende Mecnûn’dan füzûn âşıklık isti’dâdı var, | In me there is a gift for love greater than Mecnûn’s;
-  Âşık-ı sâdık menem, Mecnûn’un ancak adı var. | the faithful lover is I, Mecnûn has only the name.
+= They did not take my greeting | Read Fuzûlî’s letter of complaint. | read
+Fuzûlî was granted a small pension after the conquest of Baghdad, but the officials would not pay it. He wrote a letter, known as **Şikâyetnâme**, the letter of complaint.
+voc: The letter
+  selâm | greeting
+  rüşvet | bribe
+  deyü | saying, his form for diye
+  hüküm | decree, judgment
+  faide | use, benefit, older word
+  şikâyet | complaint
+  memur | official
+voc: Around the desk
+  maaş | salary, pension
+  daire | office; circle
+  adalet | justice
+read: The most quoted sentence
+  Selâm verdim, rüşvet değildir deyü almadılar. | I gave my greeting; they did not take it, saying it was no bribe.
+  Hüküm gösterdim, faidesizdir deyü mültefit olmadılar. | I showed the decree; they paid no heed, saying it was of no use.
 match: Match the old and today’s wording.
-  Mende = Bende
-  Mecnûn’dan füzûn = Mecnun’dan fazla
-  âşık-ı sâdık = sadık âşık
-  menem = benim
+  deyü = diye
+  faidesiz = faydasız
+  mültefit olmadılar = ilgilenmediler
+  selâm verdim = selam verdim
 gap: Choose the word that fits.
-  Mecnûn’un ancak [adı] var. | aşkı mı | gülü = Mecnûn has only the name.
-  Bende ondan [fazla] sabır var. | ancak | sadık = In me there is more patience than in him.
-order: Build the claim in today’s Turkish.
-  Bende
-  Mecnun’dan daha fazla
-  âşıklık yeteneği
-  var.
-? “âşık-ı sâdık” joins noun and adjective with -ı. Where does this pattern come from? | Persian | French | Old Turkish | English | The noun first, the adjective after: the Persian izafet.
+  Selâm verdim, [rüşvet] değildir deyü almadılar. | maaş | adalet = I gave my greeting; they did not take it, saying it was no bribe.
+  Bir dilekçe yazıp [şikâyet] etti. | selâm | hüküm = He wrote a petition and complained.
+order: Put the visit in order.
+  He is granted a pension.
+  He goes to the office.
+  He greets the officials.
+  He shows the decree.
+  He writes a letter.
+? Where is the joke, and the sting? | even a greeting is weighed like money | the officials cannot read Turkish | the poet forgot to say good morning | the decree was written in verse | One sentence, and we still know that office.
 build: Put the words in order.
-  Sadık âşık benim. | The faithful lover is I.
-  Onun yalnızca adı var. | He has only the name.
-sort: Persian order or Turkish order?
-  Persian: âşık-ı sâdık ; bağ-ı cennet
-  Turkish: sadık âşık ; cennet bahçesi
+  Selâm verdim, almadılar. | I gave my greeting; they did not take it.
+  Memurlar onu dinlemedi. | The officials did not listen to him.
+sort: What works in that office, by the letter?
+  Works: rüşvet
+  Does not: selâm ; hüküm ; haklı olmak
 
 = What remains under the dome | Read Bâkî and Sultan Süleyman. | read
 voc: The lines
@@ -472,43 +473,43 @@ order: From what the crowd values to what the sultan values.
   devlet
   bir nefes sıhhat
 
-= Let us laugh and play | Read Nedîm and hear a new tone. | read
-voc: The garden
-  gülmek | to laugh
-  oynamak | to play, to dance
-  kâm almak | to enjoy to the full, older phrase
-  dünya | world
-  lale | tulip
-  çeşme | fountain
-  Lale Devri | the Tulip Era, about 1718–1730
-  serv-i revan | walking cypress, the beloved
-voc: Walks
-  gezinti | stroll, outing
-  neşe | joy
-  dert | grief, trouble
-read: Nedîm invites
-  Gülelim oynayalım kâm alalım dünyâdan. | Let us laugh, let us play, let us take our joy of the world.
-match: Match the poet and the mood.
-  Fuzûlî = pain
-  Nedîm = joy
-  Bâkî = splendor
-  Yunus = seeking
-gap: Choose the form.
-  Gül[elim], oyna[yalım]! | alım | yelim = Let us laugh, let us play!
-  Lale Devri’nde bahçeler [lale] doluydu. | servi mi | mum = In the Tulip Era the gardens were full of tulips.
+= Both autumn and spring | Read Nâbî, the poet of experience. | read
+voc: The garden of time
+  bağ | garden, vineyard
+  dehr | the world, time, old word
+  hazan | autumn, falling leaves
+  bahar | spring
+  neşat | joy, old word
+  gam | sorrow
+  rüzgâr | wind; also time, the age
+voc: After the storm
+  tecrübe | experience
+  sabır | patience
+  geçici | passing, temporary
+read: Nâbî has seen it all
+  Bâğ-ı dehrin hem hazânın hem bahârın görmüşüz, | We have seen both the autumn and the spring of the garden of time;
+  Biz neşâtın da gamın da rûzgârın görmüşüz. | we have seen the season of joy and of sorrow too.
+match: Match the word and what it stands for.
+  bağ-ı dehr = the world as a garden
+  hazan = loss
+  bahar = good fortune
+  görmüşüz = the voice of experience
+gap: Choose the word that fits.
+  Hem hazanı hem [baharı] gördük. | bağı mı | gamı = We have seen both autumn and spring.
+  Bu da [geçici], sabret. | neşat | rüzgâr = This too is passing; be patient.
 build: Put the words in order.
-  Gülelim, oynayalım! | Let us laugh, let us play!
-  Bahçede bir çeşme vardı. | There was a fountain in the garden.
-? Yunus says “sevelim, sevilelim”, Nedîm “gülelim, oynayalım”. What do they share? | the same verb form and an open hand | the same century | the same God-seeking | the same meter | Two worlds, one ending.
+  Hem sevinci hem kederi gördük. | We have seen both joy and grief.
+  Her kıştan sonra bahar gelir. | After every winter comes spring.
+? What does the old poet offer the young reader? | calm, for both seasons pass | a warning never to be glad | a plan for the garden work | praise for the present sultan | Neither joy nor sorrow is the whole year.
 order: Put the poets in time.
   Yunus Emre
   Fuzûlî
   Bâkî
-  Nedîm
-  Şeyh Galib
-sort: Garden or desert of love?
-  Garden, Nedîm: lale ; çeşme ; gülmek
-  Desert, Fuzûlî: Mecnun ; dert ; ağlamak
+  Nâbî
+  Ziya Paşa
+sort: Spring or autumn of life, in his image?
+  Spring: neşat ; başarı ; gençlik
+  Autumn: gam ; kayıp ; ayrılık
 
 = A couplet, step by step | Learn to work through an old line. | texts
 voc: Tools
@@ -533,11 +534,11 @@ order: Put the work in order.
 match: Match the phrase and its untied form.
   dîde-i giryân = ağlayan göz
   bâd-ı sabâ = sabah rüzgârı
-  şeb-i hicrân = ayrılık gecesi
+  şeb-i yeldâ = en uzun gece
   âb-ı hayât = hayat suyu
 gap: Choose the word that fits.
-  “Şeb-i hicran” [ayrılık] gecesi demektir. | sabah | hayat = “Şeb-i hicran” means the night of separation.
-  Burada gül [mecaz], sevgiliyi anlatıyor. | tamlama | sözlük = Here the rose is figurative; it stands for the beloved.
+  “Âb-ı hayat” [hayat] suyu demektir. | sabah | gece = “Âb-ı hayat” means the water of life.
+  Burada bahar [mecaz], gençliği anlatıyor. | tamlama | sözlük = Here spring is figurative; it stands for youth.
 build: Put the words in order.
   Önce fiili bul, sonra tamlamaları çöz. | First find the verb, then untie the phrases.
   Bu beyitte üç Farsça kelime var. | There are three Persian words in this couplet.
@@ -598,11 +599,11 @@ voc: Modern reading
 match: Match the poet and the note.
   Nâzım Hikmet = free verse in steps
   Orhan Veli = the ordinary man and his corn
-  Cemal Süreya = love in surprising images
+  Behçet Necatigil = homes, families, evenings
   Gülten Akın = women, Anatolia, plain strength
 order: Put the forms in time.
   Yunus’un ilahileri
-  Fuzûlî’nin gazelleri
+  Fuzûlî’nin mektubu
   Haşim’in “Merdiven”i
   Garip
 gap: Choose the word that fits.
@@ -713,17 +714,17 @@ order: Put the work in order.
   Let it rest a night
   Read it aloud
 match: Match the voice and the verse.
-  Yunus Emre = Sevelim, sevilelim
+  Yunus Emre = Hani bunun ilk sahibi
   Karacaoğlan = Üryan geldim gene üryan giderim
   Muhibbî = Olmaya devlet cihânda bir nefes sıhhat gibi
-  Nedîm = Gülelim oynayalım
+  Nâbî = Hem hazânın hem bahârın görmüşüz
   Ahmet Haşim = Ağır ağır çıkacaksın bu merdivenlerden
 gap: Use what this category taught.
   Dünya kimse[ye] kalmaz. | den | yi mi = The world is left to no one.
   Bir [beyit] iki dizedir. | dörtlük | hece = A couplet is two lines.
   Yunus [hece] ölçüsüyle yazdı. | serbest | nasır = Yunus wrote in syllabic meter.
 spot: Find what is wrong.
-  Fuzûlî gazel yazdı.
+  Fuzûlî bir şikâyet mektubu yazdı.
   * Garip 1541’de yayımlandı. :: it was 1941
   Koşma on bir hecelidir.
   * Yunus Emre Farsça yazdığı için sevildi. :: he is loved for his plain Turkish
@@ -734,5 +735,5 @@ build: Put the words in order.
 ? Which line of this category will you learn by heart? What should you do with it first? | say it aloud, slowly, many times | translate it | count its letters | print it | The mouth remembers.
 sort: Folk, divan, modern?
   Folk: türkü ; mâni
-  Divan: gazel ; beyit
+  Divan: kaside ; beyit
   Modern: serbest şiir ; Garip

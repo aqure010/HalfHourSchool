@@ -277,7 +277,7 @@ gap: Choose the form.
   この城は四百年前に[建てられた]。 | 建てた | 建たれた = This castle was built 400 years ago.
   オリンピックは四年に一度[開かれる]。 | 開いた人 | 開きられる = The Olympic Games are held once in four years.
 match: Match the work and the phrase.
-  『源氏物語』 = 紫式部によって書かれた
+  『枕草子』 = 清少納言によって書かれた
   電話 = 十九世紀に発明された
   世界遺産 = ユネスコに選ばれた
   日本酒 = 米から作られる

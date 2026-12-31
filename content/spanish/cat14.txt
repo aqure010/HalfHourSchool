@@ -417,7 +417,7 @@ build: Put the words in order.
 sort: Don Quijote or Sancho?
   Don Quijote: alto y flaco ; habla como los libros
   Sancho: bajo y gordo ; habla con refranes
-? Why does Sancho, a man of sense, go along? | he is promised an island to govern | he is mad too | he is paid daily | he loves books | And later he stays for love.
+? Why does Sancho, a man of sense, go along? | he is promised an island to govern | he is mad too | he is paid daily | he loves books | And later he stays out of loyalty.
 
 = The windmills | Read the most famous scene. | read
 voc: The scene

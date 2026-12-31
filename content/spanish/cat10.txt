@@ -142,7 +142,7 @@ voc: The clock
   ayuntamiento | town hall
   relojero | clockmaker
   promesa | promise
-  enamorados | lovers
+  nieta | granddaughter
   puntualidad | punctuality
   paloma | pigeon, dove
   oficio | trade, craft
@@ -150,27 +150,27 @@ voc: The clock
 read: Ten past four
   El reloj de la plaza se paró a las cuatro y diez hace treinta años. | The clock in the square stopped at ten past four thirty years ago.
   El alcalde dijo: “Lo arreglaremos en cuanto haya dinero”. Todavía no lo hay. | The mayor said: “We will repair it as soon as there is money.” There still is none.
-  Los enamorados quedan “cuando el reloj dé las cuatro y diez”. Nunca llegan tarde. | Lovers meet “when the clock strikes ten past four”. They are never late.
-  Una mujer le dijo a su novio: “Me casaré contigo cuando ande el reloj”. | A woman told her boyfriend: “I will marry you when the clock runs.”
-  Él aprendió el oficio de relojero. Tardó dos años. | He learned the clockmaker’s trade. It took him two years.
-  El día de la boda el reloj dio las doce. Al día siguiente se paró. Él dijo que ya no hacía falta. | On the wedding day the clock struck twelve. The next day it stopped. He said it was no longer needed.
+  Los amigos quedan “cuando el reloj dé las cuatro y diez”. Nunca llegan tarde. | Friends meet “when the clock strikes ten past four”. They are never late.
+  Una abuela le dijo a su nieta: “Te contaré mi secreto cuando ande el reloj”. | A grandmother told her granddaughter: “I will tell you my secret when the clock runs.”
+  La nieta aprendió el oficio de relojera. Tardó dos años. | The granddaughter learned the clockmaker’s trade. It took her two years.
+  Un domingo el reloj dio las doce. “¿Y el secreto?” “Ya lo sabes”, dijo la abuela: “tienes paciencia.” | One Sunday the clock struck twelve. “And the secret?” “You know it already,” said grandmother: “you have patience.”
 order: Put the story in order.
   El reloj se paró.
-  Ella puso una condición.
-  Él aprendió el oficio.
+  La abuela puso una condición.
+  La nieta aprendió el oficio.
   El reloj dio las doce.
-  El reloj se paró otra vez.
+  La abuela contestó.
 gap: Choose the form.
   Lo arreglaremos en cuanto [haya] dinero. | hay | habrá = We will repair it as soon as there is money.
-  Me casaré cuando [ande] el reloj. | anda | andará = I will marry when the clock runs.
+  Te lo contaré cuando [ande] el reloj. | anda | andará = I will tell you when the clock runs.
 build: Put the words in order.
-  Tardó dos años en aprender. | It took him two years to learn.
+  Tardó dos años en aprender. | It took her two years to learn.
   El reloj dio las doce. | The clock struck twelve.
-? What did the clock really measure? | how much he wanted it | the town’s money | the time | the pigeons | Two years of study for one day.
+? What had the granddaughter learned by the end? | to stay with one thing for two years | to tell the time without a clock | to keep a secret from the mayor | to find money for the town | The secret was in the work.
 match: Match the phrase and its sense.
   dar las doce = to strike twelve
   tardar en = to take time to
-  hacer falta = to be needed
+  poner una condición = to set a condition
   quedar = to arrange to meet
 
 = So that: para que | State a purpose for someone else.

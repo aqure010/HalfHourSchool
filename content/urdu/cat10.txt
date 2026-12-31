@@ -347,7 +347,7 @@ sort: Which pattern does it take?
 build: Put the words in order.
   مجھے اس پر غصہ آتا ہے۔ | mujhe us par ġussa ātā hai. | I get angry with him.
   وہ آج بہت اداس ہے۔ | voh āj bahut udās hai. | She is very sad today.
-  مجھے تم سے محبت ہے۔ | mujhe tum se muhabbat hai. | I love you.
+  مجھے اپنے شہر سے محبت ہے۔ | mujhe apne shahr se muhabbat hai. | I love my city.
 gap: Choose the word that fits.
   نتیجہ دیکھ کر وہ [مایوس] ہو گیا۔ | حسد | شرم = He was disappointed on seeing the result.
   مجھے جھوٹ سے [نفرت] ہے۔ | اداس | بے چین = I hate lies.

@@ -492,7 +492,7 @@ order: Put the court in order.
   İkinci adam anlatır.
   “Sen de haklısın” der.
   Karısı itiraz eder.
-  “Sen de haklısın” der.
+  Hoca ona da hak verir.
 gap: Choose the word that fits.
   “Sen [de] haklısın” demiş. | da mı | ki = “You are right too,” he said.
   İkisi [birden] haklı olmaz. | da | bile = Both cannot be right at once.

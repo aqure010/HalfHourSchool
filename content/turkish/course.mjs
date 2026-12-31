@@ -25,7 +25,7 @@ export default {
     { stage: 3, skill: 'texts', title: 'News, opinion and writing', about: 'Read reports, argue politely, and write letters and essays.', weeks: ['Headlines', 'Reports', 'Opinions', 'Writing'] },
     { stage: 4, skill: 'words', title: 'The layers of Turkish', about: 'Arabic, Persian, French and new Turkish words, and formal language.', weeks: ['Old and new words', 'Building words', 'Formal Turkish', 'Idioms and proverbs'] },
     { stage: 4, skill: 'texts', title: 'Prose', about: 'Scenes, voices, the short story and the essay.', weeks: ['Scenes', 'Voices', 'The short story', 'The essay'] },
-    { stage: 4, skill: 'texts', title: 'Poetry', about: 'Yunus Emre, the folk poets, the divan and the moderns.', weeks: ['Yunus Emre', 'The folk poets', 'The divan', 'The modern turn'] },
+    { stage: 4, skill: 'texts', title: 'Poetry', about: 'Yunus Emre, the folk poets, the wisdom of the divan and the moderns.', weeks: ['Yunus Emre', 'The folk poets', 'The divan', 'The modern turn'] },
     { stage: 4, skill: 'texts', title: 'Translation and your own work', about: 'Carry sense and tone, then write and present a work of your own.', weeks: ['Sense', 'Tone', 'Your work', 'Presenting'] },
   ],
 };

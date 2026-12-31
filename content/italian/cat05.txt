@@ -244,7 +244,7 @@ voc: Getting on
   ci siamo divertiti | we had fun
   sposarsi | get married
   arrabbiarsi | get angry
-  innamorarsi | fall in love
+  annoiarsi | get bored
   dimenticarsi | forget
   stamattina | this morning
 gap: Choose the form.
@@ -256,11 +256,11 @@ match: Match the verb and its past with “lei”.
   vestirsi = si è vestita
   mettersi = si è messa
   perdersi = si è persa
-order: Put the love story in order.
-  Si sono incontrati.
-  Si sono innamorati.
-  Si sono sposati.
-  Si sono arrabbiati.
+order: Put the story of two neighbors in order.
+  Si sono incontrati sulle scale.
+  Si sono salutati.
+  Si sono arrabbiati per il rumore.
+  Si sono scusati.
   Hanno riso.
 build: Put the words in order.
   Alla festa ci siamo divertiti molto. | We had a lot of fun at the party.
@@ -462,7 +462,7 @@ match: Match the person and the sentence.
 build: Put the words in order.
   Le ho regalato un libro di poesie. | I gave her a book of poems.
   Gli hai chiesto il numero di telefono? | Did you ask him for his phone number?
-? Which sentence needs “le”? | I answered her | I saw her | I loved her | I invited her | Rispondere a.
+? Which sentence needs “le”? | I answered her | I saw her | I called her | I invited her | Rispondere a.
 talk: Said nothing
   Rosa: Gli hai parlato? | Did you speak to him?
   Carla: Gli ho scritto. | I wrote to him.

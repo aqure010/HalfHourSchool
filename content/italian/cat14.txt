@@ -31,7 +31,7 @@ build: Put the words in order.
   Il cane si fermò e guardò la luna. | The dog stopped and looked at the moon.
   All’alba i soldati partirono in silenzio. | At dawn the soldiers left in silence.
 ? A novel mixes “entrò” and “nevicava”. Which moves the story on? | entrò | nevicava | both in equal measure | neither of the two | The far past steps; the imperfect stands.
-talk: In love with the past
+talk: Living in the past
   Scrittore: “Ella entrò. Egli tacque.” | “She entered. He fell silent.”
   Moglie: Hai fame? | Are you hungry?
   Scrittore: “Egli ebbe fame.” | “He was hungry.”
@@ -208,84 +208,88 @@ build: Put the words in order.
   Non si parlavano da nove anni. | They had not spoken for nine years.
 ? What broke nine years of silence? | warmth through a wall | a letter from the priest | the end of the war | a quarrel over the wood | Nobody had to speak first.
 
-= Boccaccio’s frame | Know the Decameron. | read
-Florence, 1348: plague. Seven young women and three young men leave the city and tell one another a hundred stories in ten days. **Decameron**, Greek: ten days. Giovanni Boccaccio opens: **Umana cosa è aver compassione degli afflitti.** It is a human thing to have compassion for those who suffer.
-voc: The frame
-  peste | plague
+= The smoke and the coin | Read a tale from the Novellino. | read
+The **Novellino**, a hundred very short tales from the end of the 13th century, is the oldest Italian collection. Most tales end in a clever answer. One of them is retold here in modern words.
+voc: The street of cooks
   novella | short tale
-  brigata | company, merry group
-  cornice | frame
-  compassione | compassion
-  afflitto | afflicted, suffering
-  morte | death
-  eleggere | elect
-match: Match the number and the thing.
-  1348 = the plague in Florence
-  10 = young people who tell stories
-  100 = tales
-  7 = women in the company
-order: Put the frame in order.
-  La peste arriva a Firenze.
-  Dieci giovani lasciano la città.
-  Ogni giorno eleggono una regina o un re.
-  Raccontano cento novelle.
-  Tornano a casa.
-gap: Choose the word.
-  Una novella è un racconto [breve]. | lunghissimo | cantato = A novella is a short tale.
-  La [cornice] tiene insieme le cento novelle. | corno | peste = The frame holds the hundred tales together.
-sort: In the frame or in the tales?
-  Frame: la peste ; il giardino ; la brigata
-  Tales: Andreuccio da Perugia ; Calandrino ; Federigo degli Alberighi
-build: Put the words in order.
-  Dieci giovani lasciarono la città malata. | Ten young people left the sick city.
-  Ogni giorno raccontavano dieci novelle. | Every day they told ten tales.
-? Why does the first word of the book count? | umana: it is about people, not saints | it is the name of a woman | it gives the date of the plague | it forbids sad stories to the whole company | “Umana cosa ...”: human, before anything.
-talk: Ten days
-  Professoressa: Perché raccontano storie? | Why do they tell stories?
-  Studentessa: Per non pensare alla morte. | So as not to think of death.
-  Professoressa: E Lei perché legge? | And why do you read?
-  Studentessa: ... Ho l’esame. | ... I have the exam.
-  Professoressa: Quasi la stessa cosa. | Almost the same thing.
-
-= Chichibio and the crane | Read a tale from the Decameron, retold. | read
-Day six, fourth tale: quick answers that save the speaker. Retold here in modern words.
-voc: The tale
-  gru | crane
+  fumo | smoke, steam
   cuoco | cook
-  coscia | thigh, leg of a bird
-  arrosto | roast
-  padrone | master, owner
-  bugia | lie
-  arrabbiarsi | get angry
-  perdonare | forgive
-  tremare | tremble
-read: One leg
-  Chichibio, cuoco veneziano, arrostì una gru per il suo padrone Currado. Una ragazza gli chiese una coscia, e lui gliela diede. | Chichibio, a Venetian cook, roasted a crane for his master Currado. A girl asked him for a leg, and he gave it to her.
-  A tavola Currado chiese: “E l’altra coscia?” “Signore, le gru hanno una gamba sola.” | At table Currado asked, “And the other leg?” “Sir, cranes have only one leg.”
-  La mattina dopo andarono al fiume. Le gru dormivano su una gamba. “Vede?” disse Chichibio. | The next morning they went to the river. The cranes were asleep on one leg. “You see?” said Chichibio.
-  Currado gridò: “Oh! Oh!” Le gru misero giù l’altra gamba e volarono via. | Currado shouted, “Oh! Oh!” The cranes put down the other leg and flew away.
-  “Signore”, rispose il cuoco tremando, “ma ieri sera Lei non gridò ‘oh, oh’ a quella arrosto!” Currado rise, e lo perdonò. | “Sir,” answered the cook, trembling, “but last night you did not shout ‘oh, oh’ to the roast one!” Currado laughed and forgave him.
+  pentola | pot
+  moneta | coin
+  suono | sound
+  giudice | judge
+  pretendere | demand
+read: Alexandria
+  In una strada di Alessandria i cuochi vendevano cibi caldi. Un povero aveva solo un pane. | In a street of Alexandria the cooks sold hot food. A poor man had only a loaf of bread.
+  Tenne il pane sopra una pentola, nel fumo, e lo mangiò così. “Paga!” gridò il cuoco. “Che cosa? Ho preso solo il fumo.” “Allora paga il fumo.” | He held the bread over a pot, in the steam, and ate it like that. “Pay!” cried the cook. “For what? I took only the smoke.” “Then pay for the smoke.”
+  La lite arrivò al sultano, che chiamò i suoi saggi. Discussero a lungo. | The quarrel reached the sultan, who called his wise men. They debated long.
+  Uno disse: “Il fumo non si può toccare. Fate suonare una moneta. Il cuoco ne ascolti il suono: è pagato.” | One said, “Smoke cannot be touched. Let a coin ring. Let the cook listen to its sound: he is paid.”
 order: Put the tale in order.
-  La ragazza riceve la coscia.
-  Currado chiede dell’altra coscia.
-  Vanno al fiume.
-  Currado grida: “Oh! Oh!”
-  Chichibio risponde, e il padrone ride.
-match: Match the person and the weapon.
-  la ragazza = a refusal of love
-  Currado = proof by the river
-  le gru = two legs
-  Chichibio = a quick answer
+  Il povero tiene il pane nel fumo.
+  Il cuoco vuole essere pagato.
+  I saggi discutono.
+  Suona una moneta.
+  Il cuoco è pagato con il suono.
+match: Match the thing and its price.
+  il cibo = la moneta
+  il fumo = il suono della moneta
+  un consiglio saggio = un grazie
+  la lite = molto tempo
 gap: Choose the form.
-  La gru [mise] giù l’altra gamba. | mettò | mettette giù = The crane put down its other leg.
-  Currado [rise] e lo perdonò. | ridé lui | rida = Currado laughed and forgave him.
-sort: Lie or truth?
-  Lie: le gru hanno una gamba sola
-  Truth: ieri sera Lei non gridò ; le gru dormivano su una gamba
+  Il povero [tenne] il pane sopra la pentola. | tenì | tenette = The poor man held the bread over the pot.
+  I saggi [discussero] a lungo. | discuterono | discutettero = The wise men debated for a long time.
+sort: Can one touch it?
+  Yes: il pane ; la moneta ; la pentola
+  No: il fumo ; il suono ; l’odore
 build: Put the words in order.
-  Le gru dormivano su una gamba sola. | The cranes were asleep on one leg.
-  Il padrone rise e perdonò il cuoco. | The master laughed and forgave the cook.
-? Why is Chichibio saved? | the joke is better than the proof | the crane really had one leg | the girl confessed in his place | Currado had not been hungry in the least | Wit beats rank for one moment.
+  Il suono della moneta paga il fumo. | The sound of the coin pays for the smoke.
+  Aveva solo un pezzo di pane. | He had only a piece of bread.
+? Why is the judgment just? | like is paid with like | the cook was a rich man already | the sultan did not care about food | the poor man had no coin at all | Something you cannot hold, for something you cannot hold.
+talk: The perfume shop
+  Commessa: Vuole provare? | Would you like to try?
+  Tom: Solo annusare. | Just smell.
+  Commessa: Sono cinquanta euro. | That is fifty euros.
+  Tom: Sente queste monete? | Do you hear these coins?
+
+= The miller and the abbot | Read a tale by Sacchetti, retold. | read
+Franco Sacchetti of Florence (about 1332–1400) wrote the **Trecentonovelle**, three hundred tales of everyday people. This one is about messer Bernabò, the feared lord of Milan.
+voc: The tale
+  mugnaio | miller
+  abate | abbot
+  indovinello | riddle
+  distanza | distance
+  cielo | sky, heaven
+  valere | be worth
+  denaro | coin of old; money
+  vestirsi da | dress up as
+  tremare | tremble
+read: The questions
+  L’abate aveva curato male i cani del signore. Bernabò gli disse: “Rispondi a tre domande, o paghi. Quanto è lontano il cielo? Quanta acqua c’è nel mare? Quanto valgo io?” | The abbot had looked after the lord’s dogs badly. Bernabò told him, “Answer three questions, or pay. How far is the sky? How much water is in the sea? What am I worth?”
+  L’abate tornò a casa tremando. Il suo mugnaio disse: “Mi presti il Suo abito.” | The abbot went home trembling. His miller said, “Lend me your habit.”
+  “Il cielo è a trentasei milioni di miglia e ventidue passi. Se non ci crede, lo misuri.” | “The sky is thirty-six million miles and twenty-two paces away. If you don’t believe it, measure it.”
+  “E io?” “Ventinove denari. Cristo fu venduto per trenta: Lei vale uno di meno.” | “And I?” “Twenty-nine coins. Christ was sold for thirty: you are worth one less.”
+  Il signore capì che non era l’abate. “Tu sei un abate migliore di lui. Da oggi tu fai l’abate, e lui il mugnaio.” | The lord understood that this was not the abbot. “You are a better abbot than he is. From today you are the abbot, and he the miller.”
+order: Put the tale in order.
+  Bernabò fa tre domande.
+  L’abate torna a casa tremando.
+  Il mugnaio si veste da abate.
+  Risponde al signore.
+  I due si scambiano il posto.
+match: Match the person and the weapon.
+  Bernabò = power and riddles
+  l’abate = none: he trembles
+  il mugnaio = quick wit
+  il numero esatto = nobody can check it
+gap: Choose the form.
+  L’abate [tornò] a casa tremando. | torné | tornavò = The abbot went home trembling.
+  Il signore [capì] tutto. | capiscò | capé = The lord understood everything.
+sort: Can the answer be checked?
+  Yes: il numero dei cani ; il prezzo della farina
+  No: la distanza del cielo ; l’acqua del mare
+build: Put the words in order.
+  Se non ci crede, lo misuri. | If you don’t believe it, measure it.
+  Il mugnaio si vestì da abate. | The miller dressed up as the abbot.
+? Why does the miller say “twenty-two paces” after the millions of miles? | a tiny exact number makes the big one sound measured | he had walked the whole way himself | the abbot had told him the correct figure | millers always count in paces | Precision is the joke.
 
 = Once upon a time a piece of wood | Read the first lines of Pinocchio. | read
 Carlo Collodi, 1883: **— C’era una volta... — Un re! — diranno subito i miei piccoli lettori. — No, ragazzi, avete sbagliato. C’era una volta un pezzo di legno.** Once upon a time there was ... “A king!” my little readers will say at once. No, children, you are wrong. Once upon a time there was a piece of wood.
@@ -566,25 +570,26 @@ build: Put the words in order.
   La folla saccheggiava il forno. | The crowd was looting the bakery.
 ? What lets us see the famine so sharply? | the eyes of a hungry stranger | the tables of bread prices | the speech of the governor | the sermon of a famous monk | He reads snow, then flour, then trouble.
 
-= Two sentences, one author | Compare long and short breath. | words
-Manzoni can write a page in one sentence, and then: **La sventurata rispose.** “The unhappy woman answered.” Three words, and we understand that the nun of Monza has begun an affair that will end in crime. What is left out is louder.
+= Four words open a chapter | Compare long and short breath. | words
+Manzoni can write a page in one sentence. Then chapter eight begins: **“Carneade! Chi era costui?”** Carneades! Who was he? Don Abbondio sits in his armchair with a book and has met a name he does not know, while outside the story is already at his door. Since then **un Carneade** is a person nobody has heard of.
 voc: Style
-  sventurato | unhappy, ill-fated
-  monaca | nun
+  costui | this man, that fellow
+  poltrona | armchair
+  sconosciuto | unknown; stranger
   sottinteso | understood, unspoken
   sobrio | sober, restrained
   effetto | effect
   tralasciare | leave out
 match: Match the device and its effect.
   a long sentence = the eye travels
-  three words = a door shuts
-  “sventurata” = the narrator pities before he judges
+  four words = a door opens
+  a question at the start = we are inside his head
   the unsaid = the reader does the work
 sort: Said or left out?
-  Said: rispose ; sventurata
-  Left out: a chi ; che cosa ; come finì
+  Said: Carneade ; chi era costui
+  Left out: dove siamo ; chi parla ; che ora è
 gap: Choose the word.
-  Tre parole, e il [resto] è sottinteso. | arresto | testo = Three words, and the rest is understood.
+  Poche parole, e il [resto] è sottinteso. | arresto | testo = A few words, and the rest is understood.
   Lo stile è [sobrio]. | sbronzo | sopra = The style is restrained.
 order: Shorten a scene.
   Scrivi tutto quello che è successo.
@@ -730,7 +735,7 @@ voc: Humor
 read: The opposite, retold
   Vedo una vecchia signora con i capelli tinti, truccata e vestita come una ragazza. Mi metto a ridere. | I see an old lady with dyed hair, made up and dressed like a girl. I start laughing.
   Avverto che è il contrario di ciò che una vecchia signora dovrebbe essere. Questo è il comico. | I perceive that she is the opposite of what an old lady should be. That is the comic.
-  Ma poi rifletto: forse non le piace vestirsi così. Forse lo fa perché teme di perdere l’amore del marito, molto più giovane. | But then I reflect: perhaps she does not enjoy dressing like this. Perhaps she does it because she fears to lose the love of her husband, who is much younger.
+  Ma poi rifletto: forse non le piace vestirsi così. Forse lo fa perché teme di restare sola. | But then I reflect: perhaps she does not enjoy dressing like this. Perhaps she does it because she is afraid of being left alone.
   Allora non posso più ridere come prima. Dall’avvertimento sono passato al sentimento del contrario. Questo è l’umorismo. | Now I can no longer laugh as before. From perceiving the opposite I have passed to feeling it. That is humor.
 order: Put the way of the laugh in order.
   Vedo la signora.
@@ -741,7 +746,7 @@ match: Match the word and Pirandello’s sense.
   comico = I notice the opposite
   umorismo = I feel the opposite
   riflessione = the bridge between them
-  il marito giovane = the reason
+  la paura di restare sola = the reason
 gap: Choose the word.
   Il comico è avvertire il [contrario]. | contratto | centrale = The comic is perceiving the opposite.
   Il sentimento del contrario è l’[umorismo]. | umore di | uomo = The feeling of the opposite is humor.
@@ -749,7 +754,7 @@ sort: Comic or humor in his sense?
   Comic: a man slips on a banana skin ; the wrong hat
   Humor: the clown who has just buried his wife ; the old lady, once we know why
 build: Put the words in order.
-  Ha paura di perdere l’amore del marito. | She is afraid of losing her husband’s love.
+  Ha paura di restare sola. | She is afraid of being left alone.
   Non riesco più a ridere come prima. | I can no longer laugh as before.
 ? What must happen between the two laughs? | one asks why | one looks away politely | one tells it to a friend | one puts on a mask as well | Reflection breaks the first laugh.
 talk: The hat
@@ -790,7 +795,7 @@ spot: Find the wrong lines.
   Pinocchio begins with a piece of wood.
   * Lui prendé il treno e scrivé una lettera. :: Strong verbs: prese, scrisse
   Verga lets the village speak.
-  * In the Decameron one old man tells a hundred stories. :: Ten young people tell them
+  * In the Novellino the cook is paid with gold. :: With the sound of a coin
   * “Mezzogiorno” in Manzoni’s first line is twelve o’clock. :: It is the south
 build: Put the words in order.
   Il garzone aprì il libro al segno. | The boy opened the book at the mark.
