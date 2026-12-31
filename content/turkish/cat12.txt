@@ -1,0 +1,768 @@
+= Reading a headline | Read what is left out. | texts
+Headlines drop endings and verbs: **İstanbul'da kar esareti**, “snow captivity in İstanbul”. The past often stands without a person: **Köprü açıldı**.
+voc: Headlines
+  manşet | headline
+  son dakika | breaking news
+  gündem | agenda, the topics of the day
+  açıklama | statement, explanation
+  zam | price rise
+  grev | strike
+  deprem | earthquake
+  seçim | election; choice
+voc: City news
+  belediye | municipality
+  müjde | good news
+  bakan | minister
+match: Match the headline and the section.
+  Ekmeğe zam geldi = economy
+  Derbi berabere bitti = sport
+  Yarın kar bekleniyor = weather
+  Meclis bugün toplanıyor = politics
+  Müze gece de açık = culture
+gap: Choose the word that fits.
+  [Son dakika]: Köprü trafiğe kapandı. | Zam | Seçim = Breaking news: the bridge is closed to traffic.
+  Benzine [zam] geldi. | grev | manşet = The price of gasoline has gone up.
+build: Put the words in order.
+  Bakan yeni bir açıklama yaptı. | The minister made a new statement.
+  Depremde can kaybı yok. | No loss of life in the earthquake.
+? “Belediyeden müjde!” Who gives what? | The municipality gives good news | The news gives a city | The mayor asks a favor | Nobody gives anything | müjde is good news, -den shows the source.
+sort: Good or bad news?
+  Good: müjde ; indirim ; şampiyon oldu
+  Bad: zam ; kaza ; yangın
+
+= Who, what, when, where | Find the facts of a short report. | read
+voc: The report
+  yetkililer | the authorities
+  olay yeri | scene of the event
+  yaralı | injured
+  itfaiye | fire brigade
+  söndürmek | to put out
+  hasar | damage
+  nedeni | its cause
+  soruşturma | investigation
+  yangın çıktı | a fire broke out
+  devam etmek | to continue
+read: Fire in a bakery
+  Beyoğlu'nda bir fırında dün gece yangın çıktı. | A fire broke out last night in a bakery in Beyoğlu.
+  Saat 02.30'da başlayan yangın itfaiye tarafından bir saatte söndürüldü. | The fire, which began at 2:30, was put out by the fire brigade in one hour.
+  Olayda ölen ya da yaralanan olmadı. | Nobody died or was injured in the incident.
+  Yetkililer yangının nedeninin henüz bilinmediğini açıkladı. | The authorities announced that the cause of the fire is not yet known.
+  Fırının sahibi, komşuların sabaha kadar yanında kaldığını söyledi. | The owner of the bakery said that the neighbors had stayed with him until morning.
+match: Match the question and the fact.
+  Nerede? = Beyoğlu'nda bir fırında
+  Ne zaman? = 02.30'da
+  Ne oldu? = yangın çıktı
+  Neden? = henüz bilinmiyor
+  Kim söndürdü? = itfaiye
+gap: Choose the form.
+  Yangın bir saatte söndür[üldü]. | dü | ündü = The fire was put out in an hour.
+  Nedeninin bilinme[diğini] açıkladılar. | yen | mesini = They announced that its cause was not known.
+build: Put the words in order.
+  Olayda yaralanan olmadı. | Nobody was injured in the incident.
+  Soruşturma devam ediyor. | The investigation is continuing.
+? Which line is not needed for the facts, yet stays in the mind? | the neighbors | the hour | the district | the brigade | Good reports leave room for one human line.
+sort: Fact or feeling?
+  Fact: 02.30 ; itfaiye ; hasar
+  Feeling: üzüntü ; teşekkür
+
+= Numbers in the news | Read figures, percentages and changes. | words
+voc: Figures
+  yüzde | percent
+  oran | rate, proportion
+  artış | increase
+  düşüş | fall, decrease
+  yaklaşık | approximately
+  milyon | million
+  ortalama | average
+  geçen yıla göre | compared with last year
+voc: Up and down
+  tırmanmak | to climb
+  gerilemek | to go back, to decline
+  halk | the people, the public
+|Turkish|English
+|**yüzde on**, %10|ten percent (the word comes first)
+|10'**dan** 15'**e** çıktı|it rose from 10 to 15
+|yüzde beş art**tı**|it rose by five percent
+|iki kat**ına** çıktı|it doubled
+match: Match the figure and the words.
+  %50 = yüzde elli, yarısı
+  ×2 = iki katına çıktı
+  1/4 = dörtte bir
+  0 = değişmedi
+gap: Choose the word that fits.
+  Fiyatlar [yüzde] beş arttı. | milyon | oran = Prices rose by five percent.
+  Nüfus 80'den 85 milyon[a] çıktı. | dan | da = The population rose from 80 to 85 million.
+  Ziyaretçi sayısı [düştü]. | yaklaşık | artış = The number of visitors fell.
+build: Put the words in order.
+  Geçen yıla göre yüzde on arttı. | It rose by ten percent compared with last year.
+  Halkın dörtte biri burada yaşıyor. | One quarter of the people live here.
+? A shop writes: “Yüzde elliye varan indirim.” What is promised? | Discounts of at most fifty percent | Everything at half price | Fifty items | Fifty liras off | -e varan: reaching up to.
+sort: Up or down?
+  Up: arttı ; yükseldi ; tırmandı
+  Down: azaldı ; düştü ; geriledi
+
+= Says who? | See how a source is named. | texts
+|Turkish|English
+|Bakan**a göre**|according to the minister
+|Yetkililer ... **belirtti**|the authorities stated
+|... **iddia edildi**|it was claimed
+|... **ileri sürüldü**|it was put forward
+|... **olduğu öğrenildi**|it has been learned that
+voc: Verbs of saying in the news
+  belirtmek | to state
+  iddia etmek | to claim
+  vurgulamak | to stress
+  eklemek | to add
+  yalanlamak | to deny a report
+  doğrulamak | to confirm
+  kaynak | source
+voc: Expert
+  uzman | expert
+  belge | document, proof
+  itiraf etmek | to confess
+order: From a rumor to a fact.
+  iddia ediliyor
+  bir kaynağa göre
+  yetkililer açıkladı
+  belgeyle doğrulandı
+gap: Choose the word that fits.
+  Bakan haberi [yalanladı]: “Doğru değil.” | doğruladı | kaynak = The minister denied the report: “It is not true.”
+  Uzmanlara [göre] kış sert geçecek. | gibi | kadar = According to experts the winter will be hard.
+build: Put the words in order.
+  Şirket haberi doğruladı. | The company confirmed the report.
+  Kaynağın adı açıklanmadı. | The name of the source was not disclosed.
+match: Match the verb and its shade.
+  söyledi = neutral
+  iddia etti = no proof given
+  itiraf etti = against his own interest
+  müjdeledi = with good news
+? “... olduğu iddia edildi.” Who stands behind the claim? | We are not told | The newspaper | A court | The reader | Ask: by whom?
+sort: Careful or careless reading?
+  Careful: Kaynak kim? ; Başka yerde de yazıyor mu?
+  Careless: Başlığı okudum, yeter. ; Hemen paylaşayım.
+
+= The cat in parliament | Read a light news item. | read
+voc: The item
+  meclis | parliament
+  oturum | session
+  milletvekili | member of parliament
+  kürsü | rostrum, speaker’s desk
+  gülüşme | laughter among many
+  oylama | vote, voting
+  ara vermek | to take a break
+  oybirliği | unanimity
+voc: From the hall
+  bütçe | budget
+  yüzünden | because of, for something bad
+  doğruca | straight, directly
+read: An invented report
+  Meclisteki bütçe oturumu dün beklenmedik bir misafir yüzünden kesildi. | Yesterday’s budget session in parliament was interrupted because of an unexpected guest.
+  Kapıdan giren sarı bir kedi doğruca kürsüye çıkıp mikrofonun önüne oturdu. | A ginger cat that came in through the door went straight up to the rostrum and sat down in front of the microphone.
+  Başkan, “Sayın üye, sıranızı bekleyin” deyince salonda gülüşmeler oldu. | When the chairman said: “Honorable member, wait your turn,” there was laughter in the hall.
+  Oturuma on dakika ara verildi. | The session was suspended for ten minutes.
+  Kedinin Meclis bahçesinde kalması oybirliğiyle kabul edildi. | That the cat should stay in the garden of parliament was accepted unanimously.
+  Bir milletvekili bunun yılın ilk oybirliği olduğunu belirtti. | A member stated that it was the first unanimous vote of the year.
+order: Put the report in order.
+  Kedi içeri girdi.
+  Kürsüye çıktı.
+  Başkan onu uyardı.
+  Ara verildi.
+  Oylama yapıldı.
+gap: Choose the form.
+  Kapıdan gir[en] kedi kürsüye çıktı. | diğim | ince mi = The cat that came through the door went up to the rostrum.
+  Oturuma ara ver[ildi]. | di mi | indi = The session was suspended.
+build: Put the words in order.
+  Karar oybirliğiyle kabul edildi. | The decision was accepted unanimously.
+  Sayın üye, sıranızı bekleyin. | Honorable member, wait your turn.
+? Where does the report hide its smile? | In the last line | In the title | In the date | In the word bütçe | One dry sentence says what the writer thinks.
+match: Match the word and its place.
+  kürsü = where one speaks
+  oylama = how one decides
+  bütçe = what is discussed
+  başkan = who leads
+
+= The interview | Follow questions and answers. | talk
+voc: Interviewing
+  röportaj | press interview
+  sunucu | presenter
+  konuk | guest
+  merak | curiosity
+  esinlenmek | to be inspired, with -den
+  zorluk | difficulty
+  sır | secret
+  son olarak | finally
+voc: The tower
+  kule | tower
+  basamak | step of a stair
+  saati kurmak | to wind the clock, to set the alarm
+talk: The clockmaker of the tower
+  Sunucu: Bu kulenin saatini kırk yıldır siz mi kuruyorsunuz? | Is it you who has been winding this tower’s clock for forty years?
+  Usta: Evet, her sabah yüz on iki basamak çıkarım. | Yes, every morning I climb a hundred and twelve steps.
+  Sunucu: En büyük zorluk neydi? | What was the greatest difficulty?
+  Usta: Emekli olmamı istediler. Yerime bir motor aldılar. | They wanted me to retire. They bought a motor in my place.
+  Sunucu: Peki ne oldu? | And what happened?
+  Usta: Elektrik kesildi. Hangimiz çalışıyoruz, bakın. | The electricity went off. See which of us is working.
+match: Match the question and what it opens.
+  Nasıl başladınız? = the beginning
+  En zor an neydi? = a crisis
+  Gençlere ne önerirsiniz? = advice
+  Son olarak ne söylemek istersiniz? = the last word
+gap: Choose the word that fits.
+  [Son olarak] ne söylemek istersiniz? | İlk mi | Konuk = Finally, what would you like to say?
+  Bu öyküyü yazarken neden esinlendi[niz]? | nız | m mi = By what were you inspired when writing this story?
+build: Put the words in order.
+  Kırk yıldır bu saati kuruyorum. | I have been winding this clock for forty years.
+  Başarınızın sırrı nedir? | What is the secret of your success?
+? Open or closed question: which gets the longer answer? | “Neden?” | “... mı?” | Both the same | Neither | Ask how and why, not whether.
+sort: Open or closed?
+  Open: Nasıl başladınız? ; Ne hissettiniz?
+  Closed: Mutlu musunuz? ; Kaç yaşındasınız?
+
+= The report on a place | Read a longer report. | read
+voc: The report
+  zanaat | craft
+  bakır | copper
+  çekiç | hammer
+  dükkân | shop
+  ayakta kalmak | to survive, to stay standing
+  sanayi | industry
+  turist | tourist
+  miras | heritage, inheritance
+voc: From the bazaar
+  yormak | to tire somebody
+  süs | ornament
+  ürün | product
+read: The last hammers
+  Bir zamanlar bu çarşıda yüzden fazla bakırcı çalışırdı. Bugün altı kişi kaldı. | Once more than a hundred coppersmiths worked in this bazaar. Today six remain.
+  Fabrikada yapılan tencereler ucuzlayınca müşteriler azaldı. | When the pots made in factories became cheaper the customers grew fewer.
+  Ayakta kalanlar artık tencere değil, turistler için süs eşyası yapıyor. | Those who survive no longer make pots but ornaments for tourists.
+  Yetmiş yaşındaki Hasan Usta, “Çırak bulamıyoruz” diyor. “Gençler haklı; bu iş kulağı da sırtı da yorar.” | Master Hasan, seventy, says: “We cannot find apprentices. The young are right; this work tires both the ear and the back.”
+  Ancak geçen ay kapısını genç bir kadın çalmış: mühendislik okuyan torunu. | But last month a young woman knocked on his door: his granddaughter, who studies engineering.
+  Şimdi çarşıda yedi çekiç duyuluyor. | Now seven hammers are heard in the bazaar.
+order: Put the report in order.
+  Yüzden fazla bakırcı vardı.
+  Fabrika ürünleri ucuzladı.
+  Altı kişi kaldı.
+  Torunu kapıyı çaldı.
+  Yedi çekiç oldu.
+match: Match the cause and the result.
+  ucuz fabrika tencereleri = az müşteri
+  turistler = süs eşyası
+  yorucu iş = çırak yok
+  torunun gelişi = yedinci çekiç
+gap: Choose the form.
+  Fabrikada yapıl[an] tencereler | en | dığım = pots made in a factory
+  Bu iş kulağı [da] sırtı da yorar. | ne | ya = This work tires both the ear and the back.
+build: Put the words in order.
+  Bugün altı kişi kaldı. | Today six people remain.
+  Artık çırak bulamıyoruz. | We can no longer find apprentices.
+? How does the report say “hope” without the word? | seven hammers instead of six | the price | the tourists | the factory | A number does the work of an adjective.
+sort: Then or now?
+  Then: yüzden fazla usta ; tencere
+  Now: yedi çekiç ; süs eşyası
+
+= Announcements by voice | Catch the key words. | talk
+voc: Over the loudspeaker
+  dikkat | attention
+  anons | announcement
+  rötar | delay
+  kapı numarası | gate number
+  sefer | trip, service, run
+  aktarma | transfer, change
+  kayıp eşya | lost property
+  hareket etmek | to depart, to move
+voc: Station office
+  büro | office
+  değişiklik | change
+  çağrı | call
+talk: At the station
+  Anons: Dikkat dikkat! Ankara seferi yirmi dakika rötarlıdır. | Attention, attention! The Ankara service is twenty minutes late.
+  Elif: Ne dedi? Hangi peron? | What did it say? Which platform?
+  Ali: Peron değil, rötar dedi. Yirmi dakika. | Not platform, it said delay. Twenty minutes.
+  Anons: Sayın Elif Demir, kayıp eşya bürosundan bekleniyorsunuz. | Ms. Elif Demir, you are expected at the lost property office.
+  Elif: Ben bir şey kaybetmedim ki! | But I have not lost anything!
+  Ali: Bavulun nerede? | Where is your suitcase?
+match: Match what you hear and what you do.
+  rötar = wait
+  peron değişikliği = go to another platform
+  aktarma = change trains
+  son çağrı = run
+gap: Choose the word that fits.
+  Tren yirmi dakika [rötarlı]. | aktarma | sefer = The train is twenty minutes late.
+  İzmir'e gitmek için [aktarma] yapmalısınız. | rötar | anons = To go to İzmir you must change.
+build: Put the words in order.
+  Tren üçüncü perondan hareket edecek. | The train will depart from platform three.
+  Kayıp eşya bürosu nerede? | Where is the lost property office?
+? In an announcement, what should you listen for first? | your city or number | the politeness | the music | the speaker’s name | Then the change, then the time.
+sort: Travel or not?
+  Travel: sefer ; peron ; aktarma
+  Shop: indirim ; kasa ; reyon, department
+
+= The same news twice | Compare two tellings. | texts
+Words choose sides: **artış**, increase, or **zam**, price rise; **iddia etti**, claimed, or **açıkladı**, explained; **kalabalık**, a crowd, or **binlerce insan**, thousands.
+voc: Colored words
+  tarafsız | neutral, impartial
+  taraflı | biased
+  olumlu | positive
+  olumsuz | negative
+  abartılı | exaggerated
+  eksik | missing, incomplete
+  üslup | style
+voc: Toll and critic
+  ücret | fee, wage
+  eleştirmek | to criticize
+  gazeteci | journalist
+read: Two papers on one bridge
+  Birinci gazete: “Yeni köprü şehre nefes aldırdı.” | First paper: “The new bridge has let the city breathe.”
+  İkinci gazete: “Yeni köprünün faturası halka çıktı.” | Second paper: “The bill for the new bridge has gone to the people.”
+  Birincisi yolun yirmi dakika kısaldığını yazdı. | The first wrote that the way had become twenty minutes shorter.
+  İkincisi geçiş ücretinin iki katına çıktığını yazdı. | The second wrote that the toll had doubled.
+  İkisi de doğruydu. İkisi de eksikti. | Both were true. Both were incomplete.
+sort: Which paper?
+  First: nefes aldırdı ; yol kısaldı
+  Second: fatura halka çıktı ; ücret arttı
+match: Match the neutral word and the colored one.
+  fiyat artışı = zam yağmuru
+  söyledi = ağzından kaçırdı
+  gitti = kaçtı
+  eleştirdi = yerden yere vurdu
+gap: Choose the word that fits.
+  Haber doğru ama [eksik]. | taraf | üslup = The report is true but incomplete.
+  Gazeteci [tarafsız] olmalı. | abartılı | olumsuz = A journalist must be impartial.
+build: Put the words in order.
+  İkisi de doğru, ikisi de eksik. | Both are true, both are incomplete.
+  Aynı haberi iki gazeteden oku. | Read the same news in two papers.
+? What would a reader of both papers ask next? | How many people save time, and how many cannot pay? | Which paper is prettier? | Who built the paper? | Nothing | Two half truths make a good question.
+
+= Write a short news item | Put facts in order of weight. | texts
+A report is a pyramid turned over: the most important first. The last sentence can be cut without harm.
+voc: Writing news
+  giriş | introduction; entrance
+  gelişme | development
+  sonuç | conclusion, result
+  kısa ve öz | short and to the point
+  alıntı | quotation
+  tarih atmak | to put the date
+  editör | editor
+voc: Cow
+  inek | cow
+  aranmak | to be searched for
+  sağlıklı | healthy
+order: Build the item.
+  Yeşilköy'de kaybolan inek dün bulundu.
+  Hayvan üç gündür aranıyordu.
+  Sahibi onu okulun bahçesinde gördü.
+  “Çocukları seviyor” dedi.
+spot: Which lines do not belong in a report?
+  İnek dün sabah saat yedide bulundu.
+  * Bence inekler çok tatlı. :: an opinion of the writer
+  Sahibi, ineğin sağlıklı olduğunu belirtti.
+  * Bir varmış bir yokmuş, bir inek varmış. :: the opening of a tale
+  * İnek galiba biraz üzgündü sanki. :: guesses without a source
+gap: Choose the form.
+  Kaybol[an] inek bulundu. | en | duğum = The missing cow has been found.
+  Üç gündür ara[nıyordu]. | dı | mış mı = It had been searched for, for three days.
+build: Put the words in order.
+  Kaybolan inek dün bulundu. | The missing cow was found yesterday.
+  İnek okulun bahçesindeydi. | The cow was in the garden of the school.
+match: Match the question and the sentence that answers it.
+  what? = Kaybolan inek bulundu.
+  since when? = Üç gündür aranıyordu.
+  where? = Okulun bahçesinde.
+  who says so? = Sahibi belirtti.
+? Now write about your own day as news: five sentences. What goes first? | the most important fact | the weather | your opinion | the morning | Then let a friend cut the last line.
+
+= I think that | State an opinion.
+|Turkish|English
+|Bence ...|in my opinion
+|Bana göre ...|to my mind
+|... **olduğunu düşünüyorum**|I think that ... is
+|... **olduğuna inanıyorum**|I believe that ... is
+|... **gibi geliyor bana**|it seems to me
+voc: Opinions
+  görüş | view, opinion
+  fikir | idea
+  kanı | conviction
+  açıkçası | frankly
+  şahsen | personally
+  katılmak | to agree, to join, with -e
+  emin olmak | to be sure, with -den
+  karar | decision
+  öyle | so, like that
+gap: Choose the form.
+  Haklı ol[duğunuzu] düşünüyorum. | an | unca = I think that you are right.
+  Bunun doğru olduğu[na] inanıyorum. | nu | ndan = I believe that this is right.
+  Bana [göre] bu karar yanlış. | gibi | kadar = To my mind this decision is wrong.
+build: Put the words in order.
+  Size katılıyorum. | I agree with you.
+  Açıkçası bu fikri beğenmedim. | Frankly, I did not like this idea.
+order: From weak to strong.
+  Bana öyle geliyor.
+  Sanırım öyle.
+  Öyle olduğunu düşünüyorum.
+  Öyle olduğundan eminim.
+? “Size katılıyorum” and “size katılmıyorum”. What does the second say? | I do not agree with you | I will not come | I join you | I am sure | One small -mı-.
+match: Match the verb and its ending.
+  inanmak = -e
+  emin olmak = -den
+  düşünmek = -i
+  katılmak = -e: size
+sort: Agree or disagree?
+  Agree: Kesinlikle! ; Haklısınız.
+  Disagree: Ben öyle düşünmüyorum. ; Emin değilim.
+
+= Disagreeing with grace | Object without breaking the talk. | talk
+voc: Objecting
+  itiraz | objection
+  saygı duymak | to respect, with -e
+  bir bakıma | in a way
+  ne var ki | however
+  yanılmak | to be mistaken
+  öte yandan | on the other hand
+  yanlış anlamayın | do not misunderstand me
+voc: Nonsense
+  saçma | nonsense
+  merkez | center
+  nokta | point
+talk: Cars out of the center?
+  Ayşe: Bence merkeze araba girmemeli. | In my opinion cars should not enter the center.
+  Mehmet: Bir bakıma haklısınız, ne var ki benim dükkânım orada. | In a way you are right; however, my shop is there.
+  Ayşe: Müşterileriniz yürüyerek gelemez mi? | Could your customers not come on foot?
+  Mehmet: Buzdolabı satıyorum! | I sell refrigerators!
+  Ayşe: ... Güzel nokta. Belki sabahları izin verilebilir. | ... Good point. Perhaps it could be allowed in the mornings.
+  Mehmet: İşte buna katılırım. | Now that I agree with.
+order: Put the polite objection in order.
+  Sizi anlıyorum.
+  Bir bakıma haklısınız.
+  Ne var ki bir sorun var.
+  Şöyle yapsak nasıl olur?
+match: Match the blunt line and the graceful one.
+  Yanlış! = Ben biraz farklı düşünüyorum.
+  Saçma! = Bunu tam anlayamadım.
+  Olmaz! = Bu biraz zor görünüyor.
+  Sus da dinle! = Bir şey ekleyebilir miyim?
+gap: Choose the word that fits.
+  [Yanılıyor] olabilirim, ama ... | Saygı | İtiraz = I may be mistaken, but ...
+  Görüşünüze [saygı] duyuyorum. | itiraz | nokta = I respect your view.
+build: Put the words in order.
+  Şöyle yapsak nasıl olur? | How would it be if we did it like this?
+  Buna itirazım var. | I have an objection to this.
+? What ended the quarrel? | One fact and one offer | A louder voice | The police | Silence | Buzdolabı, then “perhaps in the mornings”.
+sort: Opens or closes the talk?
+  Opens: Siz ne düşünüyorsunuz? ; Bir bakıma haklısınız.
+  Closes: Saçma! ; Konuşmaya gerek yok.
+
+= Reasons and examples | Support what you say.
+|Job|Words
+|reason|çünkü, -diği için, bu nedenle
+|example|örneğin, mesela, söz gelimi
+|addition|ayrıca, üstelik, bunun yanı sıra
+|contrast|ancak, oysa, buna karşın
+|end|sonuç olarak, kısacası
+voc: Supporting
+  örneğin | for example
+  mesela | for instance, everyday
+  ayrıca | in addition
+  ancak | however; only
+  bu nedenle | for this reason
+  buna karşın | in spite of this
+  kanıtlamak | to prove
+  kalın | thick
+  kuş | bird
+gap: Choose the word that fits.
+  Yürümek sağlıklıdır; [ayrıca] bedavadır. | ancak | örneğin = Walking is healthy; in addition it is free.
+  Kitap ucuz, [ancak] çok kalın. | ayrıca | bu nedenle = The book is cheap, but very thick.
+  Bazı kuşlar uçamaz, [örneğin] penguenler. | bu nedenle | oysa = Some birds cannot fly, for example penguins.
+order: Build the argument.
+  Bence okullarda bahçe olmalı.
+  Çünkü çocuklar dokunarak öğrenir.
+  Örneğin bizim okulda herkes bir domates yetiştirdi.
+  Ayrıca domatesleri yedik!
+  Kısacası bahçe hem ders hem yemektir.
+sort: Example or reason?
+  Example: örneğin ; mesela
+  Reason: çünkü ; bu nedenle ; -diği için
+build: Put the words in order.
+  Bu nedenle toplantı ertelendi. | For this reason the meeting was postponed.
+  Mesela sen ne yapardın? | You, for instance, what would you do?
+? “Herkes böyle düşünüyor.” Is this a reason? | No, it only counts heads, and nobody counted | Yes, the best | Only in books | Only for young people | Ask: who is everyone?
+match: Match the claim and a fitting support.
+  Bisiklet hızlıdır. = Dün arabayı geçtim.
+  Bu lokanta iyi. = Her akşam dolu.
+  Kış sert geçecek. = Uzmanlar uyarıyor.
+  Uyku önemlidir. = Uykusuzken hata yapıyorum.
+
+= A letter to the editor | Read an argument. | read
+voc: The letter
+  okur | reader
+  köşe yazısı | newspaper column
+  çınar | plane tree
+  kesmek | to cut
+  otopark | car park
+  gölge | shade, shadow
+  asırlık | a century old
+  öneri | proposal
+voc: From the letter
+  inkâr etmek | to deny
+  karşı | against, opposite, with -e
+  alan | area, lot
+read: One tree, forty cars
+  Sayın editör, meydandaki çınarın otopark için kesileceğini gazetenizden öğrendim. | Dear editor, I learned from your newspaper that the plane tree in the square will be cut down for a car park.
+  Otoparka ihtiyacımız olduğunu inkâr etmiyorum; ben de her sabah yer arıyorum. | I do not deny that we need a car park; I too look for a place every morning.
+  Ancak kırk araba için asırlık bir ağacı kesmek, kitap rafı yapmak için kitap yakmaya benzer. | But to cut a century-old tree for forty cars is like burning books to make a bookshelf.
+  Üstelik eski postanenin arkasında boş bir alan var. | Moreover, there is an empty lot behind the old post office.
+  Belediyenin bu öneriyi düşünmesini rica ediyorum. | I request that the municipality consider this proposal.
+  Saygılarımla. Not: Arabam da o çınarın gölgesinde duruyor. | Respectfully. PS: My car too stands in the shade of that plane tree.
+order: Put the parts of the letter in order.
+  the news he heard
+  what he grants the other side
+  a comparison
+  another way out
+  the request
+gap: Choose the word that fits.
+  İhtiyacımız olduğunu [inkâr] etmiyorum. | öneri | gölge = I do not deny that we need it.
+  Belediyenin bunu düşün[mesini] rica ediyorum. | en | düğü = I request that the municipality consider this.
+match: Match the sentence and its strength.
+  ben de her sabah yer arıyorum = he shares the problem
+  kitap yakmaya benzer = an image that stays
+  boş bir alan var = a real solution
+  gölgesinde duruyor = a smile at himself
+build: Put the words in order.
+  Çınarın kesilmesine karşıyım. | I am against the cutting of the plane tree.
+  Boş alan otopark olabilir. | The empty lot can become a car park.
+? Why does he admit that he needs parking? | It makes him fair and harder to dismiss | He changed his mind | He is weak | The editor asked | Grant what is true, then object.
+sort: For the tree or for the car park?
+  Tree: asırlık ; gölge ; tarih
+  Car park: yer sorunu ; her sabah arama
+
+= The debate | Hold a small debate. | talk
+voc: Debate
+  tartışma | discussion, argument
+  konu | subject, topic
+  savunmak | to defend
+  karşı çıkmak | to oppose, with -e
+  söz almak | to take the floor
+  sözünü kesmek | to interrupt
+  uzlaşmak | to reach a compromise
+voc: Abolish
+  kaldırmak | to abolish, to lift
+  bilgi | knowledge, information
+  taraf | side
+talk: Homework, yes or no?
+  Başkan: Konumuz: Ev ödevi kaldırılsın mı? Söz Elif'in. | Our topic: should homework be abolished? Elif has the floor.
+  Elif: Kaldırılsın. Çocukların oyuna da ihtiyacı var. | It should be. Children need play too.
+  Deniz: Karşı çıkıyorum. Tekrar edilmeyen bilgi unutulur. | I object. Knowledge that is not repeated is forgotten.
+  Elif: Peki siz çocukken ödevlerinizi kim yapıyordu? | And who did your homework when you were a child?
+  Deniz: ... Annem. | ... My mother.
+  Başkan: Sözünü kesmeyelim, itiraf ediyor! | Let us not interrupt him, he is confessing!
+match: Match the role and the line.
+  chair = Söz sizin.
+  speaker for = Kaldırılmasını savunuyorum.
+  speaker against = Buna karşı çıkıyorum.
+  audience = Bir soru sorabilir miyim?
+gap: Choose the word that fits.
+  Lütfen [sözümü] kesmeyin. | konumu | karşı = Please do not interrupt me.
+  Sonunda iki taraf [uzlaştı]. | savundu mu | söz aldı = In the end the two sides reached a compromise.
+sort: For or against homework?
+  For: tekrar gerekir ; düzen öğretir
+  Against: oyun zamanı kalmaz ; anneler yapıyor
+build: Put the words in order.
+  Söz almak istiyorum. | I would like to take the floor.
+  Bu görüşü savunuyorum. | I defend this view.
+? What makes Elif’s question strong? | It turns his argument on himself | It is long | It is loud | It is about weather | She asks what she already guesses.
+
+= A paragraph that holds | Write one idea well. | texts
+One paragraph, one idea. First the idea, then reason, example, and a last sentence that lands.
+voc: The paragraph
+  ana fikir | main idea
+  destek | support
+  geçiş | transition
+  tekrar | repetition
+  gereksiz | unnecessary
+  akıcı | fluent
+  taslak | draft
+  düzeltmek | to correct
+  serbest | free
+order: Build the paragraph.
+  Yürümek düşünmenin en ucuz yoludur.
+  Çünkü ayaklar meşgulken akıl serbest kalır.
+  Ben en zor kararlarımı köprüden geçerken verdim.
+  Masada bulamadığım cümle karşı kıyıda beni bekliyordu.
+spot: Which lines break the paragraph?
+  Yürümek düşünmenin en ucuz yoludur.
+  * Köprü 1973'te açıldı. :: true, but not about walking and thinking
+  Ayaklar meşgulken akıl serbest kalır.
+  * Yürümek iyidir, çünkü iyidir. :: repeats, gives no reason
+  * Ayakkabı fiyatları da çok arttı. :: a new topic
+gap: Choose the word that fits.
+  Bu cümle [gereksiz], silebilirsin. | akıcı | destek = This sentence is unnecessary, you can delete it.
+  Önce bir [taslak] yaz, sonra düzelt. | geçiş | tekrar = First write a draft, then correct it.
+build: Put the words in order.
+  Her paragrafta tek bir fikir olsun. | Let there be one single idea in each paragraph.
+  Gereksiz kelimeleri sildim. | I deleted the unnecessary words.
+? What does the last line of the model add? | an image that proves the idea | a new topic | a number | a question | The sentence waits on the other shore.
+match: Match the sentence and its job.
+  first = the idea
+  second = the reason
+  third = the example
+  last = the landing
+
+= Letters for every occasion | Write thanks, apology and complaint. | texts
+voc: Letters
+  şikâyet | complaint
+  teşekkür | thanks
+  ürün | product
+  iade | return, refund
+  mağdur olmak | to suffer a wrong
+  gereğini yapmak | to do what is necessary
+  bilginize | for your information
+  çözüm | solution
+voc: Delay and pain
+  gecikme | delay
+  acı | pain, grief; bitter, hot
+  mağaza | store
+read: A complaint
+  Sayın Yetkili, 12 Mart'ta mağazanızdan bir şemsiye satın aldım. | Dear Sir or Madam, on 12 March I bought an umbrella from your shop.
+  Ürün ilk yağmurda su geçirdi. | The product let water through in the first rain.
+  Fişin fotoğrafını ekte gönderiyorum. | I am sending a photograph of the receipt attached.
+  Ürünün değiştirilmesini ya da ücretin iade edilmesini rica ederim. | I request that the product be exchanged or the price refunded.
+  Çözüm için teşekkür eder, iyi çalışmalar dilerim. | I thank you for a solution and wish you good work.
+order: Put the complaint in order.
+  what you bought and when
+  what went wrong
+  the proof
+  what you want
+  a polite end
+match: Match the occasion and the line.
+  thanks = Yardımlarınız için minnettarım.
+  apology = Gecikme için özür dilerim.
+  complaint = Ürünün değiştirilmesini rica ederim.
+  condolence = Acınızı paylaşıyorum.
+gap: Choose the form.
+  Ücretin iade edil[mesini] rica ederim. | en | diği = I request that the price be refunded.
+  Gecikme [için] özür dilerim. | gibi | kadar = I apologize for the delay.
+build: Put the words in order.
+  Yardımlarınız için çok teşekkür ederim. | Thank you very much for your help.
+  Ürünü iade etmek istiyorum. | I want to return the product.
+? Which line helps a complaint least? | “Rezalet! Bir daha asla!” | the date | the receipt | a clear request | Anger gives the reader nothing to do.
+sort: Fits a formal complaint?
+  Fits: tarih ; fiş ; açık bir istek
+  Does not fit: hakaret, insult ; büyük harflerle bağırmak
+
+= The essay | Plan three parts. | texts
+**Giriş, gelişme, sonuç**: introduction, development, conclusion. Every Turkish pupil knows these three words.
+voc: The essay
+  kompozisyon | school essay
+  deneme | essay; trial
+  plan | plan
+  okuyucu | reader
+  dikkat çekmek | to draw attention
+  özetlemek | to sum up
+  bağlantı | link, connection
+voc: Screen
+  ekran | screen
+  yaşamak | to live
+  düşmek | to fall
+order: Put the plan in order.
+  dikkat çeken bir giriş
+  birinci sebep ve örnek
+  ikinci sebep ve örnek
+  karşı görüş ve cevap
+  sonuç
+match: Match the opening and its kind.
+  Hiç bir gün telefonsuz yaşadınız mı? = a question
+  Dün telefonum denize düştü. = a small story
+  Günde beş saat ekrana bakıyoruz. = a figure
+  “Az konuş, çok dinle” derdi dedem. = a saying
+gap: Choose the word that fits.
+  İlk cümle okuyucunun [dikkatini] çekmeli. | planını | sonucunu = The first sentence must draw the reader’s attention.
+  Sonuçta yeni bir konu [açma]. | özetle | çek = Do not open a new topic in the conclusion.
+build: Put the words in order.
+  Önce plan yap, sonra yaz. | First make a plan, then write.
+  Dün telefonum denize düştü. | Yesterday my phone fell into the sea.
+sort: Opening or ending?
+  Opening: Hiç düşündünüz mü? ; Bir sabah uyandım ve ...
+  Ending: Kısacası ; Sonuç olarak ; O günden beri telefonu evde bırakıyorum.
+? Why give the other side a place in your essay? | Whoever answers it is believed more | To fill the page | To confuse | It is polite only | An objection you name loses its surprise.
+
+= Correct and improve | Edit your own text. | texts
+Read four times: for sense, for order, for endings, and aloud.
+voc: Editing
+  yazım | spelling
+  noktalama | punctuation
+  büyük harf | capital letter
+  kesme işareti | apostrophe
+  anlatım bozukluğu | clumsy wording
+  sadeleştirmek | to simplify
+  gözden geçirmek | to go over, to revise
+  birkaç | a few
+  hiçbir | not any, no
+> Three spellings that trap Turks too: **de, da** “too” is written apart (ben de), the ending **-de, -da** together (evde). **mi** is always apart. **her şey** is two words.
+spot: Find the spelling mistakes.
+  Ben de geliyorum.
+  * Bende geliyorum. :: “I too” is ben de
+  Geliyor musun?
+  * Geliyormusun? :: mi stands apart
+  * Herşey yolunda. :: her şey, two words
+  Ankara'ya gittik.
+  * Kitab'ı okudum. :: an apostrophe only after proper names
+gap: Choose the form.
+  Ali [de] geldi. | 'de | da = Ali came too.
+  Ali'[de] iki kalem var. | de mi | da = Ali has two pens on him.
+  Sen [de] mi geliyorsun? | 'de | da = Are you coming too?
+build: Put the words in order.
+  Yazını yüksek sesle oku. | Read your text aloud.
+  Metni iki kez gözden geçirdim. | I went over the text twice.
+match: Match the long and the simple line.
+  geri iade etmek = iade etmek
+  yaklaşık on civarında = yaklaşık on
+  birlikte beraber = birlikte
+  sebebi ... -den dolayıdır = çünkü
+? What is wrong with “geri iade etmek”? | iade already means giving back | iade is not Turkish | geri is misspelled | Nothing at all | Twice back is once too often.
+sort: Apart or together?
+  Apart: ben de ; gelir mi ; her şey
+  Together: evde ; hiçbir ; birkaç
+
+= A page of your own | Read a model essay and look back at Stage 3. | read
+voc: The essay
+  sessizlik | silence
+  gürültü | noise
+  alışmak | to get used to, with -e
+  karanlık | darkness
+  mahalle | neighborhood
+  mum | candle
+  ışık | light
+  hikâye | story
+voc: From the night
+  saz | saz, the long-necked lute
+  birer birer | one by one
+  kesilmek | to be cut off
+read: The night the lights went out
+  Geçen salı mahallemizde elektrik kesildi ve üç saat gelmedi. | Last Tuesday the electricity went off in our neighborhood and did not come back for three hours.
+  İlk yarım saat herkesin şikâyet ettiğini duydum. | For the first half hour I heard everyone complain.
+  Sonra pencereler açıldı, komşular birbirine mum uzattı. | Then windows were opened, neighbors handed each other candles.
+  Adını on yıldır bilmediğim adamın çok güzel saz çaldığını o gece öğrendim. | That night I learned that the man whose name I had not known for ten years played the saz beautifully.
+  Işıklar gelince önce sevindik, sonra pencereler birer birer kapandı. | When the lights came back we were glad at first, then the windows closed one by one.
+  O günden beri salı akşamları ışığı kapatıyorum. Dün karşı pencerede bir mum yandı. | Since that day I turn off the light on Tuesday evenings. Yesterday a candle was lit in the window opposite.
+order: Put the essay in order.
+  Elektrik kesildi.
+  Herkes şikâyet etti.
+  Komşular mum uzattı.
+  Adam saz çaldı.
+  Pencereler kapandı.
+  Karşıda bir mum yandı.
+gap: One from each category of Stage 3.
+  Karşıdaki adam ünlü bir müzisyen[miş]! | mış | dı mıydı = The man opposite turned out to be a famous musician!
+  Adını bilme[diğim] adam | yen | ince = the man whose name I did not know
+  Işıklar gel[ince] sevindik. | meden | erek = When the lights came we were glad.
+  Pencereler aç[ıldı]. | tı mı | ındı = The windows were opened.
+spot: Find the wrong lines.
+  Bana mum veren kadın komşumdu.
+  * Mumu ben veren kadın komşumdu. :: I act: mumu verdiğim kadın.
+  Duyduğuma göre taşınmışlar.
+  * Pencereleri açıldı komşular. :: passive has no object: Pencereler açıldı.
+  * Bende seni bekledim. :: “I too” is written apart: ben de.
+build: Put the words in order.
+  O gece çok şey öğrendim. | I learned many things that night.
+  Karşı pencerede bir mum yandı. | A candle was lit in the window opposite.
+? What does the last sentence say without saying it? | Someone understood and answers | The electricity is off again | A fire began | The man moved out | Write an ending like that for your own page.

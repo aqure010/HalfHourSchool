@@ -1,0 +1,719 @@
+= Three words for one thing | See the layers of the vocabulary. | texts
+Turkish took words from Arabic and Persian for centuries, from French in the 19th and 20th, and made new ones from its own roots after the language reform of 1932.
+|Older word|From|Newer Turkish word|English
+|mektep|Arabic|okul|school
+|muallim|Arabic|öğretmen|teacher
+|hayat|Arabic|yaşam|life
+|şehir|Persian|kent|city
+|kelime|Arabic|sözcük|word
+voc: Older words
+  mektep | school, older word
+  muallim | teacher, older word
+  tayyare | airplane, older word
+  sual | question, older word
+  cevap | answer
+  misal | example, older word
+  lisan | language, older word
+voc: Roots
+  kök | root
+  sözcük | word, newer
+  yaşam | life, newer
+match: Match old and new.
+  mektep = okul
+  tayyare = uçak
+  sual = soru
+  misal = örnek
+  lisan = dil
+sort: Which layer?
+  From Arabic: kitap ; saat ; cevap
+  From Persian: şehir ; hafta ; pencere
+  From French: bagaj ; kuaför ; asansör
+  Own root: su ; göz ; uçak
+gap: Choose the word that fits.
+  Dedem okula hâlâ “[mektep]” der. | tayyare | sual = My grandfather still says “mektep” for school.
+  Bu [sözcük] yeni, ama kökü eski. | muallim | misal mi = This word is new, but its root is old.
+build: Put the words in order.
+  Bu kelimenin kökü Arapça. | The root of this word is Arabic.
+  Eski ve yeni kelimeler yan yana yaşar. | Old and new words live side by side.
+? hayat and yaşam both live on. Which one stands in the song and which in the science book most often? | hayat in songs, yaşam in textbooks | yaşam in songs only | Both are dead | Neither is used | They share the work between them.
+
+= Why does kitap become kitabı, but saat saati? | Know the habits of borrowed words. | read
+Some borrowed words keep a thin last vowel: saat → saat**i**, kalp → kalb**i**, rol → rol**ü**. The sound is soft although the letters look hard. Others lose a vowel: isim → **ism**i, şehir → **şehr**i.
+voc: Words with their own way
+  isim | name
+  ismi | his or her name
+  şehri | the city, as the object
+  fikri | his or her idea
+  saati | his or her watch
+  kalbi | his or her heart
+  hakkı | his or her right
+voc: Beat
+  atmak | to beat, of the heart; to throw
+  his | feeling
+  oğul | son
+gap: Choose the form.
+  Saat[ler]ce bekledim. | lar | lır = I waited for hours.
+  Senin [ismin] ne? | isimin | isiminin = What is your name?
+  Bu [şehri] çok seviyorum. | şehiri | şehrı = I love this city very much.
+  Kalb[im] hızlı atıyor. | ım | um = My heart is beating fast.
+match: Match the word and its form with -i.
+  fikir = fikri
+  akıl = aklı
+  vakit = vakti
+  resim = resmi
+  hak = hakkı
+sort: Does it lose a vowel?
+  Loses it: isim ; oğul ; burun ; ağız
+  Keeps it: deniz ; kadın ; okul
+build: Put the words in order.
+  Aklıma bir fikir geldi. | An idea came to my mind.
+  Vaktin var mı? | Do you have time?
+? hak becomes hakkı, with a double k. Why? | In Arabic the word ends in a double letter | It is a mistake | To make it louder | It comes from French | So too: his, hissi; zıt, zıddı.
+
+= French at the hairdresser’s | Recognize French words in Turkish clothes. | words
+voc: From French
+  kuaför | hairdresser
+  şoför | driver
+  randevu | appointment
+  bagaj | baggage; trunk of a car
+  asansör | elevator
+  gişe | ticket window
+  abajur | table lamp
+  pantolon | trousers
+voc: Three more
+  plaj | beach
+  kravat | necktie
+  kampüs | campus
+> The spelling follows Turkish sound: chauffeur → **şoför**, abat-jour → **abajur**.
+match: Match the French word and the Turkish one.
+  rendez-vous = randevu
+  coiffeur = kuaför
+  ascenseur = asansör
+  bagage = bagaj
+  guichet = gişe
+gap: Choose the word that fits.
+  Kuaförden [randevu] aldım. | bagaj | gişe = I got an appointment with the hairdresser.
+  [Bagajı] açar mısınız? | Randevuyu | Kuaförü = Would you open the trunk?
+sort: French or English origin?
+  French: plaj ; bisküvi ; kravat
+  English: futbol ; miting ; kampüs
+build: Put the words in order.
+  Asansör bozuk, merdiveni kullanın. | The elevator is out of order, use the stairs.
+  Biletler gişede satılıyor. | Tickets are sold at the window.
+? Why did so many words come from French? | French was the language of science, fashion and diplomacy in the 19th century | Türkiye was a French colony | They sound alike | By law | The doors through which they came: school, theater, railway.
+
+= New words from old roots | See how the reform worked. | texts
+The Turkish Language Association, **Türk Dil Kurumu**, was founded in 1932. It gathered words from villages and old texts, and built new ones from roots and endings.
+|Root|Ending|New word
+|bil-, know|-im|bil**im**, science
+|uç-, fly|-ak|uç**ak**, airplane
+|öğret-, teach|-men|öğret**men**, teacher
+|gör-, see|-ev|gör**ev**, duty
+voc: Made of Turkish roots
+  bilim | science
+  bilgisayar | computer, “knowledge counter”
+  uçak | airplane
+  yazar | writer
+  görev | duty
+  toplum | society
+  buzdolabı | refrigerator, “ice cupboard”
+voc: Around science
+  yıldız | star
+  bilim insanı | scientist
+  radyo | radio
+match: Match the parts and the word.
+  bilgi + sayar = bilgisayar
+  buz + dolabı = buzdolabı
+  uç + ak = uçak
+  yaz + ar = yazar
+  çek + im = çekim, shooting of film
+gap: Choose the word that fits.
+  [Bilim] insanları yeni bir yıldız buldu. | Uçak | Görev = Scientists have found a new star.
+  Yeni bir [bilgisayar] aldım. | toplum | yazar = I bought a new computer.
+build: Put the words in order.
+  Bilgisayar yeni bir sözcüktür. | “Bilgisayar” is a new word.
+  Yazar bu sözcüğü çok sever. | The writer loves this word very much.
+? “bilgisayar” counts what, by its parts? | knowledge | machines | days | money | bilgi + sayar, a word of the late 1960s.
+sort: Made, or borrowed?
+  Made: uçak ; bilgisayar ; öğretmen
+  Borrowed: otomobil ; telefon ; radyo
+
+= Grandmother and granddaughter | Hear two ages of words. | read
+voc: Two ages
+  istirahat etmek | to rest, older word
+  muhabbet | chat; affection
+  müsaade | permission, older word
+  teferruat | details, older word
+  ayrıntı | details, newer word
+  tebessüm | smile, older word
+  gülümseme | smile, newer word
+  zarif | elegant
+voc: From the notebook
+  defter | notebook
+  sayfa | page
+  yalnızca | only
+read: Two dictionaries at one table
+  Ninem “istirahat et” der, annem “dinlen”, ben “biraz takıl” derim. | My grandmother says “repose”, my mother “rest”, I say “chill a bit”.
+  Ninemin kelimeleri yavaş yürür: müsaade, teferruat, tebessüm. | My grandmother’s words walk slowly: leave, particulars, a gentle smile.
+  Bir gün ona “spoiler verme” dedim. “Ne vermeyeyim?” diye sordu. | One day I told her: “Don’t give spoilers.” “What shall I not give?” she asked.
+  Anlattım. Güldü: “Biz ona ‘ağzından kaçırmak’ derdik.” | I explained. She laughed: “We used to call that ‘letting it escape from the mouth’.”
+  O akşam küçük bir defter aldım. Bir sayfa onun, bir sayfa benim. | That evening I bought a small notebook. One page is hers, one page mine.
+match: Match the word and its age.
+  tebessüm = grandmother
+  gülümseme = mother
+  emoji = granddaughter
+  teferruat = grandmother, for details
+gap: Choose the word that fits.
+  [Müsaadenizle] kalkayım. | Tebessüm | Ayrıntı = With your permission, let me take my leave.
+  Bu yalnızca bir [ayrıntı]. | muhabbet mi | müsaade = This is only a detail.
+sort: Older or newer?
+  Older: müsaade ; tebessüm ; istirahat
+  Newer: izin ; gülümseme ; dinlenme
+build: Put the words in order.
+  Bir sayfa onun, bir sayfa benim. | One page is hers, one page mine.
+  Biz ona başka bir şey derdik. | We used to call it something else.
+? What will the notebook hold? | Words of two ages side by side | Recipes | Debts | Songs only | A small dictionary of love.
+
+= Endings that make nouns | Build families of words. | words
+|Ending|Makes|Example
+|-lik|quality, thing for, place|güzel**lik**, göz**lük**, kitap**lık**
+|-ci|person|çay**cı**, yol**cu**
+|-daş|fellow|yol**daş**, meslek**taş**
+|-im, -gi, -ış|act, result|seç**im**, ser**gi**, bak**ış**
+voc: Family words
+  güzellik | beauty
+  kitaplık | bookcase
+  yolcu | traveler
+  yoldaş | companion on the road
+  meslektaş | colleague
+  sergi | exhibition
+  bakış | look, glance
+voc: Fellow citizen
+  vatandaş | citizen
+  iyilik | goodness, a kindness
+  çocukluk | childhood
+match: Match the root and its child.
+  yol = yolcu
+  göz = gözlük
+  ser- = sergi
+  seç- = seçim
+  meslek = meslektaş
+gap: Choose the ending.
+  Çocuk[luk] fotoğraflarım | cu | daş = my childhood photographs
+  Kapı[cı] zili duydu. | lık | daş = The doorman heard the bell.
+  Vatan[daş] olmak istiyor. | cı | lık = He wants to become a citizen.
+build: Put the words in order.
+  Meslektaşlarımla sergiye gittik. | We went to the exhibition with my colleagues.
+  Güzellik gözdedir. | Beauty is in the eye.
+? What is an “anahtarlık”? | a key holder | a key maker | a small key | a lock | A thing for keys.
+sort: Person, thing or quality?
+  Person: yolcu ; meslektaş
+  Thing: gözlük ; kitaplık
+  Quality: güzellik ; iyilik
+
+= Endings that make adjectives and verbs | Turn one word into another. | words
+|Ending|Makes|Example
+|-li, -siz|with, without|tuz**lu**, tuz**suz**
+|-sel|relating to|bilim**sel**, tarih**sel**
+|-gan, -gın|inclined to|unut**kan**, çalış**kan**, kır**gın**
+|-le|a verb from a noun|baş**la**mak, temiz**le**mek
+|-leş|to become|güzel**leş**mek
+|-len|to get|ev**len**mek, hasta**lan**mak
+voc: Built words
+  bilimsel | scientific
+  unutkan | forgetful
+  kırgın | hurt, offended
+  temizlemek | to clean
+  güzelleşmek | to become beautiful
+  hastalanmak | to fall ill
+  tarihsel | historical
+voc: Expert at it
+  uzmanlaşmak | to specialize
+  konuşkan | talkative
+  sessizleşmek | to fall silent
+match: Match the word and the meaning.
+  unutkan = forgets often
+  konuşkan = talks a lot
+  çekingen = holds back
+  sıkılgan = easily shy
+gap: Choose the form.
+  Yarın hava güzel[leşecek]. | laşacak | lik = Tomorrow the weather will turn fine.
+  Dedem çok unut[kan] oldu. | sel | lı = My grandfather has become very forgetful.
+  Kış gelince hasta[landım]. | laştım | ladım = When winter came I fell ill.
+build: Put the words in order.
+  Şehir yağmurdan sonra güzelleşti. | The city became beautiful after the rain.
+  Bana neden kırgınsın? | Why are you hurt by me?
+sort: To become, or to make so?
+  Become: güzelleşmek ; hastalanmak ; yaşlanmak
+  Make so: temizlemek ; güzelleştirmek ; hazırlamak
+? “Türkleşmek”, “sessizleşmek”, “uzmanlaşmak”: what does -leş say? | to become so | to lack it | to sell it | to hate it | To become an expert: uzmanlaşmak.
+
+= Two words make one | Read compounds. | words
+voc: Compounds
+  gecekondu | shanty, “put up at night”
+  ayakkabı | shoe, “foot cover”
+  bugün | today, “this day”
+  cumartesi | Saturday, “after Friday”
+  hanımeli | honeysuckle, “lady’s hand”
+  kuşburnu | rose hip, “bird’s nose”
+  aslanağzı | snapdragon, “lion’s mouth”
+  imambayıldı | stuffed eggplant, “the imam fainted”
+voc: Sky and sea
+  gökkuşağı | rainbow
+  denizaltı | submarine
+  ateşböceği | firefly
+match: Match the compound and its picture.
+  gökkuşağı = the belt of the sky
+  yeryüzü = the face of the ground
+  denizaltı = under the sea
+  ateşböceği = fire insect
+  uyurgezer = sleeps and walks
+gap: Choose the word that fits.
+  Yağmurdan sonra [gökkuşağı] çıktı. | gecekondu | denizaltı = After the rain a rainbow came out.
+  Lokantada [imambayıldı] yedik. | hanımeli | ayakkabı = We ate imambayıldı at the restaurant.
+sort: Plant, dish or thing?
+  Plant: aslanağzı ; hanımeli
+  Dish: imambayıldı ; hünkârbeğendi
+  Thing: buzdolabı ; ayakkabı
+build: Put the words in order.
+  Gökkuşağının altından geçtik. | We passed under the rainbow.
+  Gecekondular bir gecede yapılırdı. | The gecekondus used to be built in one night.
+? Why did the imam faint in “imambayıldı”? | Nobody knows; stories say from delight, or from the price of the oil | He was ill | He fell | It is history | A dish with its own legend.
+
+= Doubling and coloring | Play with sound. | words
+Turkish strengthens an adjective by its first sounds: **bem**beyaz, snow white; **kıp**kırmızı, bright red; **sap**sarı; **yem**yeşil. It also doubles a word with m: kitap **mitap**, books and such.
+voc: Strengthened
+  bembeyaz | snow white
+  kıpkırmızı | bright red
+  masmavi | deep blue
+  simsiyah | jet black
+  yemyeşil | lush green
+  dümdüz | perfectly flat
+  bambaşka | utterly different
+  tertemiz | spotlessly clean
+voc: Sounds that paint
+  şırıl şırıl | rippling, of water
+  pırıl pırıl | sparkling
+  gökyüzü | sky
+match: Match the simple word and the strong one.
+  yalnız = yapayalnız
+  uzun = upuzun
+  boş = bomboş
+  yeni = yepyeni
+  düz = dümdüz
+gap: Choose the word that fits.
+  Deniz [masmavi], gökyüzü de. | kıpkırmızı | simsiyah = The sea is deep blue, and so is the sky.
+  Utanınca yüzü [kıpkırmızı] oldu. | yemyeşil | masmavi = When she was embarrassed her face went bright red.
+  Oda [bomboştu]. | bembeyazdı mı | upuzundu = The room was completely empty.
+build: Put the words in order.
+  Kitap mitap okumaz. | He does not read books or anything of the kind.
+  Karda her yer bembeyazdı. | In the snow everything was snow white.
+? “Para mara yok!” What does mara mean? | nothing by itself: money and the like | coins | a bank | a sea | An echo that throws the word away.
+sort: Echo words: warm or dismissive?
+  Dismissive: kitap mitap ; doktor moktor
+  Warm and vivid: şırıl şırıl ; pırıl pırıl
+
+= The word workshop | Read about how a word is born. | read
+voc: The workshop
+  icat etmek | to invent
+  tutmak | to catch on; to hold
+  unutulmak | to be forgotten
+  önermek | to propose
+  gülünç | ridiculous
+  alay etmek | to make fun, with -le
+  günlük | daily; diary
+  sınav | test, exam
+voc: Keep alive
+  yaşatmak | to keep alive
+  kurum | institution
+  sözlük | dictionary
+read: A word looks for a home
+  Yeni bir kelime önerildiğinde önce herkes güler. | When a new word is proposed everyone laughs at first.
+  “Uçak” da ilk duyulduğunda gülünç gelmiş olmalı: uçan bir şey, o kadar. | “Uçak” too must have sounded ridiculous when first heard: a flying thing, that is all.
+  Sonra bir çocuk onu şaka yapmadan söyler. İşte o gün kelime doğar. | Then a child says it without joking. On that day the word is born.
+  Her kelime tutmaz. Bazıları sözlükte bekler, kimse kapılarını çalmaz. | Not every word catches on. Some wait in the dictionary, and nobody knocks at their door.
+  Bir kelimeyi ne kurum ne yazar yaşatır. Onu bakkalda söyleyen yaşatır. | Neither institute nor writer keeps a word alive. The one who says it at the grocer’s does.
+order: Put the life of a word in order.
+  önerilir
+  herkes güler
+  bir yazar kullanır
+  bir çocuk şakasız söyler
+  sözlükte yaşar
+gap: Choose the form.
+  Yeni bir kelime öner[ildiğinde] herkes güler. | en | mesi = When a new word is proposed everyone laughs.
+  Her kelime tut[maz]. | mez | mış mı = Not every word catches on.
+build: Put the words in order.
+  Bazı kelimeler sözlükte bekler. | Some words wait in the dictionary.
+  Bir kelimeyi halk yaşatır. | The people keep a word alive.
+? According to the text, who decides? | Everyday speakers | The institute | The dictionary | Children only | The grocer’s counter is the last judge.
+sort: Caught on, or stayed odd?
+  Caught on: uçak ; öğretmen ; bilgisayar
+  Stayed odd: çok oturgaçlı götürgeç, a joke for “bus”
+
+= The language of the state | Read official Turkish. | texts
+Official style likes the passive, long nouns and **-mektedir** instead of -iyor: yapıl**maktadır**, it is being done.
+|Everyday|Official
+|yapıyoruz|yapıl**maktadır**
+|vermeniz lazım|vermeniz **gerekmektedir**
+|bu yüzden|bu nedenle, bu itibarla
+|bakın|incelenmesi rica olunur
+voc: Official words
+  dilekçe | petition
+  yönetmelik | regulation
+  yürürlük | force, validity
+  başvurmak | to apply
+  ilgili | the person concerned; relevant
+  gereği | what is necessary
+  arz etmek | to submit respectfully
+  tebliğ | official notice
+voc: Offices
+  makam | office, authority
+  geçerli | valid
+  devam etmekte | in progress
+match: Match the everyday and the official line.
+  Başvurdum. = Başvuruda bulunmuş bulunmaktayım.
+  Cevap verin. = Cevaplanması rica olunur.
+  Geçerli. = Yürürlüktedir.
+  Söylüyorum. = Arz ederim.
+gap: Choose the form.
+  Çalışmalar devam et[mektedir]. | maktadır | iyorsun = The work is continuing.
+  Formun doldurulması gerek[mektedir]. | maktadır | ir misin = The form must be filled in.
+build: Put the words in order.
+  Yeni yönetmelik yürürlüğe girdi. | The new regulation has come into force.
+  Gereğini arz ederim. | I respectfully submit the matter for action.
+? To whom does one write “arz ederim”, to a higher or a lower office? | higher | lower | equal only | nobody | Downward one writes rica ederim.
+sort: Official or everyday?
+  Official: -mektedir ; gereği ; ilgili makam
+  Everyday: -iyor ; lazım ; şu adam
+
+= The petition | Write a dilekçe. | texts
+voc: Parts of a petition
+  makam adı | name of the office
+  konu | subject
+  ad soyad | first name and surname
+  tarih | date
+  imza | signature
+  ek | attachment
+  talep | request
+  gerekçe | reason, justification
+voc: From the stop
+  bank | bench
+  durum | situation
+  çoğunlukla | mostly
+read: A petition for a bench
+  Yeşilköy Belediye Başkanlığına, | To the Mayor’s Office of Yeşilköy,
+  Mahallemizdeki otobüs durağında oturacak yer bulunmamaktadır. | At the bus stop in our neighborhood there is no place to sit.
+  Durağı çoğunlukla hastaneye giden yaşlılar kullanmaktadır. | The stop is used mostly by old people going to the hospital.
+  Durağa bir bank konulması için gereğini saygılarımla arz ederim. | I respectfully submit that what is necessary be done to place a bench at the stop.
+  Ayşe Kaya, 3 Mayıs, imza | Ayşe Kaya, 3 May, signature
+order: Put the petition in order.
+  makam adı
+  durum
+  gerekçe
+  talep
+  tarih ve imza
+match: Match the part and its line.
+  the situation = oturacak yer bulunmamaktadır
+  the reason = yaşlılar kullanmaktadır
+  the request = bir bank konulması
+  the closing = saygılarımla arz ederim
+gap: Choose the form.
+  Durağa bir bank konul[ması] için | an | duğu mu = for a bench to be placed at the stop
+  Oturacak yer bulunma[maktadır]. | mektedir | yacak mı = There is no place to sit.
+build: Put the words in order.
+  Durakta oturacak yer yok. | There is no place to sit at the stop.
+  Bu dilekçeyi kime vereceğim? | To whom shall I give this petition?
+? What gives this petition its force? | One plain fact about who waits there | Long words | The date | Many adjectives | Old people on the way to the hospital.
+sort: Belongs in a petition?
+  Belongs: tarih ; imza ; talep
+  Does not: şaka ; dedikodu ; “öptüm”
+
+= Contracts and conditions | Read small print carefully. | read
+voc: Small print
+  sözleşme | contract
+  madde | article, clause; substance
+  taraflar | the parties
+  yükümlü | obliged, bound, with -le
+  fesih | termination
+  süre | period, term
+  aksi takdirde | otherwise
+  peşin | in advance, in cash
+voc: Notice
+  bildirmek | to notify
+  yazılı | written, in writing
+  uzatmak | to extend
+read: From a rental contract
+  Madde 1. Kira her ayın ilk beş günü içinde peşin olarak ödenir. | Article 1. The rent is paid in advance within the first five days of each month.
+  Madde 2. Kiracı, evi teslim aldığı şekilde geri vermekle yükümlüdür. | Article 2. The tenant is obliged to return the house in the condition in which it was received.
+  Madde 3. Sözleşmeyi bitirmek isteyen taraf bunu bir ay önceden yazılı olarak bildirir. | Article 3. The party who wants to end the contract gives written notice one month in advance.
+  Madde 4. Aksi takdirde sözleşme bir yıl uzatılmış sayılır. | Article 4. Otherwise the contract is considered extended by one year.
+> An invented text for reading practice, not legal advice.
+match: Match the article and what it settles.
+  Madde 1 = when to pay
+  Madde 2 = how to leave the house
+  Madde 3 = how to end it
+  Madde 4 = what happens if one is silent
+sort: What does the contract demand of the tenant?
+  Demanded: peşin ödeme ; yazılı bildirim
+  Not mentioned: evi boyamak ; komşuya selam vermek
+gap: Choose the word that fits.
+  Kiracı evi temiz bırakmakla [yükümlüdür]. | peşindir | fesihtir = The tenant is obliged to leave the house clean.
+  [Aksi takdirde] sözleşme uzatılır. | Peşin | Madde = Otherwise the contract is extended.
+build: Put the words in order.
+  Sözleşmeyi imzalamadan önce okudum. | I read the contract before signing it.
+  Bu madde ne anlama geliyor? | What does this article mean?
+? You want to leave on 1 June. By when must you write? | by 1 May | on 1 June | on 31 May | you need not write | One month in advance.
+
+= A speech at a wedding | Speak in public. | talk
+voc: The speech
+  değerli konuklar | dear guests
+  mutluluk | happiness
+  dilemek | to wish
+  kadeh | glass, goblet
+  çift | couple; pair
+  şahit | witness
+  ömür boyu | for life
+  sözü uzatmak | to speak too long
+voc: Pillow
+  yastık | pillow
+  kocamak | to grow old, together
+  güvenmek | to trust, with -e
+read: The witness speaks
+  Değerli konuklar, beni şahit yaptılar, demek ki güveniyorlar. | Dear guests, they made me their witness, so they must trust me.
+  Elif'i yirmi yıldır tanırım. Deniz'i de ... onun anlattığı kadar. | I have known Elif for twenty years. And Deniz ... as much as she has told.
+  Çok iyi şeyler anlattı. Kötüleri ben sormadım. | She told very good things. The bad ones I did not ask about.
+  Evlilik iki kişinin bir haritaya bakıp ayrı yollar göstermesidir. | Marriage is two people looking at one map and pointing out different roads.
+  Yine de aynı yere varmanızı dilerim. Sözü uzatmayayım: Bir yastıkta kocayın! | May you still arrive at the same place. Let me not go on: grow old on one pillow!
+order: Put the speech in order.
+  greeting
+  who I am to them
+  a small joke
+  one thought
+  the wish
+match: Match the occasion and the wish.
+  wedding = Bir yastıkta kocayın!
+  new baby = Allah analı babalı büyütsün.
+  journey = Yolunuz açık olsun.
+  new house = Güle güle oturun.
+gap: Choose the word that fits.
+  Size ömür boyu [mutluluk] dilerim. | şahit | kadeh = I wish you happiness for life.
+  Sözü [uzatmayayım]. | dileyeyim | varayım = Let me not speak too long.
+build: Put the words in order.
+  Sizi yirmi yıldır tanıyorum. | I have known you for twenty years.
+  Bir yastıkta kocayın! | Grow old on one pillow!
+? What is the best length for this speech? | shorter than the soup stays hot | one hour | three pages | until the music stops | sözü uzatmayayım is a promise to keep.
+sort: Fits the speech?
+  Fits: küçük bir anı ; güzel bir dilek
+  Does not fit: eski sevgililer ; borçlar, debts
+
+= Four ways to say no | Move between registers. | talk
+|Register|“I cannot come”
+|friend|Gelemem ya, işim var.
+|colleague|Maalesef gelemeyeceğim.
+|formal|Katılamayacağım için üzgünüm.
+|official|Toplantıya iştirak edilemeyecektir.
+voc: Registers
+  samimi | sincere, familiar in tone
+  resmî | official, formal
+  argo | slang
+  hitap | form of address
+  nezaket | politeness
+  iştirak etmek | to take part, official
+  üzgünüm | I am sorry
+voc: Slang hello
+  naber | what’s up, slang for ne haber
+  ya | hey, come on, a filler
+  gerisi | the rest of it
+order: From closest to most distant.
+  Gelemem ya.
+  Maalesef gelemeyeceğim.
+  Katılamayacağım için üzgünüm.
+  Toplantıya iştirak edilemeyecektir.
+match: Match the reader and the first line.
+  best friend = Naber?
+  teacher = Hocam merhaba,
+  unknown office = Sayın Yetkili,
+  grandmother = Canım nineciğim,
+gap: Choose the word that fits.
+  Bu mektup çok [resmî], biraz ısıt. | argo | samimi mi = This letter is very formal, warm it up a little.
+  [Hitap] yanlışsa gerisi okunmaz. | Argo | Nezaket mi = If the address is wrong the rest is not read.
+build: Put the words in order.
+  Bu akşam maalesef gelemeyeceğim. | Unfortunately I will not be able to come tonight.
+  Bana sen diyebilirsin. | You may call me “sen”.
+sort: sen or siz?
+  sen: kardeş ; çocuk ; yakın arkadaş
+  siz: müşteri ; yeni tanışılan biri ; öğretmen
+? A friend suddenly writes to you with “siz”. What do you suspect? | He is hurt, or joking | He is several people | He forgot Turkish | He is in the office | Distance is also a message.
+
+= Eyes, hands, hearts | Learn idioms of the body. | words
+voc: Idioms
+  gözden düşmek | to fall from favor, “from the eye”
+  göze girmek | to win favor, “to enter the eye”
+  eli açık | generous, “open-handed”
+  kulak misafiri olmak | to overhear, “to be an ear-guest”
+  başı dönmek | to feel dizzy
+  içi rahat | at ease
+  dili tutulmak | to be speechless
+  ağzı sulanmak | to have one’s mouth water
+  bela | trouble
+  koku | smell
+match: Match the idiom and the moment.
+  ağzı sulanmak = you smell fresh bread
+  dili tutulmak = a wonderful surprise
+  kulak misafiri olmak = a talk on the bus
+  gözden düşmek = you lied to your boss
+  eli açık = he pays for all
+gap: Choose the word that fits.
+  Ekmek kokusundan [ağzım] sulandı. | gözüm | elim = My mouth watered from the smell of bread.
+  Konuşmanıza [kulak] misafiri oldum. | göz | baş = I overheard your talk.
+  Patronun [gözüne] girdi. | ağzına | eline mi = He won the boss’s favor.
+build: Put the words in order.
+  Onu görünce dilim tutuldu. | When I saw her I was speechless.
+  Dedem çok eli açık biriydi. | My grandfather was a very generous person.
+? “Kafayı yemek”, to eat the head, is slang for ... | to go crazy | to be hungry | to study | to win | Kafayı yedim: I lost it.
+sort: Good or bad for you?
+  Good: göze girmek ; içi rahat olmak
+  Bad: gözden düşmek ; başı belada olmak
+
+= Food in the mouth of the people | Learn idioms from the kitchen. | words
+voc: Kitchen idioms
+  çorbada tuzu olmak | to have a small share, “salt in the soup”
+  pişmiş aşa su katmak | to spoil a finished work
+  armut piş ağzıma düş | waiting for things without effort
+  tadı kaçmak | to lose its charm
+  ekmek parası | daily bread, money to live
+  bal gibi | plainly, “like honey”
+  çiğ süt emmek | to be human and fail, “to have sucked raw milk”
+  armut | pear
+  aş | cooked food
+match: Match the idiom and the person.
+  armut piş ağzıma düş = waits for luck
+  pişmiş aşa su katmak = spoils a done deal
+  çorbada tuzu olmak = helped a little
+  ekmek parası peşinde = works to live
+gap: Choose the word that fits.
+  Benim de çorbada [tuzum] olsun. | suyum | balım = Let me add my little share too.
+  Partinin [tadı] kaçtı. | tuzu mu | ekmeği = The party lost its charm.
+build: Put the words in order.
+  Herkes ekmek parası peşinde. | Everyone is after their daily bread.
+  Tam bitirmiştik, pişmiş aşa su kattı. | We had just finished, and he spoiled it all.
+talk: The collection
+  Elif: Ayşe'ye hediye alıyoruz. Katılır mısın? | We are buying a present for Ayşe. Will you join?
+  Ali: Tabii, çorbada benim de tuzum olsun. | Of course, let me add my share too.
+  Elif: On lira mı? Bu tuz değil, biber bile değil! | Ten liras? That is not salt, not even pepper!
+? In “armut piş ağzıma düş” who is told to cook itself? | the pear | the cook | the mouth | the guest | Pear, ripen and fall into my mouth!
+sort: Effort or none?
+  Effort: ekmek parası peşinde koşmak ; kollarını sıvamak, to roll up one’s sleeves
+  None: armut piş ağzıma düş ; yan gelip yatmak, to loll about
+
+= Proverbs | Read the wisdom of short lines. | texts
+**Atasözü**, “word of the ancestors”, is old and belongs to everyone.
+voc: Words of the ancestors
+  damla | drop
+  göl | lake
+  sabır | patience
+  acı | bitter
+  tatlı | sweet
+  sakınmak | to beware, with -den
+  komşu | neighbor
+voc: From the proverbs
+  yorgan | quilt
+  diken | thorn
+  kül | ash
+  yılan | snake
+match: Match the proverb and the sense.
+  Damlaya damlaya göl olur. = small things add up
+  Gülü seven dikenine katlanır. = love bears the thorns
+  Bir elin nesi var, iki elin sesi var. = help makes the work
+  Ayağını yorganına göre uzat. = live within your means
+  Dost kara günde belli olur. = trouble shows the friend
+gap: Choose the word that fits.
+  Damlaya damlaya [göl] olur. | gül | komşu = Drop by drop it becomes a lake.
+  Komşu komşunun [külüne] muhtaçtır. | gülüne | gölüne = A neighbor needs even the ashes of a neighbor.
+  Tatlı dil [yılanı] deliğinden çıkarır. | kediyi | komşuyu = A sweet tongue brings the snake out of its hole.
+build: Put the words in order.
+  Damlaya damlaya göl olur. | Drop by drop it becomes a lake.
+  Dost kara günde belli olur. | A friend shows himself on a black day.
+sort: About speech or about friends?
+  Speech: Tatlı dil yılanı deliğinden çıkarır. ; Söz gümüşse sükût altındır.
+  Friends: Dost kara günde belli olur. ; Komşu komşunun külüne muhtaçtır.
+? “Ayağını yorganına göre uzat”: stretch your feet according to your quilt. Who needs it today? | someone with five credit cards | a doctor | a cook | a tall child only | Spend what you have.
+
+= Proverbs that quarrel | Use a proverb at the right moment. | talk
+voc: At the right moment
+  çelişmek | to contradict each other
+  yerinde | fitting, in place
+  abartmak | to overdo
+  kulağa küpe | a lesson to remember, “an earring for the ear”
+  nasihat | advice, admonition
+  boşuna | in vain
+  acele | haste
+  şeytan | devil
+  küpe | earring
+|One says|Another says
+|Acele işe şeytan karışır. The devil meddles in hasty work.|Erken kalkan yol alır. The early riser gets far.
+|Bir elin nesi var, iki elin sesi var. Two hands make a sound.|Horozu çok olan köyün sabahı geç olur. Where there are many roosters, morning comes late.
+talk: Two grandfathers
+  Dede: Acele işe şeytan karışır, oğlum. | The devil meddles in hasty work, my son.
+  Rıza: Yok! Erken kalkan yol alır! | No! The early riser gets far!
+  Ali: Hanginizi dinleyeyim? | Which of you shall I listen to?
+  Dede: Beni! | Me!
+  Rıza: Beni! | Me!
+  Nine: Çorba soğuyor. O da bir atasözü. | The soup is getting cold. That too is a proverb.
+match: Match the moment and the proverb.
+  he signs without reading = Acele işe şeytan karışır.
+  she starts at six = Erken kalkan yol alır.
+  he saves coins = Damlaya damlaya göl olur.
+  she forgives an enemy = Tatlı dil yılanı deliğinden çıkarır.
+gap: Choose the word that fits.
+  Acele işe [şeytan] karışır. | yılan | komşu = The devil meddles in hasty work.
+  Bu söz kulağıma [küpe] oldu. | nasihat | acele = This word became a lesson for me.
+build: Put the words in order.
+  Çorba soğuyor, haydi sofraya! | The soup is getting cold, come to the table!
+  Bu iki söz birbiriyle çelişiyor. | These two sayings contradict each other.
+? How many proverbs does a good talk need? | one, at the right moment | one in each sentence | none, ever | ten | Salt, not soup.
+sort: Haste or patience?
+  Haste: Erken kalkan yol alır.
+  Patience: Sabreden derviş muradına ermiş. ; Acele işe şeytan karışır.
+
+= The market of words | Read a text full of layers and look back. | read
+voc: The market
+  sahaf | dealer in old books
+  tozlu | dusty
+  kapak | cover
+  ithaf | dedication in a book
+  mürekkep | ink
+  pazarlık | bargaining
+  kıymet | value, older word
+  değer | value
+voc: From the shop
+  şart | condition
+  akraba | relative
+  kopuk | torn off
+read: At the sahaf’s
+  Sahafta eski bir sözlük buldum; kapağı kopuk, sayfaları sapsarıydı. | At the old bookseller’s I found an old dictionary; its cover was torn off, its pages were all yellow.
+  İlk sayfada mürekkeple yazılmış bir ithaf vardı: “Kelimesiz kalma.” | On the first page there was a dedication written in ink: “Do not be left without words.”
+  “Ne kadar?” dedim. “Kıymeti yok” dedi sahaf, “değeri var.” | “How much?” I said. “It has no price,” said the dealer, “it has worth.”
+  İki kelimenin arasındaki farkı ilk o gün anladım. | That day I understood for the first time the difference between the two words.
+  Pazarlık ettik, çay içtik, akraba çıktık. | We bargained, drank tea, and turned out to be related.
+  Sözlüğü bana verdi. Bir şartla: Ben de bir kelime bırakacaktım. | He gave me the dictionary. On one condition: I too was to leave a word.
+match: Match the word and its layer.
+  sahaf = from Arabic
+  sapsarı = strengthened adjective
+  akraba çıkmak = everyday idiom
+  sözlük = built from söz
+gap: Use what this category taught.
+  Sayfaları [sapsarıydı]. | sarıcıydı | sarısızdı = Its pages were all yellow.
+  Kelime[siz] kalma. | li | ci = Do not be left without words.
+  Kütüphane pazar günleri kapalı bulun[maktadır]. | mektedir | uyor musun = The library is closed on Sundays.
+  Damlaya damlaya [göl] olur. | söz | çöl = Drop by drop it becomes a lake.
+spot: Find the wrong lines.
+  Dilekçemi imzaladım.
+  * Arkadaşıma “gereğini arz ederim” yazdım. :: official style to a friend
+  Bu şehri seviyorum.
+  * Senin isimin ne? :: the vowel drops: ismin
+  * Deniz mapmavi. :: the strong form is masmavi
+build: Put the words in order.
+  Ben de bir kelime bırakacağım. | I too will leave a word.
+  Kıymeti yok, değeri var. | It has no price, it has worth.
+? Which word would you leave in the dictionary? Say why in Turkish. What form gives the reason? | çünkü or -diği için | -ince | -meden | -mektedir | Write it on paper: Kelimem ... çünkü ...

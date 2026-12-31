@@ -1,0 +1,740 @@
+= Show, do not tell | Build a scene from small things. | texts
+“Yaşlı ve fakirdi”, he was old and poor, tells. “Ceketinin düğmesi başka renkti”, a button of his jacket had another color, shows.
+voc: Small things
+  düğme | button
+  ceket | jacket
+  buhar | steam
+  çatlak | crack, cracked
+  leke | stain
+  nefes | breath
+  ima etmek | to hint
+voc: Fold and cover
+  katlamak | to fold
+  takvim | calendar
+  kaplamak | to cover
+  işaret etmek | to signal, to point, with -e
+match: Match the plain statement and the line that shows it.
+  Üşüyordu. = Ellerini çay bardağına sarmıştı.
+  Zengindi. = Saatine bakmadan şoförüne işaret etti.
+  Heyecanlıydı. = Kapıyı üç kez kontrol etti.
+  Yalnızdı. = Sofraya iki tabak koyup birini kaldırdı.
+sort: Tells or shows?
+  Tells: Çok üzgündü. ; Oda eskiydi.
+  Shows: Mektubu katlayıp açtı, yine katladı. ; Duvardaki takvim iki yıl öncesini gösteriyordu.
+gap: Choose the word that fits.
+  Ceketinin [düğmesi] eksikti. | buharı | nefesi = A button was missing from his jacket.
+  Çayın [buharı] camı kapladı. | lekesi | düğmesi = The steam of the tea covered the window.
+build: Put the words in order.
+  Takvim iki yıl öncesini gösteriyordu. | The calendar showed a date two years back.
+  Mektubu katlayıp cebine koydu. | He folded the letter and put it in his pocket.
+? “Sofraya iki tabak koyup birini kaldırdı.” What happened before the story began? | Someone who used to eat there is gone | A guest is late | He is on a diet | A plate broke | One gesture tells the loss.
+
+= The room at dawn | Read a scene for its senses. | read
+voc: At dawn
+  şafak | dawn
+  musluk | tap
+  damlamak | to drip
+  perde | curtain
+  aralık | half-open; December
+  yastık | pillow
+  kıpırdamak | to stir, to move slightly
+  gıcırdamak | to creak
+voc: Sounds as nouns
+  gıcırtı | creaking
+  öbür | the other
+  yarı | half
+read: Before the alarm
+  Musluk damlıyordu. Bir. Bir daha. Sonra uzun bir ara. | The tap was dripping. One. One more. Then a long pause.
+  Aralık perdeden giren ışık yastığın öbür yarısına kadar gelip durdu. | The light that came in through the half-open curtain reached the other half of the pillow and stopped.
+  Orası düzdü. | It was flat there.
+  Alt kattan taze ekmek kokusu geldi; fırıncı kalkmış demek. | The smell of fresh bread came from below; so the baker was up.
+  Merdiven gıcırdadı. Kıpırdamadı. Gıcırtı üçüncü kata çıkıp başka bir kapıda bitti. | The stairs creaked. She did not stir. The creaking went up to the third floor and ended at another door.
+  Musluk damlıyordu. | The tap was dripping.
+match: Match the sense and the line.
+  hearing = musluk damlıyordu
+  sight = aralık perdeden giren ışık
+  smell = taze ekmek kokusu
+  touch = orası düzdü
+order: Put the scene in order.
+  the tap
+  the light on the pillow
+  the smell of bread
+  the stairs
+  the tap again
+gap: Choose the form.
+  Perdeden gir[en] ışık | dik | ip = the light that comes in through the curtain
+  Merdiven gıcır[dadı]. | dattı mı | danır = The stairs creaked.
+build: Put the words in order.
+  Orası bomboştu. | It was quite empty there.
+  Gıcırtı başka bir kapıda bitti. | The creaking ended at another door.
+? What is she waiting for? | Someone’s step at her own door | The baker | The alarm | The plumber | The text never says it.
+
+= Rhythm: long and short | Feel the length of sentences. | texts
+Short sentences hurry or strike. Long ones carry. Prose needs both.
+voc: Rhythm
+  ritim | rhythm
+  kesik | broken off, cut
+  akış | flow
+  vurgu | stress, emphasis
+  duraklama | pause
+  hız | speed
+  denge | balance
+voc: By hours
+  saatlerce | for hours
+  baka baka | looking and looking
+  tarla | field
+order: From shortest to longest.
+  Durdu.
+  Kapının önünde durdu.
+  Yıllardır geçmediği kapının önünde durdu.
+  Yıllardır geçmediği kapının önünde, elinde anahtarla durdu.
+sort: What does the rhythm do?
+  It hurries: Koştu. Düştü. Kalktı. Koştu.
+  It carries: Trenin penceresinden akıp giden tarlalara baka baka, ne düşündüğünü bilmeden, saatlerce oturdu.
+  It strikes: Bütün yaz bekledi, mektuplar yazdı, yollara baktı. Gelmedi.
+gap: Choose the word that fits.
+  Koştu. Düştü. [Kalktı]. | Kalkmaktadır | Kalkınca = He ran. He fell. He got up.
+  Bütün yaz bekledi. [Gelmedi]. | Gelmeden | Gelirken = He waited all summer. She did not come.
+build: Put the words in order.
+  Elinde anahtarla durdu. | He stood with the key in his hand.
+  Saatlerce pencereden baktı. | She looked out of the window for hours.
+? After a long sentence, a one-word sentence ... | falls like a stone | is a mistake | must be a question | is polite | Gelmedi.
+match: Match the term and the English.
+  virgül = comma
+  nokta = full stop
+  üç nokta = ellipsis
+  soru işareti = question mark
+
+= Where to put the weight | Move words for emphasis. | texts
+The place just before the verb is the strongest. Words **after** the verb are an afterthought, soft or poetic: **devrik cümle**, the inverted sentence.
+|Sentence|What it stresses
+|Ali dün İzmir'e gitti.|to İzmir
+|İzmir'e dün Ali gitti.|Ali
+|İzmir'e Ali dün gitti.|yesterday
+|Gitti Ali, dün, İzmir'e.|he is gone; the rest trails off
+voc: Weight
+  devrik cümle | inverted sentence
+  kurallı cümle | regular sentence, verb last
+  sıra | order; turn
+  yüklem | predicate
+  vurgulamak | to stress
+  yumuşak | soft
+  şiirsel | poetic
+  sessizce | silently
+  topik | topic, in grammar
+match: Match the question and the answer.
+  Kim gitti? = İzmir'e Ali gitti.
+  Nereye gitti? = Ali İzmir'e gitti.
+  Ne zaman gitti? = Ali İzmir'e dün gitti.
+  Gitti mi? = Gitti, evet.
+sort: Regular or inverted?
+  Regular: Seni bekledim. ; Kar yağıyor.
+  Inverted: Bekledim seni. ; Yağıyor kar, sessizce.
+build: Put the words in order.
+  Bu kitabı bana dedem verdi. | It was my grandfather who gave me this book.
+  Bana bunu dün söyledin. | It was yesterday that you told me this.
+gap: Choose the words that fit the question.
+  Kim kırdı? Camı [çocuklar kırdı]. | kırdı çocuklar mı | dün kırdı = Who broke it? The children broke the window.
+  Ne zaman geldin? Eve [dün geldim]. | ben geldim | geldim mi = When did you come? I came home yesterday.
+? In talk one hears “Çok güzeldi film.” Why is film at the end? | The feeling comes first, the topic is added | It is wrong | It is a question | To sound official | Speech inverts all the time.
+
+= A street in five sentences | Write a scene of your own. | texts
+voc: For your scene
+  gözlemlemek | to observe
+  ayrıntı | detail
+  seçmek | to choose
+  silmek | to delete
+  koku | smell
+  ses | sound
+  hareket | movement
+voc: From the street
+  sepet | basket
+  sarkmak | to hang down
+  bir anda | in an instant
+read: A model
+  Köşedeki simitçi bozuk paraları cebinde şıngırdatıyor. | The simit seller at the corner jingles the coins in his pocket.
+  Bir kedi, park etmiş arabanın sıcak kaputunda uyuyor. | A cat sleeps on the warm hood of a parked car.
+  Üçüncü kattan sarkan sepete bir ekmek konuyor, sepet yavaşça yükseliyor. | A loaf is put into a basket hanging from the third floor, the basket slowly rises.
+  Okul zili çalıyor, sokak bir anda çocuk doluyor. | The school bell rings, the street is at once full of children.
+  Kedi bir gözünü açıyor, sonra kapatıyor. | The cat opens one eye, then closes it.
+order: Put the work in order.
+  Sit for ten minutes and look
+  Note twenty details
+  Choose five
+  Give each a verb that moves
+  Delete the adjectives you do not need
+match: Match the detail and its sense.
+  şıngırdayan paralar = sound
+  sıcak kaput = touch
+  sarkan sepet = sight
+  taze simit = smell
+gap: Choose the form.
+  Üçüncü kattan sark[an] sepet | en | tığı = the basket hanging from the third floor
+  Sepet yavaş[ça] yükseliyor. | çe | lık = The basket rises slowly.
+build: Put the words in order.
+  Kedi bir gözünü açıp kapattı. | The cat opened and closed one eye.
+  Sokak bir anda çocuk doldu. | The street was at once full of children.
+? What holds the model together? | the cat, at the start and at the end | the school | the price | the date | A frame of sleep around the noise.
+sort: Keep or delete?
+  Keep: one moving verb ; one odd detail
+  Delete: “çok çok güzel” ; a list of ten colors
+
+= Who is speaking? | Recognize the narrator. | texts
+|Narrator|Turkish form|Effect
+|I|gördüm, gittim|near, partial
+|he, she|gördü, gitti|wider
+|hearsay|görmüş, gitmiş|tale, irony
+|we, the village|görürdük, bilirdik|a chorus
+voc: The narrator
+  anlatıcı | narrator
+  bakış açısı | point of view
+  kahraman | main character
+  tanrısal | all-knowing, “godlike”
+  güvenilmez | unreliable
+  koro | chorus
+  iç ses | inner voice
+voc: Pale and startled
+  irkilmek | to give a start
+  solmak | to fade, to grow pale
+  neredeyse | almost
+match: Match the sentence and the narrator.
+  O sabah evden erken çıktım. = I
+  O sabah Elif evden erken çıktı. = he, she
+  Bir sabah kız evden erken çıkmış. = hearsay
+  Onun erken çıktığını hepimiz görürdük. = the village
+gap: Choose the form for the narrator.
+  Biz çocuklar ondan kork[ardık]. | tum | muşsun = We children used to be afraid of him.
+  Bir zamanlar bu evde bir dev yaşar[mış]. | dık | sın = Once upon a time a giant used to live in this house.
+sort: Can the narrator know it?
+  “I” can know: Kapı çaldı, irkildim. ; Yüzü solmuştu.
+  Only the all-knowing one: O anda, iki sokak ötede, Ali de aynı şeyi düşünüyordu.
+build: Put the words in order.
+  Hepimiz onu tanırdık. | We all knew him.
+  Bunu bana kimse anlatmadı. | Nobody told me this.
+? A narrator says: “Ben asla yalan söylemem. Neredeyse asla.” What is he? | unreliable | all-knowing | absent | a chorus | “Almost never.”
+
+= Dialogue | Let people reveal themselves. | texts
+In print a Turkish dialogue uses a dash **—** or quotation marks. Good talk goes past the question.
+voc: Dialogue
+  diyalog | dialogue
+  konuşma çizgisi | dash that opens speech
+  suskunluk | silence, not speaking
+  geçiştirmek | to brush aside, to evade
+  ağız | mouth; way of speaking, dialect
+  şive | accent
+  kekelemek | to stammer
+  demlemek | to brew, of tea
+  hadi | come on, spoken form of haydi
+talk: Two people, one suitcase
+  Elif: Çay ister misin? | Would you like tea?
+  Mehmet: Trenim altıda. | My train is at six.
+  Elif: Yeni demledim. | I have just made it.
+  Mehmet: Yağmur da başladı. | And it has begun to rain.
+  Elif: Şemsiyeyi al. | Take the umbrella.
+  Mehmet: O senin. | It is yours.
+match: Match the line and what is under it.
+  Çay ister misin? = do not go yet
+  Trenim altıda. = I have decided
+  Şemsiyeyi al. = I still care
+  O senin. = I will not have to bring it back
+gap: Choose the word that fits.
+  Soruyu gülerek [geçiştirdi]. | kekeledi | demledi = He brushed the question aside with a laugh.
+  Heyecandan [kekelemeye] başladı. | geçiştirmeye | demlemeye = He began to stammer with excitement.
+build: Put the words in order.
+  Çayı yeni demledim. | I have just made the tea.
+  Trenim altıda kalkıyor. | My train leaves at six.
+? Nobody says “goodbye” here. Where is it? | in “O senin” | in the tea | in the rain | nowhere | He gives back the last thing they share.
+sort: Living talk or stiff talk?
+  Living: Yok ya, sonra bakarız. ; E, hadi o zaman.
+  Stiff: Bildiğin üzere kardeşim olan Ali ... ; Bugün, yani 3 Mayıs'ta, annemiz ...
+
+= Voices from three doors | Hear class, age and place in speech. | read
+voc: Voices
+  gari | already, now, Aegean dialect
+  uşak | lad, in the Black Sea region; servant
+  evladım | my child, said by the old
+  kanka | buddy, slang
+  zat | person, very formal
+  buyurun | please, here you are
+  he | yes, village speech
+  aynen | exactly, right, slang for agreement
+  yıkılmak | to be pulled down, to collapse
+read: One question, three answers
+  “Affedersiniz, postane nerede?” | “Excuse me, where is the post office?”
+  Birinci kapı: “Evladım, eski sinemayı bilir misin? Bilmezsin tabii, sen doğmadan yıkıldı.” | First door: “My child, do you know the old cinema? Of course not, it was pulled down before you were born.”
+  İkinci kapı: “Kanka telefonun yok mu, haritaya baksana.” | Second door: “Buddy, have you no phone? Look at the map.”
+  Üçüncü kapı: “Zatıaliniz sola teveccüh buyurursanız karşınıza çıkacaktır.” | Third door: “If your honor would deign to turn left, it will appear before you.”
+  Postane sokağın sonundaydı. Üçü de haklıydı. | The post office was at the end of the street. All three were right.
+match: Match the door and the speaker.
+  first = an old woman with memories
+  second = a student
+  third = a retired official
+  the street = the one who asks
+sort: Whose words?
+  Old: evladım ; eskiden burada ...
+  Young: kanka ; aynen
+  Formal: zatıaliniz ; teveccüh buyurmak
+gap: Choose the word that fits.
+  [Evladım], bir çayımı iç. | Kanka mı | Zatıaliniz = My child, drink a tea with me.
+  Sen doğ[madan] yıkıldı. | meden | duktan = It was pulled down before you were born.
+build: Put the words in order.
+  Postane sokağın sonundaydı. | The post office was at the end of the street.
+  Haritaya baksana! | Look at the map, will you!
+? What does “baksana” add to “bak”? | a push: why don’t you look | politeness of an office | the past | a doubt | -sana, -sene urges a friend.
+
+= The inner voice | Slip into a character’s head. | texts
+**Serbest dolaylı anlatım**, free indirect style: the narrator speaks with the character’s words, without “he thought”. “Saate baktı. Beş. **Gelmezdi artık. Gelir miydi?**”
+voc: Inside
+  düşünce | thought
+  kuşku | doubt
+  pişmanlık | regret
+  umutsuz | hopeless
+  mırıldanmak | to murmur
+  içinden | inwardly, to oneself
+  belli etmemek | not to let it show
+  işte | there, that’s it, you see
+  sanki | as if; after all, in questions
+sort: Narrator or character’s head?
+  Narrator: Saate baktı. ; Kapıyı kapattı.
+  Character’s head: Gelmezdi artık. ; Ne diye bekliyordu sanki? ; Keşke aramasaydı.
+match: Match the style and the line.
+  direct = “Gelmeyecek” dedi.
+  indirect = Gelmeyeceğini düşündü.
+  free indirect = Gelmeyecekti işte.
+  description = Kapıya baktı.
+gap: Choose the form.
+  Saate baktı. Gel[mezdi] artık. | mazdı | meli = She looked at the clock. He would not come now.
+  Ne diye bekli[yordu] sanki? | yor musun | yecek mi = What was she waiting for, after all?
+build: Put the words in order.
+  Üzüldüğünü belli etmedi. | He did not let his sadness show.
+  İçinden ona kadar saydı. | She counted to ten to herself.
+order: Move from outside to inside.
+  Kadın pencerede oturuyordu.
+  Saate baktı.
+  Beş olmuştu.
+  Gelmezdi artık.
+  Gelir miydi?
+? What tells you that “Gelir miydi?” is hers and not the narrator’s? | It doubts, and only she has reason to | It is short | It is a question mark | It is in the past | The narrator knows the end.
+
+= Three voices, one accident | Read a scene told three times. | read
+voc: The accident
+  kaza | accident
+  fren | brake
+  tanık | witness
+  tutanak | official record
+  sürücü | driver
+  bisikletli | cyclist
+  çarpmak | to hit, to crash into, with -e
+  haksızlık | injustice
+  yemin etmek | to swear, to take an oath
+  saniye | second of time
+read: At the crossroads
+  Tutanak: Saat 08.40'ta bir otomobil bir bisiklete çarpmıştır. Yaralanan yoktur. | Record: At 8:40 a car hit a bicycle. There are no injured.
+  Sürücü: Işık yeşildi, yemin ederim yeşildi. Birden önüme çıktı, elinde de bir pasta vardı! | Driver: The light was green, I swear it was green. Suddenly he appeared in front of me, and he had a cake in his hand!
+  Bisikletli: Pastayı düşündüm. O bir saniyede yalnızca pastayı düşündüm. Kızım altı yaşına giriyordu. | Cyclist: I thought of the cake. In that one second I thought only of the cake. My daughter was turning six.
+  Karşı dükkândaki kadın: İkisi de yerde oturmuş, asfalttan krema yiyorlardı. Gülüyorlardı. | The woman in the shop opposite: Both were sitting on the ground, eating cream off the asphalt. They were laughing.
+match: Match the voice and what it cares about.
+  tutanak = the hour and the facts
+  sürücü = his innocence
+  bisikletli = the cake and the daughter
+  the shop woman = what came after
+sort: Which past, and why?
+  Official: çarpmıştır ; yoktur
+  Spoken: çıktı ; yeşildi
+  Painted: yiyorlardı ; gülüyorlardı
+gap: Choose the form.
+  Bir otomobil bisiklete çarp[mıştır]. | ıyordu | ardık = A car hit a bicycle (official record).
+  Yerde oturmuş krema yi[yorlardı]. | yecekler | mişim = They were sitting on the ground eating cream.
+build: Put the words in order.
+  Birden önüme çıktı. | He suddenly appeared in front of me.
+  Kızım altı yaşına giriyordu. | My daughter was turning six.
+? Which voice knows the end best? | the shop woman | the record | the driver | the cyclist | She has nothing to defend.
+order: Put the morning in order.
+  Bisikletli pastayı aldı.
+  Araba bisiklete çarptı.
+  Pasta yere düştü.
+  İkisi yere oturdu.
+  Birlikte güldüler.
+
+= The Turkish short story | Learn a few names and dates. | texts
+**Ömer Seyfettin** (1884–1920) made the short story in plain Turkish popular. After him came writers such as **Sait Faik Abasıyanık** (1906–1954), who wrote of fishermen and wanderers of İstanbul, and **Sabahattin Ali** (1907–1948), who wrote of Anatolia and of lonely hearts.
+voc: The story
+  öykü | short story, newer word
+  hikâye | story
+  roman | novel
+  olay örgüsü | plot
+  düğüm | knot; crisis of the plot
+  çözüm | solution, resolution
+  yalın | plain, unadorned
+voc: Climax and war
+  doruk | summit, peak
+  savaş | war
+  bağımsızlık | independence
+match: Match the writer and the note.
+  Ömer Seyfettin = plain language, a surprise at the end
+  Sait Faik = fishermen, islands, small moments
+  Sabahattin Ali = Anatolia, injustice, love
+  Halide Edip = novels of the war of independence
+order: Put the parts of a classic plot in order.
+  giriş
+  olay başlar
+  düğüm
+  doruk noktası, climax
+  çözüm
+gap: Choose the word that fits.
+  Hikâyenin [düğümü] ikinci sayfada atılıyor. | çözümü mü | romanı = The knot of the story is tied on the second page.
+  Dili çok [yalın], her kelime yerinde. | düğüm | öykü = His language is very plain, every word is in place.
+sort: Story of event or story of moment?
+  Event: a theft, a trial, a surprise ; a plan that fails
+  Moment: a man looks at the sea ; two people do not say goodbye
+build: Put the words in order.
+  Bu öyküyü bir nefeste okudum. | I read this story in one breath.
+  Hangi yazarları seversin? | Which writers do you like?
+? In a story of “moment”, what replaces the surprise? | a change in how we see | a second crime | a longer title | a dictionary | Something small has turned.
+
+= The locked box | Read an original story in the classic form. | read
+voc: The story
+  sandık | chest, trunk
+  kilit | lock
+  miras | inheritance
+  meraktan | out of curiosity
+  çilingir | locksmith
+  altın | gold
+  çakıl taşı | pebble
+  vasiyet | last will
+voc: From the will
+  dayanmak | to hold out, to lean, with -e
+  geriye kalmak | to be left behind
+  çağırmak | to call, to send for
+read: What the grandfather left
+  Hasan Dede ölünce geriye bir ev, bir keçi ve kilitli bir sandık kaldı. | When Grandfather Hasan died there remained a house, a goat and a locked chest.
+  “Sandığı açmayın, satmayın, kavga etmeyin” yazıyordu vasiyette. | “Do not open the chest, do not sell it, do not quarrel,” said the will.
+  Üç kardeş kırk gün dayandı. Kırk birinci gece ortanca kardeş bir çilingir çağırdı. | The three brothers held out for forty days. On the forty-first night the middle brother called a locksmith.
+  Çilingir gelince büyük kardeşi kapıda, küçüğü sandığın üstünde otururken buldu. | When the locksmith came he found the eldest at the door and the youngest sitting on the chest.
+  Kilit açıldı. İçinden çakıl taşları ve bir kâğıt çıktı. | The lock was opened. Out came pebbles and a paper.
+  “Demek üçünüz birliktesiniz. Güzel. Keçiyi de sağın, sabah oldu.” | “So the three of you are together. Good. Milk the goat too, it is morning.”
+order: Put the plot in order.
+  Vasiyet okunur.
+  Kırk gün dayanırlar.
+  Çilingir gelir.
+  Kilit açılır.
+  Kâğıt okunur.
+match: Match the part of the plot and the moment.
+  giriş = ev, keçi ve sandık
+  düğüm = açmayın!
+  doruk = kilit açılıyor
+  çözüm = üçünüz birliktesiniz
+gap: Choose the form.
+  Sandığı aç[mayın], kavga et[meyin]. | meyin | mayan = Do not open the chest, do not quarrel.
+  Küçüğü sandığın üstünde otur[urken] buldu. | madan | dukça = He found the youngest sitting on the chest.
+build: Put the words in order.
+  Kırk gün dayandılar. | They held out for forty days.
+  Kilitli sandıktan çakıl taşları çıktı. | Pebbles came out of the locked chest.
+? What was the real inheritance? | that the three meet | the goat | gold | the lock | He knew they could not resist, and counted on it.
+
+= The fisherman’s chair | Read a story of a moment. | read
+voc: The story
+  olta | fishing line, fishing rod
+  sandalye | chair; small boat
+  rıhtım | quay
+  yan yana | side by side
+  selamlaşmak | to greet each other
+  rüzgârlı | windy
+  boş | empty
+  kova | bucket
+voc: Quayside verbs
+  balık tutmak | to fish
+  toplamak | to gather, to pack
+  öteki | the other one
+read: Every morning, two chairs
+  Rıhtımda her sabah iki adam yan yana balık tutardı. | On the quay two men used to fish side by side every morning.
+  Selamlaşır, konuşmazlardı. Birinin adı Rıza'ydı, ötekinin adını Rıza da bilmezdi. | They greeted each other and did not talk. One was called Rıza; the other’s name even Rıza did not know.
+  Bir sabah öteki sandalye boş kaldı. Sonraki sabah da. | One morning the other chair stayed empty. The next morning too.
+  Rıza üçüncü gün iki olta attı. | On the third day Rıza cast two lines.
+  Öğleye doğru soldaki olta titredi. Çekmedi. Bir süre baktı ona. | Toward noon the line on the left trembled. He did not pull it in. For a while he looked at it.
+  Sonra kovasını topladı ve ilk kez boş sandalyeye doğru “Yarın görüşürüz” dedi. | Then he packed his bucket, and for the first time said toward the empty chair: “See you tomorrow.”
+sort: Said or left unsaid?
+  Said: iki adam balık tutardı ; “Yarın görüşürüz”
+  Unsaid: what happened to the other man ; that Rıza misses him
+match: Match the gesture and what it holds.
+  iki olta atmak = keeping a place for him
+  çekmemek = it is not his fish
+  “Yarın görüşürüz” = the talk they never had
+  boş sandalye = an absence one can see
+gap: Choose the form.
+  Her sabah balık tut[ardı]. | muş mu | acak = He used to fish every morning.
+  Selamlaş[ır], konuşmazlardı. | mak | mış = They greeted each other and did not talk.
+build: Put the words in order.
+  Öteki sandalye boş kaldı. | The other chair stayed empty.
+  Soldaki olta titredi. | The line on the left trembled.
+? Why -ardı at the start and -di later? | Habit first, then the days that broke it | By accident | He is lying | The future begins | The empty chair ends the habit.
+
+= Beginnings and endings | Judge first and last lines. | texts
+voc: First and last
+  ilk satır | first line
+  son satır | last line
+  ipucu vermek | to give a clue
+  beklenti | expectation
+  açık uçlu | open-ended
+  yankı | echo
+  ders vermek | to give a moral
+  cenaze | funeral
+  böylece | thus, in this way
+match: Match the first line and the question it raises.
+  Annem öldüğünde ayakkabılarım yeniydi. = why does he remember the shoes?
+  Kimse kapıyı kilitlemedi o gece. = what happened that night?
+  Trende yanlış yere oturmuştum. = whose place was it?
+  Köpek konuşmaya başlayınca şaşırmadık. = what kind of house is this?
+sort: Which endings trust the reader?
+  Trusts the reader: Pencereyi açık bıraktı. ; İkinci tabağı yine de koydu.
+  Explains too much: Böylece dostluğun önemini anladı. ; İşte o gün iyi bir insan oldu.
+gap: Choose the word that fits.
+  Son satır ilk satırın [yankısı] olabilir. | dersi | ipucu mu = The last line may be an echo of the first.
+  Bu öykünün sonu [açık uçlu]. | ilk satır | beklenti = The end of this story is open.
+build: Put the words in order.
+  Köpek konuşmaya başlayınca şaşırmadık. | When the dog began to speak we were not surprised.
+  Kimse kapıyı kilitlemedi o gece. | Nobody locked the door that night.
+order: From weakest to strongest beginning.
+  Size bir hikâye anlatacağım.
+  Hava güzeldi.
+  Hava güzeldi, cenaze için fazla güzel.
+  Cenazede ilk gülen annem oldu.
+? Why cut the moral at the end? | The reader found it already | It is too short | It is in the title | Morals are forbidden | Leave the last step to the reader.
+
+= Write a story of one page | Plan and draft your own. | texts
+voc: The workshop
+  karakter | character
+  istek | wish, desire
+  engel | obstacle
+  değişim | change
+  taslak | draft
+  kesmek | to cut
+  yüksek sesle | aloud
+  teslim etmek | to deliver, to hand over
+  emekli | retired
+order: Put the work in order.
+  Choose a person who wants something
+  Put something small in the way
+  Begin as late as you can
+  Let the person act, not think
+  Stop one line early
+  Read aloud and cut
+match: Match the part and the example.
+  kişi = emekli bir postacı
+  istek = son mektubu teslim etmek
+  engel = adres artık yok
+  değişim = mektubu kendisi okur
+spot: Which advice is bad?
+  Gereksiz sıfatları sil.
+  * Her duyguyu adıyla söyle. :: show it in an act instead
+  Diyaloğu yüksek sesle oku.
+  * Sonunda öykünün anlamını açıkla. :: the reader does that
+  * İlk sayfada herkesin bütün hayatını anlat. :: begin late, tell little
+gap: Choose the form.
+  Emekli postacı son mektubu teslim et[mek] istiyordu. | ince | en = The retired mail carrier wanted to deliver the last letter.
+  Adres artık yok[tu]. | muşuz | sun = The address no longer existed.
+build: Put the words in order.
+  Mektubu açıp kendisi okudu. | He opened the letter and read it himself.
+  Gereksiz cümleleri kestim. | I cut the unnecessary sentences.
+? Your first draft is two pages. What is the first thing to try? | cut the first paragraph | add a page | change the font | add a moral | Stories often begin in the second paragraph.
+sort: Wish or obstacle?
+  Wish: denizi görmek ; affedilmek
+  Obstacle: kapalı yol ; gurur
+
+= What is a deneme? | Meet the essay as talk with oneself. | texts
+**Deneme** is “a try”. The word follows Montaigne’s *essai*. **Nurullah Ataç** (1898–1957) and **Sabahattin Eyüboğlu** (1908–1973) are named among its Turkish masters; Eyüboğlu also translated Montaigne.
+voc: The essay
+  deneme | essay, trial
+  sohbet | chat
+  samimiyet | sincerity
+  konu dışı | off the topic
+  dolaşmak | to stroll, to wander
+  şüphe etmek | to doubt, with -den
+  kanıt | proof
+voc: Mind and data
+  aklına gelmek | to come to one’s mind
+  veri | data
+  çeşit | kind, sort
+sort: Essay or article?
+  Essay: Ben de emin değilim. ; Aklıma çocukluğum geldi. ; Belki yanılıyorum.
+  Article: Veriler bunu göstermektedir. ; Sonuç olarak, yüzde kırk ...
+match: Match the text and its aim.
+  makale, article = to prove
+  deneme = to think aloud
+  haber = to inform
+  dilekçe = to request
+gap: Choose the word that fits.
+  Deneme bir çeşit [sohbettir]. | kanıttır | dilekçedir = The essay is a kind of chat.
+  Yazar her şeyden [şüphe] eder. | sohbet | samimiyet = The writer doubts everything.
+build: Put the words in order.
+  Belki de yanılıyorum. | Perhaps I am mistaken.
+  Aklıma çocukluğum geldi. | My childhood came to my mind.
+? What may an essay do that a report may not? | change its mind on the way | give no date | be short | have a title | You watch a mind at work.
+order: Put the walk of an essay in order.
+  a small thing seen
+  a memory it wakes
+  a thought
+  a doubt about the thought
+  back to the small thing
+
+= In praise of the balcony | Read an essay. | read
+voc: The balcony
+  balkon | balcony
+  çamaşır ipi | clothesline
+  ne içeride ne dışarıda | neither inside nor outside
+  seyirci | spectator
+  mahremiyet | privacy
+  saksı | flowerpot
+  fesleğen | basil
+  sığmak | to fit in, with -e
+voc: Concrete
+  beton | concrete
+  metrekare | square meter
+  koca | huge, whole; husband
+read: Neither inside nor outside
+  Evin en dürüst yeri balkondur. Salon misafire, yatak odası uykuya yalan söyler. | The most honest place in a house is the balcony. The living room lies to guests, the bedroom to sleep.
+  Balkonda insan ne içeridedir ne dışarıda; hem seyircidir hem sahnede. | On the balcony one is neither inside nor outside; both spectator and on stage.
+  Çocukken karşı balkondaki kadının çamaşırlarından hangi gün olduğunu bilirdim. | As a child I knew from the washing of the woman on the opposite balcony which day it was.
+  Belki de abartıyorum: Balkon dediğin iki metrekare beton. | Perhaps I exaggerate: a balcony is two square meters of concrete.
+  Ama iki metrekareye bir sandalye, bir saksı fesleğen ve koca bir akşam sığıyor. | But two square meters hold a chair, a pot of basil and a whole evening.
+order: Put the essay in order.
+  a bold claim
+  a thought with ne ... ne
+  a childhood memory
+  a doubt
+  a return with an image
+match: Match the line and its move.
+  en dürüst yer = claim
+  çocukken = memory
+  belki abartıyorum = doubt
+  koca bir akşam sığıyor = image
+gap: Choose the word that fits.
+  Balkon [ne] içeridedir ne dışarıda. | hem | ya da mı = The balcony is neither inside nor outside.
+  Bu dolap mutfağa [sığmıyor]. | saksı | seyirci = This cupboard does not fit in the kitchen.
+build: Put the words in order.
+  Hangi gün olduğunu bilirdim. | I used to know which day it was.
+  Balkonda bir saksı fesleğen var. | There is a pot of basil on the balcony.
+? What does the doubt in line four do? | It makes us believe the last line more | It ends the essay | It is a mistake | It changes the subject | He takes the balcony away and gives it back.
+sort: Which “koca”?
+  Huge: koca bir akşam ; koca şehir
+  Husband: Ayşe'nin kocası ; kocam
+
+= Humor and irony | Say the opposite and be understood. | texts
+**İroni** says one thing and means another; **mizah** is humor. Turkish has a line of satire from Nasreddin Hoca to the magazines and the writer **Aziz Nesin** (1915–1995).
+voc: Humor
+  mizah | humor
+  alay | mockery
+  abartı | exaggeration
+  ciddi | serious
+  yergi | satire
+  aşk olsun | shame on you, said lightly
+  bravo | bravo, also said in mockery
+voc: On the road
+  çukur | hole, pit
+  ördek | duck
+  korumak | to protect
+match: Match the line and what is meant.
+  Aferin sana, vazoyu da kırdın! = you did badly
+  Ne kadar erken geldiniz! (at midnight) = you are late
+  Tabii, param çok, yakacak yer arıyorum. = I will not pay
+  Harika bir plan: önce batalım. = the plan is bad
+sort: Meant or ironic?
+  Meant: Eline sağlık, çok güzel olmuş. ; Aferin, sınavı geçtin.
+  Ironic: Bravo, yine geç kaldın. ; Ne güzel, elektrik de gitti!
+gap: Choose the word that fits.
+  [Aşk olsun], beni niye çağırmadın? | Mizah | Yergi mi = Shame on you, why did you not invite me?
+  Çok [ciddi] bir yüzle şaka yapıyor. | alay | abartı = He jokes with a very serious face.
+read: An official success
+  Belediyemiz bu yıl da çukurlara hiçbir şekilde müdahale etmeyerek doğayı korumuştur. | This year too our municipality has protected nature by in no way interfering with the potholes.
+  En büyük çukurda ördekler yaşamaktadır. | Ducks are living in the largest pothole.
+  Vatandaşlarımızdan ekmek getirmeleri rica olunur. | Our citizens are requested to bring bread.
+build: Put the words in order.
+  Bravo, yine geç kaldın. | Bravo, you are late again.
+  Çukurda ördekler yaşıyor. | Ducks are living in the pothole.
+? What makes the municipal text funny? | official grammar for an absurd fact | the ducks can read | the potholes are deep | bread is dear | -maktadır with ducks.
+
+= Style: one scene, three hands | Compare ways of writing. | read
+voc: Style
+  üslup | style
+  sade | plain
+  süslü | ornate
+  soğuk | cold
+  imge | image
+  benzetme | simile
+  tarz | manner, style
+voc: Sigh and silver
+  iç çekmek | to sigh
+  gümüş | silver
+  ray | rail
+read: A man misses a train
+  Sade: Adam istasyona geldi. Tren gitmişti. Bankta oturdu. | Plain: The man came to the station. The train had gone. He sat on the bench.
+  Süslü: Gümüş raylar, geceye uzanan iki uzun iç çekiş gibi, giden trenin ardından parlıyordu. | Ornate: The silver rails, like two long sighs reaching into the night, shone after the departed train.
+  Neşeli: Tren onu beklemedi. Zaten tanışmıyorlardı. | Cheerful: The train did not wait for him. They had not been introduced anyway.
+match: Match the hand and its tool.
+  sade = verbs and full stops
+  süslü = adjectives and similes
+  neşeli = a wink at the reader
+  resmî = the passive
+sort: Which hand?
+  Plain: Kapıyı kapattı. Yürüdü.
+  Ornate: Ay, denize gümüş bir yol seriyordu. ; Akşam, omuzlarına mor bir şal gibi indi.
+  Cheerful: Şemsiyesi vardı; evde.
+gap: Choose the word that fits.
+  Bu yazı fazla [süslü], anlamı kayboluyor. | sade | imge = This text is too ornate, its sense gets lost.
+  İki ray iki iç çekiş [gibi] uzanıyordu. | kadar mı | için = Two rails stretched like two sighs.
+build: Put the words in order.
+  Tren onu beklemedi. | The train did not wait for him.
+  Şemsiyesi vardı, ama evde. | He had an umbrella, but at home.
+? Which style is right? | The one the scene needs | Always the plain one | Always the ornate one | The newest | Try all three, then choose.
+order: Rewrite an ornate sentence step by step.
+  Underline the verb
+  Ask who does what
+  Strike two of three adjectives
+  Keep the one true image
+
+= The reader’s letter | Read an essay on reading and look back. | read
+voc: On reading
+  altını çizmek | to underline
+  köşe | corner
+  sayfayı kıvırmak | to fold the corner of a page
+  suç | crime, guilt
+  ödünç vermek | to lend
+  iz | trace
+  kitap kurdu | bookworm
+  geri gelmek | to come back
+voc: Bookish
+  ayraç | bookmark
+  eldiven | glove
+  görünmeyen | invisible, not seen
+read: Crimes against books
+  İtiraf ediyorum: Kitapların köşesini kıvırıyorum. | I confess: I fold the corners of books.
+  Ayraç denen bir şey varmış; ben görmedim, duydum. | There is said to be something called a bookmark; I have not seen it, I have heard of it.
+  Bir arkadaşım kitaplarını beyaz eldivenle okur. Evine gidince konuşmaya korkarım. | A friend of mine reads his books with white gloves. When I go to his house I am afraid to talk.
+  Ona bir kitap ödünç verdim. Tertemiz geri geldi. Okumamış sandım. | I lent him a book. It came back spotless. I thought he had not read it.
+  Bir yıl sonra fark ettim: Son sayfada kurşun kalemle, neredeyse görünmeyen bir nokta. | A year later I noticed: on the last page, in pencil, an almost invisible dot.
+  O nokta benim bütün kıvrık köşelerimden daha gürültülüydü. | That dot was louder than all my folded corners.
+order: Put the essay in order.
+  confession
+  irony about the bookmark
+  portrait of the friend
+  the book comes back clean
+  the dot
+match: Match the sentence and its craft.
+  “İtiraf ediyorum” = the first line catches you
+  “ben görmedim, duydum” = irony with -miş
+  “beyaz eldivenle okur” = one showing detail
+  “bir nokta” = the small thing that turns the text
+gap: Use what this category taught.
+  Ayraç de[nen] bir şey varmış. | diği | yince = There is said to be a thing called a bookmark.
+  Okuma[mış] sandım. | yan mı | yınca = I thought he had not read it.
+  Selamlaşır, konuş[mazlardı]. | mezlerdi | mayan = They greeted each other and did not talk.
+spot: Find what weakens a text.
+  Ellerini çay bardağına sarmıştı.
+  * O çok çok üzgündü ve üzüntülüydü. :: tells, and twice
+  Gelir miydi?
+  * Ve böylece hepimiz bir ders aldık. :: explains the end
+  * “Bildiğin gibi, ben senin kardeşinim” dedi. :: nobody talks like this
+build: Put the words in order.
+  Kitabım tertemiz geri geldi. | My book came back spotless.
+  Son sayfada bir nokta vardı. | There was a dot on the last page.
+? What did the dot say? | I was here, and it touched me | The end | The pencil broke | Do not fold | Even gloves leave a trace.

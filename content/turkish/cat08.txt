@@ -1,0 +1,771 @@
+= The family tree | Name relatives exactly. | words
+Turkish asks which side an aunt or uncle is from.
+voc: Relatives
+  hala | aunt, father’s sister
+  teyze | aunt, mother’s sister
+  amca | uncle, father’s brother
+  dayı | uncle, mother’s brother
+  yeğen | nephew, niece
+  kuzen | cousin
+  torun | grandchild
+  eş | spouse
+voc: Older sister and brother
+  abla | older sister
+  ağabey | older brother, said abi
+  ikiz | twin
+sort: Whose side?
+  Father’s side: hala ; amca ; babaanne
+  Mother’s side: teyze ; dayı ; anneanne
+match: Match the relative and the meaning.
+  babaanne = father’s mother
+  anneanne = mother’s mother
+  enişte = husband of an aunt or sister
+  yenge = wife of a brother or uncle
+  kayınvalide = mother of one’s spouse
+build: Put the words in order.
+  Dayım İzmir'de oturuyor. | My uncle lives in İzmir.
+  Teyzemin iki kızı var. | My aunt has two daughters.
+  Eşim öğretmen. | My spouse is a teacher.
+gap: Choose the word that fits.
+  Annemin kız kardeşi benim [teyzem]. | halam | yengem = My mother’s sister is my aunt.
+  Babamın erkek kardeşi benim [amcam]. | dayım | eniştem = My father’s brother is my uncle.
+? A stranger’s child calls you “teyze”. Why? | It is a warm way to address an older woman | He thinks you are related | It is rude | He is lost | teyze, amca, abla, ağabey are used beyond the family.
+
+= Who is who? | Describe your family. | talk
+voc: Family facts
+  evli | married
+  bekâr | single
+  boşanmış | divorced
+  nişanlı | engaged; fiancé, fiancée
+  tek çocuk | only child
+  en büyük | the oldest, the biggest
+  benzemek | to resemble, with -e
+  çekmek | to take after, with -e
+  evlilik | marriage
+  yanındaki | the one beside
+talk: A wall of photographs
+  John: Bu kim? Sana çok benziyor. | Who is this? She looks a lot like you.
+  Elif: Halam. Ben ona çekmişim. | My aunt. They say I take after her.
+  John: Yanındaki adam eşi mi? | Is the man beside her her husband?
+  Elif: Hayır, ağabeyi. Halam bekâr. “Kedilerimle evliyim” der. | No, her brother. My aunt is single. “I am married to my cats,” she says.
+  John: Kaç kedisi var? | How many cats does she have?
+  Elif: Dokuz. Kalabalık bir evlilik! | Nine. A crowded marriage!
+gap: Choose the ending.
+  Ben anneme benz[iyorum]. | ıyorum | mek = I look like my mother.
+  Kardeşim babam[a] çekmiş. | ı | da = My brother takes after my father.
+build: Put the words in order.
+  Kaç kardeşsiniz? | How many brothers and sisters are you?
+  Ben evin en küçüğüyüm. | I am the youngest of the house.
+  Ablam nişanlı. | My older sister is engaged.
+match: Match the pairs.
+  evli = bekâr
+  büyük = küçük
+  genç = yaşlı
+  gelin = damat
+? “Kaç kardeşsiniz?” The answer counts you too. You have two sisters. Say: | Üç kardeşiz. | İki kardeşiz. | Bir kardeşiz. | Dört kardeşiz. | You and two sisters are three.
+
+= Character | Say what people are like. | words
+voc: Character
+  sabırlı | patient
+  cömert | generous
+  cimri | stingy
+  neşeli | cheerful
+  inatçı | stubborn
+  güvenilir | reliable
+  sakin | calm
+  sinirli | nervous, angry
+voc: Friendship
+  sır | secret
+  saklamak | to keep, to hide
+  sözünü tutmak | to keep one’s word
+  para harcamak | to spend money
+sort: Good friend or difficult friend?
+  Good: cömert ; güvenilir ; sabırlı
+  Difficult: cimri ; sinirli ; yalancı
+match: Match the deed and the character.
+  her şeyini paylaşır = cömert
+  hiç fikrini değiştirmez = inatçı
+  sözünü tutar = güvenilir
+  hep güler = neşeli
+  para harcamaz = cimri
+gap: Choose the word that fits.
+  O çok [güvenilir], sırrını saklar. | cimri | inatçı = He is very reliable, he keeps your secret.
+  Dedem çok [inatçı]: doktora gitmiyor! | neşeli mi | cömert = My grandfather is very stubborn: he does not go to the doctor!
+build: Put the words in order.
+  En yakın arkadaşın nasıl biri? | What is your closest friend like?
+  O hep sözünü tutar. | He always keeps his word.
+? “İnatçı” is inat + -çı. What is inat? | stubbornness | patience | money | a promise | One who “does” stubbornness.
+
+= Feelings | Say how you feel and why. | words
+voc: Feelings
+  heyecanlı | excited
+  şaşırmak | to be surprised
+  kıskanmak | to envy, to be jealous of
+  özlemek | to miss
+  gergin | tense
+  rahatlamak | to relax, to be relieved
+  hayal kırıklığı | disappointment
+  huzur | peace, calm
+voc: From the wedding
+  titremek | to shake, to tremble
+  nefes | breath
+  yüzük | ring
+match: Match the event and the feeling.
+  sınavdan önce = heyecanlı ve gergin
+  sınavdan sonra = rahatlamış
+  uzaktaki aile = özlem
+  kötü haber = üzgün
+  sürpriz parti = şaşkın
+gap: Choose the ending.
+  Bu haber[e] çok sevindim. | den | i = I was very glad at this news.
+  Karanlık[tan] korkuyorum. | ı | a = I am afraid of the dark.
+  Seni özl[edim]. | iyor | emek = I have missed you.
+build: Put the words in order.
+  Neden bu kadar gerginsin? | Why are you so tense?
+  Beni çok şaşırttın! | You surprised me a lot!
+talk: Before the wedding
+  Ayşe: Heyecanlı mısın? | Are you excited?
+  Elif: Ellerim titriyor! | My hands are shaking!
+  Ayşe: Derin bir nefes al. Her şey yolunda. | Take a deep breath. Everything is fine.
+  Elif: Yüzük nerede? | Where is the ring?
+  Ayşe: ... Şimdi ben de gerginim. | ... Now I am tense too.
+? sevinmek, üzülmek and şaşırmak take which ending? | -e | -den | -i | -de | You are glad “to” the news.
+sort: Verb with -e or with -den?
+  -e: sevinmek ; kızmak ; şaşırmak
+  -den: korkmak ; sıkılmak ; utanmak
+
+= The Sunday breakfast | Read a family scene. | read
+voc: The scene
+  sofra | the laid table
+  kahkaha | loud laughter
+  kavga | quarrel
+  reçel | jam
+  sessizlik | silence
+  itiraf etmek | to confess
+  hamile | pregnant
+  bayram | feast, holiday
+voc: From the breakfast
+  siyaset | politics
+  övmek | to praise
+  toplanmak | to gather
+  kayısı | apricot
+read: Nobody listens until ...
+  Pazar sabahı bütün aile babaannemin evinde toplanır. | On Sunday morning the whole family gathers at my grandmother’s house.
+  Dayım siyaset konuşur, amcam ona kızar. | My mother’s brother talks politics, my father’s brother gets angry with him.
+  Halam reçelleri över: “Bu yılki kayısı harika!” | My aunt praises the jams: “This year’s apricot is wonderful!”
+  Çocuklar masanın altında kediyle oynar. | The children play with the cat under the table.
+  Birden ablam “Hamileyim” dedi. Herkes sustu. | Suddenly my sister said: “I am pregnant.” Everyone fell silent.
+  Sonra babaannem ağladı, dayımla amcam birbirine sarıldı. | Then my grandmother cried, and my two uncles hugged each other.
+match: Match the person and the action.
+  dayı = siyaset konuşur
+  amca = kızar
+  hala = reçelleri över
+  çocuklar = kediyle oynar
+  abla = haber verir
+gap: Choose the form.
+  Aile her pazar toplan[ır]. | dı | ıyordu mu = The family gathers every Sunday.
+  Birden herkes sus[tu]. | ar | uyor = Suddenly everyone fell silent.
+build: Put the words in order.
+  Herkes birbirine sarıldı. | Everyone hugged each other.
+  Bu reçel harika olmuş! | This jam has turned out wonderful!
+? Why does the tense change at “dedi”? | Habit ends and one event begins | A mistake | The future begins | It is a dream | -ir for every Sunday, -di for this one.
+order: Put the scene in order.
+  Aile toplanır.
+  Dayı ve amca tartışır.
+  Abla haberi verir.
+  Herkes susar.
+  Dayı ve amca sarılır.
+
+= Head to toe | Name the body. | words
+voc: The body
+  baş | head
+  boyun | neck
+  omuz | shoulder
+  sırt | back
+  göğüs | chest
+  diz | knee
+  parmak | finger
+  kalp | heart
+voc: What it does
+  koklamak | to smell something
+  tatmak | to taste
+  vurmak | to hit, with -e
+order: From top to bottom.
+  baş
+  boyun
+  omuz
+  göğüs
+  diz
+  ayak
+match: Match the part and what it does.
+  göz = görür
+  kulak = duyar
+  burun = koklar
+  dil = tadar
+  kalp = atar
+> Some words drop a vowel before an ending: boyun, bo**yn**um; burun, bu**rn**um; göğüs, gö**ğs**üm.
+gap: Choose the form.
+  [Boynum] ağrıyor. | Boyunum | Boynu = My neck hurts.
+  [Burnun] kırmızı. | Burunun | Burnum = Your nose is red.
+build: Put the words in order.
+  Sırtım çok ağrıyor. | My back hurts a lot.
+  Dizimi masaya vurdum. | I hit my knee on the table.
+? “Başım üstüne!” is literally “on my head!” What does it say? | With pleasure, I will do it | I have a headache | Be careful | I forgot | An old way to accept a request.
+sort: One or two of it?
+  One: burun ; ağız ; boyun
+  Two: omuz ; diz ; kulak
+
+= What is the matter? | Describe symptoms. | talk
+voc: Symptoms
+  ateş | fever; fire
+  öksürük | cough
+  öksürmek | to cough
+  nezle | a cold
+  mide bulantısı | nausea
+  baş dönmesi | dizziness
+  boğaz ağrısı | sore throat
+  alerji | allergy
+voc: From the visit
+  reçete | prescription; recipe
+  hissetmek | to feel
+  hapşırmak | to sneeze
+talk: At the doctor’s
+  Doctor: Şikâyetiniz nedir? | What is your complaint?
+  Mehmet: Üç gündür öksürüyorum, ateşim de var. | I have been coughing for three days, and I have a fever too.
+  Doctor: Boğazınız ağrıyor mu? | Does your throat hurt?
+  Mehmet: Evet, yutkunurken. | Yes, when I swallow.
+  Doctor: Derin nefes alın ... Herhangi bir ilaca alerjiniz var mı? | Take a deep breath ... Are you allergic to any medicine?
+  Mehmet: Bildiğim kadarıyla hayır. | Not as far as I know.
+> This lesson teaches words, not medicine. If you are ill, see a doctor.
+order: Put the visit in order.
+  Şikâyetiniz nedir?
+  Ne zamandan beri?
+  Derin nefes alın.
+  Bir reçete yazıyorum.
+  Geçmiş olsun.
+match: Match the sentence and the symptom.
+  Üşüyorum ama yüzüm yanıyor. = ateş
+  Yutkunamıyorum. = boğaz ağrısı
+  Oda dönüyor. = baş dönmesi
+  Baharda hapşırıyorum. = alerji
+gap: Choose the word that fits.
+  Üç [gündür] ateşim var. | gün önce | günde = I have had a fever for three days.
+  Fıstığa [alerjim] var. | öksürük | nezle = I am allergic to peanuts.
+build: Put the words in order.
+  Kendimi iyi hissetmiyorum. | I do not feel well.
+  Ne zamandan beri öksürüyorsunuz? | Since when have you been coughing?
+? “Ateş” is fire and also ... | fever | cough | wound | pill | Ateşim var: I have a fever.
+
+= At the pharmacy | Ask about a medicine and read the box. | talk
+voc: The medicine
+  hap | pill
+  şurup | syrup
+  merhem | ointment
+  aç karnına | on an empty stomach
+  tok karnına | after eating, on a full stomach
+  günde üç kez | three times a day
+  yan etki | side effect
+  son kullanma tarihi | expiry date
+voc: On the box
+  kutu | box
+  uyku | sleep
+  ulaşmak | to reach, with -e
+talk: How do I use it?
+  Mehmet: Bu ilacı nasıl kullanacağım? | How shall I use this medicine?
+  Pharmacist: Kutunun üstüne yazıyorum: günde iki kez, tok karnına. | I am writing it on the box: twice a day, after eating.
+  Mehmet: Yan etkisi var mı? | Does it have side effects?
+  Pharmacist: Uyku yapabilir. Araba kullanmayın. | It may make you sleepy. Do not drive.
+  Mehmet: Teşekkürler. Kolay gelsin. | Thank you. May your work go easily.
+match: Match the box and the meaning.
+  Aç karnına alınız. = before food
+  Tok karnına alınız. = after food
+  Çocukların ulaşamayacağı yerde saklayınız. = away from children
+  Buzdolabında saklayınız. = in the fridge
+gap: Choose the word that fits.
+  Bu şurubu [günde] üç kez iç. | gündür | günden = Drink this syrup three times a day.
+  İlaçtan sonra araba [kullanmayın]. | kullanın | içmeyin = Do not drive after the medicine.
+build: Put the words in order.
+  Bu ilacın yan etkisi var mı? | Does this medicine have side effects?
+  Yemekten sonra bir hap alın. | Take one pill after the meal.
+? “Uyku yapar” on a box warns you that it ... | makes you sleepy | cures sleep | must be taken in bed | is for children | yapmak here is “to cause”.
+sort: Pill, syrup or ointment?
+  You swallow it whole: hap
+  You drink it with a spoon: şurup
+  You rub it on the skin: merhem ; krem
+
+= Living well | Talk about habits for health. | talk
+voc: Healthy habits
+  sağlık | health
+  sağlıklı | healthy
+  yürüyüş yapmak | to go for a walk
+  kilo vermek | to lose weight
+  uyku düzeni | sleep routine
+  stres | stress
+  egzersiz | exercise
+  doğal | natural
+voc: Instead
+  yerine | instead of
+  spor salonu | gym
+  ki | after all, at the end of a sentence
+gap: Choose the form.
+  Daha çok su iç[melisin]. | malısın | mez = You should drink more water.
+  Her gün yürüsen sağlıklı ol[ursun]. | arsın | uyor = If you walk every day you will be healthy.
+  Şekeri bırak[abildin] mi? | ebildin | amaz = Were you able to give up sugar?
+sort: Helps or harms?
+  Helps: yürüyüş ; sebze ; iyi uyku
+  Harms: sigara ; uykusuzluk ; stres
+build: Put the words in order.
+  Asansör yerine merdiveni kullan. | Use the stairs instead of the elevator.
+  Sağlık her şeyden önemli. | Health is more important than anything.
+talk: The new plan
+  Ali: Yarın spora başlıyorum! | Tomorrow I am starting sport!
+  Ayşe: Geçen pazartesi de öyle dedin. | You said so last Monday too.
+  Ali: O pazartesi yağmur yağıyordu. | It was raining that Monday.
+  Ayşe: Salona yağmaz ki! | But it does not rain in the gym!
+? “Can boğazdan gelir” is a proverb: life comes through the throat. What does it advise? | Eat well | Speak little | Sing | Fast | Good food keeps you alive.
+match: Match the noun and the opposite.
+  sağlık = hastalık
+  uyku = uykusuzluk
+  hareket = hareketsizlik
+  güç = güçsüzlük
+
+= A cure for everything | Read about a folk remedy. | read
+voc: The remedy
+  çare | cure, remedy
+  ıhlamur | linden tea
+  nane limon | mint and lemon
+  bal | honey
+  battaniye | blanket
+  terlemek | to sweat
+  komşu | neighbor
+  iyileşmek | to recover
+voc: From the building
+  işe yaramak | to be of use
+  kapıcı | doorman, caretaker
+  zencefil | ginger
+read: One cold, five doctors
+  Geçen kış nezle oldum. Bir saat sonra bütün apartman biliyordu. | Last winter I caught a cold. An hour later the whole building knew.
+  Üst kattaki teyze ıhlamur getirdi: “Bunu iç, bir şeyin kalmaz.” | The lady upstairs brought linden tea: “Drink this, you will have nothing left.”
+  Alt kattaki amca nane limon kaynattı: “Ihlamur işe yaramaz!” | The man downstairs boiled mint and lemon: “Linden is no use!”
+  Kapıcı bal ve zencefil verdi. Annem telefonda “Çorap giy!” diye bağırdı. | The doorman gave honey and ginger. My mother shouted on the phone: “Wear socks!”
+  Hepsini içtim, üç battaniyenin altında terledim ve üç günde iyileştim. | I drank them all, sweated under three blankets and recovered in three days.
+  Doktor güldü: “İlaç alsaydın üç günde, almasaydın yetmiş iki saatte geçerdi.” | The doctor laughed: “With medicine it would have passed in three days, without it in seventy-two hours.”
+match: Match the person and the remedy.
+  üst kattaki teyze = ıhlamur
+  alt kattaki amca = nane limon
+  kapıcı = bal ve zencefil
+  anne = çorap
+gap: Choose the word that fits.
+  Bu ilaç işe [yaramadı]. | kaynadı | giydi = This medicine was no use.
+  Üç günde [iyileştim]. | terle | battaniye = I recovered in three days.
+build: Put the words in order.
+  Bunu iç, bir şeyin kalmaz. | Drink this, you will be fine.
+  Çorapsız gezme! | Do not walk around without socks!
+? What is the doctor’s joke? | Three days are seventy-two hours | The tea is a medicine | The socks helped | The patient was not ill | A cold takes its time.
+order: Put the story in order.
+  Nezle oldu.
+  Komşular geldi.
+  Hepsini içti.
+  Terledi.
+  İyileşti.
+
+= School and university | Talk about studies. | words
+voc: Studies
+  üniversite | university
+  bölüm | department; chapter
+  mezun olmak | to graduate, with -den
+  burs | scholarship
+  ders çalışmak | to study
+  not | grade; note
+  tez | thesis
+  sınava girmek | to take an exam
+voc: Schools
+  ilkokul | primary school
+  lise | high school
+  yüksek lisans | master’s degree
+gap: Choose the ending.
+  Üniversite[den] mezun oldum. | yi | de = I graduated from university.
+  Tarih bölümü[nde] okuyorum. | nü | nden = I am studying in the history department.
+  Yarın sınav[a] giriyoruz. | ı | dan = Tomorrow we take an exam.
+build: Put the words in order.
+  Hangi bölümde okuyorsun? | In which department do you study?
+  İki yıl önce mezun oldum. | I graduated two years ago.
+order: Put the years in order.
+  ilkokul
+  ortaokul
+  lise
+  üniversite
+  yüksek lisans
+  doktora
+match: Match the subject and the English.
+  matematik = mathematics
+  tarih = history; date
+  hukuk = law
+  tıp = medicine
+  mimarlık = architecture
+? “okumak” with a department means ... | to study | to read aloud | to write | to teach | Hukuk okuyor: she studies law.
+sort: Student or teacher?
+  Student: sınava girmek ; mezun olmak ; ödev yapmak
+  Teacher: not vermek ; ders anlatmak
+
+= Applying for a job | Read an advert and prepare. | talk
+voc: Work
+  iş ilanı | job advert
+  özgeçmiş | curriculum vitae, résumé
+  mülakat | job interview
+  deneyimli | experienced
+  mesai | working hours, overtime
+  şirket | company
+  işveren | employer
+  sorumlu | responsible, with -den
+voc: From the interview
+  bahsetmek | to talk about, with -den
+  zayıf | weak; thin
+  teklif | offer
+  sözleşme | contract
+talk: The interview
+  Manager: Kendinizden biraz bahseder misiniz? | Would you tell us a little about yourself?
+  Elif: Beş yıldır grafik tasarımcı olarak çalışıyorum. | I have been working as a graphic designer for five years.
+  Manager: En zayıf yönünüz nedir? | What is your weakest side?
+  Elif: Bazen fazla dürüstüm. | Sometimes I am too honest.
+  Manager: Bence bu bir zayıflık değil. | I do not think that is a weakness.
+  Elif: Sizin ne düşündüğünüz beni ilgilendirmiyor ... Şaka! | What you think does not concern me ... A joke!
+order: Put the way to a job in order.
+  ilanı okumak
+  özgeçmiş göndermek
+  mülakata gitmek
+  teklif almak
+  sözleşme imzalamak
+gap: Choose the word that fits.
+  Tasarımcı [olarak] çalışıyorum. | gibi mi | kadar = I work as a designer.
+  Satıştan ben [sorumluyum]. | deneyim | mesai = I am responsible for sales.
+build: Put the words in order.
+  Kendinizden bahseder misiniz? | Would you tell us about yourself?
+  Ne zaman işe başlayabilirsiniz? | When can you start work?
+match: Match the question and a good answer.
+  Neden bu şirket? = Çalışmalarınızı takip ediyorum.
+  Güçlü yönünüz? = Düzenli çalışırım.
+  Deneyiminiz? = Beş yıl.
+  Sorunuz var mı? = Ekip kaç kişi?
+? “-olarak” says ... | in the role of | like, but not really | instead of | without | Öğretmen olarak: as a teacher.
+
+= A day at the office | Handle meetings and messages. | talk
+voc: The office
+  toplantı | meeting
+  ekip | team
+  proje | project
+  teslim tarihi | deadline
+  ek | attachment; supplement
+  yazıcı | printer
+  mola | break
+  sunum | presentation
+voc: From the office
+  neredeyse | almost
+  ertelenmek | to be postponed
+  takılı | plugged in, attached
+talk: Five minutes before the meeting
+  Ayşe: Sunum hazır mı? | Is the presentation ready?
+  Mehmet: Neredeyse. Yazıcı çalışmıyor. | Almost. The printer is not working.
+  Ayşe: Fişi takılı mı? | Is it plugged in?
+  Mehmet: ... Şimdi çalışıyor. | ... It is working now.
+  Ayşe: Teslim tarihi yarın, unutma. | The deadline is tomorrow, do not forget.
+  Mehmet: Unutmam. Ama önce bir çay molası! | I will not. But first a tea break!
+gap: Choose the word that fits.
+  Raporu [ekte] bulabilirsiniz. | molada | ekip = You can find the report in the attachment.
+  Toplantı [ertelendi]. | erteledi mi | sunum = The meeting has been postponed.
+build: Put the words in order.
+  Toplantı saat onda başlıyor. | The meeting begins at ten.
+  Proje cuma gününe kadar bitmeli. | The project must be finished by Friday.
+match: Match the problem and the action.
+  yazıcı çalışmıyor = fişe bak
+  teslim tarihi yakın = mesaiye kal
+  ek unutuldu = tekrar gönder
+  herkes yorgun = mola ver
+? “Cumaya kadar” and “cuma günü”. Which one is a deadline? | cumaya kadar | cuma günü | Both | Neither | Until Friday, at the latest.
+sort: Work or break?
+  Work: sunum ; rapor ; toplantı
+  Break: çay ; sohbet ; yemek
+
+= The business letter | Write a short formal e-mail. | read
+voc: Formal mail
+  sayın | dear, formal
+  ilgili | relevant; the person concerned
+  bilgi | information
+  ekte | attached
+  saygılarımla | with my respects, yours sincerely
+  konu | subject
+  talep | request
+  en kısa sürede | as soon as possible
+voc: From the mail
+  yetkili | person in charge
+  alan | field, area
+  site | website; housing complex
+read: An application
+  Konu: Grafik tasarımcı ilanı | Subject: The graphic designer advert
+  Sayın Yetkili, | Dear Sir or Madam,
+  İnternet sitenizdeki ilanı ilgiyle okudum. | I read the advert on your website with interest.
+  Beş yıldır bu alanda çalışıyorum. Özgeçmişimi ekte bulabilirsiniz. | I have been working in this field for five years. You can find my résumé attached.
+  Uygun görürseniz sizinle görüşmek isterim. | If you find it suitable, I would like to talk with you.
+  Saygılarımla, Elif Demir | Yours sincerely, Elif Demir
+order: Build the mail.
+  Konu
+  Sayın Yetkili,
+  why you write
+  who you are
+  what you ask
+  Saygılarımla,
+sort: Formal or friendly?
+  Formal: Sayın Yetkili ; Saygılarımla ; Bilgilerinize sunarım
+  Friendly: Selam! ; Öptüm ; Görüşürüz
+gap: Choose the word that fits.
+  Özgeçmişim [ektedir]. | konudur | sayındır = My résumé is attached.
+  [Sayın] Ali Demir, | Canım | Selam = Dear Mr. Ali Demir,
+build: Put the words in order.
+  Cevabınızı sabırsızlıkla bekliyorum. | I look forward to your answer.
+  Sizinle görüşmek isterim. | I would like to talk with you.
+? Which pronoun fits the whole mail? | siz | sen | o | biz only | And keep it to the last line.
+match: Match the closing and the reader.
+  Saygılarımla = an unknown official
+  İyi çalışmalar = a colleague
+  Sevgiler = a friend
+  Öptüm = family
+
+= My first job | Read a memory of work. | read
+voc: The memory
+  çırak | apprentice
+  usta | master of a craft
+  tamirci | repairman
+  vida | screw
+  sabır | patience
+  bahşiş | tip, money for service
+  kir | dirt
+  gurur | pride
+voc: From the workshop
+  bilerek | on purpose, knowingly
+  sonunda | in the end
+  dokunmak | to touch, with -e
+read: The watchmaker’s apprentice
+  On dört yaşındayken bir saat tamircisinin yanında çalışıyordum. | When I was fourteen I worked with a watch repairer.
+  İlk ay hiçbir saate dokunmadım. Sadece yerleri süpürdüm ve çay getirdim. | In the first month I did not touch a single watch. I only swept the floor and brought tea.
+  Bir gün ustam yere küçücük bir vida düşürdü: “Bul bakalım” dedi. | One day my master dropped a tiny screw on the floor: “Let us see if you can find it,” he said.
+  İki saat aradım. Sonunda buldum! | I searched for two hours. In the end I found it!
+  “Tamam” dedi. “Yarın saatlere başlıyorsun. Bu işte göz değil, sabır lazım.” | “All right,” he said. “Tomorrow you begin with the watches. This work needs not eyes but patience.”
+  Yıllar sonra öğrendim: O vidayı bilerek düşürmüş. | Years later I learned: he had dropped that screw on purpose.
+order: Put the memory in order.
+  Yerleri süpürdü.
+  Usta vidayı düşürdü.
+  İki saat aradı.
+  Vidayı buldu.
+  Saatlere başladı.
+gap: Choose the form.
+  Vidayı bilerek düşür[müş]. | mek | üş = He dropped the screw on purpose, I learned.
+  On dört yaşında[yken] çalışıyordum. | dır | mış = I was working when I was fourteen.
+build: Put the words in order.
+  Bu işte sabır lazım. | This work needs patience.
+  Ustam bana çok şey öğretti. | My master taught me many things.
+? What was the test about? | Patience | Eyesight | Strength | Cleaning | He says it himself.
+match: Match the word and its partner.
+  usta = çırak
+  öğretmen = öğrenci
+  doktor = hasta
+  işveren = işçi
+
+= Looking for a flat | Read an advert and ask. | talk
+voc: The flat
+  kira | rent
+  kiralık | for rent
+  satılık | for sale
+  ev sahibi | landlord; host
+  kiracı | tenant
+  eşyalı | furnished
+  depozito | deposit
+  aidat | building fee
+voc: Heat
+  ısıtma | heating
+  doğal gaz | natural gas
+  yakmak | to burn, to light, to turn on
+talk: On the phone with the owner
+  Deniz: İlanınızı gördüm. Daire hâlâ boş mu? | I saw your advert. Is the flat still free?
+  Owner: Evet. İki oda bir salon, üçüncü kat. | Yes. Two rooms and a living room, third floor.
+  Deniz: Isıtma nasıl? | How is the heating?
+  Owner: Doğal gaz. Ama güneş alır, yakmazsınız bile. | Natural gas. But it gets the sun, you will not even turn it on.
+  Deniz: Kedim var, sorun olur mu? | I have a cat, will that be a problem?
+  Owner: Benim de üç tane var! | I have three myself!
+> **2+1** in an advert is two rooms and a living room.
+match: Match the advert and its meaning.
+  3+1 = three rooms and a living room
+  eşyalı = with furniture
+  denize sıfır = right by the sea
+  asansörsüz = without an elevator
+gap: Choose the word that fits.
+  Daire [kiralık] mı, satılık mı? | kiracı | aidat = Is the flat for rent or for sale?
+  Ev [güneş] alıyor mu? | gaz mı | depozito = Does the house get the sun?
+build: Put the words in order.
+  Kira ne kadar? | How much is the rent?
+  Daireyi ne zaman görebilirim? | When can I see the flat?
+? -lık in kiralık and satılık says ... | meant for | without | already done | a small one | For renting, for selling.
+sort: Who pays or does what?
+  Tenant: kira öder ; depozito verir
+  Landlord: ilan verir ; anahtarı teslim eder
+
+= Moving day | Give instructions and place furniture. | talk
+voc: Moving
+  taşınma | moving house
+  nakliye | transport, removal
+  koli | cardboard box
+  halı | carpet
+  dolap | cupboard; fridge
+  kırılacak | fragile
+  köşe | corner
+  dikkat | attention, careful!
+voc: Seat and spread
+  koltuk | armchair, sofa
+  sermek | to spread out
+  kopmak | to break off
+talk: The sofa
+  Ali: Koltuğu nereye koyalım? | Where shall we put the sofa?
+  Elif: Pencerenin önüne. Biraz sola ... biraz sağa ... | In front of the window. A little to the left ... a little to the right ...
+  Mehmet: Elif, kollarım kopuyor! | Elif, my arms are falling off!
+  Elif: Dur! Tam orası! | Stop! Exactly there!
+  Ali: Emin misin? | Are you sure?
+  Elif: ... Belki duvarın yanı daha iyi. | ... Maybe beside the wall is better.
+gap: Choose the ending.
+  Halıyı salon[a] serelim. | da | dan = Let us spread the carpet in the living room.
+  Kutular mutfak[ta] duruyor. | a | tan = The boxes are standing in the kitchen.
+  Dolabı duvarın yanı[na] koy. | nda | ndan = Put the cupboard beside the wall.
+build: Put the words in order.
+  Bu koliye “kırılacak” yaz. | Write “fragile” on this box.
+  Masayı pencerenin önüne koyalım. | Let us put the table in front of the window.
+match: Match the thing and its room.
+  buzdolabı = mutfak
+  koltuk = salon
+  yatak = yatak odası
+  havlu = banyo
+? “koymak” asks nereye? What does “durmak” ask? | nerede? | nereye? | nereden? | kime? | Motion takes -e, rest takes -de.
+sort: Motion or rest?
+  Motion: masaya koymak ; duvara asmak
+  Rest: masada durmak ; duvarda asılı olmak
+
+= The feast day | Visit on a bayram. | talk
+voc: The feast
+  bayram | feast, holiday
+  el öpmek | to kiss the hand of an elder
+  harçlık | pocket money
+  şeker | sugar; sweets
+  bayramlık | clothes for the feast
+  ziyaret | visit
+  büyükler | the elders
+  mübarek | blessed
+voc: Little ones
+  yavrum | my little one
+  saymak | to count; to respect
+  dolma | stuffed vegetables or leaves
+> There are two religious feasts, **Ramazan Bayramı** and **Kurban Bayramı**, and national days such as **23 Nisan**, the children’s day.
+talk: At the door of the grandparents
+  Children: Bayramınız kutlu olsun, dede! | Happy feast, grandfather!
+  Dede: Sizin de yavrularım. Ellerinizden öperim ... yok, siz benimkini! | And yours, my little ones. I kiss your hands ... no, you kiss mine!
+  Nine: Buyurun, şeker alın. Dolma da var. | Here, take some sweets. There are stuffed vine leaves too.
+  Child: Teşekkürler nine. Dede ... harçlık? | Thank you, grandma. Grandpa ... pocket money?
+  Dede: Bak sen! Hiç unutmaz! | Look at you! He never forgets!
+order: Put the feast day in order.
+  bayramlık giymek
+  büyüklere gitmek
+  el öpmek
+  şeker almak
+  harçlık saymak
+gap: Choose the word that fits.
+  Bayramınız [kutlu] olsun! | ziyaret | geçmiş = Happy feast!
+  Çocuklar büyüklerin [elini] öper. | ayağını | şekerini = Children kiss the hand of the elders.
+build: Put the words in order.
+  Bayramda büyükleri ziyaret ederiz. | At the feast we visit the elders.
+  Kapıyı çalan çocuklara şeker veririz. | We give sweets to the children who knock.
+match: Match the day and what it is.
+  Ramazan Bayramı = the feast after the month of fasting
+  Kurban Bayramı = the feast of sacrifice
+  23 Nisan = the children’s day
+  29 Ekim = the day of the republic
+? After you kiss an elder’s hand, you touch it to your ... | forehead | shoulder | heart | cheek | A sign of respect.
+
+= The guest and the host | Read about hospitality. | read
+voc: Hospitality
+  misafirperver | hospitable
+  Tanrı misafiri | an unexpected guest, “God’s guest”
+  kısmet | fortune, one’s share
+  ikram etmek | to offer, to serve
+  yolcu | traveler
+  ısrar etmek | to insist
+  ayrılmak | to leave, to part, with -den
+  adres | address
+voc: From the mountain
+  lastik | tire, rubber
+  patlamak | to burst
+  ayıp | shame, shameful
+  kavanoz | jar
+read: A flat tire in the mountains
+  Geçen yaz dağda lastiğimiz patladı. En yakın köy üç kilometreydi. | Last summer we had a flat tire in the mountains. The nearest village was three kilometers away.
+  İlk kapıyı çaldık. Yaşlı bir kadın açtı, bizi hiç tanımıyordu. | We knocked on the first door. An old woman opened; she did not know us at all.
+  “Tanrı misafiri! Girin, girin!” dedi. | “God’s guests! Come in, come in!” she said.
+  Yarım saatte sofra kuruldu: yoğurt, peynir, sıcak ekmek. | In half an hour the table was laid: yogurt, cheese, hot bread.
+  Oğlu lastiği tamir etti ve para almadı. “Ayıp olur” dedi. | Her son repaired the tire and took no money. “It would be shameful,” he said.
+  Ayrılırken bize bir kavanoz bal verdi. Arkamızdan da su döktü. | As we left she gave us a jar of honey. And she poured water behind us.
+> Water poured behind a traveler wishes: go and return as easily as water.
+order: Put the day in order.
+  Lastik patladı.
+  Bir kapı çaldılar.
+  Sofra kuruldu.
+  Lastik tamir edildi.
+  Kadın arkalarından su döktü.
+sort: What does the text say?
+  True: The woman did not know them. ; The son took no money. ; They got honey.
+  False: They slept in a hotel. ; The village was far, fifty kilometers.
+gap: Choose the form.
+  Ayrıl[ırken] bize bal verdi. | madan | se = As we were leaving she gave us honey.
+  Bizi hiç tanı[mıyordu]. | miyordu | madan = She did not know us at all.
+build: Put the words in order.
+  Arkamızdan su döktü. | She poured water behind us.
+  Oğlu para almadı. | Her son took no money.
+? What is a “Tanrı misafiri”? | A guest who comes unannounced | A priest | A relative | A paying guest | He is received as if sent by God.
+
+= The house on the hill | Read a longer text and look back at Stage 2. | read
+voc: The house
+  miras | inheritance
+  avukat | lawyer
+  dede evi | grandfather’s house
+  çatı | roof
+  mektup | letter
+  çekmece | drawer
+  satmak | to sell
+  yan yana | side by side
+voc: Repairs
+  akmak | to flow, to leak
+  boyamak | to paint
+  ölmek | to die
+  tartışmak | to argue, to discuss
+read: The inheritance
+  Dedem ölünce ev bize kaldı: anneme, dayıma ve teyzeme. | When my grandfather died the house was left to us: to my mother, my uncle and my aunt.
+  Dayım satmak istiyordu. Teyzem “Asla!” diyordu. Annem susuyordu. | My uncle wanted to sell. My aunt said: “Never!” My mother was silent.
+  Çatı akıyordu, pencereler kırıktı. “Kim tamir edecek?” dedi dayım. | The roof was leaking, the windows were broken. “Who will repair it?” said my uncle.
+  Ben eski masanın çekmecesinde bir mektup buldum. | I found a letter in the drawer of the old table.
+  “Çocuklarım, bu evi satarsanız kızmam” diye yazmıştı dedem. “Ama önce yazın birlikte bir hafta kalın.” | “My children, if you sell this house I will not be angry,” my grandfather had written. “But first stay in it together for one week in summer.”
+  Kaldık. Dayım çatıyı tamir etti, teyzem duvarları boyadı. Evi satmadık. | We stayed. My uncle repaired the roof, my aunt painted the walls. We did not sell the house.
+order: Put the story in order.
+  Dede öldü.
+  Kardeşler tartıştı.
+  Bir mektup bulundu.
+  Bir hafta birlikte kaldılar.
+  Evi satmadılar.
+gap: One from each category of Stage 2.
+  Çatı ak[ıyordu]. | iyordu | acak = The roof was leaking.
+  Evi kim tamir ed[ecek]? | acak | iyordu = Who will repair the house?
+  Evi satar[sanız] kızmam. | seniz | dınız = If you sell the house I will not be angry.
+  Annem[in] kardeşi benim dayım. | i | de = My mother’s brother is my uncle.
+spot: Find the wrong lines.
+  Teyzem duvarları boyadı.
+  * Annemin babası benim amcam. :: the mother’s father is dede.
+  Dayım satmak istiyordu.
+  * Üniversiteyi mezun oldum. :: mezun olmak takes -den.
+  * Dün hasta olacağım. :: dün is past: hastaydım.
+build: Put the words in order.
+  Önce birlikte bir hafta kalın. | First stay together for one week.
+  Evi satmadık. | We did not sell the house.
+? What did the grandfather know? | A week together would answer the question | The house was worthless | The roof was new | They would sell | His letter commands nothing.

@@ -1,0 +1,711 @@
+= Sense before words | Translate what is meant. | texts
+“Kolay gelsin” is not “may it come easy” in an English office. It is “Hi there!” or nothing at all. Ask: **what does the sentence do?**
+voc: Translating
+  çevirmek | to translate, to turn
+  çeviri | translation
+  çevirmen | translator
+  anlam | meaning
+  karşılık | equivalent, counterpart
+  bağlam | context
+  kelimesi kelimesine | word for word
+  hayırlı | auspicious, beneficial
+  tebrik etmek | to congratulate
+match: Match the Turkish and what it does in English.
+  Kolay gelsin. = a friendly hello to someone at work
+  Başın sağ olsun. = I am so sorry for your loss
+  Eline sağlık. = That was delicious
+  Güle güle kullan. = Enjoy it!
+sort: Word for word, or sense?
+  Word for word: “My head on top!” for Başım üstüne ; “Health to your hands” for Eline sağlık
+  Sense: “With pleasure” for Başım üstüne ; “Get well soon” for Geçmiş olsun
+gap: Choose the word that fits.
+  Bu kelimenin İngilizcede tam [karşılığı] yok. | bağlamı mı | çevirmeni = This word has no exact equivalent in English.
+  Anlam [bağlama] göre değişir. | çeviriye mi | kelimeye = The meaning changes with the context.
+build: Put the words in order.
+  Kelimesi kelimesine çevirme! | Do not translate word for word!
+  Bunu İngilizceye nasıl çevirirsin? | How would you translate this into English?
+? “Hayırlı olsun” is said to a friend with a new shop. Which English fits? | Congratulations, I hope it goes well! | May it be charitable! | Good morning! | Be careful! | You wish success to the beginning.
+
+= False friends | Beware of words that look alike. | words
+voc: They look English
+  apartman | apartment building, not one flat
+  sempatik | likable, not sympathetic
+  gazino | restaurant with music, not a casino
+  kolej | private high school, not a college
+  karton | cardboard, not a cartoon
+  pasta | cake, not pasta
+  ajanda | diary for dates, not an agenda
+  aktüel | current, not actual
+voc: The right ones
+  çizgi film | cartoon, animated film
+  makarna | pasta
+  gerçek | actual, real
+match: Match the English and the right Turkish.
+  pasta = makarna
+  cartoon = çizgi film
+  college = üniversite
+  actual = gerçek
+  casino = kumarhane
+gap: Choose the word that fits.
+  Doğum günü için bir [pasta] aldık. | makarna | karton = We bought a cake for the birthday.
+  Yeni komşu çok [sempatik]. | aktüel | gazino = The new neighbor is very likable.
+sort: Safe or false friend?
+  Safe: telefon ; müzik ; park
+  False: pasta ; ajanda ; apartman
+build: Put the words in order.
+  Aynı apartmanda oturuyoruz. | We live in the same building.
+  Kahveyle bir dilim pasta yedim. | I ate a slice of cake with coffee.
+? A Turkish friend writes: “I live in a big apartment, twelve floors.” What does he mean? | A building with twelve floors | A flat with twelve floors | A hotel | Twelve flats of his own | apartman is the whole building.
+
+= He or she? | Solve the riddle of “o”. | texts
+Turkish **o** is he, she and it. A story can hide a person’s sex for pages. English must decide.
+voc: One pronoun
+  zamir | pronoun
+  cinsiyet | sex, gender
+  belirsiz | unclear, vague
+  kaçınmak | to avoid, with -den
+  ipucu | clue
+  saklamak | to hide
+  açık etmek | to give away, to reveal
+  yanına gitmek | to go up to someone
+  bank | bench
+read: Who waits?
+  O her akşam aynı bankta otururdu. | He, or she, sat on the same bench every evening.
+  Elinde bir kitap, ayaklarında eski ayakkabılar. | A book in the hand, old shoes on the feet.
+  Bir gün yanına gittim. “Sizi bekliyordum” dedi. | One day I went up. “I was waiting for you,” came the answer.
+match: Match the way out and the English.
+  use the name = Deniz sat there every evening.
+  use they = They sat there every evening.
+  turn the sentence = The bench was never empty in the evening.
+  decide = She sat there every evening.
+sort: Clue or no clue?
+  Clue: sakalını kaşıdı ; hamileydi
+  No clue: gülümsedi ; şapkasını çıkardı
+gap: Choose the word that fits.
+  Yazar kahramanın cinsiyetini [saklıyor]. | kaçınıyor | bekliyor = The author hides the sex of the hero.
+  Metin bilerek [belirsiz]. | zamir | ipucu = The text is vague on purpose.
+build: Put the words in order.
+  Türkçede tek bir zamir var: o. | In Turkish there is one single pronoun: o.
+  Kim olduğunu sonunda öğreniyoruz. | We learn at the end who it is.
+? If the author hides it on purpose, the translator should ... | try to keep it hidden | decide at once | ask nobody and add a note in each line | leave the sentence out | The vagueness is part of the sense.
+
+= The long sentence turned around | Move from the Turkish end to the English start. | texts
+Turkish keeps you waiting for the verb; English gives it early. Decide whether the waiting matters.
+> Yıllardır görmediği kardeşinin kapıda durduğunu / görünce / elindeki tabağı / düşürdü.
+order: Build the English in its order.
+  She dropped
+  the plate in her hand
+  when she saw
+  her brother standing at the door
+  whom she had not seen for years
+voc: Turning
+  baştan | from the start, from the beginning
+  sondan | from the end
+  sıralama | ordering
+  merak | suspense; curiosity
+  bölmek | to split
+  birleştirmek | to join
+  ertelemek | to postpone
+  tabak | plate
+  düşürmek | to drop
+match: Match the Turkish form and an English way.
+  -diğini gördü = saw that ...
+  -ince = when ...
+  -erek = by ...ing, ...ing
+  -meden = without ...ing
+  -diği için = because ...
+gap: Choose the form.
+  Kardeşini gör[ünce] tabağı düşürdü. | meden | dükçe = She dropped the plate when she saw her brother.
+  Kapıda dur[duğunu] gördü. | an | mak = She saw that he was standing at the door.
+build: Put the words in order.
+  Kardeşini yıllardır görmemişti. | She had not seen her brother for years.
+  Elindeki tabağı düşürdü. | She dropped the plate in her hand.
+? In Turkish the plate falls last. How can English keep that? | “When she saw her brother at the door, after all those years, the plate fell.” | “She dropped the plate when ...” | “The plate is dropped.” | It cannot | Put the event at the end.
+sort: Split it or keep it whole?
+  Split: a sentence of four lines full of facts
+  Keep whole: a sentence that builds suspense ; one breath of a frightened man
+
+= A page to translate | Work on a short text. | read
+voc: The page
+  bakkal | small grocer
+  veresiye | on credit, to be paid later
+  defter | notebook
+  borç | debt
+  sayfa | page
+  yırtmak | to tear
+  emekli | retired
+  soba | stove
+  hatıra | memory
+read: The grocer’s notebook
+  Mahallenin bakkalı Kâzım Amca veresiye defterini kırk yıl tuttu. | Uncle Kâzım, the grocer of the quarter, kept his credit book for forty years.
+  Kim ne zaman süt almış, kim ne zaman ödeyememiş, hepsi oradaydı. | Who had bought milk when, who had been unable to pay when, it was all there.
+  Emekli olduğu gün defteri sobaya attı. | On the day he retired he threw the book into the stove.
+  “Ya borçlar?” dedi oğlu. | “And the debts?” said his son.
+  “Onlar mahallenin hatıraları” dedi. “Bizde kalmasın.” | “Those are the memories of the quarter,” he said. “Let them not stay with us.”
+match: Match the hard word and a solution.
+  veresiye = on credit, “put it on the book”
+  Amca = Uncle, though not family
+  mahalle = neighborhood, but closer
+  bizde kalmasın = it is not ours to keep
+order: Work on the page in order.
+  Read the whole page
+  Note three hard words
+  Draft without a dictionary
+  Check against the Turkish
+  Read the English alone
+gap: Choose the form.
+  Emekli ol[duğu] gün defteri yaktı. | an | mak = On the day he retired he burned the book.
+  Kim ödeye[memiş], hepsi oradaydı. | mamış | meden = Who had been unable to pay, it was all there.
+build: Put the words in order.
+  Defteri sobaya attı. | He threw the notebook into the stove.
+  Süt aldım, deftere yaz. | I bought milk, put it on the book.
+? “Kâzım Amca” in English: which loses least? | Uncle Kâzım | Mr. Kâzım | Kâzım | The grocer | The warmth of the whole street is in amca.
+
+= Register: how high, how low | Keep the height of the voice. | texts
+|Turkish|Too high|Too low|Fits
+|Buyurun.|I beg you to proceed.|Yeah?|Here you are. / Please.
+|Naber?|How do you do?|Yo.|What’s up?
+|Arz ederim.|Bye.|Cheers.|Respectfully submitted.
+voc: The height of voice
+  ton | tone
+  düzey | level
+  resmî | formal
+  samimi | familiar
+  kaba | rude
+  kibar | polite
+  uygun düşmek | to fit, to be appropriate
+  teşrif etmek | to honor with one’s presence
+  emir | order, command
+sort: How high is it?
+  High: müsaadenizle ; teşrif etmek
+  Middle: izin verirseniz ; gelmek
+  Low: çekil bakayım ; naber
+match: Match the speaker and “come”.
+  a palace usher = Teşrif buyurunuz.
+  a waiter = Buyurun.
+  a mother = Gel yavrum.
+  a sergeant = Buraya gel!
+gap: Choose the word that fits.
+  Bu cümle mektup için fazla [kaba]. | kibar mı | düzey = This sentence is too rude for the letter.
+  Çevirinin [tonu] yanlış. | düzeyli mi | resmî = The tone of the translation is wrong.
+build: Put the words in order.
+  Müsaadenizle bir şey eklemek istiyorum. | With your permission I would like to add something.
+  Çevirinin tonu daha sıcak olmalı. | The tone of the translation should be warmer.
+order: From lowest to highest.
+  Ne var?
+  Efendim?
+  Nasıl yardımcı olabilirim?
+  Emriniz nedir efendim?
+? A child in a novel says “teşrif ettiniz”. What should the translator keep? | the comic mismatch | a normal child’s phrase | nothing | the dictionary form | The joke is the height.
+
+= Idioms across the border | Find an idiom, or a plain way. | texts
+voc: Three ways
+  eş değer | equivalent
+  açıklama | explanation
+  dipnot | footnote
+  deyim | idiom
+  yerelleştirmek | to localize
+  kayıp | loss
+  telafi etmek | to make up for, to compensate
+  duman | smoke
+  üzüm | grape
+match: Match the Turkish idiom and an English one.
+  Damlaya damlaya göl olur. = Little by little the bird builds its nest.
+  Kulağım sende. = I am all ears.
+  Bardaktan boşanırcasına yağıyor. = It is raining cats and dogs.
+  Ateş olmayan yerden duman çıkmaz. = There is no smoke without fire.
+  Üzümünü ye, bağını sorma. = Do not look a gift horse in the mouth.
+sort: Equivalent, or plain words?
+  Equivalent exists: Ateş olmayan yerden duman çıkmaz. ; Kulağım sende.
+  Better in plain words: Çorbada tuzum olsun. ; Zahmet ettiniz.
+gap: Choose the word that fits.
+  Ateş olmayan yerden [duman] çıkmaz. | göl | üzüm = There is no smoke without fire.
+  Burada bir [dipnot] gerekli mi? | deyim mi | kayıp = Is a footnote needed here?
+build: Put the words in order.
+  Kulağım sende, anlat. | I am all ears, tell me.
+  Her çeviride biraz kayıp olur. | There is some loss in every translation.
+? An idiom is lost in one line. What does “telafi” suggest? | Put a living idiom in another line where English offers one | Add three footnotes | Leave a blank | Write to the author | The balance of the whole page counts.
+order: From closest to freest.
+  word for word with a note
+  an English idiom with the same image
+  an English idiom with another image
+  plain words
+
+= Humor travels badly | Carry a joke. | texts
+voc: Jokes
+  kelime oyunu | wordplay
+  çift anlamlı | with two meanings
+  uyarlamak | to adapt
+  espri | witty remark
+  zamanlama | timing
+  bozmak | to spoil, to break
+  kahkaha atmak | to burst out laughing
+  sinek | fly, the insect
+  soyadı | surname
+read: A pun and its fate
+  Garson, bu çorbada sinek var! — Merak etmeyin, çok içmez. | Waiter, there is a fly in this soup! — Do not worry, it does not drink much.
+  Antrenör “yüz” dedi, çocuk “yüz bir” diye saymaya devam etti. | The coach said “yüz”, swim; the child went on counting: “a hundred and one”.
+match: Match the joke and its chance.
+  the fly in the soup = travels as it is
+  yüz, “hundred / face / swim” = needs a new pun
+  a joke on a politician = needs a note or another name
+  slapstick, a man falls = needs no words
+sort: Which meanings hide in “yüz”?
+  yüz: hundred ; face ; swim!
+  Not yüz: hand ; road
+gap: Choose the word that fits.
+  Bu [kelime oyunu] İngilizcede çalışmıyor. | zamanlama | kahkaha = This wordplay does not work in English.
+  Herkes kahkaha [attı]. | bozdu | uyarladı mı = Everyone burst out laughing.
+build: Put the words in order.
+  Espriyi açıklama, bozulur. | Do not explain the joke, it gets spoiled.
+  Garson, çorbamda sinek var! | Waiter, there is a fly in my soup!
+? The pun cannot be saved. Which choice serves the reader best? | another small joke in the same place | a footnote that explains it | leaving it out silently | the Turkish text | They should laugh where the Turk laughed.
+
+= Translating a poem | Save what matters most. | texts
+Take Karacaoğlan: “Üryan geldim gene üryan giderim”. Sense, rhythm, sound, brevity: you cannot keep all. Rank them.
+voc: Four treasures
+  anlam | sense
+  ahenk | harmony of sound
+  ritim | rhythm
+  kısalık | brevity
+  öncelik | priority
+  feda etmek | to sacrifice
+  sadakat | faithfulness
+  denemek | to try
+  yeniden | anew, again
+match: Match the version and what it saves.
+  Naked I came, naked again I go. = sense and echo
+  I came with nothing, and with nothing leave. = rhythm
+  Bare here, bare gone. = brevity
+  We bring nothing into this world. = only the idea
+sort: Lost in “We all must die someday”?
+  Lost: üryan ; the echo geldim / giderim ; the “I”
+  Kept: the thought of death
+gap: Choose the word that fits.
+  Uyağı kurtarmak için anlamı [feda] etme. | öncelik | ritim = Do not sacrifice the sense to save the rhyme.
+  Bu şiirde [öncelik] seste. | sadakat mi | kısalık = In this poem the priority is on sound.
+build: Put the words in order.
+  Şiir çevrilmez, yeniden yazılır. | Poetry is not translated, it is written anew.
+  Üç ayrı çeviri denedim. | I tried three different translations.
+order: Put the work in order.
+  Learn the line by heart
+  Write a plain prose version
+  Decide what must stay
+  Write three versions
+  Read them aloud
+  Choose one the next day
+? Which question decides the ranking? | What makes this line this line? | What rhymes? | What is shortest? | What did others do? | Save that first.
+
+= The faithful and the free | Compare two translations. | read
+voc: Comparing
+  sadık | faithful
+  serbest | free
+  eleştiri | criticism, review
+  tercih | choice
+  gerekçe | reason, justification
+  kusur | flaw
+  üstünlük | superiority, strong point
+  sigara yakmak | to light a cigarette
+  belli | clear, evident
+read: One sentence, two translators
+  Türkçesi: “Kapıyı çaldı, açan olmadı; oturdu, bir sigara yaktı, ağladı mı güldü mü belli değil.” | The Turkish: He knocked, there was no one who opened; he sat down, lit a cigarette, whether he cried or laughed is not clear.
+  Birinci çeviri: “He knocked and nobody opened. He sat, lit a cigarette, and wept or laughed, one could not tell.” | First translation: close to the order, a little stiff.
+  İkinci çeviri: “Nobody home. He sat down on the step and smoked. Maybe that was a laugh.” | Second translation: lively, but it added a step and dropped the tears.
+sort: Which translator?
+  First: keeps the order ; a little stiff
+  Second: livelier ; adds “step” ; loses “cried”
+match: Match the change and its name.
+  adds “on the step” = addition
+  drops the tears = omission
+  “Nobody home” = change of register
+  keeps “or” = faithful detail
+gap: Choose the word that fits.
+  İkinci çeviri daha [serbest]. | kusur | gerekçe = The second translation is freer.
+  Her tercihin bir [gerekçesi] olmalı. | kusuru | sadık mı = Each choice should have a reason.
+build: Put the words in order.
+  Ağladı mı güldü mü belli değil. | It is not clear whether he cried or laughed.
+  Kapıyı çaldı, açan olmadı. | He knocked, nobody opened.
+? What would a third translator do? | take the life of the second and give back the tears | copy the first | shorten both | skip the sentence | Criticism is useful when it writes the next version.
+order: Put a fair review in order.
+  Say what the text is
+  Name what works
+  Name one flaw with an example
+  Offer a better line
+  Give a verdict
+
+= Choose your work | Decide what you will make. | texts
+In the last ten lessons you make one work in Turkish: **a story, an essay, a set of poems, a translation, or a talk**. Two to five pages, or five minutes.
+voc: Your work
+  eser | work, of art or writing
+  seçmek | to choose
+  amaç | aim
+  okur | reader
+  sınır | limit, border
+  süre | time allowed
+  söz vermek | to promise
+  pusula | compass
+  sıkmak | to bore; to squeeze
+match: Match the liking and the work.
+  you watch people = a story
+  you ask questions = an essay
+  you hear lines in your head = poems
+  you love another writer = a translation
+  you like an audience = a talk
+order: Put the decision in order.
+  List ten things you know well
+  Strike the seven that bore you
+  Say each of the three in one sentence
+  Choose the one that scares you a little
+  Tell a friend the date it will be ready
+gap: Choose the word that fits.
+  Bu [eserin] amacı güldürmek. | sınırın | sürenin = The aim of this work is to make people laugh.
+  Kendime bir [süre] koydum: on gün. | okur | amaç = I set myself a time: ten days.
+build: Put the words in order.
+  Ninemin hikâyesini yazmak istiyorum. | I want to write my grandmother’s story.
+  Bunu kimin için yazıyorum? | For whom am I writing this?
+sort: Good or too wide a subject?
+  Good: ninemin sobası ; ilk otobüs yolculuğum
+  Too wide: hayat ; Türkiye’nin tarihi ; aşk
+? Write your subject in one Turkish sentence of at most ten words. Why ten? | If it does not fit, it is not yet clear | Paper is dear | It must rhyme | Ten is a lucky number | Bir cümle, bir pusula.
+
+= Gather your material | Collect before you write. | texts
+voc: Material
+  malzeme | material
+  not almak | to take notes
+  görüşme | conversation, interview
+  kayıt | recording, record
+  arşiv | archive
+  fotoğraf | photograph
+  liste | list
+  kaynak | source
+  izin istemek | to ask permission
+  güven | trust
+order: Put the gathering in order.
+  Ask one person who was there
+  Write down their exact words
+  Look at one photograph for ten minutes
+  Make a list of smells and sounds
+  Choose what surprised you
+match: Match the question and what it brings.
+  O gün hava nasıldı? = weather and light
+  Ne giyiyordunuz? = clothes and time
+  İlk ne dediniz? = real words
+  Neyi hiç anlatmadınız? = the heart of the story
+gap: Choose the word that fits.
+  Konuşurken [not] aldım. | kayıt mı | kaynak = I took notes while talking.
+  Bu bilginin [kaynağı] ne? | listesi | malzeme = What is the source of this information?
+build: Put the words in order.
+  Bana o günü anlatır mısınız? | Would you tell me about that day?
+  Ses kaydı yapabilir miyim? | May I make a sound recording?
+sort: May you use it?
+  Yes: your own notes ; words someone allowed you to quote
+  Ask first: a letter from your aunt ; a friend’s secret
+? Your grandmother says: “Bunu yazma.” What do you do? | You do not write it | You write it in English | You change the date only | You write it quickly | A good story is worth less than her trust.
+
+= Write the first draft | Write badly, quickly, to the end. | texts
+Rule for today: do not stop, do not correct, do not translate in your head. If a word is missing, write it in English in brackets and go on.
+voc: The draft
+  müsvedde | rough draft
+  durmadan | without stopping
+  eksik | missing
+  parantez | bracket
+  düzeltmek | to correct
+  bitirmek | to finish
+  cesaret | courage
+  mürekkep | ink
+  cümle | sentence
+order: Put today’s work in order.
+  Write the last sentence first
+  Set a clock for twenty-five minutes
+  Write without looking back
+  Put missing words in brackets
+  Stop in the middle of a sentence
+match: Match the fear and the answer.
+  Hata yapıyorum. = Yarın düzeltirsin.
+  Kelimeyi bilmiyorum. = Parantez aç.
+  Kötü yazıyorum. = Herkes ilk gün kötü yazar.
+  Bitmiyor. = Son cümleyi önce yaz.
+gap: Choose the form.
+  Dur[madan] yaz. | meden | unca = Write without stopping.
+  Kelimeyi bilmiyor[san] parantez aç. | sen | dun mı = If you do not know the word, open a bracket.
+build: Put the words in order.
+  Bugün düzeltme yok. | No correcting today.
+  İlk müsvedde kötü olabilir. | The first draft may be bad.
+? Why stop in the middle of a sentence? | Tomorrow you know at once how to go on | To save ink | It looks good | The clock is wrong | An open sentence calls you back.
+sort: Today or tomorrow?
+  Today: yazmak ; bitirmek
+  Tomorrow: düzeltmek ; kesmek ; sözlüğe bakmak
+
+= Repair the grammar | Hunt your own mistakes. | grammar
+Read your draft once for each trap. One trap at a time is quicker than all at once.
+|Trap|Test
+|harmony|read aloud, slowly
+|object without -i|is it a known thing?
+|owner without -in, owned without -i|both must wear their endings
+|-en or -dik|does the noun act?
+|de, da|apart when it means too
+voc: The hunt
+  hata | mistake
+  tuzak | trap
+  uyum | harmony
+  denetlemek | to check, to inspect
+  atlamak | to skip; to jump
+  baştan sona | from start to end
+  tek tek | one by one
+  takılmak | to stumble, to get stuck, with -e
+  ısıtmak | to warm something
+spot: Which lines need repair?
+  Ninemin sobası hâlâ duruyor.
+  * Ninem sobası hâlâ duruyor. :: the owner needs -in: Ninemin
+  Sobayı her sabah o yakardı.
+  * Soba her sabah o yakardı. :: a known object takes -yı
+  * Oturan ev çok soğuktu. :: I lived there: oturduğum ev
+  * Bende üşürdüm. :: “I too”: ben de
+gap: Choose the form.
+  Nine[min] sobası | m | mi = my grandmother’s stove
+  Çocukken otur[duğum] ev | an | unca = the house where I lived as a child
+  Oda[yı] ısıtmazdı ama bizi ısıtırdı. | da | nın mı = It did not heat the room, but it warmed us.
+build: Put the words in order.
+  Hataları tek tek düzelttim. | I corrected the mistakes one by one.
+  Ben de o evde üşürdüm. | I too used to be cold in that house.
+? Which mistakes does the ear find best? | vowel harmony | apostrophes | capital letters | dates | Your tongue stumbles on odalerde.
+match: Match the wrong and the right form.
+  odalerde = odalarda
+  gelmemdim = gelmedim
+  iki çocuklar = iki çocuk
+  Ankara’ye = Ankara’ya
+
+= Cut and polish | Make it shorter and clearer. | texts
+Try to lose one word in five. Suspects: **çok, gerçekten, aslında, bir şekilde**, doubled adjectives, the first paragraph.
+voc: Polishing
+  kısaltmak | to shorten
+  parlatmak | to polish
+  aslında | actually
+  gerçekten | really
+  tekrar | repetition
+  netleştirmek | to make clear
+  başlık | title
+  kocaman | huge
+  sessizce | silently
+read: Before and after
+  Önce: “Aslında gerçekten çok soğuk bir gündü ve biz hepimiz çok ama çok üşüyorduk.” | Before: “Actually it was really a very cold day and all of us were very, very cold.”
+  Sonra: “Sobanın başında sıra vardı.” | After: “There was a queue at the stove.”
+match: Match the long and the short.
+  çok büyük = kocaman
+  yavaş yavaş yürümek = ağır yürümek
+  bir şey demeden = sessizce
+  bilmiyor olduğumu = bilmediğimi
+gap: Choose the word that fits.
+  Bu paragraf fazla uzun, [kısalt]. | parlat mı | başlat = This paragraph is too long, shorten it.
+  [Başlık] son yazılır. | Aslında | Tekrar = The title is written last.
+build: Put the words in order.
+  İlk paragrafı tamamen sildim. | I deleted the first paragraph completely.
+  Sobanın başında sıra vardı. | There was a queue at the stove.
+sort: Good titles or empty titles?
+  Good: Sobanın Başında Sıra ; Son Vapur
+  Empty: Bir Hikâye ; Anılarım
+order: Put the polishing in order.
+  Cut the first paragraph and look
+  Strike empty words
+  Replace a statement with a detail
+  Check each verb
+  Find the title in the text
+? “Sobanın başında sıra vardı” does not say “cold”. How do we know? | We see people wanting warmth | It says winter | A thermometer | The title | Show, do not tell, once more.
+
+= Read it aloud | Prepare your voice. | talk
+Turkish stress is light and mostly on the last syllable. In names of places it often comes earlier: **İs-TAN-bul, AN-ka-ra**. Before the negative -me the stress falls: GEL-me-di.
+voc: Voice
+  ses | voice, sound
+  vurgu | stress
+  tonlama | intonation
+  nefes almak | to breathe in
+  hızlı | fast
+  yavaş | slow
+  duraklamak | to pause
+  prova | rehearsal
+  yavaşlamak | to slow down
+  hızlanmak | to speed up
+order: Prepare a page for reading.
+  Mark the pauses with a line
+  Underline one word in each sentence
+  Read it slowly, twice
+  Record yourself
+  Listen once without the text
+sort: Where is the stress?
+  Last syllable: kitap ; geldi ; güzel
+  Earlier: Ankara ; gelmedi ; İstanbul
+match: Match the sign and what the voice does.
+  comma = a short breath
+  full stop = the voice falls
+  question with mi = the voice rises before mi
+  three dots = the voice hangs
+gap: Choose the word that fits.
+  Çok hızlı okuyorsun, biraz [yavaşla]. | hızlan | prova = You read very fast, slow down a little.
+  Cümlenin sonunda [nefes] al. | vurgu | ses = Take a breath at the end of the sentence.
+build: Put the words in order.
+  Kendi sesimi ilk kez dinledim. | I listened to my own voice for the first time.
+  Bir prova daha yapalım. | Let us do one more rehearsal.
+? “Gelme!” and “gelme”, the coming, are spelled alike. What tells them apart aloud? | the stress: GELme! against gelME | the length | the letter g | nothing | The command stresses the stem.
+
+= Stand before people | Open, hold and close a talk. | talk
+voc: The talk
+  dinleyici | listener, audience
+  sunmak | to present
+  heyecan | excitement, stage fright
+  göz teması | eye contact
+  soru-cevap | questions and answers
+  teşekkür | thanks
+  alkış | applause
+  konuşma | talk, speech
+  cevaplamak | to answer
+talk: Two minutes before
+  John: Ellerim titriyor. | My hands are shaking.
+  Elif: Güzel. Titremeseydi anlatacak bir şeyin olmazdı. | Good. If they were not, you would have nothing to tell.
+  John: Ya bir kelimeyi unutursam? | And if I forget a word?
+  Elif: Durursun, gülümsersin, başka bir kelime bulursun. Üç yıldır bunu yapıyorsun zaten. | You stop, you smile, you find another word. You have been doing that for three years anyway.
+order: Put the talk in order.
+  Merhaba, ben John.
+  Size bir sobadan bahsedeceğim.
+  the story
+  Beni dinlediğiniz için teşekkür ederim.
+  Sorularınız varsa ...
+match: Match the trouble and the rescue.
+  you forget a word = Yani ... şöyle söyleyeyim:
+  nobody laughs = move on, calmly
+  you did not hear = Soruyu tekrar eder misiniz?
+  you do not know = Bunu bilmiyorum, ama öğrenmek isterim.
+gap: Choose the word that fits.
+  Beni [dinlediğiniz] için teşekkür ederim. | dinleyen | dinlemeden = Thank you for listening to me.
+  Size bir sobadan [bahsedeceğim]. | sunacağım mı | dinleyeceğim = I am going to tell you about a stove.
+build: Put the words in order.
+  Sorularınız varsa cevaplamaya çalışırım. | If you have questions I will try to answer.
+  Bu benim ilk Türkçe konuşmam. | This is my first talk in Turkish.
+? What is the strongest first sentence? | one that starts the story | an apology for your Turkish | your whole biography | the weather | Never open with an apology.
+sort: Do or avoid?
+  Do: yavaş konuş ; göz teması kur
+  Avoid: kâğıttan okumak ; özür dileyerek başlamak
+
+= Take criticism | Ask for and use a reader’s eye. | talk
+voc: Feedback
+  geri bildirim | feedback
+  eleştiri | criticism
+  öneri | suggestion
+  savunmak | to defend
+  kabul etmek | to accept
+  kırılmak | to be hurt, to be broken
+  anlaşılır | understandable
+  berbat | awful
+  akılda kalmak | to stay in the mind
+match: Match the bad and the good question.
+  Beğendin mi? = Nerede sıkıldın?
+  İyi mi? = Hangi cümle aklında kaldı?
+  Türkçem nasıl? = Nerede anlamadın?
+  Bitti mi? = Neyi daha çok bilmek istedin?
+talk: Honest friends
+  Elif: Üçüncü sayfada uyudum. | On page three I fell asleep.
+  John: Uyudun mu? | You fell asleep?
+  Elif: Ama son cümlede ağladım. | But at the last sentence I cried.
+  John: Üçüncü sayfayı atıyorum. | I am throwing out page three.
+  Elif: İşte şimdi yazar oldun. | There, now you have become a writer.
+order: Take criticism in order.
+  Listen without answering
+  Write it down
+  Say thank you
+  Wait a day
+  Decide what helps the text
+gap: Choose the word that fits.
+  Eleştiriyi dinle, hemen [savunma] yapma. | öneri | kabul = Listen to the criticism, do not defend yourself at once.
+  Hangi cümle aklında [kaldı]? | kırıldı | savundu = Which sentence stayed in your mind?
+build: Put the words in order.
+  Nerede sıkıldığını söyler misin? | Would you tell me where you were bored?
+  Üçüncü sayfayı atıyorum. | I am throwing out page three.
+sort: Useful or useless feedback?
+  Useful: Burada kim konuşuyor, anlamadım. ; İkinci paragraf uzun geldi.
+  Useless: Güzel olmuş. ; Berbat.
+? Two readers stumble at the same place, for different reasons. What do you do? | repair that place, your own way | nothing | change the title | find a third friend | Readers are right about where, not always about how.
+
+= Share your work | Let it go out. | texts
+voc: Out into the world
+  paylaşmak | to share
+  yayımlamak | to publish
+  dergi | magazine
+  göndermek | to send
+  reddetmek | to reject
+  imza | signature
+  ithaf etmek | to dedicate
+  değerlendirmek | to evaluate, to consider
+  özellikle | especially
+match: Match the work and a home for it.
+  a story = a small magazine or a blog
+  a talk = a language café
+  a translation = ask first who holds the rights
+  a poem = a birthday card, or a friend’s wall
+order: Put the sending in order.
+  Choose one place
+  Read what they publish
+  Write a letter of five lines
+  Send the clean text
+  Begin the next work
+read: The letter that goes with it
+  Sayın Editör, ekte iki sayfalık bir öykü gönderiyorum. | Dear Editor, attached I send a story of two pages.
+  Türkçe benim ikinci dilim; bu benim ilk öyküm. | Turkish is my second language; this is my first story.
+  Derginizi iki yıldır okuyorum, özellikle kısa öyküleri. | I have been reading your magazine for two years, especially the short stories.
+  Değerlendirirseniz sevinirim. | I would be glad if you considered it.
+  Saygılarımla. | Respectfully yours.
+gap: Choose the word that fits.
+  Öykümü bir [dergiye] gönderdim. | imzaya | ithafa = I sent my story to a magazine.
+  Bu öyküyü nineme [ithaf] ediyorum. | paylaş | imza = I dedicate this story to my grandmother.
+build: Put the words in order.
+  Türkçe benim ikinci dilim. | Turkish is my second language.
+  Ekte iki sayfalık bir öykü gönderiyorum. | I am sending a story of two pages attached.
+? The answer is no. What does it mean? | This text, this place, this time: no | You cannot write | Turkish is too hard | Never write again | Send it elsewhere and go on.
+sort: Whose rights?
+  Yours: your own story ; your own photograph
+  Someone else’s: a living poet’s poem ; a song’s words
+
+= The road goes on | Look back over the course and plan the next year. | read
+voc: The road
+  yolculuk | journey
+  alışkanlık | habit
+  günlük | diary; daily
+  her gün | every day
+  devam | going on, continuation
+  dost | friend
+  kapı | door
+  açık | open
+voc: Last words
+  kul | human being, servant of God
+  susturmak | to silence
+  altyazı | subtitle
+read: A last page
+  İlk gün “merhaba” dedin ve ı harfine şaşırdın. | On the first day you said “merhaba” and wondered at the letter ı.
+  Sonra kapılar açıldı: çarşı, vapur, bir ninenin mutfağı. | Then doors opened: the bazaar, the ferry, a grandmother’s kitchen.
+  Hoca seni güldürdü, Yunus susturdu. | The Hoca made you laugh, Yunus made you silent.
+  Hâlâ hata yapıyorsun. Çok iyi: Hatasız dil, konuşulmayan dildir. | You still make mistakes. Very good: a language without mistakes is a language nobody speaks.
+  Şimdi kitabı kapat ve birine selam ver. | Now close the book and greet someone.
+match: Match the stage and what it gave you.
+  Stage 1 = merhaba, first sentences
+  Stage 2 = yesterday, tomorrow, if
+  Stage 3 = tales, long sentences, news
+  Stage 4 = poets, style, your own work
+order: Put a week of the next year in order.
+  Monday: one news item aloud
+  Tuesday: a page of a story
+  Wednesday: a talk with someone
+  Thursday: ten lines of diary
+  Friday: a film without subtitles
+gap: One last time. Choose the form.
+  Türkçe öğren[dikçe] daha çok seviyorum. | meden | erek mi = The more I learn Turkish, the more I love it.
+  Yazdı[ğım] öyküyü okudun mu? | ran | dik = Have you read the story I wrote?
+  Hata yap[maktan] korkmuyorum. | mak | mayı = I am not afraid of making mistakes.
+  Keşke daha erken başla[saydım]! | seydim | dım = I wish I had started earlier!
+spot: Find the wrong lines, for the last time.
+  Dünya kimseye kalmaz.
+  * İki elmalar aldım. :: no plural after a number: iki elma
+  Bana yardım eder misin?
+  * Ben dün yüzeceğim. :: dün is past: yüzdüm
+  * Kapıda bekleyan adam kim? :: harmony: bekleyen
+build: Put the words in order.
+  Şimdi kitabı kapat ve konuş. | Now close the book and speak.
+  Yolun açık olsun! | May your road be open!
+? “Hatasız kul olmaz” is a saying: there is no one without a fault. What does it wish you? | courage to go on speaking | silence | more grammar | a new dictionary | Yolun açık olsun!

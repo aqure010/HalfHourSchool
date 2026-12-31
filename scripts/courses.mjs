@@ -31,7 +31,9 @@ export function parse(text, file, skills) {
     L.body.push({ t: 'p', x: s });
   });
   if (fence) throw new Error(`${file}: open code block`);
-  for (const l of lessons) l.body = l.body.map(b => { const k = b.n; delete b.n; return activity[b.t] ? activity[b.t](b, l, m => bad(k, m)) : b; });
+  const wrong = [];
+  for (const l of lessons) l.body = l.body.map(b => { const k = b.n; delete b.n; try { return activity[b.t] ? activity[b.t](b, l, m => bad(k, m)) : b; } catch (e) { wrong.push(e.message); return b; } });
+  if (wrong.length) throw new Error('\n' + wrong.splice(0).join('\n'));
   return { ...head, lessons };
 }
 // Each activity becomes a block on the page and also feeds the question pool, so tests cover what was practiced.
@@ -96,7 +98,7 @@ const native = (s, bad) => { if (tongue.lang === 'ur' && /[يكهىة]/.test(s))
 const seen = (s, bad) => { for (const w of W(s)) if (!bank.known.has(w)) strange.push(w); };
 Object.assign(activity, {
   voc(b, l, bad) { // word | sound | meaning | note
-    const x = b.lines.map(z => { const [w, s, m, note = ''] = row(z); if (!m) bad('voc needs word | sound | meaning'); native(w, bad); W(w).forEach(k => bank.known.add(k)); return [w, s, m, note]; }); if (x.length < 3) bad('voc needs three words');
+    const x = b.lines.map(z => { const [w, s, m, note = ''] = row(z); if (!m) bad('voc needs word | sound | meaning'); native(w, bad); W(w).forEach(k => bank.known.add(k)); return [w, s, m, note]; }); if (x.length < 3) bad('voc needs three words'); if (uniq(x.map(y => y[2])).length < x.length || uniq(x.map(y => y[0])).length < x.length) bad(`voc has the same word or meaning twice: ${x.map(y => y[2]).filter((m, i, a) => a.indexOf(m) !== i)}`);
     bank.words.push(...x);
     for (const [w, s, m] of x) { l.qs.push({ f: 'meaning', q: `What does ${F(w)} mean?`, o: [m, ...some(bank.words, y => y[2], [m, ...bank.words.filter(y => y[0] === w).map(y => y[2])])] }, { f: 'word', q: `Which word means “${m}”?`, o: [F(w), ...some(bank.words, y => F(y[0]), [F(w), ...bank.words.filter(y => y[2] === m).map(y => F(y[0]))])] });
       if (tongue.script && s) l.qs.push({ f: 'sound', q: `How do you read ${F(w)}?`, o: [s, ...some(bank.words, y => y[1], [s])] }); }
@@ -126,10 +128,12 @@ function importsOf(c) { if (lang !== 'py') return ''; return [...MODULES.filter(
 function solve() { if (!jobs.length) return; const r = JSON.parse(execFileSync('python3', [new URL(lang === 'web' ? 'solve_web.py' : 'solve.py', import.meta.url).pathname], { input: JSON.stringify(jobs.map(x => x[0])), maxBuffer: 1e8 })), errs = []; r.forEach((v, i) => { try { jobs[i][1](v); } catch (e) { errs.push(e.message); } }); jobs.length = 0; if (errs.length) throw new Error('\n' + errs.join('\n')); }
 const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play', 'voc', 'build', 'spell', 'gap']);
 
-const list = [], short = [];
+// ONLY=turkish npm run build:courses builds one course and keeps the rest of the list as it is
+const list = [], short = [], before = process.env.ONLY ? JSON.parse(readFileSync(at('public/courses/index.json'))) : [];
 for (const c of catalog) {
   const entry = { ...c }; list.push(entry);
   if (c.id === 'quranic-arabic') { const m = JSON.parse(readFileSync(at('public/courses/quranic-arabic/course.json'))), w = m.categories.filter(x => x.ready).length; Object.assign(entry, { categories: m.categories.length, written: w, lessons: w * 20 }); continue; }
+  if (process.env.ONLY && process.env.ONLY !== c.id) { const old = before.find(x => x.id === c.id) ?? {}; for (const k of ['categories', 'written', 'lessons']) if (k in old) entry[k] = old[k]; continue; }
   if (!existsSync(at(`content/${c.id}/course.mjs`))) continue;
   const { default: def } = await import(at(`content/${c.id}/course.mjs`)), out = `public/courses/${c.id}/`; mkdirSync(at(out), { recursive: true });
   const meta = { id: c.id, language: c.title, pass: 80, needs: c.needs, ...def, categories: [] }; let n = 0, qs = 0, acts = 0;

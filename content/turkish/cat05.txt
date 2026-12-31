@@ -1,0 +1,715 @@
+= I went: -di | Say what you did.
+For something you did or saw yourself, add **-di, -dı, -du, -dü** and then a short ending for the person.
+|Person|gelmek|almak
+|ben|geldi**m**|aldı**m**
+|sen|geldi**n**|aldı**n**
+|o|geldi|aldı
+|biz|geldi**k**|aldı**k**
+|siz|geldi**niz**|aldı**nız**
+|onlar|geldi**ler**|aldı**lar**
+> “We” ends in **-k** here, not in -iz.
+voc: Yesterday
+  dün | yesterday
+  dün gece | last night
+  geçen hafta | last week
+  az önce | a moment ago
+  bulmak | to find
+  satın almak | to buy
+  kalmak | to stay
+gap: Choose the form.
+  Dün sinemaya git[tik]. | tiniz | tim = Yesterday we went to the cinema.
+  Anahtarımı bul[dum]. | dim | dık = I found my key.
+  Sen ne gör[dün]? | dik | dum = What did you see?
+  Onlar evde kal[dılar]. | diler | dık = They stayed at home.
+build: Put the words in order.
+  Dün gece film izledik. | We watched a film last night.
+  Yeni bir çanta aldım. | I bought a new bag.
+  Geçen hafta nereye gittiniz? | Where did you go last week?
+match: Match the person and the form.
+  ben = okudum
+  sen = okudun
+  biz = okuduk
+  siz = okudunuz
+  onlar = okudular
+? Why gitti with -ti, and geldi with -di? | t is a hard consonant, l is not | gitmek is older | gelmek is irregular | It is free choice | After ç f h k p s ş t the d becomes t.
+
+= Hard and soft: -ti or -di | Choose between d and t.
+After **ç, f, h, k, p, s, ş, t** the ending starts with **t**. The same rule gave you sokak**ta** and kitap**tan**.
+voc: Verbs that end hard
+  bitmek | to end, to run out
+  düşmek | to fall
+  bakmak | to look, with -e
+  satmak | to sell
+  yapışmak | to stick
+  geçmek | to pass
+  çekmek | to pull
+  kırılmak | to break, to be broken
+  sormak | to ask
+sort: Which ending do they take?
+  -ti, -tı, -tu, -tü: bak- ; düş- ; sat- ; yap-
+  -di, -dı, -du, -dü: gel- ; oku- ; sor- ; gör-
+gap: Choose the form.
+  Film bit[ti]. | di | tü = The film ended.
+  Bardak düş[tü]. | dü | tu = The glass fell.
+  Arabasını sat[tı]. | dı | ti = He sold his car.
+  Çocuk uyu[du]. | tu | dü = The child slept.
+build: Put the words in order.
+  Saatime baktım. | I looked at my watch.
+  Bardak düştü ve kırıldı. | The glass fell and broke.
+  Ders ne zaman bitti? | When did the lesson end?
+match: Match the verb and the past.
+  bakmak = baktı
+  düşmek = düştü
+  sormak = sordu
+  bilmek = bildi
+? Which letter does NOT ask for -ti? | m | k | ş | p | geldi, sordu, gömdü: voiced sounds take d.
+
+= I did not go | Deny the past and ask about it.
+|Yes|No|Question
+|geldim|gel**me**dim|geldim **mi**?
+|gördün|gör**me**din|gördün **mü**?
+|anladınız|anla**ma**dınız|anladınız **mı**?
+> In the past the question particle comes **last**: Geldin mi? Compare geliyor musun?
+voc: Did you?
+  duymak | to hear
+  denemek | to try
+  inanmak | to believe, with -e
+  hatırlamak | to remember
+  henüz | yet, not yet
+  hiç | ever, never
+  şaka | joke
+voc: Sure
+  emin | sure
+  mesaj | message
+  vardı | there was, there were
+gap: Choose the form.
+  Beni duy[madın] mı? | medin | mayın = Did you not hear me?
+  Henüz yemek ye[medik]. | madık | medim = We have not eaten yet.
+  Mesajımı gördün [mü]? | mi | mı = Did you see my message?
+build: Put the words in order.
+  Hiç İstanbul'a gittin mi? | Have you ever been to İstanbul?
+  Adını hatırlamadım. | I did not remember his name.
+  Bana inanmadılar. | They did not believe me.
+talk: The last baklava
+  Ayşe: Baklavayı kim yedi? | Who ate the baklava?
+  Ali: Ben yemedim! | I did not eat it!
+  Ayşe: Emin misin? | Are you sure?
+  Ali: Yani ... bir dilim yedim. | I mean ... I ate one slice.
+  Ayşe: Ali, beş dilim vardı! | Ali, there were five slices!
+? “Yemedik” and “yemek”. How do you tell the negative? | -me- stands before the past ending | The word is longer | It has two e’s | It ends in k | ye-me-di-k.
+sort: Yes or no?
+  Yes: anladım ; gördük
+  No: anlamadım ; görmedik ; gelmediler
+
+= Where were you? | Tell what you did yesterday, step by step. | talk
+voc: Order in time
+  önce | first; before
+  sonra | then, after
+  ondan sonra | after that
+  en sonunda | in the end
+  birden | suddenly
+  o zaman | then, at that time
+  bütün gün | all day
+voc: Lights and walking
+  ışık | light
+  sönmek | to go out, of a light
+  yürümek | to walk
+  değil mi | right?, isn’t it so?
+talk: Yesterday evening
+  Mehmet: Dün akşam seni aradım, neden açmadın? | I called you last night, why did you not answer?
+  Deniz: Önce spora gittim, sonra Elif'le buluştum. | First I went to the gym, then I met Elif.
+  Mehmet: Ondan sonra? | After that?
+  Deniz: Yemek yedik, yürüdük, konuştuk ... | We ate, walked, talked ...
+  Mehmet: En sonunda eve döndün, değil mi? | In the end you went home, right?
+  Deniz: Hayır, telefonumu takside unuttum! | No, I forgot my phone in the taxi!
+order: Put the evening in order.
+  Spora gitti.
+  Elif'le buluştu.
+  Yemek yediler.
+  Yürüdüler.
+  Telefonunu takside unuttu.
+gap: Choose the word that fits.
+  Önce yemek yedik, [sonra] kahve içtik. | önce | henüz = First we ate, then we drank coffee.
+  [Birden] ışıklar söndü. | Bütün gün | Henüz = Suddenly the lights went out.
+build: Put the words in order.
+  Bütün gün seni bekledim. | I waited for you all day.
+  En sonunda evi bulduk. | In the end we found the house.
+? “değil mi?” at the end of a sentence says ... | right? isn’t it so? | not me | why not? | never | It asks you to agree.
+
+= A day that went wrong | Read a story in the past. | read
+voc: Trouble
+  çalar saat | alarm clock
+  kaçırmak | to miss, of a bus
+  ıslanmak | to get wet
+  çorap | sock
+  patron | boss
+  dökmek | to spill, to pour
+  bilgisayar | computer
+  şans | luck
+voc: From the day
+  farklı | different
+  yoktu | there was not
+  pazardı | it was Sunday
+read: Monday
+  Sabah çalar saat çalmadı. Dokuzda uyandım! | In the morning the alarm clock did not ring. I woke up at nine!
+  Hemen giyindim, otobüse koştum ama onu kaçırdım. | I dressed at once and ran to the bus, but I missed it.
+  Yağmur başladı. Şemsiyem yoktu. Çok ıslandım. | It began to rain. I had no umbrella. I got very wet.
+  İşte patron bana baktı ve güldü: “Çorapların farklı!” | At work the boss looked at me and laughed: “Your socks are different!”
+  Sonra kahvemi bilgisayara döktüm. | Then I spilled my coffee on the computer.
+  Akşam eve döndüm, yattım. O zaman anladım: O gün pazardı! | In the evening I went home and lay down. Then I understood: that day was Sunday!
+order: Put the day in order.
+  woke up late
+  missed the bus
+  got wet
+  the boss laughed
+  spilled the coffee
+  went home
+gap: Choose the form.
+  Otobüsü kaçır[dım]. | dim | tım = I missed the bus.
+  Kahvemi dök[tüm]. | düm | tum = I spilled my coffee.
+  Saat çal[madı]. | medi | mıyor = The clock did not ring.
+? What is odd in the story’s last line? | Nobody works on Sunday, yet the boss was there | The bus was late | The coffee was cold | The rain stopped | A joke does not explain everything!
+build: Put the words in order.
+  Şemsiyem yoktu. | I had no umbrella.
+  Bugün hiç şansım yok. | I have no luck today.
+
+= It was: -idi | Put “to be” in the past.
+Join **-di** to nouns and adjectives. After a vowel comes a **y**: hasta**ydı**m, I was ill.
+|Now|Then
+|Evdeyim. I am at home.|Evde**ydim**. I was at home.
+|Hava güzel.|Hava güzel**di**.
+|Çocuk değilim.|Çocuk değil**dim**.
+|Var, yok|Var**dı**, yok**tu**
+voc: Then
+  eskiden | in the past, formerly
+  çocukken | as a child
+  kalabalık | crowded
+  boş | empty, free
+  mutlu | happy
+  üzgün | sad
+  yorgun | tired
+gap: Choose the form.
+  Dün hasta[ydım]. | dım | ydim = I was ill yesterday.
+  Sokak kalabalık[tı]. | dı | ti = The street was crowded.
+  Biz evde değil[dik]. | dim | tik = We were not at home.
+  Çok mutlu[ydular]. | dular | ydüler = They were very happy.
+build: Put the words in order.
+  Dün neredeydin? | Where were you yesterday?
+  Eskiden burada bir park vardı. | There used to be a park here.
+  Param yoktu. | I had no money.
+match: Match now and then.
+  iyiyim = iyiydim
+  öğrenci = öğrenciydi
+  var = vardı
+  yok = yoktu
+? “Hastaydın mı?” or “Hasta mıydın?” Which is right? | Hasta mıydın? | Hastaydın mı? | Both | Neither | With “to be” the question stands before -ydi.
+sort: Now or then?
+  Now: yorgunum ; evde
+  Then: yorgundum ; evdeydi ; güzeldi
+
+= I was doing: -iyordu | Paint the background of a story.
+Join both: gel-**iyor-du**-m, I was coming. It gives the scene, and -di gives the event: Yemek yap**ıyordum**, telefon çal**dı**.
+voc: Scene and event
+  tam o sırada | just at that moment
+  çalmak | to ring; to steal; to play
+  kapı çaldı | the doorbell rang
+  şarkı söylemek | to sing
+  yağmak | to fall, of rain
+  aniden | suddenly
+  tarak | comb
+voc: Break and end
+  sınav | exam
+  duş | shower
+  su bitti | the water ran out
+gap: Choose the form.
+  Uyu[yordum], telefon çaldı. | dum | yorum = I was sleeping, and the phone rang.
+  Yağmur yağ[ıyordu]. | iyordu | uyordu = It was raining.
+  Sen ne yap[ıyordun]? | dın | ıyorsun = What were you doing?
+sort: Scene or event?
+  Scene: Kar yağıyordu. ; Herkes uyuyordu.
+  Event: Kapı çaldı. ; Işık söndü. ; Bardak düştü.
+build: Put the words in order.
+  Kitap okuyordum, ışık söndü. | I was reading, and the light went out.
+  Seni bekliyorduk. | We were waiting for you.
+  Nereye gidiyordunuz? | Where were you going?
+? “Eve gidiyordum” and “Eve gittim”. Which one leaves the arrival open? | Eve gidiyordum | Eve gittim | Both | Neither | “I was going home” may be interrupted.
+match: Match the scene and the event that breaks it.
+  Duş alıyordum = su bitti
+  Uyuyordum = çalar saat çaldı
+  Koşuyordum = düştüm
+  Sınavdaydım = kalemim kırıldı
+
+= When I was a child | Tell memories. | talk
+**-ken** means while being: çocuk**ken**, when I was a child; evde**yken**, while at home; uyur**ken**, while sleeping. It never changes for harmony.
+voc: Childhood
+  köy | village
+  dede | grandfather
+  nine | grandmother, old woman
+  masal | fairy tale
+  ağaca tırmanmak | to climb a tree
+  oyuncak | toy
+  hayal | dream, imagination
+  korkardım | I used to be afraid
+voc: More for the talk below
+  elektrik | electricity
+  anlatmak | to tell, to explain
+  sıkılmak | to be bored
+talk: Memories
+  Elif: Çocukken nerede oturuyordunuz? | Where did you live when you were a child?
+  Dede: Küçük bir köyde. Elektrik yoktu. | In a small village. There was no electricity.
+  Elif: Televizyon da yok muydu? | Was there no television either?
+  Dede: Yoktu, ama ninem her gece masal anlatıyordu. | No, but my grandmother told a tale every night.
+  Elif: Sıkılmıyor muydunuz? | Were you not bored?
+  Dede: Hiç! Bütün gün ağaçlara tırmanıyorduk. | Never! We climbed trees all day.
+gap: Choose the form.
+  Çocuk[ken] çok yaramazdım. | kan | da = As a child I was very naughty.
+  Ben evde[yken] telefon çaldı. | ken | ydi = While I was at home the phone rang.
+build: Put the words in order.
+  Çocukken köyde oturuyorduk. | When I was a child we lived in a village.
+  Ninem bana masal anlatıyordu. | My grandmother used to tell me tales.
+match: Match the -ken word.
+  öğrenciyken = while a student
+  gençken = when young
+  küçükken = when little
+  yoldayken = while on the way
+? Which word breaks vowel harmony on purpose? | çocukken | çocuklar | çocuktan | çocuğum | -ken always keeps e.
+
+= More than, most | Compare then and now.
+**daha** is more, **en** is most. “Than” is **-den**: Bugün dün**den** daha sıcak.
+voc: Comparing
+  daha | more
+  en | most
+  daha az | less
+  gibi | like
+  kadar | as much as
+  değişmek | to change
+  aynı | same
+voc: Places and people
+  mahalle | neighborhood
+  ülke | country
+  genç | young
+  hayat | life
+gap: Choose the word that fits.
+  Uçak trenden [daha] hızlı. | en | gibi = The plane is faster than the train.
+  Türkiye'nin [en] büyük şehri İstanbul. | daha | kadar = The largest city of Türkiye is İstanbul.
+  Senin [kadar] uzunum. | daha | en = I am as tall as you.
+  Elif, Ali'[den] daha genç. | nin | ye = Elif is younger than Ali.
+build: Put the words in order.
+  Eskiden hayat daha yavaştı. | Life was slower in the past.
+  Bu en sevdiğim şarkı. | This is my favorite song.
+  Hiçbir şey değişmedi. | Nothing has changed.
+order: From smallest to largest.
+  ev
+  sokak
+  mahalle
+  şehir
+  ülke
+match: Match the opposites.
+  daha hızlı = daha yavaş
+  en iyi = en kötü
+  aynı = farklı
+  daha az = daha çok
+? How do you say “better”? | daha iyi | en iyi | iyiden | iyi gibi | Turkish has no special word like “better”.
+
+= An old photograph | Read a description of the past. | read
+voc: In the picture
+  albüm | album
+  bıyık | mustache
+  düğün | wedding
+  gelin | bride
+  damat | groom
+  siyah beyaz | black and white
+  arka | back, behind
+  utangaç | shy
+voc: From the album
+  diye sormak | to ask, saying
+  yıllar sonra | years later
+  yaşında | aged, at the age of
+read: Istanbul, 1974
+  Bu fotoğraf siyah beyaz. Annemle babamın düğünü. | This photograph is black and white. It is my parents’ wedding.
+  Babam yirmi beş yaşındaydı ve uzun bir bıyığı vardı. | My father was twenty-five and had a long mustache.
+  Annem çok gençti, biraz da utangaçtı. | My mother was very young, and a little shy too.
+  Arkada dedem duruyor. O gün çok mutluydu ama gülmüyordu. | My grandfather is standing at the back. He was very happy that day, but he was not smiling.
+  “Neden gülmüyorsun?” diye sordum yıllar sonra. | “Why are you not smiling?” I asked years later.
+  “Ayakkabım küçüktü!” dedi. | “My shoes were too small!” he said.
+match: Match the person and the description.
+  the father = uzun bıyıklı
+  the mother = genç ve utangaç
+  the grandfather = mutlu ama gülmüyor
+  the photograph = siyah beyaz
+gap: Choose the form.
+  Annem o zaman yirmi yaşında[ydı]. | dı | ydu = My mother was twenty then.
+  Dedem gülmü[yordu]. | dü | yor = My grandfather was not smiling.
+  Babamın bıyığı [vardı]. | var değil | idi mi = My father had a mustache.
+build: Put the words in order.
+  Bu fotoğrafta kim var? | Who is in this photograph?
+  O gün hava çok güzeldi. | The weather was very beautiful that day.
+? “diye” follows words that somebody ... | said or thought | ate | forgot | sold | It closes the quotation.
+
+= After eating, before leaving | Order two actions.
+|Turkish|English
+|ye**dikten sonra**|after eating
+|çık**madan önce**|before leaving
+|gel**ince**|on coming, when he comes
+|git**meden**|without going
+Only the last verb of the sentence carries the person and the time.
+voc: First this, then that
+  yemekten sonra | after the meal
+  uyumadan önce | before sleeping
+  işi bitirmek | to finish the work
+  ellerini yıkamak | to wash one’s hands
+  söndürmek | to put out, to switch off
+  kilitlemek | to lock
+  kontrol etmek | to check
+  ağlamak | to cry
+gap: Choose the form.
+  Yat[madan] önce kitap okuyorum. | dıktan | ınca = I read before going to bed.
+  Eve gel[ince] beni ara. | meden | dikten = Call me when you get home.
+  Kahvaltı yap[tıktan] sonra çıktık. | madan | ınca = After having breakfast we left.
+build: Put the words in order.
+  Evden çıkmadan önce kapıyı kilitledim. | I locked the door before leaving the house.
+  Film bittikten sonra eve döndük. | After the film ended we went home.
+  Annemi görünce ağladım. | When I saw my mother I cried.
+order: Leave the house.
+  Pencereleri kapat.
+  Işıkları söndür.
+  Anahtarını al.
+  Kapıyı kilitle.
+? In “yatmadan önce”, does -ma- deny? | No, it is just how “before” is built | Yes, one does not sleep | Only in the past | Only for friends | One sleeps, but later.
+sort: Which comes first?
+  The -dikten verb is first: Yedikten sonra çıktık. ; Okuduktan sonra anladım.
+  The -meden verb is second: Çıkmadan önce yedik. ; Yatmadan önce okudum.
+
+= Since, until, for | Measure time in the past.
+voc: Measuring
+  -e kadar | until, as far as
+  -den beri | since
+  boyunca | all through
+  süre | duration
+  yarım saat | half an hour
+  bir türlü | somehow not, by no means
+  nihayet | at last
+  gece yarısı | midnight
+  tanışmak | to meet, to get to know
+|Turkish|English
+|Gece yarısın**a kadar** çalıştım.|I worked until midnight.
+|Üç saat bekledim.|I waited for three hours.
+|Yaz **boyunca** yüzdük.|We swam all summer.
+|Üç yıl **önce** taşındık.|We moved three years ago.
+gap: Choose the word that fits.
+  Sabaha [kadar] konuştuk. | beri | önce = We talked until morning.
+  İki yıl [önce] tanıştık. | boyunca | kadar = We met two years ago.
+  Yol [boyunca] uyudu. | beri | önce = She slept all along the way.
+build: Put the words in order.
+  Seni iki saat bekledim! | I waited two hours for you!
+  Nihayet mektup geldi. | At last the letter came.
+  Bir türlü uyuyamadım. | Somehow I could not sleep.
+sort: Is it over?
+  Over: İki yıl orada çalıştım. ; Üç gün kaldık.
+  Still going: İki yıldır burada çalışıyorum. ; Sabahtan beri bekliyorum.
+? “İki yıldır” goes with which verb form? | çalışıyorum | çalıştım | çalıştık | çalış | It is still true now.
+match: Match the question and the answer.
+  Ne zaman taşındınız? = Üç yıl önce.
+  Ne kadar beklediniz? = Yarım saat.
+  Ne zamandan beri buradasın? = Sabahtan beri.
+  Nereye kadar yürüdünüz? = Sahile kadar.
+
+= Because, so, but | Join your sentences.
+voc: Joining words
+  çünkü | because
+  bu yüzden | that is why, so
+  ama | but
+  fakat | but, a little formal
+  yine de | still, even so
+  üstelik | moreover
+  oysa | whereas, yet
+  acıkmak | to get hungry
+  açmak | to open; to answer the phone
+gap: Choose the word that fits.
+  Geç kaldım, [çünkü] trafik vardı. | bu yüzden | yine de = I was late because there was traffic.
+  Yağmur yağıyordu, [bu yüzden] çıkmadık. | çünkü | oysa = It was raining, so we did not go out.
+  Yorgundum, [yine de] geldim. | çünkü | üstelik = I was tired; even so I came.
+  Otel kötüydü, [üstelik] pahalıydı. | oysa | çünkü = The hotel was bad, and expensive on top of that.
+build: Put the words in order.
+  Hastaydım, bu yüzden gelmedim. | I was ill, so I did not come.
+  Onu aradım ama açmadı. | I called him but he did not answer.
+match: Match the halves.
+  Aradım ama = açmadın.
+  Çok acıktım, çünkü = kahvaltı yapmadım.
+  Param yoktu, bu yüzden = yürüdüm.
+  Film uzundu, yine de = sıkılmadım.
+? çünkü and bu yüzden: what stands after bu yüzden? | the result | the cause | a question | a name | cause, bu yüzden result.
+order: Put the chain of events in order.
+  Çalar saat çalmadı.
+  Bu yüzden geç uyandım.
+  Otobüsü kaçırdım.
+  Ama taksi buldum.
+  Yine de geç kaldım.
+
+= Did you see it? | Talk about what happened and react. | talk
+voc: Reactions
+  sahi mi | really?
+  inanmıyorum | I do not believe it!
+  yazık | what a pity
+  geçmiş olsun | may it be past, get well
+  aferin | well done
+  tebrikler | congratulations
+  gözün aydın | good news for you! on someone’s arrival or joy
+  vah vah | oh dear
+voc: From the news
+  sevinmek | to be glad, with -e
+  haber | news
+  bacak | leg
+  zıplamak | to jump
+talk: News of the day
+  Ayşe: Duydun mu? Deniz sınavı geçti! | Have you heard? Deniz passed the exam!
+  Ali: Sahi mi? Çok sevindim! | Really? I am so glad!
+  Ayşe: Ama Mehmet bacağını kırdı. | But Mehmet broke his leg.
+  Ali: Eyvah! Nasıl oldu? | Oh no! How did it happen?
+  Ayşe: Deniz'in haberini duydu, sevinçten zıpladı ... | He heard Deniz’s news, jumped for joy ...
+match: Match the news and the answer.
+  Sınavı geçtim! = Tebrikler!
+  Hastaydım. = Geçmiş olsun.
+  Cüzdanımı kaybettim. = Vah vah, çok yazık.
+  Oğlum askerden döndü. = Gözün aydın!
+gap: Choose the word that fits.
+  Ameliyat oldun mu? [Geçmiş olsun]! | Tebrikler | Aferin = Did you have an operation? Get well soon!
+  Bütün ödevini bitirdin mi? [Aferin]! | Yazık | Vah vah = Have you finished all your homework? Well done!
+build: Put the words in order.
+  Bu habere çok sevindim. | I was very glad at this news.
+  Nasıl oldu? | How did it happen?
+? “Geçmiş olsun” wishes that ... | the trouble be past | the exam be passed | the bus pass | the guest pass in | It is said for illness, accidents and exams.
+
+= A letter from the island | Read a holiday letter. | read
+voc: On holiday
+  ada | island
+  plaj | beach
+  kum | sand
+  bisiklet kiralamak | to rent a bicycle
+  güneş yanığı | sunburn
+  balıkçı | fisherman, fish seller
+  davet etmek | to invite
+  manzara | view
+voc: From the letter
+  buz gibi | ice-cold
+  dolaşmak | to go around, to wander
+  davetli | invited; guest
+  selam | greeting
+read: Bozcaada, August
+  Sevgili Mehmet, geçen cuma vapurla adaya geldik. | Dear Mehmet, last Friday we came to the island by ferry.
+  İlk gün plaja gittik. Deniz buz gibiydi, yine de yüzdük. | On the first day we went to the beach. The sea was like ice, still we swam.
+  İkinci gün bisiklet kiraladık ve adayı dolaştık. | On the second day we rented bicycles and went around the island.
+  Yaşlı bir balıkçı bizi evine davet etti. Karısı bize ızgara balık yaptı. | An old fisherman invited us to his house. His wife made us grilled fish.
+  Akşam terasta oturduk, güneş batıyordu. Kimse konuşmadı. | In the evening we sat on the terrace, the sun was setting. Nobody spoke.
+  Dün güneşte uyudum. Şimdi domates gibiyim! Selamlar, Deniz | Yesterday I slept in the sun. Now I am like a tomato! Greetings, Deniz
+order: Put the holiday in order.
+  Adaya geldiler.
+  Buz gibi denizde yüzdüler.
+  Bisiklet kiraladılar.
+  Balıkçının evinde yediler.
+  Deniz güneşte uyudu.
+sort: True or false?
+  True: The sea was cold. ; A fisherman invited them. ; Deniz got sunburned.
+  False: They came by plane. ; They talked at sunset.
+gap: Choose the form.
+  Balıkçı bizi evine davet et[ti]. | di | miyor = The fisherman invited us to his home.
+  Güneş bat[ıyordu], kimse konuş[madı]. | ıyordum | medi = The sun was setting, nobody spoke.
+build: Put the words in order.
+  Adayı bisikletle dolaştık. | We went around the island by bicycle.
+  Deniz buz gibiydi. | The sea was ice-cold.
+? Why does nobody speak on the terrace? | The view leaves them silent | They are angry | They do not know Turkish | It is forbidden | The letter lets you feel it.
+
+= Begin a story | Open a story with a scene.
+A good opening answers: when, where, who, and what was going on. Use **-iyordu** and **-ydi**.
+voc: Openings
+  bir akşam | one evening
+  bir zamanlar | once, at one time
+  karanlık | dark, darkness
+  sessiz | silent
+  rüzgâr esiyordu | the wind was blowing
+  yalnızdı | he was alone
+  uzaktan | from far away
+voc: Sounds of the night
+  havlamak | to bark
+  ses | voice, sound
+  kimse | nobody, with a negative; anyone
+match: Match the question and the line that answers it.
+  when? = Soğuk bir kış akşamıydı.
+  where? = Küçük bir istasyondaydık.
+  who? = Benden başka yaşlı bir adam vardı.
+  what was going on? = Kar yağıyordu.
+gap: Choose the form.
+  Soğuk bir akşam[dı]. | di | dım = It was a cold evening.
+  Sokakta kimse yok[tu]. | du | muş mu = There was nobody in the street.
+  Uzaktan bir ses gel[iyordu]. | ıyordu | iyor mu = A sound was coming from far away.
+order: Build the opening.
+  Soğuk bir kış akşamıydı.
+  İstasyonda iki kişiydik.
+  Kar yağıyordu.
+  Birden bütün ışıklar söndü.
+build: Put the words in order.
+  Karanlık bir geceydi. | It was a dark night.
+  Uzaktan bir köpek havlıyordu. | A dog was barking far away.
+? Which word turns the scene into an event? | birden | yavaş yavaş | her zaman | kış | After it, expect -di.
+sort: Opening or turning point?
+  Opening: Hava karanlıktı. ; Yaşlı adam uyuyordu.
+  Turning point: Birden kapı açıldı. ; O anda bir çığlık duydum.
+
+= Keep them listening | Move a story forward. | talk
+voc: Story tools
+  derken | just then, and then
+  bir de baktım | and what do I see
+  meğer | it turned out that
+  tam | just, exactly
+  o anda | at that moment
+  az kalsın | almost, nearly
+  sonuçta | in the end, as a result
+voc: From the ferry
+  martı | gull
+  kapmak | to snatch, to grab
+  kaçmak | to flee, to escape
+  yok artık | no way!
+talk: On the ferry
+  Elif: Dün vapurdayım, simit yiyorum ... | Yesterday I am on the ferry, eating a simit ...
+  Ali: Eee? | And?
+  Elif: Derken bir martı geldi, simidimi kaptı! | Just then a gull came and snatched my simit!
+  Ali: Yok artık! | No way!
+  Elif: Bir de baktım, arkadaşları da geliyor! | And what do I see, its friends are coming too!
+  Ali: Sen ne yaptın? | What did you do?
+  Elif: Çantamı kaptım, içeri kaçtım. | I grabbed my bag and fled inside.
+> **Eee?** with a long e pushes the teller on: and then?
+gap: Choose the word that fits.
+  [Az kalsın] düşüyordum! | Sonuçta | Aynı = I nearly fell!
+  Tam çıkıyordum, [derken] telefon çaldı. | meğer | sonuçta = I was just leaving, and then the phone rang.
+build: Put the words in order.
+  Bir martı simidimi kaptı! | A gull snatched my simit!
+  Az kalsın otobüsü kaçırıyordum. | I nearly missed the bus.
+order: Tell it again.
+  Vapurda simit yiyordum.
+  Derken bir martı geldi.
+  Simidimi kaptı.
+  Arkadaşları da geldi.
+  İçeri kaçtım.
+? The teller says “Dün vapurdayım”, I am on the ferry yesterday. Why the present? | It makes the story live | It is a mistake | She is still there | Dün means today | English does it too.
+match: Match the listener’s word and its use.
+  Eee? = go on
+  Yok artık! = I cannot believe it
+  Sahi mi? = is that true
+  Aman! = fear or worry
+
+= He said, she said | Report direct speech.
+Quote the words, then **dedi**, he said. With other verbs put **diye** in between: “Gel!” **diye** bağırdı.
+voc: Ways of saying
+  demek | to say
+  dedi ki | he said that
+  diye | saying, thinking
+  bağırmak | to shout
+  fısıldamak | to whisper
+  cevap vermek | to answer
+  sormak | to ask
+  düşünmek | to think
+  sanmak | to suppose, to think wrongly
+  bebek | baby
+gap: Choose the word that fits.
+  “Geliyorum” [dedi]. | diye | sordu mu = “I am coming,” he said.
+  “Kim o?” [diye] sordu. | dedi | demek = “Who is it?” she asked.
+  “Sus!” diye [fısıldadı]. | dedi | cevap = “Hush!” she whispered.
+build: Put the words in order.
+  Bana hiçbir şey demedi. | He said nothing to me.
+  Neden diye sordum. | “Why?” I asked.
+match: Match the words and the way of saying.
+  “İmdat!” = diye bağırdı
+  “Bebek uyuyor ...” = diye fısıldadı
+  “Saat kaç?” = diye sordu
+  “Saat beş.” = diye cevap verdi
+? Ali says: “Ayşe, 'Geliyorum' dedi.” Who is coming? | Ayşe | Ali | The listener | Nobody | Inside the quotation the words are Ayşe’s own, so “I” is Ayşe.
+talk: Who said what?
+  Ayşe: Ali ne dedi? | What did Ali say?
+  Elif: “Beş dakikaya oradayım” dedi. | “I will be there in five minutes,” he said.
+  Ayşe: Bunu bir saat önce de dedi! | He said that an hour ago too!
+sort: Loud or quiet?
+  Loud: bağırdı ; haykırdı
+  Quiet: fısıldadı ; mırıldandı
+
+= Your first story | Plan and write ten sentences.
+Plan before you write. Five boxes are enough: **scene, person, event, trouble, end**.
+voc: Planning
+  sahne | scene, stage
+  kahraman | hero, main character
+  olay | event
+  sorun | problem
+  son | end
+  başlık | title
+  paragraf | paragraph
+voc: For the story
+  sahip | owner
+  sarılmak | to hug, with -e
+  götürmek | to take somewhere
+  ertesi gün | the next day
+match: Match the box and a line.
+  scene = Yağmurlu bir pazartesiydi.
+  person = Deniz okula yürüyordu.
+  event = Yerde bir cüzdan gördü.
+  trouble = İçinde çok para vardı ama isim yoktu.
+  end = Ertesi gün sahibi ona sarıldı.
+order: Put the story in order.
+  Yağmurlu bir pazartesiydi.
+  Deniz yerde bir cüzdan gördü.
+  İçinde isim yoktu.
+  Cüzdanı polise götürdü.
+  Ertesi gün sahibi geldi.
+  Deniz'e sarıldı.
+spot: Find the wrong lines.
+  Dün yağmur yağıyordu.
+  * Yarın bir cüzdan buldum. :: yarın is the future; buldum is past.
+  * Polise gittik ben. :: ben needs gittim.
+  Sahibi çok sevindi.
+  * Cüzdanda para yokdu. :: after k the ending is -tu: yoktu.
+gap: Choose the form.
+  Deniz cüzdanı yerde [buldu]. | buluyor | bulmak = Deniz found the wallet on the ground.
+  Cüzdanın sahibi ona [sarıldı]. | sarılıyor mu | sarılmak = The wallet’s owner hugged him.
+build: Put the words in order.
+  Yerde bir cüzdan gördü. | He saw a wallet on the ground.
+  Cüzdanı polise götürdü. | He took the wallet to the police.
+? Now write your own ten sentences on paper. What should you check first? | the verbs: one time, right person | the title | the handwriting | the length | Read it aloud: your ear finds harmony mistakes.
+
+= The lost suitcase | Read a longer story and look back. | read
+voc: At the airport
+  bavul | suitcase
+  havaalanı | airport
+  bant | belt, band
+  etiket | label, tag
+  benzemek | to resemble, with -e
+  açılmak | to be opened, to open
+  peluş ayı | teddy bear
+  gülümsemek | to smile
+voc: From the story
+  utanmak | to be embarrassed, to be ashamed
+  inmek | to land; to get off
+  olmadan | without
+read: Two red suitcases
+  Uçak gece yarısı indi. Herkes yorgundu ve bavulunu bekliyordu. | The plane landed at midnight. Everyone was tired and waiting for their suitcase.
+  Elif bantta kırmızı bir bavul gördü, aldı ve otele gitti. | Elif saw a red suitcase on the belt, took it and went to the hotel.
+  Bavulu açtı: içinde erkek gömlekleri ve küçük bir peluş ayı vardı! | She opened it: inside were men’s shirts and a small teddy bear!
+  “Eyvah, bu benim değil!” diye bağırdı. | “Oh no, this is not mine!” she cried.
+  Etikette bir telefon numarası vardı. Hemen aradı. | There was a telephone number on the label. She called at once.
+  Bir adam açtı: “Bende de sizin elbiseleriniz var” dedi ve güldü. | A man answered: “And I have your dresses,” he said, and laughed.
+  Sabah bir kafede buluştular. Adam ayıyı aldı, utandı: “Kızımın ayısı. O olmadan uyumuyor.” | In the morning they met in a café. The man took the bear, embarrassed: “It is my daughter’s bear. She does not sleep without it.”
+order: Put the story in order.
+  Uçak indi.
+  Elif kırmızı bir bavul aldı.
+  Bavulu otelde açtı.
+  Etiketteki numarayı aradı.
+  Bir kafede buluştular.
+  Adam ayıyı aldı.
+sort: Scene or event?
+  Scene: Herkes yorgundu. ; Bavulunu bekliyordu. ; İçinde bir ayı vardı.
+  Event: Uçak indi. ; Bavulu açtı. ; Hemen aradı.
+gap: Use what this category taught.
+  Uçak in[dikten] sonra bekledik. | meden | ince = After the plane landed we waited.
+  Bavulu aç[ınca] bağırdı. | madan | tıktan = When she opened the suitcase she cried out.
+  Kızım ayısı ol[madan] uyumuyor. | unca | duktan = My daughter does not sleep without her bear.
+build: Put the words in order.
+  Bu bavul benim değil! | This suitcase is not mine!
+  Bavullar birbirine benziyordu. | The suitcases looked like each other.
+? Why did Elif take the wrong suitcase? | It looked like hers | She wanted the bear | The label had her name | The man gave it to her | Two red suitcases!
