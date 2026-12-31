@@ -1,0 +1,718 @@
+= Show, do not tell | Build a scene from small things. | texts
+“Era viejo y pobre” tells. “A la chaqueta le faltaba un botón, y el que quedaba era de otra” shows.
+voc: Small things
+  botón | button
+  chaqueta | jacket
+  vapor | steam
+  grieta | crack
+  mancha | stain
+  gesto | gesture
+  insinuar | to hint
+voc: Folding
+  doblar | to fold; to turn a corner
+  empañar | to mist over
+  rodear | to surround, to put one’s hands around
+match: Match the plain statement and the line that shows it.
+  Tenía frío. = Rodeó la taza con las dos manos.
+  Era rica. = Preguntó el precio después de pagar.
+  Estaba nervioso. = Miró tres veces si había cerrado la puerta.
+  Estaba sola. = Puso dos platos y guardó uno.
+sort: Tells or shows?
+  Tells: Estaba muy triste. ; La casa era vieja.
+  Shows: Dobló la carta, la abrió, volvió a doblarla. ; El calendario seguía en marzo de hacía dos años.
+gap: Choose the word that fits.
+  Le faltaba un [botón] en la chaqueta. | vapor | gesto = A button was missing from his jacket.
+  El [vapor] del té empañó el cristal. | botón | calendario = The steam of the tea misted the window.
+build: Put the words in order.
+  Puso dos platos y guardó uno. | She set two plates and put one away.
+  Dobló la carta y la guardó. | He folded the letter and put it away.
+? “Puso dos platos y guardó uno.” What happened before the story began? | someone who used to eat there is gone | a guest is late | she is on a diet | a plate broke | One gesture tells the loss.
+
+= The kitchen at dawn | Read a scene for its senses. | read
+voc: At dawn
+  amanecer | dawn
+  grifo | tap
+  gotear | to drip
+  persiana | blind, shutter
+  almohada | pillow
+  crujir | to creak
+  hueco | hollow, gap
+  escalón | step of a stair
+  paso | step, footstep
+  despierto | awake
+read: Before the alarm
+  El grifo goteaba. Una. Otra. Luego una pausa larga. | The tap was dripping. One. Another. Then a long pause.
+  La luz que entraba por la persiana llegó hasta la otra mitad de la almohada y se detuvo. | The light that came in through the blind reached the other half of the pillow and stopped.
+  Allí no había hueco. | There was no hollow there.
+  De abajo subió un olor a pan: el panadero ya estaba despierto. | From below came a smell of bread: the baker was already awake.
+  Crujió la escalera. Ella no se movió. Los pasos siguieron hasta el tercero y acabaron en otra puerta. | The stairs creaked. She did not move. The steps went on to the third floor and ended at another door.
+  El grifo goteaba. | The tap was dripping.
+match: Match the sense and the line.
+  hearing = el grifo goteaba
+  sight = la luz por la persiana
+  smell = el olor a pan
+  touch = allí no había hueco
+order: Put the scene in order.
+  the tap
+  the light on the pillow
+  the smell of bread
+  the steps
+  the tap again
+gap: Choose the form.
+  [Crujió] la escalera. | Crujía de pronto una vez | Crujieron = The stairs creaked.
+  Los pasos [acabaron] en otra puerta. | acababan ayer | acabó = The steps ended at another door.
+build: Put the words in order.
+  El panadero ya estaba despierto. | The baker was already awake.
+  La luz se detuvo en la almohada. | The light stopped at the pillow.
+? What is she waiting for? | someone’s step at her own door | the baker | the alarm | the plumber | The text never says it.
+
+= Rhythm: long and short | Feel the length of sentences. | texts
+Short sentences hurry or strike. Long ones carry. Prose needs both.
+voc: Rhythm
+  ritmo | rhythm
+  frase corta | short sentence
+  pausa | pause
+  fluir | to flow
+  golpe | blow
+  velocidad | speed
+  equilibrio | balance
+  campos | fields
+  levantarse | to get up
+order: From shortest to longest.
+  Se paró.
+  Se paró ante la puerta.
+  Se paró ante la puerta que no cruzaba desde hacía años.
+  Se paró, con la llave en la mano, ante la puerta que no cruzaba desde hacía años.
+sort: What does the rhythm do?
+  It hurries: Corrió. Cayó. Se levantó. Corrió.
+  It carries: Miraba pasar los campos, uno detrás de otro, sin saber en qué pensaba, durante horas.
+  It strikes: Esperó todo el verano, escribió cartas, miró el camino. No vino.
+gap: Choose the word that fits.
+  Corrió. Cayó. Se [levantó]. | levantaba | levantar = He ran. He fell. He got up.
+  Esperó todo el verano. No [vino]. | venía | venir = He waited all summer. She did not come.
+build: Put the words in order.
+  Miraba pasar los campos durante horas. | He watched the fields go by for hours.
+  Se paró con la llave en la mano. | He stopped with the key in his hand.
+? After a long sentence, one of two words ... | falls like a stone | is a mistake | must be a question | is polite | No vino.
+match: Match the term and the English.
+  coma = comma
+  punto = full stop
+  punto y coma = semicolon
+  puntos suspensivos = ellipsis
+  dos puntos = colon
+
+= Where to put the weight | Move words for emphasis. | texts
+Spanish order is free. What is new or strong tends to come **last**.
+|Sentence|Answers the question
+|Ana trajo el pan.|What did Ana bring?
+|El pan lo trajo **Ana**.|Who brought the bread?
+|Ayer trajo Ana el pan, no hoy.|When?
+> An object put first is repeated by a little word: **El pan lo** trajo Ana. **A Luis le** gusta.
+voc: Weight
+  énfasis | emphasis
+  orden | order
+  sujeto | subject
+  destacar | to stress, to stand out
+  fui yo quien | it was I who
+  repetir | to repeat
+  natural | natural
+  me encanta | I love it
+  el mar | the sea
+match: Match the question and the answer.
+  ¿Quién lo hizo? = Lo hizo Pablo.
+  ¿Qué hizo Pablo? = Pablo hizo la cena.
+  ¿Y la cena? = La cena la hizo Pablo.
+  ¿Lo hiciste tú? = No, fue él quien lo hizo.
+gap: Choose the word.
+  La puerta [la] cerré yo. | lo | le = It was I who closed the door.
+  A mis padres [les] encanta el mar. | los | le = My parents love the sea.
+  Fui yo [quien] llamó. | que yo | cual = It was I who called.
+build: Put the words in order.
+  Los platos los lavo yo. | The dishes, I wash them.
+  Ese libro ya lo he leído. | That book I have already read.
+sort: What is stressed?
+  The person: Lo pagó mi abuelo. ; Fue Ana quien llamó.
+  The thing: Mi abuelo pagó la casa.
+? “Llegó el tren” sounds more natural than “El tren llegó” when ... | the train is the news | the train is known | you ask | you deny | Verbs of appearing put the newcomer last.
+
+= A street in five sentences | Write a scene of your own. | texts
+voc: For your scene
+  observar | to observe
+  detalle | detail
+  elegir | to choose
+  tachar | to cross out
+  acera | sidewalk
+  cesta | basket
+  cuerda | rope, string
+  atar | to tie
+  capó | hood of a car
+read: A model
+  El vendedor de lotería hace sonar las monedas en el bolsillo. | The lottery seller jingles the coins in his pocket.
+  Un gato duerme sobre el capó caliente de un taxi. | A cat sleeps on the warm hood of a taxi.
+  Desde el tercer piso baja una cesta atada a una cuerda; sube con dos barras de pan. | From the third floor a basket tied to a rope comes down; it goes up with two loaves.
+  Suena el timbre del colegio y la calle se llena de mochilas. | The school bell rings and the street fills with backpacks.
+  El gato abre un ojo. Lo cierra. | The cat opens one eye. It closes it.
+order: Put the work in order.
+  Sit for ten minutes and look
+  Note twenty details
+  Choose five
+  Give each a verb that moves
+  Cross out the adjectives you do not need
+match: Match the detail and its sense.
+  las monedas = sound
+  el capó caliente = touch
+  la cesta = sight
+  el pan recién hecho = smell
+gap: Choose the form.
+  Una cesta [atada] a una cuerda | atado | atando = a basket tied to a rope
+  La calle se [llena] de mochilas. | llenan | lleno = The street fills with backpacks.
+build: Put the words in order.
+  El gato abre un ojo y lo cierra. | The cat opens one eye and closes it.
+  Suena el timbre del colegio. | The school bell rings.
+? What holds the model together? | the cat, before and after the noise | the school | the price | the date | A frame of sleep.
+sort: Keep or cross out?
+  Keep: one moving verb ; one odd detail
+  Cross out: “muy muy bonito” ; a list of ten colors
+
+= Who is speaking? | Recognize the narrator. | texts
+|Narrator|Form|Effect
+|I|vi, fui|near, partial
+|he, she|vio, fue|wider
+|you|ves, vas|strange, close
+|we, the village|veíamos, sabíamos|a chorus
+voc: The narrator
+  narrador | narrator
+  punto de vista | point of view
+  protagonista | main character
+  omnisciente | all-knowing
+  testigo | witness
+  coro | chorus
+  poco fiable | unreliable
+  instante | instant
+  pálido | pale
+match: Match the sentence and the narrator.
+  Aquella mañana salí temprano. = I
+  Aquella mañana Elena salió temprano. = he, she
+  Sales temprano y no sabes por qué. = you
+  Todos la veíamos salir temprano. = the village
+gap: Choose the form for the narrator.
+  Los niños le [teníamos] miedo. | tenías | tuve = We children were afraid of him.
+  [Cierras] la puerta y te vas. | Cierro | Cerraron = You close the door and leave.
+sort: Can the narrator know it?
+  “I” can know: Sonó el teléfono y di un salto. ; Se puso pálida.
+  Only the all-knowing one: En ese instante, a dos calles, Luis pensaba lo mismo.
+build: Put the words in order.
+  Todos en el pueblo la conocíamos. | We all knew her in the village.
+  Eso no me lo contó nadie. | Nobody told me that.
+? A narrator says: “Yo no miento nunca. Casi nunca.” What is he? | unreliable | all-knowing | absent | a chorus | Casi.
+
+= Dialogue | Let people reveal themselves. | texts
+Spanish print opens a speech with a long dash: **—¿Vienes? —preguntó.** Good talk goes past the question.
+voc: Dialogue
+  diálogo | dialogue
+  raya | dash that opens speech; line
+  callar | to keep silent
+  evitar | to avoid
+  tartamudear | to stammer
+  murmurar | to murmur
+  interrumpir | to interrupt
+  recién | just, freshly
+  anda | come on
+talk: Two people, one suitcase
+  Elena: ¿Quieres café? | Do you want coffee?
+  Marcos: Mi tren sale a las seis. | My train leaves at six.
+  Elena: Está recién hecho. | It is freshly made.
+  Marcos: Ha empezado a llover. | It has begun to rain.
+  Elena: Llévate el paraguas. | Take the umbrella.
+  Marcos: Es tuyo. | It is yours.
+match: Match the line and what is under it.
+  ¿Quieres café? = do not go yet
+  Mi tren sale a las seis. = I have decided
+  Llévate el paraguas. = I still care
+  Es tuyo. = I will not have to bring it back
+gap: Choose the word that fits.
+  —No sé —[murmuró] ella. | evitó | tachó = “I do not know,” she murmured.
+  Evitó la pregunta y siguió [callado]. | murmuró | café = He avoided the question and kept silent.
+build: Put the words in order.
+  El café está recién hecho. | The coffee is freshly made.
+  Llévate el paraguas, está lloviendo. | Take the umbrella, it is raining.
+? Nobody says “adiós” here. Where is it? | in “Es tuyo” | in the coffee | in the rain | nowhere | He gives back the last thing they share.
+sort: Living talk or stiff talk?
+  Living: Anda, siéntate. ; Bueno, ya veremos.
+  Stiff: Como sabes, tú eres mi hermano mayor. ; Hoy, tres de mayo, nuestra madre ...
+
+= Voices from three doors | Hear age and place in speech. | read
+voc: Voices
+  joven | young person
+  hijo | my child, said by the old
+  tío | dude, in Spain; uncle
+  caballero | gentleman, sir
+  derribar | to pull down
+  dignarse | to deign
+  bondad | kindness
+  hallar | to find, formal
+  mola | it’s cool, slang in Spain
+read: One question, three answers
+  —Perdone, ¿dónde está correos? | “Excuse me, where is the post office?”
+  Primera puerta: —Hijo, ¿conoces el cine Rex? No, claro, lo derribaron antes de que nacieras. | First door: “My child, do you know the Rex cinema? No, of course, they pulled it down before you were born.”
+  Segunda puerta: —Tío, ¿no tienes móvil? Míralo en el mapa. | Second door: “Dude, have you no phone? Look at the map.”
+  Tercera puerta: —Si tiene el caballero la bondad de doblar a la izquierda, lo hallará ante sus ojos. | Third door: “If the gentleman would have the kindness to turn left, he will find it before his eyes.”
+  Correos estaba al final de la calle. Los tres tenían razón. | The post office was at the end of the street. All three were right.
+match: Match the door and the speaker.
+  first = an old woman with memories
+  second = a student
+  third = a retired official
+  the street = the one who asks
+sort: Whose words?
+  Old: hijo ; antes de que nacieras
+  Young: tío ; mola
+  Formal: tenga la bondad ; lo hallará
+gap: Choose the form.
+  Lo derribaron antes de que [nacieras]. | naciste | nacer = They pulled it down before you were born.
+  Tenga la [bondad] de esperar. | móvil | cine = Have the kindness to wait.
+build: Put the words in order.
+  Correos estaba al final de la calle. | The post office was at the end of the street.
+  Los tres tenían razón. | All three were right.
+? What does the first door give besides directions? | a lost cinema | a map | a stamp | a coffee | The old give the way through time.
+
+= The inner voice | Slip into a character’s head. | texts
+**Estilo indirecto libre**: the narrator speaks with the character’s words, without “pensó que”. “Miró el reloj. Las cinco. **Ya no vendría. ¿Y si venía?**”
+voc: Inside
+  pensamiento | thought
+  duda | doubt
+  remordimiento | remorse
+  desesperado | desperate
+  por dentro | inside
+  disimular | to hide one’s feelings
+  para sí | to oneself
+  junto a | next to
+  sonrisa | smile
+sort: Narrator or character’s head?
+  Narrator: Miró el reloj. ; Cerró la puerta.
+  Character’s head: Ya no vendría. ; ¿Para qué esperaba, entonces? ; Ojalá no hubiera llamado.
+match: Match the style and the line.
+  direct = “No vendrá”, dijo.
+  indirect = Pensó que no vendría.
+  free indirect = No vendría, claro.
+  description = Miró hacia la puerta.
+gap: Choose the form.
+  Miró el reloj. Ya no [vendría]. | vendrá ayer | viene = She looked at the clock. He would not come now.
+  ¿Y si [venía]? | vendrá | viniendo = And what if he came?
+build: Put the words in order.
+  Disimuló su tristeza con una sonrisa. | She hid her sadness with a smile.
+  Contó hasta diez para sí. | She counted to ten to herself.
+order: Move from outside to inside.
+  Estaba sentada junto a la ventana.
+  Miró el reloj.
+  Eran las cinco.
+  Ya no vendría.
+  ¿Y si venía?
+? What tells you that “¿Y si venía?” is hers? | it hopes, and only she has reason to | it is short | it is a question | it is in the past | The narrator knows the end.
+
+= Three voices, one accident | Read a scene told three times. | read
+voc: The accident
+  cruce | crossroads
+  atestado | police report
+  conductora | driver, a woman
+  ciclista | cyclist
+  asfalto | asphalt
+  nata | cream
+  jurar | to swear
+  culpable | guilty
+  quiosco | kiosk, newsstand
+  colisionar | to collide, official
+read: At the crossroads
+  Atestado: A las 8.40 un turismo colisionó con una bicicleta. No se registraron heridos. | Police report: At 8:40 a private car collided with a bicycle. No injuries were recorded.
+  La conductora: El semáforo estaba verde, lo juro, verde. Y de pronto, él. ¡Con una tarta en la mano! | The driver: The light was green, I swear, green. And suddenly, him. With a cake in his hand!
+  El ciclista: Pensé en la tarta. En ese segundo solo pensé en la tarta. Mi hija cumplía seis años. | The cyclist: I thought of the cake. In that second I thought only of the cake. My daughter was turning six.
+  La del quiosco: Estaban los dos sentados en el suelo, comiendo nata del asfalto. Se reían. | The woman at the kiosk: They were both sitting on the ground, eating cream off the asphalt. They were laughing.
+match: Match the voice and what it cares about.
+  atestado = the hour and the facts
+  conductora = her innocence
+  ciclista = the cake and the daughter
+  la del quiosco = what came after
+sort: Which verb forms, and why?
+  Official past: colisionó ; se registraron
+  Painted scene: estaban sentados ; se reían
+gap: Choose the form.
+  Mi hija [cumplía] seis años. | cumplió siempre | cumplen = My daughter was turning six.
+  No se [registraron] heridos. | registró | registran ayer = No injuries were recorded.
+build: Put the words in order.
+  Se reían sentados en el suelo. | They were laughing, sitting on the ground.
+  Solo pensé en la tarta. | I thought only of the cake.
+? Which voice knows the end best? | the woman at the kiosk | the report | the driver | the cyclist | She has nothing to defend.
+order: Put the morning in order.
+  El ciclista compró la tarta.
+  El coche chocó con la bicicleta.
+  La tarta cayó al suelo.
+  Los dos se sentaron.
+  Se rieron juntos.
+
+= In a place of La Mancha | Read the most famous opening in Spanish. | texts
+**Miguel de Cervantes** (1547–1616) published the first part of **Don Quijote de la Mancha** in 1605 and the second in 1615.
+voc: The gentleman
+  hidalgo | gentleman of low nobility
+  lanza | lance
+  flaco | thin, lean
+  rocín | nag, poor horse
+  galgo | greyhound
+  acordarse de | to remember
+  no ha mucho | not long ago, old style
+  caballero andante | knight errant
+  escudo | shield
+  castillo | castle
+read: The first sentence, 1605
+  En un lugar de la Mancha, | In a place of La Mancha,
+  de cuyo nombre no quiero acordarme, | whose name I do not care to remember,
+  no ha mucho tiempo que vivía un hidalgo | there lived not long ago a gentleman,
+  de los de lanza en astillero, adarga antigua, | one of those with a lance in the rack, an old shield,
+  rocín flaco y galgo corredor. | a lean nag and a greyhound for the chase.
+match: Match the old and today’s wording.
+  no ha mucho tiempo = hace poco tiempo
+  de cuyo nombre = del que ... el nombre
+  adarga = escudo de cuero, leather shield
+  lugar = pueblo pequeño
+gap: Choose the word that fits.
+  de [cuyo] nombre no quiero acordarme | cuya | que = whose name I do not care to remember
+  rocín [flaco] y galgo corredor | flaca | gordos = a lean nag and a greyhound for the chase
+build: Put the words in order.
+  No quiero acordarme de su nombre. | I do not want to remember its name.
+  Vivía en un lugar de la Mancha. | He lived in a place of La Mancha.
+? What is odd in how the narrator begins? | he refuses to tell the name of the place | he forgets the hero | he speaks in verse | he starts at the end | From the first line he plays with us.
+sort: What does the hidalgo own?
+  He owns: una lanza vieja ; un caballo flaco ; un galgo
+  He does not own: un castillo ; un tesoro
+
+= He read too much | Learn how the story starts. | texts
+Our hidalgo, Alonso Quijano, reads books of chivalry day and night until, Cervantes says, his brain dries up. He polishes old armor, calls himself **don Quijote**, his nag **Rocinante**, and a farm girl **Dulcinea**. For his second journey he takes a neighbor as squire: **Sancho Panza**.
+voc: The company
+  escudero | squire
+  armadura | armor
+  dama | lady
+  labrador | farmer
+  burro | donkey
+  libros de caballerías | books of chivalry
+  loco | mad
+  cuerdo | sane
+  juicio | judgment, sanity; trial
+  isla | island
+match: Match the name and what stands behind it.
+  don Quijote = Alonso Quijano, a reader
+  Rocinante = a lean nag
+  Dulcinea = a farm girl who knows nothing of it
+  Sancho Panza = a neighbor with a donkey
+  the giants = windmills
+order: Put the beginning in order.
+  Lee libros de caballerías.
+  Pierde el juicio.
+  Limpia una armadura vieja.
+  Pone nombre a su caballo.
+  Sale de casa.
+gap: Choose the word that fits.
+  Sancho es el [escudero] de don Quijote. | dama | burro de = Sancho is Don Quijote’s squire.
+  Leía tanto que se volvió [loco]. | cuerdo | labrador = He read so much that he went mad.
+build: Put the words in order.
+  Puso nombre a su caballo. | He gave his horse a name.
+  Sancho iba montado en su burro. | Sancho rode on his donkey.
+sort: Don Quijote or Sancho?
+  Don Quijote: alto y flaco ; habla como los libros
+  Sancho: bajo y gordo ; habla con refranes
+? Why does Sancho, a man of sense, go along? | he is promised an island to govern | he is mad too | he is paid daily | he loves books | And later he stays for love.
+
+= The windmills | Read the most famous scene. | read
+voc: The scene
+  molino de viento | windmill
+  gigante | giant
+  brazo | arm
+  aspa | sail of a windmill
+  vuestra merced | your grace, the root of usted
+  amo | master
+  batalla | battle
+  atacar | to attack
+  encantador | wizard; charming
+read: First part, chapter eight, a few lines
+  —¿Qué gigantes? —dijo Sancho Panza. | “What giants?” said Sancho Panza.
+  —Aquellos que allí ves —respondió su amo—, de los brazos largos. | “Those you see over there,” answered his master, “with the long arms.”
+  —Mire vuestra merced —respondió Sancho— que aquellos que allí se parecen no son gigantes, sino molinos de viento. | “Look, your grace,” answered Sancho, “those that appear there are not giants but windmills.”
+match: Match the speaker and what he sees.
+  don Quijote = gigantes de brazos largos
+  Sancho = molinos de viento
+  Rocinante = lo que vea su amo
+  el lector = las dos cosas
+order: Put the scene in order.
+  Ven treinta o cuarenta molinos.
+  Don Quijote ve gigantes.
+  Sancho le avisa.
+  Don Quijote ataca.
+  El aspa rompe la lanza.
+  Caen caballo y caballero.
+gap: Choose the word that fits.
+  No son gigantes, [sino] molinos. | si no | pero son = They are not giants but windmills.
+  [Aquellos] que allí ves | Aquellas | Estos aquí = those you see over there
+build: Put the words in order.
+  No son gigantes, sino molinos de viento. | They are not giants but windmills.
+  El viento movió las aspas. | The wind moved the sails.
+? Afterward don Quijote explains that a wizard changed the giants into mills. What does this answer do? | it makes his belief impossible to disprove | it admits the mistake | it blames Sancho | it ends the book | Every fact now proves him right.
+sort: Said by whom?
+  Don Quijote: los brazos largos
+  Sancho: no son gigantes ; mire vuestra merced
+
+= Freedom, Sancho | Read don Quijote at his wisest. | read
+voc: The lines
+  libertad | freedom
+  don | gift; title before a first name
+  precioso | precious
+  cielo | heaven, sky
+  honra | honor
+  aventurar | to risk, to venture
+  cautiverio | captivity
+  obra | deed, work
+  tesoro | treasure
+read: Second part, chapter fifty-eight
+  La libertad, Sancho, es uno de los más preciosos dones | Freedom, Sancho, is one of the most precious gifts
+  que a los hombres dieron los cielos; | that heaven gave to men;
+  por la libertad, así como por la honra, | for freedom, as for honor,
+  se puede y debe aventurar la vida. | one can and must risk one’s life.
+match: Match the word and its sense here.
+  dones = gifts
+  los cielos = heaven
+  honra = honor in the eyes of others
+  aventurar = to put at risk
+gap: Choose the word that fits.
+  uno de los más preciosos [dones] | don | doña = one of the most precious gifts
+  se puede y [debe] aventurar la vida | deben | puede de = one can and must risk one’s life
+build: Put the words in order.
+  La libertad es un don precioso. | Freedom is a precious gift.
+  Por la libertad se arriesga la vida. | For freedom one risks one’s life.
+? He says this on leaving a palace where he had been a rich guest. Why there? | gifts one must thank for are also chains | he was hungry | he was in prison | he dislikes palaces | Favors received bind the free.
+sort: Mad or wise?
+  Mad: los molinos son gigantes ; Dulcinea es princesa
+  Wise: la libertad es un don ; cada uno es hijo de sus obras
+order: Build his thought.
+  La libertad es un don.
+  El cielo la dio.
+  Vale más que los tesoros.
+  Por ella se arriesga la vida.
+
+= The last page | Read about the end, and look at two friends. | texts
+Beaten by a knight, sent home, Alonso Quijano falls ill and wakes sane. He renounces the books. Sancho weeps and begs him not to die but to go out into the fields again, dressed as shepherds. Over the long road each has caught something from the other.
+voc: The end
+  vencer | to defeat
+  renunciar a | to renounce
+  testamento | will
+  despertar | to wake
+  pastor | shepherd
+  contagiarse | to catch from another
+  sueño | dream
+  llorar | to weep
+  venta | roadside inn, old word; sale
+  amistad | friendship
+match: Match the friend and the change.
+  don Quijote al principio = only books
+  Sancho al principio = only bread and wages
+  don Quijote al final = sees inns as inns
+  Sancho al final = wants to go on dreaming
+order: Put the end in order.
+  Es vencido en la playa.
+  Vuelve a casa.
+  Cae enfermo.
+  Despierta cuerdo.
+  Sancho le pide que no se muera.
+gap: Choose the form.
+  Sancho le pide que no se [muera]. | muere | morir = Sancho asks him not to die.
+  Es posible que Sancho [crea] más que él. | cree | creer = It is possible that Sancho believes more than he.
+build: Put the words in order.
+  Sancho lloraba junto a la cama. | Sancho wept beside the bed.
+  Despertó cuerdo y triste. | He woke sane and sad.
+sort: Who dreams at the end?
+  Dreams: Sancho
+  Has stopped: don Quijote ; Alonso Quijano
+? What is it called when two people grow like each other, as critics say of this pair? | quijotización y sanchificación | contagio de gripe | copia | mentira | Learned words for friendship.
+
+= The short story in Spanish | Learn a few names and dates. | texts
+|Writer|Lived|Known for
+|Horacio Quiroga|1878–1937|jungle, danger, madness
+|Emilia Pardo Bazán|1851–1921|sharp tales of Galicia
+|Jorge Luis Borges|1899–1986|mirrors, labyrinths, imagined books
+|Julio Cortázar|1914–1984|the strange inside the everyday
+|Juan Rulfo|1917–1986|voices of a dry land
+|Gabriel García Márquez|1927–2014|the wonderful told as news
+Their books are mostly under copyright, so we describe them and send you to the library.
+voc: The story
+  cuento | short story, tale
+  relato | story, account
+  novela | novel
+  trama | plot
+  desenlace | outcome, ending
+  laberinto | labyrinth
+  fantástico | fantastic
+  tierra | land, earth
+  de un tirón | in one go
+match: Match the writer and the note.
+  Borges = laberintos y bibliotecas
+  Quiroga = la selva y el peligro
+  Rulfo = voces de una tierra seca
+  García Márquez = lo maravilloso contado como noticia
+  Pardo Bazán = Galicia, con ojo crítico
+gap: Choose the word that fits.
+  El [desenlace] me sorprendió. | relato mi | novela = The ending surprised me.
+  La [trama] es sencilla. | cuentos | desenlace mi = The plot is simple.
+order: Put the parts of a classic plot in order.
+  planteamiento, setup
+  nudo, knot
+  clímax
+  desenlace
+sort: Story of event or story of moment?
+  Event: un robo ; un juicio ; un plan que falla
+  Moment: un hombre mira el mar ; dos personas no se despiden
+build: Put the words in order.
+  Leí este cuento de un tirón. | I read this story in one go.
+  ¿Qué autores te gustan? | Which authors do you like?
+? “Realismo mágico” tells wonders ... | in the calm voice of everyday news | with loud surprise | only for children | in verse | Nobody in the story is amazed.
+
+= The locked trunk | Read an original story in the classic form. | read
+voc: The story
+  baúl | trunk
+  candado | padlock
+  herencia | inheritance
+  cerrajero | locksmith
+  guijarro | pebble
+  testamento | will
+  aguantar | to hold out, to bear
+  ordeñar | to milk
+  mediano | middle; medium
+  amanecer | to dawn
+read: What grandfather left
+  Al morir, el abuelo Hilario dejó una casa, una cabra y un baúl con candado. | When he died, grandfather Hilario left a house, a goat and a padlocked trunk.
+  “No lo abráis, no lo vendáis y no os peleéis”, decía el testamento. | “Do not open it, do not sell it and do not quarrel,” said the will.
+  Los tres hermanos aguantaron cuarenta días. La noche cuarenta y uno, el mediano llamó a un cerrajero. | The three brothers held out for forty days. On the forty-first night the middle one called a locksmith.
+  Cuando este llegó, encontró al mayor en la puerta y al pequeño sentado sobre el baúl. | When he arrived he found the eldest at the door and the youngest sitting on the trunk.
+  Se abrió el candado. Dentro había guijarros y un papel. | The padlock was opened. Inside there were pebbles and a paper.
+  “Así que estáis los tres juntos. Bien. Ordeñad la cabra, que ya amanece.” | “So the three of you are together. Good. Milk the goat, day is breaking.”
+order: Put the plot in order.
+  Leen el testamento.
+  Aguantan cuarenta días.
+  Llega el cerrajero.
+  Se abre el candado.
+  Leen el papel.
+match: Match the part of the plot and the moment.
+  planteamiento = una casa, una cabra y un baúl
+  nudo = ¡no lo abráis!
+  clímax = se abre el candado
+  desenlace = estáis los tres juntos
+gap: Choose the form.
+  No lo [abráis]. | abrís | abrid = Do not open it. (Spain, several)
+  Lo encontró [sentado] sobre el baúl. | sentando | sentó = He found him sitting on the trunk.
+build: Put the words in order.
+  Dentro solo había guijarros. | Inside there were only pebbles.
+  Ordeñad la cabra, que ya amanece. | Milk the goat, day is breaking.
+? What was the real inheritance? | that the three meet | the goat | gold | the padlock | He counted on their curiosity.
+
+= The fisherman’s chair | Read a story of a moment. | read
+voc: The story
+  muelle | quay, pier
+  caña | fishing rod; small beer
+  silla plegable | folding chair
+  cubo | bucket
+  saludarse | to greet each other
+  temblar | to tremble
+  picar | to bite, of fish
+  lado | side
+  tirar | to pull; to throw
+  recoger | to pick up, to gather
+read: Every morning, two chairs
+  En el muelle pescaban todas las mañanas dos hombres, uno al lado del otro. | On the quay two men fished every morning, one beside the other.
+  Se saludaban y no hablaban. Uno se llamaba Ramón; el nombre del otro, ni Ramón lo sabía. | They greeted each other and did not talk. One was called Ramón; the other’s name even Ramón did not know.
+  Una mañana la otra silla quedó vacía. La siguiente, también. | One morning the other chair stayed empty. The next, too.
+  Al tercer día Ramón trajo dos cañas. | On the third day Ramón brought two rods.
+  Hacia el mediodía tembló la de la izquierda. No tiró. Se quedó mirándola. | Toward noon the one on the left trembled. He did not pull. He sat looking at it.
+  Luego recogió el cubo y, por primera vez, dijo a la silla vacía: “Hasta mañana”. | Then he picked up his bucket and, for the first time, said to the empty chair: “See you tomorrow.”
+sort: Said or left unsaid?
+  Said: pescaban dos hombres ; “Hasta mañana”
+  Unsaid: what happened to the other man ; that Ramón misses him
+match: Match the gesture and what it holds.
+  traer dos cañas = keeping a place for him
+  no tirar = it is not his fish
+  “Hasta mañana” = the talk they never had
+  la silla vacía = an absence one can see
+gap: Choose the form.
+  Se [saludaban] y no hablaban. | saludaron cada día | saludan ayer = They used to greet each other and not talk.
+  Al tercer día [trajo] dos cañas. | traía cada día | traer = On the third day he brought two rods.
+build: Put the words in order.
+  La otra silla quedó vacía. | The other chair stayed empty.
+  Se quedó mirando la caña. | He sat looking at the rod.
+? Why imperfect at the start and past later? | habit first, then the days that broke it | by accident | he is lying | the future begins | The empty chair ends the habit.
+
+= Beginnings and endings | Judge first and last lines. | texts
+voc: First and last
+  comienzo | beginning
+  final abierto | open ending
+  moraleja | moral of a story
+  eco | echo
+  expectativa | expectation
+  sugerir | to suggest
+  entierro | funeral, burial
+  estrenar | to wear or use for the first time
+  extrañar | to surprise; to miss, in Latin America
+match: Match the first line and the question it raises.
+  Cuando murió mi madre, yo estrenaba zapatos. = why does he remember the shoes?
+  Nadie cerró la puerta aquella noche. = what happened that night?
+  Me había sentado en el sitio de otro. = whose place was it?
+  Cuando el perro habló, no nos extrañó. = what kind of house is this?
+sort: Which endings trust the reader?
+  Trusts the reader: Dejó la ventana abierta. ; Puso el segundo plato de todos modos.
+  Explains too much: Así comprendió el valor de la amistad. ; Aquel día se hizo mejor persona.
+gap: Choose the word that fits.
+  La última línea puede ser un [eco] de la primera. | entierro | comienzo de = The last line may be an echo of the first.
+  El cuento tiene un final [abierto]. | abriendo | abierta = The story has an open ending.
+build: Put the words in order.
+  Nadie cerró la puerta aquella noche. | Nobody closed the door that night.
+  Cuando el perro habló, no nos extrañó. | When the dog spoke we were not surprised.
+order: From weakest to strongest beginning.
+  Voy a contar una historia.
+  Hacía buen tiempo.
+  Hacía buen tiempo, demasiado bueno para un entierro.
+  En el entierro, la primera en reírse fue mi madre.
+? Why cut the moral at the end? | the reader found it already | it is too short | it is in the title | morals are forbidden | Leave the last step to the reader.
+
+= Look back: write a story of one page | Plan, draft, and check with the masters. | texts
+voc: The workshop
+  personaje | character
+  deseo | wish, desire
+  obstáculo | obstacle
+  cambio | change
+  borrador | draft
+  recortar | to cut down
+  en voz alta | aloud
+  entregar | to deliver, to hand over
+  cartera | mail carrier, a woman; wallet
+order: Put the work in order.
+  Choose a person who wants something
+  Put something small in the way
+  Begin as late as you can
+  Let the person act, not think
+  Stop one line early
+  Read aloud and cut
+match: Match the part and the example.
+  personaje = una cartera jubilada
+  deseo = entregar la última carta
+  obstáculo = la dirección ya no existe
+  cambio = la lee ella misma
+gap: Use what this category taught.
+  En un lugar de la Mancha, de [cuyo] nombre no quiero acordarme | que | cuya = In a place of La Mancha, whose name I do not care to remember
+  No son gigantes, [sino] molinos. | si no | pero = They are not giants but windmills.
+  La puerta [la] cerré yo. | le | lo = It was I who closed the door.
+  Miró el reloj. Ya no [vendría]. | vendrá | viene ayer = She looked at the clock. He would not come now.
+spot: Find what weakens a text.
+  Rodeó la taza con las dos manos.
+  * Estaba muy, muy triste y desgraciada. :: tells, and twice
+  ¿Y si venía?
+  * Y así todos aprendimos una lección. :: explains the end
+  * —Como sabes, yo soy tu hermana —dijo. :: nobody talks like this
+build: Put the words in order.
+  Abrió la carta y la leyó ella misma. | She opened the letter and read it herself.
+  He recortado el primer párrafo. | I have cut the first paragraph.
+? Your first draft is two pages. What is the first thing to try? | cut the first paragraph | add a page | change the font | add a moral | Stories often begin in the second paragraph.
+sort: Wish or obstacle?
+  Wish: ver el mar ; ser perdonado
+  Obstacle: un puente roto ; el orgullo

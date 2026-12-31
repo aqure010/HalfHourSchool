@@ -99,6 +99,7 @@ const seen = (s, bad) => { for (const w of W(s)) if (!bank.known.has(w)) strange
 Object.assign(activity, {
   voc(b, l, bad) { // word | sound | meaning | note
     const x = b.lines.map(z => { const [w, s, m, note = ''] = row(z); if (!m) bad('voc needs word | sound | meaning'); native(w, bad); W(w).forEach(k => bank.known.add(k)); return [w, s, m, note]; }); if (x.length < 3) bad('voc needs three words'); if (uniq(x.map(y => y[2])).length < x.length || uniq(x.map(y => y[0])).length < x.length) bad(`voc has the same word or meaning twice: ${x.map(y => y[2]).filter((m, i, a) => a.indexOf(m) !== i)}`);
+    { const w = x.map(y => y[0]), k = x.find(y => w.includes(y[2]) && y[0] !== y[2]); if (k) bad(`voc: the meaning "${k[2]}" is also a word of the same list`); }
     bank.words.push(...x);
     for (const [w, s, m] of x) { l.qs.push({ f: 'meaning', q: `What does ${F(w)} mean?`, o: [m, ...some(bank.words, y => y[2], [m, ...bank.words.filter(y => y[0] === w).map(y => y[2])])] }, { f: 'word', q: `Which word means “${m}”?`, o: [F(w), ...some(bank.words, y => F(y[0]), [F(w), ...bank.words.filter(y => y[2] === m).map(y => F(y[0]))])] });
       if (tongue.script && s) l.qs.push({ f: 'sound', q: `How do you read ${F(w)}?`, o: [s, ...some(bank.words, y => y[1], [s])] }); }

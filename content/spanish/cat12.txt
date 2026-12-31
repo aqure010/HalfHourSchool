@@ -1,0 +1,754 @@
+= Reading a headline | Read what is left out. | texts
+Headlines love the present for the past: **Muere** un actor, an actor **has died**. They drop articles and verbs: **Huelga de trenes el viernes**.
+voc: Headlines
+  titular | headline
+  portada | front page, cover
+  huelga | strike
+  subida | rise
+  gobierno | government
+  incendio | fire
+  terremoto | earthquake
+  elecciones | elections
+voc: Around the news
+  medida | measure
+  paro | unemployment, in Spain; stop
+  detenido | arrested
+match: Match the headline and the section.
+  Sube el pan = economía
+  El Betis gana en el último minuto = deportes
+  Llega una ola de frío = tiempo
+  El Congreso vota hoy = política
+  Reabre el museo del cine = cultura
+gap: Choose the word that fits.
+  [Huelga] de trenes el viernes | Portada | Subida mi = Train strike on Friday
+  [Sube] el precio de la luz | Suben | Subir a = The price of electricity rises
+build: Put the words in order.
+  El gobierno anuncia nuevas medidas. | The government announces new measures.
+  Un incendio destruye un bosque. | A fire destroys a forest.
+? “Detenido por robar un jamón.” What is left out? | un hombre ha sido | el jamón fue | la policía ha robado | nada | A man has been arrested for stealing a ham.
+sort: Good or bad news?
+  Good: baja el paro ; reabre el teatro
+  Bad: huelga ; terremoto ; aumentan los accidentes
+
+= Who, what, when, where | Find the facts of a report. | read
+voc: The report
+  bomberos | fire fighters
+  herido | injured
+  daños | damage
+  madrugada | early hours of the morning
+  causa | cause
+  investigar | to investigate
+  apagar | to put out
+  testigo | witness
+  según | according to
+  vecina | neighbor, a woman
+read: Fire in a bakery
+  Un incendio destruyó esta madrugada una panadería del centro de Cádiz. | In the early hours of this morning a fire destroyed a bakery in the center of Cádiz.
+  Los bomberos llegaron a las 4.20 y tardaron una hora en apagarlo. | The fire fighters arrived at 4:20 and took an hour to put it out.
+  No hubo heridos. | There were no injured.
+  La policía investiga las causas. | The police are investigating the causes.
+  Según una vecina, a las siete había cola en la puerta, como todos los días. Nadie compró nada. Trajeron pan. | According to a neighbor, at seven there was a queue at the door, as every day. Nobody bought anything. They brought bread.
+match: Match the question and the fact.
+  ¿Dónde? = en el centro de Cádiz
+  ¿Cuándo? = esta madrugada
+  ¿Qué? = un incendio
+  ¿Por qué? = todavía no se sabe
+  ¿Quién lo apagó? = los bomberos
+gap: Choose the form.
+  Un incendio [destruyó] la panadería. | destruía cada día | destruyo = A fire destroyed the bakery.
+  No [hubo] heridos. | hubieron | eran = There were no injured.
+build: Put the words in order.
+  La policía investiga las causas. | The police are investigating the causes.
+  Los bomberos tardaron una hora. | The fire fighters took an hour.
+? Which line is not needed for the facts, yet stays in the mind? | they brought bread | 4:20 | Cádiz | the police | One human line.
+sort: Fact or feeling?
+  Fact: 4.20 ; no hubo heridos
+  Feeling: qué pena ; qué bonito
+
+= Figures | Read numbers in the news. | words
+voc: Figures
+  por ciento | percent
+  aumento | increase
+  descenso | decrease
+  la mitad | half
+  un tercio | a third
+  el doble | double
+  la mayoría | the majority
+  alrededor de | around
+  respecto a | with respect to, compared with
+voc: Grow and shrink
+  crecer | to grow
+  disminuir | to decrease
+  población | population
+gap: Choose the word that fits.
+  El precio ha subido un diez [por ciento]. | por | mitad = The price has risen by ten percent.
+  La [mitad] de los alumnos aprobó. | doble | por ciento = Half of the pupils passed.
+  La mayoría [de] la gente está de acuerdo. | en | a = Most people agree.
+match: Match the figure and the words.
+  50 % = la mitad
+  33 % = un tercio
+  ×2 = el doble
+  0 % = nadie
+  51 % = la mayoría, por poco
+build: Put the words in order.
+  Los precios han bajado un cinco por ciento. | Prices have fallen by five percent.
+  Un tercio de la población vive aquí. | A third of the population lives here.
+? “Hasta un 50 % de descuento” promises ... | at most fifty percent | at least fifty percent | exactly half | fifty euros | hasta: up to.
+sort: Up or down?
+  Up: aumentar ; subir ; crecer
+  Down: disminuir ; bajar ; caer
+order: From smallest to largest.
+  un cuarto
+  un tercio
+  la mitad
+  la mayoría
+  todos
+
+= Says who? | See how a source is named. | texts
+|Spanish|English
+|**según** el ministro|according to the minister
+|el portavoz **aseguró** que|the spokesman assured that
+|**al parecer**|apparently
+|**habría** cobrado, **habrían** huido|is said to have been paid, are said to have fled
+> The conditional in the news means: we have not confirmed this.
+voc: Sources
+  fuente | source; fountain
+  portavoz | spokesperson
+  presunto | alleged
+  al parecer | apparently
+  confirmar | to confirm
+  desmentir | to deny a report
+  afirmar | to state
+  supuestamente | supposedly
+voc: Resign
+  dimitir | to resign
+  advertir | to warn
+  juez | judge
+order: From rumor to fact.
+  se rumorea que
+  según una fuente
+  el portavoz lo confirmó
+  un juez lo ha probado
+match: Match the word and its shade.
+  dijo = neutral
+  admitió = against his interest
+  denunció = as an accusation
+  advirtió = as a warning
+gap: Choose the word that fits.
+  El [presunto] ladrón declaró ayer. | fuente | portavoz mi = The alleged thief testified yesterday.
+  El actor [desmintió] la noticia. | confirmó que sí | parecer = The actor denied the report.
+build: Put the words in order.
+  Fuentes del hospital confirmaron la noticia. | Sources in the hospital confirmed the news.
+  Al parecer, no hay heridos. | Apparently there are no injured.
+? “El ministro habría dimitido.” What does the paper tell us? | It is reported, not confirmed | He has resigned for sure | He would like to | He will never | The conditional of rumor.
+sort: Careful or careless reading?
+  Careful: ¿Cuál es la fuente? ; ¿Lo dice otro periódico?
+  Careless: Lo comparto ya. ; Solo leí el titular.
+
+= The goat in the bank | Read a light news item. | read
+voc: The item
+  cabra | goat
+  sucursal | branch office
+  cajera | cashier, a woman
+  pastor | shepherd
+  préstamo | loan
+  cliente | client
+  desalojar | to clear, to evacuate
+  suelto | loose; loose change
+voc: Digest
+  digerir | to digest
+  solicitud | application
+  oportunidad | chance, opportunity
+read: An invented report
+  Una cabra entró ayer en una sucursal bancaria de Teruel y se comió dos solicitudes de préstamo. | Yesterday a goat entered a bank branch in Teruel and ate two loan applications.
+  El animal, que habría seguido a un cliente, esperó su turno sin protestar, según la cajera. | The animal, which is said to have followed a customer, waited its turn without protest, according to the cashier.
+  La oficina fue desalojada durante veinte minutos. | The office was cleared for twenty minutes.
+  El pastor ofreció pagar los daños con queso. El banco lo está estudiando. | The shepherd offered to pay for the damage with cheese. The bank is considering it.
+  Uno de los afectados ha declarado que era su única oportunidad de que alguien digiriera su solicitud. | One of those affected has stated that it was his only chance that someone would digest his application.
+order: Put the report in order.
+  La cabra entra.
+  Espera su turno.
+  Se come dos solicitudes.
+  Desalojan la oficina.
+  El pastor ofrece queso.
+match: Match the official phrase and the plain fact.
+  fue desalojada = everyone had to go out
+  habría seguido a un cliente = perhaps she followed someone
+  lo está estudiando = no answer yet
+  uno de los afectados = a man without his paper
+gap: Choose the form.
+  La oficina fue [desalojada]. | desalojado | desaloja = The office was cleared.
+  La cabra se [comió] dos solicitudes. | comía siempre | comieron = The goat ate two applications.
+build: Put the words in order.
+  La cabra esperó su turno. | The goat waited its turn.
+  El banco lo está estudiando. | The bank is considering it.
+? Where does the joke in “digiriera” lie? | the bank never takes in such papers; the goat did | goats are ill | cheese is heavy | digerir is slang for steal | To digest an application.
+
+= The interview | Follow questions and answers. | talk
+voc: Interviewing
+  entrevista | interview
+  periodista | journalist
+  farero | lighthouse keeper
+  faro | lighthouse; headlight
+  soledad | solitude
+  costa | coast
+  inspirarse en | to be inspired by
+  por último | finally
+  automático | automatic
+  sentirse | to feel
+talk: The last lighthouse keeper
+  Periodista: ¿Cuántos años lleva usted en el faro? | How many years have you been in the lighthouse?
+  Farero: Treinta y uno. Y dos noches. | Thirty-one. And two nights.
+  Periodista: ¿No se ha sentido solo? | Have you not felt lonely?
+  Farero: Solo me sentí en Madrid. | Lonely is what I felt in Madrid.
+  Periodista: Ahora el faro es automático. ¿Qué hace aquí? | Now the lighthouse is automatic. What do you do here?
+  Farero: Apagar la luz no es lo mismo que despedirse. | Switching off the light is not the same as saying goodbye.
+match: Match the question and what it opens.
+  ¿Cómo empezó? = the beginning
+  ¿Cuál fue el peor momento? = a crisis
+  ¿Qué le diría a un joven? = advice
+  Por último, ¿algo que añadir? = the last word
+gap: Choose the word that fits.
+  ¿Cuántos años [lleva] usted aquí? | hace que es | tiene en = How many years have you been here?
+  Por [último], una pregunta personal. | fin de | primera = Finally, a personal question.
+build: Put the words in order.
+  Solo me sentí en Madrid. | Lonely is what I felt in Madrid.
+  ¿Qué le diría a un joven? | What would you say to a young person?
+? In “Solo me sentí en Madrid”, what does solo mean? | lonely | only | alone in the car | sole | The word order puts the weight on it.
+sort: Open or closed question?
+  Open: ¿Cómo fue? ; ¿Qué sintió?
+  Closed: ¿Está casado? ; ¿Le gusta el mar?
+
+= A report on a place | Read a longer report. | read
+voc: The report
+  oficio | craft, trade
+  barro | clay, mud
+  alfarero | potter
+  torno | potter’s wheel
+  plástico | plastic
+  taller | workshop
+  heredar | to inherit
+  turista | tourist
+voc: Crooked
+  torcido | crooked, twisted
+  cuenco | bowl
+  rencor | resentment
+read: The village of jars
+  Hace cincuenta años había aquí cuarenta alfareros. Hoy queda uno, y tiene setenta y cuatro años. | Fifty years ago there were forty potters here. Today one is left, and he is seventy-four.
+  “Llegó el plástico”, dice Matías, sin rencor. “El plástico no se rompe. Tampoco suena.” | “Plastic came,” says Matías, without bitterness. “Plastic does not break. It does not ring either.”
+  Los turistas compran cántaros que nunca llevarán agua. | The tourists buy pitchers that will never carry water.
+  Sus hijos viven en Bilbao; ninguno quiso heredar el torno. | His children live in Bilbao; none wanted to inherit the wheel.
+  El verano pasado su nieta metió las manos en el barro por aburrimiento. Se quedó tres semanas. | Last summer his granddaughter put her hands in the clay out of boredom. She stayed for three weeks.
+  En el estante hay un cuenco torcido. Matías no lo vende. | On the shelf there is a crooked bowl. Matías does not sell it.
+order: Put the report in order.
+  cuarenta alfareros
+  llegó el plástico
+  queda uno
+  la nieta mete las manos en el barro
+  un cuenco torcido
+match: Match the cause and the result.
+  el plástico = menos alfareros
+  los turistas = cántaros de adorno
+  el aburrimiento = tres semanas de barro
+  el cariño = un cuenco que no se vende
+gap: Choose the form.
+  Hoy solo [queda] un alfarero. | quedan | queda a dos = Today only one potter is left.
+  Ninguno [quiso] heredar el torno. | quisieron | quería a = None wanted to inherit the wheel.
+build: Put the words in order.
+  Matías no vende el cuenco torcido. | Matías does not sell the crooked bowl.
+  El plástico no se rompe. | Plastic does not break.
+? Who made the crooked bowl? | the granddaughter | Matías | a tourist | a machine | The text lets you find it.
+sort: Then or now?
+  Then: cuarenta alfareros ; cántaros para el agua
+  Now: turistas ; un solo torno
+
+= Announcements | Catch the key words. | talk
+voc: Over the loudspeaker
+  megafonía | public-address system
+  atención | attention
+  retraso | delay
+  vía | track
+  embarque | boarding
+  procedente de | arriving from
+  con destino a | bound for
+  se ruega | it is requested
+voc: Coming to the desk
+  acudir | to come, to turn up
+  propietario | owner
+  aproximadamente | approximately
+talk: At the station
+  Megafonía: Tren procedente de Zaragoza con destino a Madrid, llegará por vía dos. | Train from Zaragoza bound for Madrid will arrive on track two.
+  Ana: ¿Ha dicho vía dos o vía doce? | Did it say track two or track twelve?
+  Luis: Ha dicho “retraso”. | It said “delay”.
+  Ana: ¿Cuánto? | How much?
+  Luis: “Aproximadamente”. | “Approximately”.
+  Megafonía: Se ruega a los propietarios de un perro marrón que acudan a información. | The owners of a brown dog are requested to come to the information desk.
+  Luis: ¿Dónde está Pepe? | Where is Pepe?
+match: Match what you hear and what you do.
+  retraso = wait
+  cambio de vía = go to another track
+  última llamada = run
+  se ruega acudir a información = go to the desk
+gap: Choose the word that fits.
+  Tren con [destino] a Sevilla | procedente | vía = train bound for Seville
+  El vuelo tiene una hora de [retraso]. | embarque | vía = The flight is an hour late.
+build: Put the words in order.
+  El tren llegará por vía dos. | The train will arrive on track two.
+  Se ruega silencio. | Silence is requested.
+? What should you listen for first? | your city or number | the politeness | the music | the voice | Then the change, then the time.
+sort: Travel or shop?
+  Travel: vía ; embarque ; andén
+  Shop: oferta ; caja ; planta baja
+
+= The same news twice | Compare two tellings. | texts
+Words choose sides: **subida** or **reajuste** of prices; **protesta** or **disturbios**; **admitió** or **reconoció con valentía**.
+voc: Colored words
+  parcial | biased
+  imparcial | impartial
+  exagerado | exaggerated
+  punto de vista | point of view
+  omitir | to leave out
+  tono | tone
+  datos | data
+voc: On the shoulders
+  hombro | shoulder
+  protesta | protest
+  mentir | to lie
+read: Two papers, one square
+  El primero: “Miles de personas llenan la plaza por el agua”. | The first: “Thousands of people fill the square for water.”
+  El segundo: “Una protesta corta el tráfico del centro”. | The second: “A protest blocks traffic in the center.”
+  El primero contó a un abuelo con su nieta en hombros. | The first told of a grandfather with his granddaughter on his shoulders.
+  El segundo contó a un conductor que perdió una entrevista de trabajo. | The second told of a driver who missed a job interview.
+  Ninguno mintió. Los dos estuvieron allí. | Neither lied. Both were there.
+sort: Which paper?
+  First: el abuelo y la nieta ; miles de personas
+  Second: tráfico cortado ; el conductor
+match: Match the neutral word and the colored one.
+  dijo = soltó
+  subida = sablazo
+  grupo = banda
+  cambio = giro histórico
+gap: Choose the word that fits.
+  Hay que leer los [datos]. | tono | parcial = One must read the data.
+  El artículo [omite] un detalle. | imparcial | tono = The article leaves out a detail.
+build: Put the words in order.
+  Ninguno mintió, pero ninguno lo contó todo. | Neither lied, but neither told everything.
+  Lee la misma noticia en dos periódicos. | Read the same news in two papers.
+? What would a reader of both ask next? | What happened to the water? | Which photo is prettier? | Who won? | Nothing | Both papers forgot it.
+
+= Write a short news item | Put facts in order of weight. | texts
+The most important first; the last sentence can be cut.
+voc: Writing news
+  redactar | to write, to draft
+  resumir | to sum up
+  párrafo | paragraph
+  cita | quotation; appointment
+  breve | brief
+  claro | clear
+  dato | fact, piece of data
+  loro | parrot
+  desaparecido | missing
+order: Build the item.
+  Un loro perdido volvió ayer a casa en Valencia.
+  El animal llevaba nueve días desaparecido.
+  Dio su dirección a una enfermera.
+  “También dio la de mi exmarido”, dice la dueña.
+spot: Which lines do not belong in a report?
+  El loro apareció en un hospital.
+  * En mi opinión los loros son preciosos. :: an opinion of the writer
+  Según la dueña, está sano.
+  * Érase una vez un loro. :: the opening of a tale
+  * El loro estaba triste, supongo. :: a guess without a source
+gap: Choose the form.
+  El loro [llevaba] nueve días desaparecido. | llevó siempre | lleva ayer = The parrot had been missing for nine days.
+  [Según] la dueña, está sano. | Por | De = According to the owner it is healthy.
+build: Put the words in order.
+  El loro volvió ayer a casa. | The parrot came home yesterday.
+  Dio su dirección a una enfermera. | It gave its address to a nurse.
+match: Match the question and the sentence.
+  ¿Qué? = Un loro volvió a casa.
+  ¿Desde cuándo faltaba? = Llevaba nueve días desaparecido.
+  ¿Cómo? = Dio su dirección.
+  ¿Quién lo dice? = Según la dueña ...
+? Now write about your own day as news, in five sentences. What goes first? | the most important fact | the weather | your opinion | breakfast | Then let a friend cut the last line.
+
+= In my opinion | State an opinion.
+|Turn|Form after it
+|Creo que, pienso que, opino que|plain: **es**
+|Me parece que|plain
+|No creo que, no me parece que|subjunctive: **sea**
+|Me parece bien, mal que|subjunctive: Me parece mal que **griten**.
+voc: Opinions
+  opinar | to think, to give an opinion
+  en mi opinión | in my opinion
+  desde mi punto de vista | from my point of view
+  estar de acuerdo | to agree
+  estar a favor | to be in favor
+  estar en contra | to be against
+  convencer | to convince
+  en absoluto | not at all
+  exacto | exactly
+gap: Choose the form.
+  Me parece que [tienes] razón. | tengas | tener = It seems to me that you are right.
+  No me parece que [tengas] razón. | tienes | tener = I do not think you are right.
+  Me parece mal que [griten]. | gritan | gritar = I think it is wrong that they shout.
+  Estoy [de] acuerdo contigo. | en | con = I agree with you.
+build: Put the words in order.
+  Estoy en contra de esa idea. | I am against that idea.
+  En mi opinión, es un error. | In my opinion it is a mistake.
+order: From weak to strong.
+  Quizá sea así.
+  Me parece que es así.
+  Creo que es así.
+  Estoy seguro de que es así.
+? “No estoy de acuerdo” without more may end a talk. What opens it again? | porque, or a question | silence | repeating it louder | leaving | Give a reason or ask for one.
+sort: Agree or disagree?
+  Agree: tienes toda la razón ; exacto ; claro que sí
+  Disagree: qué va ; en absoluto ; no lo veo así
+
+= Disagreeing with grace | Object without breaking the talk. | talk
+voc: Objecting
+  entiendo que | I understand that
+  hasta cierto punto | to a certain extent
+  ahora bien | now then, however
+  al contrario | on the contrary
+  respetar | to respect
+  matiz | nuance
+  tener en cuenta | to take into account
+  propuesta | proposal
+  tontería | nonsense, silly thing
+  repartir | to deliver, to share out
+talk: Cars in the center?
+  Marta: Habría que prohibir los coches en el centro. | Cars should be banned from the center.
+  Paco: Hasta cierto punto te doy la razón. Ahora bien, yo reparto pianos. | To a certain extent I grant you that. However, I deliver pianos.
+  Marta: ¿Y no puedes ir en metro? | And can’t you go by subway?
+  Paco: ¿Con un piano? | With a piano?
+  Marta: ... Vale. Coches no, pianos sí. | ... All right. Cars no, pianos yes.
+  Paco: Eso ya es una propuesta. | Now that is a proposal.
+match: Match the blunt line and the graceful one.
+  ¡Mentira! = Creo que ese dato no es exacto.
+  ¡Qué tontería! = No acabo de entenderlo.
+  ¡Ni hablar! = Lo veo difícil.
+  ¡Cállate! = ¿Me dejas terminar?
+order: Put the polite objection in order.
+  Entiendo lo que dices.
+  Hasta cierto punto tienes razón.
+  Ahora bien, hay un problema.
+  ¿Y si hiciéramos otra cosa?
+gap: Choose the word that fits.
+  Hay que [tener] en cuenta el precio. | hacer | poner a = One must take the price into account.
+  ¿Y si lo [hiciéramos] juntos? | hacemos ayer | haríamos = What if we did it together?
+build: Put the words in order.
+  Respeto tu opinión, pero no la comparto. | I respect your opinion but do not share it.
+  ¿Me dejas terminar? | Will you let me finish?
+? What ended the quarrel? | one concrete fact and one offer | a louder voice | a law | silence | A piano.
+sort: Opens or closes the talk?
+  Opens: ¿tú qué opinas? ; entiendo lo que dices
+  Closes: ¡qué tontería! ; contigo no se puede hablar
+
+= Reasons and examples | Support what you say.
+|Job|Words
+|reason|porque, ya que, puesto que, debido a
+|example|por ejemplo, como, tal como
+|addition|además, asimismo, incluso
+|contrast|sin embargo, no obstante, en cambio
+|end|en resumen, en conclusión
+voc: Supporting
+  debido a | due to
+  además | besides, moreover
+  incluso | even
+  no obstante | nevertheless
+  en resumen | in short
+  demostrar | to prove
+  argumento | argument
+voc: Overtaking
+  adelantar | to overtake
+  adolescente | teenager
+  cometer un error | to make a mistake
+gap: Choose the word that fits.
+  Caminar es sano y, [además], gratis. | sin embargo | por ejemplo = Walking is healthy and, besides, free.
+  El libro es corto; [sin embargo], es difícil. | además | por ejemplo = The book is short; however, it is difficult.
+  Hay aves que no vuelan, [por ejemplo] el pingüino. | no obstante | debido = There are birds that do not fly, for example the penguin.
+order: Build the argument.
+  En mi opinión, la escuela debería empezar más tarde.
+  Los adolescentes necesitan dormir más, ya que están creciendo.
+  Por ejemplo, mi hijo desayuna dormido.
+  Además, a las ocho nadie recuerda nada.
+  En resumen, una hora más de cama sería una hora más de clase.
+sort: Reason or contrast?
+  Reason: puesto que ; debido a ; ya que
+  Contrast: no obstante ; en cambio
+build: Put the words in order.
+  Debido a la lluvia, el partido se canceló. | Due to the rain the match was cancelled.
+  Incluso mi abuela lo sabe. | Even my grandmother knows it.
+match: Match the claim and a fitting support.
+  La bici es rápida. = Ayer adelanté a un autobús.
+  Ese bar es bueno. = Siempre está lleno.
+  Dormir es importante. = Sin dormir cometo errores.
+  Leer ayuda a escribir. = Los buenos escritores leen mucho.
+? “Todo el mundo lo sabe.” Is this a reason? | No: nobody has counted | Yes, the best | Only at school | Only in Spain | Ask: who is everyone?
+
+= A letter to the editor | Read an argument. | read
+voc: The letter
+  lector | reader
+  plátano de sombra | plane tree
+  talar | to fell, to cut down
+  aparcamiento | parking lot, in Spain
+  sombra | shade
+  centenario | a century old
+  alternativa | alternative
+  atentamente | yours sincerely
+  solar | building lot; solar
+  fábrica | factory
+read: One tree, forty cars
+  Señor director: leo en su periódico que van a talar el árbol de la plaza para hacer un aparcamiento. | Dear Editor, I read in your newspaper that they are going to cut down the tree in the square to make a parking lot.
+  No niego que hagan falta plazas; yo mismo doy vueltas cada mañana. | I do not deny that spaces are needed; I myself drive in circles each morning.
+  Ahora bien, cortar un árbol centenario para cuarenta coches es como quemar un piano para calentar café. | However, to cut a century-old tree for forty cars is like burning a piano to heat coffee.
+  Además, detrás de la antigua fábrica hay un solar vacío. | Besides, behind the old factory there is an empty lot.
+  Pido al ayuntamiento que estudie esa alternativa. | I ask the town hall to study that alternative.
+  Atentamente. P. D.: Mi coche también duerme a la sombra de ese árbol. | Yours sincerely. PS: My car too sleeps in the shade of that tree.
+order: Put the parts of the letter in order.
+  the news he read
+  what he grants
+  a comparison
+  another way out
+  the request
+gap: Choose the form.
+  No niego que [hagan] falta plazas. | hacen | hacer = I do not deny that spaces are needed.
+  Pido que [estudien] esa alternativa. | estudian | estudiar = I ask that they study that alternative.
+match: Match the sentence and its strength.
+  yo mismo doy vueltas = he shares the problem
+  quemar un piano = an image that stays
+  un solar vacío = a real solution
+  mi coche también duerme = a smile at himself
+build: Put the words in order.
+  Estoy en contra de talar el árbol. | I am against cutting down the tree.
+  Hay un solar vacío detrás de la fábrica. | There is an empty lot behind the factory.
+? Why does he admit that parking is needed? | it makes him fair and hard to dismiss | he changed his mind | he is weak | the editor asked | Grant what is true, then object.
+sort: For the tree or for the parking?
+  Tree: sombra ; centenario
+  Parking: faltan plazas ; dar vueltas
+
+= The debate | Hold a small debate. | talk
+voc: Debate
+  debate | debate
+  tema | topic
+  turno de palabra | turn to speak
+  defender | to defend
+  interrumpir | to interrupt
+  rebatir | to refute
+  llegar a un acuerdo | to reach an agreement
+  moderador | moderator
+  repasar | to review, to go over
+  eliminar | to abolish, to eliminate
+talk: Homework, yes or no?
+  Moderador: El tema: ¿hay que eliminar los deberes? Tiene la palabra Sofía. | The topic: should homework be abolished? Sofía has the floor.
+  Sofía: Sí. Los niños necesitan jugar. | Yes. Children need to play.
+  Diego: No estoy de acuerdo. Lo que no se repasa se olvida. | I disagree. What is not reviewed is forgotten.
+  Sofía: ¿Y quién hacía tus deberes? | And who did your homework?
+  Diego: ... Mi madre. | ... My mother.
+  Moderador: No lo interrumpan, por favor. Está confesando. | Do not interrupt him, please. He is confessing.
+match: Match the role and the line.
+  moderador = Tiene la palabra ...
+  a favor = Defiendo que se eliminen.
+  en contra = Me opongo por dos razones.
+  público = ¿Puedo hacer una pregunta?
+gap: Choose the word that fits.
+  No me [interrumpas], por favor. | interrumpes | interrumpir = Do not interrupt me, please.
+  Al final llegaron a un [acuerdo]. | turno | tema = In the end they reached an agreement.
+sort: For or against homework?
+  For: lo que no se repasa se olvida ; enseña a organizarse
+  Against: falta tiempo para jugar ; lo hacen los padres
+build: Put the words in order.
+  Pido la palabra. | I ask for the floor.
+  Defiendo que se eliminen los deberes. | I argue that homework should be abolished.
+? What makes Sofía’s question strong? | it turns his argument on himself | it is long | it is loud | it is about play | She guesses the answer.
+
+= A paragraph that holds | Write one idea well. | texts
+One paragraph, one idea: idea, reason, example, landing.
+voc: The paragraph
+  idea principal | main idea
+  apoyo | support
+  repetición | repetition
+  sobrar | to be too much, superfluous
+  fluido | fluent
+  borrador | draft
+  pulir | to polish
+  frase | sentence, phrase
+  cruzar | to cross
+order: Build the paragraph.
+  Caminar es la forma más barata de pensar.
+  Cuando los pies están ocupados, la cabeza queda libre.
+  Mis decisiones más difíciles las tomé cruzando un puente.
+  La frase que no encontraba en la mesa me esperaba en la otra orilla.
+spot: Which lines break the paragraph?
+  Caminar es la forma más barata de pensar.
+  * El puente se inauguró en 1929. :: true, but not about walking and thinking
+  Cuando los pies están ocupados, la cabeza queda libre.
+  * Caminar es bueno porque es bueno. :: repeats, gives no reason
+  * Los zapatos han subido mucho de precio. :: a new topic
+gap: Choose the word that fits.
+  Esta frase [sobra], bórrala. | falta de | apoya = This sentence is superfluous, delete it.
+  Primero un [borrador], después a pulir. | puente | apoyo = First a draft, then to polishing.
+build: Put the words in order.
+  Una idea por párrafo es suficiente. | One idea per paragraph is enough.
+  He borrado las palabras que sobraban. | I have deleted the superfluous words.
+match: Match the sentence and its job.
+  first = the idea
+  second = the reason
+  third = the example
+  last = the landing
+? What does the last line of the model add? | an image that proves the idea | a new topic | a number | a question | The sentence waits on the other shore.
+
+= Letters for every occasion | Write thanks, apology and complaint. | texts
+voc: Letters
+  reclamar | to complain, to claim
+  devolución | refund, return
+  adjuntar | to attach
+  lamentar | to regret
+  rogar | to request
+  inconveniente | inconvenience
+  gestión | handling, step taken
+  agradecimiento | thanks
+  producto | product
+  petición | request
+read: A complaint
+  Estimados señores: el pasado 12 de marzo compré un paraguas en su tienda. | Dear Sirs, on 12 March I bought an umbrella in your shop.
+  Con la primera lluvia descubrí que dejaba pasar el agua. | With the first rain I discovered that it let the water through.
+  Les adjunto una foto del recibo. | I attach a photograph of the receipt.
+  Les ruego que me cambien el producto o me devuelvan el dinero. | I request that you exchange the product or return my money.
+  Quedo a la espera de su respuesta. Atentamente, Elena Mar. | I await your answer. Yours sincerely, Elena Mar.
+order: Put the complaint in order.
+  what you bought and when
+  what went wrong
+  the proof
+  what you want
+  a polite end
+match: Match the occasion and the line.
+  thanks = Le estoy muy agradecido por su ayuda.
+  apology = Lamentamos las molestias.
+  complaint = Les ruego que me devuelvan el dinero.
+  condolence = Reciba mi más sentido pésame.
+gap: Choose the form.
+  Les ruego que me [devuelvan] el dinero. | devuelven | devolver = I request that you return my money.
+  Les [adjunto] el recibo. | adjunta yo | adjuntar = I attach the receipt.
+build: Put the words in order.
+  Quedo a la espera de su respuesta. | I await your answer.
+  Les pido disculpas por el retraso. | I apologize for the delay.
+? Which line helps a complaint least? | ¡Son ustedes unos ladrones! | the date | the receipt | a clear request | Anger gives the reader nothing to do.
+sort: Fits a formal complaint?
+  Fits: fecha ; recibo ; una petición clara
+  Does not fit: insultos ; MAYÚSCULAS
+
+= The essay | Plan three parts. | texts
+**Introducción, desarrollo, conclusión.**
+voc: The essay
+  ensayo | essay; rehearsal
+  introducción | introduction
+  desarrollo | development
+  conclusión | conclusion
+  tesis | thesis
+  captar la atención | to catch attention
+  enlace | link
+  pantalla | screen
+  otorgar | to grant
+order: Put the plan in order.
+  una introducción que capta la atención
+  primera razón y ejemplo
+  segunda razón y ejemplo
+  la opinión contraria y la respuesta
+  conclusión
+match: Match the opening and its kind.
+  ¿Ha pasado alguna vez un día sin teléfono? = a question
+  Ayer mi teléfono se cayó al mar. = a small story
+  Miramos la pantalla cinco horas al día. = a figure
+  “El que calla, otorga”, decía mi abuela. = a saying
+gap: Choose the word that fits.
+  La primera frase debe [captar] la atención. | enlazar de | concluir = The first sentence must catch attention.
+  En la conclusión no se abre un [tema] nuevo. | enlace | tesis = In the conclusion one opens no new topic.
+build: Put the words in order.
+  Primero haz un plan y luego escribe. | First make a plan and then write.
+  Mi teléfono se cayó al mar. | My phone fell into the sea.
+sort: Opening or ending?
+  Opening: ¿Alguna vez ha pensado ...? ; Una mañana desperté y ...
+  Ending: En resumen ; Desde entonces dejo el teléfono en casa.
+? Why give the other side a place? | whoever answers it is believed more | to fill the page | to confuse | from politeness only | A named objection loses its surprise.
+
+= Correct and improve | Edit your own text. | texts
+> Traps for everyone: **haber** and **a ver**; **hay, ahí, ay**; **porque, por qué**; **si no, sino**; **echo** (throw), **hecho** (done).
+voc: Editing
+  ortografía | spelling
+  tilde | written accent
+  mayúscula | capital letter
+  puntuación | punctuation
+  revisar | to revise, to check
+  redundante | redundant
+  en voz alta | aloud
+  sino | but rather
+  ahí | there, near you
+spot: Find the spelling mistakes.
+  A ver si vienes.
+  * Haber si vienes. :: “let’s see” is a ver
+  No es azul, sino verde.
+  * Hay un perro ay. :: “there” is ahí
+  * Lo e echo yo. :: He hecho: haber, and hecho with h
+  Tú y tu hermano
+  * El me llamó. :: “he” carries a mark: Él
+gap: Choose the word that fits.
+  No es Ana, [sino] Marta. | si no | sí no = It is not Ana but Marta.
+  Corre; [si no], perderás el tren. | sino | sí no = Run; if not, you will miss the train.
+  He [hecho] la cama. | echo | echa = I have made the bed.
+match: Match the long and the simple line.
+  subir para arriba = subir
+  volver a repetir = repetir
+  más mejor = mejor
+  en el caso de que se dé la circunstancia = si
+build: Put the words in order.
+  Lee tu texto en voz alta. | Read your text aloud.
+  He revisado las tildes dos veces. | I have checked the accents twice.
+? “sino” corrects, “si no” sets a condition. Which: “No llueve, ... nieva”? | sino que | si no | si no que | sí no | Before a verb: sino que nieva.
+sort: Needs a tilde?
+  Needs one: cafe ; arbol ; tambien
+  Needs none: casa ; joven ; feliz
+
+= A page of your own | Read a model essay and look back at Stage 3. | read
+voc: The essay
+  apagón | power cut
+  vecindario | neighborhood
+  vela | candle
+  oscuridad | darkness
+  acordeón | accordion
+  ventana | window
+  uno a uno | one by one
+  acostumbrarse a | to get used to
+  balcón | balcony
+  quejarse | to complain
+read: The night without light
+  El martes pasado se fue la luz en mi barrio y no volvió hasta tres horas después. | Last Tuesday the power went out in my quarter and did not come back until three hours later.
+  Durante la primera media hora oí a todo el mundo quejarse. | For the first half hour I heard everyone complain.
+  Luego se abrieron las ventanas y los vecinos se pasaron velas de balcón a balcón. | Then the windows opened and the neighbors passed each other candles from balcony to balcony.
+  Aquella noche supe que el hombre cuyo nombre no había aprendido en diez años tocaba el acordeón. | That night I found out that the man whose name I had not learned in ten years played the accordion.
+  Cuando volvió la luz, nos alegramos. Después las ventanas se cerraron una a una. | When the light came back we were glad. Then the windows closed one by one.
+  Desde entonces, los martes apago la luz. Ayer, enfrente, alguien encendió una vela. | Since then, on Tuesdays, I switch off the light. Yesterday, opposite, someone lit a candle.
+order: Put the essay in order.
+  Se fue la luz.
+  Todos se quejaron.
+  Se pasaron velas.
+  Sonó el acordeón.
+  Se cerraron las ventanas.
+  Alguien encendió una vela.
+gap: One from each category of Stage 3.
+  Ojalá [vuelva] a irse la luz. | vuelve | volverá = I hope the power goes out again.
+  Si no se [hubiera] ido la luz, no sabría su nombre. | habría | había = If the power had not gone out I would not know his name.
+  El hombre [cuyo] nombre no sabía tocaba bien. | cuya | que = The man whose name I did not know played well.
+  No creo que [sea] casualidad. | es | ser = I do not think it is coincidence.
+spot: Find the wrong lines.
+  Se pasaron velas.
+  * Gracias para las velas. :: the cause takes por: Gracias por las velas
+  Aquella noche supe su nombre.
+  * Cuando la luz vuelve mañana, dormiré. :: still to come: vuelva
+  * Si tendría velas, las daría. :: never -ría after si: tuviera
+build: Put the words in order.
+  Aquella noche aprendí muchas cosas. | That night I learned many things.
+  Alguien encendió una vela enfrente. | Someone lit a candle opposite.
+? What does the last sentence say without saying it? | someone understood and answers | the power is off again | a fire began | the man moved out | Write an ending like that for your own page.
