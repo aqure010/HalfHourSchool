@@ -1,0 +1,620 @@
+= I am Tom | Say who you are with 이에요 and 예요.
+The verb stands at the end. After a floor letter say **이에요**, after a vowel **예요**. **저** is a modest “I”; **는** marks what we talk about.
+voc: Who
+  저 | jeo | I (polite)
+  저는 | jeoneun | as for me, I ...
+  학생 | haksaeng | student
+  선생님 | seonsaengnim | teacher
+  의사 | uisa | doctor
+  이에요 | ieyo | am, is, are (after a floor letter)
+  예요 | yeyo | am, is, are (after a vowel)
+build: Put the words in order.
+  저는 톰이에요. | Jeoneun Tomieyo | I am Tom.
+  저는 안나예요. | Jeoneun Annayeyo | I am Anna.
+  저는 학생이에요. | Jeoneun haksaengieyo | I am a student.
+sort: 이에요 or 예요?
+  이에요: 학생 ; 선생님 ; 톰
+  예요: 의사 ; 안나 ; 친구
+gap: Choose the ending.
+  저는 의사[예요]. | 이에요 | 는 = I am a doctor.
+  저는 선생님[이에요]. | 예요 | 저 = I am a teacher.
+? Where does “am” stand in a Korean sentence? | at the very end | right after “I” | before the subject | anywhere, the order is free | Korean waits with the verb.
+talk: First words
+  Tom: 안녕하세요? 저는 톰이에요. | Annyeonghaseyo? Jeoneun Tomieyo | Hello. I am Tom.
+  Suji: 안녕하세요? 저는 수지예요. 반갑습니다. | Annyeonghaseyo? Jeoneun Sujiyeyo. Bangapseumnida | Hello. I am Suji. Glad to meet you.
+
+= Are you a student? | Ask by raising the voice. | talk
+A question has the same words; only the voice goes **up**. “You” is mostly left out, or replaced by the name with **씨**.
+voc: Asking
+  씨 | ssi | Mr, Ms (after a name)
+  회사원 | hoesawon | office worker
+  한국 사람 | Hanguk saram | a Korean
+  미국 사람 | Miguk saram | an American
+  영국 사람 | Yeongguk saram | a British person
+  네 | ne | yes
+  아니요 | aniyo | no
+talk: At a party
+  Jiyeong: 톰 씨, 학생이에요? | Tom ssi, haksaengieyo? | Tom, are you a student?
+  Tom: 아니요, 회사원이에요. 지영 씨는 학생이에요? | Aniyo, hoesawonieyo. Jiyeong ssineun haksaengieyo? | No, I am an office worker. Are you a student, Jiyeong?
+  Jiyeong: 네, 학생이에요. 톰 씨는 미국 사람이에요? | Ne, haksaengieyo. Tom ssineun Miguk saramieyo? | Yes, I am a student. Are you an American?
+  Tom: 아니요, 영국 사람이에요. | Aniyo, Yeongguk saramieyo | No, I am British.
+build: Put the words in order.
+  안나 씨는 미국 사람이에요? | Anna ssineun Miguk saramieyo? | Is Anna an American?
+  네, 미국 사람이에요. | Ne, Miguk saramieyo | Yes, she is an American.
+gap: Choose the word.
+  톰 [씨], 학생이에요? | 저 | 네 = Tom, are you a student?
+  [아니요], 회사원이에요. | 네 | 씨 = No, I am an office worker.
+match: Match the question and the answer.
+  학생이에요? = 네, 학생이에요
+  한국 사람이에요? = 아니요, 영국 사람이에요
+  안나 씨예요? = 네, 안나예요
+  의사예요? = 아니요, 선생님이에요
+? How do you say “Mr Tom” politely? | 톰 씨 | 씨 톰 | 톰 네 | 저 톰 | 씨 follows the name. Never use it for yourself.
+
+= This, that, what | 이거, 그거, 저거, 뭐예요?
+**이** near me, **그** near you, **저** far from us both. With **거**, thing: 이거 this thing.
+voc: Pointing
+  이거 | igeo | this thing
+  그거 | geugeo | that thing near you
+  저거 | jeogeo | that thing over there
+  뭐 | mwo | what
+  가방 | gabang | bag
+  시계 | sigye | watch, clock
+  우산 | usan | umbrella
+  휴대폰 | hyudaepon | mobile phone
+build: Put the words in order.
+  이거 뭐예요? | Igeo mwoyeyo? | What is this?
+  그거 제 가방이에요. | Geugeo je gabangieyo | That is my bag.
+  저거 시계예요? | Jeogeo sigyeyeyo? | Is that over there a clock?
+match: Match the word and the place.
+  이거 = in my hand
+  그거 = in your hand
+  저거 = across the street
+  뭐 = I don’t know it
+gap: Choose the ending.
+  이거 우산[이에요]. | 예요 | 뭐 = This is an umbrella.
+  저거 [뭐]예요? | 이거 | 저 = What is that over there?
+sort: After 이거: 이에요 or 예요?
+  이에요: 가방 ; 우산 ; 휴대폰
+  예요: 시계 ; 모자 ; 사과
+? A friend holds up a strange fruit. You ask: | 그거 뭐예요? | 이거 뭐예요? | 저거 뭐예요? | 저 뭐예요? | It is near him.
+
+= It is not | 이/가 아니에요.
+“It is not a bag”: 가방**이** 아니에요. After a vowel: 시계**가** 아니에요.
+voc: Not this
+  아니에요 | anieyo | is not
+  물 | mul | water
+  주스 | juseu | juice
+  커피 | keopi | coffee
+  진짜 | jinjja | real; really
+  그럼 | geureom | then, in that case
+build: Put the words in order.
+  이거 커피가 아니에요. | Igeo keopiga anieyo | This is not coffee.
+  저는 의사가 아니에요. | Jeoneun uisaga anieyo | I am not a doctor.
+  저는 학생이 아니에요. | Jeoneun haksaengi anieyo | I am not a student.
+gap: Choose the small word.
+  이거 물[이] 아니에요. | 가 | 는 = This is not water.
+  저는 가수[가] 아니에요. | 이 | 예요 = I am not a singer.
+sort: 이 or 가?
+  이: 물 ; 가방 ; 학생
+  가: 커피 ; 주스 ; 의사
+talk: In the kitchen
+  Tom: 이거 커피예요? | Igeo keopiyeyo? | Is this coffee?
+  Suji: 아니요, 커피가 아니에요. | Aniyo, keopiga anieyo | No, it isn’t coffee.
+  Tom: 그럼 뭐예요? | Geureom mwoyeyo? | Then what is it?
+  Suji: 간장이에요! | Ganjangieyo! | It is soy sauce!
+match: Match the sentence and the truth.
+  고양이는 새가 아니에요 = a cat is no bird
+  물은 주스가 아니에요 = water is no juice
+  톰은 의사가 아니에요 = Tom is no doctor
+  이거 사과가 아니에요 = this is no apple
+? 아니요 and 아니에요: which one is “no” as an answer? | 아니요 | 아니에요 | both, with no difference in writing | neither, you say 네 | 아니에요 needs a thing: it **is not** something.
+
+= Look back: name cards | Read and introduce. | read
+voc: On the card
+  이름 | ireum | name
+  나라 | nara | country
+  직업 | jigeop | job
+  전화 | jeonhwa | telephone
+  기자 | gija | journalist
+  요리사 | yorisa | cook
+read: Three people
+  안녕하세요? 저는 안나예요. 미국 사람이에요. 기자예요. | Annyeonghaseyo? Jeoneun Annayeyo. Miguk saramieyo. Gijayeyo | Hello. I am Anna. I am an American. I am a journalist.
+  저는 김민수예요. 한국 사람이에요. 요리사예요. | Jeoneun Gimminsuyeyo. Hanguk saramieyo. Yorisayeyo | I am Kim Minsu. I am Korean. I am a cook.
+  저는 톰이에요. 학생이 아니에요. 선생님이에요. | Jeoneun Tomieyo. Haksaengi anieyo. Seonsaengnimieyo | I am Tom. I am not a student. I am a teacher.
+match: Match the person and the job.
+  안나 = 기자
+  김민수 = 요리사
+  톰 = 선생님
+  nobody here = 의사
+order: Introduce yourself.
+  안녕하세요?
+  저는 톰이에요.
+  영국 사람이에요.
+  반갑습니다.
+gap: Choose the word.
+  [이름]이 뭐예요? | 나라 | 직업 = What is your name?
+  저는 요리사[예요]. | 이에요 | 아니요 = I am a cook.
+? In 김민수, which part is the family name? | 김 | 민수 | 수 | 김민 | The family name comes first.
+sort: Country or job?
+  Job: 기자 ; 요리사 ; 의사
+  Country: 한국 ; 미국 ; 영국
+
+= There is, I have | 있어요 and 없어요.
+**있어요** means both “there is” and “I have”. Its opposite is **없어요**. The thing carries 이 or 가.
+voc: Having
+  있어요 | isseoyo | there is; I have
+  없어요 | eopseoyo | there is not; I have not
+  시간 | sigan | time
+  돈 | don | money
+  질문 | jilmun | question
+  표 | pyo | ticket
+  고양이 | goyangi | cat
+build: Put the words in order.
+  저는 고양이가 있어요. | Jeoneun goyangiga isseoyo | I have a cat.
+  시간이 없어요. | Sigani eopseoyo | I have no time.
+  질문이 있어요? | Jilmuni isseoyo? | Do you have a question?
+gap: Choose the word.
+  돈이 [없어요]. | 아니에요 | 이에요 = I have no money.
+  표[가] 있어요? | 이 | 를 = Do you have a ticket?
+sort: 이 or 가?
+  이: 시간 ; 돈 ; 질문
+  가: 표 ; 고양이 ; 친구
+match: Match the sentence and the meaning.
+  시간이 있어요? = Do you have time?
+  시간이 없어요 = I have no time
+  이거 시간이 아니에요 = This is not time
+  친구가 있어요 = I have a friend
+? “I am not a cat” and “I have no cat” are: | 고양이가 아니에요, 고양이가 없어요 | 고양이가 없어요, 고양이가 아니에요 | 고양이가 있어요, 고양이가 없어요 | both 고양이가 없어요 | 아니에요 is about being, 없어요 about having.
+
+= Do you have ...? | Ask in a shop or office. | talk
+voc: Things to ask for
+  물 | mul | water
+  빵 | ppang | bread
+  우유 | uyu | milk
+  펜 | pen | pen
+  종이 | jongi | paper
+  충전기 | chungjeongi | charger
+  여기 | yeogi | here
+talk: At the convenience store
+  Anna: 안녕하세요? 우유 있어요? | Annyeonghaseyo? Uyu isseoyo? | Hello. Do you have milk?
+  Clerk: 네, 있어요. 여기 있어요. | Ne, isseoyo. Yeogi isseoyo | Yes, we have. Here it is.
+  Anna: 충전기도 있어요? | Chungjeongido isseoyo? | Do you have chargers, too?
+  Clerk: 죄송합니다. 충전기는 없어요. | Joesonghamnida. Chungjeongineun eopseoyo | I am sorry. Chargers we don’t have.
+> In speech 이 and 가 are often dropped: 우유 있어요? And **도** means “too”.
+build: Put the words in order.
+  펜 있어요? | Pen isseoyo? | Do you have a pen?
+  네, 여기 있어요. | Ne, yeogi isseoyo | Yes, here it is.
+  빵도 있어요? | Ppangdo isseoyo? | Do you have bread, too?
+gap: Choose the small word.
+  우유[도] 있어요? | 예요 | 이 = Do you have milk, too?
+  빵은 있어요. 우유[는] 없어요. | 은 | 이 = Bread we have. Milk we don’t.
+order: Shop.
+  안녕하세요?
+  빵 있어요?
+  네, 여기 있어요.
+  감사합니다.
+  안녕히 계세요.
+? 여기 있어요 while handing you something means | Here you are | I live here | There is a here | Stay here, please | Literally: here it is.
+match: Match the need and the thing.
+  to write = 펜
+  to drink = 우유
+  to eat = 빵
+  for the phone = 충전기
+
+= Topic or subject | 은/는 and 이/가 side by side.
+**이/가** points at the one who or which: *Suji* is the teacher. **은/는** sets a topic or a contrast: as for Suji, she is a teacher.
+|Question|Answer
+|누가 선생님이에요? Who is the teacher?|수지 씨**가** 선생님이에요.
+|수지 씨는 뭐예요? What is Suji?|수지 씨**는** 선생님이에요.
+voc: Who and which
+  누구 | nugu | who
+  누가 | nuga | who (as the subject)
+  제가 | jega | I (as the subject)
+  학교 | hakgyo | school
+  고기 | gogi | meat
+  생선 | saengseon | fish (as food)
+gap: Choose the small word.
+  누[가] 의사예요? | 는 | 도 = Who is the doctor?
+  제[가] 의사예요. | 는 | 도 = I am the doctor.
+  고기는 있어요. 생선[은] 없어요. | 이 | 도 = There is meat. Fish there is not.
+sort: Which idea?
+  Pointing, 이 and 가: “Who?” ; “It is me who ...”
+  Topic, 은 and 는: “As for me ...” ; “Meat yes, but fish ...”
+build: Put the words in order.
+  제가 톰이에요. | Jega Tomieyo | I am Tom. (It is me.)
+  커피는 없어요. | Keopineun eopseoyo | Coffee we don’t have. (but maybe tea)
+match: Match the word and its form.
+  저 + 가 = 제가
+  누구 + 가 = 누가
+  물 + 은 = 물은
+  차 + 는 = 차는
+? The nurse calls “Tom?” in a full room. You say: | 제가 톰이에요 | 저는 톰이에요 | 톰은 저예요 아니요 | 저도 톰이에요 | Out of many, it is me: 가.
+
+= My and yours | 제, 우리 and the silent “of”.
+**제** is “my”. Koreans say **우리**, “our”, for home, family, country and school. Between two nouns nothing is needed: 수지 씨 가방, Suji’s bag.
+voc: Whose
+  제 | je | my
+  우리 | uri | our; my (family, home)
+  누구 거예요? | nugu geoyeyo? | whose is it?
+  제 거예요 | je geoyeyo | it is mine
+  안경 | angyeong | glasses
+  열쇠 | yeolsoe | key
+  신발 | sinbal | shoes
+build: Put the words in order.
+  이거 누구 거예요? | Igeo nugu geoyeyo? | Whose is this?
+  이거 제 안경이에요. | Igeo je angyeongieyo | These are my glasses.
+  저거 수지 씨 신발이에요. | Jeogeo Suji ssi sinbarieyo | Those are Suji’s shoes.
+match: Match the Korean and the English.
+  우리 집 = my home
+  제 열쇠 = my key
+  톰 씨 우산 = Tom’s umbrella
+  우리나라 = my country
+gap: Choose the word.
+  이거 [제] 열쇠예요. | 저 | 제가 = This is my key.
+  이거 [누구] 거예요? | 누가 | 뭐 = Whose is this?
+? An only child says 우리 엄마. Why “our”? | It is the usual warm way to speak of one’s family | He counts his father’s mother too | He made a mistake for 제 엄마들 | It is only used by children under ten | Family is shared, even by one.
+sort: 제 or 우리?
+  우리: 집 ; 엄마 ; 나라
+  제: 이름 ; 가방 ; 펜
+
+= Look back: lost and found | Read about a bag. | read
+voc: In the bag
+  지갑 | jigap | wallet
+  수첩 | sucheop | pocket notebook
+  사진 | sajin | photo
+  역 | yeok | station
+  주인 | juin | owner
+read: The bag at the station
+  역에 가방이 있어요. | Yeoge gabangi isseoyo | At the station there is a bag.
+  가방에 지갑이 없어요. 돈도 없어요. | Gabange jigabi eopseoyo. Dondo eopseoyo | In the bag there is no wallet. There is no money either.
+  우산이 있어요. 수첩이 있어요. 사진이 있어요. | Usani isseoyo. Sucheobi isseoyo. Sajini isseoyo | There is an umbrella. There is a notebook. There is a photo.
+  사진에 고양이가 있어요. 고양이 이름은 “월요일”이에요. | Sajine goyangiga isseoyo. Goyangi ireumeun “woryoil”ieyo | In the photo there is a cat. The cat’s name is “Monday”.
+  수첩에 이름이 있어요. 김민수! 우리 학교 선생님이에요! | Sucheobe ireumi isseoyo. Gimminsu! Uri hakgyo seonsaengnimieyo! | In the notebook there is a name. Kim Minsu! He is a teacher at our school!
+sort: In the bag or not?
+  In the bag: 우산 ; 수첩 ; 사진
+  Not there: 지갑 ; 돈
+order: Put the find in order.
+  역에 가방이 있어요.
+  지갑이 없어요.
+  사진에 고양이가 있어요.
+  수첩에 이름이 있어요.
+gap: Choose the word.
+  가방에 지갑이 [없어요]. | 아니에요 | 예요 = There is no wallet in the bag.
+  고양이 이름[은] 월요일이에요. | 이 | 도 = The cat’s name is Monday.
+? Who is the owner? | a teacher at the writer’s school | a policeman at the station | a girl whose name is Monday | the writer’s own father | 우리 학교 선생님이에요.
+build: Put the words in order.
+  역에 가방이 있어요. | Yeoge gabangi isseoyo | There is a bag at the station.
+  돈도 없어요. | Dondo eopseoyo | There is no money either.
+match: Match the word and the use.
+  수첩 = to write in
+  우산 = against rain
+  사진 = to remember a face
+  지갑 = for money
+
+= Family | Name your relatives.
+Words for brothers and sisters depend on **who speaks** and who is older.
+|Speaker|older brother|older sister
+|a man or boy|형|누나
+|a woman or girl|오빠|언니
+voc: Family
+  가족 | gajok | family
+  아빠 | appa | dad
+  엄마 | eomma | mom
+  형 | hyeong | older brother (said by a man)
+  언니 | eonni | older sister (said by a woman)
+  동생 | dongsaeng | younger brother or sister
+  할머니 | halmeoni | grandmother
+  할아버지 | harabeoji | grandfather
+build: Put the words in order.
+  저는 형이 있어요. | Jeoneun hyeongi isseoyo | I have an older brother.
+  우리 할머니는 부산 사람이에요. | Uri halmeonineun Busan saramieyo | My grandmother is from Busan.
+  동생은 학생이에요. | Dongsaengeun haksaengieyo | My younger brother is a student.
+sort: Who speaks?
+  A man: 형 ; 누나
+  A woman: 오빠 ; 언니
+gap: Choose the word.
+  (Anna) 저는 [오빠]가 있어요. | 형 | 할아버지 하고 = I have an older brother.
+  (Tom) 제 [누나]예요. | 언니 | 오빠 = This is my older sister.
+match: Match the word and the person.
+  할머니 = your father’s mother
+  동생 = born after you
+  엄마 = mom
+  가족 = all of them
+? Anna calls a waitress a bit older than herself 언니. Is she her sister? | No, it is a friendly address among women | Yes, it can only be a real sister | No, it is a mistake for 누나 | Yes, all waitresses are family | Family words reach beyond the family.
+
+= How many? Native numbers | Count people and things: 하나, 둘, 셋.
+Korean has two sets of numbers. For **counting** use the native ones. Before a counter four of them lose their tail: 하나 → **한**, 둘 → **두**, 셋 → **세**, 넷 → **네**.
+voc: One to ten
+  하나 | hana | one
+  둘 | dul | two
+  셋 | set | three
+  넷 | net | four
+  다섯 | daseot | five
+  여섯 | yeoseot | six
+  일곱 | ilgop | seven
+  여덟 | yeodeol | eight
+  아홉 | ahop | nine
+  열 | yeol | ten
+voc: Counters
+  명 | myeong | (counter for people)
+  개 | gae | (counter for things)
+  마리 | mari | (counter for animals)
+build: Put the words in order.
+  동생이 두 명 있어요. | Dongsaengi du myeong isseoyo | I have two younger siblings.
+  사과 세 개 있어요. | Sagwa se gae isseoyo | There are three apples.
+  고양이 한 마리 있어요. | Goyangi han mari isseoyo | I have one cat.
+sort: Which counter?
+  명: 학생 ; 친구
+  개: 사과 ; 가방
+  마리: 고양이 ; 새
+gap: Choose the number.
+  친구가 [네] 명 있어요. | 넷 | 사 = I have four friends.
+  개가 [두] 마리 있어요. | 둘 | 이 = I have two dogs.
+order: Count.
+  하나
+  둘
+  셋
+  넷
+  다섯
+? “Three apples” in Korean order is | 사과 세 개 | 세 사과 개 | 셋 사과 | 개 세 사과 | Thing, number, counter.
+
+= How old? | Ask names and ages politely. | talk
+Age uses native numbers with **살**. Older people are not asked so: for them there are special words.
+voc: Age
+  살 | sal | years old
+  몇 | myeot | how many
+  몇 살 | myeot sal | how old
+  스물 | seumul | twenty
+  스무 살 | seumu sal | twenty years old
+  서른 | seoreun | thirty
+  마흔 | maheun | forty
+  아기 | agi | baby
+talk: With a photo
+  Suji: 누구예요? | Nuguyeyo? | Who is this?
+  Tom: 우리 누나 아기예요. | Uri nuna agiyeyo | It is my sister’s baby.
+  Suji: 몇 살이에요? | Myeot sarieyo? | How old is it?
+  Tom: 두 살이에요. | Du sarieyo | Two years old.
+  Suji: 톰 씨는 몇 살이에요? | Tom ssineun myeot sarieyo? | And how old are you, Tom?
+  Tom: 스물여덟 살이에요. | Seumuryeodeol sarieyo | Twenty-eight.
+build: Put the words in order.
+  동생은 몇 살이에요? | Dongsaengeun myeot sarieyo? | How old is your younger brother?
+  저는 스무 살이에요. | Jeoneun seumu sarieyo | I am twenty.
+gap: Choose the word.
+  아기는 [한] 살이에요. | 하나 | 일 = The baby is one year old.
+  저는 [서른] 살이에요. | 스무 | 마흔 = I am thirty.
+match: Match the number.
+  스물하나 = 21
+  서른다섯 = 35
+  마흔둘 = 42
+  열아홉 = 19
+  스물여덟 = 28
+? Why do Koreans ask your age so soon? | The way of speaking depends on it | They write it on every card | It is part of the word hello | They are not interested in names | Older or younger decides the words for “you”.
+order: From young to old.
+  세 살
+  열두 살
+  스무 살
+  마흔 살
+
+= What are they like? | First adjectives in 요. | words
+Korean adjectives are verbs: **예뻐요** already means “is pretty”. No 이에요 is added.
+voc: Qualities
+  예뻐요 | yeppeoyo | is pretty
+  커요 | keoyo | is big, is tall
+  작아요 | jagayo | is small
+  재미있어요 | jaemiisseoyo | is fun, is interesting
+  친절해요 | chinjeolhaeyo | is kind
+  조용해요 | joyonghaeyo | is quiet
+  귀여워요 | gwiyeowoyo | is cute
+  아주 | aju | very
+build: Put the words in order.
+  우리 형은 키가 커요. | Uri hyeongeun kiga keoyo | My older brother is tall.
+  아기가 아주 귀여워요. | Agiga aju gwiyeowoyo | The baby is very cute.
+  선생님은 친절해요. | Seonsaengnimeun chinjeolhaeyo | The teacher is kind.
+match: Match the opposites and pairs.
+  커요 = 작아요
+  좋아요 = 나빠요
+  있어요 = 없어요
+  재미있어요 = 재미없어요
+gap: Choose the word.
+  우리 할머니는 아주 [친절해요]. | 친절해요이에요 | 친절이에요 = My grandmother is very kind.
+  제 방은 [작아요]. | 작이에요 | 작아 있어요 = My room is small.
+sort: Said of a person, a room, or both?
+  Person: 친절해요
+  Both: 커요 ; 조용해요 ; 작아요
+? What is wrong with 예뻐요이에요? | 예뻐요 already contains “is” | The order should be 이에요예뻐요 | It needs 는 in the middle | Nothing, it is just very polite | An adjective is a complete verb.
+
+= Look back: a family photo | Read about four people. | read
+voc: In the photo
+  사진 | sajin | photo
+  키 | ki | height
+  안경 | angyeong | glasses
+  옆 | yeop | side; beside
+  개 | gae | dog
+read: My family
+  이거 우리 가족 사진이에요. | Igeo uri gajok sajinieyo | This is a photo of my family.
+  우리 가족은 다섯 명이에요. | Uri gajogeun daseot myeongieyo | We are five in my family.
+  아빠는 요리사예요. 키가 커요. 엄마는 의사예요. 아주 친절해요. | Appaneun yorisayeyo. Kiga keoyo. Eommaneun uisayeyo. Aju chinjeolhaeyo | My dad is a cook. He is tall. My mom is a doctor. She is very kind.
+  언니는 스물두 살이에요. 언니 옆에 할머니가 있어요. | Eonnineun seumuldu sarieyo. Eonni yeope halmeoniga isseoyo | My older sister is twenty-two. Next to her is my grandmother.
+  그럼 저는 어디 있어요? 저는 사진에 없어요. 제가 사진사예요! | Geureom jeoneun eodi isseoyo? Jeoneun sajine eopseoyo. Jega sajinsayeyo! | And where am I? I am not in the photo. I am the photographer!
+gap: Choose the word.
+  우리 가족은 다섯 [명]이에요. | 개 | 마리 = We are five in my family.
+  엄마[는] 의사예요. | 은 | 가 아니 = My mom is a doctor.
+match: Match the person and the fact.
+  아빠 = tall
+  엄마 = a doctor
+  언니 = twenty-two
+  할머니 = beside the sister
+? Is the writer a man or a woman? | a woman, for she says 언니 | a man, for she says 할머니 | a man, for he takes the photo | nobody can tell from the text | 언니 is said by women.
+order: Put the text in order.
+  가족은 다섯 명
+  아빠와 엄마
+  언니와 할머니
+  저는 사진에 없어요
+build: Put the words in order.
+  언니 옆에 할머니가 있어요. | Eonni yeope halmeoniga isseoyo | Next to my older sister is my grandmother.
+  저는 사진에 없어요. | Jeoneun sajine eopseoyo | I am not in the photo.
+sort: Who is in the photo?
+  In it: 아빠 ; 엄마 ; 언니 ; 할머니
+  Not in it: 저
+
+= Here, there, where | 여기, 거기, 저기, 어디.
+The same three steps: **여기** here, **거기** there by you, **저기** over there. The place takes **에**.
+voc: Places
+  여기 | yeogi | here
+  거기 | geogi | there, by you
+  저기 | jeogi | over there
+  어디 | eodi | where
+  화장실 | hwajangsil | restroom
+  지하철역 | jihacheollyeok | subway station
+  은행 | eunhaeng | bank
+build: Put the words in order.
+  화장실이 어디에 있어요? | Hwajangsiri eodie isseoyo? | Where is the restroom?
+  저기에 있어요. | Jeogie isseoyo | It is over there.
+  은행은 여기에 없어요. | Eunhaengeun yeogie eopseoyo | The bank is not here.
+talk: In the street
+  Tom: 저기요! 지하철역이 어디에 있어요? | Jeogiyo! Jihacheollyeogi eodie isseoyo? | Excuse me! Where is the subway station?
+  Woman: 저기 있어요. 은행 옆이에요. | Jeogi isseoyo. Eunhaeng yeopieyo | Over there. It is next to the bank.
+  Tom: 감사합니다! | Gamsahamnida! | Thank you!
+> **저기요!** literally “over there!” is how you call a stranger or a waiter.
+gap: Choose the word.
+  화장실이 [어디]에 있어요? | 여기 | 저기 = Where is the restroom?
+  수지 씨는 집[에] 있어요. | 가 | 는 = Suji is at home.
+match: Match the word and the place.
+  여기 = where I stand
+  거기 = where you stand
+  저기 = far from us both
+  어디 = unknown
+? You want to call the waiter. You say | 저기요! | 어디요? | 거기에! | 뭐예요? | A polite “hello, over there”.
+sort: Asking or telling?
+  Asking: 어디예요? ; 뭐예요? ; 누구예요?
+  Telling: 여기예요. ; 저기 있어요.
+
+= On, under, inside | Position words after the noun.
+The position is a noun and comes **after**: 책상 위에, “desk top-at”, on the desk.
+voc: Positions
+  위 | wi | top, on
+  밑 | mit | bottom, under
+  앞 | ap | front
+  뒤 | dwi | back, behind
+  옆 | yeop | side, next to
+  안 | an | inside
+  밖 | bak | outside
+  책상 | chaeksang | desk
+build: Put the words in order.
+  책상 위에 책이 있어요. | Chaeksang wie chaegi isseoyo | There is a book on the desk.
+  의자 밑에 고양이가 있어요. | Uija mite goyangiga isseoyo | There is a cat under the chair.
+  집 앞에 나무가 있어요. | Jip ape namuga isseoyo | There is a tree in front of the house.
+match: Match the opposites.
+  위 = 밑
+  앞 = 뒤
+  안 = 밖
+  여기 = 저기
+gap: Choose the word.
+  가방 [안]에 열쇠가 있어요. | 안에서 밖 | 이 = The key is in the bag.
+  은행 [옆]에 약국이 있어요. | 에 | 옆이 = There is a pharmacy next to the bank.
+sort: Where would it be?
+  On the desk: 펜 ; 책
+  Outside: 나무 ; 산
+? “Under the desk” is | 책상 밑에 | 밑 책상에 | 책상에 밑 | 에 책상 밑 | Noun, position, 에.
+order: Build “in front of the school”.
+  학교
+  학교 앞
+  학교 앞에
+  학교 앞에 친구가 있어요
+
+= My room | Name the things around you. | words
+voc: In the room
+  방 | bang | room
+  침대 | chimdae | bed
+  책장 | chaekjang | bookshelf
+  창문 | changmun | window
+  문 | mun | door
+  컴퓨터 | keompyuteo | computer
+  텔레비전 | tellebijeon | television
+  그림 | geurim | picture
+build: Put the words in order.
+  제 방에 침대가 있어요. | Je bange chimdaega isseoyo | There is a bed in my room.
+  창문 옆에 책상이 있어요. | Changmun yeope chaeksangi isseoyo | There is a desk beside the window.
+  텔레비전은 없어요. | Tellebijeoneun eopseoyo | There is no television.
+spell: Build the word.
+  침대 | chimdae | bed
+  창문 | changmun | window
+  그림 | geurim | picture
+  책장 | chaekjang | bookshelf
+sort: What is it for?
+  Sleep: 침대
+  Read and work: 책상 ; 책장 ; 컴퓨터
+  Look at: 그림 ; 텔레비전
+gap: Choose the small word.
+  방[에] 창문이 두 개 있어요. | 가 | 도 는 = There are two windows in the room.
+  침대[가] 커요. | 이 | 에 = The bed is big.
+? How do you ask “What is on the bed?” | 침대 위에 뭐가 있어요? | 위 침대에 뭐예요? | 침대가 위에 뭐 아니에요? | 뭐 위에 침대가 있어요? | “What” gets 가, like any subject.
+match: Match the thing and its place.
+  그림 = on the wall
+  책 = in the 책장
+  신발 = by the door
+  베개 = on the bed
+
+= And, with | 하고, 와/과 and 도.
+**하고** joins nouns in speech; **와** after a vowel and **과** after a floor letter in writing. All three also mean “with”.
+voc: Together
+  하고 | hago | and; with
+  와 | wa | and; with (after a vowel)
+  과 | gwa | and; with (after a floor letter)
+  같이 | gachi | together
+  혼자 | honja | alone
+  그리고 | geurigo | and (between sentences)
+  도 | do | too, also
+build: Put the words in order.
+  빵하고 우유 있어요? | Ppanghago uyu isseoyo? | Do you have bread and milk?
+  형과 누나가 있어요. | Hyeonggwa nunaga isseoyo | I have an older brother and an older sister.
+  저는 친구하고 같이 있어요. | Jeoneun chinguhago gachi isseoyo | I am together with a friend.
+sort: 와 or 과?
+  와: 엄마 ; 사과 ; 커피
+  과: 빵 ; 물 ; 책
+gap: Choose the small word.
+  엄마[와] 아빠 | 과 | 이 = mom and dad
+  물[과] 불 | 와 | 가 = water and fire
+  톰 씨[도] 학생이에요? | 하고 | 와 = Is Tom a student, too?
+? 그리고 and 하고: which one starts a new sentence? | 그리고 | 하고 | both can | neither can | 하고 clings to a noun.
+match: Match the phrase.
+  혼자 = by oneself
+  같이 = with others
+  나와 너 = I and you
+  저도요 = me too
+
+= Look back: the lost key | Read a small search. | read
+voc: The search
+  열쇠 | yeolsoe | key
+  냉장고 | naengjanggo | refrigerator
+  주머니 | jumeoni | pocket
+  소파 | sopa | sofa
+  아! | a! | ah!
+read: Where is the key?
+  열쇠가 없어요. 어디에 있어요? | Yeolsoega eopseoyo. Eodie isseoyo? | The key is gone. Where is it?
+  책상 위에 없어요. 가방 안에도 없어요. | Chaeksang wie eopseoyo. Gabang anedo eopseoyo | It is not on the desk. It is not in the bag either.
+  침대 밑에 고양이가 있어요. 열쇠는 없어요. | Chimdae mite goyangiga isseoyo. Yeolsoeneun eopseoyo | Under the bed there is the cat. No key.
+  소파 뒤에 양말이 세 개 있어요. 그리고 ... 빵이 있어요! | Sopa dwie yangmari se gae isseoyo. Geurigo ... Ppangi isseoyo! | Behind the sofa there are three socks. And ... bread!
+  냉장고 안에 우유하고 김치하고 ... 아! 열쇠가 여기 있어요! | Naengjanggo ane uyuhago gimchihago ... A! Yeolsoega yeogi isseoyo! | In the refrigerator there are milk and kimchi and ... ah! The key is here!
+order: Put the search in order.
+  책상 위
+  가방 안
+  침대 밑
+  소파 뒤
+  냉장고 안
+match: Match the place and the find.
+  침대 밑 = 고양이
+  소파 뒤 = 빵
+  냉장고 안 = 열쇠
+  책상 위 = nothing
+gap: Choose the word.
+  침대 [밑]에 고양이가 있어요. | 위 | 앞이 = The cat is under the bed.
+  우유[하고] 김치가 있어요. | 도 | 그리고는 = There are milk and kimchi.
+? Where was the key? | in the refrigerator | behind the sofa with the bread | under the bed with the cat | in his own pocket all the time | 냉장고 안에.
+build: Put the words in order.
+  가방 안에도 없어요. | Gabang anedo eopseoyo | It is not in the bag either.
+  열쇠가 여기 있어요! | Yeolsoega yeogi isseoyo! | The key is here!
+sort: Food or not?
+  Food: 빵 ; 김치 ; 우유
+  Not food: 양말 ; 열쇠

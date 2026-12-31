@@ -1,0 +1,727 @@
+= How much is it? | Prices in won. | talk
+Prices use the Chinese numbers. **만** is ten thousand: 25,000 is 이만 오천 원.
+voc: Money
+  얼마예요? | eolmayeyo? | how much is it?
+  원 | won | won
+  비싸요 | bissayo | is expensive
+  싸요 | ssayo | is cheap
+  카드 | kadeu | card
+  현금 | hyeongeum | cash
+  영수증 | yeongsujeung | receipt
+talk: At the shop
+  Tom: 이 모자 얼마예요? | I moja eolmayeyo? | How much is this hat?
+  Clerk: 이만 오천 원이에요. | Iman ocheon wonieyo | 25,000 won.
+  Tom: 좀 비싸요. 저 모자는요? | Jom bissayo. Jeo mojaneunyo? | That’s a bit expensive. And that hat over there?
+  Clerk: 저거는 만 이천 원이에요. | Jeogeoneun man icheon wonieyo | That one is 12,000 won.
+  Tom: 그럼 저거 주세요. 카드 돼요? | Geureom jeogeo juseyo. Kadeu dwaeyo? | Then give me that one, please. Do you take cards?
+  Clerk: 네, 돼요. | Ne, dwaeyo | Yes, we do.
+match: Match the price.
+  오천 원 = ₩5,000
+  만 이천 원 = ₩12,000
+  이만 오천 원 = ₩25,000
+  십만 원 = ₩100,000
+  삼천오백 원 = ₩3,500
+build: Put the words in order.
+  이 모자 얼마예요? | I moja eolmayeyo? | How much is this hat?
+  좀 비싸요. | Jom bissayo | It is a bit expensive.
+gap: Choose the word.
+  [영수증] 주세요. | 얼마 | 비싸요 = The receipt, please.
+  커피가 [오천] 원이에요. | 다섯천 | 다섯 = The coffee is 5,000 won.
+? ₩10,000 is 만 원. Do you say 일만 원? | no, usually just 만 원 | yes, always 일만 원 | no, one says 십천 원 | no, one says 열천 원 | The “one” falls away.
+order: From cheap to expensive.
+  팔백 원
+  삼천 원
+  만 원
+  오만 원
+
+= Please give me | 주세요 and counters. | talk
+Thing + number + counter + **주세요**: 물 한 병 주세요.
+voc: Counters in the shop
+  주세요 | juseyo | please give me
+  병 | byeong | bottle
+  잔 | jan | cup, glass
+  권 | gwon | (counter for books)
+  장 | jang | (counter for sheets, tickets)
+  켤레 | kyeolle | pair (shoes, socks)
+  봉지 | bongji | bag, packet
+build: Put the words in order.
+  물 두 병 주세요. | Mul du byeong juseyo | Two bottles of water, please.
+  커피 한 잔 주세요. | Keopi han jan juseyo | A cup of coffee, please.
+  표 세 장 주세요. | Pyo se jang juseyo | Three tickets, please.
+match: Match the thing and its counter.
+  책 = 권
+  커피 = 잔
+  표 = 장
+  양말 = 켤레
+  과자 = 봉지
+gap: Choose the word.
+  맥주 말고 주스 두 [잔] 주세요. | 장 | 권 = Not beer but two glasses of juice, please.
+  신발 한 [켤레] | 병 | 봉지 = a pair of shoes
+sort: Which counter?
+  병: 물 ; 주스
+  장: 표 ; 종이 ; 사진
+  권: 책 ; 공책
+? “Two books, please.” | 책 두 권 주세요 | 두 책 권 주세요 | 책 이 권 주세요 | 두 권 책을 있어요 | Native number, right before the counter.
+order: Build the request.
+  사과
+  사과 다섯
+  사과 다섯 개
+  사과 다섯 개 주세요
+
+= This one, that color | 이, 그, 저 before a noun. | words
+voc: Colors
+  색 | saek | color
+  빨간색 | ppalgansaek | red
+  파란색 | paransaek | blue
+  노란색 | noransaek | yellow
+  검은색 | geomeunsaek | black
+  하얀색 | hayansaek | white
+  초록색 | choroksaek | green
+  다른 | dareun | other, another
+build: Put the words in order.
+  이 가방 다른 색 있어요? | I gabang dareun saek isseoyo? | Do you have this bag in another color?
+  저 빨간색 우산 주세요. | Jeo ppalgansaek usan juseyo | That red umbrella, please.
+  검은색은 없어요. | Geomeunsaegeun eopseoyo | We don’t have black.
+match: Match the color and the thing.
+  노란색 = 바나나
+  하얀색 = 눈
+  파란색 = 바다
+  초록색 = 나무
+  빨간색 = 토마토
+sort: Does the word stand alone or before a noun?
+  Alone: 이거 ; 저거
+  Before a noun: 이 ; 저 ; 다른
+gap: Choose the word.
+  [이] 신발 얼마예요? | 이거 | 여기 = How much are these shoes?
+  [다른] 색 있어요? | 다른이 | 저거 = Is there another color?
+? 신호등 is a traffic light. Koreans often say of the green light 파란불. Why? | 파란 once covered both blue and green | The lights in Korea really are blue | It is a joke of taxi drivers | Green has no word in Korean | An old use has stayed.
+spell: Build the word.
+  노란색 | noransaek | yellow
+  하얀색 | hayansaek | white
+
+= Trying on | May I try it on? | talk
+**-아/어 보다** means to try doing: 입어 봐요, try it on. **-아/어도 돼요?** asks “may I?”.
+voc: Clothes
+  입어요 | ibeoyo | wear (clothes)
+  신어요 | sineoyo | wear (shoes, socks)
+  써요 | sseoyo | wear (hat, glasses); write; use
+  바지 | baji | trousers
+  치마 | chima | skirt
+  코트 | koteu | coat
+  사이즈 | saijeu | size
+  딱 맞아요 | ttak majayo | fits perfectly
+talk: In the fitting room
+  Anna: 이 코트 입어 봐도 돼요? | I koteu ibeo bwado dwaeyo? | May I try on this coat?
+  Clerk: 네, 입어 보세요. 사이즈가 어때요? | Ne, ibeo boseyo. Saijeuga eottaeyo? | Yes, please try it on. How is the size?
+  Anna: 좀 커요. 작은 거 있어요? | Jom keoyo. Jageun geo isseoyo? | A bit big. Do you have a smaller one?
+  Clerk: 여기 있어요. | Yeogi isseoyo | Here you are.
+  Anna: 딱 맞아요! 이거 주세요. | Ttak majayo! Igeo juseyo | It fits perfectly! I’ll take this one.
+match: Match the thing and its “wear”.
+  바지 = 입어요
+  신발 = 신어요
+  모자 = 써요
+  시계 = 차요
+gap: Choose the word.
+  양말을 [신어요]. | 입어요 | 써요 = I put on socks.
+  이 바지 입어 [봐도] 돼요? | 보고 | 봐서 = May I try on these trousers?
+sort: Which verb?
+  입어요: 치마 ; 코트 ; 옷
+  신어요: 신발 ; 양말
+  써요: 모자 ; 안경
+build: Put the words in order.
+  이 코트 입어 봐도 돼요? | I koteu ibeo bwado dwaeyo? | May I try on this coat?
+  작은 거 있어요? | Jageun geo isseoyo? | Do you have a smaller one?
+? 이거 주세요 at the end of shopping means | I’ll take this one | Give it back to me | I don’t want this one | How much is this one? | Literally: please give me this.
+
+= Look back: the market | Read a scene of bargaining. | read
+voc: The market
+  아주머니 | ajumeoni | (middle-aged) lady
+  깎아 주세요 | kkakka juseyo | please lower the price
+  서비스 | seobiseu | something free, “on the house”
+  귤 | gyul | tangerine
+  바구니 | baguni | basket
+  안 돼요 | an dwaeyo | that won’t do, not allowed
+read: Tangerines
+  톰은 시장에 가요. 귤을 사고 싶어요. | Tomeun sijange gayo. Gyureul sago sipeoyo | Tom goes to the market. He wants to buy tangerines.
+  “아주머니, 귤 한 바구니 얼마예요?” “오천 원이에요.” | “Ajumeoni, gyul han baguni eolmayeyo?” “Ocheon wonieyo.” | “Ma’am, how much is a basket of tangerines?” “5,000 won.”
+  “좀 깎아 주세요!” “안 돼요! 우리 귤은 아주 달아요.” | “Jom kkakka juseyo!” “An dwaeyo! Uri gyureun aju darayo.” | “A little cheaper, please!” “No way! Our tangerines are very sweet.”
+  톰은 귤을 하나 먹어 봐요. “와, 진짜 달아요! 두 바구니 주세요.” | Tomeun gyureul hana meogeo bwayo. “Wa, jinjja darayo! Du baguni juseyo.” | Tom tries one. “Wow, really sweet! Two baskets, please.”
+  아주머니가 웃어요. “한국말 잘해요! 이거는 서비스예요.” 그리고 귤을 여섯 개 더 줘요. | Ajumeoniga useoyo. “Hangungmal jalhaeyo! Igeoneun seobiseuyeyo.” Geurigo gyureul yeoseot gae deo jwoyo | The lady laughs. “You speak good Korean! These are on the house.” And she gives him six more.
+order: Put the scene in order.
+  귤이 얼마예요?
+  깎아 주세요
+  귤을 먹어 봐요
+  두 바구니 주세요
+  서비스예요
+match: Match the speaker and the line.
+  톰 = 좀 깎아 주세요
+  아주머니 = 우리 귤은 아주 달아요
+  톰, later = 두 바구니 주세요
+  아주머니, at the end = 이거는 서비스예요
+gap: Choose the word.
+  귤 한 바구니 [얼마예요]? | 누구예요 | 언제예요 = How much is a basket of tangerines?
+  좀 [깎아] 주세요. | 입어 | 신어 = A little cheaper, please.
+? How much does Tom pay? | 10,000 won | 5,000 won | 4,000 won | nothing, it was all free | Two baskets at 5,000.
+sort: Good news for Tom or not?
+  Good: 서비스예요 ; 한국말 잘해요
+  Not good: 안 돼요 ; 비싸요
+build: Put the words in order.
+  귤을 사고 싶어요. | Gyureul sago sipeoyo | I want to buy tangerines.
+  우리 귤은 아주 달아요. | Uri gyureun aju darayo | Our tangerines are very sweet.
+
+= At the restaurant | Sit down, call, order. | talk
+voc: Ordering
+  몇 분이세요? | myeot buniseyo? | how many are you? (polite)
+  메뉴 | menyu | menu
+  주문 | jumun | order
+  비빔밥 | bibimbap | rice with vegetables, egg and chili sauce
+  불고기 | bulgogi | grilled marinated beef
+  냉면 | naengmyeon | cold noodles
+  반찬 | banchan | side dishes
+  일인분 | irinbun | one portion
+talk: Two hungry friends
+  Waiter: 어서 오세요! 몇 분이세요? | Eoseo oseyo! Myeot buniseyo? | Welcome! How many are you?
+  Suji: 두 명이에요. | Du myeongieyo | Two.
+  Waiter: 여기 앉으세요. | Yeogi anjeuseyo | Please sit here.
+  Suji: 저기요! 비빔밥 하나, 냉면 하나 주세요. | Jeogiyo! Bibimbap hana, naengmyeon hana juseyo | Excuse me! One bibimbap and one cold noodles, please.
+  Tom: 물도 주세요. | Muldo juseyo | Water too, please.
+  Waiter: 네, 물은 저기 있어요. 셀프예요. | Ne, mureun jeogi isseoyo. Selpeuyeyo | Yes, the water is over there. It’s self-service.
+> Side dishes come free, and are filled again when you ask: 반찬 더 주세요.
+order: At the table.
+  어서 오세요!
+  여기 앉으세요
+  저기요!
+  비빔밥 하나 주세요
+  맛있게 드세요!
+build: Put the words in order.
+  반찬 더 주세요. | Banchan deo juseyo | More side dishes, please.
+  비빔밥 하나, 냉면 하나 주세요. | Bibimbap hana, naengmyeon hana juseyo | One bibimbap and one cold noodles, please.
+gap: Choose the word.
+  불고기 이 [인분] 주세요. | 권 | 켤레 = Two portions of bulgogi, please.
+  [메뉴] 좀 주세요. | 반찬이 | 몇 분 = The menu, please.
+match: Match the dish and what it is.
+  비빔밥 = rice, vegetables, egg
+  불고기 = beef from the grill
+  냉면 = noodles, ice-cold
+  김치 = spicy cabbage
+? The waiter counts guests with 분, Suji answers with 명. Why? | 분 honors others, not oneself | 분 is used for groups of over ten | 명 is only said by women | They made a mistake with the numbers | Honor others, be modest about yourself.
+sort: Waiter or guest?
+  Waiter: 어서 오세요 ; 몇 분이세요? ; 맛있게 드세요
+  Guest: 저기요 ; 주세요
+
+= How does it taste? | 매워요, 달아요, 맛있어요. | words
+voc: Taste
+  맛있어요 | masisseoyo | is delicious
+  매워요 | maewoyo | is spicy
+  달아요 | darayo | is sweet
+  짜요 | jjayo | is salty
+  써요 | sseoyo | is bitter
+  셔요 | syeoyo | is sour
+  뜨거워요 | tteugeowoyo | is hot (to touch)
+  조금 | jogeum | a little
+match: Match the food and the taste.
+  레몬 = 셔요
+  떡볶이 = 매워요
+  꿀 = 달아요
+  소금 = 짜요
+  커피 = 써요
+build: Put the words in order.
+  이거 매워요? | Igeo maewoyo? | Is this spicy?
+  조금 매워요. 그런데 맛있어요. | Jogeum maewoyo. Geureonde masisseoyo | It is a little spicy. But it is delicious.
+  안 맵게 해 주세요. | An maepge hae juseyo | Please make it not spicy.
+gap: Choose the word.
+  국이 아주 [뜨거워요]. | 더워요 | 더뜨요 = The soup is very hot.
+  떡볶이는 [매워요]. | 맵어요 | 매요 = Tteokbokki is spicy.
+talk: The first bite
+  Suji: 어때요? | Eottaeyo? | How is it?
+  Tom: 맛있어요 ... 물! 물 주세요! | Masisseoyo ... Mul! Mul juseyo! | Delicious ... Water! Water, please!
+  Suji: 매워요? | Maewoyo? | Is it spicy?
+  Tom: 아니요 ... 조금 ... 네! | Aniyo ... Jogeum ... Ne! | No ... a little ... yes!
+sort: Would a child like it?
+  Yes: 달아요 ; 맛있어요
+  Not so much: 써요 ; 매워요 ; 짜요
+? The soup burns the tongue: 뜨거워요. The day is hot: | 더워요 | 뜨거워요 | 매워요 | 추워요 | 뜨겁다 to the touch, 덥다 for weather and rooms.
+order: Milder and milder.
+  아주 매워요
+  매워요
+  조금 매워요
+  안 매워요
+
+= I can’t eat that | Say what you cannot have. | talk
+**못** before the verb: cannot. 고기를 못 먹어요. And **빼고**, without.
+voc: Careful
+  못 | mot | cannot
+  알레르기 | allereugi | allergy
+  땅콩 | ttangkong | peanut
+  돼지고기 | dwaejigogi | pork
+  채식 | chaesik | vegetarian food
+  빼고 | ppaego | leaving out
+  들어 있어요 | deureo isseoyo | is in it, contains
+build: Put the words in order.
+  저는 돼지고기를 못 먹어요. | Jeoneun dwaejigogireul mot meogeoyo | I cannot eat pork.
+  땅콩 알레르기가 있어요. | Ttangkong allereugiga isseoyo | I have a peanut allergy.
+  계란 빼고 주세요. | Gyeran ppaego juseyo | Without egg, please.
+talk: To be sure
+  Anna: 이거 고기 들어 있어요? | Igeo gogi deureo isseoyo? | Is there meat in this?
+  Waiter: 네, 돼지고기가 조금 들어 있어요. | Ne, dwaejigogiga jogeum deureo isseoyo | Yes, there is a little pork in it.
+  Anna: 저는 고기를 못 먹어요. 고기 빼고 돼요? | Jeoneun gogireul mot meogeoyo. Gogi ppaego dwaeyo? | I can’t eat meat. Can I have it without?
+  Waiter: 네, 돼요. 두부로 해 드릴게요. | Ne, dwaeyo. Duburo hae deurilgeyo | Yes, you can. I will make it with tofu.
+gap: Choose the word.
+  저는 우유를 [못] 마셔요. | 안에 | 없어요 = I cannot drink milk.
+  양파 [빼고] 주세요. | 들어 | 못 = Without onions, please.
+match: Match the person and the sentence.
+  vegetarian = 고기를 안 먹어요
+  allergic = 땅콩을 못 먹어요
+  thirsty = 물 주세요
+  full = 배불러요
+sort: 안 or 못?
+  안, I don’t want to: 고기를 안 먹어요
+  못, I am not able to: 매운 거 못 먹어요 ; 술 못 마셔요
+? You are allergic. Which is clearest and safest? | 저는 땅콩 알레르기가 있어요. 못 먹어요. | 저는 땅콩을 별로 안 좋아해요. | 땅콩이 제일 맛있어요. | 땅콩 있어요? 네, 감사합니다. | Name it, and say you cannot.
+order: Order safely.
+  저기요!
+  땅콩 들어 있어요?
+  그럼 땅콩 빼고 주세요
+  감사합니다
+
+= Who pays? | The bill, and good manners at table. | talk
+voc: At the end
+  계산 | gyesan | bill, payment
+  계산할게요 | gyesanhalgeyo | I’d like to pay
+  제가 살게요 | jega salgeyo | it is on me
+  다음에 | daeume | next time
+  배불러요 | baebulleoyo | I am full
+  잘 먹겠습니다 | jal meokgetseumnida | thank you for the meal (before eating)
+  잘 먹었습니다 | jal meogeotseumnida | thank you for the meal (after eating)
+talk: At the counter
+  Tom: 잘 먹었습니다! 계산할게요. | Jal meogeotseumnida! Gyesanhalgeyo | That was good! I’d like to pay.
+  Suji: 아니에요, 제가 살게요! | Anieyo, jega salgeyo! | No, it’s on me!
+  Tom: 아니에요, 제가 ... | Anieyo, jega  | No, let me ...
+  Clerk: 저기 손님, 벌써 계산하셨어요. | Jeogi sonnim, beolsseo gyesanhasyeosseoyo | Excuse me, it has been paid already.
+  Tom: 네? 누가요? | Ne? Nugayo? | What? By whom?
+  Suji: 하하, 제가요. 다음에 톰 씨가 사세요. | Haha, jegayo. Daeume Tom ssiga saseyo | Haha, by me. Next time it’s your turn, Tom.
+order: From sitting down to leaving.
+  잘 먹겠습니다
+  맛있어요!
+  배불러요
+  잘 먹었습니다
+  계산할게요
+match: Match the moment and the words.
+  before the first bite = 잘 먹겠습니다
+  after the last bite = 잘 먹었습니다
+  you want to pay for all = 제가 살게요
+  no more, thank you = 배불러요
+gap: Choose the word.
+  오늘은 제가 [살게요]. | 먹겠습니다 | 배불러요 = Today it’s on me.
+  [다음에] 또 만나요. | 계산 | 어제 = Let’s meet again next time.
+build: Put the words in order.
+  오늘은 제가 살게요. | Oneureun jega salgeyo | Today it is on me.
+  다음에 톰 씨가 사세요. | Daeume Tom ssiga saseyo | Next time you pay, Tom.
+? An older person fills your glass. How do you hold it? | with both hands | with the left hand only | you leave it on the table and look away | you hold it over your head | Two hands show respect, in giving and in taking.
+sort: Good manners at a Korean table?
+  Good: let the eldest begin ; take with two hands
+  Not good: stick the chopsticks upright into the rice ; begin before grandmother
+
+= Look back: the wrong soup | Read a small mistake. | read
+voc: The soup
+  삼계탕 | samgyetang | chicken soup with ginseng
+  감자탕 | gamjatang | pork-bone soup
+  감자 | gamja | potato
+  이상해요 | isanghaeyo | is strange
+  뼈 | ppyeo | bone
+  웃어요 | useoyo | laugh
+read: Where are the potatoes?
+  안나는 고기를 별로 안 좋아해요. 메뉴를 봐요. “감자탕! 감자를 좋아해요!” | Annaneun gogireul byeollo an joahaeyo. Menyureul bwayo. “Gamjatang! Gamjareul joahaeyo!” | Anna doesn’t like meat very much. She looks at the menu. “Gamja-tang! I like potatoes!”
+  “저기요, 감자탕 하나 주세요.” | “Jeogiyo, gamjatang hana juseyo.” | “Excuse me, one gamja-tang, please.”
+  국이 와요. 안에 큰 뼈가 다섯 개 있어요. 감자는 하나 있어요. | Gugi wayo. Ane keun ppyeoga daseot gae isseoyo. Gamjaneun hana isseoyo | The soup comes. There are five big bones in it. There is one potato.
+  “이상해요. 이거 감자탕이에요?” “네, 감자탕이에요. 돼지고기예요.” | “Isanghaeyo. Igeo gamjatangieyo?” “Ne, gamjatangieyo. Dwaejigogiyeyo.” | “Strange. Is this gamja-tang?” “Yes, it is. It’s pork.”
+  안나는 감자를 먹어요. 그리고 웃어요. “감자가 진짜 맛있어요!” | Annaneun gamjareul meogeoyo. Geurigo useoyo. “Gamjaga jinjja masisseoyo!” | Anna eats the potato. And she laughs. “The potato is really delicious!”
+gap: Choose the word.
+  감자탕 하나 [주세요]. | 있어요 | 얼마 = One gamja-tang, please.
+  감자는 [하나] 있어요. | 한 | 일이 = There is one potato.
+match: Match the word and the soup.
+  삼계탕 = chicken and ginseng
+  감자탕 = pork bones
+  물냉면 = noodles in cold broth
+  미역국 = seaweed, eaten on birthdays
+order: Put the story in order.
+  메뉴를 봐요
+  감자탕을 주문해요
+  큰 뼈가 있어요
+  감자를 먹어요
+? What misled Anna? | the word “potato” in the name | a photo of a fish in the menu | the waiter’s bad English | the price of the soup | 감자 is a potato.
+sort: What is in the bowl?
+  In it: 뼈 ; 고기 ; 감자
+  Not in it: 닭 ; 생선
+build: Put the words in order.
+  안나는 감자를 좋아해요. | Annaneun gamjareul joahaeyo | Anna likes potatoes.
+  안에 큰 뼈가 있어요. | Ane keun ppyeoga isseoyo | There are big bones in it.
+
+= Left, right, straight | Ask the way and follow it. | talk
+voc: Directions
+  오른쪽 | oreunjjok | right side
+  왼쪽 | oenjjok | left side
+  똑바로 | ttokbaro | straight
+  사거리 | sageori | crossroads
+  신호등 | sinhodeung | traffic light
+  건너편 | geonneopyeon | the other side of the street
+  근처 | geuncheo | nearby area
+  쭉 | jjuk | straight on, all the way
+talk: Lost
+  Tom: 저기요, 이 근처에 약국이 있어요? | Jeogiyo, i geuncheoe yakgugi isseoyo? | Excuse me, is there a pharmacy near here?
+  Woman: 네. 쭉 가세요. 사거리에서 오른쪽으로 가세요. | Ne. Jjuk gaseyo. Sageorieseo oreunjjogeuro gaseyo | Yes. Go straight on. At the crossroads go right.
+  Tom: 오른쪽이요? | Oreunjjogiyo? | Right?
+  Woman: 네. 편의점 옆에 있어요. | Ne. Pyeonuijeom yeope isseoyo | Yes. It is next to the convenience store.
+  Tom: 감사합니다! | Gamsahamnida! | Thank you!
+order: Follow the way.
+  쭉 가세요
+  사거리에서 오른쪽으로 가세요
+  편의점이 있어요
+  약국은 편의점 옆이에요
+build: Put the words in order.
+  사거리에서 왼쪽으로 가세요. | Sageorieseo oenjjogeuro gaseyo | At the crossroads go left.
+  이 근처에 약국이 있어요? | I geuncheoe yakgugi isseoyo? | Is there a pharmacy near here?
+gap: Choose the word.
+  오른쪽[으로] 가세요. | 에서 | 을 = Go to the right.
+  신호등[에서] 건너세요. | 을 | 이 = Cross at the traffic light.
+match: Match the opposites and pairs.
+  오른쪽 = 왼쪽
+  여기 = 건너편
+  앞 = 뒤
+  위층 = 아래층
+? 가세요 is made of 가 + 세요. What does it do? | asks someone politely to go | asks whether someone went | says that I will go | forbids going | A polite request: stem + (으)세요.
+sort: Turn or no turn?
+  Turn: 오른쪽으로 ; 왼쪽으로
+  No turn: 쭉 ; 똑바로
+
+= Please do | Requests with (으)세요 and -지 마세요.
+**-(으)세요** please do; **-지 마세요** please don’t.
+voc: Requests
+  앉으세요 | anjeuseyo | please sit down
+  기다리세요 | gidariseyo | please wait
+  조심하세요 | josimhaseyo | be careful
+  들어오세요 | deureooseyo | please come in
+  사진 찍지 마세요 | sajin jjikji maseyo | please don’t take photos
+  걱정하지 마세요 | geokjeonghaji maseyo | don’t worry
+  천천히 | cheoncheonhi | slowly
+build: Put the words in order.
+  천천히 말해 주세요. | Cheoncheonhi malhae juseyo | Please speak slowly.
+  여기에서 사진 찍지 마세요. | Yeogieseo sajin jjikji maseyo | Please don’t take photos here.
+  걱정하지 마세요. | Geokjeonghaji maseyo | Don’t worry.
+match: Match the sign and the words.
+  wet floor = 조심하세요
+  museum = 사진 찍지 마세요
+  waiting room = 앉으세요
+  open door = 들어오세요
+gap: Choose the form.
+  여기 [앉으세요]. | 앉세요 | 앉아세요 = Please sit here.
+  뛰지 [마세요]. | 하세요 | 안아요 = Please don’t run.
+sort: Please do or please don’t?
+  Do: 들어오세요 ; 기다리세요 ; 쉬세요
+  Don’t: 가지 마세요 ; 만지지 마세요
+? 말해 주세요 instead of 말하세요: what does 주세요 add? | “for me”: it asks a favor | an order from an officer | a second person who listens | the past | -아/어 주세요 is the kind way to ask for help.
+order: From soft to strict.
+  좀 도와주시겠어요?
+  도와주세요
+  앉으세요
+  들어오지 마세요
+
+= Subway and bus | Lines, stops and changes. | talk
+voc: On the rails
+  호선 | hoseon | line number
+  갈아타요 | garatayo | change (trains)
+  내려요 | naeryeoyo | get off
+  타요 | tayo | get on, ride
+  다음 역 | daeum yeok | next station
+  교통카드 | gyotongkadeu | transit card
+  몇 번 출구 | myeot beon chulgu | which exit number
+  정류장 | jeongnyujang | bus stop
+talk: On the platform
+  Tom: 경복궁에 어떻게 가요? | Gyeongbokgunge eotteoke gayo? | How do I get to Gyeongbokgung Palace?
+  Jiyeong: 이 호선을 타세요. 그리고 을지로삼가에서 갈아타세요. | I hoseoneul taseyo. Geurigo euljirosamgaeseo garataseyo | Take line 2. And change at Euljiro 3-ga.
+  Tom: 몇 호선으로 갈아타요? | Myeot hoseoneuro garatayo? | To which line?
+  Jiyeong: 삼 호선이요. 경복궁역에서 내리세요. | Sam hoseoniyo. Gyeongbokgungnyeogeseo naeriseyo | Line 3. Get off at Gyeongbokgung Station.
+  Tom: 몇 번 출구예요? | Myeot beon chulguyeyo? | Which exit?
+  Jiyeong: 오 번 출구예요. | O beon chulguyeyo | Exit 5.
+order: Put the trip in order.
+  이 호선을 타요
+  을지로삼가에서 갈아타요
+  삼 호선을 타요
+  경복궁역에서 내려요
+  오 번 출구로 나가요
+build: Put the words in order.
+  시청역에서 내리세요. | Sicheongnyeogeseo naeriseyo | Get off at City Hall Station.
+  몇 호선을 타요? | Myeot hoseoneul tayo? | Which line do I take?
+gap: Choose the word.
+  지하철을 [타요]. | 내려요 | 갈아요 = I take the subway.
+  다음 역에서 [내려요]. | 타를 | 입어요 = I get off at the next station.
+match: Match the verb and its small word.
+  타요 = 버스를
+  내려요 = 버스에서
+  갈아타요 = 이 호선으로
+  가요 = 학교에
+? In the subway some seats stay empty although people stand. Why? | they are kept for the old, the sick and pregnant women | they are broken | they are more expensive | they belong to the driver | 노약자석, seats for those who need them.
+sort: Subway or bus?
+  Subway: 호선 ; 역 ; 출구
+  Bus: 정류장
+
+= A ticket to Busan | Trains and times. | talk
+voc: The train
+  기차 | gicha | train
+  왕복 | wangbok | round trip
+  편도 | pyeondo | one way
+  출발 | chulbal | departure
+  도착 | dochak | arrival
+  자리 | jari | seat
+  걸려요 | geollyeoyo | takes (time)
+  시간 | sigan | hours; time
+talk: At the counter
+  Anna: 부산 두 장 주세요. | Busan du jang juseyo | Two to Busan, please.
+  Clerk: 언제 가세요? | Eonje gaseyo? | When are you going?
+  Anna: 내일 아침이요. 왕복이요. | Naeil achimiyo. Wangbogiyo | Tomorrow morning. Round trip.
+  Clerk: 여덟 시 출발, 열 시 사십 분 도착이에요. | Yeodeol si chulbal, yeol si sasip bun dochagieyo | Departure at eight, arrival at ten forty.
+  Anna: 얼마나 걸려요? | Eolmana geollyeoyo? | How long does it take?
+  Clerk: 두 시간 사십 분 걸려요. | Du sigan sasip bun geollyeoyo | It takes two hours and forty minutes.
+build: Put the words in order.
+  서울에서 부산까지 얼마나 걸려요? | Seoureseo Busankkaji eolmana geollyeoyo? | How long does it take from Seoul to Busan?
+  창문 쪽 자리 주세요. | Changmun jjok jari juseyo | A window seat, please.
+gap: Choose the word.
+  세 시간 [걸려요]. | 가요 | 내려요 = It takes three hours.
+  서울[에서] 부산까지 | 까지 | 한테 = from Seoul to Busan
+match: Match the word and the ticket.
+  왕복 = there and back
+  편도 = only there
+  출발 = the first time on the ticket
+  도착 = the second time on the ticket
+order: Travel.
+  표를 사요
+  기차를 타요
+  자리에 앉아요
+  부산에 도착해요
+? For places one says 서울에서 부산까지, for times | 아홉 시부터 열 시까지 | 아홉 시로 열 시에 | 아홉 시한테 열 시까지 | 아홉 시를 열 시부터 | 에서 ... 까지 and 부터 ... 까지.
+sort: 시 or 시간?
+  시, clock: it is three
+  시간, length: it takes three hours ; I slept eight hours
+
+= Look back: the sleeper on line 2 | Read a ride in a circle. | read
+voc: The ride
+  순환선 | sunhwanseon | circle line
+  졸려요 | jollyeoyo | is sleepy
+  잠깐 | jamkkan | for a moment
+  눈을 떠요 | nuneul tteoyo | opens one’s eyes
+  한 바퀴 | han bakwi | one full round
+  벌써 | beolsseo | already
+read: Once around
+  민수는 오후 세 시에 강남역에서 이 호선을 타요. 자리가 있어요. 앉아요. | Minsuneun ohu se sie Gangnamnyeogeseo i hoseoneul tayo. Jariga isseoyo. Anjayo | At three in the afternoon Minsu gets on line 2 at Gangnam Station. There is a seat. He sits down.
+  너무 졸려요. 잠깐 자요 ... | Neomu jollyeoyo. Jamkkan jayo  | He is so sleepy. He sleeps for a moment ...
+  눈을 떠요. “다음 역은 강남, 강남역입니다.” | Nuneul tteoyo. “Daeum yeogeun Gangnam, Gangnamnyeogimnida.” | He opens his eyes. “The next station is Gangnam, Gangnam Station.”
+  “아, 좋아요. 아직 강남이에요!” 시계를 봐요. 네 시 반이에요! | “A, joayo. Ajik Gangnamieyo!” Sigyereul bwayo. Ne si banieyo! | “Ah, good. We are still in Gangnam!” He looks at his watch. It is half past four!
+  이 호선은 순환선이에요. 민수는 서울을 한 바퀴 여행했어요. | I hoseoneun sunhwanseonieyo. Minsuneun Seoureul han bakwi yeohaenghaesseoyo | Line 2 is a circle line. Minsu has traveled once around Seoul.
+order: Put the ride in order.
+  세 시에 지하철을 타요
+  잠깐 자요
+  눈을 떠요
+  시계를 봐요
+gap: Choose the word.
+  강남역[에서] 타요. | 을 | 한테 = He gets on at Gangnam Station.
+  너무 [졸려요]. | 걸려요 | 내려요 = He is so sleepy.
+match: Match the time and the event.
+  세 시 = he gets on
+  세 시 십 분 = he falls asleep
+  네 시 이십 분 = he wakes up
+  네 시 반 = he looks at his watch
+? How long is one round, about? | an hour and a half | half an hour | three hours | a whole day | From three to half past four.
+sort: What does Minsu think, what is true?
+  He thinks: 아직 강남이에요
+  True: 한 바퀴 돌았어요 ; 네 시 반이에요
+build: Put the words in order.
+  이 호선은 순환선이에요. | I hoseoneun sunhwanseonieyo | Line 2 is a circle line.
+  민수는 잠깐 자요. | Minsuneun jamkkan jayo | Minsu sleeps for a moment.
+
+= Shall we? | Make a plan with -(으)ㄹ까요. | talk
+Stem + **(으)ㄹ까요?** shall we? The answer: **좋아요!** or 미안해요, 바빠요.
+voc: Plans
+  시간 있어요? | sigan isseoyo? | do you have time?
+  바빠요 | bappayo | is busy
+  약속 | yaksok | appointment, promise
+  갈까요? | galkkayo? | shall we go?
+  볼까요? | bolkkayo? | shall we see?
+  먹을까요? | meogeulkkayo? | shall we eat?
+  좋아요! | joayo! | fine, with pleasure!
+talk: Friday
+  Suji: 톰 씨, 토요일에 시간 있어요? | Tom ssi, toyoire sigan isseoyo? | Tom, do you have time on Saturday?
+  Tom: 토요일은 좀 바빠요. 일요일은 괜찮아요. | Toyoireun jom bappayo. Iryoireun gwaenchanayo | On Saturday I’m a bit busy. Sunday is fine.
+  Suji: 그럼 일요일에 같이 영화 볼까요? | Geureom iryoire gachi yeonghwa bolkkayo? | Then shall we watch a film together on Sunday?
+  Tom: 좋아요! 몇 시에 만날까요? | Joayo! Myeot sie mannalkkayo? | Good! What time shall we meet?
+  Suji: 두 시에 극장 앞에서 만나요. | Du sie geukjang apeseo mannayo | Let’s meet at two in front of the cinema.
+build: Put the words in order.
+  같이 저녁 먹을까요? | Gachi jeonyeok meogeulkkayo? | Shall we have dinner together?
+  몇 시에 만날까요? | Myeot sie mannalkkayo? | What time shall we meet?
+gap: Choose the form.
+  커피 [마실까요]? | 마셔요까 | 마시을까요 = Shall we have a coffee?
+  점심 [먹을까요]? | 먹까요 | 먹을게 = Shall we have lunch?
+match: Match the verb and the invitation.
+  가다 = 갈까요?
+  먹다 = 먹을까요?
+  쉬다 = 쉴까요?
+  앉다 = 앉을까요?
+order: Make a plan.
+  시간 있어요?
+  영화 볼까요?
+  몇 시에 만날까요?
+  그럼 일요일에 봐요!
+? How do you say no without hurting? | 미안해요, 그날은 약속이 있어요. | 아니요, 싫어요. | 영화가 재미없어요. 안 가요. | 왜요? 저는 바빠요. | An excuse and a sorry; perhaps another day.
+sort: Yes or no?
+  Yes: 좋아요! ; 네, 그래요
+  No: 좀 바빠요 ; 약속이 있어요
+
+= On the phone | 여보세요? | talk
+voc: The phone
+  여보세요 | yeoboseyo | hello (on the phone)
+  전화해요 | jeonhwahaeyo | call
+  잠깐만요 | jamkkanmanyo | one moment
+  번호 | beonho | number
+  메시지 | mesiji | message
+  늦어요 | neujeoyo | is late
+  미안해요 | mianhaeyo | I’m sorry
+  끊어요 | kkeuneoyo | hang up
+talk: Where are you?
+  Tom: 여보세요? 수지 씨? 저 톰이에요. | Yeoboseyo? Suji ssi? Jeo Tomieyo | Hello? Suji? It’s Tom.
+  Suji: 네, 톰 씨! 지금 어디예요? | Ne, Tom ssi! Jigeum eodiyeyo? | Yes, Tom! Where are you now?
+  Tom: 미안해요, 좀 늦어요. 버스에 있어요. | Mianhaeyo, jom neujeoyo. Beoseue isseoyo | I’m sorry, I am a bit late. I’m on the bus.
+  Suji: 괜찮아요. 천천히 오세요. | Gwaenchanayo. Cheoncheonhi oseyo | That’s all right. Take your time.
+  Tom: 그런데 ... 수지 씨는 어디예요? | Geureonde ... Suji ssineun eodiyeyo? | By the way ... where are you?
+  Suji: 하하, 저도 버스에 있어요! | Haha, jeodo beoseue isseoyo! | Haha, I’m on the bus, too!
+match: Match the need and the words.
+  you pick up = 여보세요?
+  you need a second = 잠깐만요
+  you are late = 미안해요, 좀 늦어요
+  you forgive = 괜찮아요
+build: Put the words in order.
+  지금 어디예요? | Jigeum eodiyeyo? | Where are you now?
+  내일 다시 전화할게요. | Naeil dasi jeonhwahalgeyo | I will call again tomorrow.
+gap: Choose the word.
+  전화[번호]가 뭐예요? | 메뉴 | 약속 = What is your phone number?
+  [천천히] 오세요. | 벌써 | 얼마나 = Take your time.
+order: A short call.
+  여보세요?
+  저 톰이에요
+  좀 늦어요
+  네, 이따 봐요!
+sort: On the phone or face to face?
+  Only on the phone: 여보세요?
+  Both: 미안해요 ; 괜찮아요 ; 어디 가요?
+? 톰이에요 on the phone, or 저는 톰이에요? | 저 톰이에요, “it’s me, Tom” | only 저는 톰이에요 is allowed | 톰 씨예요, with 씨 | 톰 씨 있어요 | And never 씨 for yourself.
+
+= Come in! | A visit at home. | talk
+voc: The visit
+  어서 오세요 | eoseo oseyo | welcome
+  신발을 벗어요 | sinbareul beoseoyo | take off one’s shoes
+  선물 | seonmul | present
+  이거 받으세요 | igeo badeuseyo | please take this
+  편하게 | pyeonhage | comfortably, at ease
+  차 드릴까요? | cha deurilkkayo? | may I offer you tea?
+  드세요 | deuseyo | please eat, please drink
+talk: At the door
+  Suji: 어서 오세요! 들어오세요. | Eoseo oseyo! Deureooseyo | Welcome! Come in.
+  Tom: 안녕하세요? 이거 받으세요. 과일이에요. | Annyeonghaseyo? Igeo badeuseyo. Gwairieyo | Hello. This is for you. It’s fruit.
+  Suji: 아이고, 감사합니다. 편하게 앉으세요. 차 드릴까요? | Aigo, gamsahamnida. Pyeonhage anjeuseyo. Cha deurilkkayo? | Oh my, thank you. Make yourself comfortable. May I offer you tea?
+  Tom: 네, 감사합니다. 집이 아주 예뻐요. | Ne, gamsahamnida. Jibi aju yeppeoyo | Yes, thank you. Your home is very pretty.
+  Grandmother: 많이 드세요! 더 드세요! | Mani deuseyo! Deo deuseyo! | Eat a lot! Eat some more!
+order: Put the visit in order.
+  어서 오세요!
+  신발을 벗어요
+  선물을 줘요
+  차를 마셔요
+  안녕히 계세요!
+build: Put the words in order.
+  이거 받으세요. | Igeo badeuseyo | Please take this.
+  차 한 잔 드릴까요? | Cha han jan deurilkkayo? | May I offer you a cup of tea?
+gap: Choose the word.
+  집에서는 신발을 [벗어요]. | 신어요 | 입어요 = At home one takes off one’s shoes.
+  많이 [드세요]. | 받으세요 | 가세요 = Please eat a lot.
+match: Match the gift and the guest.
+  과일 = always welcome
+  휴지 = for a new home, long luck on a roll
+  꽃 = for the lady of the house
+  빈손 = empty hands: better not
+? Why say 드세요 and not 먹으세요? | 드세요 is the polite word for eating and drinking | 드세요 is used only for tea | 먹으세요 is for the evening | 드세요 is said by children to each other | 드시다 honors the one who eats.
+sort: Host or guest?
+  Host: 어서 오세요 ; 차 드릴까요? ; 많이 드세요
+  Guest: 이거 받으세요 ; 안녕히 계세요
+
+= Help! | Say what you need when it matters. | talk
+voc: When it matters
+  도와주세요! | dowajuseyo! | please help me!
+  아파요 | apayo | hurts; is sick
+  병원 | byeongwon | hospital
+  경찰 | gyeongchal | police
+  잃어버렸어요 | ireobeoryeosseoyo | I have lost (it)
+  여권 | yeogwon | passport
+  불이야! | buriya! | fire!
+  영어 할 수 있어요? | yeongeo hal su isseoyo? | can you speak English?
+talk: At the police box
+  Anna: 도와주세요. 여권을 잃어버렸어요. | Dowajuseyo. Yeogwoneul ireobeoryeosseoyo | Please help me. I have lost my passport.
+  Officer: 어디에서요? | Eodieseoyo? | Where?
+  Anna: 지하철에서요. 검은색 가방 안에 있어요. | Jihacheoreseoyo. Geomeunsaek gabang ane isseoyo | In the subway. It is in a black bag.
+  Officer: 잠깐만요. 가방 안에 고양이 사진이 있어요? | Jamkkanmanyo. Gabang ane goyangi sajini isseoyo? | One moment. Is there a photo of a cat in the bag?
+  Anna: 네! 제 가방이에요! | Ne! Je gabangieyo! | Yes! It’s my bag!
+match: Match the emergency and the number or place.
+  fire or ambulance = 119
+  police = 112
+  a lost bag = 분실물 센터
+  a headache = 약국
+build: Put the words in order.
+  여권을 잃어버렸어요. | Yeogwoneul ireobeoryeosseoyo | I have lost my passport.
+  여기가 아파요. | Yeogiga apayo | It hurts here.
+gap: Choose the word.
+  [도와주세요]! | 드세요 | 벗으세요 = Please help me!
+  머리가 [아파요]. | 바빠요 | 비싸요 = My head hurts.
+sort: Whom do you call?
+  119: 불이야! ; 많이 아파요
+  112: 도둑이야!
+order: Report a loss.
+  도와주세요
+  가방을 잃어버렸어요
+  지하철에서요
+  검은색이에요
+? 아파요 and 바빠요 sound alike. Which one needs a doctor? | 아파요 | 바빠요 | both of them | neither of them | 아프다 to hurt, 바쁘다 to be busy.
+
+= Look back: one day in Seoul | Read and use the whole stage. | read
+voc: The day
+  궁 | gung | palace
+  한복 | hanbok | hanbok, Korean dress
+  무료 | muryo | free of charge
+  골목 | golmok | alley
+  호떡 | hotteok | sweet filled pancake
+  야경 | yagyeong | night view
+read: Tom’s day
+  아침 아홉 시에 경복궁에 가요. 한복을 입어요. 한복을 입으면 궁은 무료예요! | Achim ahop sie gyeongbokgunge gayo. Hanbogeul ibeoyo. Hanbogeul ibeumyeon gungeun muryoyeyo! | At nine in the morning I go to Gyeongbokgung Palace. I put on a hanbok. In a hanbok the palace is free!
+  열두 시에 골목 식당에서 비빔밥을 먹어요. 칠천 원이에요. 아주 맛있어요. | Yeoldu sie golmok sikdangeseo bibimbabeul meogeoyo. Chilcheon wonieyo. Aju masisseoyo | At twelve I eat bibimbap in a little restaurant in an alley. It is 7,000 won. It is very good.
+  오후에는 시장에서 호떡을 사요. “하나 주세요.” 뜨거워요! 달아요! | Ohueneun sijangeseo hotteogeul sayo. “Hana juseyo.” Tteugeowoyo! Darayo! | In the afternoon I buy a hotteok at the market. “One, please.” Hot! Sweet!
+  저녁에는 버스로 남산에 가요. 서울 야경이 정말 예뻐요. | Jeonyeogeneun beoseuro Namsane gayo. Seoul yagyeongi jeongmal yeppeoyo | In the evening I go to Namsan by bus. The night view of Seoul is really pretty.
+  수지 씨한테 전화해요. “여보세요? 내일 같이 올까요?” “좋아요!” | Suji ssihante jeonhwahaeyo. “Yeoboseyo? Naeil gachi olkkayo?” “Joayo!” | I call Suji. “Hello? Shall we come here together tomorrow?” “Sure!”
+order: Put the day in order.
+  경복궁
+  비빔밥
+  호떡
+  남산 야경
+  전화
+gap: Use all you know.
+  버스[로] 남산에 가요. | 를 | 한테 = I go to Namsan by bus.
+  시장[에서] 호떡을 사요. | 에 | 을 = I buy a pancake at the market.
+  비빔밥은 [칠천] 원이에요. | 일곱천 | 일곱 = Bibimbap is 7,000 won.
+  내일 같이 [갈까요]? | 가을까요 | 가고요 = Shall we go together tomorrow?
+match: Match the place and the pleasure.
+  경복궁 = 한복
+  골목 식당 = 비빔밥
+  시장 = 호떡
+  남산 = 야경
+? Why does Tom pay nothing at the palace? | he wears a hanbok | he is a student | it is Sunday evening | he knows the guard | 한복을 입으면 무료예요.
+sort: Taste or view?
+  Taste: 비빔밥 ; 호떡
+  View: 궁 ; 야경
+build: Put the words in order.
+  서울 야경이 정말 예뻐요. | Seoul yagyeongi jeongmal yeppeoyo | The night view of Seoul is really pretty.
+  내일 같이 올까요? | Naeil gachi olkkayo? | Shall we come here together tomorrow?
+  호떡 하나 주세요. | Hotteok hana juseyo | One sweet pancake, please.

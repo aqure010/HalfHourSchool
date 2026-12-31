@@ -12,3 +12,10 @@ test('category 3 is an ordinary exam outside Quranic Arabic', () => { assert.equ
 test('placement in a course without a gate', () => { const it = (c, ok) => [...Array(6)].map((_, i) => ['q' + c + i, 'x', `${c}-1`, i < ok ? 1 : 0]); assert.equal(placeFrom([...it(1, 6), ...it(2, 3)], RULES.ai), 2); });
 test('the server accepts only courses and categories that exist', () => { const a = { id: crypto.randomUUID(), course: 'ai', exam: 'L:1-1', at: Date.now(), items: [['0000000a', 'concepts', '1-1', 1]] }; assert.ok(cleanAttempt(a)); assert.equal(cleanAttempt({ ...a, exam: 'L:99-1' }), null); assert.equal(cleanAttempt({ ...a, course: 'constructor' }), null); });
 test('the labs compute what they claim', () => { assert.equal(split('Unbelievably good, 1234!').join(''), 'Unbelievably good, 1234!'); const m = learn('a cat sat. a cat ran. a cat sat.'), p = Object.fromEntries(nextProbs(m, ['a', 'cat'])); assert.ok(Math.abs(p.sat - 2 / 3) < 1e-9); const b = bayes([['send the invoice', 'work'], ['happy birthday', 'home']]); assert.equal(b('invoice please')[0][0], 'work'); });
+
+test('Hangul blocks come apart into letters and go together again', async () => {
+  const { letters, blocks } = await import('../public/js/words.js');
+  assert.deepEqual(letters('닭이'), ['ㄷ', 'ㅏ', 'ㄺ', 'ㅇ', 'ㅣ']);
+  for (const w of ['아이', '강아지', '여덟', '한국어', '꽃', '괜찮아요', '앉아요']) assert.equal(blocks(letters(w)), w);
+  assert.equal(blocks(['ㅎ']), 'ㅎ'); assert.equal(blocks(['ㅎ', 'ㅏ']), '하'); assert.equal(blocks(['ㅎ', 'ㅏ', 'ㄴ']), '한');
+});

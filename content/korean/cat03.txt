@@ -1,0 +1,681 @@
+= From the dictionary to life | Make the 요 form: 가다 → 가요.
+Every verb in the dictionary ends in **다**. Take it away and you have the stem. If the last vowel is ㅏ or ㅗ, add **아요**; otherwise **어요**. 하다 becomes **해요**.
+|Dictionary|Stem|In speech
+|앉다|앉|앉아요
+|먹다|먹|먹어요
+|하다|하|해요
+voc: Three groups
+  먹어요 | meogeoyo | eat
+  앉아요 | anjayo | sit
+  읽어요 | ilgeoyo | read
+  알아요 | arayo | know
+  해요 | haeyo | do
+  일해요 | ilhaeyo | work
+  공부해요 | gongbuhaeyo | study
+match: Match the dictionary form and the living one.
+  먹다 = 먹어요
+  앉다 = 앉아요
+  읽다 = 읽어요
+  공부하다 = 공부해요
+sort: 아요, 어요 or 해요?
+  아요: 알다 ; 앉다 ; 받다
+  어요: 먹다 ; 읽다 ; 있다
+  해요: 일하다 ; 공부하다
+build: Put the words in order.
+  저는 한국어 공부해요. | Jeoneun Hangugeo gongbuhaeyo | I study Korean.
+  우리 형은 은행에서 일해요. | Uri hyeongeun eunhaengeseo ilhaeyo | My older brother works in a bank.
+? 먹어요 can mean “I eat”, “you eat”, “they eat”. How does one know? | from the situation, or a word before it | from the ending, which changes with each person | from the tone, high for I and low for you | one never knows, and has to ask every time | The Korean verb has no persons.
+
+= Vowels that melt | 가요, 와요, 마셔요.
+When a stem ends in a vowel the two vowels join.
+|Dictionary|Joined
+|가다 + 아요|가요
+|오다 + 아요|와요
+|배우다 + 어요|배워요
+|마시다 + 어요|마셔요
+|보내다 + 어요|보내요
+voc: Every day
+  가요 | gayo | go
+  와요 | wayo | come
+  봐요 | bwayo | see, watch
+  마셔요 | masyeoyo | drink
+  배워요 | baewoyo | learn
+  자요 | jayo | sleep
+  만나요 | mannayo | meet
+  기다려요 | gidaryeoyo | wait
+match: Match the dictionary form and the living one.
+  보다 = 봐요
+  마시다 = 마셔요
+  배우다 = 배워요
+  기다리다 = 기다려요
+  만나다 = 만나요
+gap: Choose the right form.
+  친구가 [와요]. | 오아요 | 오요 = A friend is coming.
+  커피를 [마셔요]. | 마시어 | 마시요 = I drink coffee.
+sort: Which vowels joined?
+  ㅗ + ㅏ: 와요 ; 봐요
+  ㅣ + ㅓ: 마셔요 ; 기다려요
+  Same vowel, one is enough: 가요 ; 자요
+? What is the 요 form of 자다, to sleep? | 자요 | 자아요 | 자어요 | 재요 | 자 + 아요: two equal vowels become one.
+spell: Build the word.
+  마셔요 | masyeoyo | drink
+  배워요 | baewoyo | learn
+  와요 | wayo | come
+
+= The thing you do it to | 을 and 를.
+The object gets **을** after a floor letter, **를** after a vowel. In quick speech it often falls away.
+voc: Things and deeds
+  밥을 먹어요 | babeul meogeoyo | eat a meal
+  책을 읽어요 | chaegeul ilgeoyo | read a book
+  영화를 봐요 | yeonghwareul bwayo | watch a film
+  음악을 들어요 | eumageul deureoyo | listen to music
+  편지를 써요 | pyeonjireul sseoyo | write a letter
+  옷을 사요 | oseul sayo | buy clothes
+build: Put the words in order.
+  저는 아침에 빵을 먹어요. | Jeoneun achime ppangeul meogeoyo | I eat bread in the morning.
+  동생은 음악을 들어요. | Dongsaengeun eumageul deureoyo | My younger brother listens to music.
+  우리는 영화를 봐요. | Urineun yeonghwareul bwayo | We watch a film.
+gap: Choose the small word.
+  커피[를] 마셔요. | 을 | 에 = I drink coffee.
+  책[을] 읽어요. | 를 | 가 = I read a book.
+sort: 을 or 를?
+  을: 밥 ; 책 ; 음악 ; 옷
+  를: 영화 ; 편지 ; 커피
+match: Match the noun and its verb.
+  음악 = 들어요
+  편지 = 써요
+  영화 = 봐요
+  물 = 마셔요
+? 들어요 comes from 듣다. What happened to ㄷ? | before a vowel it turned into ㄹ | it fell out completely | it doubled into ㄸ | nothing: 들다 is the dictionary form here | A small group of verbs does this: 걷다, 걸어요, to walk.
+
+= A usual day | Tell what you do, step by step. | talk
+voc: The day
+  일어나요 | ireonayo | get up
+  씻어요 | ssiseoyo | wash
+  아침 | achim | morning; breakfast
+  점심 | jeomsim | lunch
+  저녁 | jeonyeok | evening; dinner
+  밤 | bam | night
+  쉬어요 | swieoyo | rest
+  매일 | maeil | every day
+order: Put the day in order.
+  일어나요
+  아침을 먹어요
+  학교에 가요
+  저녁을 먹어요
+  자요
+talk: Two students
+  Suji: 톰 씨는 아침에 뭐 해요? | Tom ssineun achime mwo haeyo? | Tom, what do you do in the morning?
+  Tom: 커피를 마셔요. 그리고 신문을 봐요. | Keopireul masyeoyo. Geurigo sinmuneul bwayo | I drink coffee. And I look at the newspaper.
+  Suji: 저녁에는요? | Jeonyeogeneunyo? | And in the evening?
+  Tom: 저녁에는 한국어를 공부해요. 그리고 자요. | Jeonyeogeneun Hangugeoreul gongbuhaeyo. Geurigo jayo | In the evening I study Korean. And then I sleep.
+build: Put the words in order.
+  저는 매일 한국어를 공부해요. | Jeoneun maeil Hangugeoreul gongbuhaeyo | I study Korean every day.
+  저녁에 뭐 해요? | Jeonyeoge mwo haeyo? | What do you do in the evening?
+gap: Choose the word.
+  밤[에] 자요. | 을 | 가 = One sleeps at night.
+  [매일] 커피를 마셔요. | 아침이 | 점심을 = I drink coffee every day.
+sort: Before or after noon?
+  Before: 일어나요 ; 아침을 먹어요
+  After: 저녁을 먹어요 ; 자요
+? 아침 먹었어요? often really means | How are you this morning? | Are you the morning? | Do you sell breakfast? | You must eat at once! | Asking about meals is a warm hello.
+
+= Look back: the cat’s day | Read who works and who rests. | read
+voc: The cat
+  고양이 | goyangi | cat
+  낮 | nat | daytime
+  창문 | changmun | window
+  새 | sae | bird
+  문 | mun | door
+  울어요 | ureoyo | cry; mew
+read: Two lives
+  저는 일곱 시에 일어나요. 고양이는 자요. | Jeoneun ilgop sie ireonayo. Goyangineun jayo | I get up at seven. The cat sleeps.
+  저는 회사에 가요. 일해요. 고양이는 자요. | Jeoneun hoesae gayo. Ilhaeyo. Goyangineun jayo | I go to the office. I work. The cat sleeps.
+  낮에 고양이는 창문 옆에 앉아요. 새를 봐요. 그리고 자요. | Naje goyangineun changmun yeope anjayo. Saereul bwayo. Geurigo jayo | In the daytime the cat sits beside the window. It watches the birds. And it sleeps.
+  저녁에 저는 집에 와요. 고양이는 문 앞에 있어요. 울어요. 밥을 기다려요! | Jeonyeoge jeoneun jibe wayo. Goyangineun mun ape isseoyo. Ureoyo. Babeul gidaryeoyo! | In the evening I come home. The cat is at the door. It mews. It is waiting for its meal!
+  밤에 저는 자요. 고양이는 일어나요 ... | Bame jeoneun jayo. Goyangineun ireonayo  | At night I sleep. The cat gets up ...
+sort: Who does it?
+  The writer: 회사에 가요 ; 일해요
+  The cat: 새를 봐요 ; 울어요 ; 밥을 기다려요
+order: Put the cat’s day in order.
+  자요
+  새를 봐요
+  문 앞에 앉아요
+  밥을 먹어요
+  밤에 일어나요
+gap: Choose the word.
+  고양이는 새[를] 봐요. | 을 | 가 = The cat watches the birds.
+  저녁에 집에 [와요]. | 오요 | 가아요 = In the evening I come home.
+? Why is the cat at the door in the evening? | it is waiting to be fed | it wants to catch a bird | it wants to go to the office | it cannot open the window | 밥을 기다려요.
+build: Put the words in order.
+  고양이는 창문 옆에 앉아요. | Goyangineun changmun yeope anjayo | The cat sits beside the window.
+  밥을 기다려요. | Babeul gidaryeoyo | It is waiting for its meal.
+match: Match the time and the deed.
+  아침 = the writer gets up
+  낮 = the cat watches birds
+  저녁 = both are at home
+  밤 = the cat gets up
+
+= The other numbers | 일, 이, 삼 for dates, money and phones.
+The second set came from Chinese. Use it for dates, money, minutes, phone and room numbers.
+voc: One to ten
+  일 | il | one (Chinese set)
+  이 | i | two (Chinese set)
+  삼 | sam | three (Chinese set)
+  사 | sa | four (Chinese set)
+  오 | o | five (Chinese set)
+  육 | yuk | six (Chinese set)
+  칠 | chil | seven (Chinese set)
+  팔 | pal | eight (Chinese set)
+  구 | gu | nine (Chinese set)
+  십 | sip | ten (Chinese set)
+voc: Bigger
+  이십 | isip | 20
+  백 | baek | 100
+  천 | cheon | 1,000
+  만 | man | 10,000
+match: Match the numbers.
+  십오 = 15
+  삼십이 = 32
+  육십칠 = 67
+  백이십 = 120
+  이천 = 2,000
+sort: Which set?
+  Native, 하나 둘: apples ; people ; years of age
+  Chinese, 일 이: money ; phone numbers ; dates ; floors
+order: Count by tens.
+  십
+  이십
+  삼십
+  사십
+  오십
+? 만 is a unit of its own. How do you say 30,000? | 삼만 | 삼십천 | 셋만 | 서른천 | Three ten-thousands.
+talk: On the phone
+  Suji: 전화번호가 뭐예요? | Jeonhwabeonhoga mwoyeyo? | What is your phone number?
+  Tom: 공일공 삼이칠팔 오사육구예요. | Gongilgong samichilpal osayukguyeyo | It is 010-3278-5469.
+
+= What time is it? | Hours native, minutes Chinese.
+**세 시 삼십 분**, half past three: the hour from the native set, the minute from the Chinese one.
+voc: The clock
+  시 | si | o’clock
+  분 | bun | minute
+  반 | ban | half
+  지금 | jigeum | now
+  오전 | ojeon | a.m.
+  오후 | ohu | p.m.
+  몇 시 | myeot si | what time
+build: Put the words in order.
+  지금 몇 시예요? | Jigeum myeot siyeyo? | What time is it now?
+  세 시 십 분이에요. | Se si sip bunieyo | It is ten past three.
+  오후 두 시에 만나요. | Ohu du sie mannayo | Let’s meet at two in the afternoon.
+match: Match the time.
+  한 시 반 = 1:30
+  네 시 오 분 = 4:05
+  열두 시 = 12:00
+  일곱 시 이십 분 = 7:20
+  여섯 시 십오 분 = 6:15
+gap: Choose the number.
+  지금 [다섯] 시예요. | 오 | 다섯이 = It is five o’clock now.
+  여덟 시 [십] 분이에요. | 열 | 열이 = It is ten past eight.
+sort: Hour or minute?
+  Hour: 세 ; 열두 ; 아홉
+  Minute: 이십 ; 삼십오 ; 오
+? “At nine” is | 아홉 시에 | 구 시에 | 아홉 시를 | 아홉 분에 | A time takes 에, like a place.
+order: From morning to night.
+  오전 여섯 시
+  오전 열한 시
+  오후 한 시 반
+  오후 아홉 시
+
+= Days of the week | From 월요일 to 일요일.
+Each day has a planet or element: moon, fire, water, wood, gold, earth, sun.
+voc: The week
+  월요일 | woryoil | Monday
+  화요일 | hwayoil | Tuesday
+  수요일 | suyoil | Wednesday
+  목요일 | mogyoil | Thursday
+  금요일 | geumyoil | Friday
+  토요일 | toyoil | Saturday
+  일요일 | iryoil | Sunday
+voc: Around today
+  오늘 | oneul | today
+  내일 | naeil | tomorrow
+  어제 | eoje | yesterday
+  주말 | jumal | weekend
+order: Put the days in order.
+  월요일
+  화요일
+  수요일
+  목요일
+  금요일
+match: Match the first syllable and its picture.
+  월 = moon
+  화 = fire
+  수 = water
+  목 = tree
+  금 = gold
+  일 = sun
+build: Put the words in order.
+  오늘은 무슨 요일이에요? | Oneureun museun yoirieyo? | What day is it today?
+  토요일에 친구를 만나요. | Toyoire chingureul mannayo | On Saturday I meet a friend.
+gap: Choose the word.
+  오늘은 화요일이에요. [내일]은 수요일이에요. | 어제 | 주말 = Today is Tuesday. Tomorrow is Wednesday.
+  일요일[에] 뭐 해요? | 을 | 가 = What do you do on Sunday?
+? 오늘, 내일 and 어제 do not take | 에 | 은 or 는 | 도 | any small word | 내일 만나요, never 내일에.
+sort: Work or rest?
+  Work: 월요일 ; 목요일
+  Rest: 토요일 ; 일요일
+
+= Dates and birthdays | Year, month, day. | talk
+From the largest to the smallest: 2027**년** 3**월** 5**일**. Two months lose a letter: June is **유월**, October **시월**.
+voc: Dates
+  년 | nyeon | year
+  월 | wol | month (in dates)
+  일 | il | day (in dates)
+  생일 | saengil | birthday
+  언제 | eonje | when
+  유월 | yuwol | June
+  시월 | siwol | October
+  며칠 | myeochil | what date
+talk: Whose cake?
+  Jiyeong: 톰 씨 생일이 언제예요? | Tom ssi saengiri eonjeyeyo? | When is your birthday, Tom?
+  Tom: 시월 구 일이에요. | Siwol gu irieyo | It is the ninth of October.
+  Jiyeong: 와! 한글날이에요! | Wa! Hangeullarieyo! | Wow! That is Hangul Day!
+  Tom: 네. 그래서 매년 쉬어요. | Ne. Geuraeseo maenyeon swieoyo | Yes. So every year I have the day off.
+build: Put the words in order.
+  생일이 언제예요? | Saengiri eonjeyeyo? | When is your birthday?
+  오늘은 삼월 오 일이에요. | Oneureun samwol o irieyo | Today is the fifth of March.
+match: Match the date.
+  일월 일 일 = January 1
+  유월 십 일 = June 10
+  시월 구 일 = October 9
+  십이월 이십오 일 = December 25
+order: From large to small.
+  이천이십칠 년
+  삼월
+  오 일
+  오후 두 시
+  십 분
+? Which is right for June? | 유월 | 육월 | 여섯월 | 여섯 달 월 | Easier to say without ㄱ.
+gap: Choose the word.
+  [언제] 만나요? | 어디 | 누구 = When do we meet?
+  팔월 [며칠]이에요? | 언제 | 몇 시 = What day of August is it?
+
+= Look back: the notice board | Read times and dates. | read
+voc: The board
+  도서관 | doseogwan | library
+  문을 열어요 | muneul yeoreoyo | opens
+  문을 닫아요 | muneul dadayo | closes
+  수업 | sueop | class, lesson
+  시험 | siheom | exam
+  부터 | buteo | from (a time)
+  까지 | kkaji | until, up to
+read: At the library
+  도서관은 아홉 시에 문을 열어요. 오후 열 시에 문을 닫아요. | Doseogwaneun ahop sie muneul yeoreoyo. Ohu yeol sie muneul dadayo | The library opens at nine. It closes at 10 p.m.
+  토요일은 오후 여섯 시까지예요. 일요일은 쉬어요. | Toyoireun ohu yeoseot sikkajiyeyo. Iryoireun swieoyo | Saturday until 6 p.m. Sunday closed.
+  한국어 수업: 화요일, 목요일, 일곱 시부터 여덟 시 반까지. | Hangugeo sueop: hwayoil, mogyoil, ilgop sibuteo yeodeol si bankkaji | Korean class: Tuesday and Thursday, from seven to half past eight.
+  시험은 유월 십오 일이에요. | Siheomeun yuwol sibo irieyo | The exam is on June 15.
+  톰: “오늘은 일요일이에요 ... 그래서 문이 안 열려요!” | Tom: “oneureun iryoirieyo ... Geuraeseo muni an yeollyeoyo!” | Tom: “Today is Sunday ... so that is why the door won’t open!”
+match: Match the question and the answer.
+  언제 문을 열어요? = 아홉 시에
+  수업은 몇 시까지예요? = 여덟 시 반까지
+  시험은 언제예요? = 유월 십오 일
+  언제 쉬어요? = 일요일에
+gap: Choose the word.
+  아홉 시[부터] 열 시까지 | 까지 | 도 = from nine to ten
+  일요일에는 문을 [닫아요]. | 열어요 | 읽어요 = On Sunday it is closed.
+order: Tom’s week.
+  화요일: 수업
+  목요일: 수업
+  토요일: 도서관
+  일요일: 문을 닫아요
+? How long is the class? | an hour and a half | one hour | two hours and a half | from morning to evening | 7:00 to 8:30.
+sort: Open or closed?
+  Open: 월요일 열 시 ; 토요일 다섯 시
+  Closed: 일요일 열 시 ; 월요일 열한 시 밤
+build: Put the words in order.
+  도서관은 일요일에 쉬어요. | Doseogwaneun iryoire swieoyo | The library is closed on Sundays.
+  수업은 일곱 시부터예요. | Sueobeun ilgop sibuteoyeyo | The class is from seven.
+
+= To a place, at a place | 에 and 에서.
+**에** is where you go or where something is. **에서** is where something **happens**: 도서관에서 공부해요.
+voc: Places of the day
+  도서관 | doseogwan | library
+  공원 | gongwon | park
+  시장 | sijang | market
+  카페 | kape | café
+  운동해요 | undonghaeyo | exercise, do sport
+  산책해요 | sanchaekhaeyo | take a walk
+  에서 | eseo | at, in (where one does something); from
+build: Put the words in order.
+  도서관에서 책을 읽어요. | Doseogwaneseo chaegeul ilgeoyo | I read books in the library.
+  시장에 가요. | Sijange gayo | I go to the market.
+  공원에서 산책해요. | Gongwoneseo sanchaekhaeyo | I take a walk in the park.
+sort: 에 or 에서?
+  에: 가요 ; 와요 ; 있어요
+  에서: 먹어요 ; 일해요 ; 공부해요
+gap: Choose the small word.
+  카페[에서] 친구를 만나요. | 에 | 를 = I meet a friend in a café.
+  집[에] 있어요. | 에서 | 을 = I am at home.
+match: Match the place and the deed.
+  공원 = 산책해요
+  시장 = 과일을 사요
+  식당 = 밥을 먹어요
+  도서관 = 책을 읽어요
+? 저는 캐나다에서 왔어요. What does 에서 mean here? | from | in | to | with | I came from Canada.
+order: A Saturday.
+  시장에 가요
+  시장에서 과일을 사요
+  집에 와요
+  집에서 요리해요
+
+= Going to do something | 먹으러 가요.
+**-(으)러 가요** says why you go: 책을 빌리**러** 도서관에 가요, I go to the library to borrow a book.
+voc: Errands
+  빌려요 | billyeoyo | borrow
+  찾아요 | chajayo | look for; pick up
+  보내요 | bonaeyo | send
+  우체국 | ucheguk | post office
+  수영해요 | suyeonghaeyo | swim
+  수영장 | suyeongjang | swimming pool
+  놀아요 | norayo | play, have fun
+build: Put the words in order.
+  밥을 먹으러 식당에 가요. | Babeul meogeureo sikdange gayo | I go to a restaurant to eat.
+  친구를 만나러 가요. | Chingureul mannareo gayo | I am going to meet a friend.
+  수영하러 수영장에 가요. | Suyeonghareo suyeongjange gayo | I go to the pool to swim.
+match: Match the place and the purpose.
+  도서관 = 책을 빌리러
+  우체국 = 편지를 보내러
+  수영장 = 수영하러
+  은행 = 돈을 찾으러
+gap: Choose the form.
+  커피를 [마시러] 카페에 가요. | 마셔러 | 마시다 = I go to a café to drink coffee.
+  밥을 [먹으러] 가요. | 먹러 | 먹어러 = I am going to eat.
+sort: 러 or 으러?
+  러: 보다 ; 사다 ; 만나다
+  으러: 먹다 ; 읽다 ; 찾다
+? 놀러 오세요! is an invitation. What does it mean? | Come and see us! | Come and play the piano! | Go and work! | Don’t come late! | Come for fun, for a visit.
+talk: On the stairs
+  Mr Kim: 톰 씨, 어디 가요? | Tom ssi, eodi gayo? | Tom, where are you going?
+  Tom: 편지를 보내러 우체국에 가요. | Pyeonjireul bonaereo ucheguge gayo | I am going to the post office to send a letter.
+  Mr Kim: 오늘 일요일이에요! | Oneul iryoirieyo! | Today is Sunday!
+  Tom: 아 ... 그럼 산책하러 가요. | A ... Geureom sanchaekhareo gayo | Oh ... then I am going for a walk.
+
+= What, who, when, why | Ask full questions.
+voc: Question words
+  뭐 | mwo | what
+  누구 | nugu | who
+  언제 | eonje | when
+  어디 | eodi | where
+  왜 | wae | why
+  어떻게 | eotteoke | how
+  무슨 | museun | what kind of
+  얼마나 | eolmana | how much, how long
+match: Match the question and the answer.
+  왜 웃어요? = 재미있어요!
+  누구를 만나요? = 형을 만나요
+  어떻게 가요? = 버스로 가요
+  무슨 음악을 들어요? = 재즈를 들어요
+  언제 자요? = 열두 시에 자요
+build: Put the words in order.
+  왜 한국어를 배워요? | Wae Hangugeoreul baewoyo? | Why are you learning Korean?
+  무슨 책을 읽어요? | Museun chaegeul ilgeoyo? | What kind of book are you reading?
+  누구하고 살아요? | Nuguhago sarayo? | With whom do you live?
+gap: Choose the word.
+  [왜] 안 먹어요? | 뭐 | 누구 = Why don’t you eat?
+  [무슨] 일을 해요? | 언제 | 어디 = What work do you do?
+sort: What does the answer name?
+  A person: 누구
+  A time: 언제
+  A place: 어디
+  A reason: 왜
+? The question word in Korean stands | where the answer will stand | always at the beginning | always at the end | right after the verb | 수지 씨는 **뭐**를 먹어요? 수지 씨는 **빵**을 먹어요.
+talk: Curious
+  Child: 아저씨, 왜 한국어를 해요? | Ajeossi, wae Hangugeoreul haeyo? | Mister, why do you speak Korean?
+  Tom: 재미있어요. | Jaemiisseoyo | It is fun.
+  Child: 어디에서 배워요? | Eodieseo baewoyo? | Where do you learn it?
+  Tom: 여기에서! 매일 삼십 분! | Yeogieseo! Maeil samsip bun! | Here! Thirty minutes every day!
+
+= By bus, with chopsticks | 로 and 으로.
+**(으)로** is the means: 버스**로** by bus, 젓가락**으로** with chopsticks. It is also a direction: 오른쪽으로, to the right. After ㄹ only 로: 지하철로.
+voc: Means
+  버스 | beoseu | bus
+  지하철 | jihacheol | subway
+  택시 | taeksi | taxi
+  젓가락 | jeotgarak | chopsticks
+  숟가락 | sutgarak | spoon
+  손 | son | hand
+  걸어서 | georeoseo | on foot
+build: Put the words in order.
+  버스로 학교에 가요. | Beoseuro hakgyoe gayo | I go to school by bus.
+  젓가락으로 먹어요. | Jeotgarageuro meogeoyo | I eat with chopsticks.
+  회사에 걸어서 가요. | Hoesae georeoseo gayo | I go to work on foot.
+sort: 로 or 으로?
+  로: 버스 ; 택시 ; 지하철
+  으로: 젓가락 ; 손 ; 볼펜
+gap: Choose the small word.
+  지하철[로] 가요. | 으로 | 를 = I go by subway.
+  이거 한국어[로] 뭐예요? | 에 | 을 = What is this in Korean?
+match: Match the task and the tool.
+  국을 먹어요 = 숟가락으로
+  편지를 써요 = 펜으로
+  회사에 가요 = 지하철로
+  피자를 먹어요 = 손으로
+? 이거 한국어로 뭐예요? is the most useful question of all. When do you ask it? | when you don’t know the Korean word for a thing | when you want to know who wrote this | when a shop has no prices | when you want to speak English | “What is this in Korean?”
+order: Slow to fast.
+  걸어서
+  버스로
+  지하철로
+  비행기로
+
+= Look back: a letter to grandmother | Read a short letter. | read
+voc: The letter
+  편지 | pyeonji | letter
+  부산 | Busan | Busan
+  시장 | sijang | market
+  생선 | saengseon | fish (as food)
+  많이 | mani | a lot
+  건강하세요 | geonganghaseyo | stay healthy
+read: The letter
+  할머니, 안녕하세요? 저 민수예요. | Halmeoni, annyeonghaseyo? Jeo Minsuyeyo | Dear Grandmother, hello. It’s me, Minsu.
+  저는 부산에 있어요. 매일 아침 일곱 시에 바다에서 수영해요. | Jeoneun Busane isseoyo. Maeil achim ilgop sie badaeseo suyeonghaeyo | I am in Busan. Every morning at seven I swim in the sea.
+  점심에는 시장에 가요. 시장에서 생선을 먹어요. 밥도 많이 먹어요! | Jeomsimeneun sijange gayo. Sijangeseo saengseoneul meogeoyo. Bapdo mani meogeoyo! | At noon I go to the market. At the market I eat fish. I eat a lot of rice, too!
+  저녁에는 책을 읽어요. 그리고 할머니한테 편지를 써요. | Jeonyeogeneun chaegeul ilgeoyo. Geurigo halmeonihante pyeonjireul sseoyo | In the evening I read. And I write a letter to you.
+  일요일에 버스로 서울에 가요. 할머니를 보러 가요. 건강하세요! 민수 | Iryoire beoseuro Seoure gayo. Halmeonireul boreo gayo. Geonganghaseyo! Minsu | On Sunday I go to Seoul by bus. I am coming to see you. Stay healthy! Minsu
+> **한테** means “to a person”.
+order: Put Minsu’s day in order.
+  바다에서 수영해요
+  시장에 가요
+  생선을 먹어요
+  책을 읽어요
+  편지를 써요
+gap: Choose the small word.
+  바다[에서] 수영해요. | 에 | 를 = I swim in the sea.
+  할머니[한테] 편지를 써요. | 에서 | 을 = I write a letter to Grandmother.
+  버스[로] 서울에 가요. | 으로 | 에서 = I go to Seoul by bus.
+match: Match the place and the deed.
+  바다 = 수영
+  시장 = 생선
+  집 = 책과 편지
+  서울 = 할머니
+? Why does Minsu go to Seoul? | to see his grandmother | to swim in the river | to sell fish at the market | to post the letter himself | 할머니를 보러 가요.
+build: Put the words in order.
+  시장에서 생선을 먹어요. | Sijangeseo saengseoneul meogeoyo | I eat fish at the market.
+  할머니를 보러 가요. | Halmeonireul boreo gayo | I am going to see Grandmother.
+sort: Morning, noon or evening?
+  Morning: 수영
+  Noon: 생선
+  Evening: 책 ; 편지
+
+= I want to | -고 싶어요.
+Stem + **고 싶어요**: 먹고 싶어요, I want to eat. For wanting a thing: **-을/를 원해요** is stiff; people say 저 커피 마시고 싶어요.
+voc: Wishes
+  싶어요 | sipeoyo | would like to
+  여행 | yeohaeng | travel, trip
+  배우고 싶어요 | baeugo sipeoyo | I want to learn
+  쉬고 싶어요 | swigo sipeoyo | I want to rest
+  춤 | chum | dance
+  피아노 | piano | piano
+  그냥 | geunyang | just, simply
+build: Put the words in order.
+  저는 집에 가고 싶어요. | Jeoneun jibe gago sipeoyo | I want to go home.
+  뭐 먹고 싶어요? | Mwo meokgo sipeoyo? | What do you want to eat?
+  한국에서 살고 싶어요. | Hangugeseo salgo sipeoyo | I want to live in Korea.
+gap: Choose the form.
+  피아노를 [배우고] 싶어요. | 배워요 | 배우어 = I want to learn the piano.
+  물을 [마시고] 싶어요. | 마셔 | 마시다 = I want to drink water.
+match: Match the situation and the wish.
+  you are tired = 쉬고 싶어요
+  you are thirsty = 물을 마시고 싶어요
+  you miss home = 집에 가고 싶어요
+  you like music = 피아노를 배우고 싶어요
+sort: Fact or wish?
+  Fact: 매일 운동해요 ; 책을 읽어요
+  Wish: 운동하고 싶어요 ; 책을 읽고 싶어요
+? How do you join 보다 and 싶어요? | 보고 싶어요 | 봐고 싶어요 | 보다 싶어요 | 보아 싶어요 | Bare stem plus 고. It is also how one says “I miss you” to family and friends.
+talk: Sunday
+  Mom: 뭐 하고 싶어요? | Mwo hago sipeoyo? | What do you want to do?
+  Son: 그냥 자고 싶어요. | Geunyang jago sipeoyo | I just want to sleep.
+
+= Not | 안 and -지 않아요.
+Put **안** before the verb: 안 가요. With 하다 verbs it goes in the middle: 공부 **안** 해요. Longer and softer: 가**지 않아요**.
+voc: Not
+  안 | an | not
+  고기 | gogi | meat
+  술 | sul | alcohol
+  담배 | dambae | cigarette
+  아직 | ajik | still, not yet
+  별로 | byeollo | not particularly
+build: Put the words in order.
+  저는 고기를 안 먹어요. | Jeoneun gogireul an meogeoyo | I don’t eat meat.
+  오늘은 일 안 해요. | Oneureun il an haeyo | I don’t work today.
+  저는 커피를 마시지 않아요. | Jeoneun keopireul masiji anayo | I do not drink coffee.
+match: Match the short and the long form.
+  안 가요 = 가지 않아요
+  안 먹어요 = 먹지 않아요
+  안 커요 = 크지 않아요
+  안 비싸요 = 비싸지 않아요
+gap: Choose the word.
+  오늘 학교에 [안] 가요. | 아니요 | 없어요 = I am not going to school today.
+  운동 [안 해요]. | 해요 안 | 안 있어요 = I don’t exercise.
+sort: What fits these?
+  안: 가요 ; 먹어요 ; 추워요
+  other word: 있어요 becomes 없어요 ; 알아요 becomes 몰라요
+? “I don’t know” is not 안 알아요 but | 몰라요 | 없어요 | 알아 안요 | 못 있어요 | 모르다 has its own verb.
+order: From “always” to “never”.
+  매일 운동해요
+  자주 운동해요
+  가끔 운동해요
+  별로 운동 안 해요
+  전혀 운동 안 해요
+
+= I like it | 좋아해요 and 좋아요. | talk
+**좋아해요**: I like something, with 을/를. **좋아요**: something is good, with 이/가.
+voc: Likes
+  좋아해요 | joahaeyo | like
+  싫어해요 | sireohaeyo | dislike
+  축구 | chukgu | soccer
+  농구 | nonggu | basketball
+  노래해요 | noraehaeyo | sing
+  사진 찍어요 | sajin jjigeoyo | take photos
+  취미 | chwimi | hobby
+  제일 | jeil | most, best of all
+talk: Hobbies
+  Anna: 취미가 뭐예요? | Chwimiga mwoyeyo? | What is your hobby?
+  Minsu: 저는 축구를 좋아해요. 안나 씨는요? | Jeoneun chukgureul joahaeyo. Anna ssineunyo? | I like soccer. And you, Anna?
+  Anna: 저는 사진을 좋아해요. 산에서 사진 찍어요. | Jeoneun sajineul joahaeyo. Saneseo sajin jjigeoyo | I like photography. I take photos in the mountains.
+  Minsu: 산이 좋아요, 바다가 좋아요? | Sani joayo, badaga joayo? | Which is better, mountains or sea?
+  Anna: 산이 제일 좋아요! | Sani jeil joayo! | Mountains are best!
+build: Put the words in order.
+  저는 축구를 좋아해요. | Jeoneun chukgureul joahaeyo | I like soccer.
+  취미가 뭐예요? | Chwimiga mwoyeyo? | What is your hobby?
+gap: Choose the word.
+  저는 음악을 [좋아해요]. | 좋아요 | 좋아가 = I like music.
+  날씨가 [좋아요]. | 좋아해요 | 싫어해요 = The weather is good.
+sort: 을/를 or 이/가?
+  을 or 를: 좋아해요 ; 싫어해요
+  이 or 가: 좋아요 ; 싫어요
+match: Match the hobby and the place.
+  축구 = 공원
+  수영 = 바다
+  책 = 도서관
+  노래 = 노래방
+? 노래방 is a favorite place. What is it? | a room where friends sing | a shop for musical instruments | a concert hall with 1,000 seats | a school for young singers | 노래 song + 방 room.
+order: From worst to best.
+  싫어해요
+  별로 안 좋아해요
+  좋아해요
+  제일 좋아해요
+
+= Weather and seasons | 더워요, 추워요, 비가 와요. | words
+Adjectives in ㅂ turn it into **우**: 덥다 → 더**워**요, 춥다 → 추**워**요. Rain and snow “come”.
+voc: Weather
+  날씨 | nalssi | weather
+  더워요 | deowoyo | it is hot
+  추워요 | chuwoyo | it is cold
+  따뜻해요 | ttatteutaeyo | it is warm
+  시원해요 | siwonhaeyo | it is cool, refreshing
+  비가 와요 | biga wayo | it is raining
+  눈이 와요 | nuni wayo | it is snowing
+  바람이 불어요 | barami bureoyo | the wind is blowing
+voc: Seasons
+  봄 | bom | spring
+  여름 | yeoreum | summer
+  가을 | gaeul | fall
+  겨울 | gyeoul | winter
+match: Match the season and the weather.
+  봄 = 따뜻해요
+  여름 = 더워요
+  가을 = 시원해요
+  겨울 = 추워요
+build: Put the words in order.
+  오늘 날씨가 어때요? | Oneul nalssiga eottaeyo? | How is the weather today?
+  겨울에는 눈이 와요. | Gyeoureneun nuni wayo | In winter it snows.
+gap: Choose the form.
+  여름은 [더워요]. | 덥어요 | 더요 = Summer is hot.
+  비가 [와요]. 우산 있어요? | 가요 | 해요 = It is raining. Do you have an umbrella?
+order: Put the year in order.
+  봄
+  여름
+  가을
+  겨울
+sort: Umbrella, fan or coat?
+  Umbrella: 비가 와요
+  Fan: 더워요
+  Coat: 추워요 ; 눈이 와요
+? What is the 요 form of 맵다, to be spicy? | 매워요 | 맵어요 | 매아요 | 매벼요 | ㅂ turns to 우: 매우 + 어요.
+
+= Look back: four seasons in one street | Read and end the stage of small talk. | read
+voc: The street
+  아저씨 | ajeossi | uncle, middle-aged man
+  붕어빵 | bungeoppang | fish-shaped pancake with sweet beans
+  팥빙수 | patbingsu | shaved ice with sweet beans
+  팔아요 | parayo | sell
+  군고구마 | gungoguma | roasted sweet potato
+  수박 | subak | watermelon
+read: The man at the corner
+  우리 집 앞에 아저씨가 있어요. 아저씨는 매일 뭐를 팔아요. | Uri jip ape ajeossiga isseoyo. Ajeossineun maeil mworeul parayo | In front of our house there is a man. Every day he sells something.
+  봄에는 꽃을 팔아요. 여름에는 수박하고 팥빙수를 팔아요. | Bomeneun kkocheul parayo. Yeoreumeneun subakhago patbingsureul parayo | In spring he sells flowers. In summer he sells watermelons and shaved ice.
+  가을에는 사과를 팔아요. 겨울에는 군고구마하고 붕어빵을 팔아요. | Gaeureneun sagwareul parayo. Gyeoureneun gungogumahago bungeoppangeul parayo | In fall he sells apples. In winter he sells roasted sweet potatoes and fish pancakes.
+  저는 달력을 안 봐요. 아저씨를 봐요. | Jeoneun dallyeogeul an bwayo. Ajeossireul bwayo | I don’t look at the calendar. I look at him.
+  오늘 아침, 아저씨가 꽃을 팔아요. 아! 봄이에요! | Oneul achim, ajeossiga kkocheul parayo. A! Bomieyo! | This morning he is selling flowers. Ah! It is spring!
+match: Match the season and the goods.
+  봄 = 꽃
+  여름 = 수박
+  가을 = 사과
+  겨울 = 붕어빵
+sort: Hot or cold food?
+  Hot: 군고구마 ; 붕어빵
+  Cold: 팥빙수 ; 수박
+gap: Choose the word.
+  겨울[에는] 붕어빵을 팔아요. | 을 | 에서 = In winter he sells fish pancakes.
+  저는 달력을 [안] 봐요. | 아니요 | 없어요 = I don’t look at the calendar.
+? What is inside a 붕어빵? | sweet beans | a small fish | ice cream and fruit | nothing, it is hollow | Only the shape is a fish: 붕어, a carp.
+order: Put the goods in the order of the year.
+  꽃
+  수박
+  사과
+  붕어빵
+build: Put the words in order.
+  봄에는 꽃을 팔아요. | Bomeneun kkocheul parayo | In spring he sells flowers.
+  아저씨는 매일 여기 있어요. | Ajeossineun maeil yeogi isseoyo | He is here every day.

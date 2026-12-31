@@ -1,0 +1,31 @@
+const S = n => `Stage ${n} of this course`;
+export default {
+  tongue: { lang: 'ko', names: ['톰', '안나', '민수', '지영', '수지', '김민수', '박지영', '이수지', '서울', '부산', '한국', '미국', '영국', '중국', '일본', '제주', '경주', '한강', '남산', '인천', '대전', '강남', '명동', '종로', '세종', '한글', '설날', '추석', '설악산', '한라산', '캐나다'] },
+  headline: 'Read and speak Korean, from the first letter to sijo verse',
+  intro: 'Korean is written in Hangul, an alphabet made in the 1440s so that everyone could learn to read. You can read your first words today. After that the work is in the verb, which stands at the end of the sentence and also shows how politely you speak. In the first lessons each word comes with its sound in Latin letters; try to read the Korean first. Tap any Korean text to hear it, if your device has a Korean voice.',
+  skills: { read: 'Reading and writing', words: 'Words', grammar: 'Grammar', talk: 'Conversation', texts: 'Texts and literature' },
+  stages: [
+    { n: 1, title: 'First steps', about: 'Hangul, first sentences, daily life and getting around.' },
+    { n: 2, title: 'Telling about your life', about: 'Past and future, describing and comparing, word families, health, home and work.', needs: S(1) },
+    { n: 3, title: 'On your own in Korean', about: 'Levels of politeness, joined ideas, long sentences, news and good writing.', needs: S(2) },
+    { n: 4, title: 'Mastery', about: 'Idiom and proverbs, tales and prose, sijo and modern verse, translation and a work of your own.', needs: S(3) },
+  ],
+  categories: [
+    { stage: 1, skill: 'read', script: true, title: 'Hangul', about: 'All the letters, how they form blocks, how they change in speech, and first greetings.', weeks: ['Vowels and first consonants', 'All the letters', 'The floor of the block', 'Sounds in motion'] },
+    { stage: 1, skill: 'grammar', script: true, title: 'First sentences', about: 'This is, there is, my family, and the small words after a noun.', weeks: ['Who and what', 'To have and to be there', 'Family and people', 'Here, there, inside'] },
+    { stage: 1, skill: 'grammar', script: true, title: 'Daily life', about: 'Verbs, two sets of numbers, the clock, wishes and the weather.', weeks: ['Verbs in 요', 'Numbers and time', 'Where and what', 'Want, not, like'] },
+    { stage: 1, skill: 'talk', script: true, title: 'Getting around', about: 'Shops, restaurants, streets, trains and plans.', weeks: ['Shopping', 'Eating out', 'On the way', 'Plans and visits'] },
+    { stage: 2, skill: 'grammar', script: true, title: 'Past and future', about: 'What you did, what you have tried, what you are doing and what you will do.', weeks: ['The past', 'The future', 'Now and ever', 'Telling a story'] },
+    { stage: 2, skill: 'grammar', script: true, title: 'Describe and compare', about: 'Qualities before and after the noun, more and most, can, must and may.', weeks: ['What is it like?', 'More and most', 'Can and cannot', 'Must and may'] },
+    { stage: 2, skill: 'words', script: true, title: 'Word families', about: 'Roots from Chinese, native words, loanwords and how new words are made.', weeks: ['Roots of learning', 'Roots of people and places', 'Native words', 'Loanwords'] },
+    { stage: 2, skill: 'words', script: true, title: 'Health, home and work', about: 'The body, the house, school, the office and the feasts.', weeks: ['Body and health', 'Home', 'Study and work', 'Feasts'] },
+    { stage: 3, skill: 'grammar', script: true, title: 'Levels of politeness', about: 'The formal style, plain speech among friends, and honoring others.', weeks: ['The formal style', 'Honoring others', 'Among friends', 'Choosing the level'] },
+    { stage: 3, skill: 'grammar', script: true, title: 'Joined ideas', about: 'Because, but, if, in order to, while, and the useful 는데.', weeks: ['Because', 'But and although', 'If and when', 'In order to, while'] },
+    { stage: 3, skill: 'grammar', script: true, title: 'Long sentences', about: 'Clauses before the noun, reported speech, passives and causatives.', weeks: ['Clauses before the noun', 'He says that', 'Done and made to do', 'Shades of meaning'] },
+    { stage: 3, skill: 'texts', script: true, title: 'News, opinion and writing', about: 'The written style, reports, polite argument, and your own page.', weeks: ['The written style', 'Reports', 'Opinions', 'Writing'] },
+    { stage: 4, skill: 'words', script: true, title: 'Idiom and sound', about: 'Proverbs, idioms of the body, four-syllable sayings and words that paint sounds.', weeks: ['Proverbs', 'Idioms of the body', 'Four syllables', 'Words that paint'] },
+    { stage: 4, skill: 'texts', script: true, title: 'Prose', about: 'Folk tales, the birth of Hangul, and stories of the 1920s.', weeks: ['Folk tales', 'King Sejong’s letters', 'Stories of the 1920s', 'Scenes and voices'] },
+    { stage: 4, skill: 'texts', script: true, title: 'Poetry', about: 'Sijo on nature and loyalty, and the first modern verse.', weeks: ['The shape of a sijo', 'Nature and age', 'Loyalty and work', 'New verse'] },
+    { stage: 4, skill: 'texts', script: true, title: 'Translation and your own work', about: 'Carry sense and tone, then write and present a work of your own.', weeks: ['Sense', 'Tone', 'Your work', 'Presenting'] },
+  ],
+};

@@ -4,6 +4,13 @@ import { speak, canSpeak } from './speak.js';
 const fl = (w, tag = 'span', cls = '') => `<${tag} class="fl ${cls}"${tongueAttr()}>${esc(w)}</${tag}>`;
 const ear = w => `<button class="play" data-say="${esc(w)}" aria-label="Hear it">${playIcon}</button>`;
 const bar = (n, all) => `<div class="bar" role="img" aria-label="${n} of ${all}"><i style="width:${n / all * 100}%"></i></div>`;
+// Hangul: a block is taken apart into its letters, and letters are put together into blocks while the learner taps.
+const LEAD = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'], VOWEL = [...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'], FLOOR = ['', ...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+export const letters = w => [...w.normalize('NFC')].flatMap(c => { const n = c.charCodeAt(0) - 0xac00; return n < 0 || n > 11171 ? [c] : [LEAD[Math.floor(n / 588)], VOWEL[Math.floor(n % 588 / 28)], FLOOR[n % 28]].filter(Boolean); });
+export function blocks(list) {
+  let out = ''; for (let i = 0; i < list.length;) { const l = LEAD.indexOf(list[i]), v = VOWEL.indexOf(list[i + 1]); if (l < 0 || v < 0) { out += list[i++]; continue; }
+    let t = FLOOR.indexOf(list[i + 2] ?? ''); if (t < 0 || VOWEL.includes(list[i + 3])) t = 0; out += String.fromCharCode(0xac00 + l * 588 + v * 28 + t); i += t ? 3 : 2; }
+  return out; }
 const box = '<div class="drill"></div>';
 // Asks each item until it was right once. A wrong one comes back later.
 function drill(el, items, show, done) {
@@ -14,12 +21,12 @@ function drill(el, items, show, done) {
 }
 function tiles(el, b, split, glue, done) {
   drill(el, b.x, (v, [w, s, m, cut], top, go) => {
-    if (cut) glue = ''; const parts = cut ?? split(w), mix = shuffle(parts.map((_, i) => i)), picked = []; let shut = false;
+    const join = typeof glue === 'function' ? glue : a => a.join(cut ? '' : glue), parts = cut ?? split(w), mix = shuffle(parts.map((_, i) => i)), picked = []; let shut = false;
     v.innerHTML = `${top}<p class="ask"><span>${rich(m)}</span></p><div class="built fl"${tongueAttr()} aria-live="polite"></div><div class="tiles"${tongueAttr()}></div><p class="small say" role="status"></p><div class="row"><button class="btn small check">Check</button><button class="btn alt small back">Take back</button></div>`;
     const out = $('.built', v), pool = $('.tiles', v), msg = $('.say', v);
-    const draw = () => { out.textContent = picked.map(i => parts[i]).join(glue) || '\u00a0'; pool.innerHTML = mix.map(i => `<button class="step fl" data-i="${i}"${picked.includes(i) ? ' disabled' : ''}>${esc(parts[i])}</button>`).join(''); $$('.step', pool).forEach(t => t.onclick = () => { if (shut) return; picked.push(+t.dataset.i); msg.textContent = ''; draw(); }); };
+    const draw = () => { out.textContent = join(picked.map(i => parts[i])) || '\u00a0'; pool.innerHTML = mix.map(i => `<button class="step fl" data-i="${i}"${picked.includes(i) ? ' disabled' : ''}>${esc(parts[i])}</button>`).join(''); $$('.step', pool).forEach(t => t.onclick = () => { if (shut) return; picked.push(+t.dataset.i); msg.textContent = ''; draw(); }); };
     draw(); $('.back', v).onclick = () => { if (!shut) { picked.pop(); draw(); } };
-    $('.check', v).onclick = () => { if (shut) return; if (picked.length < parts.length) { msg.textContent = 'Use all the pieces first.'; return; } shut = true; const ok = picked.map(i => parts[i]).join(glue) === parts.join(glue);
+    $('.check', v).onclick = () => { if (shut) return; if (picked.length < parts.length) { msg.textContent = 'Use all the pieces first.'; return; } shut = true; const ok = join(picked.map(i => parts[i])) === join(parts);
       out.classList.add(ok ? 'good' : 'bad'); msg.innerHTML = ok ? `<strong>Right.</strong> ${esc(s)}` : `<strong>Not quite.</strong> It should be: ${fl(w)} <span class="dim">${esc(s)}</span>`; if (canSpeak()) speak(w); $('.row', v).innerHTML = `${ear(w)}<button class="btn small next">Next</button>`; $('.next', v).onclick = () => go(ok); $('.next', v).focus({ preventScroll: true }); };
   }, done);
 }
@@ -34,5 +41,5 @@ export const drills = {
     }, done); },
   },
   build: (el, b, done) => tiles(el, b, w => w.replace(/[۔؟،!?.,;:…“”„«»¿¡]/g, ' ').split(/\s+/).filter(Boolean).map((x, i) => i || isName(x) ? x : x.replace(/^./, c => c.toLocaleLowerCase(tongueLang()))), ' ', done),
-  spell: (el, b, done) => tiles(el, b, w => [...w.normalize('NFC')], '', done),
+  spell: (el, b, done) => tiles(el, b, w => tongueLang() === 'ko' ? letters(w) : [...w.normalize('NFC')], tongueLang() === 'ko' ? blocks : '', done),
 };

@@ -1,0 +1,564 @@
+= The first block | Read 아, 오, 이 and see how a block is built.
+Hangul is an alphabet, but its letters are packed into **blocks**. One block is one syllable: a consonant, a vowel, and sometimes a consonant below. No block begins with a vowel alone: the silent ring **ㅇ** keeps the place.
+glyphs: Three vowels with the silent ring
+  아 | a, as in father | ㅏ: the short stroke points right
+  오 | o, as in no, without the w | ㅗ: the short stroke points up
+  이 | i, as in machine | ㅣ: one standing line
+voc: Words you can read now
+  아이 | ai | child
+  오이 | oi | cucumber
+  이 | i | two; tooth
+match: Match the letter and its place.
+  ㅏ = to the right of the consonant
+  ㅗ = under the consonant
+  ㅇ at the start = silent
+  one block = one syllable
+spell: Build the word from its letters.
+  아이 | ai | child
+  오이 | oi | cucumber
+sort: Where does the vowel stand?
+  Beside the ring: 아 ; 이
+  Under the ring: 오
+? Why is there a ring in 아? | A block must start with a consonant, and the ring is the silent one | The ring makes the vowel longer and louder | The ring shows that the word is a question | The ring stands for the letter o in every block of the word | At the start of a block ㅇ has no sound.
+
+= Eo, u, eu | Read 어, 우, 으.
+glyphs: Three more
+  어 | eo, as in “son”, mouth open | ㅓ: the short stroke points left
+  우 | u, as in rule | ㅜ: the short stroke points down
+  으 | eu, “oo” with a wide flat smile | ㅡ: one lying line
+voc: Read
+  우아 | ua | grace
+  아우 | au | younger sibling
+  어 | eo | uh, oh (surprise)
+> In Latin letters **eo** is one sound, not e and o. The name of the capital is Seo-ul, not Se-oul.
+match: Match the sign and the mouth.
+  어 = open and relaxed
+  우 = round and small
+  으 = wide and flat
+  이 = a smile
+sort: Which way does the short stroke point?
+  Up or down: 오 ; 우
+  Left or right: 아 ; 어
+  There is none: 으 ; 이
+? 오 and 어 are easily mixed up. What is the difference? | 오 has round lips, 어 has open, relaxed ones | 오 is long and 어 is always short | 오 is said through the nose | 오 is polite and 어 is only for talking to children | Look at the lips, not at the length.
+
+= G, n, d | Read and write ㄱ, ㄴ, ㄷ.
+The consonants draw the mouth. **ㄱ** is the back of the tongue lifted, **ㄴ** is the tip of the tongue touching behind the teeth, **ㄷ** is ㄴ with a lid: the air is stopped.
+glyphs: With ㅏ
+  가 | ga | ㄱ: between g and k
+  나 | na | ㄴ: n
+  다 | da | ㄷ: between d and t
+voc: Words you can read now
+  나 | na | I (casual)
+  너 | neo | you (casual)
+  누나 | nuna | older sister of a boy
+  어디 | eodi | where
+  구두 | gudu | dress shoes
+  고기 | gogi | meat
+  가구 | gagu | furniture
+spell: Build the word.
+  누나 | nuna | older sister of a boy
+  고기 | gogi | meat
+  어디 | eodi | where
+  구두 | gudu | dress shoes
+sort: First consonant?
+  ㄱ: 고기 ; 구두 ; 가구
+  ㄴ: 나 ; 너 ; 누나
+? Why does ㄷ look like ㄴ with a line on top? | Same place of the tongue, but the air is closed in | It is a later copy made by printers in the 1900s | It stands for two n sounds one after the other | It is only used at the end of a word | The makers of Hangul built letters by adding strokes.
+
+= R, m, b | Read and write ㄹ, ㅁ, ㅂ.
+**ㅁ** is a closed mouth, seen from the front. **ㅂ** is the mouth again with two strokes added. **ㄹ** is a light tap, as in the American “water”; at the end of a block it is l.
+glyphs: With ㅏ
+  라 | ra | ㄹ: a tap of the tongue
+  마 | ma | ㅁ: m
+  바 | ba | ㅂ: between b and p
+voc: Words you can read now
+  나라 | nara | country
+  머리 | meori | head; hair
+  나무 | namu | tree
+  다리 | dari | leg; bridge
+  바다 | bada | sea
+  비 | bi | rain
+  우리 | uri | we, our
+  라디오 | radio | radio
+spell: Build the word.
+  나무 | namu | tree
+  바다 | bada | sea
+  머리 | meori | head; hair
+  나라 | nara | country
+gap: Choose the block.
+  나[무] | 부 | 두 = tree
+  바[다] | 라 | 나 = sea
+  [우]리 | 오 | 어 = we
+? 다리 has two meanings. Which? | leg and bridge | sea and river | head and hair | country and road | A bridge stands on legs.
+
+= Look back: first words | Read a whole page of Korean words. | read
+voc: New, from old letters
+  어머니 | eomeoni | mother
+  아버지 | abeoji | father
+  오리 | ori | duck
+  모두 | modu | all, everybody
+  노래 | norae | song
+  고구마 | goguma | sweet potato
+> ㅈ in 아버지 is j; ㅐ in 노래 is e, as in “bed”. You learn both next week.
+order: Read from simple to long.
+  아
+  아이
+  어머니
+  우리 어머니
+match: Match the word and the picture.
+  오리 = it swims and says quack
+  고구마 = it is sweet and grows in the earth
+  나무 = birds live in it
+  바다 = big, blue and salty
+sort: People or things?
+  People: 어머니 ; 아버지 ; 누나 ; 아이
+  Things: 나무 ; 구두 ; 가구
+spell: Build the word.
+  어머니 | eomeoni | mother
+  오리 | ori | duck
+  노래 | norae | song
+  모두 | modu | all, everybody
+? What is the smallest unit you can write in Korean? | a block with a consonant and a vowel | a single stroke with a dot | a vowel standing quite alone | a word of at least two blocks | Consonant (or silent ring) plus vowel.
+
+= S and j, and the ring | Read ㅅ, ㅈ, ㅇ.
+**ㅅ** is a tooth. Before ㅣ it is “sh”: 시 is “shi”. **ㅈ** is ㅅ with a roof: j.
+glyphs: With ㅏ and ㅣ
+  사 | sa | ㅅ: s
+  시 | si, said “shi” | ㅅ before ㅣ
+  자 | ja | ㅈ: j
+voc: Words you can read now
+  사자 | saja | lion
+  소 | so | cow, ox
+  도시 | dosi | city
+  가수 | gasu | singer
+  모자 | moja | hat
+  바지 | baji | trousers
+  지도 | jido | map
+  주스 | juseu | juice
+spell: Build the word.
+  모자 | moja | hat
+  도시 | dosi | city
+  지도 | jido | map
+  사자 | saja | lion
+gap: Choose the block.
+  바[지] | 시 | 자 = trousers
+  가[수] | 주 | 소 = singer
+sort: ㅅ or ㅈ at the start?
+  ㅅ: 사자 ; 소 ; 가수 (second block)
+  ㅈ: 지도 ; 주스 ; 바지 (second block)
+? How is 시 read? | like “she” | like “see” | like “jee” | like “tsee”, with a hard t before it | ㅅ turns to “sh” before ㅣ.
+
+= Letters with breath | Read ㅎ, ㅋ, ㅌ, ㅍ, ㅊ.
+Add a stroke, add a breath. Hold your hand before your mouth: with 카 you must feel air, with 가 almost none.
+|Quiet|With breath
+|ㄱ 가|ㅋ 카
+|ㄷ 다|ㅌ 타
+|ㅂ 바|ㅍ 파
+|ㅈ 자|ㅊ 차
+glyphs: The five
+  하 | ha | ㅎ: h
+  카 | ka | ㅋ: k with breath
+  타 | ta | ㅌ: t with breath
+  파 | pa | ㅍ: p with breath
+  차 | cha | ㅊ: ch with breath
+voc: Words you can read now
+  차 | cha | tea; car
+  코 | ko | nose
+  커피 | keopi | coffee
+  피자 | pija | pizza
+  토마토 | tomato | tomato
+  치마 | chima | skirt
+  하나 | hana | one
+  포도 | podo | grapes
+spell: Build the word.
+  커피 | keopi | coffee
+  포도 | podo | grapes
+  치마 | chima | skirt
+  토마토 | tomato | tomato
+match: Match the quiet letter and its partner with breath.
+  ㄱ = ㅋ
+  ㄷ = ㅌ
+  ㅂ = ㅍ
+  ㅈ = ㅊ
+? You ask for 차 and get a car key. Why? | 차 is both tea and car | You forgot the breath of ㅊ | 차 means key in the south | You said it with a rising voice | The situation decides, as in English “bank”.
+
+= Double letters | Read ㄲ, ㄸ, ㅃ, ㅆ, ㅉ.
+Two quiet letters side by side are **tense**: hold the breath, tighten the throat, then release without any air. Like the p in “spy”, the t in “stay”, the k in “sky”.
+glyphs: The five
+  까 | kka | ㄲ: as in “sky”
+  따 | tta | ㄸ: as in “stay”
+  빠 | ppa | ㅃ: as in “spy”
+  싸 | ssa | ㅆ: a sharp s
+  짜 | jja | ㅉ: a tight j
+voc: Three kinds, three words
+  오빠 | oppa | older brother of a girl
+  아까 | akka | a little while ago
+  토끼 | tokki | rabbit
+  뼈 | ppyeo | bone
+  싸다 | ssada | cheap
+  짜다 | jjada | salty
+  비싸다 | bissada | expensive
+sort: Quiet, breath or tense?
+  Quiet: 가 ; 다 ; 바
+  With breath: 카 ; 타 ; 파
+  Tense: 까 ; 따 ; 빠
+spell: Build the word.
+  오빠 | oppa | older brother of a girl
+  토끼 | tokki | rabbit
+  비싸다 | bissada | expensive
+gap: Choose the block.
+  토[끼] | 키 | 기 = rabbit
+  오[빠] | 파 | 바 = older brother of a girl
+? 싸다 and 사다: one is “cheap”, the other “to buy”. Which is which? | 싸다 is cheap, 사다 is to buy | 싸다 is to buy, 사다 is cheap | both mean both | neither is right without a breath | Tense s: cheap. Plain s: buy.
+
+= Y vowels and e | Read ㅑ, ㅕ, ㅛ, ㅠ, ㅐ, ㅔ.
+A second short stroke adds a **y**: 아 a, 야 ya. And two joined vowels, **ㅐ** and **ㅔ**, are both said “e” today.
+glyphs: Two strokes, y
+  야 | ya | ㅑ
+  여 | yeo | ㅕ
+  요 | yo | ㅛ
+  유 | yu | ㅠ
+glyphs: The two e
+  애 | ae, as in “bed” | ㅐ = ㅏ + ㅣ
+  에 | e, now the same sound as 애 | ㅔ = ㅓ + ㅣ
+  예 | ye | ㅖ: e with a y before it
+voc: Words you can read now
+  우유 | uyu | milk
+  여자 | yeoja | woman
+  야구 | yagu | baseball
+  요리 | yori | cooking
+  개 | gae | dog
+  새 | sae | bird; new
+  가게 | gage | shop
+  예 | ye | yes (formal)
+spell: Build the word.
+  우유 | uyu | milk
+  여자 | yeoja | woman
+  가게 | gage | shop
+  새 | sae | bird; new
+sort: One stroke or two?
+  One, no y: 아 ; 어 ; 오 ; 우
+  Two, with y: 야 ; 여 ; 요 ; 유
+? You hear “gae”. Is it 개 or 게? | You can’t hear it; you learn the spelling with the word | It is 개, because 게 is said “gi” | It is 게 if the voice falls | It is 개 when the speaker is a man | 개 is a dog, 게 is a crab.
+
+= Look back: all vowels with w | Read ㅘ, ㅝ, ㅟ, ㅢ, ㅚ, ㅙ, ㅞ, and look back. | read
+Join two vowels and you get a **w**: 오 + 아 = 와.
+glyphs: Joined vowels
+  와 | wa | ㅗ + ㅏ
+  워 | wo, as in “won” | ㅜ + ㅓ
+  위 | wi, as in “we” | ㅜ + ㅣ
+  의 | ui, flat eu gliding to i | ㅡ + ㅣ
+  외 | oe, said “we” as in “wet” | ㅗ + ㅣ
+voc: Words you can read now
+  사과 | sagwa | apple
+  과자 | gwaja | cookies, snack
+  위 | wi | above, top
+  의자 | uija | chair
+  회사 | hoesa | company, firm
+  돼지 | dwaeji | pig
+  더워요 | deowoyo | it is hot
+  추워요 | chuwoyo | it is cold
+spell: Build the word.
+  사과 | sagwa | apple
+  의자 | uija | chair
+  회사 | hoesa | company, firm
+  돼지 | dwaeji | pig
+match: Match the parts and the whole.
+  ㅗ + ㅏ = 와
+  ㅜ + ㅓ = 워
+  ㅜ + ㅣ = 위
+  ㅡ + ㅣ = 의
+sort: Can you eat it?
+  Yes: 사과 ; 과자 ; 포도 ; 토마토
+  No: 의자 ; 회사 ; 모자
+? 외, 왜 and 웨 are three spellings. How many sounds are they for most speakers today? | one, “we” as in “wet” | three, clearly different | two: one long and one short | none, they are silent | The spelling still tells the words apart: 왜 is “why”.
+
+= The floor: n, m, ng | Read blocks with a letter below.
+A third letter may stand at the bottom. Koreans call it **받침**, the support. At the bottom the ring is not silent: it is **ng**.
+glyphs: Three that hum
+  안 | an | ㄴ below
+  암 | am | ㅁ below
+  앙 | ang | ㅇ below: ng, as in “song”
+voc: Words you can read now
+  산 | san | mountain
+  눈 | nun | eye; snow
+  돈 | don | money
+  밤 | bam | night; chestnut
+  김치 | gimchi | kimchi
+  방 | bang | room
+  강 | gang | river
+  공항 | gonghang | airport
+  한강 | Hangang | the Han River in Seoul
+spell: Build the word.
+  산 | san | mountain
+  강 | gang | river
+  김치 | gimchi | kimchi
+  공항 | gonghang | airport
+sort: What hums at the bottom?
+  n: 산 ; 눈 ; 돈
+  m: 밤 ; 김
+  ng: 방 ; 강 ; 공
+? 강아지 is a puppy. How is the first ring different from the second? | The one below is ng, the one on top is silent | Both of the rings are silent | Both of the rings say ng | The upper one is ng, the lower one is silent | Below: ng. On top: only a place-holder.
+
+= The floor: l, k, t, p | Close the block without a puff.
+At the bottom ㄱ, ㄷ, ㅂ are only **closed**, not released: end 밥 with your lips shut. ㄹ is l.
+glyphs: Four that close
+  악 | ak, closed in the throat | ㄱ below
+  앋 | at, tongue behind the teeth | ㄷ below
+  압 | ap, lips shut | ㅂ below
+  알 | al | ㄹ below
+voc: Words you can read now
+  밥 | bap | cooked rice; meal
+  책 | chaek | book
+  집 | jip | house, home
+  물 | mul | water
+  말 | mal | word, speech; horse
+  학생 | haksaeng | student
+  수박 | subak | watermelon
+  지갑 | jigap | wallet
+  미국 | Miguk | America
+spell: Build the word.
+  밥 | bap | cooked rice; meal
+  책 | chaek | book
+  물 | mul | water
+  학생 | haksaeng | student
+match: Match the word and what the mouth does last.
+  밥 = the lips close
+  책 = the throat closes
+  물 = the tongue stays up for l
+  방 = the sound hums on: ng
+? A beginner says “bab-u” for 밥. What should he do? | close the lips and stop | put more breath into the end | say the vowel twice as long | say it with a rising voice | No puff, no extra vowel.
+
+= Seven sounds only | Many letters, one t.
+All letters may stand below, but only **seven sounds** exist there: k, n, t, l, m, p, ng. So ㅅ, ㅆ, ㅈ, ㅊ, ㅌ, ㅎ all end as **t**, ㅋ and ㄲ as k, ㅍ as p.
+|Letters below|Sound|Example
+|ㄱ ㅋ ㄲ|k|밖 bak, outside
+|ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ|t|옷 ot, clothes
+|ㅂ ㅍ|p|앞 ap, in front
+voc: Words with a quiet end
+  옷 | ot | clothes
+  꽃 | kkot | flower
+  밖 | bak | outside
+  앞 | ap | front, in front
+  끝 | kkeut | end
+  부엌 | bueok | kitchen
+  낮 | nat | daytime
+  숲 | sup | forest
+sort: How does the word end?
+  k: 밖 ; 부엌 ; 책
+  t: 옷 ; 꽃 ; 끝 ; 낮
+  p: 앞 ; 숲 ; 집
+spell: Build the word.
+  꽃 | kkot | flower
+  옷 | ot | clothes
+  부엌 | bueok | kitchen
+  앞 | ap | front, in front
+? 낮 day, 낯 face, 낫 sickle: how do they sound alone? | all the same: nat | naj, nach, nas | nat, nat and nak | each with another vowel length | The spelling differs, the sound does not.
+
+= Two letters below | Read 닭, 값, 여덟.
+Some words have two letters on the floor. Before a pause only **one** is said.
+voc: Double floors
+  닭 | dak | chicken
+  흙 | heuk | soil, earth
+  값 | gap | price
+  여덟 | yeodeol | eight
+  삶 | sam | life
+  없다 | eopda | there is not
+  앉다 | anda | to sit
+  많다 | manta | to be many
+  읽다 | ikda | to read
+match: Match the word and the letter that is heard.
+  닭 = ㄱ
+  값 = ㅂ
+  여덟 = ㄹ
+  삶 = ㅁ
+sort: Which letter is silent before a pause?
+  The left one: 닭 ; 흙 ; 삶
+  The right one: 값 ; 여덟
+spell: Build the word.
+  닭 | dak | chicken
+  값 | gap | price
+  여덟 | yeodeol | eight
+? Why keep a letter that is not heard? | It comes back when a vowel follows: 값이 is “gapsi” | It makes the word look older and finer | It shows how strongly to say the word | It is there only to tell nouns from verbs | Spelling keeps the word’s true shape.
+
+= Look back: signs in the street | Read a street in Seoul. | read
+voc: Signs
+  약국 | yakguk | pharmacy
+  은행 | eunhaeng | bank
+  병원 | byeongwon | hospital
+  식당 | sikdang | restaurant
+  서점 | seojeom | bookstore
+  출구 | chulgu | exit
+  입구 | ipgu | entrance
+  화장실 | hwajangsil | restroom
+  편의점 | pyeonuijeom | convenience store
+match: Match the need and the sign.
+  you have a headache = 약국
+  you need cash = 은행
+  you are hungry = 식당
+  you want a novel = 서점
+  you want to get out = 출구
+sort: In or out?
+  In: 입구
+  Out: 출구 ; 밖
+spell: Build the word.
+  은행 | eunhaeng | bank
+  식당 | sikdang | restaurant
+  병원 | byeongwon | hospital
+  출구 | chulgu | exit
+order: Walk through the station.
+  입구
+  화장실
+  편의점
+  출구
+? You see 서점 and 식당 next to each other. Which sells books? | 서점 | 식당 | both of them | neither, both are banks | 서 is writing, 식 is food.
+
+= Carry the sound over | Link a floor letter to the next vowel.
+When the next block begins with the silent ring, the floor letter **moves over**: 한국어 is written han-guk-eo and said *hangugeo*.
+|Written|Said
+|음악|으막 eumak
+|옷이|오시 osi
+|한국어|한구거 hangugeo
+voc: Say it linked
+  음악 | eumak | music
+  한국어 | Hangugeo | Korean language
+  영어 | yeongeo | English language
+  일요일 | iryoil | Sunday
+  월요일 | woryoil | Monday
+  얼음 | eoreum | ice
+  목요일 | mogyoil | Thursday
+  발음 | bareum | pronunciation
+match: Match the spelling and the sound.
+  음악 = eumak
+  얼음 = eoreum
+  옷이 = osi
+  꽃이 = kkochi
+sort: Does a sound move over?
+  Yes: 음악 ; 얼음 ; 한국어
+  No: 미국 ; 학생 ; 영어
+? Why does nothing move in 영어? | ㅇ below is ng and stays there | because it is a foreign word | because 어 is not a vowel | because the word has only two blocks | ng cannot begin a Korean syllable.
+
+= When neighbors meet | Hear k, t, p turn into ng, n, m.
+Before ㄴ or ㅁ a closed sound turns into its humming partner: k → **ng**, t → **n**, p → **m**. So 입니다 is said *imnida*.
+|Written|Said
+|입니다|임니다 imnida
+|한국말|한궁말 hangungmal
+|십만|심만 simman
+voc: Meet and change
+  감사합니다 | gamsahamnida | thank you (formal)
+  한국말 | Hangungmal | Korean speech
+  작년 | jangnyeon | last year
+  국물 | gungmul | broth
+  박물관 | bangmulgwan | museum
+  앞문 | ammun | front door
+  십만 | simman | a hundred thousand
+match: Match the change.
+  k + n = ng + n
+  p + n = m + n
+  t + m = n + m
+  n + l = l + l
+sort: What does the first floor letter become?
+  ng: 작년 ; 국물 ; 한국말
+  m: 감사합니다 ; 십만 ; 앞문
+? 신라 was an old kingdom, whose name is said “Silla”. What happened? | n beside l became l | the l became silent | the n moved to the next block | the vowel became long | ㄴ and ㄹ side by side are said as two l.
+order: Say 감사합니다 step by step.
+  감사
+  감사합
+  감사함니
+  감사함니다
+
+= H comes and goes | 좋아요, 축하해요.
+**ㅎ** gives its breath away: with ㄱ, ㄷ, ㅈ, ㅂ it makes ㅋ, ㅌ, ㅊ, ㅍ. Between vowels, at the floor, it vanishes.
+|Written|Said
+|좋다|조타 jota
+|좋아요|조아요 joayo
+|많아요|마나요 manayo
+voc: Words with a shy h
+  좋다 | jota | to be good
+  좋아요 | joayo | it is good
+  많아요 | manayo | there are many
+  괜찮아요 | gwaenchanayo | it is all right
+  싫어요 | sireoyo | I don’t like it
+  축하해요 | chukhahaeyo | congratulations
+  어떻게 | eotteoke | how
+match: Match the word and the sound.
+  좋아요 = joayo
+  괜찮아요 = gwaenchanayo
+  좋다 = jota
+  어떻게 = eotteoke
+sort: Glad or not?
+  Glad: 좋아요 ; 축하해요 ; 괜찮아요
+  Not glad: 싫어요
+? What happens to ㅎ in 좋아요? | it is not said at all | it becomes a strong k | it is said twice | it becomes an s before the vowel | A floor ㅎ falls silent before a vowel.
+spell: Build the word.
+  좋다 | jota | to be good
+  싫어요 | sireoyo | I don’t like it
+
+= Hello and thank you | Greet, thank, apologize. | talk
+Now read real talk. **안녕하세요** once meant “Are you at peace?”. There are two goodbyes: to one who stays, and to one who leaves.
+voc: Greetings
+  안녕하세요 | annyeonghaseyo | hello
+  안녕히 가세요 | annyeonghi gaseyo | goodbye (to the one who leaves)
+  안녕히 계세요 | annyeonghi gyeseyo | goodbye (to the one who stays)
+  고마워요 | gomawoyo | thanks
+  죄송합니다 | joesonghamnida | I am sorry
+  네 | ne | yes
+  아니요 | aniyo | no
+  반갑습니다 | bangapseumnida | glad to meet you
+talk: At the door
+  Anna: 안녕하세요? | Annyeonghaseyo? | Hello.
+  Mr Kim: 네, 안녕하세요? 반갑습니다. | Ne, annyeonghaseyo? Bangapseumnida | Yes, hello. Glad to meet you.
+  Anna: 감사합니다. | Gamsahamnida | Thank you.
+  Mr Kim: 안녕히 가세요! | Annyeonghi gaseyo! | Goodbye! (you are leaving)
+  Anna: 안녕히 계세요! | Annyeonghi gyeseyo! | Goodbye! (you are staying)
+match: Match the moment and the words.
+  you leave a shop = 안녕히 계세요
+  your guest goes home = 안녕히 가세요
+  you step on a foot = 죄송합니다
+  you get a gift = 고마워요
+sort: Hello, goodbye or sorry?
+  Hello: 안녕하세요 ; 반갑습니다
+  Goodbye: 안녕히 가세요 ; 안녕히 계세요
+  Sorry: 죄송합니다
+? Both of you leave a café together. What do you both say? | 안녕히 가세요 | 안녕히 계세요 | 안녕하세요 | 죄송합니다 | Nobody stays.
+build: Put the words in order.
+  네, 반갑습니다. | Ne, bangapseumnida | Yes, glad to meet you.
+  안녕히 가세요! | Annyeonghi gaseyo! | Goodbye! (to the one who leaves)
+
+= Look back: read your first page | Read names, words and a first note. | read
+voc: The last few
+  이름 | ireum | name
+  친구 | chingu | friend
+  사람 | saram | person
+  한글 | Hangeul | Hangul, the Korean alphabet
+  안녕 | annyeong | hi; bye (to friends)
+  서울 | Seoul | Seoul
+  부산 | Busan | Busan
+read: A note on the door
+  안녕! | Annyeong! | Hi!
+  우리 집 | Uri jip | our house
+  어머니, 아버지, 누나, 나 | Eomeoni, abeoji, nuna, na | mother, father, big sister, me
+  강아지 이름: 고구마 | Gangaji ireum: goguma | the puppy’s name: Sweet Potato
+match: Match the block count and the word.
+  1 = 집
+  2 = 친구
+  3 = 어머니
+  4 = 고마워요
+  5 = 안녕하세요
+sort: Person, place or thing?
+  Person: 친구 ; 누나 ; 학생
+  Place: 서울 ; 부산 ; 병원
+  Thing: 책 ; 모자 ; 의자
+spell: Build the word.
+  친구 | chingu | friend
+  이름 | ireum | name
+  사람 | saram | person
+  서울 | Seoul | Seoul
+order: Build the block 한.
+  ㅎ
+  ㅎ and ㅏ: 하
+  ㄴ goes to the floor
+  한
+? How many letters are there in 한글? | six in two blocks | two, since there are two blocks | four in two blocks | eight in two blocks | ㅎㅏㄴ and ㄱㅡㄹ.
+? What is the puppy called? | Sweet Potato | Big Sister | Hello | Our House | 고구마.

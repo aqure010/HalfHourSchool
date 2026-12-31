@@ -97,11 +97,18 @@ Learners write real pages and see them in a sandboxed frame (`public/frame.html`
 | Stage 3, On your own in Chinese (categories 9-12): 80 lessons on results and directions, joined ideas, social speech, news and writing | Ready |
 | Stage 4, Mastery (categories 13-16): 80 lessons on idioms, prose from the fables to Lu Xun, Tang and Song poetry, translation and a work of your own | Ready |
 
+### Korean
+
+| Part | Status |
+|---|---|
+| Stage 1, First steps (categories 1-4): 80 lessons on Hangul, first sentences, daily life and getting around | Ready |
+| Stages 2-4 (categories 5-16) | Planned |
+
 Language lessons use `voc`, `glyphs`, `build`, `spell`, `gap`, `talk`, `read` and `letters` blocks (see `scripts/courses.mjs`). `WORDS=1 npm run build:courses` lists words that are used before a lesson teaches them. Speech comes from a voice on the learner's device.
 
 ### Next, in this order
 
-Korean, French, Russian, German. Java is on hold until there is a way to run it on the page. The list with prerequisites is in `content/catalog.mjs`.
+The rest of Korean, then French, Russian, German. Java is on hold until there is a way to run it on the page. The list with prerequisites is in `content/catalog.mjs`.
 
 ### Writing a course
 
