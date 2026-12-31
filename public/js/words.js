@@ -15,7 +15,7 @@ function drill(el, items, show, done) {
 function tiles(el, b, split, glue, done) {
   drill(el, b.x, (v, [w, s, m], top, go) => {
     const parts = split(w), mix = shuffle(parts.map((_, i) => i)), picked = []; let shut = false;
-    v.innerHTML = `${top}<p class="ask">${rich(m)}</p><div class="built fl"${tongueAttr()} aria-live="polite"></div><div class="tiles"${tongueAttr()}></div><p class="small say" role="status"></p><div class="row"><button class="btn small check">Check</button><button class="btn alt small back">Take back</button></div>`;
+    v.innerHTML = `${top}<p class="ask"><span>${rich(m)}</span></p><div class="built fl"${tongueAttr()} aria-live="polite"></div><div class="tiles"${tongueAttr()}></div><p class="small say" role="status"></p><div class="row"><button class="btn small check">Check</button><button class="btn alt small back">Take back</button></div>`;
     const out = $('.built', v), pool = $('.tiles', v), msg = $('.say', v);
     const draw = () => { out.textContent = picked.map(i => parts[i]).join(glue) || '\u00a0'; pool.innerHTML = mix.map(i => `<button class="step fl" data-i="${i}"${picked.includes(i) ? ' disabled' : ''}>${esc(parts[i])}</button>`).join(''); $$('.step', pool).forEach(t => t.onclick = () => { if (shut) return; picked.push(+t.dataset.i); msg.textContent = ''; draw(); }); };
     draw(); $('.back', v).onclick = () => { if (!shut) { picked.pop(); draw(); } };
@@ -29,7 +29,7 @@ export const drills = {
     html: b => `<div class="vocab">${b.x.map(([w, s, m, note]) => `<button class="card v" data-say="${esc(w)}">${fl(w)}<span class="small dim">${esc(s)}</span><strong>${rich(m)}</strong>${note ? `<span class="small dim">${rich(note)}</span>` : ''}</button>`).join('')}</div><div class="drill"><button class="btn small start">Practice these words</button></div>`,
     bind(el, b, done) { $('.start', el).onclick = () => drill(el, shuffle(b.x.flatMap((_, i) => [[i, 0], [i, 1]])), (v, [i, way], top, go) => {
       const face = k => way ? fl(b.x[k][0]) : rich(b.x[k][2]), o = shuffle([i, ...shuffle(b.x.map((_, k) => k).filter(k => k !== i && b.x[k][2] !== b.x[i][2] && b.x[k][0] !== b.x[i][0])).slice(0, 3)]);
-      v.innerHTML = `${top}<p class="ask">${way ? rich(b.x[i][2]) : `${fl(b.x[i][0])} ${ear(b.x[i][0])}`}</p><div class="opts two">${o.map(k => `<button class="opt" data-i="${k}">${face(k)}</button>`).join('')}</div><p class="small say" role="status"></p>`;
+      v.innerHTML = `${top}<p class="ask">${way ? `<span>${rich(b.x[i][2])}</span>` : `${fl(b.x[i][0])} ${ear(b.x[i][0])}`}</p><div class="opts two">${o.map(k => `<button class="opt" data-i="${k}">${face(k)}</button>`).join('')}</div><p class="small say" role="status"></p>`;
       $$('.opt', v).forEach(t => t.onclick = () => { const ok = +t.dataset.i === i; $$('.opt', v).forEach(x => { x.disabled = true; if (+x.dataset.i === i) x.classList.add('right'); else if (x === t) x.classList.add('wrong'); }); if (canSpeak()) speak(b.x[i][0]); $('.say', v).innerHTML = `${fl(b.x[i][0])} <span class="dim">${esc(b.x[i][1])}</span> ${rich(b.x[i][2])}`; if (ok) setTimeout(() => t.isConnected && go(true), 700); else { $('.say', v).insertAdjacentHTML('afterend', '<button class="btn small next">Next</button>'); $('.next', v).onclick = () => go(false); } });
     }, done); },
   },

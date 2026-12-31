@@ -63,13 +63,14 @@ Learners write real pages and see them in a sandboxed frame (`public/frame.html`
 | Part | Status |
 |---|---|
 | Stage 1, letters and first talk (categories 1-4): 80 lessons, 326 activities | Ready |
-| Stages 2-6 (categories 5-24) | Planned |
+| Stage 2, telling about your life (categories 5-8): 80 lessons, 367 activities | Ready |
+| Stages 3-6 (categories 9-24) | Planned |
 
 Language lessons use `voc`, `build`, `spell`, `gap`, `talk`, `read` and `letters` blocks (see `scripts/courses.mjs`). `WORDS=1 npm run build:courses` lists words that are used before a lesson teaches them. Speech comes from a voice on the learner's device.
 
 ### Next, in this order
 
-Java, Turkish, Spanish, Japanese, Italian, Chinese, Korean, French, Russian, German. The list with prerequisites is in `content/catalog.mjs`.
+Turkish, Spanish, Japanese, Italian, Chinese, Korean, French, Russian, German. Java is on hold until there is a way to run it on the page. The list with prerequisites is in `content/catalog.mjs`.
 
 ### Writing a course
 

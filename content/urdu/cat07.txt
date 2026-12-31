@@ -1,0 +1,673 @@
+= The whole family | Name relatives on both sides.
+Urdu has a word for almost every relative. The word tells you the side of the family, and often who married whom.
+|Relation|Father’s side|Mother’s side
+|uncle|{چچا} chachā, father’s younger brother|{ماموں} māmūñ
+|uncle, older|{تایا} tāyā, father’s older brother|{ماموں}
+|aunt|{پھوپھی} phūphī|{خالہ} ḵhāla
+voc: Uncles, aunts and the young
+  چچا | chachā | father’s younger brother
+  تایا | tāyā | father’s older brother
+  پھوپھی | phūphī | father’s sister
+  ماموں | māmūñ | mother’s brother
+  خالہ | ḵhāla | mother’s sister
+  بھتیجا | bhatījā | brother’s son
+  بھانجا | bhānjā | sister’s son
+  پوتا | potā | son’s son
+  نواسی | navāsī | daughter’s daughter
+match: Who is it?
+  {چچا} = your father’s younger brother
+  {ماموں} = your mother’s brother
+  {خالہ} = your mother’s sister
+  {پھوپھی} = your father’s sister
+  {دادی} = your father’s mother
+sort: Which side of the family?
+  Father’s: {تایا} ; {پھوپھی} ; {دادا}
+  Mother’s: {ماموں} ; {خالہ} ; {نانی}
+build: Put the words in order.
+  میرے ماموں کراچی میں رہتے ہیں۔ | mere māmūñ karāchī meñ rahte haiñ. | My mother’s brother lives in Karachi.
+  خالہ کی شادی کل ہے۔ | ḵhāla kī shādī kal hai. | My aunt’s wedding is tomorrow.
+  وہ میرا بھانجا ہے۔ | voh merā bhānjā hai. | He is my sister’s son.
+? Your daughter has a daughter. What do you call her? | {نواسی} | {پوتی} | {بھتیجی} | {بھانجی} | {پوتی} is your son’s daughter.
+
+= In-laws and cousins | Speak about families joined by marriage.
+{سسرال} is the family of your husband or wife. Cousins have no word of their own: they are {چچا زاد بھائی}, “uncle-born brother”, or simply {کزن}.
+voc: By marriage
+  سسر | susar | father-in-law
+  ساس | sās | mother-in-law
+  سسرال | susrāl | the in-laws, their house
+  بہو | bahū | daughter-in-law
+  داماد | dāmād | son-in-law
+  بہنوئی | bahnoī | sister’s husband
+  بھابھی | bhābhī | brother’s wife
+  چچا زاد | chachā zād | cousin on the uncle’s side
+  کزن | kazin | cousin
+voc: To limit
+  صرف | sirf | only
+  خاندان | ḵhāndān | family
+  رشتہ دار | rishte dār | relative
+talk: Who came?
+  Sara: دعوت پر کون کون آیا؟ | dāvat par kaun kaun āyā? | Who all came to the dinner?
+  Maryam: میری ساس، سسر اور بھابھی۔ | merī sās, susar aur bhābhī. | My mother-in-law, father-in-law and my brother’s wife.
+  Sara: اور تمہارے کزن؟ | aur tumhāre kazin? | And your cousins?
+  Maryam: صرف ایک، چچا زاد بھائی عمر۔ | sirf ek, chachā zād bhāī umar. | Only one, my cousin Umar.
+> {کون کون} asks for a list of people. {کیا کیا} asks for a list of things.
+build: Put the words in order.
+  میری بھابھی ڈاکٹر ہیں۔ | merī bhābhī ḍākṭar haiñ. | My brother’s wife is a doctor.
+  ہمارا خاندان بہت بڑا ہے۔ | hamārā ḵhāndān bahut baṛā hai. | Our family is very big.
+  آپ نے کیا کیا خریدا؟ | āp ne kyā kyā ḵharīdā? | What all did you buy?
+gap: Choose the word that fits.
+  بیٹے کی بیوی [بہو] ہوتی ہے۔ | ساس | داماد = A son’s wife is a daughter-in-law.
+  بیٹی کا شوہر [داماد] ہوتا ہے۔ | سسر | بہو = A daughter’s husband is a son-in-law.
+? {کون کون آ رہا ہے؟} What answer is expected? | A list of people | One name | Yes or no | A time | The doubled word asks for all of them.
+
+= Looks and character | Describe a person inside and out.
+voc: What people look like
+  قد | qad | height
+  بال | bāl | hair
+  آنکھیں | āñkheñ | eyes
+  گورا | gorā | fair-skinned
+  سانولا | sāñvlā | brown-skinned
+voc: What people are like
+  مزاج | mizāj | temperament
+  شریف | sharīf | decent, noble
+  مہربان | mahrbān | kind
+  شرمیلا | sharmīlā | shy
+  ذہین | zahīn | intelligent
+  سست | sust | lazy, slow
+  محنتی | mehnatī | hard-working
+  غصہ | ġussa | anger
+build: Put the words in order.
+  اس کا قد لمبا ہے اور بال کالے ہیں۔ | us kā qad lambā hai aur bāl kāle haiñ. | He is tall and has black hair.
+  میرے دادا بہت مہربان تھے۔ | mere dādā bahut mahrbān the. | My grandfather was very kind.
+  وہ لڑکی ذہین اور محنتی ہے۔ | voh laṛkī zahīn aur mehnatī hai. | That girl is intelligent and hard-working.
+match: Match the opposites.
+  {محنتی} = {سست}
+  {لمبا} = {چھوٹا}
+  {خوش} = {اداس}
+  {سچا} = {جھوٹا}
+gap: Choose the word that fits.
+  وہ بہت [شرمیلا] ہے، کسی سے بات نہیں کرتا۔ | غصہ | قد = He is very shy, he does not talk to anyone.
+  ان کا [مزاج] بہت اچھا ہے۔ | بال | سست = He has a very good temperament.
+? {آپ کا مزاج کیسا ہے؟} is a polite question. What does it ask? | How you are | How tall you are | Whether you are angry | What you like | “How is your temperament?” is a formal “How are you?”
+
+= From birth to old age | Tell the story of a life. | words
+voc: Stages of a life
+  پیدا ہونا | paidā honā | to be born
+  پیدائش | paidāish | birth
+  لڑکپن | laṛakpan | boyhood, youth
+  جوانی | javānī | youth, prime of life
+  بڑھاپا | buṛhāpā | old age
+  موت | maut | death
+  انتقال | intiqāl | passing away, polite
+  منگنی | mangnī | engagement
+voc: Two more
+  مئی | maī | May
+  مرحوم | marhūm | the late, deceased
+  دہلی | dehlī | Delhi
+read: My grandmother
+  میری نانی دہلی میں پیدا ہوئیں۔ | merī nānī dehlī meñ paidā huīñ. | My grandmother was born in Delhi.
+  جوانی میں وہ لاہور آئیں۔ | javānī meñ voh lāhaur āīñ. | In her youth she came to Lahore.
+  یہاں ان کی شادی ہوئی۔ | yahāñ un kī shādī huī. | Here she got married.
+  ان کے پانچ بچے تھے۔ | un ke pāñch bachche the. | She had five children.
+  بڑھاپے میں وہ کتابیں پڑھتی تھیں۔ | buṛhāpe meñ voh kitābeñ paṛhtī thīñ. | In old age she used to read books.
+  پچھلے سال ان کا انتقال ہوا۔ | pichhle sāl un kā intiqāl huā. | Last year she passed away.
+order: Put her life in order.
+  Birth in Delhi
+  The move to Lahore
+  Marriage
+  Five children
+  Reading in old age
+> Of people, say {انتقال ہوا}. {مر گیا} “died” sounds hard. Of the dead many people add {مرحوم}, “the late”.
+build: Put the words in order.
+  آپ کہاں پیدا ہوئے؟ | āp kahāñ paidā hue? | Where were you born? (to a man)
+  ان کی منگنی ہو چکی ہے۔ | un kī mangnī ho chukī hai. | They are already engaged.
+gap: Choose the word that fits.
+  میری تاریخ [پیدائش] پانچ مئی ہے۔ | جوانی | موت = My date of birth is the fifth of May.
+  دادا کا [انتقال] ہو گیا۔ | منگنی | بڑھاپا = Grandfather passed away.
+? Which word is kind when you speak of a death? | {انتقال} | {مرنا} | {ختم ہونا} | {جانا} | It means “passing over”.
+
+= A wedding in the house | Read about a wedding and its days. | read
+A wedding in Pakistan and North India lasts several days. The names differ from place to place. These are the best known.
+voc: Wedding days
+  مہندی | mahndī | henna, the henna evening
+  بارات | bārāt | the groom’s procession
+  نکاح | nikāh | the marriage contract
+  ولیمہ | valīma | the groom’s dinner afterwards
+  دلہن | dulhan | bride
+  دولہا | dūlhā | groom
+  ڈھول | ḍhol | drum
+  جوڑا | joṛā | pair, set of clothes
+  رخصتی | ruḵhsatī | the bride’s farewell
+voc: To play and sing
+  بجا | bajā | play an instrument, stem
+  گا | gā | sing, stem
+  مبارک | mubārak | blessed, congratulations
+read: Maryam’s wedding
+  پہلے دن مہندی تھی۔ | pahle din mahndī thī. | The first day was the henna evening.
+  لڑکیاں ڈھول بجا رہی تھیں اور گا رہی تھیں۔ | laṛkiyāñ ḍhol bajā rahī thīñ aur gā rahī thīñ. | The girls were playing the drum and singing.
+  دوسرے دن بارات آئی اور نکاح ہوا۔ | dūsre din bārāt āī aur nikāh huā. | On the second day the procession came, and the marriage was made.
+  دلہن کا جوڑا لال تھا۔ | dulhan kā joṛā lāl thā. | The bride’s dress was red.
+  رخصتی کے وقت سب روئے۔ | ruḵhsatī ke vaqt sab roe. | At the farewell everyone cried.
+  تیسرے دن دولہا کے گھر والوں نے ولیمہ دیا۔ | tīsre din dūlhā ke ghar vāloñ ne valīma diyā. | On the third day the groom’s family gave the dinner.
+order: Put the wedding in order.
+  {مہندی}
+  {بارات}
+  {نکاح}
+  {رخصتی}
+  {ولیمہ}
+> To the couple you say {شادی مبارک ہو}, “may the wedding be blessed”.
+build: Put the words in order.
+  آپ کو شادی مبارک ہو۔ | āp ko shādī mubārak ho. | Congratulations on your wedding.
+  بارات دیر سے پہنچی۔ | bārāt der se pahuñchī. | The procession arrived late.
+gap: Choose the word that fits.
+  [دلہن] نے لال جوڑا پہنا۔ | ڈھول | بارات = The bride wore a red dress.
+  [ولیمہ] دولہا والے دیتے ہیں۔ | مہندی | رخصتی = The groom’s side gives the dinner.
+? At which moment does the bride leave her parents’ house? | {رخصتی} | {مہندی} | {نکاح} | {ولیمہ} | From {رخصت}, leave.
+
+= The body | Name parts of the body. | words
+voc: From head to foot
+  چہرہ | chahra | face
+  آنکھ | āñkh | eye
+  ناک | nāk | nose
+  منہ | muñh | mouth, face
+  دانت | dāñt | tooth
+  گلا | galā | throat, neck
+  ہاتھ | hāth | hand
+  انگلی | unglī | finger
+  پاؤں | pāoñ | foot
+  ٹانگ | ṭāng | leg
+  کمر | kamar | lower back, waist
+  گھٹنا | ghuṭnā | knee
+sort: Above or below the waist?
+  Above: {آنکھ} ; {ناک} ; {ہاتھ} ; {گلا}
+  Below: {پاؤں} ; {ٹانگ} ; {گھٹنا}
+match: What do you do with it?
+  {آنکھ} = see
+  {کان} = hear
+  {منہ} = eat and speak
+  {ہاتھ} = hold
+  {پاؤں} = walk
+build: Put the words in order.
+  کھانے سے پہلے ہاتھ دھوئیں۔ | khāne se pahle hāth dhoeñ. | Wash your hands before eating.
+  اس کی آنکھیں نیلی ہیں۔ | us kī āñkheñ nīlī haiñ. | Her eyes are blue.
+  بچے کا پہلا دانت نکلا۔ | bachche kā pahlā dāñt niklā. | The child’s first tooth came out.
+gap: Choose the word that fits.
+  جوتے [پاؤں] میں پہنتے ہیں۔ | ہاتھ | ناک = Shoes are worn on the feet.
+  ٹوپی [سر] پر ہے۔ | گلا | کمر = The cap is on the head.
+? {چہرہ} and {منہ} can both mean face. Which one also means mouth? | {منہ} | {چہرہ} | Both | Neither | {منہ دھونا} is to wash the face.
+
+= At the doctor | Explain what hurts. | talk
+voc: At the clinic
+  علاج | ilāj | treatment
+  مریض | marīz | patient
+  کھانسی | khāñsī | cough
+  زکام | zukām | cold, runny nose
+  گولی | golī | pill, bullet
+  نسخہ | nusḵha | prescription, recipe
+  پرہیز | parhez | avoiding certain food or things
+  محسوس | mahsūs | felt
+talk: Three days of fever
+  Doctor: کیا تکلیف ہے؟ | kyā taklīf hai? | What is the trouble?
+  Umar: مجھے تین دن سے بخار ہے اور گلے میں درد ہے۔ | mujhe tīn din se buḵhār hai aur gale meñ dard hai. | I have had a fever for three days, and my throat hurts.
+  Doctor: کھانسی بھی ہے؟ | khāñsī bhī hai? | Do you have a cough too?
+  Umar: جی، رات کو زیادہ ہوتی ہے۔ | jī, rāt ko zyāda hotī hai. | Yes, it is worse at night.
+  Doctor: منہ کھولیں۔ گلا خراب ہے۔ | muñh kholeñ. galā ḵharāb hai. | Open your mouth. The throat is inflamed.
+  Doctor: یہ گولی دن میں دو دفعہ کھانے کے بعد لیں۔ | ye golī din meñ do dafā khāne ke bād leñ. | Take this pill twice a day after food.
+  Umar: کیا میں ٹھنڈا پانی پی سکتا ہوں؟ | kyā maiñ ṭhanḍā pānī pī saktā hūñ? | Can I drink cold water?
+  Doctor: نہیں، پرہیز کریں۔ | nahīñ, parhez kareñ. | No, avoid it.
+> For something that began earlier and still goes on, use {سے} with the present: {تین دن سے بخار ہے}.
+> These are phrases for language practice, not medical advice.
+build: Put the words in order.
+  مجھے کل سے کھانسی ہے۔ | mujhe kal se khāñsī hai. | I have had a cough since yesterday.
+  میری کمر میں درد ہے۔ | merī kamar meñ dard hai. | I have pain in my back.
+  دوا دن میں تین دفعہ لیں۔ | davā din meñ tīn dafā leñ. | Take the medicine three times a day.
+gap: Choose the word that fits.
+  ڈاکٹر نے [نسخہ] لکھا۔ | مریض | کھانسی = The doctor wrote a prescription.
+  میں دو ہفتے [سے] بیمار ہوں۔ | کو | تک = I have been ill for two weeks.
+? {تین دن سے بخار ہے}: is the fever over? | No, it began three days ago and goes on | Yes, it lasted three days | It will last three days | It comes every three days | Present tense with {سے}.
+
+= Accident and recovery | Tell what happened and how someone is now. | read
+voc: Hurt and healed
+  زخمی | zaḵhmī | injured
+  چوٹ | choṭ | injury, blow
+  ہڈی | haḍḍī | bone
+  خون | ḵhūn | blood
+  پٹی | paṭṭī | bandage
+  آپریشن | āpreshan | operation
+  صحت یاب | sehat yāb | recovered
+  ایمبولینس | aimbūlains | ambulance
+  خیریت | ḵhairiyat | well-being
+voc: More for the message below
+  سائیکل | sāikal | bicycle
+  ٹکر | ṭakkar | collision
+  ماری | mārī | hit, struck, feminine
+voc: Wounds
+  زخم | zaḵhm | wound
+  باندھو | bāñdho | tie, to a friend
+  شکر | shukr | thanks
+read: A message about Ali
+  کل علی کا حادثہ ہوا۔ | kal alī kā hādsa huā. | Ali had an accident yesterday.
+  ایک گاڑی نے اس کی سائیکل کو ٹکر ماری۔ | ek gāṛī ne us kī sāikal ko ṭakkar mārī. | A car hit his bicycle.
+  اس کے پاؤں کی ہڈی ٹوٹ گئی۔ | us ke pāoñ kī haḍḍī ṭūṭ gaī. | A bone in his foot broke.
+  ایمبولینس دس منٹ میں آ گئی۔ | aimbūlains das minaṭ meñ ā gaī. | The ambulance came within ten minutes.
+  رات کو آپریشن ہوا اور اب وہ ٹھیک ہے۔ | rāt ko āpreshan huā aur ab voh ṭhīk hai. | The operation was at night, and now he is fine.
+  ڈاکٹر کہتے ہیں کہ وہ دو مہینے میں صحت یاب ہو جائے گا۔ | ḍākṭar kahte haiñ ke voh do mahīne meñ sehat yāb ho jāegā. | The doctors say he will recover in two months.
+order: Put the events in order.
+  A car hits the bicycle.
+  The bone breaks.
+  The ambulance comes.
+  The operation takes place.
+  Two months of recovery.
+build: Put the words in order.
+  مجھے چوٹ لگی ہے۔ | mujhe choṭ lagī hai. | I am hurt.
+  اللہ کا شکر ہے، سب خیریت ہے۔ | allāh kā shukr hai, sab ḵhairiyat hai. | Thank God, all is well.
+gap: Choose the word that fits.
+  زخم پر [پٹی] باندھو۔ | ہڈی | خون = Tie a bandage on the wound.
+  کیا کوئی [زخمی] ہے؟ | آپریشن | خیریت = Is anyone injured?
+? A friend asks {خیریت؟} with a worried face. What does he want to know? | Whether all is well | Where you are going | What it costs | Whether you are ready | One word for “Is everything all right?”
+
+= Healthy habits | Talk about what is good for you. | words
+voc: For a long life
+  غذا | ġizā | nourishment, diet
+  تازہ | tāza | fresh
+  نیند پوری کرنا | nīnd pūrī karnā | to sleep enough
+  وزن | vazn | weight
+  کمزور | kamzor | weak
+  طاقت | tāqat | strength
+  مفید | mufīd | useful, good for
+  نقصان دہ | nuqsān deh | harmful
+  چہل قدمی | chahl qadmī | stroll, walk
+voc: More of the same family
+  بیماری | bīmārī | illness
+  پورا | pūrā | whole, complete
+  پوری | pūrī | whole, complete, feminine
+sort: Good or bad for the body?
+  {مفید}: {تازہ پھل} ; {چہل قدمی} ; {نیند}
+  {نقصان دہ}: {سگریٹ} ; {زیادہ چینی}
+build: Put the words in order.
+  تازہ سبزی صحت کے لیے مفید ہے۔ | tāza sabzī sehat ke liye mufīd hai. | Fresh vegetables are good for the health.
+  سگریٹ پینا نقصان دہ ہے۔ | sigreṭ pīnā nuqsān deh hai. | Smoking is harmful.
+  میں شام کو چہل قدمی کرتی ہوں۔ | maiñ shām ko chahl qadmī kartī hūñ. | I take a walk in the evening. (a woman)
+gap: Choose the word that fits.
+  بیماری کے بعد وہ [کمزور] ہے۔ | تازہ | مفید = He is weak after the illness.
+  یہ روٹی [تازہ] ہے۔ | کمزور | وزن = This bread is fresh.
+match: Match the adjective and the noun made from it.
+  {بیمار} = {بیماری}
+  {کمزور} = {کمزوری}
+  {جوان} = {جوانی}
+  {آسان} = {آسانی}
+? {کمزور} is {کم} + {زور}. What does {زور} mean? | Force | Food | Sleep | Bone | “Little force” is weak.
+
+= Get well soon | Visit someone who is ill. | talk
+Visiting the sick, {عیادت}, is a duty of friendship. You bring fruit, stay a short while and wish the person health.
+voc: At the bedside
+  عیادت | iyādat | visiting the sick
+  طبیعت | tabīat | how one feels, state of health
+  دعا | duā | prayer
+  شفا | shifā | cure, healing
+  جلد | jald | soon
+  پریشان | pareshān | worried
+  بہتر | behtar | better
+  کمی | kamī | lack
+talk: By the bed
+  Sara: السلام علیکم خالہ! اب آپ کی طبیعت کیسی ہے؟ | assalāmu alaikum ḵhāla! ab āp kī tabīat kaisī hai? | Hello, aunt! How are you feeling now?
+  Aunt: اللہ کا شکر ہے، کل سے بہتر ہے۔ | allāh kā shukr hai, kal se behtar hai. | Thank God, better than yesterday.
+  Sara: ہم سب آپ کے لیے پریشان تھے۔ | ham sab āp ke liye pareshān the. | We were all worried about you.
+  Aunt: آپ نے کیوں تکلیف کی؟ | āp ne kyoñ taklīf kī? | Why did you go to the trouble?
+  Sara: کوئی تکلیف نہیں۔ یہ پھل آپ کے لیے ہیں۔ | koī taklīf nahīñ. ye phal āp ke liye haiñ. | It is no trouble. This fruit is for you.
+  Aunt: جیتی رہو بیٹی۔ | jītī raho beṭī. | Live long, daughter.
+  Sara: اللہ آپ کو جلد شفا دے۔ | allāh āp ko jald shifā de. | May God heal you soon.
+> {جیتی رہو}, “keep living”, is a blessing from an older person. To a boy it is {جیتے رہو}.
+match: What do you say?
+  To ask how a sick person feels = {اب طبیعت کیسی ہے؟}
+  To wish recovery = {اللہ آپ کو شفا دے}
+  To thank for a kind visit = {آپ نے کیوں تکلیف کی؟}
+  To bless a young visitor = {جیتے رہو}
+build: Put the words in order.
+  میری طبیعت ٹھیک نہیں ہے۔ | merī tabīat ṭhīk nahīñ hai. | I do not feel well.
+  ہمارے لیے دعا کریں۔ | hamāre liye duā kareñ. | Pray for us.
+gap: Choose the word that fits.
+  آپ [پریشان] نہ ہوں۔ | شفا | عیادت = Do not worry.
+  وہ کل سے [بہتر] ہے۔ | دعا | کمی = He is better than yesterday.
+? {آپ نے کیوں تکلیف کی؟} Is the aunt angry? | No, it is a polite thank-you | Yes, she wanted to sleep | Yes, the fruit is bad | She does not know Sara | It says: you should not have troubled yourself for me.
+
+= At school | Talk about school and subjects. | words
+voc: Lessons
+  مضمون | mazmūn | subject, essay
+  ریاضی | riyāzī | mathematics
+  سائنس | sāins | science
+  جماعت | jamāat | class, group
+  سبق | sabaq | lesson
+  تعلیم | tālīm | education
+  کاپی | kāpī | notebook, copy
+  ہوم ورک | hom vark | homework
+  حاضر | hāzir | present
+voc: Order words
+  پسندیدہ | pasandīda | favorite
+  پانچواں | pāñchvāñ | fifth
+  پانچویں | pāñchvīñ | fifth, feminine
+  چھٹا | chhaṭā | sixth
+sort: Person, place or subject?
+  Person: {استاد} ; {طالب علم}
+  Place: {جماعت} ; {یونیورسٹی}
+  Subject: {ریاضی} ; {تاریخ} ; {سائنس}
+build: Put the words in order.
+  میرا پسندیدہ مضمون تاریخ ہے۔ | merā pasandīda mazmūn tārīḵh hai. | My favorite subject is history.
+  آج کا سبق مشکل تھا۔ | āj kā sabaq mushkil thā. | Today’s lesson was difficult.
+  وہ پانچویں جماعت میں پڑھتی ہے۔ | voh pāñchvīñ jamāat meñ paṛhtī hai. | She studies in the fifth class.
+> From five on, add {واں}: {ساتواں} seventh, {دسواں} tenth. {چھٹا}, sixth, is the odd one.
+gap: Choose the word that fits.
+  استاد نے [سبق] پڑھایا۔ | حاضر | جماعت = The teacher taught the lesson.
+  کیا سب بچے [حاضر] ہیں؟ | کاپی | مضمون = Are all the children present?
+  یہ میری [پانچویں] کتاب ہے۔ | پانچواں | پانچ = This is my fifth book.
+? {مضمون} has two meanings. Which? | Subject and essay | Lesson and teacher | Class and group | Notebook and pen | {ایک مضمون لکھو}: write an essay.
+
+= Learning and passing | Speak about study, exams and results. | talk
+voc: Exam time
+  تیاری | tayyārī | preparation
+  یاد کرنا | yād karnā | to memorize
+  پاس | pās | passed, near
+  فیل | fel | failed
+  نمبر | nambar | number, marks
+  ڈگری | ḍigrī | degree
+  داخلہ | dāḵhila | entry, admission
+  وظیفہ | vazīfa | scholarship, stipend
+  گھبراہٹ | ghabrāhaṭ | nervousness
+voc: More for the talk below
+  باب | bāb | chapter
+  باقی | bāqī | remaining, the rest
+  لیے | liye | took, several; also in {کے لیے}
+talk: The day before
+  Ali: امتحان کی تیاری کیسی ہے؟ | imtihān kī tayyārī kaisī hai? | How is the exam preparation?
+  Maryam: دو باب یاد کر لیے ہیں، تین باقی ہیں۔ | do bāb yād kar liye haiñ, tīn bāqī haiñ. | I have learned two chapters, three are left.
+  Ali: گھبراہٹ ہو رہی ہے؟ | ghabrāhaṭ ho rahī hai? | Are you nervous?
+  Maryam: بہت! اگر میں فیل ہو گئی تو وظیفہ نہیں ملے گا۔ | bahut! agar maiñ fel ho gaī to vazīfa nahīñ milegā. | Very! If I fail, I will not get the scholarship.
+  Ali: تم ضرور پاس ہو گی۔ تم نے محنت کی ہے۔ | tum zarūr pās hogī. tum ne mehnat kī hai. | You will surely pass. You have worked hard.
+build: Put the words in order.
+  اس نے اچھے نمبر لیے۔ | us ne achchhe nambar liye. | He got good marks.
+  مجھے یونیورسٹی میں داخلہ ملا۔ | mujhe yūnivarsiṭī meñ dāḵhila milā. | I got admission to the university.
+  نتیجہ کل آئے گا۔ | natīja kal āegā. | The result will come tomorrow.
+order: Put the road to a degree in order.
+  {داخلہ}
+  {پڑھائی}
+  {امتحان}
+  {نتیجہ}
+  {ڈگری}
+gap: Choose the word that fits.
+  صرف ایک باب [باقی] ہے۔ | فیل | وظیفہ = Only one chapter is left.
+  وہ امتحان میں [پاس] ہو گئی۔ | باقی | یاد = She passed the exam.
+? {مجھے داخلہ ملا}: who acts in the grammar? | The admission, it “was found” to me | I act, I took it | The university gave it | Nobody can say | {ملنا} is the usual “to get”.
+
+= At work | Name jobs and talk about the office. | words
+voc: Jobs and offices
+  پیشہ | pesha | profession
+  ملازم | mulāzim | employee
+  تنخواہ | tanḵhvāh | salary | Said tanḵhāh.
+  افسر | afsar | officer, boss
+  صحافی | sahāfī | journalist
+  مزدور | mazdūr | laborer
+  انٹرویو | inṭarviyū | interview
+  تجربہ | tajruba | experience, experiment
+  اجلاس | ijlās | meeting
+voc: Two forms
+  ملتی | miltī | is found, one gets, feminine
+  پہلی | pahlī | first, feminine
+  استعفیٰ | istīfā | resignation
+match: Who does it?
+  {صحافی} = writes for a newspaper
+  {درزی} = sews clothes
+  {کسان} = works in the fields
+  {وکیل} = speaks in court
+  {مزدور} = carries and builds
+build: Put the words in order.
+  آپ کا پیشہ کیا ہے؟ | āp kā pesha kyā hai? | What is your profession?
+  مجھے پانچ سال کا تجربہ ہے۔ | mujhe pāñch sāl kā tajruba hai. | I have five years of experience.
+  تنخواہ پہلی تاریخ کو ملتی ہے۔ | tanḵhvāh pahlī tārīḵh ko miltī hai. | The salary comes on the first.
+gap: Choose the word that fits.
+  کل میرا [انٹرویو] ہے۔ | تنخواہ | مزدور = I have an interview tomorrow.
+  دس بجے [اجلاس] ہے۔ | افسر | تجربہ = There is a meeting at ten.
+sort: Before you get the job, or after?
+  Before: {انٹرویو}
+  After: {تنخواہ} ; {اجلاس} ; {استعفیٰ}
+? How do you say “I am a journalist by profession”? | {میں پیشے سے صحافی ہوں} | {میں صحافی کا پیشہ ہوں} | {میرا صحافی پیشہ ہیں} | {مجھے صحافی پیشہ ہے} | “By profession” is {پیشے سے} or {پیشے کے لحاظ سے}.
+
+= A job interview | Answer questions about yourself. | talk
+voc: To present yourself
+  تعارف | taāruf | introduction
+  مکمل | mukammal | complete
+  ادارہ | idāra | institution, firm
+  ذمہ داری | zimme dārī | responsibility
+  صلاحیت | salāhiyat | ability
+  خوبی | ḵhūbī | good quality
+  خامی | ḵhāmī | shortcoming
+  توقع | tavaqqo | expectation
+voc: More for the talk below
+  کروائیے | karvāiye | please have done, please give
+  اطلاع | ittilā | information, notice
+  ادارے | idāre | institutions, or firm before a small word
+talk: Please introduce yourself
+  Officer: اپنا تعارف کروائیے۔ | apnā taāruf karvāiye. | Please introduce yourself.
+  Sara: میرا نام سارہ ہے۔ میں نے پچھلے سال تعلیم مکمل کی۔ | merā nām sāra hai. maiñ ne pichhle sāl tālīm mukammal kī. | My name is Sara. I completed my education last year.
+  Officer: کیا آپ کو کام کا تجربہ ہے؟ | kyā āp ko kām kā tajruba hai? | Do you have work experience?
+  Sara: جی، میں ایک سال سے ایک اخبار میں کام کر رہی ہوں۔ | jī, maiñ ek sāl se ek aḵhbār meñ kām kar rahī hūñ. | Yes, I have been working at a newspaper for a year.
+  Officer: آپ یہاں کیوں آنا چاہتی ہیں؟ | āp yahāñ kyoñ ānā chāhtī haiñ? | Why do you want to come here?
+  Sara: مجھے آپ کے ادارے کا کام بہت پسند ہے، اور میں نئی چیزیں سیکھنا چاہتی ہوں۔ | mujhe āp ke idāre kā kām bahut pasand hai, aur maiñ naī chīzeñ sīkhnā chāhtī hūñ. | I like the work of your firm very much, and I want to learn new things.
+  Officer: ہم آپ کو جلد اطلاع دیں گے۔ | ham āp ko jald ittilā deñge. | We will let you know soon.
+sort: Is it a good quality or a shortcoming?
+  {خوبی}: {محنتی ہونا} ; {وقت پر آنا}
+  {خامی}: {سست ہونا} ; {دیر سے آنا}
+build: Put the words in order.
+  میں یہ ذمہ داری لے سکتی ہوں۔ | maiñ ye zimme dārī le saktī hūñ. | I can take this responsibility. (a woman)
+  میں نے تعلیم لاہور میں مکمل کی۔ | maiñ ne tālīm lāhaur meñ mukammal kī. | I completed my education in Lahore.
+gap: Choose the word that fits.
+  ہم آپ کو [اطلاع] دیں گے۔ | خامی | ادارہ = We will let you know.
+  میں دو سال سے یہاں کام کر [رہا] ہوں۔ | چکا | سکا = I have been working here for two years. (a man)
+? Sara has worked there for a year and still does. Which form says so? | {کر رہی ہوں} with {سے} | {کیا تھا} with {پہلے} | {کروں گی} with {بعد} | {کر چکی ہوں} alone | {ایک سال سے ... کر رہی ہوں}.
+
+= First day at the office | Read a diary page. | read
+voc: On the page
+  ڈائری | ḍāirī | diary
+  ساتھی | sāthī | companion, colleague
+  استقبال | istiqbāl | welcome
+  گھل مل | ghul mil | mix, get on with people
+  کمپیوٹر | kampyūṭar | computer
+  مصروفیت | masrūfiyat | being busy
+  تھکن | thakan | tiredness
+  اطمینان | itmīnān | contentment, calm
+voc: From the page
+  گرم جوشی | garm joshī | warmth, enthusiasm
+  سمجھایا | samjhāyā | explained
+  جنوری | janvarī | January
+read: The fourth of January
+  آج دفتر میں میرا پہلا دن تھا۔ | āj daftar meñ merā pahlā din thā. | Today was my first day at the office.
+  صبح مجھے بہت گھبراہٹ تھی۔ | subh mujhe bahut ghabrāhaṭ thī. | In the morning I was very nervous.
+  لیکن ساتھیوں نے گرم جوشی سے میرا استقبال کیا۔ | lekin sāthiyoñ ne garm joshī se merā istiqbāl kiyā. | But the colleagues welcomed me warmly.
+  افسر نے مجھے میرا کام سمجھایا۔ | afsar ne mujhe merā kām samjhāyā. | The boss explained my work to me.
+  دوپہر کو ہم نے ساتھ کھانا کھایا۔ | dopahr ko ham ne sāth khānā khāyā. | At noon we ate together.
+  اب تھکن ہے، لیکن دل میں اطمینان ہے۔ | ab thakan hai, lekin dil meñ itmīnān hai. | Now I am tired, but my heart is at peace.
+order: How did the feeling change?
+  Nervous in the morning
+  Welcomed by colleagues
+  Shown the work
+  Lunch together
+  Tired but content
+build: Put the words in order.
+  انہوں نے ہمارا استقبال کیا۔ | unhoñ ne hamārā istiqbāl kiyā. | They welcomed us.
+  میرے ساتھی بہت اچھے ہیں۔ | mere sāthī bahut achchhe haiñ. | My colleagues are very nice.
+  میں روز ڈائری لکھتی ہوں۔ | maiñ roz ḍāirī likhtī hūñ. | I write a diary every day. (a woman)
+gap: Choose the word that fits.
+  دل میں [اطمینان] ہے۔ | کمپیوٹر | استقبال = There is calm in the heart.
+  استاد نے سبق [سمجھایا]۔ | سمجھا | سمجھ = The teacher explained the lesson.
+? {سمجھنا} is to understand. What is {سمجھانا}? | To make someone understand | To understand each other | To misunderstand | To be understood | The long ā in the stem makes someone else do it. You will study this in the next category.
+
+= House hunting | Look for a flat and ask the right questions. | talk
+voc: The flat
+  مکان | makān | house, building
+  فلیٹ | flaiṭ | flat, apartment
+  کرائے پر | kirāe par | for rent
+  ایڈوانس | aiḍvāns | advance payment, deposit
+  بجلی | bijlī | electricity, lightning
+  گیس | gais | gas
+  لوڈ شیڈنگ | loḍ sheḍing | planned power cut
+  روشن | raushan | bright
+  ہوادار | havādār | airy
+voc: More for the talk below
+  الگ | alag | separate
+  سوچنے | sochne | thinking, before a small word
+  منتقل | muntaqil | moved, shifted
+talk: Seeing a flat
+  Umar: کیا یہ فلیٹ کرائے پر ہے؟ | kyā ye flaiṭ kirāe par hai? | Is this flat for rent?
+  Owner: جی، دو کمرے، باورچی خانہ اور غسل خانہ۔ | jī, do kamre, bāvarchī ḵhāna aur ġusl ḵhāna. | Yes, two rooms, a kitchen and a bathroom.
+  Umar: کرایہ کتنا ہے؟ | kirāya kitnā hai? | How much is the rent?
+  Owner: چالیس ہزار، اور دو مہینے کا ایڈوانس۔ | chālīs hazār, aur do mahīne kā aiḍvāns. | Forty thousand, and two months in advance.
+  Umar: کیا بجلی اور گیس کا بل الگ ہے؟ | kyā bijlī aur gais kā bil alag hai? | Is the electricity and gas bill separate?
+  Owner: جی ہاں، الگ ہے۔ | jī hāñ, alag hai. | Yes, it is separate.
+  Umar: کمرے روشن ہیں۔ مجھے سوچنے کا وقت دیں۔ | kamre raushan haiñ. mujhe sochne kā vaqt deñ. | The rooms are bright. Give me time to think.
+sort: Good news or bad news about a flat?
+  Good: {روشن} ; {ہوادار} ; {سستا}
+  Bad: {لوڈ شیڈنگ} ; {شور} ; {تنگ}
+build: Put the words in order.
+  ہم نئے گھر میں منتقل ہو گئے۔ | ham nae ghar meñ muntaqil ho gae. | We moved to a new house.
+  کیا بل کرائے میں شامل ہے؟ | kyā bil kirāe meñ shāmil hai? | Is the bill included in the rent?
+gap: Choose the word that fits.
+  مجھے مکان [کرائے] پر چاہیے۔ | بجلی | ہوادار = I need a house for rent.
+  گیس کا بل [الگ] ہے۔ | روشن | تنگ = The gas bill is separate.
+? {بجلی چلی گئی} is heard often. What happened? | The power went out | Lightning struck | The bill arrived | The lamp was sold | “The electricity went.”
+
+= Around the house | Talk about chores and repairs. | words
+voc: Work at home
+  جھاڑو | jhāṛū | broom
+  برتن | bartan | dishes, pots
+  دھونا | dhonā | to wash
+  استری | istrī | iron for clothes
+  نل | nal | tap
+  مرمت | marammat | repair
+  ٹپک | ṭapak | drip, stem
+  صفائی | safāī | cleaning, cleanliness
+  پلمبر | palambar | plumber
+voc: Turns
+  باری | bārī | turn
+  دھوئے | dhoe | washed, several; wash, with {وہ}
+  کپڑوں | kapṛoñ | clothes, before a small word
+match: Match the chore and the tool.
+  sweeping = {جھاڑو}
+  smooth clothes = {استری}
+  a leaking pipe = {پلمبر}
+  watering plants = {نل}
+build: Put the words in order.
+  نل سے پانی ٹپک رہا ہے۔ | nal se pānī ṭapak rahā hai. | Water is dripping from the tap.
+  برتن کون دھوئے گا؟ | bartan kaun dhoegā? | Who will wash the dishes?
+  چھت کی مرمت کرنی ہے۔ | chhat kī marammat karnī hai. | The roof has to be repaired.
+gap: Choose the word that fits.
+  کپڑوں پر [استری] کرو۔ | نل | برتن = Iron the clothes.
+  گھر کی [صفائی] ہو چکی ہے۔ | پلمبر | جھاڑو = The house has been cleaned.
+talk: Whose turn?
+  Sara: آج برتن دھونے کی باری کس کی ہے؟ | āj bartan dhone kī bārī kis kī hai? | Whose turn is it to wash the dishes today?
+  Ali: عمر کی! | umar kī! | Umar’s!
+  Umar: میں نے کل دھوئے تھے۔ | maiñ ne kal dhoe the. | I washed them yesterday.
+  Sara: تو آج علی دھوئے گا اور عمر صفائی کرے گا۔ | to āj alī dhoegā aur umar safāī karegā. | Then today Ali will wash up, and Umar will clean.
+? {میری باری ہے} is also useful in a line. What does it say? | It is my turn | I am late | I was first | This is my place | {باری} is turn.
+
+= Good neighbors | Ask for and offer small favors. | talk
+voc: Next door
+  ہمسایہ | hamsāya | neighbor
+  ادھار | udhār | loan of a small thing or money
+  واپس کرنا | vāpas karnā | to give back
+  احسان | ehsān | favor, kindness
+  زحمت | zahmat | trouble, polite
+  شرمندہ | sharminda | ashamed, embarrassed
+  خدمت | ḵhidmat | service
+  بلا تکلف | bilā takalluf | without formality
+voc: More for the talk below
+  تھوڑی | thoṛī | a little, feminine
+  دوں | dūñ | give, with {میں}
+  ہمسائے | hamsāe | neighbors
+talk: Some sugar, please
+  Sara: معاف کیجیے، زحمت دے رہی ہوں۔ تھوڑی چینی ادھار مل سکتی ہے؟ | māf kījiye, zahmat de rahī hūñ. thoṛī chīnī udhār mil saktī hai? | Excuse me for troubling you. Could I borrow a little sugar?
+  Neighbor: کیوں نہیں! کتنی چاہیے؟ | kyoñ nahīñ! kitnī chāhiye? | Why not! How much do you need?
+  Sara: بس ایک کپ۔ کل واپس کر دوں گی۔ | bas ek kap. kal vāpas kar dūñgī. | Just one cup. I will return it tomorrow.
+  Neighbor: اس کی ضرورت نہیں۔ اور کوئی خدمت؟ | is kī zarūrat nahīñ. aur koī ḵhidmat? | There is no need. Can I do anything else for you?
+  Sara: آپ نے بہت احسان کیا۔ | āp ne bahut ehsān kiyā. | You have done me a great favor.
+  Neighbor: شرمندہ نہ کریں۔ | sharminda na kareñ. | Please do not embarrass me.
+> {شرمندہ نہ کریں} is a warm way to refuse thanks.
+match: Match the line and its use.
+  {زحمت دے رہی ہوں} = before asking a favor
+  {کیوں نہیں!} = agreeing gladly
+  {آپ نے احسان کیا} = giving deep thanks
+  {شرمندہ نہ کریں} = answering thanks
+build: Put the words in order.
+  میں کل پیسے واپس کر دوں گا۔ | maiñ kal paise vāpas kar dūñgā. | I will give the money back tomorrow. (a man)
+  آپ کی کیا خدمت کروں؟ | āp kī kyā ḵhidmat karūñ? | What can I do for you?
+gap: Choose the word that fits.
+  مجھے سو روپے [ادھار] دے دو۔ | خدمت | زحمت = Lend me a hundred rupees.
+  ہمارے [ہمسائے] اچھے ہیں۔ | احسان | شرمندہ = Our neighbors are nice.
+? {ہمسایہ} is {ہم} “same” + {سایہ}. What does {سایہ} mean? | Shadow | Street | Wall | House | A neighbor shares your shadow.
+
+= Coming to dinner | Invite, accept and be a good guest. | talk
+voc: Invitations
+  تشریف لانا | tashrīf lānā | to come, very polite
+  تشریف رکھنا | tashrīf rakhnā | to sit, very polite
+  قبول | qabūl | accepted
+  معذرت | māzirat | apology, regrets
+  موقع | mauqā | occasion, chance
+  کھیر | khīr | rice pudding
+  بریانی | biryānī | biryani
+  لذیذ | lazīz | delicious
+voc: More for the talk below
+  خاص | ḵhās | special
+  ہاں | hāñ | yes; place, in {ہمارے ہاں}
+  جمعے | jume | Friday, before a small word
+talk: Next Friday
+  Umar: جمعے کو ہمارے ہاں کھانے پر تشریف لائیے۔ | jume ko hamāre hāñ khāne par tashrīf lāiye. | Please come to our place for dinner on Friday.
+  Ali: بہت شکریہ، ہم ضرور آئیں گے۔ کس موقع پر؟ | bahut shukriya, ham zarūr āeñge. kis mauqe par? | Thank you very much, we will certainly come. What is the occasion?
+  Umar: کوئی خاص موقع نہیں، بس ملنا ہے۔ | koī ḵhās mauqā nahīñ, bas milnā hai. | No special occasion, just to meet.
+  Ali: ہم کیا لائیں؟ | ham kyā lāeñ? | What shall we bring?
+  Umar: صرف اپنی بھوک! | sirf apnī bhūk! | Only your hunger!
+> {ہمارے ہاں} means “at our place, among us”.
+sort: Plain or very polite?
+  Plain: {آنا} ; {بیٹھنا}
+  Very polite: {تشریف لانا} ; {تشریف رکھنا}
+build: Put the words in order.
+  تشریف رکھیے۔ | tashrīf rakhiye. | Please have a seat.
+  کھانا بہت لذیذ تھا۔ | khānā bahut lazīz thā. | The food was delicious.
+  معذرت، ہم نہیں آ سکیں گے۔ | māzirat, ham nahīñ ā sakeñge. | Our regrets, we will not be able to come.
+gap: Choose the word that fits.
+  کوئی [خاص] بات نہیں۔ | قبول | کھیر = It is nothing special.
+  ہم نے دعوت [قبول] کی۔ | موقع | لذیذ = We accepted the invitation.
+? A host says {تشریف رکھیے}. What should you do? | Sit down | Come in later | Leave your gift | Start to eat | Literally “place your honor”.
+
+= A home remembered | Read a longer text about a house and its people. | read
+voc: For the text
+  صحن | sahn | courtyard
+  آنگن | āngan | courtyard, of a home
+  نیم | nīm | neem tree
+  چارپائی | chārpāī | string bed
+  سایہ | sāya | shade, shadow
+  خوشبو | ḵhushbū | fragrance
+  شرارت | sharārat | mischief
+  ڈانٹ | ḍāñṭ | scolding
+  یادیں | yādeñ | memories
+voc: More for the text below
+  سائے | sāe | shade, before a small word
+  اونچی | ūñchī | high, tall, feminine
+  نہیں رہا | nahīñ rahā | is no more, masculine
+read: My grandfather’s house
+  دادا کے پرانے مکان میں ایک بڑا صحن تھا۔ | dādā ke purāne makān meñ ek baṛā sahn thā. | In my grandfather’s old house there was a big courtyard.
+  صحن کے درمیان نیم کا درخت تھا۔ | sahn ke darmiyān nīm kā daraḵht thā. | In the middle of the courtyard was a neem tree.
+  گرمیوں میں سب اس کے سائے میں بیٹھتے تھے۔ | garmiyoñ meñ sab us ke sāe meñ baiṭhte the. | In summer everyone used to sit in its shade.
+  باورچی خانے سے روٹی کی خوشبو آتی تھی۔ | bāvarchī ḵhāne se roṭī kī ḵhushbū ātī thī. | The smell of bread used to come from the kitchen.
+  ہم بچے شرارت کرتے اور دادی سے ڈانٹ کھاتے۔ | ham bachche sharārat karte aur dādī se ḍāñṭ khāte. | We children got up to mischief and got scolded by grandmother.
+  اب وہاں ایک اونچی عمارت ہے۔ | ab vahāñ ek ūñchī imārat hai. | Now there is a tall building there.
+  درخت نہیں رہا، لیکن اس کی یادیں باقی ہیں۔ | daraḵht nahīñ rahā, lekin us kī yādeñ bāqī haiñ. | The tree is gone, but its memories remain.
+> In a run of past habits, {تھا} can be left out: {شرارت کرتے اور ڈانٹ کھاتے}. In Urdu one “eats” a scolding.
+sort: Then or now?
+  Then: a courtyard ; a neem tree ; the smell of bread
+  Now: a tall building ; only memories
+build: Put the words in order.
+  بچے شرارت کر رہے ہیں۔ | bachche sharārat kar rahe haiñ. | The children are up to mischief.
+  مجھے وہ گھر یاد ہے۔ | mujhe voh ghar yād hai. | I remember that house.
+  پھولوں کی خوشبو آ رہی ہے۔ | phūloñ kī ḵhushbū ā rahī hai. | There is a smell of flowers.
+gap: Choose the word that fits.
+  ہم درخت کے [سائے] میں بیٹھے۔ | خوشبو | ڈانٹ = We sat in the shade of the tree.
+  بچپن کی [یادیں] باقی ہیں۔ | چارپائی | صحن = The memories of childhood remain.
+? What does {درخت نہیں رہا} say? | The tree is no longer there | The tree did not grow | Nobody sat under it | The tree is not tall | {رہنا} is to remain.
