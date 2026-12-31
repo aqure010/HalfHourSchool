@@ -1,0 +1,686 @@
+= The language of an office | Read official Urdu, دفتری اردو. | read
+Official Urdu avoids “I”. It uses the passive, fixed openings and long noun phrases. Learn a few frames, and most notices open up.
+voc: In the file
+  مراسلہ نمبر | murāsla nambar | letter number
+  بحوالہ | bahavāla | with reference to
+  مطلع کیا جاتا ہے | muttala kiyā jātā hai | is hereby informed
+  منسوب | mansūb | attributed, ascribed
+  نوٹیفیکیشن | noṭifikeshan | notification
+  زیر دستخطی | zer-e dastḵhatī | the undersigned
+  نقل برائے اطلاع | naql barāe ittilā | copy for information
+voc: From the circular
+  ملازمین | mulāzimīn | employees
+  تاحکم ثانی | tā hukm-e sānī | until further orders
+  نافذ | nāfiz | in force
+match: Match the office phrase and plain Urdu.
+  {مطلع کیا جاتا ہے کہ} = {بتایا جاتا ہے کہ}
+  {زیر دستخطی} = {میں}
+  {بحوالہ} = {کے بارے میں}
+  {تاحکم ثانی} = {جب تک نیا حکم نہ آئے}
+read: A circular
+  تمام ملازمین کو مطلع کیا جاتا ہے کہ دفتر کے اوقات تبدیل کر دیے گئے ہیں۔ | tamām mulāzimīn ko muttala kiyā jātā hai ke daftar ke auqāt tabdīl kar die gae haiñ. | All employees are informed that office hours have been changed.
+  نئے اوقات یکم جولائی سے تاحکم ثانی نافذ رہیں گے۔ | nae auqāt yakum jūlāī se tā hukm-e sānī nāfiz raheñge. | The new hours will be in force from the first of July until further orders.
+gap: Choose the word that fits.
+  نیا قانون آج سے [نافذ] ہے۔ | بحوالہ | منسوب = The new law is in force from today.
+  آپ کو [مطلع] کیا جاتا ہے۔ | نافذ | مراسلہ = You are hereby informed.
+build: Put the words in order.
+  دفتر تاحکم ثانی بند رہے گا۔ | daftar tā hukm-e sānī band rahegā. | The office will remain closed until further orders.
+  تمام ملازمین حاضر ہوں۔ | tamām mulāzimīn hāzir hoñ. | All employees are to attend.
+? Why does the circular never say who changed the hours? | The office speaks, not a person | It is a secret | Nobody knows | The writer forgot | The passive carries authority without a name.
+
+= Forms and declarations | Fill in what the state asks. | read
+voc: On the form
+  ولدیت | valdiyat | father’s name
+  سکونت | sukūnat | residence
+  قومیت | qaumiyat | nationality
+  ازدواجی حیثیت | izdivājī haisiyat | marital status
+  مستقل پتا | mustaqil patā | permanent address
+  حلفیہ بیان | halfiya bayān | sworn statement
+  اقرار نامہ | iqrār nāma | declaration, undertaking
+voc: From the declaration
+  مندرجہ بالا | mundarja-e bālā | the above
+  غلط بیانی | ġalat bayānī | false statement
+  کی صورت میں | kī sūrat meñ | in case of
+match: Match the field and a fitting entry.
+  {ولدیت} = the name of your father
+  {ازدواجی حیثیت} = {شادی شدہ}
+  {مستقل پتا} = street, city, country
+  {پیشہ} = {معلم}
+read: The declaration at the end
+  میں حلفاً بیان کرتا ہوں کہ مندرجہ بالا معلومات میرے علم کے مطابق درست ہیں۔ | maiñ halfan bayān kartā hūñ ke mundarja-e bālā mālūmāt mere ilm ke mutābiq durust haiñ. | I declare on oath that the above information is correct to the best of my knowledge.
+  غلط بیانی کی صورت میں قانونی کارروائی کی جا سکتی ہے۔ | ġalat bayānī kī sūrat meñ qānūnī kārravāī kī jā saktī hai. | In case of a false statement legal action may be taken.
+gap: Choose the word that fits.
+  [مندرجہ بالا] فہرست دیکھیں۔ | ولدیت | سکونت = See the above list.
+  آگ لگنے [کی صورت میں] سیڑھی استعمال کریں۔ | کے باوجود | کی بجائے = In case of fire use the stairs.
+build: Put the words in order.
+  فارم پر مستقل پتا لکھیں۔ | fārm par mustaqil patā likheñ. | Write your permanent address on the form.
+  یہ معلومات درست ہیں۔ | ye mālūmāt durust haiñ. | This information is correct.
+sort: Above or below?
+  Above: {مندرجہ بالا} ; {مذکورہ}
+  Below: {درج ذیل} ; {مندرجہ ذیل}
+? You sign a {حلفیہ بیان}. What have you done? | Sworn that something is true | Applied for a job | Paid a fee | Asked for leave | {حلف} is an oath.
+
+= Contracts | Read the clauses of an agreement. | read
+voc: The contract
+  معاہدہ | muāhida | contract, treaty
+  فریق | farīq | party
+  فریقین | farīqain | the two parties
+  شق | shiq | clause
+  میعاد | mīyād | term, period
+  منسوخی | mansūḵhī | cancellation
+  واجب الادا | vājibul adā | due, payable
+  تحریری نوٹس | tahrīrī noṭis | written notice
+  منسوخ کرنا | mansūḵh karnā | to cancel
+  دستخط کرنا | dastḵhat karnā | to sign
+read: Three clauses of a lease
+  یہ معاہدہ ایک سال کی میعاد کے لیے ہے۔ | ye muāhida ek sāl kī mīyād ke liye hai. | This contract is for a term of one year.
+  کرایہ ہر ماہ کی پانچ تاریخ تک واجب الادا ہو گا۔ | kirāya har māh kī pāñch tārīḵh tak vājibul adā hogā. | The rent shall be payable by the fifth of each month.
+  کوئی بھی فریق ایک ماہ کے تحریری نوٹس پر معاہدہ منسوخ کر سکتا ہے۔ | koī bhī farīq ek māh ke tahrīrī noṭis par muāhida mansūḵh kar saktā hai. | Either party may cancel the contract on one month’s written notice.
+> These clauses are language practice, not legal advice.
+match: Match the question and the clause that answers it.
+  How long? = {ایک سال کی میعاد}
+  When must I pay? = {پانچ تاریخ تک}
+  How can I get out? = {ایک ماہ کا نوٹس}
+  Who may end it? = {کوئی بھی فریق}
+sort: Right or duty?
+  Duty: to pay by the fifth ; to give written notice
+  Right: to cancel the contract
+gap: Choose the word that fits.
+  دونوں [فریقین] نے دستخط کیے۔ | شق | میعاد = Both parties signed.
+  معاہدے کی تیسری [شق] پڑھیں۔ | فریق | منسوخ = Read the third clause of the contract.
+build: Put the words in order.
+  معاہدے کی میعاد ختم ہو گئی۔ | muāhide kī mīyād ḵhatm ho gaī. | The term of the contract has expired.
+  یہ رقم واجب الادا ہے۔ | ye raqam vājibul adā hai. | This sum is payable.
+? {فریقین} ends in {ین}. How many parties does this Arabic dual name? | Two | One | Three or more | None | The dual, as in {والدین}, two parents.
+
+= In the courtroom | Follow legal argument. | texts
+voc: Legal terms
+  مدعی | muddaī | plaintiff
+  مدعا علیہ | muddaā alaih | defendant
+  استغاثہ | istiġāsa | the prosecution
+  وکیل صفائی | vakīl-e safāī | defense lawyer
+  جرح | jirah | cross-examination
+  دفعہ | dafa | section of a law; time, occasion
+  ضمانت | zamānat | bail; guarantee
+  شک کا فائدہ | shak kā fāida | benefit of the doubt
+  رہا | rihā | released, free
+  چمکی | chamkī | flashed, feminine
+talk: Cross-examination
+  Lawyer: آپ نے کہا کہ رات اندھیری تھی۔ | āp ne kahā ke rāt andherī thī. | You said that the night was dark.
+  Witness: جی، بالکل اندھیری۔ | jī, bilkul andherī. | Yes, completely dark.
+  Lawyer: پھر آپ نے کوٹ کا رنگ کیسے دیکھا؟ | phir āp ne koṭ kā rang kaise dekhā? | Then how did you see the color of the coat?
+  Witness: ... بجلی چمکی تھی، جناب۔ | ... bijlī chamkī thī, janāb. | ... There was lightning, sir.
+  Lawyer: محکمہ موسمیات کے مطابق اس رات آسمان صاف تھا۔ | mahkma-e mausamiyāt ke mutābiq us rāt āsmān sāf thā. | According to the weather office, the sky was clear that night.
+order: Follow the lawyer’s trap.
+  He repeats the witness’s claim
+  He gets it confirmed
+  He asks a question that cannot fit it
+  He produces a fact
+match: Match the person and the side.
+  {مدعی} = brings the case
+  {مدعا علیہ} = is sued
+  {استغاثہ} = accuses for the state
+  {وکیل صفائی} = defends the accused
+gap: Choose the word that fits.
+  ملزم کو [ضمانت] پر رہا کر دیا گیا۔ | جرح | دفعہ = The accused was released on bail.
+  ملزم کو شک کا [فائدہ] دیا گیا۔ | نقصان | ثبوت = The accused was given the benefit of the doubt.
+build: Put the words in order.
+  گواہ پر جرح مکمل ہوئی۔ | gavāh par jirah mukammal huī. | The cross-examination of the witness was completed.
+  عدالت نے ضمانت منظور کر لی۔ | adālat ne zamānat manzūr kar lī. | The court granted bail.
+? What has the lawyer shown? | The testimony contradicts itself and the record | The witness is the thief | It rained | The coat was black | One contradiction breaks trust in the rest.
+
+= Minutes and resolutions | Record a meeting. | read
+voc: The meeting
+  روداد | rūdād | minutes, account
+  صدارت | sadārat | chairmanship
+  ایجنڈا | ejanḍā | agenda
+  کثرت رائے | kasrat-e rāe | majority vote
+  متفقہ طور پر | muttafiqa taur par | unanimously
+  ملتوی | multavī | adjourned, postponed
+  توثیق | tausīq | ratification, confirmation
+read: Minutes of the residents’ committee
+  اجلاس محترمہ سارہ کی صدارت میں شام چھ بجے شروع ہوا۔ | ijlās mohtarma sāra kī sadārat meñ shām chhe baje shurū huā. | The meeting began at six in the evening, chaired by Ms. Sara.
+  گزشتہ اجلاس کی روداد کی توثیق کی گئی۔ | guzashta ijlās kī rūdād kī tausīq kī gaī. | The minutes of the last meeting were confirmed.
+  متفقہ طور پر طے پایا کہ گلی میں روشنی کا انتظام کیا جائے۔ | muttafiqa taur par tay pāyā ke galī meñ raushnī kā intizām kiyā jāe. | It was unanimously resolved that lighting be arranged in the lane.
+  چوکیدار کی تنخواہ کا معاملہ کثرت رائے سے منظور ہوا۔ | chaukīdār kī tanḵhvāh kā muāmla kasrat-e rāe se manzūr huā. | The matter of the guard’s pay was approved by majority vote.
+order: Set out minutes.
+  Date, place and chair
+  Last meeting’s minutes confirmed
+  Items and decisions
+  Who will do what
+  Date of the next meeting
+sort: How did they decide?
+  All agreed: the lights in the lane
+  Most agreed: the guard’s pay
+match: Match the phrase and its sense.
+  {طے پایا کہ} = it was resolved that
+  {زیر بحث آیا} = it was discussed
+  {ملتوی کر دیا گیا} = it was put off
+  {توثیق کی گئی} = it was confirmed
+gap: Choose the word that fits.
+  فیصلہ [متفقہ طور پر] ہوا۔ | صدارت | ایجنڈا = The decision was unanimous.
+  اجلاس کی [روداد] کون لکھے گا؟ | کثرت | ملتوی = Who will write the minutes of the meeting?
+build: Put the words in order.
+  اگلا اجلاس ایک ماہ بعد ہو گا۔ | aglā ijlās ek māh bād hogā. | The next meeting will be a month from now.
+  معاملہ زیر بحث آیا۔ | muāmla zer-e bahs āyā. | The matter was discussed.
+? What do minutes leave out? | Who shouted, and how it felt | The decisions | The date | The chair | A record gives results, not drama.
+
+= Scholarly Urdu | Read an academic argument. | texts
+voc: In a study
+  مقالہ | maqāla | research paper, thesis
+  مفروضہ | mafrūza | hypothesis
+  طریق کار | tarīq-e kār | method
+  حوالہ جات | havāla jāt | references
+  استناد | istinād | authority, authenticity
+  دائرہ کار | dāira-e kār | scope
+  حاشیہ | hāshiya | footnote, margin
+voc: From the abstract
+  فعل | fel | verb; act
+  تائید | tāīd | support, corroboration
+  جزوی | juzvī | partial
+order: Set out a research paper.
+  {موضوع اور سوال}
+  {سابقہ تحقیق}
+  {طریق کار}
+  {نتائج}
+  {بحث}
+  {حوالہ جات}
+read: An abstract
+  زیر نظر مقالے میں اردو اخبارات کی سرخیوں کی زبان کا جائزہ لیا گیا ہے۔ | zer-e nazar maqāle meñ urdū aḵhbārāt kī surḵhiyoñ kī zabān kā jāiza liyā gayā hai. | This paper examines the language of Urdu newspaper headlines.
+  مفروضہ یہ ہے کہ فعل کا حذف خبر کو زیادہ یقینی بنا کر پیش کرتا ہے۔ | mafrūza ye hai ke fel kā hazf ḵhabar ko zyāda yaqīnī banā kar pesh kartā hai. | The hypothesis is that dropping the verb presents the news as more certain.
+  پانچ سو سرخیوں کے تجزیے سے اس مفروضے کی جزوی تائید ہوتی ہے۔ | pāñch sau surḵhiyoñ ke tajzie se is mafrūze kī juzvī tāīd hotī hai. | The analysis of five hundred headlines partly supports this hypothesis.
+> The study is invented for practice.
+match: Match the sentence and its place.
+  {جائزہ لیا گیا ہے} = the topic
+  {مفروضہ یہ ہے} = what is expected
+  {پانچ سو سرخیوں کے تجزیے سے} = the evidence
+  {جزوی تائید} = an honest result
+gap: Choose the word that fits.
+  اس دعوے کا [حوالہ] کیا ہے؟ | حاشیے | مفروضہ = What is the reference for this claim?
+  نتائج مفروضے کی [تائید] کرتے ہیں۔ | استناد | دائرہ = The results support the hypothesis.
+build: Put the words in order.
+  مقالہ اگلے ماہ شائع ہو گا۔ | maqāla agle māh shāe hogā. | The paper will be published next month.
+  یہ نتیجہ جزوی ہے۔ | ye natīja juzvī hai. | This result is partial.
+? Why write “partly supports”? | The data do not allow more | It sounds modest and weak | The writer was in a hurry | Hypotheses are never supported | Precision about limits is strength.
+
+= Defining terms | Write a definition that holds.
+voc: To define
+  اصطلاح | istilāh | technical term
+  تعریف | tārīf | definition; praise
+  جامع و مانع | jāme-o māne | complete and exclusive, of a definition
+  مراد ہے | murād hai | is meant
+  زمرہ | zumra | category
+  اطلاق | itlāq | application
+  جاندار | jāndār | living being
+  لحاظ سے | lihāz se | in respect of, by
+Old logic asked that a definition be {جامع}, taking in all that belongs, and {مانع}, keeping out all that does not.
+match: Match the definition and its fault.
+  {پرندہ وہ ہے جو اڑتا ہے} = it lets in the bat and shuts out the ostrich
+  {غزل ایک نظم ہے} = too wide
+  {انسان ایک جاندار ہے} = lets in every animal
+  {خوشی غم کا نہ ہونا ہے} = says only what it is not
+order: Build a definition.
+  Name the term
+  Name the wider class
+  Add what sets it apart
+  Test it with odd cases
+build: Put the words in order.
+  ردیف سے مراد قافیے کے بعد دہرائے جانے والے الفاظ ہیں۔ | radīf se murād qāfie ke bād dohrāe jāne vāle alfāz haiñ. | By radif are meant the words repeated after the rhyme.
+  یہ اصطلاح قانون کی ہے۔ | ye istilāh qānūn kī hai. | This is a legal term.
+gap: Choose the word that fits.
+  ”مہنگائی“ سے کیا [مراد] ہے؟ | اطلاق | زمرہ = What is meant by “inflation”?
+  اس قانون کا [اطلاق] سب پر ہوتا ہے۔ | تعریف | اصطلاح = This law applies to everyone.
+sort: Too wide or too narrow?
+  Too wide: {گھر ایک عمارت ہے}
+  Too narrow: {گھر چار کمروں کا مکان ہے} ; {کتاب کاغذ پر چھپی ہوتی ہے}
+? How does {تعریف} come to mean both praise and definition? | Both make a thing known | By a printing error | One is feminine, one masculine | They are different roots | The root is {ع ر ف}, to know.
+
+= Citing and paraphrasing | Use others’ words honestly. | read
+voc: With sources
+  بقول | baqaul | according to, in the words of
+  رقم طراز | raqam tarāz | writes, of an author
+  ماخذ | māḵhaz | source
+  سرقہ | sarqa | plagiarism, theft
+  مفہوم | mafhūm | sense, gist
+  واوین | vāvain | quotation marks
+  لفظ بہ لفظ | lafz ba lafz | word for word
+voc: From the source
+  ادائیگی | adāegī | payment, delivery
+  پورا کرنا | pūrā karnā | to fulfil
+  صفحہ | safha | page
+match: Match the frame and its use.
+  {بقول حالی} = a short attribution
+  {حالی رقم طراز ہیں کہ} = a formal way to open a quotation
+  {ان کا موقف ہے کہ} = paraphrase of a position
+  {مصنف کے الفاظ میں} = exact words follow
+sort: Honest or not?
+  Honest: exact words in {واوین} with the page ; the idea in your words with the source
+  Not honest: two words changed, no source ; a source you have not seen
+read: One source, two uses
+  مصنفہ لکھتی ہیں: ”سرخی وعدہ ہے، خبر اس کی ادائیگی۔“ | musannifa likhtī haiñ: surḵhī vāda hai, ḵhabar us kī adāegī. | The author writes: “A headline is a promise, the story its payment.”
+  مصنفہ کے نزدیک سرخی قاری سے ایک وعدہ کرتی ہے جسے خبر کو پورا کرنا ہوتا ہے۔ | musannifa ke nazdīk surḵhī qārī se ek vāda kartī hai jise ḵhabar ko pūrā karnā hotā hai. | In the author’s view a headline makes the reader a promise that the story has to keep.
+gap: Choose the word that fits.
+  اس بات کا [ماخذ] بتائیے۔ | سرقہ | واوین میں نہ = Please give the source of this.
+  بغیر حوالے کے نقل [سرقہ] ہے۔ | مفہوم | ماخذ = Copying without a reference is plagiarism.
+build: Put the words in order.
+  لفظ بہ لفظ ترجمہ مت کیجیے۔ | lafz ba lafz tarjuma mat kījiye. | Do not translate word for word.
+  اس کا مفہوم واضح ہے۔ | is kā mafhūm vāzeh hai. | Its sense is clear.
+? Which sentence above needs quotation marks? | The first | The second | Both | Neither | It gives her exact words.
+
+= Science in Urdu | Read a popular science text. | texts
+voc: Science
+  تجربہ گاہ | tajruba gāh | laboratory
+  خلیہ | ḵhaliya | cell
+  توانائی | tavānāī | energy
+  کشش ثقل | kashish-e siql | gravity
+  درجہ حرارت | darja-e harārat | temperature
+  جراثیم | jarāsīm | germs
+  ایجاد | ījād | invention
+  ذرہ | zarra | particle
+voc: More for the text below
+  کی نسبت | kī nisbat | compared with
+  بکھرنا | bikharnā | to be scattered
+  شامل | shāmil | included
+read: Why the sky is blue
+  سورج کی روشنی میں تمام رنگ شامل ہوتے ہیں۔ | sūraj kī raushnī meñ tamām rang shāmil hote haiñ. | Sunlight contains all colors.
+  ہوا کے ذرات نیلی روشنی کو سرخ کی نسبت زیادہ بکھیرتے ہیں۔ | havā ke zarrāt nīlī raushnī ko surḵh kī nisbat zyāda bikherte haiñ. | The particles of the air scatter blue light more than red.
+  اس لیے ہر طرف سے ہماری آنکھوں تک نیلا رنگ پہنچتا ہے۔ | is liye har taraf se hamārī āñkhoñ tak nīlā rang pahuñchtā hai. | So blue reaches our eyes from every side.
+  شام کو روشنی کو لمبا راستہ طے کرنا پڑتا ہے، نیلا بکھر جاتا ہے، اور سرخ بچ جاتا ہے۔ | shām ko raushnī ko lambā rāsta tay karnā paṛtā hai, nīlā bikhar jātā hai, aur surḵh bach jātā hai. | In the evening light has to travel a longer way, the blue is scattered away, and the red is left.
+order: Follow the evening light.
+  A longer way through the air
+  Blue is scattered away
+  Red is left over
+  We see a red sky
+match: Match the verb that happens and the one that is done.
+  {بکھرنا} = {بکھیرنا}
+  {بچنا} = {بچانا}
+  {پہنچنا} = {پہنچانا}
+  {پگھلنا} = {پگھلانا}
+gap: Choose the word that fits.
+  زمین کی [کشش ثقل] ہمیں نیچے کھینچتی ہے۔ | تجربہ گاہ | خلیہ = Earth’s gravity pulls us down.
+  شمسی [توانائی] سستی ہو رہی ہے۔ | جراثیم | ایجاد = Solar energy is getting cheaper.
+build: Put the words in order.
+  برف پانی میں پگھل گئی۔ | barf pānī meñ pighal gaī. | The ice melted in the water.
+  ہاتھ دھونے سے جراثیم ختم ہوتے ہیں۔ | hāth dhone se jarāsīm ḵhatm hote haiñ. | Washing hands removes germs.
+? Urdu science mixes its own terms with English ones. Which is Urdu’s own word for gravity? | {کشش ثقل} | {گریویٹی} | {درجہ حرارت} | {توانائی} | “The pull of weight.”
+
+= An academic review | Weigh a study critically. | read
+voc: The reviewer
+  نمونہ | namūna | sample
+  محدود | mahdūd | limited
+  قابل اعتماد | qābil-e etimād | reliable
+  تعصب | taassub | bias, prejudice
+  باہمی تعلق | bāhamī taalluq | correlation, mutual relation
+  سبب اور نتیجہ | sabab aur natīja | cause and effect
+  سفارش | sifārish | recommendation
+voc: From the review
+  گروہ | giroh | group
+  بہتری | behtarī | improvement
+  جانچنا | jāñchnā | to test, to examine
+read: Does tea improve memory?
+  مصنفین نے تیس طلبا کو چائے پلائی اور ان کی یادداشت جانچی۔ | musannifīn ne tīs talabā ko chāe pilāī aur un kī yāddāsht jāñchī. | The authors gave thirty students tea and tested their memory.
+  نمونہ محدود ہے، اور چائے نہ پینے والوں کا گروہ شامل نہیں کیا گیا۔ | namūna mahdūd hai, aur chāe na pīne vāloñ kā giroh shāmil nahīñ kiyā gayā. | The sample is limited, and no group of non-drinkers was included.
+  ممکن ہے کہ بہتری چائے سے نہیں، دوسری بار امتحان دینے سے آئی ہو۔ | mumkin hai ke behtarī chāe se nahīñ, dūsrī bār imtihān dene se āī ho. | It is possible that the improvement came not from tea but from taking the test a second time.
+  سفارش ہے کہ مطالعہ بڑے نمونے پر دہرایا جائے۔ | sifārish hai ke mutāla baṛe namūne par dohrāyā jāe. | It is recommended that the study be repeated on a larger sample.
+> The study is invented for practice.
+match: Match the weakness and the remedy.
+  too few people = a larger sample
+  nobody without tea = a group for comparison
+  the same test twice = a different test
+  the tea company paid = say so openly
+? Memory rose after tea. Why is that not yet proof? | Something else may have caused it | Tea is hot | Students lie | Memory cannot be tested | After is not because.
+gap: Choose the word that fits.
+  یہ ذریعہ [قابل اعتماد] ہے۔ | محدود | تعصب = This source is reliable.
+  منصف کو [تعصب] سے پاک ہونا چاہیے۔ | نمونے | سفارش = A judge should be free of bias.
+build: Put the words in order.
+  مطالعہ دہرانے کی ضرورت ہے۔ | mutāla dohrāne kī zarūrat hai. | The study needs to be repeated.
+  ہمارے وسائل محدود ہیں۔ | hamāre vasāil mahdūd haiñ. | Our resources are limited.
+sort: Fair or unfair remark by a reviewer?
+  Fair: the sample is small ; a comparison is missing
+  Unfair: the authors are unknown ; I dislike tea
+
+= The editorial | Study how a paper gives its opinion. | texts
+voc: The editorial
+  اداریہ | idāriya | editorial
+  لمحہ فکریہ | lamha-e fikriya | food for thought, cause for concern
+  ارباب اختیار | arbāb-e iḵhtiyār | those in authority
+  سنجیدہ | sanjīda | serious
+  ناگزیر | nāguzīr | unavoidable, essential
+  عملی | amalī | practical
+  توجہ طلب | tavajjo talab | needing attention
+voc: From the editorial
+  ترجیح | tarjīh | priority, preference
+  امر | amr | matter; command
+  ضلع | zila | district
+read: From an editorial written for practice
+  کتب خانے بند ہو رہے ہیں، اور یہ خبر آخری صفحے پر چھپتی ہے۔ | kutub ḵhāne band ho rahe haiñ, aur ye ḵhabar āḵhirī safhe par chhaptī hai. | Libraries are closing, and the news is printed on the last page.
+  ارباب اختیار کہتے ہیں کہ بجٹ نہیں۔ سوال بجٹ کا نہیں، ترجیح کا ہے۔ | arbāb-e iḵhtiyār kahte haiñ ke bajaṭ nahīñ. savāl bajaṭ kā nahīñ, tarjīh kā hai. | Those in authority say there is no budget. The question is not of budget but of priority.
+  ایک پل کی قیمت میں سو کتب خانے چل سکتے ہیں، اور علم بھی ایک پل ہے۔ | ek pul kī qīmat meñ sau kutub ḵhāne chal sakte haiñ, aur ilm bhī ek pul hai. | For the price of one bridge a hundred libraries can run, and knowledge too is a bridge.
+  ضرورت اس امر کی ہے کہ ہر ضلع اپنے کتب خانے کی ذمہ داری لے۔ | zarūrat is amr kī hai ke har zila apne kutub ḵhāne kī zimme dārī le. | What is needed is that every district take charge of its own library.
+order: Follow the editorial.
+  A fact, and an irony
+  The official excuse
+  The excuse answered
+  An image
+  A practical demand
+match: Match the phrase and its force.
+  {سوال بجٹ کا نہیں، ترجیح کا ہے} = redefines the problem
+  {علم بھی ایک پل ہے} = turns a cost into an image
+  {ضرورت اس امر کی ہے کہ} = opens the demand
+  {لمحہ فکریہ ہے} = calls the reader to think
+gap: Choose the word that fits.
+  تعلیم ہماری پہلی [ترجیح] ہونی چاہیے۔ | ضلع | اداریہ = Education should be our first priority.
+  یہ مسئلہ [توجہ طلب] ہے۔ | عملی نہ | ارباب = This problem needs attention.
+build: Put the words in order.
+  ضرورت اس امر کی ہے کہ سب مل کر کام کریں۔ | zarūrat is amr kī hai ke sab mil kar kām kareñ. | What is needed is that all work together.
+  عملی اقدامات ناگزیر ہیں۔ | amalī iqdāmāt nāguzīr haiñ. | Practical steps are essential.
+? An editorial and a news report stand side by side. How do you know which is which? | One argues what ought to be | One is shorter | One has a headline | One is in Urdu | Look for {چاہیے} and {ضرورت ہے}.
+
+= The feature story | Report with scenes. | texts
+voc: Reporting
+  فیچر | fīchar | feature story
+  صحافت | sahāfat | journalism
+  خبریت | ḵhabariyat | news value
+  زاویہ | zāviya | angle
+  انسانی پہلو | insānī pahlū | the human side
+  حقائق کی جانچ | haqāiq kī jāñch | fact checking
+  طالبہ | tālibā | woman student
+  بیکری | bekarī | bakery
+voc: From the bakery
+  تنور | tanūr | clay oven, tandoor
+  گننا | ginnā | to count
+  دگنی | dugnī | double, feminine
+read: The night baker
+  رات کے دو بجے جب شہر سوتا ہے، کریم بخش کا تنور جاگتا ہے۔ | rāt ke do baje jab shahr sotā hai, karīm baḵhsh kā tanūr jāgtā hai. | At two at night, when the city sleeps, Karim Bakhsh’s oven wakes.
+  چالیس سال میں اس نے کبھی صبح کا ناشتہ گھر پر نہیں کیا۔ | chālīs sāl meñ us ne kabhī subh kā nāshta ghar par nahīñ kiyā. | In forty years he has never had breakfast at home.
+  آٹے کی قیمت دگنی ہوئی تو اس نے روٹی چھوٹی نہیں کی، ہنسی کم کر دی۔ | āṭe kī qīmat dugnī huī to us ne roṭī chhoṭī nahīñ kī, hañsī kam kar dī. | When the price of flour doubled he did not make the bread smaller, he laughed less.
+  ”لوگ روٹی گنتے ہیں، میں لوگوں کو،“ وہ کہتا ہے۔ | log roṭī ginte haiñ, maiñ logoñ ko, voh kahtā hai. | “People count the loaves, I count the people,” he says.
+match: Match the line and what it brings.
+  {تنور جاگتا ہے} = a scene
+  {چالیس سال} = a fact with weight
+  {آٹے کی قیمت دگنی} = the wider issue
+  {میں لوگوں کو} = a voice to remember
+sort: News report or feature?
+  Report: {آٹے کی قیمت سو فیصد بڑھ گئی}
+  Feature: {اس نے ہنسی کم کر دی} ; {تنور جاگتا ہے}
+gap: Choose the word that fits.
+  خبر کا [انسانی پہلو] بھی دکھائیے۔ | تنور | صحافت نے = Show the human side of the story too.
+  [حقائق کی جانچ] کے بغیر نہ چھاپیں۔ | خبریت | زاویے = Do not print without checking the facts.
+build: Put the words in order.
+  وہ صحافت کی طالبہ ہے۔ | voh sahāfat kī tālibā hai. | She is a student of journalism.
+  بیکری رات کو بھی کھلی رہتی ہے۔ | bekarī rāt ko bhī khulī rahtī hai. | The bakery stays open at night too.
+? How does the writer report inflation without a table of figures? | Through what one man lost | By quoting a minister | By leaving it out | By a chart | {ہنسی کم کر دی}.
+
+= Ethics and law of the press | Know what a journalist may print. | read
+voc: Responsibility
+  ہتک عزت | hatk-e izzat | defamation
+  رازداری | rāzdārī | privacy, confidentiality
+  تصدیق | tasdīq | verification
+  تردید شائع کرنا | tardīd shāe karnā | to publish a denial
+  مفاد عامہ | mafād-e āmma | the public interest
+  سنسنی خیز | sansanī ḵhez | sensational
+  معذرت | māzirat | apology
+voc: From the correction
+  شمارہ | shumāra | issue, number of a paper
+  شائع | shāe | published
+  کے طور پر | ke taur par | as, in the capacity of
+match: Match the case and the duty.
+  a rumor about an actor’s illness = respect {رازداری}
+  a minister took bribes, with documents = {مفاد عامہ}, print it
+  you named the wrong man = publish {معذرت}
+  one side has not been heard = ask before you print
+sort: Print, check or leave out?
+  Print: a verified document on public money
+  Check: an unnamed source ; a video without a date
+  Leave out: the address of a victim
+read: A correction
+  گزشتہ شمارے میں غلطی سے جناب عمر علی کا نام ملزم کے طور پر شائع ہو گیا۔ | guzashta shumāre meñ ġaltī se janāb umar alī kā nām mulzim ke taur par shāe ho gayā. | In the last issue the name of Mr. Umar Ali was published by mistake as that of an accused.
+  ادارہ اس غلطی پر معذرت خواہ ہے۔ | idāra is ġaltī par māzirat ḵhvāh hai. | The paper apologizes for this mistake.
+gap: Choose the word that fits.
+  اس نے اخبار پر [ہتک عزت] کا دعویٰ کیا۔ | مفاد | شمارہ = He sued the paper for defamation.
+  یہ سرخی [سنسنی خیز] ہے، سچی نہیں۔ | شائع | رازداری = This headline is sensational, not true.
+build: Put the words in order.
+  ادارہ معذرت خواہ ہے۔ | idāra māzirat ḵhvāh hai. | The management apologizes.
+  کتاب پچھلے سال شائع ہوئی۔ | kitāb pichhle sāl shāe huī. | The book was published last year.
+? What makes a good correction? | It is as easy to find as the mistake | It blames the reader | It repeats the false charge at length | It is hidden among the ads | Say plainly what was wrong.
+
+= The interview as text | Shape spoken words for print. | read
+voc: From tape to page
+  نقل نویسی | naql navīsī | transcription
+  حشو و زوائد | hashv-o zavāid | padding, superfluous words
+  سیاق و سباق | siyāq-o sabāq | context
+  تمہیدی نوٹ | tamhīdī noṭ | introductory note
+  مدون کرنا | mudavvan karnā | to edit, to compile
+  روانی | ravānī | fluency
+voc: Raw
+  خام | ḵhām | raw, crude
+  ریڈیو | reḍiyo | radio
+  سنواتے | sunvāte | have someone listen, several or with respect
+read: Raw and edited
+  خام: میں، وہ، یعنی، جب چھوٹی تھی نا، تو ابو، ابو مجھے ریڈیو، ریڈیو سنواتے تھے۔ | ḵhām: maiñ, voh, yānī, jab chhoṭī thī nā, to abbū, abbū mujhe reḍiyo, reḍiyo sunvāte the. | Raw: I, well, I mean, when I was little, you know, Dad, Dad used to have me listen to the radio, the radio.
+  مدون: جب میں چھوٹی تھی تو ابو مجھے ریڈیو سنواتے تھے۔ | mudavvan: jab maiñ chhoṭī thī to abbū mujhe reḍiyo sunvāte the. | Edited: When I was little, Dad used to have me listen to the radio.
+sort: May the editor do it?
+  May: remove “um” and repeats ; shorten, keeping the sense
+  May not: make a “perhaps” into a “yes” ; join answers to different questions
+match: Match the change and its danger.
+  cutting “I think” = opinion looks like fact
+  dropping the question = the answer looks unprompted
+  polishing dialect = the voice is lost
+  moving a sentence = the context changes
+order: Prepare an interview.
+  Transcribe everything
+  Mark the strong passages
+  Cut and tidy
+  Check against the tape
+  Show doubtful quotes to the speaker
+gap: Choose the word that fits.
+  یہ جملہ [سیاق و سباق] سے ہٹا کر چھاپا گیا۔ | روانی | حشو = This sentence was printed out of context.
+  متن سے [حشو و زوائد] نکال دیں۔ | تمہیدی نوٹ کو | خام = Remove the padding from the text.
+build: Put the words in order.
+  انٹرویو پہلے مدون کیا جائے گا۔ | inṭarviyū pahle mudavvan kiyā jāegā. | The interview will be edited first.
+  ابو مجھے کہانیاں سنواتے تھے۔ | abbū mujhe kahāniyāñ sunvāte the. | Dad used to have stories told to me.
+? The speaker said {شاید میں غلط تھی}. The editor cuts {شاید}. What happened? | A doubt became a confession | The text got clearer | Nothing at all | A mistake was corrected | One small word carried the truth.
+
+= A press release | Write for editors in a hurry. | read
+voc: The release
+  پریس ریلیز | pres rilīz | press release
+  برائے فوری اشاعت | barāe faurī ishāat | for immediate publication
+  رابطہ برائے | rābta barāe | contact for
+  اجرا | ijrā | issue, launch
+  شراکت | sharākat | partnership
+  مستفید | mustafīd | benefiting
+voc: From the release
+  پہیہ | pahiya | wheel
+  الماری | almārī | cupboard, bookcase
+  انجمن | anjuman | society, association
+read: For immediate publication
+  برائے فوری اشاعت: محلے کا پہلا موبائل کتب خانہ | barāe faurī ishāat: muhalle kā pahlā mobāil kutub ḵhāna | For immediate publication: the neighborhood’s first mobile library
+  انجمن دوستان کتاب نے آج ایک رکشے میں کتب خانے کا اجرا کیا، جو روز پانچ محلوں میں جائے گا۔ | anjuman-e dostān-e kitāb ne āj ek rikshe meñ kutub ḵhāne kā ijrā kiyā, jo roz pāñch muhalloñ meñ jāegā. | The Society of Friends of the Book today launched a library in a rickshaw, which will visit five neighborhoods every day.
+  منصوبے سے پہلے سال میں دو ہزار بچے مستفید ہوں گے۔ | mansūbe se pahle sāl meñ do hazār bachche mustafīd hoñge. | Two thousand children will benefit from the project in its first year.
+  ”ہم نے پہیوں پر الماری رکھ دی ہے، بس،“ انجمن کی صدر نے کہا۔ | ham ne pahiyoñ par almārī rakh dī hai, bas, anjuman kī sadr ne kahā. | “We have put a bookcase on wheels, that is all,” said the society’s president.
+order: Set out a press release.
+  A headline that says what is new
+  Who, what, when, where in one sentence
+  Why it matters, with a figure
+  A quotation
+  A contact
+match: Match the line and the editor’s question.
+  the headline = what is new?
+  {آج ایک رکشے میں} = when and how?
+  {دو ہزار بچے} = why should readers care?
+  {پہیوں پر الماری} = is there a line people will repeat?
+gap: Choose the word that fits.
+  نئی کتاب کا [اجرا] کل ہو گا۔ | الماری | پہیہ = The new book will be launched tomorrow.
+  دونوں اداروں میں [شراکت] ہے۔ | مستفید | اشاعت نے = There is a partnership between the two institutions.
+build: Put the words in order.
+  بہت سے بچے مستفید ہوں گے۔ | bahut se bachche mustafīd hoñge. | Many children will benefit.
+  گاڑی کا پہیہ ٹوٹ گیا۔ | gāṛī kā pahiya ṭūṭ gayā. | The car’s wheel broke.
+? Which headline would an editor throw away? | {انجمن کی شاندار کامیابی} | {محلے کا پہلا موبائل کتب خانہ} | {رکشے میں کتب خانہ} | {پانچ محلوں میں روز کتابیں} | Praise is not news.
+
+= The editor’s eye | Correct common errors of educated writers.
+|Seen|Better|Why
+|{بمعہ اہل خانہ}|{مع اہل خانہ}|{مع} already means “with”
+|{آب زم زم کا پانی}|{آب زم زم}|{آب} is water
+|{شب برات کی رات}|{شب برات}|{شب} is night
+|{فی الحال ابھی}|{فی الحال}|said twice
+|{علاوہ ازیں کے}|{اس کے علاوہ}|{ازیں} is “from this”
+voc: The editor
+  حشو | hashv | superfluous word
+  املا | imlā | spelling
+  صرف و نحو | sarf-o nahv | grammar
+  ربط | rabt | cohesion
+  سقم | suqm | flaw
+  بے جا | be jā | uncalled for, out of place
+spot: Which lines need the red pen?
+  * {سنگ مرمر کا پتھر} :: {سنگ} is stone. Say {سنگ مرمر}.
+  {آپ مع اہل خانہ تشریف لائیں۔}
+  * {میری ذاتی رائے میں میرا خیال ہے} :: One thought said three times.
+  {فی الحال دفتر بند ہے۔}
+  * {بہترین ترین کتاب} :: {بہترین} is already “best”.
+match: Match the error and its kind.
+  {شب برات کی رات} = said twice, in two languages
+  {لڑکیاں گئے} = agreement
+  {زرورت} = spelling
+  {الفاظوں} = a plural of a plural
+build: Put the words in order.
+  اس جملے میں حشو ہے۔ | is jumle meñ hashv hai. | There is a superfluous word in this sentence.
+  صرف و نحو کی غلطیاں درست کریں۔ | sarf-o nahv kī ġaltiyāñ durust kareñ. | Correct the grammatical mistakes.
+gap: Choose the clean phrase.
+  آپ [مع اہل خانہ] مدعو ہیں۔ | بمعہ اہل خانہ | ساتھ اہل خانہ کے ساتھ = You are invited with your family.
+  یہ [سنگ مرمر] کی عمارت ہے۔ | مرمر سنگ کے پتھر | سنگ پتھر = This is a building of marble.
+? A purist would strike every such phrase. What would a wise editor ask first? | Will the reader stumble or smile? | Is the author famous? | Is it raining? | How old is the word? | Usage decides much, clarity decides more.
+sort: Which must be corrected?
+  Must: a wrong name ; a verb that does not agree
+  Matter of taste: {خوبصورت} written joined or apart
+
+= Cutting to the bone | Reduce a text by half. | read
+voc: To cut
+  اختصار | iḵhtisār | concision
+  طوالت | tavālat | length
+  مدعا | muddaā | the point
+  زائد | zāid | extra, surplus
+  قلم زد | qalam zad | struck out
+  جامع | jāme | comprehensive
+voc: Waste
+  ضائع | zāe | wasted, lost
+  ضیاع | zayā | waste, loss
+  ابہام | ibhām | vagueness, ambiguity
+read: Before and after
+  پہلے: ہم اس بات کی طرف توجہ دلانا ضروری سمجھتے ہیں کہ پانی کا ضیاع ایک ایسا مسئلہ ہے جو بہت اہم ہے۔ | pahle: ham is bāt kī taraf tavajjo dilānā zarūrī samajhte haiñ ke pānī kā zayā ek aisā maslā hai jo bahut aham hai. | Before: We consider it necessary to draw attention to the fact that the waste of water is a problem that is very important.
+  بعد میں: پانی ضائع نہ کریں۔ | bād meñ: pānī zāe na kareñ. | After: Do not waste water.
+match: Match the long phrase and the short one.
+  {اس وجہ سے کہ} = {کیونکہ}
+  {اس مقصد کے لیے کہ} = {تاکہ}
+  {فیصلہ کرنے کا عمل انجام دیا} = {فیصلہ کیا}
+  {موجودہ وقت میں} = {اب}
+order: Cut in this order.
+  Whole paragraphs that repeat
+  Sentences that announce what comes
+  Phrases with a one-word twin
+  Adjectives that add nothing
+build: Put the words in order.
+  اختصار خوبی ہے، ابہام نہیں۔ | iḵhtisār ḵhūbī hai, ibhām nahīñ. | Concision is a virtue, vagueness is not.
+  اپنا مدعا ایک جملے میں کہیں۔ | apnā muddaā ek jumle meñ kaheñ. | State your point in one sentence.
+gap: Choose the shortest good form.
+  ہم نے [فیصلہ کیا] کہ جائیں گے۔ | فیصلے کا عمل انجام دیا | فیصلہ کرنے کی طرف توجہ دی = We decided to go.
+  [اب] دفتر بند ہے۔ | موجودہ وقت کے اندر | اس وقت کے لمحے میں = The office is closed now.
+? When is length not a fault? | When every sentence does work | When the paper has space | When the author is learned | Never | Cut words, not thought.
+
+= Consistency and house style | Agree on small decisions.
+voc: House style
+  یکسانیت | yaksāniyat | uniformity
+  ہجے | hijje | spelling, letters of a word
+  ہندسہ | hindsa | numeral
+  مخفف | muḵhaffaf | abbreviation
+  رائج | rāij | in use, current
+  رہنما اصول | rahnumā usūl | guidelines
+voc: Kept the same
+  یکساں | yaksāñ | uniform, alike
+  گزارش | guzārish | request
+  اصول | usūl | principle
+sort: What should a style sheet settle?
+  It settles: {گزارش}, not {گذارش} ; Urdu or Western digits
+  It leaves free: the author’s opinion ; the length of a thought
+match: Match the choice and a good reason.
+  {کے لیے} apart = the modern norm
+  numbers to ten in words = easier to read
+  one spelling of a name = the reader finds it again
+  {ص} for page = everyone knows the short form
+read: From a style sheet
+  دس تک کے ہندسے لفظوں میں لکھیں۔ | das tak ke hindse lafzoñ meñ likheñ. | Write numbers up to ten in words.
+  ایک نام کے ہجے پوری کتاب میں یکساں رکھیں۔ | ek nām ke hijje pūrī kitāb meñ yaksāñ rakheñ. | Keep the spelling of a name uniform throughout the book.
+  مخفف پہلی بار پورا لکھیں۔ | muḵhaffaf pahlī bār pūrā likheñ. | Write an abbreviation in full the first time.
+spot: Which lines break the style sheet?
+  * {میرے 3 بھائی ہیں۔} :: Up to ten in words: {تین}.
+  {وہ دس سال سے یہاں ہے۔}
+  * {گذارش ہے ... گزارش ہے} :: Two spellings of one word on one page.
+build: Put the words in order.
+  کتاب کے ہجے یکساں رکھیں۔ | kitāb ke hijje yaksāñ rakheñ. | Keep the book’s spelling uniform.
+  یہ املا اب رائج ہے۔ | ye imlā ab rāij hai. | This spelling is now current.
+gap: Choose the word that fits.
+  صفحات کے [ہندسے] اردو میں ہوں۔ | ہجے کو | مخفف نے = Let the page numerals be in Urdu.
+  نام کے [ہجے] درست کریں۔ | یکسانیت | اصول = Correct the spelling of the name.
+? Two spellings are both correct. What matters then? | To use one throughout | To use both in turn | To choose the longer | To leave the word out | Consistency lets the reader forget the spelling.
+
+= Headings, captions, instructions | Edit the small texts people really read.
+voc: Small texts
+  ذیلی سرخی | zailī surḵhī | subheading
+  تصویر کا عنوان | tasvīr kā unvān | caption
+  ہدایات | hidāyāt | instructions
+  انتباہ | intibāh | warning
+  ترکیب استعمال | tarkīb-e istimāl | directions for use
+  مرحلہ وار | marhala vār | step by step
+match: Match the weak heading and a better one.
+  {کچھ باتیں پانی کے بارے میں} = {پانی بچانے کے تین طریقے}
+  {اہم} = {فارم کہاں جمع کرائیں؟}
+  {تعارف} = {یہ کتاب کس کے لیے ہے؟}
+  {مزید} = {اگر دوا بھول جائیں تو}
+order: Put these directions in a safe order.
+  Unplug the machine
+  Wait until it is cold
+  Open the lid
+  Clean it with a dry cloth
+build: Put the words in order.
+  صاف کرنے سے پہلے بجلی بند کریں۔ | sāf karne se pahle bijlī band kareñ. | Switch off the power before cleaning.
+  ہدایات غور سے پڑھیں۔ | hidāyāt ġaur se paṛheñ. | Read the instructions carefully.
+gap: Choose the word that fits.
+  [انتباہ]: بچوں کی پہنچ سے دور رکھیں۔ | ذیلی سرخی | ترکیب نہ = Warning: keep out of the reach of children.
+  کام [مرحلہ وار] کریں۔ | عنوان | ہدایات = Do the work step by step.
+? Where should a warning stand in a set of instructions? | Before the step it concerns | At the very end | In a footnote | On the back | After the accident it is too late.
+
+= Edit a full page | Take a rough text to print. | read
+voc: The last pass
+  مسودہ | musavvada | manuscript, draft
+  پروف | prūf | proof
+  نظر ثانی | nazar-e sānī | revision
+  حتمی | hatmī | final
+  اشاعت | ishāat | publication
+  نوک پلک | nok palak | fine finish
+voc: Severity
+  شدت | shiddat | severity, intensity
+  شدید | shadīd | severe
+  سیلاب | sailāb | flood
+read: Rough text
+  پچھلے سال ہمارے شہر میں جو سیلاب آیا تھا وہ بہت شدید سیلاب تھا جس کی شدت بہت زیادہ تھی۔ | pichhle sāl hamāre shahr meñ jo sailāb āyā thā voh bahut shadīd sailāb thā jis kī shiddat bahut zyāda thī. | The flood that came to our city last year was a very severe flood whose severity was very great.
+  لوگوں نے ایک دوسرے کی مدد کیا۔ | logoñ ne ek dūsre kī madad kiyā. | (with an error of agreement) People helped one another.
+read: Edited text
+  پچھلے سال ہمارے شہر میں شدید سیلاب آیا۔ | pichhle sāl hamāre shahr meñ shadīd sailāb āyā. | Last year a severe flood came to our city.
+  لوگوں نے ایک دوسرے کی مدد کی۔ | logoñ ne ek dūsre kī madad kī. | People helped one another.
+match: Match the change and its reason.
+  {شدید} kept, {شدت بہت زیادہ} cut = said twice
+  {مدد کی} for {مدد کیا} = {مدد} is feminine
+  two clauses made one = the fact stands clear
+  “last year” kept = the reader needs the time
+order: Take a text to print.
+  Read it through without a pen
+  Fix the structure
+  Cut
+  Correct grammar and spelling
+  Read the proof aloud
+gap: Choose the corrected form.
+  لوگوں نے بہت [کوشش کی]۔ | کوشش کیا | کوشش کیے = People tried hard.
+  سیلاب سے دو سڑکیں [ٹوٹ گئیں]۔ | ٹوٹ گیا | ٹوٹ گئے = Two roads were broken by the flood.
+build: Put the words in order.
+  مسودے پر نظر ثانی کر لی ہے۔ | musavvade par nazar-e sānī kar lī hai. | I have revised the draft.
+  یہ حتمی فیصلہ ہے۔ | ye hatmī faisla hai. | This is the final decision.
+? Why read the proof aloud? | The ear catches what the eye skips | It is a legal rule | It is faster | The printer demands it | Rhythm and gaps show themselves.

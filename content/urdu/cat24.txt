@@ -1,0 +1,693 @@
+= Why criticism? | Learn what a critic of literature does. | texts
+A critic reads twice: once with pleasure, once with questions. {تنقید} is from a root for testing coins, telling true from false. It describes, explains and judges, in that order.
+voc: Criticism
+  تنقید | tanqīd | criticism
+  کھوٹا | khoṭā | counterfeit, false, of coins
+  کھرا | kharā | genuine, honest
+  پرکھنا | parakhnā | to test, to assay
+  تشریح | tashrīh | explanation, commentary
+  قدر | qadr | value; worth
+  ذوق | zauq | taste, discernment
+voc: Coins and clues
+  سکہ | sikka | coin
+  سراغ | surāġ | clue
+  کمال | kamāl | perfection, marvel
+order: Work as a critic.
+  Read for pleasure
+  Describe what is there
+  Explain how it works
+  Judge, and give reasons
+match: Match the act and the sentence.
+  description = {نظم میں تین بند ہیں}
+  explanation = {ہر بند ایک موسم سے شروع ہوتا ہے}
+  judgment = {آخری بند کمزور ہے کیونکہ وہ سب کچھ کہہ دیتا ہے}
+  mere taste = {مجھے پسند نہیں آئی}
+sort: Reasoned or bare judgment?
+  Reasoned: {انجام کمزور ہے کیونکہ سراغ پہلے صفحے پر ہے}
+  Bare: {کمال ہے} ; {بور کتاب}
+build: Put the words in order.
+  کھرے اور کھوٹے کو پرکھنا آسان نہیں۔ | khare aur khoṭe ko parakhnā āsān nahīñ. | Telling true from false is not easy.
+  ہر قاری کا ذوق الگ ہے۔ | har qārī kā zauq alag hai. | Every reader’s taste is different.
+gap: Choose the word that fits.
+  یہ سکہ [کھوٹا] ہے۔ | ذوق | تشریح = This coin is counterfeit.
+  استاد نے شعر کی [تشریح] کی۔ | قدر | کھرا = The teacher explained the couplet.
+? Why describe before judging? | So that the reader can check the judgment | To fill the page | To hide the judgment | Because it is polite | Reasons need something to stand on.
+
+= The old rhetoric | Use بیان and بدیع to name figures. | texts
+Classical scholars divided eloquence into {علمِ بیان}, figures of meaning, and {علمِ بدیع}, ornaments.
+|Figure|What it does|Example
+|{تشبیہ}|compares with “like”|{پنکھڑی اک گلاب کی سی}
+|{استعارہ}|puts one thing for another|{یہ نگر سو مرتبہ لوٹا گیا}, for the heart
+|{کنایہ}|hints by a sign|{تر دامنی}, for sin
+|{تضاد}|sets opposites side by side|{جنت بھی جہنم بھی}
+|{تلمیح}|alludes to a known story|{آتش نمرود}, Abraham’s fire
+|{حسنِ تعلیل}|invents a lovely cause|the narcissus weeps, hence the dew
+voc: Figures
+  استعارہ | istiāra | metaphor
+  کنایہ | kināya | hint, metonymy
+  تلمیح | talmīh | allusion
+  حسن تعلیل | husn-e tālīl | fanciful cause
+  مراعات النظیر | murāātun nazīr | gathering of related words
+  صنعت | sanat | figure, artifice
+match: Match the words and the figure.
+  {زندگی شمع کی صورت ہو} = {تشبیہ}
+  {نہ نوری ہے نہ ناری} = {تضاد}
+  {گل، بلبل، چمن، صیاد} = {مراعات النظیر}
+  {کوہ کن}, for Farhad = {تلمیح}
+sort: Meaning or ornament?
+  {بیان}: {تشبیہ} ; {استعارہ} ; {کنایہ}
+  {بدیع}: {تضاد} ; {تلمیح} ; {حسنِ تعلیل}
+build: Put the words in order.
+  اس شعر میں استعارہ ہے، تشبیہ نہیں۔ | is sher meñ istiāra hai, tashbīh nahīñ. | In this couplet there is a metaphor, not a simile.
+  تلمیح کے لیے قصہ جاننا ضروری ہے۔ | talmīh ke liye qissa jānnā zarūrī hai. | For an allusion one must know the story.
+gap: Choose the figure.
+  ”جیسے“ اور ”کی طرح“ [تشبیہ] کی پہچان ہیں۔ | تلمیح | تضاد = “As” and “like” are the marks of a simile.
+  ”دن رات“ میں [تضاد] ہے۔ | کنایہ | استعارہ = In “day and night” there is an opposition.
+? To name a figure is only the start. What must follow? | What it does in this couplet | Its Arabic plural | A list of others | The birthplace of the poet | A label explains nothing by itself.
+
+= Schools of modern criticism | Know the main ways of reading. | texts
+|School|Asks|A name in Urdu
+|{تاثراتی}|what did I feel?|early essayists
+|{سماجی}, {مارکسی}|whose world, whose labor?|Ehtesham Husain
+|{نفسیاتی}|what wish or fear?|Meeraji
+|{ہیئتی}|how is it made?|Kalimuddin Ahmad, M. H. Askari in part
+|{ساختیاتی}|what system of signs?|Gopi Chand Narang
+|{تانیثی}|how are women written, and who writes?|Fahmida Riaz, Kishwar Naheed as writers
+Shamsur Rahman Faruqi (1935 to 2020) returned to the classical poetics of the ghazal, above all for Mir.
+voc: Ways of reading
+  دبستان | dabistān | school of thought
+  سماجی | samājī | social
+  نفسیاتی | nafsiyātī | psychological
+  ساختیات | sāḵhtiyāt | structuralism
+  تانیثی | tānīsī | feminist
+  تناظر | tanāzur | perspective
+  نظریہ | nazariya | theory
+match: Match the question and the school.
+  who does the housework in this story? = {تانیثی}
+  why does the hero always lose keys? = {نفسیاتی}
+  who owns the land? = {سماجی}
+  how do the sounds repeat? = {ہیئتی}
+sort: Inside the text or outside it?
+  Inside: {ہیئتی} ; {ساختیاتی}
+  Outside, first of all: {سماجی} ; {نفسیاتی}
+build: Put the words in order.
+  ہر نظریہ ایک کھڑکی ہے۔ | har nazariya ek khiṛkī hai. | Every theory is a window.
+  اسے سماجی تناظر میں دیکھیں۔ | ise samājī tanāzur meñ dekheñ. | See it in a social perspective.
+gap: Choose the word that fits.
+  یہ کہانی کا [نفسیاتی] مطالعہ ہے۔ | تناظر | دبستان = This is a psychological study of the story.
+  نیا [نظریہ] نئے سوال لاتا ہے۔ | سماجی | تانیثی نہ = A new theory brings new questions.
+? Which school is right? | Each sees what its question can see | The newest | The oldest | None of them | Choose the question that the text answers best.
+
+= Movements of the twentieth century | Place writers in their time. | texts
+|Movement|Began|Idea
+|{رومانویت}|about 1900|beauty and feeling
+|{ترقی پسند تحریک}|1936|literature for social change
+|{حلقۂ اربابِ ذوق}|1939, Lahore|art, the inner life, form
+|{جدیدیت}|1960s|the lonely modern self
+|{مابعد جدیدیت}|1980s|many truths, stories retold
+Faiz Ahmad Faiz joined the language of the ghazal to politics. N. M. Rashid and Meeraji made free verse at home. Parveen Shakir and Kishwar Naheed gave women’s voices new openness. Their work is under copyright, so look for it in books and recordings.
+voc: Movements
+  ترقی پسند | taraqqī pasand | progressive
+  حلقہ | halqa | circle
+  جدیدیت | jadīdiyat | modernism
+  رومانوی | rūmānvī | romantic
+  منشور | manshūr | manifesto
+  بغاوت | baġāvat | rebellion
+  ادیب | adīb | writer, man of letters
+  معاشرہ | muāshra | society
+order: Put the movements in order.
+  {رومانویت}
+  {ترقی پسند تحریک}
+  {حلقۂ اربابِ ذوق}
+  {جدیدیت}
+  {مابعد جدیدیت}
+match: Match the poet and the note.
+  Faiz = the beloved and the revolution in one image
+  N. M. Rashid = free verse and the East’s unrest
+  Parveen Shakir = a young woman’s candid voice
+  Nasir Kazmi = quiet grief after Partition
+sort: Art for change, or art for art?
+  Change: {ترقی پسند} ; {منشور}
+  Art and self: {حلقۂ اربابِ ذوق} ; {جدیدیت}
+build: Put the words in order.
+  ترقی پسند ادیب معاشرہ بدلنا چاہتے تھے۔ | taraqqī pasand adīb muāshra badalnā chāhte the. | The progressive writers wanted to change society.
+  ہر تحریک ایک سوال سے شروع ہوتی ہے۔ | har tahrīk ek savāl se shurū hotī hai. | Every movement begins with a question.
+gap: Choose the word that fits.
+  لاہور میں ادیبوں کا ایک [حلقہ] تھا۔ | بغاوت | جدیدیت = There was a circle of writers in Lahore.
+  اس کی شاعری میں [بغاوت] ہے۔ | منشوری | حلقے = There is rebellion in her poetry.
+? A poet speaks to “the beloved” in a time of prisons. What may the reader hear? | Freedom, under the beloved’s name | Only a woman | A garden | A weather report | The old code served new needs.
+
+= One poem, three critics | Watch methods at work. | read
+We take Ghalib’s couplet again: {سب کہاں کچھ لالہ و گل میں نمایاں ہو گئیں / خاک میں کیا صورتیں ہوں گی کہ پنہاں ہو گئیں}
+voc: For the three readings
+  تعبیر | tābīr | interpretation
+  مشاہدہ | mushāhida | observation
+  صوتی | sautī | of sound
+  علامتی | alāmatī | symbolic
+  گنجائش | gunjāish | room, scope
+  متضاد | mutazād | opposite, contradictory
+read: Three voices, written for practice
+  ہیئتی نقاد: ”سب کہاں“ سے شعر سوال کی طرح کھلتا ہے، اور ”کچھ“ اور ”کیا“ اس کا جواب دھندلا کر دیتے ہیں۔ | haiatī naqqād: sab kahāñ se sher savāl kī tarah khultā hai, aur kuchh aur kyā us kā javāb dhundlā kar dete haiñ. | Formalist: With “not all, surely” the couplet opens like a question, and “some” and “what” blur its answer.
+  سماجی نقاد: ۱۸۵۷ سے پہلے کا شعر، مگر بعد کے قاری نے اس میں دہلی کے مقتول دیکھے۔ | samājī naqqād: 1857 se pahle kā sher, magar bād ke qārī ne is meñ dehlī ke maqtūl dekhe. | Social critic: A couplet from before 1857, but later readers saw in it the slain of Delhi.
+  نفسیاتی نقاد: جس نے سات بچے کھوئے ہوں، اس کی خاک خالی نہیں ہوتی۔ | nafsiyātī naqqād: jis ne sāt bachche khoe hoñ, us kī ḵhāk ḵhālī nahīñ hotī. | Psychological critic: For one who has lost seven children, the dust is not empty.
+match: Match the critic and the evidence.
+  the formalist = {سب}, {کچھ}, {کیا}
+  the social critic = the readers after 1857
+  the psychological critic = the poet’s life
+  you = the couplet itself, again
+sort: How strong is the claim?
+  Strong, visible in the text: the questions in both lines
+  Weaker, needs support: the seven children are meant
+build: Put the words in order.
+  شعر میں ایک سے زیادہ تعبیر کی گنجائش ہے۔ | sher meñ ek se zyāda tābīr kī gunjāish hai. | There is room in the couplet for more than one interpretation.
+  تینوں نقاد کچھ نہ کچھ دیکھتے ہیں۔ | tīnoñ naqqād kuchh na kuchh dekhte haiñ. | All three critics see something.
+gap: Choose the word that fits.
+  خواب کی [تعبیر] کیا ہے؟ | گنجائش | صوتی = What is the interpretation of the dream?
+  گاڑی میں ایک اور کی [گنجائش] ہے۔ | تعبیر | علامت = There is room for one more in the car.
+? The social critic notes that the couplet is older than the killings. Why is that honest? | It separates what Ghalib meant from what readers found | It shows he is unsure of dates | It proves him wrong | It is of no use | A date guards against easy stories.
+
+= Close reading of prose | Take a paragraph apart. | texts
+voc: Reading prose closely
+  راوی | rāvī | narrator
+  فاصلہ | fāsla | distance
+  صیغہ واحد | sīġa-e vāhid | singular
+  ترتیب | tartīb | order
+  اشارہ | ishāra | hint
+  تاخیر | tāḵhīr | delay
+read: The paragraph, written for practice
+  انہوں نے مجھے ایک کرسی دی جس کی ایک ٹانگ چھوٹی تھی۔ | unhoñ ne mujhe ek kursī dī jis kī ek ṭāng chhoṭī thī. | They gave me a chair that had one short leg.
+  میں نے کچھ نہیں کہا۔ بیس سال اس پر بیٹھا رہا۔ | maiñ ne kuchh nahīñ kahā. bīs sāl us par baiṭhā rahā. | I said nothing. I went on sitting on it for twenty years.
+  آج نیا لڑکا آیا۔ اسے کرسی ملی تو اس نے فوراً کاغذ تہہ کر کے ٹانگ کے نیچے رکھ دیا۔ | āj nayā laṛkā āyā. use kursī milī to us ne fauran kāġaz tah kar ke ṭāng ke nīche rakh diyā. | Today a new boy came. When he got the chair, he folded a paper at once and put it under the leg.
+  کرسی سیدھی ہو گئی۔ میں نے پنشن کا فارم مانگ لیا۔ | kursī sīdhī ho gaī. maiñ ne pinshan kā fārm māng liyā. | The chair stood straight. I asked for the pension form.
+? What does the folded paper reveal to the narrator? | That his long suffering was needless | That paper is cheap | That the boy is rude | That the chair is new | Twenty years against one second.
+match: Match the detail and its reading.
+  {کچھ نہیں کہا} = the habit of a life
+  {بیس سال} = the size of the waste
+  {فوراً} = another generation
+  {پنشن کا فارم} = a verdict on himself
+sort: Shown or hidden?
+  Shown: {کرسی سیدھی ہو گئی}
+  Hidden: shame ; envy of the boy
+order: Build the reading.
+  Note the odd object
+  See how each man treats it
+  Compare twenty years and one moment
+  Read the last sentence as an answer
+gap: Choose the word that fits.
+  دونوں کے درمیان [فاصلہ] بڑھ گیا۔ | صیغہ | اشارہ = The distance between the two grew.
+  کہانی کا [راوی] خود کردار ہے۔ | تاخیر | ترتیب = The story’s narrator is himself a character.
+build: Put the words in order.
+  کرسی کی ایک ٹانگ چھوٹی تھی۔ | kursī kī ek ṭāng chhoṭī thī. | One leg of the chair was short.
+  نئے لڑکے نے مسئلہ حل کر دیا۔ | nae laṛke ne maslā hal kar diyā. | The new boy solved the problem.
+? Is the narrator’s silence praised or blamed? | The text leaves it to us | Clearly praised | Clearly blamed | It is not mentioned | That openness is the story’s strength.
+
+= Ambiguity | Hold two meanings at once. | texts
+voc: Two at once
+  ابہام | ibhām | ambiguity
+  دوہرا | dohrā | double
+  گنجلک | gunjlak | tangled, obscure
+  تہہ دار | tah dār | layered
+  قرینہ | qarīna | clue in the context
+  مفہوم | mafhūm | sense
+Good ambiguity, {تہہ داری}, gives two clear senses. Bad ambiguity, {گنجلک پن}, gives none.
+match: Match the line and its double sense.
+  {کون جیتا ہے تری زلف کے سر ہونے تک} = until it is won, or until it reaches the head
+  {نہ ہوتا میں تو کیا ہوتا} = what harm, or what would I be
+  {جانے نہ جانے گل ہی نہ جانے} = it does not know, or it pretends
+  {ہندوستاں میں دھوم ہماری زباں کی ہے} = our language, or our tongue
+sort: Rich or muddled?
+  Rich: both senses can be put in clear words
+  Muddled: nobody can say even one sense ; the pronoun could be any of four people
+build: Put the words in order.
+  یہ شعر تہہ دار ہے۔ | ye sher tah dār hai. | This couplet is layered.
+  قرینے سے مفہوم واضح ہو جاتا ہے۔ | qarīne se mafhūm vāzeh ho jātā hai. | The sense becomes clear from the context.
+gap: Choose the word that fits.
+  جملہ [گنجلک] ہے، دوبارہ لکھیں۔ | تہہ دار نہیں | دوہرا پن = The sentence is tangled, write it again.
+  اس لفظ کا [دوہرا] مطلب ہے۔ | قرینہ | ابہام = This word has a double meaning.
+? {زلف کے سر ہونے تک} hinges on {سر}. What are its two parts in play? | {سر ہونا}, to be conquered, and {سر}, head | Two names of a comb | A song and a dance | Tea and sugar | Hair, head and conquest meet in three words.
+? How does a critic show an ambiguity? | By giving each sense its evidence | By saying “it is mysterious” | By choosing one and hiding the other | By asking the audience to vote | Two paraphrases, two proofs.
+
+= Reading against the grain | Ask what a text leaves out. | read
+voc: Awkward questions
+  بین السطور | bainus sutūr | between the lines
+  نقطہ نظر | nuqta-e nazar | point of view
+  پسماندہ | pasmānda | backward, left behind
+  غیر موجودگی | ġair maujūdagī | absence
+  مفروضہ | mafrūza | assumption
+  نظر انداز | nazar andāz | overlooked, ignored
+read: An old lesson, written for practice, and a new question
+  متن: ”اچھی بیٹی وہ ہے جو آہستہ بولے، سب کے بعد کھائے اور کبھی انکار نہ کرے۔“ | matn: achchhī beṭī voh hai jo āhista bole, sab ke bād khāe aur kabhī inkār na kare. | Text: “A good daughter is one who speaks softly, eats after everyone and never refuses.”
+  سوال: اچھا بیٹا کون ہے؟ متن خاموش ہے۔ | savāl: achchhā beṭā kaun hai? matn ḵhāmosh hai. | Question: Who is a good son? The text is silent.
+  یہی خاموشی اس کا سب سے بلند جملہ ہے۔ | yahī ḵhāmoshī is kā sab se buland jumla hai. | This very silence is its loudest sentence.
+match: Match the question and what it uncovers.
+  who never speaks in this story? = the ones overlooked
+  who cooks the poet’s dinner? = hidden labor
+  what is called “natural”? = an assumption
+  who is the “we”? = the ones left outside
+sort: Fair or unfair to an old text?
+  Fair: to name its assumptions ; to read it in its time
+  Unfair: to throw it away unread ; to pretend it is modern
+build: Put the words in order.
+  بین السطور پڑھنا سیکھو۔ | bainus sutūr paṛhnā sīkho. | Learn to read between the lines. (to a friend)
+  اس کی خاموشی کو نظر انداز نہ کریں۔ | us kī ḵhāmoshī ko nazar andāz na kareñ. | Do not overlook her silence.
+gap: Choose the word that fits.
+  ہر متن کا ایک [نقطہ نظر] ہوتا ہے۔ | پسماندہ | غیر موجودگی = Every text has a point of view.
+  یہ صرف ایک [مفروضہ] ہے۔ | سطور | نظر انداز = This is only an assumption.
+? What is gained by such questions, even with a work one loves? | One sees it whole, with its shadow | One stops loving it | One finds spelling errors | One reads faster | Love and criticism can live together.
+
+= Judging a new book | Write a judgment you can defend. | read
+voc: The verdict
+  معیار | meyār | standard
+  منصفانہ | munsifāna | just, fair
+  سطحی | sathī | superficial
+  گہرائی | gahrāī | depth
+  اختراع | iḵhtirā | innovation
+  کلیشے | klīshe | cliché
+voc: Splendid
+  شاندار | shāndār | splendid
+  مصنف | musannif | author
+  اتفاق | ittifāq | chance; agreement
+match: Match the claim and the proof it needs.
+  “the characters are flat” = none of them changes
+  “the language is fresh” = three phrases you had never read
+  “the plot is weak” = chance solves everything
+  “it moved me” = the page where it did, and how
+read: A verdict, written for practice
+  ناول کا آغاز شاندار ہے، مگر تیسرے باب کے بعد ہر مسئلہ اتفاق سے حل ہوتا ہے۔ | nāval kā āġāz shāndār hai, magar tīsre bāb ke bād har maslā ittifāq se hal hotā hai. | The novel’s beginning is splendid, but after the third chapter every problem is solved by chance.
+  زبان میں تازگی ہے: مصنف نے بارش کو ”آسمان کی ادھوری بات“ کہا ہے۔ | zabān meñ tāzagī hai: musannif ne bārish ko āsmān kī adhūrī bāt kahā hai. | The language is fresh: the author calls rain “the sky’s unfinished sentence”.
+  یہ ایک اچھے ادیب کی کمزور کتاب ہے، اور میں اگلی کا انتظار کروں گی۔ | ye ek achchhe adīb kī kamzor kitāb hai, aur maiñ aglī kā intizār karūñgī. | This is a weak book by a good writer, and I shall wait for the next.
+sort: Tough and fair, or merely tough?
+  Tough and fair: {ہر مسئلہ اتفاق سے حل ہوتا ہے}
+  Merely tough: {مصنف کو لکھنا نہیں آتا} ; {پیسے ضائع ہوئے}
+build: Put the words in order.
+  کتاب کا معیار بلند ہے۔ | kitāb kā meyār buland hai. | The standard of the book is high.
+  تنقید منصفانہ ہونی چاہیے۔ | tanqīd munsifāna honī chāhiye. | Criticism should be fair.
+gap: Choose the word that fits.
+  اس کا مطالعہ [سطحی] ہے۔ | معیار | اختراع = His reading is superficial.
+  ”چاند سا چہرہ“ اب ایک [کلیشے] ہے۔ | گہرائی | معیار = “A face like the moon” is now a cliché.
+? What does the last sentence of the verdict achieve? | It is honest and leaves the door open | It takes back the criticism | It insults the author | It sells the book | Judge the book, respect the writer.
+
+= A full essay in criticism | Read a model and see its bones. | read
+voc: For the essay
+  تمہید | tamhīd | introduction
+  استدلال | istidlāl | reasoning
+  شہادت | shahādat | evidence; testimony
+  نتیجہ اخذ کرنا | natīja aḵhz karnā | to draw a conclusion
+  بے ثباتی | be sabātī | impermanence
+  مشترک | mushtarak | common, shared
+voc: From the essay
+  کھلنا | khilnā | to bloom; khulnā is to open
+  ماضی | māzī | past
+  واپسی | vāpasī | return
+read: Two flowers
+  میر اور غالب دونوں نے پھول سے موت کی بات کی ہے، مگر دو طرح سے۔ | mīr aur ġālib donoñ ne phūl se maut kī bāt kī hai, magar do tarah se. | Mir and Ghalib both speak of death through a flower, but in two ways.
+  میر کی کلی سوال سن کر مسکراتی ہے۔ مسکرانا کھلنا ہے، اور کھلنا بکھرنے کا آغاز۔ | mīr kī kalī savāl sun kar muskurātī hai. muskurānā khilnā hai, aur khilnā bikharne kā āġāz. | Mir’s bud hears the question and smiles. To smile is to open, and to open is to begin to scatter.
+  غالب کے لالہ و گل ماضی سے آتے ہیں: وہ مٹی میں دبے چہروں کی واپسی ہیں۔ | ġālib ke lāla-o gul māzī se āte haiñ: voh miṭṭī meñ dabe chahroñ kī vāpasī haiñ. | Ghalib’s tulips and roses come from the past: they are the return of faces buried in the earth.
+  ایک کا پھول جا رہا ہے، دوسرے کا لوٹ آیا ہے۔ | ek kā phūl jā rahā hai, dūsre kā lauṭ āyā hai. | One poet’s flower is leaving, the other’s has come back.
+  شاید اسی لیے میر کے شعر پر ہم آہ بھرتے ہیں، اور غالب کے شعر پر سوچ میں پڑ جاتے ہیں۔ | shāyad isī liye mīr ke sher par ham āh bharte haiñ, aur ġālib ke sher par soch meñ paṛ jāte haiñ. | Perhaps that is why we sigh at Mir’s couplet and fall into thought at Ghalib’s.
+order: Find the bones.
+  A shared theme and a difference
+  The first text, read closely
+  The second text, read closely
+  The contrast in one line
+  A careful conclusion
+match: Match the sentence and its virtue.
+  {مگر دو طرح سے} = a thesis that can be tested
+  {مسکرانا کھلنا ہے} = explains one word fully
+  {ایک کا پھول جا رہا ہے} = a contrast to remember
+  {شاید اسی لیے} = claims no more than it can
+? What is the thesis of the essay? | One theme, two directions in time | Mir is better | Flowers are beautiful | Ghalib copied Mir | Going and returning.
+gap: Choose the word that fits.
+  اس سے کیا [نتیجہ] اخذ کیا جا سکتا ہے؟ | تمہید | شہادت سے = What conclusion can be drawn from this?
+  گلاب [کھل] گیا۔ | ماضی | دب = The rose has bloomed.
+build: Put the words in order.
+  باغ میں پھول کھل رہے ہیں۔ | bāġ meñ phūl khil rahe haiñ. | Flowers are blooming in the garden.
+  دونوں میں ایک بات مشترک ہے۔ | donoñ meñ ek bāt mushtarak hai. | The two have one thing in common.
+sort: Could you use the model for these pairs?
+  Yes: two poems on one theme ; two endings of one tale
+  No: a poem and a price list
+
+= Choose your work | Decide what you will make. | read
+Your last project is a work in Urdu of your own: a story, a set of three ghazal couplets with notes, a critical essay, a translation with a preface, or a personal essay. Aim for 600 to 1,000 words, or the equivalent in verse and notes.
+voc: The project
+  منصوبہ | mansūba | project, plan
+  صنف | sinf | genre
+  دائرہ | dāira | circle; scope
+  ہدف | hadaf | goal
+  مہلت | mohlat | time allowed, respite
+  جی چاہنا | jī chāhnā | to feel like, to want
+match: Match your wish and the form.
+  you have something to tell = {افسانہ}
+  you have something to ask of a text = {تنقیدی مضمون}
+  you want to bring a voice home = {ترجمہ}
+  you want to think aloud = {انشائیہ}
+  you hear a beat = {غزل}
+order: Plan ten days.
+  Choose and write one sentence that says what it is
+  Gather material
+  Make an outline
+  Draft without stopping
+  Rest one day
+  Revise twice
+  Read it aloud
+sort: Is the topic the right size?
+  Right: {میری نانی کا بسکٹ کا ڈبہ} ; {میر کے ہاں ”آہستہ“ کا لفظ}
+  Too big: {اردو ادب} ; {محبت}
+build: Put the words in order.
+  میں اپنی نانی پر خاکہ لکھوں گی۔ | maiñ apnī nānī par ḵhāka likhūñgī. | I will write a sketch of my grandmother. (a woman)
+  میرا جی لکھنے کو چاہتا ہے۔ | merā jī likhne ko chāhtā hai. | I feel like writing.
+gap: Choose the word that fits.
+  آپ کے پاس دس دن کی [مہلت] ہے۔ | صنف | دائرہ = You have ten days’ time.
+  غزل ایک [صنف] ہے۔ | مہلت | منصوبہ بند = The ghazal is a genre.
+? What is the use of the one sentence you write first? | When you are lost, it tells you where you were going | It becomes the title | It must be the last sentence too | The reader will see it | A compass for the draft.
+
+= Gather and shape | Collect more than you will use. | read
+voc: Material
+  مواد | mavād | material
+  یادداشتیں | yāddāshteñ | notes, memories
+  مشاہدات | mushāhidāt | observations
+  خاکہ | ḵhāka | outline; sketch
+  چھانٹنا | chhāñṭnā | to sort out, to select
+  مرکزی خیال | markazī ḵhayāl | central idea
+voc: From the tin
+  ملکہ | malika | queen
+  گستاخی | gustāḵhī | impudence
+  کھولنا | kholnā | to open
+order: From heap to outline.
+  Write twenty notes on slips
+  Lay them on a table
+  Put together what belongs together
+  Remove the pretty but useless ones
+  Number what is left
+match: Match the note and its possible use.
+  {ڈبے پر ملکہ کی تصویر تھی} = an opening image
+  {ایک خط کبھی نہیں کھولا گیا} = the tension
+  {وہ پڑھ نہیں سکتی تھیں} = the turn
+  {آج ڈبہ میرے پاس ہے} = the ending
+sort: Observation or comment?
+  Observation: {وہ ڈبہ کھولنے سے پہلے ہاتھ دھوتی تھیں}
+  Comment: {وہ بہت اچھی تھیں} ; {یادیں قیمتی ہوتی ہیں}
+? The note says “she washed her hands before opening the tin”. Why is it gold? | It shows reverence without the word | It is about hygiene | It is short | It rhymes | One gesture does the work of a paragraph.
+build: Put the words in order.
+  میرے پاس کافی مواد ہے۔ | mere pās kāfī mavād hai. | I have enough material.
+  غیر ضروری باتیں چھانٹ دو۔ | ġair zarūrī bāteñ chhāñṭ do. | Weed out what is not needed. (to a friend)
+gap: Choose the word that fits.
+  کہانی کا [مرکزی خیال] کیا ہے؟ | مواد خانہ | چھانٹنا = What is the central idea of the story?
+  اس نے سفر کی [یادداشتیں] لکھیں۔ | خاکے نے | خیال = She wrote notes of the journey.
+
+= The first draft | Write badly, but write. | read
+voc: Drafting
+  پہلا مسودہ | pahlā musavvada | first draft
+  رکاوٹ | rukāvaṭ | obstacle, block
+  تسلسل | tasalsul | continuity, flow
+  قلم اٹھانا | qalam uṭhānā | to take up the pen
+  ادھورا | adhūrā | unfinished
+  ہچکچاہٹ | hichkichāhaṭ | hesitation
+voc: The key line
+  ضرورت پڑنا | zarūrat paṛnā | to come to be needed
+  گننا | ginnā | to count
+  عید | īd | Eid
+read: A first draft and its writer’s notes
+  نانی کے پاس بسکٹ کا ایک ڈبہ تھا جس میں بسکٹ نہیں تھے۔ | nānī ke pās biskuṭ kā ek ḍibba thā jis meñ biskuṭ nahīñ the. | Grandmother had a biscuit tin in which there were no biscuits.
+  وہ عید پر اسے کھولتیں، خط گنتیں، اور بند کر دیتیں۔ | voh īd par use kholtīñ, ḵhat gintīñ, aur band kar detīñ. | At Eid she would open it, count the letters and close it.
+  [یہاں کچھ اور؟ نانا کے بارے میں؟] | yahāñ kuchh aur? nānā ke bāre meñ? | [Something more here? About grandfather?]
+  میں نے ایک دن پوچھا، نانی، آپ پڑھتی کیوں نہیں؟ | maiñ ne ek din pūchhā, nānī, āp paṛhtī kyoñ nahīñ? | One day I asked, grandmother, why do you not read them?
+  بولیں، پڑھنا آتا تو ڈبے کی ضرورت نہ پڑتی۔ | bolīñ, paṛhnā ātā to ḍibbe kī zarūrat na paṛtī. | She said, if I could read I would not need the tin.
+? What did the writer do when stuck? | Left a note in brackets and went on | Stopped for a week | Threw the page away | Asked an editor | Momentum first, gaps later.
+match: Match the block and a remedy.
+  no first sentence = begin with the second
+  a word is missing = put a line and go on
+  “it is bad” = say, it is a draft
+  too tired = stop in the middle of a sentence you know how to end
+sort: First draft or later?
+  First: get to the end ; leave gaps
+  Later: choose the best word ; check spelling
+build: Put the words in order.
+  پہلا مسودہ کبھی اچھا نہیں ہوتا۔ | pahlā musavvada kabhī achchhā nahīñ hotā. | A first draft is never good.
+  لکھتے رہو، رکو مت۔ | likhte raho, ruko mat. | Keep writing, do not stop. (to a friend)
+gap: Choose the form that says “used to”, without {تھیں}.
+  وہ خط [گنتیں] اور ڈبہ بند کر دیتیں۔ | گنیں گی | گنی ہیں = She would count the letters and close the tin.
+  وہ ہر عید پر اسے [کھولتیں]۔ | کھولیں گی | کھولی = She would open it every Eid.
+
+= Revise for truth and music | Make the second draft. | read
+voc: Second draft
+  کاٹ چھانٹ | kāṭ chhāñṭ | cutting and trimming
+  آہنگ | āhang | rhythm
+  سچائی | sachchāī | truth
+  بے جان | be jān | lifeless
+  فالتو | fāltū | extra, unneeded
+  نکھارنا | nikhārnā | to refine, to bring out the beauty
+voc: Seventeen
+  سترہ | satra | seventeen
+  کس لیے | kis liye | what for
+  نکھرا ہوا | nikhrā huā | refined, clear
+read: The same passage after revision
+  نانی کے بسکٹ کے ڈبے میں کبھی بسکٹ نہیں نکلے۔ | nānī ke biskuṭ ke ḍibbe meñ kabhī biskuṭ nahīñ nikle. | No biscuit ever came out of grandmother’s biscuit tin.
+  عید کی صبح وہ ہاتھ دھوتیں، ڈبہ کھولتیں، خط گنتیں۔ سترہ۔ پھر بند۔ | īd kī subh voh hāth dhotīñ, ḍibba kholtīñ, ḵhat gintīñ. satra. phir band. | On the morning of Eid she would wash her hands, open the tin, count the letters. Seventeen. Then shut.
+  ”آپ پڑھتی کیوں نہیں؟“ | āp paṛhtī kyoñ nahīñ? | “Why do you not read them?”
+  ”پڑھنا آتا، تو ڈبہ کس لیے ہوتا؟“ | paṛhnā ātā, to ḍibba kis liye hotā? | “If I could read, what would the tin be for?”
+match: Match the change and what it gains.
+  {کبھی بسکٹ نہیں نکلے} = the child’s disappointment
+  {ہاتھ دھوتیں} = reverence
+  {سترہ۔} = a number that hurts
+  the bracket is gone = trust in the reader
+? What happened to the note about grandfather? | It was left out, and we wonder who wrote the letters | It became a chapter | It was moved to the title | It was translated | The gap is now part of the art.
+order: Revise in passes.
+  Is it true to what I saw?
+  Does each sentence earn its place?
+  Where does the rhythm limp?
+  Which word is almost right?
+sort: Cut or keep?
+  Cut: {جو کہ بہت پرانا تھا} ; {مجھے یاد ہے کہ}
+  Keep: {سترہ۔} ; {پھر بند۔}
+build: Put the words in order.
+  فالتو لفظ نکال دیے۔ | fāltū lafz nikāl die. | I took out the extra words.
+  اس جملے کا آہنگ ٹوٹتا ہے۔ | is jumle kā āhang ṭūṭtā hai. | The rhythm of this sentence breaks.
+gap: Choose the stronger word.
+  وہ ڈبہ [کھولتیں]۔ | کھولنے کا کام کرتیں | کھولنے کی طرف جاتیں = She would open the tin.
+  تحریر [بے جان] تھی، اب سانس لیتی ہے۔ | نکھری | سچائی = The writing was lifeless, now it breathes.
+
+= Notes, title, sources | Frame your work for a reader. | read
+voc: The frame
+  عنوان | unvān | title
+  انتساب | intisāb | dedication
+  حواشی | havāshī | notes, footnotes
+  اظہار تشکر | izhār-e tashakkur | acknowledgments
+  کتابیات | kitābiyāt | bibliography
+  پس نوشت | pas navisht | afterword, postscript
+voc: Named for
+  کے نام | ke nām | dedicated to, addressed to
+  فلمی | filmī | of films
+  اب جا کر | ab jā kar | only now, at long last
+match: Match the title and its promise.
+  {سترہ خط} = a question: whose?
+  {میری نانی} = plain, and a little dull
+  {ڈبہ} = an object that will matter
+  {یادوں کی خوشبو} = a cliché
+order: Put the frame in order.
+  {عنوان}
+  {انتساب}
+  {متن}
+  {حواشی}
+  {کتابیات}
+  {اظہار تشکر}
+read: A dedication and a note
+  انتساب: نانی کے نام، جنہیں پڑھنا نہیں آتا تھا، اور جنہوں نے مجھے پڑھایا۔ | intisāb: nānī ke nām, jinheñ paṛhnā nahīñ ātā thā, aur jinhoñ ne mujhe paṛhāyā. | Dedication: To grandmother, who could not read, and who had me taught.
+  حاشیہ: ڈبے پر ملکہ وکٹوریہ کی نہیں، ایک فلمی اداکارہ کی تصویر ہے۔ میں نے اب جا کر دیکھا۔ | hāshiya: ḍibbe par malika vikṭoriya kī nahīñ, ek filmī adākāra kī tasvīr hai. maiñ ne ab jā kar dekhā. | Note: The picture on the tin is not Queen Victoria but a film actress. I have only now looked.
+? What does the honest footnote do for the story? | It shows how memory works | It ruins it | It proves the writer lies | It is required by law | The correction is a second small story.
+sort: When does a text need sources?
+  Needs: a critical essay ; a translation
+  Seldom needs: a personal story
+build: Put the words in order.
+  کتاب نانی کے نام ہے۔ | kitāb nānī ke nām hai. | The book is dedicated to grandmother.
+  حواشی آخر میں دیکھیں۔ | havāshī āḵhir meñ dekheñ. | See the notes at the end.
+gap: Choose the word that fits.
+  کہانی کا [عنوان] ابھی نہیں سوچا۔ | کتابیات | تشکر = I have not yet thought of a title for the story.
+  اس نے کتاب کا [انتساب] ماں کے نام کیا۔ | حاشیہ | پس = He dedicated the book to his mother.
+
+= Read it to someone | Present your work aloud. | talk
+voc: Presenting
+  پیشکش | peshkash | presentation, offering
+  سامع | sāme | listener
+  نظر ملانا | nazar milānā | to make eye contact
+  ٹھہراؤ | ṭhahrāo | pause, steadiness
+  گھبرانا | ghabrānā | to be nervous
+  تاثرات | taassurāt | impressions, feedback
+order: Prepare a reading.
+  Mark the pauses
+  Read it to a wall
+  Read it to a friend
+  Cut what made him shift in his chair
+  Time it
+match: Match the moment and the line.
+  the opening = {یہ ایک ڈبے کی کہانی ہے۔}
+  a slip of the tongue = {معاف کیجیے، دوبارہ پڑھتا ہوں۔}
+  the end = {شکریہ۔}
+  a kind word afterwards = {آپ کی ذرہ نوازی ہے۔}
+talk: After the reading
+  Listener: سترہ خط کس کے تھے؟ | satra ḵhat kis ke the? | Whose were the seventeen letters?
+  Writer: میں نے جان بوجھ کر نہیں بتایا۔ | maiñ ne jān būjh kar nahīñ batāyā. | I left that out on purpose.
+  Listener: مجھے لگا نانا کے ہیں، اور یہ بھی کہ آپ نہیں چاہتیں کہ میں پوچھوں۔ | mujhe lagā nānā ke haiñ, aur ye bhī ke āp nahīñ chāhtīñ ke maiñ pūchhūñ. | I felt that they were grandfather’s, and also that you did not want me to ask.
+  Writer: پھر تو کہانی پہنچ گئی۔ | phir to kahānī pahuñch gaī. | Then the story has arrived.
+? What does {کہانی پہنچ گئی} mean here? | It was understood without being told | The mail has come | The story is over | The book is printed | To arrive is to reach the listener.
+sort: Helpful in a reading?
+  Helps: a pause before the key line ; looking up
+  Hurts: explaining the story first ; reading too fast
+build: Put the words in order.
+  آپ کے تاثرات جاننا چاہوں گا۔ | āp ke taassurāt jānnā chāhūñgā. | I would like to know your impressions. (a man)
+  گھبراؤ مت، آہستہ پڑھو۔ | ghabrāo mat, āhista paṛho. | Do not be nervous, read slowly. (to a friend)
+gap: Choose the word that fits.
+  اس کی آواز میں [ٹھہراؤ] تھا۔ | گھبراہٹ نہ | پیشکش = There was steadiness in his voice.
+  سامعین سے [نظر] ملائیے۔ | ہاتھ | دل = Make eye contact with the audience.
+
+= Take criticism | Hear objections and use them. | talk
+voc: Hearing the critic
+  اعتراض | etirāz | objection
+  کشادہ دلی | kushāda dilī | openness of heart
+  دفاع | difā | defense
+  ناراضی | nārāzī | annoyance
+  غور کرنا | ġaur karnā | to consider
+  بجا | bajā | right, justified
+voc: Reality
+  واقعی | vāqaī | really
+  قاری | qārī | reader
+  پس نوشت | pas navisht | afterword
+match: Match the remark and what to do with it.
+  “I got lost in the second part” = believe it, and find where
+  “add a love story” = ask what was missing for him
+  “I would cut the last line” = try it for a day
+  “your spelling of {ذرا}” = correct it at once
+talk: A hard question
+  Teacher: ”پڑھنا آتا، تو ڈبہ کس لیے ہوتا؟“ کیا نانی واقعی ایسا کہہ سکتی تھیں؟ | paṛhnā ātā, to ḍibba kis liye hotā? kyā nānī vāqaī aisā kah saktī thīñ? | “If I could read, what would the tin be for?” Could grandmother really have said that?
+  Writer: لفظ میرے ہیں، بات ان کی ہے۔ | lafz mere haiñ, bāt un kī hai. | The words are mine, the thought is hers.
+  Teacher: پھر قاری کو یہ معلوم ہونا چاہیے؟ | phir qārī ko ye mālūm honā chāhiye? | Then should the reader know this?
+  Writer: غور کروں گی۔ شاید پس نوشت میں۔ | ġaur karūñgī. shāyad pas navisht meñ. | I will consider it. Perhaps in the afterword.
+? What does the writer do well? | She answers, listens and leaves it open | She defends every word | She gives in at once | She leaves the room | {غور کروں گی} is neither yes nor no.
+sort: Useful or useless reply to criticism?
+  Useful: {آپ کو کہاں ایسا لگا؟} ; {میں دوبارہ دیکھوں گا}
+  Useless: {آپ سمجھے نہیں} ; {سب کو پسند آئی ہے}
+build: Put the words in order.
+  آپ کا اعتراض بجا ہے۔ | āp kā etirāz bajā hai. | Your objection is justified.
+  میں اس پر غور کروں گی۔ | maiñ is par ġaur karūñgī. | I will consider it. (a woman)
+gap: Choose the word that fits.
+  اس نے تنقید [کشادہ دلی] سے سنی۔ | ناراضی کو | دفاع = He heard the criticism with an open heart.
+  اپنے ہر لفظ کا [دفاع] نہ کرو۔ | غور | بجا = Do not defend your every word.
+? Two listeners dislike the same sentence for opposite reasons. What is likely? | Something is wrong with it, though neither has named it | It is perfect | They are both deaf | They have conspired | Trust the pain, doubt the remedy.
+
+= The defense | Present and defend your work before a jury. | talk
+voc: Before the jury
+  ممتحن | mumtahin | examiner
+  مقالہ | maqāla | thesis, paper
+  وضاحت | vazāhat | clarification
+  دلیل | dalīl | argument
+  اعتماد | etimād | confidence
+  عاجزی | ājizī | humility
+voc: More for the talk below
+  ترکیب | tarkīb | construction; recipe
+  تراکیب | tarākīb | constructions
+  کمزوری | kamzorī | weakness
+talk: Questions and answers
+  Examiner: آپ نے اردو میں کیوں لکھا؟ | āp ne urdū meñ kyoñ likhā? | Why did you write in Urdu?
+  Candidate: کیونکہ یہ کہانی مجھے اسی زبان میں یاد ہے۔ | kyoñke ye kahānī mujhe isī zabān meñ yād hai. | Because this is the language in which I remember the story.
+  Examiner: آپ کی سب سے بڑی کمزوری کیا ہے؟ | āp kī sab se baṛī kamzorī kyā hai? | What is your greatest weakness?
+  Candidate: میں ابھی فارسی تراکیب میں غلطی کرتا ہوں، اس لیے سادہ لکھتا ہوں۔ پھر سادگی ہی پسند آنے لگی۔ | maiñ abhī fārsī tarākīb meñ ġaltī kartā hūñ, is liye sāda likhtā hūñ. phir sādagī hī pasand āne lagī. | I still make mistakes in Persian constructions, so I write simply. Then I began to like simplicity itself.
+  Examiner: اگر ایک جملہ بچانا ہو تو کون سا؟ | agar ek jumla bachānā ho to kaun sā? | If you had to save one sentence, which?
+  Candidate: ”سترہ۔“ | satra. | “Seventeen.”
+order: Open a defense.
+  Greet and thank the jury
+  Say in two sentences what you made
+  Say why it matters to you
+  Name one thing you would do differently
+  Invite questions
+match: Match the question and a good first move.
+  a question you did not hear = {معاف کیجیے، دوبارہ فرمائیں گے؟}
+  a question you cannot answer = {اس کا جواب مجھے معلوم نہیں، مگر}
+  a question with a false claim = {اجازت ہو تو ایک وضاحت کروں}
+  a kind question = {شکریہ، یہی میں کہنا چاہتی تھی}
+sort: Confident or arrogant?
+  Confident: {میرے پاس اس کی دو دلیلیں ہیں}
+  Arrogant: {یہ سوال ہی غلط ہے} ; {آپ نے غور سے نہیں پڑھا}
+build: Put the words in order.
+  اجازت ہو تو ایک وضاحت کروں؟ | ijāzat ho to ek vazāhat karūñ? | If I may, shall I clarify one thing?
+  اس سوال کا جواب مجھے معلوم نہیں۔ | is savāl kā javāb mujhe mālūm nahīñ. | I do not know the answer to this question.
+gap: Choose the word that fits.
+  اس نے [اعتماد] سے جواب دیا۔ | عاجز | ممتحن = She answered with confidence.
+  [ممتحن] نے تین سوال پوچھے۔ | مقالہ | وضاحت = The examiner asked three questions.
+? Why does “I do not know, but” work better than a guess? | It shows where your knowledge ends, and that you think | It ends the talk | It is shorter | Juries like silence | Knowing the edge is part of knowing.
+
+= Look back over the road | Test yourself on the whole course. | read
+voc: The road
+  آغاز | āġāz | beginning
+  منزل | manzil | destination, halt
+  پیش رفت | pesh raft | progress
+  حوصلہ | hausla | spirit, courage
+  مستقل مزاجی | mustaqil mizājī | perseverance
+  سنگ میل | sang-e mīl | milestone
+order: Put your steps in order.
+  {حروف}
+  {پہلی گفتگو}
+  {ماضی اور مستقبل}
+  {خبریں اور مضامین}
+  {غزل}
+  {اپنی تحریر}
+match: Match the sentence and the lesson it once was.
+  {یہ کتاب ہے۔} = naming things
+  {علی نے روٹی کھائی۔} = the word {نے}
+  {اگر میں پرندہ ہوتا تو اڑ جاتا۔} = the unreal condition
+  {کوئی امید بر نہیں آتی} = rhyme and refrain
+  {”سترہ۔“} = writing with silence
+gap: One from each stage. Choose.
+  لڑکے [کا] نام علی ہے۔ | کی | کو = The boy’s name is Ali.
+  سارہ نے خط [لکھا]۔ | لکھی | لکھے = Sara wrote a letter.
+  وہ نہیں آیا [حالانکہ] اس نے وعدہ کیا تھا۔ | کیونکہ | تاکہ = He did not come, although he had promised.
+  یہ معاملہ [زیر غور] ہے۔ | زیر زمین | زیر تعمیر = The matter is under consideration.
+  آگے آگے دیکھیے ہوتا ہے [کیا] | یہ | وہ = Just see what happens next.
+build: Put the words in order.
+  زبان سیکھنا ایک سفر ہے، منزل نہیں۔ | zabān sīkhnā ek safar hai, manzil nahīñ. | Learning a language is a journey, not a destination.
+  میں اردو میں سوچنے لگی ہوں۔ | maiñ urdū meñ sochne lagī hūñ. | I have begun to think in Urdu. (a woman)
+spot: One error in each wrong line. Find the wrong lines.
+  {ہمارے استاد تشریف لائے ہیں۔}
+  * {میں نے کل لاہور گیا۔} :: {جانا} takes no {نے}.
+  * {ان الفاظوں کو دیکھیے۔} :: {الفاظ} is already plural.
+  {جو محنت کرتا ہے، وہ کامیاب ہوتا ہے۔}
+  * {مجھے یہ کتابیں پسند ہے۔} :: Several books need {ہیں}.
+? What now keeps your Urdu alive? | A little reading, writing and talk each day | A diploma on the wall | Waiting for a journey | Learning a grammar by heart again | {قطرہ قطرہ دریا}.
+
+= The last page | Read a farewell and write your own first line. | texts
+voc: Farewell
+  الوداع | alvidā | farewell
+  رخت سفر | raḵht-e safar | baggage for the road
+  در | dar | door
+  کارواں | kārvāñ | caravan
+  امین | amīn | keeper of a trust
+  دعا | duā | prayer, good wish
+voc: One estate
+  جاگیر | jāgīr | feudal estate
+  سیدھی | sīdhī | straight, feminine
+  لکیر | lakīr | line
+read: To the reader
+  آپ نے الف سے آغاز کیا تھا، ایک سیدھی لکیر سے۔ | āp ne alif se āġāz kiyā thā, ek sīdhī lakīr se. | You began with alif, a straight stroke.
+  اب آپ کے پاس ایک شہر ہے: اس میں میر کی گلی ہے، غالب کا مکان، اور ایک ڈبہ جس میں سترہ خط ہیں۔ | ab āp ke pās ek shahr hai: us meñ mīr kī galī hai, ġālib kā makān, aur ek ḍibba jis meñ satra ḵhat haiñ. | Now you have a city: in it are Mir’s lane, Ghalib’s house, and a tin with seventeen letters.
+  زبان کسی کی جاگیر نہیں۔ جو اسے بولے، وہ اس کا امین ہے۔ | zabān kisī kī jāgīr nahīñ. jo ise bole, voh is kā amīn hai. | A language is nobody’s estate. Whoever speaks it holds it in trust.
+  دروازہ کھلا ہے۔ اپنی کرسی خود لے آئیے۔ | darvāza khulā hai. apnī kursī ḵhud le āiye. | The door is open. Bring your own chair.
+match: Match the image and what it stands for.
+  {سیدھی لکیر} = the first letter
+  {شہر} = the whole of a literature
+  {امین} = every speaker
+  {اپنی کرسی} = your own contribution
+sort: End or beginning?
+  End: {الوداع}
+  Beginning: {دروازہ کھلا ہے} ; {پہلا جملہ لکھیے}
+order: From alif to here.
+  a stroke
+  a word
+  a sentence
+  a conversation
+  a page of your own
+build: Put the words in order.
+  دروازہ کھلا ہے، تشریف لائیے۔ | darvāza khulā hai, tashrīf lāiye. | The door is open, please come in.
+  زبان کسی ایک کی نہیں ہوتی۔ | zabān kisī ek kī nahīñ hotī. | A language does not belong to any one person.
+gap: Choose the word that fits.
+  جو زبان بولے، وہ اس کا [امین] ہے۔ | الوداع | کارواں = Whoever speaks a language holds it in trust.
+  [رخت سفر] باندھ لو۔ | دعا | در = Pack for the road.
+? {اپنی کرسی خود لے آئیے}: what is the reader asked to do? | To add a work of his own | To leave quietly | To buy furniture | To wait outside | There is room for one more voice.

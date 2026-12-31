@@ -62,9 +62,7 @@ Learners write real pages and see them in a sandboxed frame (`public/frame.html`
 
 | Part | Status |
 |---|---|
-| Stage 1, letters and first talk (categories 1-4): 80 lessons, 326 activities | Ready |
-| Stage 2, telling about your life (categories 5-8): 80 lessons, 367 activities | Ready |
-| Stages 3-6 (categories 9-24) | Planned |
+| All 6 stages (categories 1-24), from the first letter to the ghazal, translation and a work of your own: 480 lessons, 2,422 activities | Ready |
 
 Language lessons use `voc`, `build`, `spell`, `gap`, `talk`, `read` and `letters` blocks (see `scripts/courses.mjs`). `WORDS=1 npm run build:courses` lists words that are used before a lesson teaches them. Speech comes from a voice on the learner's device.
 

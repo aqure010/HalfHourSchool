@@ -1,0 +1,627 @@
+= What a translator carries | Think about sense, tone and use. | read
+A translation carries more than dictionary meanings: the sense, the tone, the rhythm, and what the text does to its reader. You cannot always bring all of it. The craft is knowing what must arrive.
+voc: The craft
+  مترجم | mutarjim | translator
+  ماخذ زبان | māḵhaz zabān | source language
+  ہدفی زبان | hadafī zabān | target language
+  لفظی ترجمہ | lafzī tarjuma | literal translation
+  بامحاورہ ترجمہ | bā muhāvara tarjuma | idiomatic translation
+  متن | matn | text
+voc: Rain
+  موسلا دھار | mūslā dhār | torrential, of rain
+  متبادل | mutabādil | equivalent, alternative
+  منتقل کرنا | muntaqil karnā | to carry over, to transfer
+match: Match the text and what must arrive first.
+  a medicine leaflet = the exact sense
+  a lullaby = the sound and calm
+  a joke = the laugh
+  a contract = each condition
+  a love letter = the voice
+sort: Literal or idiomatic?
+  {لفظی}: “It is raining cats and dogs” → {بلیاں اور کتے برس رہے ہیں}
+  {بامحاورہ}: “It is raining cats and dogs” → {موسلا دھار بارش ہو رہی ہے}
+build: Put the words in order.
+  موسلا دھار بارش ہو رہی ہے۔ | mūslā dhār bārish ho rahī hai. | It is pouring with rain.
+  اچھا مترجم دونوں زبانوں کا مہمان ہے۔ | achchhā mutarjim donoñ zabānoñ kā mehmān hai. | A good translator is a guest of both languages.
+gap: Choose the better translation.
+  آپ [کیسے] ہیں؟ | کتنے | کون سے = “How are you?” (the greeting)
+  تم مجھے [یاد] آتے ہو۔ | کم | گم = “I miss you” (the Urdu way)
+? Which question comes before the first word is translated? | Who will read it, and for what? | How long is it? | Which dictionary is thickest? | What is the author’s age? | Purpose decides method.
+
+= No word stands alone | Handle words with many partners.
+“Heavy” is {بھاری} for a bag, {تیز} or {موسلا دھار} for rain, {گہری} for sleep. Translate the pair, not the word.
+voc: Partners
+  بھاری | bhārī | heavy
+  گہرا | gahrā | deep
+  کڑی | kaṛī | hard, severe, feminine
+  تیز | tez | fast, strong, sharp
+  پکا | pakkā | firm, ripe, cooked
+  کچا | kachchā | raw, unripe, crude
+match: Match the English pair and the Urdu one.
+  heavy rain = {تیز بارش}
+  deep sleep = {گہری نیند}
+  strong tea = {تیز چائے}
+  close friend = {گہرا دوست}
+  raw mango = {کچا آم}
+sort: Which Urdu word renders “strong” here?
+  {تیز}: strong tea ; strong wind
+  {مضبوط}: a strong rope ; a strong wall
+  {پکا}: a strong promise
+build: Put the words in order.
+  وہ گہری نیند سو رہا ہے۔ | voh gahrī nīnd so rahā hai. | He is in a deep sleep.
+  میرا پکا وعدہ ہے۔ | merā pakkā vāda hai. | It is my firm promise.
+gap: Choose the natural partner.
+  اس نے غلطی [کی]۔ | بنائی | لی = “He made a mistake” (a mistake is “done”)
+  تصویر [لیجیے]۔ | کیجیے | دیجیے = “Take a photo” (a photo is “taken”)
+  میں امتحان [دے] رہی ہوں۔ | لے | کر = “I am taking an exam” (In Urdu the pupil gives and the teacher takes.)
+? {امتحان لینا}: who does that? | The teacher | The pupil | Both | The parents | The one who examines “takes” it.
+
+= Grammar that does not match | Rebuild instead of copying.
+|English|Urdu way|Example
+|I have|near me, or mine is|{میرے پاس وقت ہے}, {میری بہن ہے}
+|I like, I need|to me|{مجھے پسند ہے}, {مجھے چاہیے}
+|it is raining|rain is happening|{بارش ہو رہی ہے}
+|the man who came|which man came, he|{جو آدمی آیا، وہ}
+|he said he was ill|he said, I am ill|{اس نے کہا کہ میں بیمار ہوں}
+voc: Turning a sentence
+  ساخت | sāḵht | structure
+  فاعل | fāil | subject, doer
+  مفعول | mafūl | object
+  ضمیر | zamīr | pronoun; conscience
+  حرف جار | harf-e jār | postposition, preposition
+  مقدر | muqaddar | understood, unsaid; fate
+match: Match the English and the natural Urdu.
+  I am cold = {مجھے سردی لگ رہی ہے}
+  I have two brothers = {میرے دو بھائی ہیں}
+  There is no time = {وقت نہیں ہے}
+  She can drive = {اسے گاڑی چلانا آتا ہے}
+spot: Which lines are English in Urdu letters?
+  * {میں دو بھائی رکھتا ہوں۔} :: Relatives are “mine”: {میرے دو بھائی ہیں}.
+  {مجھے بھوک لگی ہے۔}
+  * {میں ٹھنڈا ہوں۔} :: That says you are a cool object. Say {مجھے سردی لگ رہی ہے}.
+  * {یہ بارش کر رہا ہے۔} :: Rain “happens”: {بارش ہو رہی ہے}.
+build: Say it the Urdu way.
+  مجھے آپ کی بات پسند آئی۔ | mujhe āp kī bāt pasand āī. | I liked what you said.
+  میرے پاس گاڑی نہیں ہے۔ | mere pās gāṛī nahīñ hai. | I have no car.
+gap: Choose the natural form.
+  مجھے ایک خط [ملا]۔ | لیا | حاصل = “I got a letter” (a letter “was found to me”)
+  [ہمیں] جانا ہے۔ | ہم | ہمارے پاس = “We have to go” (“to us is going”)
+? “My head hurts” is {میرے سر میں درد ہے}. What moved? | The head became a place, the pain the subject | Nothing | The verb became a question | The owner disappeared | Each language seats the actors differently.
+
+= Culture in a word | Translate what the other world does not have. | read
+voc: Words with a world
+  دوپٹہ | dupaṭṭa | long scarf of a woman’s dress
+  مہر | mehr | the bride’s due in a Muslim marriage; mohr is seal
+  عدت | iddat | waiting period after a divorce or death
+  لنگر | langar | free kitchen of a shrine; anchor
+  چاند رات | chāñd rāt | the night before Eid
+  حاشیہ | hāshiya | footnote, margin
+match: Match the method and the example.
+  keep the word = “She adjusted her dupatta.”
+  add a hint = “her mehr, the sum promised to a bride”
+  replace it = “dowry”, which is wrong here
+  footnote = a line at the bottom of the page
+sort: Fair or misleading?
+  Fair: {لنگر} as “the shrine’s free kitchen” ; {چاند رات} as “the night of the new moon before Eid”
+  Misleading: {مہر} as “bride price” ; {دوپٹہ} as “tie”
+read: Three versions of one line
+  چاند رات تھی اور بازار جاگ رہا تھا۔ | chāñd rāt thī aur bāzār jāg rahā thā. | It was Chand Raat, and the bazaar was awake.
+  وہی جملہ: عید سے پہلے کی رات تھی، اور کوئی دکان سونے کو تیار نہ تھی۔ | vahī jumla: īd se pahle kī rāt thī, aur koī dukān sone ko tayyār na thī. | The same sentence: It was the night before Eid, and no shop was willing to sleep.
+? When is it best to keep the foreign word? | When the story will teach it by itself | Always | Never | When the page is full | A scarf that is adjusted twice explains itself.
+gap: Choose the word that fits.
+  مشکل لفظ [حاشیے] میں سمجھایا گیا ہے۔ | لنگر | مہر = The difficult word is explained in a footnote.
+  درگاہ پر [لنگر] ملتا ہے۔ | عدت | دوپٹہ = There is free food at the shrine.
+build: Put the words in order.
+  چاند رات کو لڑکیاں مہندی لگاتی ہیں۔ | chāñd rāt ko laṛkiyāñ mahndī lagātī haiñ. | On the night before Eid the girls put on henna.
+  اس لفظ کا متبادل نہیں ہے۔ | is lafz kā mutabādil nahīñ hai. | This word has no equivalent.
+
+= First full translation | Take a short news item across. | read
+voc: For the item
+  متن | matn | text
+  ترتیب | tartīb | order
+  ناقابل ترجمہ | nāqābil-e tarjuma | untranslatable
+  مختصر کرنا | muḵhtasar karnā | to shorten
+  وضاحتی | vazāhatī | explanatory
+  درستی | durustī | correctness
+voc: From the item
+  ریٹائرڈ | riṭāiraḍ | retired
+  بہانہ | bahāna | excuse
+  مرمت | marammat | repair
+read: The Urdu, and a working translation
+  شہر کے وسط میں واقع پرانی گھڑی، جو تیس سال سے بند تھی، گزشتہ روز پھر چلنے لگی۔ | shahr ke vast meñ vāqe purānī ghaṛī, jo tīs sāl se band thī, guzashta roz phir chalne lagī. | The old clock in the city center, silent for thirty years, began to run again yesterday.
+  مرمت ایک ریٹائرڈ گھڑی ساز نے مفت کی۔ | marammat ek riṭāiraḍ ghaṛī sāz ne muft kī. | A retired watchmaker repaired it for free.
+  ”اب شہر کے پاس دیر سے آنے کا کوئی بہانہ نہیں،“ انہوں نے کہا۔ | ab shahr ke pās der se āne kā koī bahāna nahīñ, unhoñ ne kahā. | “Now the city has no excuse for being late,” he said.
+match: Match the Urdu piece and what became of it.
+  {جو تیس سال سے بند تھی} = “silent for thirty years”
+  {وسط میں واقع} = “in the center”, one word less
+  {انہوں نے} = “he”, the respect is lost
+  {بہانہ} = “excuse”, a perfect fit
+order: Work through a text.
+  Read all of it
+  Note names, numbers and traps
+  Draft quickly
+  Compare line by line
+  Read the translation alone, aloud
+? What could not be carried into English here? | The respect in {انہوں نے} | The number thirty | The joke | The clock | English “he” is flat. One may add “Mr.” or let it go.
+gap: One Urdu word covers “stopped” and “closed”. Choose.
+  گھڑی تیس سال سے [بند] تھی۔ | خالی | الگ = The clock had been stopped for thirty years.
+  اتوار کو دکان [بند] تھی۔ | کھڑی | ختم = The shop was closed on Sunday.
+build: Put the Urdu words in order.
+  گھڑی پھر چلنے لگی۔ | ghaṛī phir chalne lagī. | The clock began to run again.
+  اس نے مرمت مفت کی۔ | us ne marammat muft kī. | He did the repair for free.
+? Why read the draft without the original? | To hear whether it stands as English | To save time | To find new facts | To forget the author | A translation must live by itself.
+
+= Tone: high, low and in between | Match register across languages. | read
+voc: Hearing tone
+  لہجہ | lahja | tone
+  طنزیہ | tanziya | sarcastic
+  شائستہ | shāista | polite, cultivated
+  سرد مہری | sard mehrī | coldness of manner
+  اپنائیت | apnāiyat | warmth of belonging
+  رعب | rob | awe, commanding manner
+match: Match the Urdu line and an English one of the same tone.
+  {تشریف رکھیے} = Do please take a seat.
+  {بیٹھو} = Sit down.
+  {بیٹھ جا} = Sit, you.
+  {بیٹھیں نا} = Oh, do sit down.
+sort: Which tone?
+  Polite: {زحمت نہ ہو تو}
+  Cold: {آپ کی اطلاع کے لیے عرض ہے}
+  Warm: {کھانا کھا کر جانا}
+build: Put the words in order.
+  اس کے لہجے میں اپنائیت تھی۔ | us ke lahje meñ apnāiyat thī. | There was warmth in his tone.
+  اس نے سرد مہری سے جواب دیا۔ | us ne sard mehrī se javāb diyā. | He answered coldly.
+gap: Choose the word that fits.
+  استاد کا بڑا [رعب] تھا۔ | طنز سے | اپنائیت = The teacher was held in great awe.
+  وہ بہت [شائستہ] گفتگو کرتی ہیں۔ | سرد | طنزیہ نہ = She speaks with great courtesy.
+? English has one “you”. A story turns when a man first says {تم} to a woman he had called {آپ}. How can English show it? | “He used her first name for the first time” | “He said you” | Leave it out | “He shouted” | Find the act that does the same work.
+? {آپ بہت عقل مند ہیں}, said to a man who has just lost his keys down a drain. What is the tone? | Sarcastic | Admiring | Loving | Official | Only the scene tells you.
+
+= Politeness lost and found | Translate rank and respect. | read
+voc: Respect in translation
+  تعظیمی | tāzīmī | of respect, honorific
+  القاب | alqāb | titles, forms of address
+  مخاطب | muḵhātab | the one addressed; muḵhātib, the one addressing
+  نرمی | narmī | gentleness
+  برابری | barābarī | equality
+  فرق مراتب | farq-e marātib | difference of rank
+match: Match the honorific and an English way to show it.
+  {ابو جان فرماتے ہیں} = “My father says”, with a careful, formal rhythm
+  {بیگم صاحبہ} = “Madam”
+  {بیٹا}, to a stranger’s child = “child” or “my dear”
+  {حضور والا} = “Your Honor”, “Your Excellency”
+sort: Keep, change or drop in English?
+  Keep: {بیگم صاحبہ} in a historical novel
+  Change: {آپ} to “sir” once in a talk
+  Drop: the plural verb for one person
+build: Put the words in order.
+  نرمی سے بات کرو۔ | narmī se bāt karo. | Speak gently. (to a friend)
+  القاب کا ترجمہ مشکل ہے۔ | alqāb kā tarjuma mushkil hai. | Titles are hard to translate.
+gap: From English to Urdu. Choose by rank.
+  آپ نے کھانا [کھایا]؟ | کھا گیا | کھا = “Did you eat?” (a pupil to a teacher)
+  ادھر [آؤ] بیٹا۔ | تشریف لائیے | آئیے گا = “Come here” (a mother to her small son)
+? A novel says “Mr. Khan sat down.” For the Urdu, what do you have to decide that English left open? | {بیٹھ گیا} or {بیٹھ گئے} | Whether he sat | His first name | The color of the chair | Urdu makes the narrator show his respect.
+? A servant in an old novel says {سرکار} to his master. “Boss” in English would do what? | Move him into another world | Fit exactly | Sound too polite | Lose nothing | “Master” or “my lord” may stay nearer.
+
+= Carrying a joke | Rebuild humor in the other language. | read
+voc: Comic translation
+  لطیفہ | latīfa | joke
+  پنچ | panch | punch, punch line
+  لفظی کھیل | lafzī khel | wordplay
+  متوازی | mutavāzī | parallel
+  قربان کرنا | qurbān karnā | to sacrifice
+  تلافی | talāfī | compensation, making up
+voc: From the jokes
+  مشق | mashq | practice, exercise
+  لطف | lutf | enjoyment
+  حاضر جوابی | hāzir javābī | ready wit
+match: Match the kind of joke and the hope of saving it.
+  a joke of situation = nearly always saved
+  a joke of character = saved, if the voice is kept
+  a pun = needs a new pun
+  a joke about a politician = needs a hint or a parallel
+read: One that crosses, one that does not
+  ڈاکٹر: آپ کی کھانسی آج بہتر لگ رہی ہے۔ مریض: جی، ساری رات مشق کی ہے۔ | ḍākṭar: āp kī khāñsī āj behtar lag rahī hai. marīz: jī, sārī rāt mashq kī hai. | Doctor: Your cough sounds better today. Patient: Yes, I practiced all night.
+  یہ انگوٹھی سونے کی ہے؟ جی، پہن کر سو جائیے۔ | ye angūṭhī sone kī hai? jī, pahan kar so jāiye. | Is this ring of gold? Yes, put it on and go to sleep. (The pun is lost.)
+? How might a translator save the scene with the ring? | Find an English pun a jeweler could make | Add a footnote in the punch line | Leave the customer out | Explain {سونا} in the story | For example: “Is it real?” “Well, it’s not imaginary.”
+sort: Good or bad repair?
+  Good: a different joke with the same effect ; a pun made elsewhere on the page
+  Bad: “This is funny in Urdu” ; a long note before the punch line
+build: Put the words in order.
+  ہر لطیفہ ترجمہ نہیں ہوتا۔ | har latīfa tarjuma nahīñ hotā. | Not every joke can be translated.
+  روز مشق کیا کرو۔ | roz mashq kiyā karo. | Practice every day. (to a friend)
+gap: Choose the word that fits.
+  ایک کھیل کھویا، دوسرا بنا کر [تلافی] کی۔ | پنچ | قربانی = One play was lost, making another made up for it.
+  اس نے [لطف] لے کر کہانی سنائی۔ | مشق | متوازی = He told the story with relish.
+? What must never be sacrificed in a joke? | Its timing | Its exact words | Its length | Its footnote | A joke explained is a joke buried.
+
+= Advertising and slogans | Recreate, do not transcribe. | read
+voc: Selling words
+  نعرہ | nāra | slogan
+  اشتہار | ishtihār | advertisement
+  دل کش | dil kash | attractive
+  یادگار | yādgār | memorable
+  ہدف | hadaf | target
+  مضحکہ خیز | mazhaka ḵhez | ridiculous
+voc: From the lines
+  گھونٹ | ghūñṭ | sip
+  چکھنا | chakhnā | to taste
+  بھلی | bhalī | good, better, feminine
+match: Match the plain idea and a line that sings, written for practice.
+  our tea wakes you up = {ایک گھونٹ، اور صبح ہو گئی}
+  our pen lasts = {لکھتے رہیے، یہ نہیں تھکتا}
+  our school cares = {آپ کا بچہ، ہمارا کل}
+  drive slowly = {دیر بھلی، گھر تو پہنچیں}
+sort: What makes a slogan stay?
+  Helps: rhythm ; a picture ; everyday words
+  Hurts: four adjectives ; a clause within a clause
+? Why might a word-for-word slogan be dangerous? | An innocent word may be comic or rude in the other language | It is too short | It costs more | It is hard to print | Test it on native ears.
+gap: Choose the line that sounds like Urdu.
+  [ذائقہ خود بولتا ہے] | فرق کو چکھیں | مختلف ذائقہ کرو = “Taste the difference” (a natural line)
+  [صرف آپ کے لیے] | انصاف آپ کے لیے | ابھی آپ لیے = “Just for you” (correct sense)
+build: Put the words in order.
+  اشتہار دیکھ کر سب ہنسے۔ | ishtihār dekh kar sab hañse. | Everyone laughed at the advertisement.
+  یہ نعرہ یادگار ہے۔ | ye nāra yādgār hai. | This slogan is memorable.
+? “Just for you” once became {انصاف آپ کے لیے}. What went wrong? | “Just” was read as “fair” | A letter was lost | The verb was missing | Nothing | {انصاف} is justice.
+order: Translate a slogan.
+  Find what it promises
+  Find the feeling
+  Write ten lines
+  Say them aloud
+  Ask a stranger which he remembers
+
+= Two drafts of a letter | Compare tone in both directions. | read
+voc: For the letter
+  رنجیدہ | ranjīda | grieved
+  دلاسا | dilāsā | consolation
+  خلوص | ḵhulūs | sincerity
+  تصنع | tasannu | artificiality
+  موزونیت | mauzūniyat | fitness
+  روا رکھنا | ravā rakhnā | to allow, to practice
+voc: Heartfelt
+  دلی | dilī | heartfelt; Delhi is {دہلی}
+  صدمہ | sadma | shock, grief
+  تعزیتی | tāziyatī | of condolence
+read: Two Urdu drafts for “I was so sorry to hear about your father.”
+  پہلا مسودہ: میں آپ کے باپ کے بارے میں سن کر معافی چاہتا تھا۔ | pahlā musavvada: maiñ āp ke bāp ke bāre meñ sun kar māfī chāhtā thā. | First draft, wrong: I wanted to beg pardon on hearing about your dad
+  دوسرا مسودہ: آپ کے والد صاحب کے انتقال کی خبر سن کر دلی صدمہ ہوا۔ | dūsrā musavvada: āp ke vālid sāhab ke intiqāl kī ḵhabar sun kar dilī sadma huā. | Second draft: The news of your father’s passing has grieved me deeply.
+match: Match the fault in the first draft and its cure.
+  “sorry” as {معافی} = {صدمہ ہوا}
+  {باپ} = {والد صاحب}
+  “about” left vague = {انتقال کی خبر}
+  the plain “I” in front = the grief comes first
+sort: Which “sorry” is it?
+  {معافی}: I broke your cup
+  {افسوس}: he has lost his job ; your aunt is ill
+build: Put the words in order.
+  یہ سن کر بہت افسوس ہوا۔ | ye sun kar bahut afsos huā. | I was very sorry to hear this.
+  خلوص الفاظ سے نہیں، لہجے سے آتا ہے۔ | ḵhulūs alfāz se nahīñ, lahje se ātā hai. | Sincerity comes from the tone, not from the words.
+gap: Choose the word that fits.
+  دیر سے آنے کی [معافی] چاہتا ہوں۔ | افسوسی | دلاسا = I apologize for coming late.
+  میں نے اسے [دلاسا] دیا۔ | تصنع | رنجیدہ = I consoled him.
+? Why does the second draft name the death, where English did not? | Urdu custom says it openly, in a gentle word | The writer is rude | It is a legal need | English forbids it | {انتقال} is the gentle word.
+
+= Translating prose: the sentence | Keep movement and weight. | texts
+Urdu ends on the verb, English on the object or the place. What stands last carries the weight, so you often have to turn the sentence around to keep its last word last.
+voc: Movement
+  آہنگ | āhang | rhythm
+  وقفہ | vaqfa | pause
+  طویل | tavīl | long
+  زور | zor | weight, stress
+  بہاؤ | bahāo | flow
+  توڑنا | toṛnā | to break
+voc: Verbs of the scene
+  پڑا تھا | paṛā thā | was lying
+  رو دیا | ro diyā | wept, gave way to tears
+  کھویا | khoyā | lost
+read: One sentence, two Englishes
+  دروازہ کھلا تو سامنے وہی خط پڑا تھا۔ | darvāza khulā to sāmne vahī ḵhat paṛā thā. | (1) That same letter was lying in front when the door opened. (2) The door opened, and there it lay: the same letter.
+  وہ کچھ دیر چپ رہا، پھر ہنسا، پھر رو دیا۔ | voh kuchh der chup rahā, phir hañsā, phir ro diyā. | He was silent for a while, then he laughed, then he wept.
+? Why is the second English version of the first sentence better? | The letter arrives last, as a blow | It has more words | It is more literal | It drops the door | Order is part of the meaning.
+match: Match the Urdu move and an English tool.
+  verb held to the end = put the surprise last
+  {تو} between two events = “and”, or a dash
+  {کر}, having done = an “-ing” form, or two verbs
+  three short verbs = keep them short
+sort: Break or keep a long sentence?
+  Keep: one breath that builds up
+  Break: three ideas hung on one verb
+build: Put the words in order.
+  وہ ہنسا، پھر رو دیا۔ | voh hañsā, phir ro diyā. | He laughed, then he wept.
+  دروازہ آہستہ سے کھلا۔ | darvāza āhista se khulā. | The door opened slowly.
+gap: Choose the Urdu that keeps the weight on the last word.
+  اس نے جو کھویا، وہ [وقت] تھا۔ | گھڑی | کھونا = “What he had lost was time.” (the key word near the end)
+  [کوئی] نہیں آیا۔ | کچھ | سب = “Nobody came.” (plain and short)
+? A translator smooths every rough sentence of a rough writer. What is lost? | The writer’s way of speaking | Nothing | The plot | The title | A limp may be part of the walk.
+
+= Voices in dialogue | Give each speaker a voice in the new language. | texts
+voc: Speech on the page
+  مکالمہ | mukālma | dialogue
+  دیہاتی لہجہ | dehātī lahja | rural accent
+  فطری | fitrī | natural
+  بناوٹی | banāvaṭī | artificial
+  فقرہ | fiqra | phrase, sentence
+  تکیہ کلام | takiya kalām | pet phrase
+voc: Oaths and claims
+  قسم | qasam | oath
+  خیر | ḵhair | good, well-being
+  بننے | banne | becoming, before a small word
+match: Match the Urdu line and a natural English one.
+  {جانے دو یار} = Oh, let it go, man.
+  {خدا کی قسم، میں نے نہیں کیا} = I swear I didn’t do it.
+  {چلو، دیکھتے ہیں} = Well, we’ll see.
+  {آپ بھی کمال کرتے ہیں!} = Honestly, the things you say!
+  {اللہ خیر کرے} = I hope nothing’s wrong.
+sort: Would someone say this in English?
+  Yes: “You must be joking.” ; “What’s the matter?”
+  No: “Do not eat my head.” ; “My heart is not attaching.”
+read: A quarrel, and its English
+  ”تمہیں کیا؟“ ”مجھے کیا؟ بھائی ہوں تمہارا!“ | tumheñ kyā? mujhe kyā? bhāī hūñ tumhārā! | “What’s it to you?” “What’s it to me? I’m your brother!”
+  ”بڑے آئے بھائی بننے۔“ | baṛe āe bhāī banne. | “A fine brother you make.”
+? {بڑے آئے} is literally “great ones came”. What does it do? | It mocks someone’s claim | It praises him | It announces guests | It tells the time | Irony again, so English needs “a fine ...”.
+build: Put the words in order.
+  تم بھی کمال کرتے ہو! | tum bhī kamāl karte ho! | You really are something! (to a friend)
+  مکالمہ فطری ہونا چاہیے۔ | mukālma fitrī honā chāhiye. | Dialogue should be natural.
+gap: Choose the natural Urdu.
+  [کوئی بات نہیں]۔ | کبھی دماغ نہیں | دماغ مت کرو = “Never mind.” (said after an apology)
+  [کیا بات ہے]؟ | معاملہ کیا چیز | مادہ کیا ہے = “What’s the matter?” (said to a sad friend)
+? How to translate a village accent? | By simple, rhythmic speech, not by another country’s dialect | By misspelling every word | By a footnote each time | By Scots | A Punjabi farmer should not turn into a Highlander.
+
+= Style of an author | Translate how, not only what. | texts
+voc: An author’s hand
+  اسلوب | uslūb | style
+  لفظیات | lafziyāt | diction
+  تکرار | takrār | repetition
+  خاموشی | ḵhāmoshī | silence
+  جزئیات | juziyāt | details
+  ارادی | irādī | intentional
+voc: Spoiled and sad
+  بگڑا ہوا | bigṛā huā | spoiled, distorted
+  دکھی | dukhī | sad, sorrowful
+  پریشان | pareshān | worried
+match: Match the feature and the translator’s duty.
+  the author repeats one word nine times = repeat it nine times
+  he leaves things unsaid = do not explain
+  she writes in bare short lines = resist adding adjectives
+  he mixes in English words = find a way to mark them
+read: A bare style, written for practice, with a faithful and a spoiled version
+  ماں نے روٹی رکھی۔ باپ نے کھائی۔ کسی نے کچھ نہ کہا۔ | māñ ne roṭī rakhī. bāp ne khāī. kisī ne kuchh na kahā. | Faithful: Mother put down the bread. Father ate. Nobody said anything.
+  وہی متن، بگڑا ہوا: دکھی ماں نے خاموشی سے روٹی رکھی، جسے پریشان باپ نے کھا لیا۔ | vahī matn, bigṛā huā: dukhī māñ ne ḵhāmoshī se roṭī rakhī, jise pareshān bāp ne khā liyā. | The same text, spoiled: The unhappy mother silently put down the bread, which the worried father ate.
+? What has the spoiled version done? | It says what the author made us feel | It is more accurate | It is shorter | It corrects a mistake | “Unhappy” and “worried” are not there.
+sort: A translator’s virtue or temptation?
+  Virtue: trust the reader ; keep the repetition
+  Temptation: explain the silence ; vary the words for elegance
+build: Put the words in order.
+  کسی نے کچھ نہیں کہا۔ | kisī ne kuchh nahīñ kahā. | Nobody said anything.
+  یہ تکرار ارادی ہے۔ | ye takrār irādī hai. | This repetition is intentional.
+gap: Choose the word that fits.
+  اس کا [اسلوب] پہچانا جاتا ہے۔ | جزئیات سے | ارادی = Her style is recognizable.
+  متن [بگڑا ہوا] تھا۔ | ارادی | خاموش = The text was corrupted.
+? How do you learn whether a repetition is intended? | See whether it recurs at moments that matter | Count the pages | Ask the printer | Assume it is a slip | Read the whole before translating a part.
+
+= A page of a story | Translate a full paragraph and defend your choices. | read
+voc: For the page
+  چوکھٹ | chaukhaṭ | threshold
+  دیوار گیر | dīvār gīr | fixed to a wall, wall lamp
+  تھرتھراہٹ | thartharāhaṭ | trembling
+  سسکی | siskī | sob
+  دفعتاً | dafatan | suddenly, literary
+  اوٹ | oṭ | shelter, cover
+read: The original, written for practice, with a translation
+  وہ چوکھٹ پر آ کر رک گئی، جیسے گھر اس سے کچھ پوچھ رہا ہو۔ | voh chaukhaṭ par ā kar ruk gaī, jaise ghar us se kuchh pūchh rahā ho. | She came to the threshold and stopped, as if the house were asking her something.
+  اندر بتی جل رہی تھی، مگر روشنی تھکی ہوئی تھی۔ | andar battī jal rahī thī, magar raushnī thakī huī thī. | Inside a lamp was burning, but its light was tired.
+  دفعتاً دروازے کی اوٹ سے ایک چھوٹا ہاتھ نکلا اور اس کی انگلی پکڑ لی۔ | dafatan darvāze kī oṭ se ek chhoṭā hāth niklā aur us kī unglī pakaṛ lī. | Suddenly, from behind the door, a small hand came out and took hold of her finger.
+match: Match the choice and its reason.
+  “as if the house were asking” = {جیسے ... ہو} is unreal, so “were”
+  “its light was tired” = the image is kept, not explained
+  “from behind the door” = {اوٹ} has no English twin
+  “took hold of” = {پکڑ لی} is a pair, one full act
+? What is gained by “a small hand” without saying whose? | The reader discovers the child | The grammar is easier | The text is shorter | The hand is a ghost’s | Do not add “a child’s”.
+gap: Choose the word that fits.
+  چاند بادل کی [اوٹ] میں چلا گیا۔ | سسکی | چوکھٹ = The moon went behind a cloud.
+  کمرے سے [سسکی] کی آواز آئی۔ | اوٹ | تھرتھرا = The sound of a sob came from the room.
+build: Put the words in order.
+  بچے نے میری انگلی پکڑ لی۔ | bachche ne merī unglī pakaṛ lī. | The child took hold of my finger.
+  وہ چوکھٹ پر رک گئی۔ | voh chaukhaṭ par ruk gaī. | She stopped at the threshold.
+sort: Which note belongs in a translator’s defense?
+  Belongs: why “tired” stayed ; what {اوٹ} means
+  Does not belong: that the story is beautiful ; how long the work took
+order: Defend a choice.
+  Quote the original
+  Name the difficulty
+  Give the options
+  Say what each loses
+  Say which loss you accepted
+
+= From English into Urdu | Bring a foreign paragraph home. | read
+voc: Into Urdu
+  روانی | ravānī | fluency
+  اجنبیت | ajnabiyat | foreignness
+  مانوس | mānūs | familiar
+  مرکب جملہ | murakkab jumla | complex sentence
+  صیغہ | sīġa | grammatical form
+  مجہول | majhūl | passive; unknown
+voc: At home
+  بسکٹ | biskuṭ | biscuit
+  ڈبے | ḍibbe | tin, box, before a small word
+  بک گیا | bik gayā | got sold
+match: Match the English piece and natural Urdu.
+  “The house was sold.” = {گھر بک گیا}
+  “It took me an hour to get there.” = {مجھے وہاں پہنچنے میں ایک گھنٹہ لگا}
+  “She stopped smoking.” = {اس نے سگریٹ پینا چھوڑ دیا}
+  “She stopped to smoke.” = {وہ سگریٹ پینے کے لیے رکی}
+read: A paragraph brought home
+  نانی اپنے خط بسکٹ کے ایک ڈبے میں رکھتی تھیں۔ | nānī apne ḵhat biskuṭ ke ek ḍibbe meñ rakhtī thīñ. | My grandmother kept her letters in a biscuit tin.
+? In the Urdu, what did the translator have to decide that English hides? | Which grandmother | How many letters | What kind of tin | The color of the biscuits | {نانی} or {دادی}? The family tree must be known.
+sort: Smooth or stiff Urdu?
+  Smooth: {گھر بک گیا} ; {ڈبے میں رکھتی تھیں}
+  Stiff: {گھر کو فروخت کر دیا گیا تھا کسی کے ذریعے} ; {یہ تھا جو اس نے کہا تھا}
+build: Say it in smooth Urdu.
+  مجھے وہاں پہنچنے میں ایک گھنٹہ لگا۔ | mujhe vahāñ pahuñchne meñ ek ghanṭa lagā. | It took me an hour to get there.
+  اس نے سگریٹ پینا چھوڑ دیا۔ | us ne sigreṭ pīnā chhoṛ diyā. | She stopped smoking.
+gap: Choose the natural verb.
+  اجلاس [ہوا]۔ | پکڑا گیا | رکھا تھا = “The meeting was held.” (held, not grasped)
+  اسے زکام [ہو گیا]۔ | پکڑ گیا | مل گیا = “He caught a cold.” (a cold “became” to him)
+? Urdu readers sometimes like a little {اجنبیت}. Why might a translator leave some? | The story comes from elsewhere, and may feel so | Out of laziness | Because Urdu lacks words | To please the printer | Home, but with a window open.
+
+= Can verse be translated? | Choose what to save. | texts
+voc: Verse across
+  منظوم ترجمہ | manzūm tarjuma | verse translation
+  نثری ترجمہ | nasrī tarjuma | prose translation
+  نغمگی | naġmagī | musicality
+  کثیر المعنی | kasīrul mānī | of many meanings
+  قربانی | qurbānī | sacrifice
+  باز تخلیق | bāz taḵhlīq | re-creation
+read: Mir, and three versions
+  نازکی اس کے لب کی کیا کہیے / پنکھڑی اک گلاب کی سی ہے | nāzukī us ke lab kī kyā kahiye / pañkhaṛī ik gulāb kī sī hai | (1) What shall one say of the delicacy of her lip? It is like one petal of a rose. (2) Her lips, how soft? What can one say? A single petal, rose-like. (3) Speak of her lips? A petal, almost, of a rose.
+match: Match the version and what it saves.
+  the first = every word
+  the second = the breath of speech
+  the third = brevity and {کی سی}
+  none of them = the rhythm of {خفیف}
+sort: What survives translation easily, what does not?
+  Easily: an image ; a paradox
+  Hardly: a refrain ; a pun ; the meter
+? What does “almost” in the third version render? | The {سی} of {کی سی ہے} | The word {اک} | The word {کیا} | Nothing, it is added | “Like, and not quite.”
+gap: Choose the word that fits.
+  شعر کی [نغمگی] کھو جاتی ہے۔ | نثری | قربانی = The music of the verse gets lost.
+  یہ ترجمہ نہیں، [باز تخلیق] ہے۔ | لغت | نقل نویسی = This is not a translation but a re-creation.
+build: Put the words in order.
+  ہر ترجمہ ایک قربانی ہے۔ | har tarjuma ek qurbānī hai. | Every translation is a sacrifice.
+  منظوم ترجمہ مشکل ہوتا ہے۔ | manzūm tarjuma mushkil hotā hai. | Verse translation is difficult.
+? A plain prose version beside the Urdu is often the best help. For whom? | For a reader who is learning the original | For a singer | For a child | For nobody | It points back to the poem.
+order: Before translating a couplet.
+  Scan it
+  List each word’s senses
+  Find the turn between the lines
+  Decide what must survive
+  Draft five versions
+
+= The ghazal in English | Try form, freedom and the refrain. | texts
+Poets have written ghazals in English with rhyme and refrain. For a translation, copying the form often bends the sense, so many keep the couplet and let the rhyme go.
+voc: Form across
+  ہیئت | haiat | form
+  پابند | pāband | bound, in strict form
+  لچک | lachak | flexibility
+  ردیف | radīf | refrain
+  بے ربط | be rabt | disconnected
+  وحدت | vahdat | unity
+voc: Among themselves
+  آپس میں | āpas meñ | among themselves, mutually
+  سخت | saḵht | hard, strict
+  جگہ | jagah | place
+read: Ghalib with the refrain kept
+  دل ناداں تجھے ہوا کیا ہے / آخر اس درد کی دوا کیا ہے | dil-e nādāñ tujhe huā kyā hai / āḵhir is dard kī davā kyā hai | Foolish heart, what has come to you, what is it? This pain, in the end, its cure too, what is it?
+  ہم کو ان سے وفا کی ہے امید / جو نہیں جانتے وفا کیا ہے | ham ko un se vafā kī hai ummīd / jo nahīñ jānte vafā kyā hai | We look for faith from one, oh fools that we are, who does not know of being true, what is it.
+? What did keeping “what is it” cost in the second couplet? | “Oh fools that we are” had to be added | Nothing | The word faith | The meter of the original | Form was saved, bareness lost.
+match: Match the solution and its price.
+  rhyme and refrain kept = words are added
+  free couplets = the echo is gone
+  prose with notes = the poem is explained, not heard
+  Urdu beside English = the reader has to work
+sort: Which would you keep first in this ghazal?
+  First: the question at the end of each couplet
+  Later: the exact rhyme ; the line length
+gap: Choose the word that fits.
+  غزل کی [ہیئت] سخت ہے۔ | لچک | بے ربط = The form of the ghazal is strict.
+  شعر آپس میں [بے ربط] لگتے ہیں۔ | پابند نے | وحدت = The couplets seem disconnected.
+build: Put the words in order.
+  ردیف کو بچانا مشکل ہے۔ | radīf ko bachānā mushkil hai. | It is difficult to save the refrain.
+  ہر شعر اپنی جگہ مکمل ہے۔ | har sher apnī jagah mukammal hai. | Each couplet is complete in itself.
+? An English reader asks why the couplets do not “tell a story”. What can the translator do? | Say in a short preface how a ghazal works | Write a story around them | Change their order | Choose only one | A little frame opens the door.
+
+= Iqbal’s call, Mir’s whisper | Match an English voice to each poet. | texts
+voc: Voices
+  گھن گرج | ghan garaj | thunder, booming voice
+  سرگوشی | sargoshī | whisper
+  خطابیہ | ḵhitābiya | declamatory
+  دھیما | dhīmā | low, gentle
+  شکوہ | shikoh | grandeur; shikva is complaint
+  آہنگ | āhang | rhythm, harmony
+read: Two couplets, two voices
+  عمل سے زندگی بنتی ہے جنت بھی جہنم بھی / یہ خاکی اپنی فطرت میں نہ نوری ہے نہ ناری ہے | amal se zindagī bantī hai jannat bhī jahannam bhī / ye ḵhākī apnī fitrat meñ na nūrī hai na nārī hai | By deeds is life made heaven, and by deeds made hell. This thing of clay is born of neither light nor flame.
+  سرہانے میر کے آہستہ بولو / ابھی ٹک روتے روتے سو گیا ہے | sirhāne mīr ke āhista bolo / abhī ṭuk rote rote so gayā hai | Speak low by Mir’s bed. He cried and cried, and just now fell asleep.
+match: Match the poet and the English that suits.
+  Iqbal = balanced clauses, a public voice
+  Mir = short plain words, a pause
+  Ghalib = a sentence that turns on itself
+  Akbar = quick light rhyme
+sort: Loud or soft?
+  Loud: {یقیں محکم عمل پیہم}
+  Soft: {سرہانے میر کے آہستہ بولو} ; {پنکھڑی اک گلاب کی}
+? In the Mir version, “cried and cried” renders which form? | {روتے روتے} | {سو گیا} | {ٹک} | {سرہانے} | The doubled {تے} form.
+gap: Choose the word that fits.
+  اس کی آواز [دھیمی] ہے۔ | گرج | خطابیہ نہ = Her voice is low.
+  اس نے کان میں [سرگوشی] کی۔ | گھن گرج | آہنگ = He whispered in the ear.
+build: Put the words in order.
+  شاعر کی آواز پہلے سنو، پھر ترجمہ کرو۔ | shāir kī āvāz pahle suno, phir tarjuma karo. | First hear the poet’s voice, then translate.
+  میر دھیمے لہجے میں بولتے ہیں۔ | mīr dhīme lahje meñ bolte haiñ. | Mir speaks in a low tone.
+? “Heaven” or “paradise”, “hell”, “clay” or “dust”: how to choose? | By sound and by the poet’s dignity together | By alphabet | By length only | At random | Try each in the whole line.
+
+= From English verse to Urdu | Give a poem an Urdu body. | texts
+We use lines written before 1929. William Blake, 1794: “Tyger Tyger, burning bright, / In the forests of the night”.
+voc: Into verse
+  شیر | sher | lion, tiger; milk is shīr
+  دہکنا | dahaknā | to glow, to burn
+  گھنا | ghanā | dense
+  قالب | qālib | mold, body
+  ڈھالنا | ḍhālnā | to cast, to shape
+  تاثر | taassur | effect
+voc: Stripes and coals
+  دھاری دار | dhārī dār | striped
+  کوئلہ | koela | coal
+  روشن | raushan | bright, lit
+read: Three Urdu bodies for Blake, written for this course
+  نثری: شیر، شیر، جو رات کے جنگلوں میں روشن جلتا ہے | nasrī: sher, sher, jo rāt ke jangaloñ meñ raushan jaltā hai | Prose: Tiger, tiger, that burns bright in the forests of the night
+  آزاد: اے شیر! رات کے گھنے جنگل میں دہکتی ہوئی آگ! | āzād: ai sher! rāt ke ghane jangal meñ dahaktī huī āg! | Free: O tiger! Fire glowing in the dense forest of night!
+  موزوں: دہکتی آگ سا روشن یہ کالی رات کا جنگل | mauzūñ: dahaktī āg sā raushan ye kālī rāt kā jangal | Metrical: Bright as a glowing fire, this forest of black night
+? The metrical line runs {مفاعیلن} ×4. What has slipped away from it? | The tiger | The fire | The night | The forest | Da-hak-tī-ā / g-sā-rau-shan / ye-kā-lī-rā / t-kā-jan-gal. The beat is there, the animal is gone.
+match: Match the version and its gain.
+  {نثری} = exact sense
+  {آزاد} = energy
+  {موزوں} = an Urdu beat
+  the next draft = perhaps the tiger again
+sort: What must a Blake in Urdu keep?
+  Must: the call to the tiger ; fire in darkness
+  May go: the rhyme in -ight
+gap: Choose the word that fits.
+  اس نے خیال کو لفظوں میں [ڈھالا]۔ | دہکا | گھنا = He cast the thought in words.
+  جنگل بہت [گھنا] ہے۔ | قالب | دہکتا = The forest is very dense.
+build: Put the words in order.
+  کوئلے دہک رہے ہیں۔ | koele dahak rahe haiñ. | The coals are glowing.
+  شیر جنگل میں رہتا ہے۔ | sher jangal meñ rahtā hai. | The tiger lives in the forest.
+? {شیر} is both lion and tiger in Urdu. How might you make sure of a tiger? | By a hint such as stripes, or {ببر شیر} for the lion | By a footnote on zoology | By writing it twice | It cannot be done | {دھاری دار}, striped, does it in one word.
+
+= The translator’s desk | Finish a translation and sign it. | read
+voc: The finished work
+  دیباچہ | dībācha | preface
+  ناگزیر نقصان | nāguzīr nuqsān | unavoidable loss
+  امانت | amānat | something held in trust
+  دیانت | dayānat | honesty, integrity
+  رائے لینا | rāe lenā | to take someone’s opinion
+  پختگی | puḵhtagī | maturity
+read: From a translator’s preface, written for practice
+  میں نے جہاں مصنفہ خاموش تھیں، وہاں خود بھی خاموش رہنے کی کوشش کی ہے۔ | maiñ ne jahāñ musannifa ḵhāmosh thīñ, vahāñ ḵhud bhī ḵhāmosh rahne kī koshish kī hai. | Where the author was silent I have tried to be silent too.
+  دو لفظ میں نے اردو ہی رہنے دیے، کیونکہ کہانی انہیں خود سمجھا دیتی ہے۔ | do lafz maiñ ne urdū hī rahne die, kyoñke kahānī unheñ ḵhud samjhā detī hai. | Two words I have let remain Urdu, since the story itself explains them.
+  جو کھویا، اس کی ذمہ داری میری ہے۔ جو بچا، وہ ان کا ہے۔ | jo khoyā, us kī zimme dārī merī hai. jo bachā, voh un kā hai. | What was lost is my responsibility. What was saved is hers.
+order: Finish a translation.
+  Compare it with the original once more
+  Let it rest
+  Read it aloud
+  Ask a reader without Urdu, and one with it
+  Write a short preface
+match: Match the reader and what he can tell you.
+  one who knows both languages = where the sense is wrong
+  one who knows only English = where it is not English
+  a child = where it is dull
+  you, a month later = nearly everything
+gap: Choose the word that fits.
+  متن مترجم کے پاس [امانت] ہے۔ | دیباچہ | نقصان = The text is a trust in the translator’s hands.
+  کتاب کا [دیباچہ] پڑھیے۔ | دیانت | پختگی = Please read the book’s preface.
+build: Put the words in order.
+  جو بچا، وہ ان کا ہے۔ | jo bachā, voh un kā hai. | What was saved is hers.
+  دو دوستوں کی رائے لے لو۔ | do dostoñ kī rāe le lo. | Take the opinion of two friends. (to a friend)
+sort: What belongs in the preface?
+  Belongs: what you kept in Urdu and why ; who the author is
+  Does not belong: a summary of the ending ; praise of your own work
+? What does {امانت} say about the translator’s task? | The work belongs to another and must be returned whole | The text is for sale | It is a secret | It is a debt of money | A trust, not a possession.
