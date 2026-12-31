@@ -1,0 +1,674 @@
+= Yesterday | Make the past: 갔어요, 먹었어요.
+Take the 요 form, drop 요, add **ㅆ어요**: 가요 → 갔어요, 먹어요 → 먹었어요, 해요 → 했어요. No verb is irregular here if you know its 요 form.
+|Now|Past
+|가요|갔어요
+|마셔요|마셨어요
+|있어요|있었어요
+voc: Yesterday
+  갔어요 | gasseoyo | went
+  왔어요 | wasseoyo | came
+  먹었어요 | meogeosseoyo | ate
+  봤어요 | bwasseoyo | saw, watched
+  했어요 | haesseoyo | did
+  샀어요 | sasseoyo | bought
+  어제 | eoje | yesterday
+match: Match now and then.
+  가요 = 갔어요
+  읽어요 = 읽었어요
+  마셔요 = 마셨어요
+  공부해요 = 공부했어요
+  추워요 = 추웠어요
+gap: Choose the form.
+  어제 영화를 [봤어요]. | 봐요 | 보았요 = Yesterday I watched a film.
+  어제 친구가 [왔어요]. | 와요 | 오었어요 = Yesterday a friend came.
+build: Put the words in order.
+  어제 뭐 했어요? | Eoje mwo haesseoyo? | What did you do yesterday?
+  시장에서 사과를 샀어요. | Sijangeseo sagwareul sasseoyo | I bought apples at the market.
+sort: Now or past?
+  Now: 자요 ; 만나요 ; 일해요
+  Past: 잤어요 ; 만났어요 ; 일했어요
+? What is the past of 배워요? | 배웠어요 | 배우었어요요 | 배워었어요 | 배았어요 | Drop 요, add ㅆ어요.
+
+= It was good | The past of adjectives and of 이에요.
+Adjectives do the same: 좋았어요, 추웠어요. After a noun: **이었어요** (floor letter), **였어요** (vowel).
+voc: How it was
+  좋았어요 | joasseoyo | was good
+  재미있었어요 | jaemiisseosseoyo | was fun
+  맛있었어요 | masisseosseoyo | was delicious
+  추웠어요 | chuwosseoyo | was cold
+  였어요 | yeosseoyo | was (after a vowel)
+  이었어요 | ieosseoyo | was (after a floor letter)
+  옛날 | yennal | long ago, old times
+talk: Monday morning
+  Suji: 주말 어땠어요? | Jumal eottaesseoyo? | How was your weekend?
+  Tom: 아주 좋았어요. 바다에 갔어요. | Aju joasseoyo. Badae gasseoyo | Very good. I went to the sea.
+  Suji: 안 추웠어요? | An chuwosseoyo? | Wasn’t it cold?
+  Tom: 추웠어요! 그런데 생선이 정말 맛있었어요. | Chuwosseoyo! Geureonde saengseoni jeongmal masisseosseoyo | It was! But the fish was really delicious.
+build: Put the words in order.
+  주말 어땠어요? | Jumal eottaesseoyo? | How was your weekend?
+  할아버지는 선생님이었어요. | Harabeojineun seonsaengnimieosseoyo | My grandfather was a teacher.
+gap: Choose the word.
+  우리 할머니는 의사[였어요]. | 이었어요 | 있었어요 = My grandmother was a doctor.
+  여기는 옛날에 학교[였어요]. | 이었어요 | 갔어요 = This used to be a school.
+sort: 이었어요 or 였어요?
+  이었어요: 학생 ; 선생님 ; 시장
+  였어요: 의사 ; 가수 ; 친구
+match: Match the question and the answer.
+  날씨 어땠어요? = 추웠어요
+  영화 어땠어요? = 재미있었어요
+  음식 어땠어요? = 맛있었어요
+  거기 누구였어요? = 우리 형이었어요
+? “It was not good.” | 안 좋았어요 | 좋았어요 안 | 좋지 못어요 | 안 좋아요 | 안 stands before the whole past form.
+
+= When and how long ago | 전에, 후에, 지난주. | words
+voc: Time behind us
+  전에 | jeone | ago; before
+  후에 | hue | after, later
+  지난주 | jinanju | last week
+  지난달 | jinandal | last month
+  작년 | jangnyeon | last year
+  그저께 | geujeokke | the day before yesterday
+  방금 | banggeum | just now
+  처음 | cheoeum | first time; at first
+build: Put the words in order.
+  삼 년 전에 한국에 왔어요. | Sam nyeon jeone Hanguge wasseoyo | I came to Korea three years ago.
+  방금 도착했어요. | Banggeum dochakhaesseoyo | I have just arrived.
+  지난주에 많이 바빴어요. | Jinanjue mani bappasseoyo | Last week I was very busy.
+order: From far to near.
+  작년에
+  지난달에
+  지난주에
+  그저께
+  방금
+gap: Choose the word.
+  한 시간 [전에] 먹었어요. | 후에 | 처음 = I ate an hour ago.
+  수업 [후에] 만나요. | 작년 | 방금 = Let’s meet after class.
+match: Match the time and the count, if today is Friday.
+  그저께 = 수요일
+  어제 = 목요일
+  내일 = 토요일
+  모레 = 일요일
+sort: Behind us or before us?
+  Behind: 작년 ; 지난주 ; 방금
+  Ahead: 내일 ; 다음 주 ; 내년
+? 두 달 전에 means | two months ago | two moons later | for two months | in two months | Length of time + 전에.
+
+= Because of this, so | 그래서, 그런데, 하지만. | grammar
+Short sentences need hinges at the start.
+voc: Hinges
+  그래서 | geuraeseo | so, therefore
+  그런데 | geureonde | but; by the way
+  하지만 | hajiman | however
+  그리고 | geurigo | and, and then
+  그러면 | geureomyeon | if so, then
+  왜냐하면 | waenyahamyeon | the reason is
+match: Match the two halves.
+  비가 왔어요. 그래서 = 집에 있었어요
+  식당에 갔어요. 하지만 = 문을 닫았어요
+  밥을 먹었어요. 그리고 = 차를 마셨어요
+  추워요? 그러면 = 창문을 닫을까요?
+gap: Choose the hinge.
+  늦게 잤어요. [그래서] 피곤해요. | 하지만 | 그러면 = I went to bed late. So I am tired.
+  작아요. [하지만] 비싸요. | 그래서 | 그리고는 = It is small. However, it is expensive.
+sort: Same direction or against?
+  Same: 그리고 ; 그래서
+  Against: 하지만 ; 그런데
+build: Put the words in order.
+  그래서 집에 있었어요. | Geuraeseo jibe isseosseoyo | So I stayed at home.
+  하지만 문을 닫았어요. | Hajiman muneul dadasseoyo | However, it was closed.
+? In talk 그런데 often opens a new subject. Its English is then | by the way | therefore | for example | at last | 그런데, 톰 씨는 어디 살아요?
+order: Tell a small story.
+  아침에 비가 왔어요
+  그래서 우산을 샀어요
+  그런데 비가 그쳤어요
+  지금은 우산이 세 개 있어요
+
+= Look back: the umbrella | Read a short story in the past. | read
+voc: The umbrella
+  빌려줬어요 | billyeojwosseoyo | lent
+  돌려줬어요 | dollyeojwosseoyo | gave back
+  갑자기 | gapjagi | suddenly
+  모르는 사람 | moreuneun saram | stranger
+  일주일 | iljuil | one week
+read: A green umbrella
+  작년 여름이었어요. 갑자기 비가 왔어요. 저는 우산이 없었어요. | Jangnyeon yeoreumieosseoyo. Gapjagi biga wasseoyo. Jeoneun usani eopseosseoyo | It was last summer. Suddenly it rained. I had no umbrella.
+  모르는 할머니가 초록색 우산을 빌려줬어요. “내일 여기에 놓으세요.” | Moreuneun halmeoniga choroksaek usaneul billyeojwosseoyo. “Naeil yeogie noeuseyo.” | An old lady I did not know lent me a green umbrella. “Put it here tomorrow.”
+  다음 날 우산을 거기에 놓았어요. 일주일 후에 또 갔어요. 우산이 없었어요. | Daeum nal usaneul geogie noasseoyo. Iljuil hue tto gasseoyo. Usani eopseosseoyo | The next day I put the umbrella there. A week later I went again. The umbrella was gone.
+  지난주에 비가 왔어요. 버스 정류장에서 어떤 학생을 봤어요. 초록색 우산이었어요! | Jinanjue biga wasseoyo. Beoseu jeongnyujangeseo eotteon haksaengeul bwasseoyo. Choroksaek usanieosseoyo! | Last week it rained. At a bus stop I saw a student. It was the green umbrella!
+  “그 우산 ...” “아, 모르는 아저씨가 빌려줬어요.” | “Geu usan ...” “A, moreuneun ajeossiga billyeojwosseoyo.” | “That umbrella ...” “Oh, a man I don’t know lent it to me.”
+order: Put the umbrella’s road in order.
+  할머니
+  저
+  어떤 아저씨
+  학생
+gap: Choose the word.
+  [갑자기] 비가 왔어요. | 일주일 | 그러면 = Suddenly it rained.
+  우산이 [없었어요]. | 없어요었 | 아니었어요 = The umbrella was gone.
+? What happened to the umbrella in that year? | it went from hand to hand | it was stolen by a student | the old lady threw it away | it was sold at the market | Each one lent it on.
+match: Match the time and the event.
+  작년 여름 = the old lady lends it
+  다음 날 = it is put back
+  일주일 후 = it is gone
+  지난주 = a student has it
+build: Put the words in order.
+  할머니가 우산을 빌려줬어요. | Halmeoniga usaneul billyeojwosseoyo | An old lady lent me an umbrella.
+  저는 우산이 없었어요. | Jeoneun usani eopseosseoyo | I had no umbrella.
+sort: Lent or put back?
+  Lent it: 할머니 ; 아저씨
+  Put it back: 저
+
+= I will | -(으)ㄹ 거예요.
+Plans and guesses: 갈 **거예요**, 먹을 **거예요**.
+voc: Ahead
+  내년 | naenyeon | next year
+  다음 주 | daeum ju | next week
+  모레 | more | the day after tomorrow
+  계획 | gyehoek | plan
+  이사해요 | isahaeyo | move house
+  졸업해요 | joreophaeyo | graduate
+  곧 | got | soon
+build: Put the words in order.
+  내일 뭐 할 거예요? | Naeil mwo hal geoyeyo? | What will you do tomorrow?
+  저는 집에서 쉴 거예요. | Jeoneun jibeseo swil geoyeyo | I will rest at home.
+  내년에 졸업할 거예요. | Naenyeone joreophal geoyeyo | I will graduate next year.
+match: Match the verb and the future.
+  가다 = 갈 거예요
+  먹다 = 먹을 거예요
+  듣다 = 들을 거예요
+  만들다 = 만들 거예요
+  돕다 = 도울 거예요
+gap: Choose the form.
+  다음 주에 [이사할] 거예요. | 이사해 | 이사하 = I will move next week.
+  저녁은 집에서 [먹을] 거예요. | 먹 | 먹어 = I will have dinner at home.
+sort: Past, now or future?
+  Past: 샀어요 ; 읽었어요
+  Now: 사요 ; 읽어요
+  Future: 살 거예요 ; 읽을 거예요
+? 수지 씨는 바쁠 거예요. Suji is not here. What is this? | a guess: she is probably busy | a plan of the speaker’s own | an order to be busy | a fact from her calendar last year | With others it is often “probably”.
+order: From near to far.
+  곧
+  내일
+  모레
+  다음 주
+  내년
+
+= Let me do it | -(으)ㄹ게요 promises. | talk
+**-(으)ㄹ게요**: I decide it now, for you. Only for “I”.
+voc: Promises
+  할게요 | halgeyo | I’ll do it
+  전화할게요 | jeonhwahalgeyo | I’ll call you
+  기다릴게요 | gidarilgeyo | I’ll wait
+  도와줄게요 | dowajulgeyo | I’ll help you
+  약속할게요 | yaksokhalgeyo | I promise
+  먼저 | meonjeo | first, ahead of others
+talk: Leaving the office
+  Minsu: 이 상자 무거워요? | I sangja mugeowoyo? | Is this box heavy?
+  Anna: 네, 좀 무거워요. | Ne, jom mugeowoyo | Yes, a bit.
+  Minsu: 제가 도와줄게요. | Jega dowajulgeyo | I’ll help you.
+  Anna: 고마워요! 그럼 제가 커피 살게요. | Gomawoyo! Geureom jega keopi salgeyo | Thanks! Then I’ll buy the coffee.
+  Minsu: 좋아요. 밑에서 기다릴게요. | Joayo. Miteseo gidarilgeyo | Good. I’ll wait downstairs.
+> The polite goodbye at work: **먼저 갈게요**, I’ll go ahead of you.
+gap: Choose the form.
+  제가 [할게요]. | 할 거예요까 | 했을게요 = I’ll do it.
+  역 앞에서 [기다릴게요]. | 기다렸게요 | 기다려게 = I’ll wait in front of the station.
+sort: Promise or plan?
+  Promise to you: 전화할게요 ; 도와줄게요
+  Plan: 내년에 이사할 거예요 ; 여름에 여행 갈 거예요
+match: Match the situation and the offer.
+  no one opens the window = 제가 열게요
+  the phone battery is empty = 제 충전기 빌려줄게요
+  your friend is late = 기다릴게요
+  you leave first = 먼저 갈게요
+? Can one say 수지 씨가 전화할게요 for “Suji will call you”? | no: only for what I promise myself | yes, it is even more polite | yes, but only in writing | no, for Suji is a name | For others: 전화할 거예요.
+build: Put the words in order.
+  제가 커피 살게요. | Jega keopi salgeyo | I’ll buy the coffee.
+  저녁에 다시 전화할게요. | Jeonyeoge dasi jeonhwahalgeyo | I’ll call again in the evening.
+
+= Before and after doing | -기 전에, -(으)ㄴ 후에.
+**자기 전에** before sleeping; **먹은 후에** after eating.
+voc: Order of things
+  자기 전에 | jagi jeone | before going to sleep
+  먹은 후에 | meogeun hue | after eating
+  이를 닦아요 | ireul dakkayo | brush one’s teeth
+  약 | yak | medicine
+  준비해요 | junbihaeyo | prepare
+  끝나요 | kkeunnayo | end, be over
+build: Put the words in order.
+  자기 전에 책을 읽어요. | Jagi jeone chaegeul ilgeoyo | I read before going to sleep.
+  밥을 먹은 후에 약을 드세요. | Babeul meogeun hue yageul deuseyo | Take the medicine after eating.
+  수업이 끝난 후에 만나요. | Sueobi kkeunnan hue mannayo | Let’s meet after the class is over.
+gap: Choose the form.
+  [먹기] 전에 손을 씻어요. | 먹은 | 먹어 = Before eating I wash my hands.
+  영화를 [본] 후에 저녁을 먹었어요. | 보기 | 봐 = After the film we had dinner.
+sort: 전에 or 후에?
+  전에: 자기 ; 가기 ; 먹기
+  후에: 잔 ; 간 ; 먹은
+order: An evening.
+  저녁을 먹어요
+  약을 먹어요
+  이를 닦아요
+  자기 전에 책을 읽어요
+  자요
+? 이 약은 자기 전에 드세요. When do you take it? | right before bed | right after waking up | in the middle of the meal | before lunch | 자기 전에: before sleeping.
+match: Match the halves.
+  여행 가기 전에 = 가방을 준비해요
+  운동한 후에 = 물을 마셔요
+  시험 보기 전에 = 공부해요
+  졸업한 후에 = 일할 거예요
+
+= A trip in July | Plan together. | talk
+voc: A trip
+  휴가 | hyuga | vacation
+  비행기 | bihaenggi | airplane
+  예약했어요 | yeyakhaesseoyo | have booked
+  숙소 | sukso | place to stay
+  짐 | jim | luggage
+  며칠 동안 | myeochil dongan | for how many days
+  동안 | dongan | during, for
+talk: Jeju
+  Jiyeong: 칠월에 휴가예요. 제주도에 갈 거예요. | Chirwore hyugayeyo. Jejudoe gal geoyeyo | In July I have vacation. I am going to Jeju Island.
+  Tom: 와! 며칠 동안 있을 거예요? | Wa! Myeochil dongan isseul geoyeyo? | Wow! How many days will you stay?
+  Jiyeong: 사 일 동안이요. 비행기는 예약했어요. 숙소는 아직 예약 안 했어요. | Sa il donganiyo. Bihaenggineun yeyakhaesseoyo. Suksoneun ajik yeyak an haesseoyo | Four days. I have booked the flight. I haven’t booked a place to stay yet.
+  Tom: 한라산에 올라갈 거예요? | Hallasane ollagal geoyeyo? | Are you going to climb Mount Halla?
+  Jiyeong: 아니요, 저는 바다 옆에서 쉴 거예요! | Aniyo, jeoneun bada yeopeseo swil geoyeyo! | No, I am going to rest by the sea!
+sort: Done or still to do?
+  Done: 비행기 예약
+  To do: 숙소 예약 ; 짐 준비
+build: Put the words in order.
+  제주도에 사 일 동안 있을 거예요. | Jejudoe sa il dongan isseul geoyeyo | I will stay on Jeju for four days.
+  비행기는 예약했어요. | Bihaenggineun yeyakhaesseoyo | I have booked the flight.
+gap: Choose the word.
+  일주일 [동안] 비가 왔어요. | 전에 | 부터까지 = It rained for a week.
+  숙소를 아직 [예약] 안 했어요. | 짐 | 휴가 = I haven’t booked a place to stay yet.
+order: Prepare.
+  계획을 해요
+  비행기를 예약해요
+  숙소를 예약해요
+  짐을 준비해요
+  공항에 가요
+? 삼박 사일 in an advertisement means | three nights, four days | three days, four nights | 34 days in all | three or four persons | 박 is a night away, 일 a day.
+match: Match the person and the wish.
+  Jiyeong = 바다 옆에서 쉬고 싶어요
+  Tom = 산에 올라가고 싶어요
+  a child = 수영하고 싶어요
+  a cook = 시장에 가고 싶어요
+
+= Look back: the plan | Read a plan and what became of it. | read
+voc: Plan and life
+  결심 | gyeolsim | resolution
+  일찍 | iljjik | early
+  담장 | damjang | garden wall
+  대신 | daesin | instead
+  새해 | saehae | the new year
+read: The first of January
+  새해 첫날이에요. 민수의 계획: 일찍 일어날 거예요. 매일 운동할 거예요. 단 것을 안 먹을 거예요. | Saehae cheonnarieyo. Minsuui gyehoek: iljjik ireonal geoyeyo. Maeil undonghal geoyeyo. Dan geoseul an meogeul geoyeyo | It is New Year’s Day. Minsu’s plan: I will get up early. I will exercise every day. I will eat nothing sweet.
+  이틀째, 민수는 여섯 시에 일어났어요. 삼십 분 동안 운동했어요. 아주 좋았어요. | Iteuljjae, Minsuneun yeoseot sie ireonasseoyo. Samsip bun dongan undonghaesseoyo. Aju joasseoyo | On the second day Minsu got up at six. He exercised for thirty minutes. It was very good.
+  사흘째, 여덟 시에 일어났어요. 운동 대신 산책을 했어요. | Saheuljjae, yeodeol sie ireonasseoyo. Undong daesin sanchaegeul haesseoyo | On the third day he got up at eight. Instead of exercising he took a walk.
+  나흘째, 열 시에 일어났어요. 친구가 케이크를 가지고 왔어요. | Naheuljjae, yeol sie ireonasseoyo. Chinguga keikeureul gajigo wasseoyo | On the fourth day he got up at ten. A friend brought a cake.
+  “민수 씨, 새해 계획은요?” “설날부터 할 거예요!” | “Minsu ssi, saehae gyehoegeunyo?” “Seollalbuteo hal geoyeyo!” | “Minsu, what about your plan?” “I’ll start at Lunar New Year!”
+> Koreans call this 작심삼일: a resolution that lasts three days. The lunar New Year comes some weeks later, a second chance.
+order: Put the days in order.
+  계획을 써요
+  운동했어요
+  산책했어요
+  케이크를 먹었어요
+gap: Choose the word.
+  운동 [대신] 산책을 했어요. | 동안 | 후 전에 = He took a walk instead of exercising.
+  설날부터 [할] 거예요. | 했 | 하고 = I’ll start at Lunar New Year.
+match: Match the day and the hour.
+  이틀째 = 여섯 시
+  사흘째 = 여덟 시
+  나흘째 = 열 시
+  설날 = a new beginning
+? How long did the plan last? | three days | one year | a week and a half | until the lunar New Year | 작심삼일!
+sort: Plan or deed?
+  Plan: 매일 운동할 거예요 ; 일찍 일어날 거예요
+  Deed: 산책했어요 ; 케이크를 먹었어요
+build: Put the words in order.
+  매일 운동할 거예요. | Maeil undonghal geoyeyo | I will exercise every day.
+  친구가 케이크를 가지고 왔어요. | Chinguga keikeureul gajigo wasseoyo | A friend brought a cake.
+
+= In the middle of it | -고 있어요.
+Stem + **고 있어요** is happening now: 전화하고 있어요, is on the phone.
+voc: Going on
+  자고 있어요 | jago isseoyo | is sleeping
+  요리하고 있어요 | yorihago isseoyo | is cooking
+  기다리고 있어요 | gidarigo isseoyo | is waiting
+  청소하고 있어요 | cheongsohago isseoyo | is cleaning
+  지금 | jigeum | now
+  조용히 | joyonghi | quietly
+build: Put the words in order.
+  아기가 자고 있어요. | Agiga jago isseoyo | The baby is sleeping.
+  지금 뭐 하고 있어요? | Jigeum mwo hago isseoyo? | What are you doing now?
+  어제 그때 자고 있었어요. | Eoje geuttae jago isseosseoyo | At that time yesterday I was sleeping.
+match: Match the sound and the deed.
+  water in the kitchen = 설거지하고 있어요
+  a guitar = 연습하고 있어요
+  “여보세요?” = 전화하고 있어요
+  “zzz” = 자고 있어요
+gap: Choose the form.
+  엄마는 [요리하고] 있어요. | 요리해 | 요리한 = Mom is cooking.
+  버스를 [기다리고] 있었어요. | 기다려 | 기다릴 = I was waiting for the bus.
+sort: Every day or right now?
+  Every day: 매일 아침 운동해요
+  Right now: 운동하고 있어요 ; 책을 읽고 있어요
+? 모자를 쓰고 있어요 can mean two things. Which? | is putting on, or is wearing, a hat | is buying or selling a hat | has lost or found a hat | is a hat, or has a hat | With clothes -고 있다 also shows the state.
+talk: Shh
+  Tom: 수지 씨, 뭐 하고 있어요? | Suji ssi, mwo hago isseoyo? | Suji, what are you doing?
+  Suji: 쉿! 새를 보고 있어요. | Swit! Saereul bogo isseoyo | Shh! I am watching a bird.
+  Tom: 어디요? | Eodiyo? | Where?
+  Suji: 벌써 날아갔어요. | Beolsseo naragasseoyo | It has flown away already.
+
+= Have you ever? | -(으)ㄴ 적이 있어요.
+**가 본 적이 있어요?** Have you ever been there? 있어요 yes, 없어요 never.
+voc: Experience
+  가 본 적이 있어요 | ga bon jeogi isseoyo | have been there once
+  먹어 본 적이 없어요 | meogeo bon jeogi eopseoyo | have never tried eating it
+  한 번 | han beon | once
+  두 번 | du beon | twice
+  여러 번 | yeoreo beon | several times
+  경험 | gyeongheom | experience
+  산낙지 | sannakji | live octopus
+talk: What have you tried?
+  Suji: 산낙지 먹어 본 적이 있어요? | Sannakji meogeo bon jeogi isseoyo? | Have you ever eaten live octopus?
+  Tom: 아니요, 없어요. 수지 씨는요? | Aniyo, eopseoyo. Suji ssineunyo? | No, never. And you?
+  Suji: 한 번 먹어 봤어요. | Han beon meogeo bwasseoyo | I have tried it once.
+  Tom: 어땠어요? | Eottaesseoyo? | How was it?
+  Suji: 저를 놓지 않았어요. | Jeoreul nochi anasseoyo | It would not let go of me.
+build: Put the words in order.
+  제주도에 가 본 적이 있어요? | Jejudoe ga bon jeogi isseoyo? | Have you ever been to Jeju Island?
+  한복을 입어 본 적이 없어요. | Hanbogeul ibeo bon jeogi eopseoyo | I have never worn a hanbok.
+gap: Choose the form.
+  눈을 [본] 적이 없어요. | 보는 | 볼 = I have never seen snow.
+  이 책을 [읽은] 적이 있어요. | 읽는 | 읽을 = I have read this book once.
+match: Match the count and the words.
+  0 = 한 번도 없어요
+  1 = 한 번 있어요
+  2 = 두 번 있어요
+  many = 여러 번 있어요
+sort: An experience or a habit?
+  Experience: 비행기를 타 본 적이 있어요
+  Habit: 매일 버스를 타요 ; 아침마다 뛰어요
+? 한번 먹어 보세요! invites you to | give it a try | eat only one time in life | look at the food only | eat everything at once | 한번 here is “just once, go on”.
+order: From nothing to much.
+  한 번도 안 가 봤어요
+  한 번 가 봤어요
+  여러 번 가 봤어요
+  매년 가요
+
+= Since and still | 부터, 아직, 벌써, 이제. | words
+voc: Where we stand
+  아직 | ajik | still; not yet
+  벌써 | beolsseo | already
+  이제 | ije | now, from now on
+  계속 | gyesok | continuously
+  얼마 동안 | eolma dongan | for how long
+  됐어요 | dwaesseoyo | it has become; it’s done
+  지 | ji | since (after a verb)
+build: Put the words in order.
+  한국어를 배운 지 일 년 됐어요. | Hangugeoreul baeun ji il nyeon dwaesseoyo | It has been a year since I began learning Korean.
+  아직 안 먹었어요. | Ajik an meogeosseoyo | I have not eaten yet.
+  벌써 열두 시예요. | Beolsseo yeoldu siyeyo | It is already twelve.
+gap: Choose the word.
+  [아직] 비가 와요. | 벌써를 | 됐어요 = It is still raining.
+  영화가 [벌써] 끝났어요? | 아직 | 동안 = Is the film over already?
+  서울에 온 [지] 두 달 됐어요. | 때 | 동안에 = It has been two months since I came to Seoul.
+match: Match the word and the feeling.
+  벌써 = so soon!
+  아직 = I am waiting
+  이제 = a new start
+  계속 = without a stop
+sort: Done or not?
+  Done: 벌써 했어요 ; 다 했어요
+  Not done: 아직 안 했어요 ; 이제 할 거예요
+? 다 됐어요! calls the cook. What does it mean? | It’s ready! | Everybody is here! | It has all gone wrong! | There is nothing left! | Everything has become (as it should).
+order: Clean the kitchen.
+  아직 안 했어요
+  이제 시작했어요
+  반쯤 했어요
+  거의 다 했어요
+  다 했어요
+
+= And then, by doing | -고 and -아/어서 in a chain.
+**-고** lines up two deeds. **-아/어서** ties them: the first makes the second possible, 시장에 **가서** 과일을 샀어요 (went, and there bought).
+voc: Chains
+  가서 | gaseo | go and (there)
+  만나서 | mannaseo | meet and (together)
+  만들어서 | mandeureoseo | make and (with it)
+  일어나서 | ireonaseo | get up and
+  씻고 | ssitgo | wash, and then
+  나가요 | nagayo | go out
+build: Put the words in order.
+  시장에 가서 과일을 샀어요. | Sijange gaseo gwaireul sasseoyo | I went to the market and bought fruit.
+  친구를 만나서 커피를 마셨어요. | Chingureul mannaseo keopireul masyeosseoyo | I met a friend and we had coffee.
+  밥을 먹고 이를 닦아요. | Babeul meokgo ireul dakkayo | I eat and then brush my teeth.
+sort: Loosely lined up, or tied?
+  고, just one after the other: 숙제를 하고 잤어요
+  서, tied together: 앉아서 기다렸어요 ; 도서관에 가서 공부했어요
+gap: Choose the form.
+  학교에 [가서] 공부했어요. | 가고는서 | 갔서 = I went to school and studied there.
+  손을 [씻고] 밥을 먹어요. | 씻어 | 씻은 = I wash my hands and eat.
+match: Match the halves.
+  김밥을 만들어서 = 친구에게 줬어요
+  의자에 앉아서 = 책을 읽었어요
+  일찍 일어나서 = 운동했어요
+  서울역에 가서 = 기차를 탔어요
+? 친구를 만나고 영화를 봤어요 suggests that | the film came after, perhaps without the friend | they saw the film together for sure | the friend was in the film | the friend did not come | With 만나**서** they went together.
+order: Go out.
+  일어나서
+  옷을 입고
+  문을 열고
+  밖에 나가요
+
+= Look back: the lost dog | Read what everybody was doing. | read
+voc: The dog
+  강아지 | gangaji | puppy
+  찾고 있어요 | chatgo isseoyo | is looking for
+  동네 | dongne | neighborhood
+  냄새 | naemsae | smell
+  꼬리를 흔들어요 | kkorireul heundeureoyo | wag the tail
+  정육점 | jeongyukjeom | butcher’s shop
+read: Where is Kongi?
+  콩이가 없어졌어요! 콩이는 우리 강아지예요. | Kongiga eopseojyeosseoyo! Kongineun uri gangajiyeyo | Kongi has disappeared! Kongi is our puppy.
+  그때 저는 전화하고 있었어요. 엄마는 요리하고 있었어요. 문이 열려 있었어요. | Geuttae jeoneun jeonhwahago isseosseoyo. Eommaneun yorihago isseosseoyo. Muni yeollyeo isseosseoyo | At that moment I was on the phone. Mom was cooking. The door was open.
+  우리는 동네에 나가서 콩이를 찾았어요. “강아지 본 적 있어요?” “아니요 ...” | Urineun dongnee nagaseo kongireul chajasseoyo. “Gangaji bon jeok isseoyo?” “Aniyo ...” | We went out into the neighborhood and looked for Kongi. “Have you seen a puppy?” “No ...”
+  한 시간 후에 냄새가 났어요. 고기 냄새였어요. | Han sigan hue naemsaega nasseoyo. Gogi naemsaeyeosseoyo | After an hour there was a smell. It was the smell of meat.
+  콩이는 정육점 앞에 앉아서 꼬리를 흔들고 있었어요. 벌써 세 개 먹었어요! | Kongineun jeongyukjeom ape anjaseo kkorireul heundeulgo isseosseoyo. Beolsseo se gae meogeosseoyo! | Kongi was sitting in front of the butcher’s, wagging her tail. She had already eaten three!
+order: Put the search in order.
+  문이 열려 있었어요
+  콩이가 없어졌어요
+  동네에서 찾았어요
+  고기 냄새가 났어요
+  정육점 앞에 있었어요
+match: Match who and what.
+  저 = 전화하고 있었어요
+  엄마 = 요리하고 있었어요
+  콩이 = 꼬리를 흔들고 있었어요
+  the neighbors = “아니요 ...”
+gap: Choose the form.
+  엄마는 [요리하고] 있었어요. | 요리해서는 | 요리한 = Mom was cooking.
+  강아지를 [본] 적 있어요? | 볼 | 보고 = Have you seen a puppy?
+? What led them to Kongi? | their nose | a neighbor’s phone call | the sound of barking | a photo at the station | 고기 냄새.
+sort: Before or after the loss?
+  Before: 문이 열려 있었어요
+  After: 동네에 나갔어요 ; 고기 냄새가 났어요
+build: Put the words in order.
+  저는 전화하고 있었어요. | Jeoneun jeonhwahago isseosseoyo | I was on the phone.
+  콩이는 정육점 앞에 앉아 있었어요. | Kongineun jeongyukjeom ape anja isseosseoyo | Kongi was sitting in front of the butcher’s.
+
+= When I was small | -(으)ㄹ 때 and -았/었을 때.
+**어렸을 때** when I was little; **갈 때** when going; with nouns: 방학 때, in the school holidays.
+voc: Childhood
+  때 | ttae | time, moment when
+  어렸을 때 | eoryeosseul ttae | when I was little
+  초등학교 | chodeunghakgyo | elementary school
+  시골 | sigol | countryside
+  살았어요 | sarasseoyo | lived
+  친했어요 | chinhaesseoyo | was close (friends)
+  방학 | banghak | school holidays
+build: Put the words in order.
+  어렸을 때 시골에서 살았어요. | Eoryeosseul ttae sigoreseo sarasseoyo | When I was little I lived in the country.
+  비가 올 때 집에 있어요. | Biga ol ttae jibe isseoyo | When it rains I stay at home.
+  학교에 갈 때 버스를 타요. | Hakgyoe gal ttae beoseureul tayo | When I go to school I take the bus.
+gap: Choose the form.
+  [어렸을] 때 키가 작았어요. | 어려 | 어린 것 = When I was little I was short.
+  [심심할] 때 뭐 해요? | 심심해 | 심심한 후 = What do you do when you are bored?
+match: Match the moment and the deed.
+  추울 때 = 코트를 입어요
+  배고플 때 = 밥을 먹어요
+  피곤할 때 = 자요
+  아플 때 = 병원에 가요
+sort: A moment then or a moment that repeats?
+  Then: 어렸을 때 ; 처음 만났을 때
+  Repeats: 비가 올 때 ; 배고플 때
+? 갈 때 and 갔을 때: 부산에 갔을 때 친구를 만났어요. Where did they meet? | in Busan | on the way to Busan | at home, before the trip | in the train | 갔을 때: having got there.
+order: A life.
+  어렸을 때
+  초등학교 때
+  대학교 때
+  졸업한 후에
+
+= Who said what | Bring people into the story: “ ... ” 하고 말했어요. | talk
+voc: Speaking in a story
+  말했어요 | malhaesseoyo | said
+  물어봤어요 | mureobwasseoyo | asked
+  대답했어요 | daedaphaesseoyo | answered
+  소리쳤어요 | sorichyeosseoyo | shouted
+  라고 | rago | (marks the quoted words)
+  웃었어요 | useosseoyo | laughed
+build: Put the words in order.
+  “괜찮아요”라고 말했어요. | “Gwaenchanayo”rago malhaesseoyo | He said, “It’s all right.”
+  “누구세요?”라고 물어봤어요. | “Nuguseyo?”rago mureobwasseoyo | She asked, “Who is it?”
+gap: Choose the word.
+  “어디 가요?”라고 [물어봤어요]. | 대답했어요 | 웃어라고 = “Where are you going?” he asked.
+  “네!”라고 [대답했어요]. | 물어봤어요 | 읽었어요 = “Yes!” she answered.
+match: Match the words and the verb.
+  “불이야!” = 소리쳤어요
+  “몇 시예요?” = 물어봤어요
+  “세 시예요.” = 대답했어요
+  “하하!” = 웃었어요
+order: Tell the talk.
+  문을 두드렸어요
+  “누구세요?”라고 물어봤어요
+  “저예요”라고 대답했어요
+  문을 열었어요
+sort: Question or answer?
+  Question: 언제 왔어요? ; 왜요?
+  Answer: 방금요 ; 피곤해서요
+? The door scene: “누구세요?” “저예요.” What is funny about 저예요? | it tells nothing: everybody is “me” | it is far too polite for a friend | it means “it is far away” | it is only for the phone | Yet all the world answers so.
+talk: At the door
+  Suji: 누구세요? | Nuguseyo? | Who is it?
+  Voice: 저예요. | Jeoyeyo | It’s me.
+  Suji: 저가 누구예요? | Jeoga nuguyeyo? | Who is “me”?
+  Voice: 피자요! | Pijayo! | Pizza!
+
+= First, next, at last | Order a story. | texts
+voc: Steps of a story
+  먼저 | meonjeo | first
+  다음에 | daeume | next
+  그다음 | geudaeum | after that
+  마지막으로 | majimageuro | finally, last of all
+  결국 | gyeolguk | in the end
+  그때 | geuttae | at that moment
+  다행히 | dahaenghi | luckily
+order: Tell it.
+  어느 날
+  먼저
+  그다음
+  그때 갑자기
+  결국
+gap: Choose the word.
+  [그때] 갑자기 불이 꺼졌어요. | 마지막 | 먼저를 = At that moment the light suddenly went out.
+  [다행히] 아무도 안 다쳤어요. | 그다음를 | 먼저 = Luckily nobody was hurt.
+match: Match the word and its job.
+  어느 날 = opens the story
+  갑자기 = brings surprise
+  다행히 = lets us breathe
+  결국 = closes the story
+build: Put the words in order.
+  어느 날 고양이가 집에 왔어요. | Eoneu nal goyangiga jibe wasseoyo | One day a cat came to our house.
+  결국 고양이는 우리 집에서 살아요. | Gyeolguk goyangineun uri jibeseo sarayo | In the end the cat lives with us.
+sort: Good luck or bad?
+  Good: 다행히
+  Bad: 불행히 ; 아쉽게도
+? Which sentence should not open a story? | 결국 우리는 집에 갔어요. | 어느 날 전화가 왔어요. | 작년 겨울이었어요. | 어렸을 때 시골에서 살았어요. | “In the end” needs a before.
+talk: The cat
+  Tom: 이 고양이는 언제 왔어요? | I goyangineun eonje wasseoyo? | When did this cat come?
+  Jiyeong: 작년 겨울이요. 어느 날 문 앞에 앉아 있었어요. | Jangnyeon gyeouriyo. Eoneu nal mun ape anja isseosseoyo | Last winter. One day it was sitting at the door.
+  Tom: 그래서요? | Geuraeseoyo? | And then?
+  Jiyeong: 먼저 우유를 줬어요. 그다음 이름을 줬어요. 결국 집을 줬어요. | Meonjeo uyureul jwosseoyo. Geudaeum ireumeul jwosseoyo. Gyeolguk jibeul jwosseoyo | First I gave it milk. Then I gave it a name. In the end I gave it a home.
+
+= Write your diary | Five sentences about today. | read
+A diary in the 요 style, or in the short written form: 갔다, 먹었다. Try 요 first.
+voc: The diary
+  일기 | ilgi | diary
+  날짜 | naljja | date
+  맑음 | malgeum | clear sky (in a diary)
+  기분 | gibun | mood
+  피곤했어요 | pigonhaesseoyo | was tired
+  특별한 일 | teukbyeolhan il | something special
+read: A model
+  삼월 이 일 화요일, 맑음 | Samwol i il hwayoil, malgeum | Tuesday, March 2, clear
+  오늘은 새 학교에 갔어요. 처음에는 무서웠어요. | Oneureun sae hakgyoe gasseoyo. Cheoeumeneun museowosseoyo | Today I went to the new school. At first I was afraid.
+  그런데 옆 친구가 “안녕! 같이 밥 먹을까?”라고 말했어요. | Geureonde yeop chinguga “annyeong! Gachi bap meogeulkka?”rago malhaesseoyo | But the girl next to me said, “Hi! Shall we have lunch together?”
+  우리는 같이 김밥을 먹었어요. 기분이 아주 좋았어요. | Urineun gachi gimbabeul meogeosseoyo. Gibuni aju joasseoyo | We ate gimbap together. I was very happy.
+  내일도 같이 먹을 거예요. | Naeildo gachi meogeul geoyeyo | Tomorrow we will eat together, too.
+order: Write a diary page.
+  날짜하고 날씨를 써요
+  어디에 갔어요?
+  무슨 일이 있었어요?
+  기분이 어땠어요?
+  내일은 뭐 할 거예요?
+match: Match the sentence and its place on the page.
+  삼월 이 일, 맑음 = head
+  새 학교에 갔어요 = what happened
+  기분이 좋았어요 = feeling
+  내일도 같이 먹을 거예요 = outlook
+gap: Choose the word.
+  오늘은 [기분]이 좋았어요. | 날짜 | 일기 = Today I was in a good mood.
+  처음에는 [무서웠어요]. | 무섭었어요 | 무서요 = At first I was afraid.
+sort: Weather or mood?
+  Weather: 맑음 ; 비 ; 흐림
+  Mood: 피곤했어요 ; 즐거웠어요
+? What changed the day? | one friendly question | the clear weather | a good mark in the exam | the lunch her mother had made | “같이 밥 먹을까?”
+build: Put the words in order.
+  오늘은 새 학교에 갔어요. | Oneureun sae hakgyoe gasseoyo | Today I went to the new school.
+  내일도 같이 먹을 거예요. | Naeildo gachi meogeul geoyeyo | Tomorrow we will eat together, too.
+
+= Look back: the time capsule | Read then, now and later in one text. | read
+voc: The box
+  상자 | sangja | box
+  묻었어요 | mudeosseoyo | buried
+  십 년 후 | sip nyeon hu | ten years later
+  꿈 | kkum | dream
+  우주 비행사 | uju bihaengsa | astronaut
+  열었어요 | yeoreosseoyo | opened
+read: Ten years under a tree
+  초등학교 때 우리 반은 나무 밑에 상자를 묻었어요. 상자 안에 편지가 있었어요. | Chodeunghakgyo ttae uri baneun namu mite sangjareul mudeosseoyo. Sangja ane pyeonjiga isseosseoyo | In elementary school our class buried a box under a tree. There were letters in the box.
+  십 년 후, 우리는 다시 만나서 상자를 열었어요. | Sip nyeon hu, urineun dasi mannaseo sangjareul yeoreosseoyo | Ten years later we met again and opened the box.
+  수지의 편지: “저는 우주 비행사가 될 거예요!” 수지는 지금 빵을 만들고 있어요. | Sujiui pyeonji: “jeoneun uju bihaengsaga doel geoyeyo!” Sujineun jigeum ppangeul mandeulgo isseoyo | Suji’s letter: “I will be an astronaut!” Suji now makes bread.
+  민수의 편지: “저는 매일 케이크를 먹을 거예요.” 민수는 매일 수지의 빵집에 가요. | Minsuui pyeonji: “jeoneun maeil keikeureul meogeul geoyeyo.” Minsuneun maeil Sujiui ppangjibe gayo | Minsu’s letter: “I will eat cake every day.” Minsu goes to Suji’s bakery every day.
+  제 편지에는 한 문장이 있었어요. “십 년 후에도 친구일까요?” | Je pyeonjieneun han munjangi isseosseoyo. “Sip nyeon huedo chinguilkkayo?” | In my letter there was one sentence. “Will we still be friends in ten years?”
+  우리는 새 상자를 묻었어요. | Urineun sae sangjareul mudeosseoyo | We buried a new box.
+sort: Then, now or later?
+  Then: 상자를 묻었어요
+  Now: 빵을 만들고 있어요
+  Later, as they thought: 우주 비행사가 될 거예요 ; 매일 케이크를 먹을 거예요
+order: Put the story in order.
+  편지를 썼어요
+  상자를 묻었어요
+  십 년이 지났어요
+  상자를 열었어요
+  새 상자를 묻었어요
+gap: Choose the form.
+  우리는 다시 [만나서] 상자를 열었어요. | 만났고서 | 만난 = We met again and opened the box.
+  수지는 지금 빵을 [만들고] 있어요. | 만들어 | 만든 = Suji is making bread now.
+match: Match the person and the truth.
+  수지 = a baker
+  민수 = her best customer
+  the writer = asked the best question
+  the tree = kept the secret
+? Whose wish came true? | Minsu’s, thanks to Suji | Suji’s, she flies to space | nobody’s at all | the teacher’s, who dug up the box | And the writer’s: they are still friends.
+build: Put the words in order.
+  나무 밑에 상자를 묻었어요. | Namu mite sangjareul mudeosseoyo | We buried a box under a tree.
+  십 년 후에 다시 만났어요. | Sip nyeon hue dasi mannasseoyo | We met again ten years later.

@@ -1,0 +1,727 @@
+= Head to toe | Name the parts of the body.
+voc: The body
+  몸 | mom | body
+  머리 | meori | head; hair
+  어깨 | eokkae | shoulder
+  팔 | pal | arm
+  손 | son | hand
+  배 | bae | belly; ship; pear
+  다리 | dari | leg
+  발 | bal | foot
+voc: The face
+  눈 | nun | eye; snow
+  코 | ko | nose
+  입 | ip | mouth
+  귀 | gwi | ear
+  이 | i | tooth
+  목 | mok | neck, throat
+order: From top to bottom.
+  머리
+  목
+  어깨
+  배
+  다리
+  발
+match: Match the part and what it does.
+  눈 = 봐요
+  귀 = 들어요
+  입 = 말해요
+  다리 = 걸어요
+  손 = 잡아요
+gap: Choose the word.
+  [귀]가 작아요. 하지만 잘 들어요. | 눈이 | 발 = My ears are small. But I hear well.
+  [어깨]가 넓어요. | 배추 | 코도 = He has broad shoulders.
+sort: How many do we have?
+  One: 코 ; 입 ; 목
+  Two: 귀 ; 팔 ; 다리
+? 배가 배에서 배를 먹어요 is a joke. What are the three 배? | belly, ship, pear | ship, boat, sea | pear, apple, fruit | belly, back, leg | Someone’s belly eats a pear on a ship.
+build: Put the words in order.
+  손이 차가워요. | Soni chagawoyo | My hands are cold.
+  다리가 길어요. | Dariga gireoyo | Her legs are long.
+
+= Where does it hurt? | At the doctor’s. | talk
+voc: Complaints
+  열이 나요 | yeori nayo | has a fever
+  기침해요 | gichimhaeyo | cough
+  배가 아파요 | baega apayo | has a stomach ache
+  목이 아파요 | mogi apayo | has a sore throat
+  감기에 걸렸어요 | gamgie geollyeosseoyo | has caught a cold
+  다쳤어요 | dachyeosseoyo | got hurt
+  언제부터 | eonjebuteo | since when
+talk: In the doctor’s room
+  Doctor: 어디가 아프세요? | Eodiga apeuseyo? | Where does it hurt?
+  Tom: 목이 아파요. 기침도 해요. | Mogi apayo. Gichimdo haeyo | I have a sore throat. I cough, too.
+  Doctor: 언제부터 아프셨어요? | Eonjebuteo apeusyeosseoyo? | Since when?
+  Tom: 그저께부터요. | Geujeokkebuteoyo | Since the day before yesterday.
+  Doctor: 열이 조금 있어요. 감기예요. 푹 쉬세요. | Yeori jogeum isseoyo. Gamgiyeyo. Puk swiseyo | You have a slight fever. It is a cold. Have a good rest.
+> This lesson teaches words, not medicine. When you are ill, ask a doctor.
+match: Match the complaint and the part.
+  기침해요 = 목
+  이가 아파요 = 입
+  못 걸어요 = 다리
+  머리가 뜨거워요 = 머리
+build: Put the words in order.
+  언제부터 아프셨어요? | Eonjebuteo apeusyeosseoyo? | Since when has it hurt? (polite)
+  어제부터 열이 나요. | Eojebuteo yeori nayo | I have had a fever since yesterday.
+gap: Choose the word.
+  감기에 [걸렸어요]. | 났어요 | 아팠어요가 = I have caught a cold.
+  열이 [나요]. | 걸려요 | 다쳐요 = I have a fever.
+sort: Say 아파요 or not?
+  아파요: 배 ; 머리 ; 이
+  Other verb: 열 (나요) ; 감기 (걸렸어요)
+order: Visit the doctor.
+  이름을 말해요
+  기다려요
+  의사를 만나요
+  약국에 가요
+? “My eyes hurt”: which small word? | 눈이 아파요 | 눈을 아파요 | 눈에서 아파요 | 눈은 아파해요를 | The part that hurts is the subject.
+
+= At the pharmacy | How to take the medicine. | talk
+voc: Medicine
+  약국 | yakguk | pharmacy
+  약 | yak | medicine
+  하루에 | harue | per day
+  세 번 | se beon | three times
+  식후 | sikhu | after meals
+  알 | al | (counter for pills); egg
+  밴드 | baendeu | adhesive bandage
+talk: At the counter
+  Pharmacist: 이 약은 하루에 세 번, 식후에 드세요. | I yageun harue se beon, sikhue deuseyo | Take this medicine three times a day, after meals.
+  Tom: 몇 알 먹어요? | Myeot al meogeoyo? | How many pills do I take?
+  Pharmacist: 한 번에 두 알이요. | Han beone du ariyo | Two at a time.
+  Tom: 커피하고 같이 먹어도 돼요? | Keopihago gachi meogeodo dwaeyo? | May I take it with coffee?
+  Pharmacist: 아니요, 물하고 드세요. | Aniyo, mulhago deuseyo | No, take it with water.
+match: Match the label and the meaning.
+  하루에 세 번 = three times a day
+  식후 30분 = thirty minutes after a meal
+  식전 = before a meal
+  자기 전 = before bed
+gap: Choose the word.
+  하루[에] 두 번 드세요. | 를 | 에서 = Take it twice a day.
+  한 번에 한 [알] 드세요. | 병원 | 식후 = Take one pill at a time.
+build: Put the words in order.
+  하루에 세 번 드세요. | Harue se beon deuseyo | Take it three times a day.
+  밴드 있어요? | Baendeu isseoyo? | Do you have adhesive bandages?
+sort: 식전 or 식후?
+  식전, before eating: 배고파요
+  식후, after eating: 배불러요 ; 잘 먹었습니다
+? Koreans “eat” medicine: 약을 | 먹어요 | 마셔요 | 써요 | 입어요 | Politely: 약을 드세요.
+order: The day of a patient.
+  아침 식사
+  약
+  점심 식사
+  쉬어요
+  자기 전에 약
+
+= Healthy habits | 운동, 잠, 물. | words
+voc: Habits
+  건강 | geongang | health
+  습관 | seupgwan | habit
+  잠 | jam | sleep
+  채소 | chaeso | vegetables
+  걷기 | geotgi | walking
+  규칙적으로 | gyuchikjeogeuro | regularly
+  줄여요 | juryeoyo | reduce
+  스트레칭 | seuteureching | stretching
+build: Put the words in order.
+  매일 삼십 분 걸어요. | Maeil samsip bun georeoyo | I walk thirty minutes every day.
+  물을 자주 마시는 게 좋아요. | Mureul jaju masineun ge joayo | It is good to drink water often.
+match: Match the habit and its enemy.
+  잠 = 밤늦게 휴대폰
+  운동 = 소파
+  물 = 콜라
+  규칙적으로 = 가끔
+gap: Choose the word.
+  좋은 [습관]이에요. | 잠이 | 건강히 = It is a good habit.
+  커피를 좀 [줄여야] 해요. | 자야 | 걸어야 = I have to cut down on coffee.
+sort: Good for sleep?
+  Yes: 산책 ; 조용한 방
+  No: 커피 ; 휴대폰
+talk: Ten thousand steps
+  Tom: 하루에 만 보를 걸어요. | Harue man boreul georeoyo | I walk ten thousand steps a day.
+  Suji: 대단해요! 어디에서요? | Daedanhaeyo! Eodieseoyo? | Great! Where?
+  Tom: 집에서 냉장고까지요. | Jibeseo naengjanggokkajiyo | From my room to the refrigerator.
+? 건강하세요! at the end of a letter means | stay healthy | you look healthy | are you healthy? | health is expensive | A wish, above all to older people.
+order: A good evening.
+  일찍 저녁을 먹어요
+  조금 산책해요
+  휴대폰을 꺼요
+  일찍 자요
+
+= Look back: the patient | Read a visit. | read
+voc: The visit
+  입원했어요 | ibwonhaesseoyo | was admitted to hospital
+  간호사 | ganhosa | nurse
+  병문안 | byeongmunan | visit to a sick person
+  죽 | juk | rice porridge
+  깁스 | gipseu | plaster cast
+  퇴원 | toewon | leaving the hospital
+read: The leg
+  민수는 다리를 다쳤어요. 그래서 입원했어요. | Minsuneun darireul dachyeosseoyo. Geuraeseo ibwonhaesseoyo | Minsu hurt his leg. So he was in hospital.
+  친구들이 병문안을 왔어요. 안나는 꽃을, 톰은 만화책을 가지고 왔어요. | Chingudeuri byeongmunaneul wasseoyo. Annaneun kkocheul, Tomeun manhwachaegeul gajigo wasseoyo | His friends came to visit. Anna brought flowers, Tom comic books.
+  지영이는 죽을 만들어서 왔어요. “많이 드세요!” | Jiyeongineun jugeul mandeureoseo wasseoyo. “Mani deuseyo!” | Jiyeong had made porridge. “Eat a lot!”
+  “고마워요. 그런데 저는 다리가 아파요. 배는 괜찮아요. 피자가 먹고 싶어요!” | “Gomawoyo. Geureonde jeoneun dariga apayo. Baeneun gwaenchanayo. Pijaga meokgo sipeoyo!” | “Thank you. But it is my leg that hurts. My stomach is fine. I want pizza!”
+  간호사가 웃었어요. “피자는 퇴원 후에 드세요!” | Ganhosaga useosseoyo. “Pijaneun toewon hue deuseyo!” | The nurse laughed. “Pizza is for after you leave!”
+match: Match the friend and the gift.
+  안나 = 꽃
+  톰 = 만화책
+  지영 = 죽
+  간호사 = good advice
+order: Put the visit in order.
+  다리를 다쳤어요
+  입원했어요
+  친구들이 왔어요
+  퇴원해요
+  피자를 먹어요
+gap: Choose the word.
+  민수는 다리를 [다쳤어요]. | 걸렸어요 | 났어요 = Minsu hurt his leg.
+  [퇴원] 후에 피자를 드세요. | 병문안을 | 죽 = Have pizza after you leave the hospital.
+? Why doesn’t he need porridge? | his stomach is healthy | he dislikes his friend’s cooking | he has eaten too much of it at home | the doctor forbids all food | Only the leg hurts.
+sort: 입 or 퇴?
+  In, 입: 입원 ; 입학 ; 입구
+  Out, 퇴: 퇴원 ; 퇴근
+build: Put the words in order.
+  친구들이 병문안을 왔어요. | Chingudeuri byeongmunaneul wasseoyo | His friends came to visit him.
+  배는 괜찮아요. | Baeneun gwaenchanayo | My stomach is fine.
+
+= Rooms and floors | Where do you live? | words
+voc: Living
+  아파트 | apateu | apartment building
+  층 | cheung | floor, story
+  거실 | geosil | living room
+  부엌 | bueok | kitchen
+  욕실 | yoksil | bathroom
+  베란다 | beranda | balcony
+  이웃 | iut | neighbor
+  월세 | wolse | monthly rent
+talk: The new flat
+  Tom: 이사했어요. 이제 십오 층에 살아요. | Isahaesseoyo. Ije sibo cheunge sarayo | I have moved. Now I live on the fifteenth floor.
+  Suji: 와, 집이 어때요? | Wa, jibi eottaeyo? | Wow, what is it like?
+  Tom: 방이 두 개고 거실이 넓어요. 베란다에서 한강이 보여요. | Bangi du gaego geosiri neolbeoyo. Berandaeseo Hangangi boyeoyo | It has two rooms and a wide living room. From the balcony you can see the Han River.
+  Suji: 월세가 비싸요? | Wolsega bissayo? | Is the rent high?
+  Tom: 한강이 아주 조금 보여요. 그래서 조금만 비싸요. | Hangangi aju jogeum boyeoyo. Geuraeseo jogeumman bissayo | You can see only a very little of the river. So it is only a little expensive.
+match: Match the room and the deed.
+  부엌 = 요리해요
+  욕실 = 씻어요
+  거실 = 쉬어요
+  침실 = 자요
+build: Put the words in order.
+  저는 십오 층에 살아요. | Jeoneun sibo cheunge sarayo | I live on the fifteenth floor.
+  거실이 넓고 밝아요. | Geosiri neolgo balgayo | The living room is wide and bright.
+gap: Choose the word.
+  몇 [층]에 사세요? | 방 | 집이 = On which floor do you live?
+  [이웃]이 친절해요. | 월세 | 욕실 = The neighbors are kind.
+sort: In every home, or only in some?
+  Every: 부엌 ; 욕실
+  Some: 베란다 ; 마당
+? Many elevators show F instead of 4. Why? | 사, four, sounds like the root for death | The fourth floor belongs to the owner | F means free of charge | The number 4 is hard to print | An old uneasiness, as with 13 elsewhere.
+order: From the ground up.
+  지하 일 층
+  일 층
+  이 층
+  십오 층
+  옥상
+
+= Warm floors | Things and customs at home. | words
+Korean homes are heated from below: **온돌**. So one sits, eats and often sleeps on the floor, and shoes stay at the door.
+voc: At home
+  온돌 | ondol | floor heating
+  바닥 | badak | floor
+  이불 | ibul | quilt, blanket
+  베개 | begae | pillow
+  방석 | bangseok | sitting cushion
+  상 | sang | low table
+  현관 | hyeongwan | entrance hall
+  슬리퍼 | seullipeo | slippers
+match: Match the thing and its place.
+  신발 = 현관
+  이불 = 바닥 or 침대
+  밥 = 상 위
+  손님 = 방석 위
+build: Put the words in order.
+  바닥이 따뜻해요. | Badagi ttatteutaeyo | The floor is warm.
+  방석에 앉으세요. | Bangseoge anjeuseyo | Please sit on the cushion.
+gap: Choose the word.
+  [현관]에서 신발을 벗어요. | 베개 | 이불 = One takes off one’s shoes in the entrance hall.
+  추워요. [이불]을 덮으세요. | 방석이 | 상 = It is cold. Cover yourself with the quilt.
+sort: To sit or to sleep?
+  Sit: 방석 ; 의자
+  Sleep: 이불 ; 베개
+order: A guest arrives.
+  현관에서 신발을 벗어요
+  거실에 들어와요
+  방석에 앉아요
+  상에서 차를 마셔요
+? Which guest makes a Korean host nervous? | one who walks in with his shoes on | one who sits down on the floor | one who brings fruit | one who eats a second bowl | The floor is bed, chair and table.
+
+= Housework | Who does what? | talk
+voc: Housework
+  청소 | cheongso | cleaning
+  빨래 | ppallae | laundry
+  설거지 | seolgeoji | dishwashing
+  쓰레기 | sseuregi | garbage
+  분리수거 | bullisugeo | sorting the garbage
+  버려요 | beoryeoyo | throw away
+  정리해요 | jeongnihaeyo | tidy up
+  번갈아 | beongara | taking turns
+talk: Three in a flat
+  Tom: 오늘 설거지는 누구 차례예요? | Oneul seolgeojineun nugu charyeyeyo? | Whose turn is it to wash up today?
+  Minsu: 제가 어제 했어요. | Jega eoje haesseoyo | I did it yesterday.
+  Jun: 저는 그저께 했어요. | Jeoneun geujeokke haesseoyo | I did it the day before yesterday.
+  Tom: 그럼 저네요 ... 피자 시킬까요? | Geureom jeoneyo ... Pija sikilkkayo? | Then it’s me ... Shall we order pizza?
+match: Match the trash and the box.
+  신문 = 종이
+  콜라병 = 플라스틱
+  맥주 캔 = 캔
+  과일 껍질 = 음식물 쓰레기
+build: Put the words in order.
+  번갈아 청소해요. | Beongara cheongsohaeyo | We take turns cleaning.
+  쓰레기를 버려 주세요. | Sseuregireul beoryeo juseyo | Please take out the garbage.
+gap: Choose the word.
+  방을 [정리해야] 해요. | 버려야 | 시켜야 = I have to tidy up my room.
+  오늘은 제 [차례]예요. | 빨래를 | 쓰레기 = Today it is my turn.
+sort: With water or without?
+  With: 빨래 ; 설거지
+  Without: 정리 ; 분리수거
+order: Clean the flat.
+  창문을 열어요
+  정리해요
+  청소기를 돌려요
+  쓰레기를 버려요
+? 음식을 시켜요, 피자를 시켜요: 시키다 here is | to order | to cook | to throw away | to share | Delivery comes fast in Korea, even to a park.
+
+= Something is broken | Call for help at home. | talk
+voc: Broken
+  고장 났어요 | gojang nasseoyo | is broken, out of order
+  안 돼요 | an dwaeyo | doesn’t work
+  수리 | suri | repair
+  물이 새요 | muri saeyo | water is leaking
+  불이 안 켜져요 | buri an kyeojyeoyo | the light won’t go on
+  기사님 | gisanim | (repair) technician; driver
+  확인해요 | hwaginhaeyo | check
+talk: The repairman
+  Anna: 여보세요? 세탁기가 안 돼요. | Yeoboseyo? Setakgiga an dwaeyo | Hello? The washing machine doesn’t work.
+  Technician: 소리가 나요? | Soriga nayo? | Does it make a sound?
+  Anna: 아니요, 아무 소리도 안 나요. | Aniyo, amu sorido an nayo | No, no sound at all.
+  Technician: 불은 켜져요? | Bureun kyeojyeoyo? | Does the light go on?
+  Anna: 아니요. 부엌 불도 안 켜져요. | Aniyo. Bueok buldo an kyeojyeoyo | No. The kitchen light doesn’t go on either.
+  Technician: 손님, 그건 정전이에요. | Sonnim, geugeon jeongjeonieyo | Ma’am, that is a power cut.
+match: Match the problem and the sentence.
+  a wet ceiling = 물이 새요
+  a dark lamp = 불이 안 켜져요
+  a dead phone = 배터리가 없어요
+  a warm refrigerator = 냉장고가 고장 났어요
+build: Put the words in order.
+  세탁기가 고장 났어요. | Setakgiga gojang nasseoyo | The washing machine is broken.
+  언제 올 수 있어요? | Eonje ol su isseoyo? | When can you come?
+gap: Choose the word.
+  인터넷이 [안 돼요]. | 새요 | 켜요 = The internet doesn’t work.
+  다시 [확인해] 주세요. | 고장 | 수리가 = Please check again.
+sort: Whom do you call?
+  기사님: 세탁기 ; 냉장고 ; 인터넷
+  의사: 배 ; 이 ; 다리
+order: Before you call.
+  전기를 확인해요
+  껐다가 다시 켜요
+  설명서를 읽어요
+  기사님한테 전화해요
+? 불이 안 켜져요 talks of light, 불이 났어요 of | a fire | a lamp shop | the sun | a hot meal | 불 is fire and light.
+
+= Look back: the noise upstairs | Read about neighbors. | read
+voc: The noise
+  위층 | wicheung | the floor above
+  아래층 | araecheung | the floor below
+  시끄러워요 | sikkeureowoyo | is noisy
+  쿵쿵 | kungkung | thump thump
+  쪽지 | jjokji | small note
+  떡 | tteok | rice cake
+read: Thump thump
+  새 아파트는 좋았어요. 그런데 위층이 시끄러웠어요. 매일 저녁 “쿵쿵, 쿵쿵!” | Sae apateuneun joasseoyo. Geureonde wicheungi sikkeureowosseoyo. Maeil jeonyeok “kungkung, kungkung!” | The new apartment was nice. But the floor above was noisy. Every evening “thump, thump!”
+  저는 쪽지를 썼어요. “조금만 조용히 해 주세요. 십사 층.” | Jeoneun jjokjireul sseosseoyo. “Jogeumman joyonghi hae juseyo. Sipsa cheung.” | I wrote a note. “Please be a little quieter. 14th floor.”
+  다음 날 문 앞에 떡이 있었어요. 쪽지도 있었어요. | Daeum nal mun ape tteogi isseosseoyo. Jjokjido isseosseoyo | The next day there were rice cakes at my door. And a note.
+  “미안해요. 우리 아들이 걷기 연습을 해요. 십 개월이에요.” | “Mianhaeyo. Uri adeuri geotgi yeonseubeul haeyo. Sip gaeworieyo.” | “I am sorry. Our son is learning to walk. He is ten months old.”
+  그날 저녁에도 “쿵쿵!” 소리가 났어요. 저는 웃었어요. “잘한다! 한 걸음 더!” | Geunal jeonyeogedo “kungkung!” Soriga nasseoyo. Jeoneun useosseoyo. “Jalhanda! Han georeum deo!” | That evening, too, there was a “thump!” I smiled. “Well done! One more step!”
+order: Put the story in order.
+  위층이 시끄러웠어요
+  쪽지를 썼어요
+  떡을 받았어요
+  소리를 듣고 웃었어요
+match: Match the writer and the note.
+  14th floor = 조용히 해 주세요
+  15th floor = 미안해요
+  the rice cakes = let us be good neighbors
+  쿵 = one more step
+gap: Choose the word.
+  위층이 너무 [시끄러워요]. | 조용해요를 | 넓어요 = The floor above is too noisy.
+  문 앞에 [떡]이 있었어요. | 소리 | 아들 = There were rice cakes at the door.
+? What has changed at the end? | the hearer, not the noise | the noise, not the hearer | the family has moved out | the baby has stopped walking | Now he knows what it is.
+sort: Above or below?
+  Above: 아기 ; 떡을 만든 사람
+  Below: 쪽지를 먼저 쓴 사람
+build: Put the words in order.
+  조금만 조용히 해 주세요. | Jogeumman joyonghi hae juseyo | Please be a little quieter.
+  우리 아들이 걷기 연습을 해요. | Uri adeuri geotgi yeonseubeul haeyo | Our son is learning to walk.
+
+= Subjects and exams | School words. | words
+voc: At school
+  과목 | gwamok | subject
+  수학 | suhak | mathematics
+  역사 | yeoksa | history
+  체육 | cheyuk | physical education
+  성적 | seongjeok | grades
+  합격 | hapgyeok | passing (an exam)
+  교과서 | gyogwaseo | textbook
+  질문 | jilmun | question
+match: Match the subject and the question.
+  수학 = 칠 곱하기 팔은?
+  역사 = 세종대왕은 언제 살았어요?
+  과학 = 물은 몇 도에서 끓어요?
+  체육 = 얼마나 빨리 뛸 수 있어요?
+build: Put the words in order.
+  제일 좋아하는 과목이 뭐예요? | Jeil joahaneun gwamogi mwoyeyo? | What is your favorite subject?
+  질문이 하나 있어요. | Jilmuni hana isseoyo | I have a question.
+gap: Choose the word.
+  시험에 [합격]했어요! | 성적이 | 교과서 = I passed the exam!
+  수학 [성적]이 좋아졌어요. | 합격은 | 체육을 = My math grades have become better.
+talk: The report card
+  Dad: 성적이 어때? | Seongjeogi eottae? | How are your grades?
+  Son: 체육은 일 등이에요! | Cheyugeun il deungieyo! | In P.E. I am first!
+  Dad: 수학은? | Suhageun? | And math?
+  Son: 아빠, 저는 아주 빨리 뛸 수 있어요. | Appa, jeoneun aju ppalli ttwil su isseoyo | Dad, I can run very fast.
+sort: Book or body?
+  Book: 역사 ; 문학 ; 수학
+  Body: 체육
+? On the day of the great entrance exam, planes do not land during the listening test. Why? | so that the pupils can hear | because the pilots sit the exam too | because of the bad weather in fall | so that parents need not travel | The whole country is quiet for half an hour.
+order: The road to the exam.
+  교과서를 읽어요
+  문제를 풀어요
+  시험을 봐요
+  성적을 받아요
+
+= Jobs and work | What do you do? | talk
+voc: Work
+  직장 | jikjang | workplace
+  월급 | wolgeup | monthly salary
+  면접 | myeonjeop | job interview
+  이력서 | iryeokseo | résumé
+  경력 | gyeongnyeok | work experience
+  동료 | dongnyo | colleague
+  그만뒀어요 | geumandwosseoyo | quit (a job)
+talk: The interview
+  Boss: 왜 우리 빵집에서 일하고 싶으세요? | Wae uri ppangjibeseo ilhago sipeuseyo? | Why do you want to work in our bakery?
+  Anna: 빵을 좋아하고 일찍 일어날 수 있어요. | Ppangeul joahago iljjik ireonal su isseoyo | I like bread and I can get up early.
+  Boss: 경력이 있으세요? | Gyeongnyeogi isseuseyo? | Do you have experience?
+  Anna: 삼 년 동안 카페에서 일했어요. | Sam nyeon dongan kapeeseo ilhaesseoyo | I worked in a café for three years.
+  Boss: 좋아요. 네 시까지 오세요. | Joayo. Ne sikkaji oseyo | Good. Come by four.
+  Anna: 오후 네 시요? | Ohu ne siyo? | Four in the afternoon?
+  Boss: 새벽이요! | Saebyeogiyo! | At dawn!
+order: Find a job.
+  이력서를 써요
+  면접을 봐요
+  합격해요
+  출근해요
+  월급을 받아요
+match: Match the word and the thing.
+  이력서 = one page about you
+  면접 = questions face to face
+  월급 = money once a month
+  동료 = sits next to you
+build: Put the words in order.
+  내일 면접이 있어요. | Naeil myeonjeobi isseoyo | I have a job interview tomorrow.
+  작년에 회사를 그만뒀어요. | Jangnyeone hoesareul geumandwosseoyo | I quit the company last year.
+gap: Choose the word.
+  삼 년 [동안] 일했어요. | 까지는 | 전 = I worked for three years.
+  [동료]들이 친절해요. | 월급 | 이력서 = My colleagues are kind.
+sort: Before the job or in it?
+  Before: 이력서 ; 면접
+  In it: 월급 ; 동료 ; 회의
+? 무슨 일을 하세요? asks for | your job | your mood | your plan for today | a favor | The polite question for one’s profession.
+
+= In the office | Mail, copies, meetings. | talk
+voc: Office things
+  서류 | seoryu | documents
+  복사해요 | boksahaeyo | copy
+  이메일 | imeil | e-mail
+  보고서 | bogoseo | report
+  마감 | magam | deadline
+  회식 | hoesik | dinner with colleagues
+  야근 | yageun | working late
+  부탁 | butak | favor, request
+talk: Five to six
+  Boss: 톰 씨, 부탁이 하나 있어요. | Tom ssi, butagi hana isseoyo | Tom, I have a favor to ask.
+  Tom: 네, 뭐예요? | Ne, mwoyeyo? | Yes, what is it?
+  Boss: 이 보고서, 내일 아침까지 할 수 있어요? | I bogoseo, naeil achimkkaji hal su isseoyo? | This report, can you do it by tomorrow morning?
+  Tom: 네, 해 볼게요. 그런데 오늘 회식이 있어요. | Ne, hae bolgeyo. Geureonde oneul hoesigi isseoyo | Yes, I’ll try. But today there is the dinner.
+  Boss: 아, 그렇네요! 그럼 모레까지요. 갑시다! | A, geureonneyo! Geureom morekkajiyo. Gapsida! | Oh, right! Then by the day after tomorrow. Let’s go!
+match: Match the word and the hour.
+  출근 = 아홉 시
+  점심시간 = 열두 시
+  퇴근 = 여섯 시
+  야근 = 밤 열 시
+build: Put the words in order.
+  이 서류를 복사해 주세요. | I seoryureul boksahae juseyo | Please copy these documents.
+  마감이 언제예요? | Magami eonjeyeyo? | When is the deadline?
+gap: Choose the word.
+  내일[까지] 보내 주세요. | 부터를 | 에서 = Please send it by tomorrow.
+  [부탁]이 하나 있어요. | 야근 | 회식을 = I have a favor to ask.
+sort: Glad or sigh?
+  Glad: 퇴근 ; 휴가 ; 월급날
+  Sigh: 야근 ; 마감
+? 수고하셨습니다! is heard at six o’clock. It means | thank you for your work today | you came too late | work harder tomorrow | the meeting begins | Everybody says it to everybody.
+order: A paper’s way.
+  보고서를 써요
+  확인해요
+  복사해요
+  이메일로 보내요
+
+= Write a message | Short messages, polite and friendly. | read
+voc: Messages
+  답장 | dapjang | reply
+  보냈어요 | bonaesseoyo | sent
+  받았어요 | badasseoyo | received
+  드림 | deurim | (polite, after the sender’s name) from
+  께 | kke | to (an honored person)
+  올림 | ollim | (very polite) respectfully from
+  첨부 | cheombu | attachment
+read: To the teacher
+  김민수 선생님께 | Gimminsu seonsaengnimkke | Dear Teacher Kim Minsu,
+  안녕하세요? 화요일 반 톰입니다. | Annyeonghaseyo? Hwayoil ban Tomimnida | Hello. This is Tom from the Tuesday class.
+  죄송합니다. 감기에 걸려서 내일 수업에 갈 수 없습니다. | Joesonghamnida. Gamgie geollyeoseo naeil sueobe gal su eopseumnida | I am sorry. I have caught a cold and cannot come to class tomorrow.
+  숙제는 첨부했습니다. | Sukjeneun cheombuhaetseumnida | I have attached my homework.
+  톰 올림 | Tom ollim | Respectfully, Tom
+read: To a friend
+  수지 씨! 나 감기 걸렸어요 ㅠㅠ 내일 못 가요. | Suji ssi! Na gamgi geollyeosseoyo ㅠㅠ naeil mot gayo | Suji! I’ve caught a cold (crying). I can’t come tomorrow.
+  아이고! 푹 쉬세요. 죽 보낼게요! | Aigo! Puk swiseyo. Juk bonaelgeyo! | Oh no! Have a good rest. I’ll send porridge!
+> ㅠㅠ are two eyes in tears; ㅋㅋㅋ and ㅎㅎ is laughter.
+match: Match the sign and the sense.
+  ㅋㅋㅋ = I am laughing
+  ㅠㅠ = I am crying
+  ㅎㅎ = I smile
+  ㅇㅇ = yes, sure (between friends)
+order: Write to a teacher.
+  선생님께
+  안녕하세요?
+  죄송합니다
+  숙제는 첨부했습니다
+  톰 올림
+sort: Teacher or friend?
+  Teacher: 선생님께 ; 올림 ; 갈 수 없습니다
+  Friend: ㅠㅠ ; 못 가요 ; 안녕!
+gap: Choose the word.
+  선생님[께] 편지를 썼어요. | 에서 | 를 = I wrote a letter to the teacher.
+  이메일을 [받았어요]. | 받으에요 | 첨부 = I received the e-mail.
+? The boss writes only 네. Is he angry? | not at all: 네 is a complete answer | yes, he always writes more | yes, because there is no ㅋㅋ | he pressed the wrong key | Short is normal in the office.
+build: Put the words in order.
+  답장을 기다리고 있어요. | Dapjangeul gidarigo isseoyo | I am waiting for a reply.
+  숙제는 첨부했습니다. | Sukjeneun cheombuhaetseumnida | I have attached my homework.
+
+= Look back: the first day | Read about a new job. | read
+voc: First day
+  긴장했어요 | ginjanghaesseoyo | was nervous
+  명함 | myeongham | business card
+  자기소개 | jagisogae | self-introduction
+  막내 | mangnae | youngest one
+  커피 기계 | keopi gigye | coffee machine
+  비밀 | bimil | secret
+read: The most important person
+  첫 출근 날이었어요. 저는 아주 긴장했어요. 자기소개를 하고 명함을 받았어요. | Cheot chulgeun narieosseoyo. Jeoneun aju ginjanghaesseoyo. Jagisogaereul hago myeonghameul badasseoyo | It was my first day at work. I was very nervous. I introduced myself and received business cards.
+  부장님은 바빴어요. 과장님은 회의 중이었어요. 아무도 시간이 없었어요. | Bujangnimeun bappasseoyo. Gwajangnimeun hoeui jungieosseoyo. Amudo sigani eopseosseoyo | The department head was busy. The section chief was in a meeting. Nobody had time.
+  커피 기계 옆에서 어떤 아주머니를 만났어요. “처음이에요? 이쪽으로 오세요.” | Keopi gigye yeopeseo eotteon ajumeonireul mannasseoyo. “Cheoeumieyo? Ijjogeuro oseyo.” | Beside the coffee machine I met a lady. “Is it your first day? Come this way.”
+  아주머니는 모두 알고 있었어요. 화장실, 복사기 비밀번호, 부장님이 좋아하는 커피 ... | Ajumeonineun modu algo isseosseoyo. Hwajangsil, boksagi bimilbeonho, bujangnimi joahaneun keopi  | She knew everything. The restroom, the code of the copy machine, the coffee the boss likes ...
+  “여기에서 무슨 일을 하세요?” “청소해요. 이십 년 동안요.” 그날부터 저는 매일 커피를 두 잔 사요. | “Yeogieseo museun ireul haseyo?” “Cheongsohaeyo. Isip nyeon donganyo.” Geunalbuteo jeoneun maeil keopireul du jan sayo | “What do you do here?” “I clean. For twenty years.” Since that day I buy two coffees every day.
+order: Put the day in order.
+  자기소개
+  명함
+  커피 기계 옆
+  복사기 비밀번호
+match: Match the person and the answer.
+  부장님 = 바빠요
+  과장님 = 회의 중이에요
+  아주머니 = 이쪽으로 오세요
+  the writer = buys two coffees
+gap: Choose the word.
+  첫날이라서 [긴장했어요]. | 정리했어요를 | 복사했어요 = It was the first day, so I was nervous.
+  과장님은 회의 [중]이에요. | 동안 | 때 = The section chief is in a meeting.
+? Who gets the second coffee? | the lady who cleans | the head of the department | the writer’s best friend | nobody, he drinks both | A thank-you every day.
+sort: Title or not?
+  Title at work: 부장님 ; 과장님 ; 사장님
+  Not a title: 아주머니 ; 막내
+build: Put the words in order.
+  아무도 시간이 없었어요. | Amudo sigani eopseosseoyo | Nobody had time.
+  이쪽으로 오세요. | Ijjogeuro oseyo | Please come this way.
+
+= Lunar New Year | 설날: bows and rice-cake soup. | words
+voc: 설날
+  설날 | Seollal | Lunar New Year’s Day
+  세배 | sebae | deep New Year’s bow to elders
+  세뱃돈 | sebaetdon | New Year’s money for children
+  떡국 | tteokguk | rice-cake soup
+  새해 복 많이 받으세요 | saehae bok mani badeuseyo | Happy New Year
+  윷놀이 | yunnori | board game with four sticks
+  고향 | gohyang | hometown
+  친척 | chincheok | relatives
+order: The morning of the feast.
+  한복을 입어요
+  세배를 해요
+  세뱃돈을 받아요
+  떡국을 먹어요
+  윷놀이를 해요
+match: Match the person and the part.
+  아이들 = 세배를 해요
+  할아버지 = 세뱃돈을 줘요
+  엄마와 아빠 = 음식을 준비해요
+  everybody = 떡국을 먹어요
+build: Put the words in order.
+  새해 복 많이 받으세요. | Saehae bok mani badeuseyo | Happy New Year.
+  설날에 고향에 가요. | Seollare gohyange gayo | On Lunar New Year I go to my hometown.
+gap: Choose the word.
+  설날에 [떡국]을 먹어요. | 세배 | 고향 = On New Year’s Day we eat rice-cake soup.
+  할머니께 [세배]를 했어요. | 떡국 | 윷놀이가 = I bowed to my grandmother.
+? A child eats a second bowl of 떡국 and says: “Now I am two years older!” Why? | with this soup one gets a year older | the soup makes children grow at night | his birthday is on that day | he counted the pieces of rice cake | The old saying: one bowl, one year.
+talk: The bow
+  Child: 할머니, 새해 복 많이 받으세요! | Halmeoni, saehae bok mani badeuseyo! | Grandma, Happy New Year!
+  Grandmother: 그래, 우리 강아지도 건강해라. 자, 세뱃돈! | Geurae, uri gangajido geonganghaera. Ja, sebaetdon! | Yes, and you stay healthy, my little one. Here, your New Year’s money!
+  Child: 한 번 더 할까요? | Han beon deo halkkayo? | Shall I do it once more?
+sort: Food or custom?
+  Food: 떡국
+  Custom: 세배 ; 윷놀이 ; 세뱃돈
+
+= Chuseok, the harvest moon | 추석: thanks and songpyeon. | words
+voc: 추석
+  추석 | Chuseok | harvest festival in fall
+  보름달 | boreumdal | full moon
+  송편 | songpyeon | half-moon rice cake
+  차례 | charye | table of offerings for the ancestors; turn
+  조상 | josang | ancestors
+  햇과일 | haetgwail | new fruit of the year
+  소원 | sowon | wish
+  막혀요 | makyeoyo | is jammed (traffic)
+build: Put the words in order.
+  추석에 송편을 만들어요. | Chuseoge songpyeoneul mandeureoyo | On Chuseok we make songpyeon.
+  보름달을 보고 소원을 빌어요. | Boreumdareul bogo sowoneul bireoyo | One looks at the full moon and makes a wish.
+  길이 많이 막혀요. | Giri mani makyeoyo | There is a heavy traffic jam.
+match: Match the feast and its food.
+  설날 = 떡국
+  추석 = 송편
+  생일 = 미역국
+  이사 = 짜장면
+gap: Choose the word.
+  [보름달]이 아주 밝아요. | 소원이 | 조상 = The full moon is very bright.
+  서울에서 부산까지 길이 [막혀요]. | 만들어요 | 밝아요 = The road from Seoul to Busan is jammed.
+sort: 설날 or 추석?
+  설날: 세배 ; 떡국 ; 겨울
+  추석: 송편 ; 보름달 ; 가을
+order: Chuseok.
+  고향에 가요
+  송편을 만들어요
+  차례를 지내요
+  햇과일을 먹어요
+  보름달을 봐요
+? “Neither more nor less, only as on Chuseok!” is a wish. What for? | that life be always as full as this day | that the moon should stand still | that the traffic should be as usual | that one should eat less all year | 더도 말고 덜도 말고 한가위만 같아라.
+
+= Birthdays, weddings and gifts | What to bring, what to say. | talk
+voc: Occasions
+  결혼식 | gyeolhonsik | wedding ceremony
+  돌잔치 | doljanchi | first birthday party
+  집들이 | jipdeuri | housewarming
+  축하합니다 | chukhahamnida | congratulations (formal)
+  봉투 | bongtu | envelope
+  미역국 | miyeokguk | seaweed soup
+  초대했어요 | chodaehaesseoyo | invited
+talk: What shall I bring?
+  Tom: 내일 회사 동료 결혼식에 가요. 뭐를 가지고 가야 돼요? | Naeil hoesa dongnyo gyeolhonsige gayo. Mworeul gajigo gaya dwaeyo? | Tomorrow I go to a colleague’s wedding. What must I bring?
+  Suji: 봉투에 돈을 넣어요. 새 돈이 좋아요. | Bongtue doneul neoeoyo. Sae doni joayo | One puts money in an envelope. New bills are best.
+  Tom: 얼마요? | Eolmayo? | How much?
+  Suji: 삼만 원, 오만 원, 십만 원 ... 사만 원은 안 돼요. | Samman won, oman won, simman won ... Saman woneun an dwaeyo | 30,000, 50,000, 100,000 ... not 40,000.
+  Tom: 아, 사! | A, sa! | Oh, the four!
+match: Match the occasion and the gift.
+  결혼식 = 돈 봉투
+  집들이 = 휴지나 세제
+  돌잔치 = 금반지
+  생일 = 케이크
+build: Put the words in order.
+  결혼 축하합니다! | Gyeolhon chukhahamnida! | Congratulations on your wedding!
+  생일에 미역국을 먹어요. | Saengire miyeokgugeul meogeoyo | On one’s birthday one eats seaweed soup.
+gap: Choose the word.
+  친구를 집에 [초대했어요]. | 축하합니다 | 가지고 = I invited friends to my home.
+  [봉투]에 돈을 넣어요. | 미역국 | 결혼식 = One puts money into an envelope.
+? At the first birthday the baby chooses among thread, a book, money, a ball. What is it for? | a playful look at its future | a test of its eyesight | a gift for the guests | a way to keep it quiet | 돌잡이: thread is long life, a book is learning.
+sort: What to say?
+  축하합니다: 결혼식 ; 합격 ; 생일
+  감사합니다: 선물을 받았을 때
+order: Go to a wedding.
+  봉투를 준비해요
+  이름을 써요
+  신랑 신부한테 인사해요
+  밥을 먹어요
+
+= The red days of the calendar | Public holidays and what they remember. | words
+Holidays are printed in red, so Koreans call them **빨간 날**, red days.
+voc: Red days
+  공휴일 | gonghyuil | public holiday
+  어린이날 | eorininal | Children’s Day (May 5)
+  한글날 | Hangeullal | Hangul Day (October 9)
+  광복절 | gwangbokjeol | Liberation Day (August 15)
+  달력 | dallyeok | calendar
+  기념해요 | ginyeomhaeyo | commemorate
+  만들었어요 | mandeureosseoyo | made, created
+match: Match the date and the day.
+  삼월 일 일 = 삼일절
+  오월 오 일 = 어린이날
+  팔월 십오 일 = 광복절
+  시월 구 일 = 한글날
+order: Put the red days in the order of the year.
+  설날
+  삼일절
+  어린이날
+  광복절
+  한글날
+gap: Choose the word.
+  내일은 [공휴일]이에요. 회사에 안 가요. | 달력 | 기념 = Tomorrow is a public holiday. I am not going to the office.
+  세종대왕이 한글을 [만들었어요]. | 기념해요를 | 쉬었어요 = King Sejong created Hangul.
+build: Put the words in order.
+  달력에 빨간 날이 두 개 있어요. | Dallyeoge ppalgan nari du gae isseoyo | There are two red days on the calendar.
+  어린이날에 동물원에 갔어요. | Eorininare dongmurwone gasseoyo | On Children’s Day we went to the zoo.
+sort: Date by the sun or by the moon?
+  Sun, same date each year: 어린이날 ; 한글날 ; 광복절
+  Moon, date moves: 설날 ; 추석
+? Few peoples have a holiday for their alphabet. What does October 9 remember? | that Hangul was given to the people in 1446 | that the first Korean newspaper was printed | that King Sejong was born on this day | that school became free for all children | 한글날, Hangul Day.
+talk: Planning
+  Minsu: 올해 빨간 날이 며칠이에요? | Olhae ppalgan nari myeochirieyo? | How many red days are there this year?
+  Jiyeong: 많아요. 그런데 세 번은 일요일이에요! | Manayo. Geureonde se beoneun iryoirieyo! | Many. But three of them are Sundays!
+  Minsu: 아이고 ... | Aigo  | Oh no ...
+
+= Look back: the empty road | Read about a feast and close Stage 2. | read
+voc: On the road
+  고속도로 | gosokdoro | highway
+  휴게소 | hyugeso | rest stop
+  도착했어요 | dochakhaesseoyo | arrived
+  거꾸로 | geokkuro | the other way round
+  역귀성 | yeokgwiseong | parents traveling to their children for the feast
+read: Grandmother’s idea
+  매년 추석에 우리는 부산 할머니 댁에 가요. 고속도로가 막혀서 열 시간 걸려요. | Maenyeon Chuseoge urineun Busan halmeoni daege gayo. Gosokdoroga makyeoseo yeol sigan geollyeoyo | Every Chuseok we go to Grandmother’s in Busan. The highway is jammed, and it takes ten hours.
+  작년에는 휴게소에서 송편을 먹었어요. 보름달도 휴게소에서 봤어요. | Jangnyeoneneun hyugesoeseo songpyeoneul meogeosseoyo. Boreumdaldo hyugesoeseo bwasseoyo | Last year we ate our songpyeon at a rest stop. We saw the full moon at the rest stop, too.
+  올해 할머니가 전화하셨어요. “오지 마! 내가 갈게. 거꾸로 가는 길은 비어 있어.” | Olhae halmeoniga jeonhwahasyeosseoyo. “Oji ma! Naega galge. Geokkuro ganeun gireun bieo isseo.” | This year Grandmother called. “Don’t come! I will. The road the other way is empty.”
+  할머니는 두 시간 반 후에 기차로 도착하셨어요. 가방 안에 송편이 백 개 있었어요. | Halmeonineun du sigan ban hue gicharo dochakhasyeosseoyo. Gabang ane songpyeoni baek gae isseosseoyo | Two and a half hours later Grandmother arrived by train. In her bag there were a hundred songpyeon.
+  우리는 옥상에서 같이 보름달을 봤어요. “할머니, 무슨 소원을 빌었어요?” “비밀이야. 그런데 벌써 이루어졌어.” | Urineun oksangeseo gachi boreumdareul bwasseoyo. “Halmeoni, museun sowoneul bireosseoyo?” “Bimiriya. Geureonde beolsseo irueojyeosseo.” | On the roof we looked at the full moon together. “Grandma, what did you wish?” “A secret. But it has come true already.”
+order: Put the story in order.
+  열 시간 걸렸어요
+  할머니가 전화하셨어요
+  기차로 도착하셨어요
+  옥상에서 달을 봤어요
+sort: Last year or this year?
+  Last year: 고속도로 ; 휴게소
+  This year: 기차 ; 옥상
+gap: Use all you know.
+  길이 [막혀서] 열 시간 걸렸어요. | 막히고 | 막혀도는 = The road was jammed, so it took ten hours.
+  할머니가 우리 집[에] 오셨어요. | 에서 | 를 = Grandmother came to our house.
+  작년[보다] 훨씬 좋았어요. | 처럼은 | 만큼 = It was much better than last year.
+match: Match the number and the thing.
+  열 시간 = the road by car
+  두 시간 반 = the train
+  백 개 = 송편
+  하나 = 소원
+? What was her wish, do you think? | to be together with them | to have an empty road for once | to sell a hundred rice cakes | to see the moon from Busan | It had come true already.
+build: Put the words in order.
+  할머니는 기차로 도착하셨어요. | Halmeonineun gicharo dochakhasyeosseoyo | Grandmother arrived by train.
+  우리는 같이 보름달을 봤어요. | Urineun gachi boreumdareul bwasseoyo | We looked at the full moon together.
