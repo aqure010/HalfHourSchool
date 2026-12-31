@@ -1,0 +1,31 @@
+const S = n => `Stage ${n} of this course`;
+export default {
+  tongue: { lang: 'fr', latin: true, names: ['Anna', 'Tom', 'Marie', 'Paul', 'Luc', 'Léa', 'Nadia', 'Karim', 'Claire', 'Hugo', 'Louis', 'Jeanne', 'Martin', 'Dupont', 'Durand', 'Moreau', 'Paris', 'Lyon', 'Marseille', 'Nice', 'Bordeaux', 'Lille', 'Toulouse', 'Strasbourg', 'Nantes', 'Bretagne', 'Normandie', 'Provence', 'Seine', 'France', 'Canada', 'Québec', 'Montréal', 'Belgique', 'Bruxelles', 'Suisse', 'Genève', 'Sénégal', 'Dakar', 'Maroc', 'Italie', 'Espagne', 'Allemagne', 'Londres', 'Europe', 'Amérique', 'Afrique', 'Noël', 'Pâques', 'Minou', 'Félix', 'Valjean', 'Myriel', 'Javert', 'Perrault', 'Combray'] },
+  headline: 'Speak, read and enjoy French, from bonjour to Victor Hugo',
+  intro: 'French is spoken on five continents. Its spelling keeps many letters that the voice no longer says, so you learn from the first day what to say and what only to write. The grammar will feel half familiar: a third of English words came from French. Small steps, used at once in sentences and short talks, then news, stories and poems. Tap any French text to hear it, if your device has a French voice.',
+  skills: { read: 'Reading and spelling', words: 'Words', grammar: 'Grammar', talk: 'Conversation', texts: 'Texts and literature' },
+  stages: [
+    { n: 1, title: 'First steps', about: 'Sounds, people, daily life and getting around.' },
+    { n: 2, title: 'Telling about your life', about: 'The past, the future, health, home, work, and the small pronouns.', needs: S(1) },
+    { n: 3, title: 'On your own in French', about: 'The subjunctive, conditions, fine tools, news, opinion and good writing.', needs: S(2) },
+    { n: 4, title: 'Mastery', about: 'Registers and the French-speaking world, prose, poetry, translation and a work of your own.', needs: S(3) },
+  ],
+  categories: [
+    { stage: 1, skill: 'read', title: 'Sounds and first words', about: 'What is said and what is silent, greetings, and le, la, les.', weeks: ['Letters said and unsaid', 'Through the nose', 'Greetings and names', 'One and many'] },
+    { stage: 1, skill: 'grammar', title: 'People and things', about: 'Being and having, family, and describing.', weeks: ['Être: who and where', 'Avoir: what one has', 'Family and mine', 'Describing'] },
+    { stage: 1, skill: 'grammar', title: 'Daily life', about: 'The present tense, not, the clock, food and likes.', weeks: ['Verbs in -er', 'Go, do, can, want', 'Time and routine', 'Food and likes'] },
+    { stage: 1, skill: 'talk', title: 'Getting around', about: 'Directions, shopping, travel and plans.', weeks: ['In the street', 'Shopping', 'It, them, to him', 'Travel and plans'] },
+    { stage: 2, skill: 'grammar', title: 'What happened', about: 'Say what you did, with avoir or with être.', weeks: ['I have spoken', 'I have gone', 'Pronouns and the past', 'Telling a day'] },
+    { stage: 2, skill: 'grammar', title: 'How it used to be', about: 'The imperfect, and how the two pasts work together.', weeks: ['I used to', 'Scene and event', 'Memories', 'Telling a story'] },
+    { stage: 2, skill: 'grammar', title: 'Tomorrow and perhaps', about: 'Future, conditional, commands, and the little words y and en.', weeks: ['The future', 'Would', 'Commands', 'Y and en'] },
+    { stage: 2, skill: 'words', title: 'Health, home and work', about: 'The words of the body, the house, school, the office and the feasts.', weeks: ['Body and health', 'Home', 'Study and work', 'Feasts and friends'] },
+    { stage: 3, skill: 'grammar', title: 'It must be that: the subjunctive', about: 'Duty, wishes, feelings and doubt.', weeks: ['The forms', 'Duty and wishes', 'Feelings and doubt', 'Words that call for it'] },
+    { stage: 3, skill: 'grammar', title: 'If it were so', about: 'The past before the past, conditions, regrets, and the order of time.', weeks: ['Had done', 'If I were', 'If I had known', 'Time and order'] },
+    { stage: 3, skill: 'grammar', title: 'Fine tools', about: 'Two pronouns together, qui, que and dont, the passive, reported speech.', weeks: ['Me le, lui en', 'Qui, que, dont', 'The passive and on', 'He said that'] },
+    { stage: 3, skill: 'texts', title: 'News, opinion and writing', about: 'Read reports, argue politely, and write letters and essays.', weeks: ['Headlines', 'Reports', 'Opinions', 'Writing'] },
+    { stage: 4, skill: 'words', title: 'One language, many voices', about: 'Everyday speech, the French-speaking world, word building, idioms and proverbs.', weeks: ['Spoken French', 'Around the world', 'Building words', 'Idioms and proverbs'] },
+    { stage: 4, skill: 'texts', title: 'Prose', about: 'The literary past tense, old tales, Hugo, Daudet, Maupassant and Proust.', weeks: ['The literary past', 'Fables and tales', 'Hugo', 'From Daudet to Proust'] },
+    { stage: 4, skill: 'texts', title: 'Poetry', about: 'How verse works, and poems on home, nature, time and freedom.', weeks: ['How verse works', 'Home and time', 'Hugo and Baudelaire', 'Verlaine, Rimbaud and after'] },
+    { stage: 4, skill: 'texts', title: 'Translation and your own work', about: 'Carry sense and tone, then write and present a work of your own.', weeks: ['Sense', 'Tone', 'Your work', 'Presenting'] },
+  ],
+};

@@ -1,0 +1,689 @@
+= Je suis, tu es | The verb être, to be.
+|Person|être
+|je|suis
+|tu|es
+|il, elle, on|est
+|nous|sommes
+|vous|êtes
+|ils, elles|sont
+> **on** is “one”, and in everyday talk “we”: on est là, we are here.
+voc: To be
+  je suis | I am
+  tu es | you are (one friend)
+  il est | he is, it is
+  elle est | she is, it is
+  nous sommes | we are
+  vous êtes | you are (polite, or many) | vooz-et
+  ils sont | they are
+voc: Useful
+  là | there, here
+  fatigué | tired (of a man)
+  prêt | ready (of a man)
+gap: Choose the form.
+  Je [suis] Tom. | es | est = I am Tom.
+  Nous [sommes] à Paris. | sont | êtes = We are in Paris.
+  Vous [êtes] Claire ? | sont | es = Are you Claire?
+match: Match the person and the form.
+  tu = es
+  elle = est
+  vous = êtes
+  ils = sont
+  nous = sommes
+sort: One person or several?
+  One: je suis ; tu es ; il est
+  Several: nous sommes ; ils sont
+build: Put the words in order.
+  Je suis dans le jardin. | I am in the garden.
+  Ils sont à l’école. | They are at school.
+? est and es: how do they sound? | both the same, “eh” | est is “est”, es is “ess” | es has a clear s at the end | est rhymes with “best” | Only the eye sees the difference.
+
+= Where from? | Je suis de Lyon, je suis français.
+voc: Peoples
+  français | French (man)
+  française | French (woman) | now the s is heard, as z
+  américain | American (man)
+  américaine | American (woman)
+  anglais | English (man)
+  canadien | Canadian (man)
+  d’où | from where
+  de | of, from
+talk: On the train
+  Karim: Vous êtes d’où ? | Where are you from?
+  Anna: Je suis de Montréal. Je suis canadienne. Et vous ? | I am from Montreal. I am Canadian. And you?
+  Karim: Je suis de Marseille. | I am from Marseille.
+gap: Choose the form.
+  Marie est [française]. | français | France = Marie is French.
+  Tom est [américain]. | américaine | Amérique = Tom is American.
+sort: Man or woman?
+  Man: anglais ; américain ; canadien
+  Woman: anglaise ; française ; canadienne
+match: Match the city and the person.
+  Lyon = un Français
+  Montréal = un Canadien
+  Londres = un Anglais
+  Boston = un Américain
+build: Put the words in order.
+  Vous êtes d’où ? | Where are you from?
+  Elle est de Montréal. | She is from Montreal.
+? How does one make a man’s word into a woman’s? | mostly by adding an e | mostly by adding an s | by putting la before it | by leaving out the last letter | français, française: and the last consonant wakes up.
+
+= What do you do? | Je suis professeur. | talk
+For jobs no article: je suis **médecin**, I am a doctor.
+voc: Jobs
+  professeur | teacher
+  médecin | doctor
+  étudiant | student (man)
+  étudiante | student (woman)
+  boulanger | baker (man)
+  boulangère | baker (woman)
+  infirmière | nurse (woman)
+  ingénieur | engineer
+talk: Neighbors
+  Claire: Vous êtes médecin ? | Are you a doctor?
+  Luc: Non, je suis boulanger. Et vous ? | No, I am a baker. And you?
+  Claire: Je suis étudiante. | I am a student.
+  Luc: Alors, le pain est pour vous ! | Then the bread is for you!
+gap: Choose the word.
+  Je suis [professeur]. | un professeurs | le professeur = I am a teacher.
+  Marie est [boulangère]. | boulanger | boulangerie = Marie is a baker.
+match: Match the job and the place.
+  professeur = école
+  boulanger = boulangerie
+  médecin = hôpital
+  étudiant = université
+sort: Man, woman or both?
+  Man: boulanger ; étudiant
+  Woman: étudiante ; infirmière
+  Both: médecin ; professeur
+build: Put the words in order.
+  Je suis étudiante à Paris. | I am a student in Paris.
+? “She is a doctor.” | Elle est médecin. | Elle est une médecine. | Elle a médecin. | La médecin elle. | No article before a job after être.
+
+= Not | Ne ... pas around the verb.
+**ne** before the verb, **pas** after it: je **ne** suis **pas** anglais. Before a vowel **n’**: il **n’**est **pas** là. In quick speech the ne often disappears.
+voc: Not
+  ne ... pas | not
+  je ne suis pas | I am not
+  ce n’est pas | it is not
+  loin | far
+  près | near
+  vrai | true
+  faux | false
+gap: Choose the word.
+  Je ne suis [pas] français. | non | ne = I am not French.
+  Il [n’] est pas là. | non | pas = He is not here.
+build: Put the words in order.
+  Je ne suis pas médecin. | I am not a doctor.
+  Ce n’est pas loin. | It is not far.
+order: Build the sentence.
+  Elle
+  n’
+  est
+  pas
+  fatiguée
+match: Match the opposites.
+  loin = près
+  vrai = faux
+  grand = petit
+  ouvert = fermé
+sort: True or false?
+  Vrai: Paris est en France ; Un chat n’est pas un oiseau
+  Faux: Lyon est au Canada ; Un chien est une fleur
+? A friend says “c’est pas vrai !” Where is the ne? | dropped, as often in quick speech | it is hidden inside the word vrai | he has made a rare mistake | it comes at the end | In writing: ce n’est pas vrai.
+talk: The photo
+  Léa: C’est toi, sur la photo ? | Is that you in the photo?
+  Paul: Non, ce n’est pas moi. C’est mon père ! | No, that’s not me. It’s my father!
+
+= Look back: the class list | Read who is who. | read
+voc: The class
+  la classe | the class
+  absent | absent
+  en retard | late
+  nouveau | new (man)
+  nouvelle | new (woman)
+  tout le monde | everybody
+read: The first day
+  Je suis madame Moreau. Je suis professeur de français. | I am Mrs. Moreau. I am a teacher of French.
+  Karim est de Marseille. Anna est canadienne. Elle est nouvelle. | Karim is from Marseille. Anna is Canadian. She is new.
+  Paul n’est pas là. Il est en retard. | Paul is not here. He is late.
+  Tout le monde est là ? Non ... Où est le chat ? | Is everybody here? No ... Where is the cat?
+  Minou est sur la chaise de madame Moreau ! | Minou is on Mrs. Moreau’s chair!
+match: Match the person and the fact.
+  Karim = from Marseille
+  Anna = new, and Canadian
+  Paul = late
+  Minou = on the teacher’s chair
+gap: Choose the form.
+  Anna est [nouvelle]. | nouveau | nouveaux = Anna is new.
+  Paul n’est [pas] là. | non | ne = Paul is not here.
+sort: Here or not?
+  Here: Karim ; Anna ; Minou
+  Not here: Paul
+? “Tout le monde” is word for word “all the world”. Which verb form follows? | est, as for one | sont, as for many | êtes | suis | Tout le monde est là.
+build: Put the words in order.
+  Tout le monde est là. | Everybody is here.
+  Elle est professeur de français. | She is a teacher of French.
+order: The list.
+  Karim
+  Anna
+  Paul
+  Minou
+
+= J’ai, tu as | The verb avoir, to have.
+|Person|avoir
+|j’|ai
+|tu|as
+|il, elle, on|a
+|nous|avons
+|vous|avez
+|ils, elles|ont
+voc: To have
+  j’ai | I have
+  tu as | you have (one friend)
+  il a | he has
+  elle a | she has
+  nous avons | we have
+  vous avez | you have (polite, or many)
+  ils ont | they have | eelz-ohn
+voc: Things one has
+  un vélo | a bicycle
+  un frère | a brother
+  une sœur | a sister
+gap: Choose the form.
+  J’[ai] un chat. | as | a = I have a cat.
+  Vous [avez] une clé ? | avons | ont = Do you have a key?
+  Ils [ont] un jardin. | sont | a = They have a garden.
+match: Match the person and the form.
+  tu = as
+  elle = a
+  nous = avons
+  vous = avez
+  ils = ont
+sort: To be or to have?
+  Être: ils sont ; nous sommes ; tu es
+  Avoir: ils ont ; nous avons ; tu as
+build: Put the words in order.
+  J’ai un frère et une sœur. | I have a brother and a sister.
+  Nous avons un petit jardin. | We have a small garden.
+? ils ont and ils sont differ by one sound. Which? | z in “they have”, s in “they are” | s in “they have”, z in “they are” | t at the end of “they are” | a longer o in “they have” | eelz-ohn, eel-sohn.
+
+= I have no ... | Pas de.
+After **pas**, un, une and des become **de** (or d’): j’ai un chat, je n’ai **pas de** chat.
+voc: None
+  pas de | no, not any
+  de l’argent | money, some money
+  une idée | an idea
+  un problème | a problem
+  un parapluie | an umbrella
+  il y a | there is, there are | eel-ya
+  il n’y a pas | there is no
+gap: Choose the word.
+  Je n’ai pas [de] voiture. | une | la = I have no car.
+  Il n’y a pas [d’] eau. | de l’ | une = There is no water.
+build: Put the words in order.
+  Je n’ai pas de parapluie. | I have no umbrella.
+  Il y a un problème. | There is a problem.
+  Il n’y a pas de pain. | There is no bread.
+match: Match yes and no.
+  J’ai un vélo = Je n’ai pas de vélo
+  Il y a du pain = Il n’y a pas de pain
+  C’est un chat = Ce n’est pas un chat
+  Elle a des amis = Elle n’a pas d’amis
+sort: un stays or becomes de?
+  Becomes de: with avoir ; with il y a
+  Stays: with c’est
+? “It is not a cat” and “I have no cat” | Ce n’est pas un chat. Je n’ai pas de chat. | Ce n’est pas de chat. Je n’ai pas un chat. | Je ne suis pas un chat. Je n’ai chat pas. | Ce n’a pas de chat. Je ne suis pas chat. | After être the un stays.
+talk: Rain
+  Hugo: Tu as un parapluie ? | Do you have an umbrella?
+  Léa: Non. Et toi ? | No. And you?
+  Hugo: J’ai une idée : il y a un café ! | I have an idea: there is a café!
+
+= How old are you? | In French one has years. | talk
+Age, hunger, thirst, cold and heat go with **avoir**: j’ai vingt ans, j’ai faim.
+voc: One has it
+  quel âge | what age
+  ans | years (old)
+  j’ai faim | I am hungry
+  j’ai soif | I am thirsty
+  j’ai froid | I am cold
+  j’ai chaud | I am hot
+  j’ai peur | I am afraid
+  tu as raison | you are right
+talk: On the bench
+  Child: Vous avez quel âge ? | How old are you?
+  Old man: J’ai quatre-vingts ans. Et toi ? | I am eighty. And you?
+  Child: J’ai cinq ans ... et j’ai faim ! | I am five ... and I am hungry!
+match: Match the need and the thing.
+  j’ai faim = du pain
+  j’ai soif = de l’eau
+  j’ai froid = un manteau
+  j’ai peur = la main de maman
+gap: Choose the form.
+  J’[ai] trente ans. | es | suis = I am thirty.
+  Tu [as] froid ? | es | a = Are you cold?
+sort: être or avoir?
+  avoir: faim ; 20 ans ; raison
+  être: fatigué ; en retard ; médecin
+? What is wrong with “je suis chaud”? | heat goes with avoir: j’ai chaud | chaud must stand before suis | it should be je suis chaude for a man | nothing, it is the polite form | Weather and body: avoir.
+build: Put the words in order.
+  Tu as quel âge ? | How old are you?
+  J’ai faim et j’ai soif. | I am hungry and thirsty.
+order: From young to old.
+  deux ans
+  douze ans
+  vingt ans
+  quatre-vingts ans
+
+= Bigger numbers | 20 to 100, with a little arithmetic. | words
+To 69 all is easy. 70 is **sixty-ten**, 80 is **four twenties**, 90 is **four-twenty-ten**. In Belgium and Switzerland one says septante and nonante.
+voc: Tens
+  trente | thirty
+  quarante | forty
+  cinquante | fifty
+  soixante | sixty
+  soixante-dix | seventy | 60 + 10
+  quatre-vingts | eighty | 4 × 20
+  quatre-vingt-dix | ninety | 4 × 20 + 10
+  mille | thousand
+match: Match the number.
+  vingt et un = 21
+  soixante-quinze = 75
+  quatre-vingt-un = 81
+  quatre-vingt-dix-neuf = 99
+  trente-deux = 32
+order: Count by tens.
+  cinquante
+  soixante
+  soixante-dix
+  quatre-vingts
+  quatre-vingt-dix
+gap: Choose the number.
+  soixante-[douze] | deux | vingt = 72
+  quatre-vingt-[quatre] | quatorze | vingt = 84
+sort: Under or over seventy?
+  Under: soixante-cinq ; quarante
+  Over: soixante-treize ; quatre-vingts
+? Someone gives a phone number: “quatre-vingt-quinze”. You write | 95 | 80 15 | 4 20 15 | 85 | 80 + 15.
+build: Put the words in order.
+  Mon père a soixante-dix ans. | My father is seventy.
+  J’ai cent livres. | I have a hundred books.
+
+= Look back: the lost bag | Read a list and guess. | read
+voc: The bag
+  un sac bleu | a blue bag
+  des lunettes | glasses
+  un billet | a ticket; a banknote
+  un gâteau | a cake
+  le propriétaire | the owner
+  sans | without
+read: At the lost property office
+  Il y a un sac bleu à la gare. | There is a blue bag at the station.
+  Dans le sac, il y a des lunettes, un billet pour Lyon et un gâteau. Il n’y a pas de nom. | In the bag there are glasses, a ticket to Lyon and a cake. There is no name.
+  Sur le gâteau il y a un numéro : 80. | On the cake there is a number: 80.
+  Une dame arrive. Elle n’a pas de lunettes. « Bonjour, monsieur. Oh ! Pardon ... madame ! » | A lady arrives. She has no glasses. “Good morning, sir. Oh! Sorry ... ma’am!”
+  « Vous avez quatre-vingts ans, madame ? » « Moi ? Non ! C’est ma mère. Et elle a faim ! » | “Are you eighty, ma’am?” “I? No! It is my mother. And she is hungry!”
+order: Put the scene in order.
+  le sac à la gare
+  les lunettes et le gâteau
+  une dame arrive
+  « C’est ma mère. »
+gap: Choose the word.
+  Il n’y a pas [de] nom. | un | le = There is no name.
+  Elle n’a pas de [lunettes]. | gâteau | billet = She has no glasses.
+match: Match the clue and the answer.
+  lunettes = she says “sir” to a lady
+  billet = she is going to Lyon
+  80 = a birthday
+  gâteau = for the mother
+? How do we know that the bag is hers? | she cannot see well | she knows the number of the ticket | her name is in the bag | she is eighty years old | Pardon ... madame!
+sort: In the bag or not?
+  In it: un billet ; un gâteau
+  Not in it: un nom ; de l’argent
+build: Put the words in order.
+  Il y a un sac bleu à la gare. | There is a blue bag at the station.
+  Ma mère a quatre-vingts ans. | My mother is eighty.
+
+= Mon, ma, mes | My and your agree with the thing.
+|my|your|his, her|with
+|mon|ton|son|he-words, and before a vowel
+|ma|ta|sa|she-words
+|mes|tes|ses|many
+> **son** père is his father or her father: the thing decides, not the owner.
+voc: Family
+  mon père | my father
+  ma mère | my mother
+  mes parents | my parents
+  ton fils | your son | feess
+  ta fille | your daughter
+  son mari | her husband
+  sa femme | his wife
+  ses enfants | his children, her children
+gap: Choose the word.
+  C’est [ma] sœur. | mon | mes = It is my sister.
+  [Mes] parents sont à Nice. | Ma | Mon = My parents are in Nice.
+  C’est [mon] école. | ma | mes = It is my school.
+sort: mon, ma or mes?
+  mon: frère ; livre ; amie
+  ma: mère ; maison ; clé
+  mes: enfants ; clés
+match: Match the person and the relation.
+  la mère de mon père = ma grand-mère
+  le frère de ma mère = mon oncle
+  la fille de mon oncle = ma cousine
+  le fils de mes parents = mon frère
+build: Put the words in order.
+  Voici mon frère et sa femme. | Here are my brother and his wife.
+  Ma sœur a deux enfants. | My sister has two children.
+? Why mon amie, although she is a woman? | ma would clash with the vowel | because every friend is masculine | because she is only one | it is an old mistake of poets | mon amie, ton école, son idée.
+
+= Our, your, their | Notre, votre, leur.
+voc: Ours and theirs
+  notre maison | our house
+  nos amis | our friends
+  votre nom | your name (polite, or many)
+  vos clés | your keys
+  leur chien | their dog
+  leurs chats | their cats
+  grands-parents | grandparents
+gap: Choose the word.
+  C’est [notre] maison. | nos | mes = It is our house.
+  Quel est [votre] nom ? | vos | vous = What is your name?
+  [Leurs] enfants sont grands. | Leur | Ses parents = Their children are tall.
+match: Match the owner and the word.
+  je = mon
+  tu = ton
+  nous = notre
+  vous = votre
+  ils = leur
+sort: One thing or many?
+  One: notre jardin ; leur voiture ; votre fils
+  Many: nos livres ; leurs clés ; vos idées
+build: Put the words in order.
+  Nos grands-parents ont un jardin. | Our grandparents have a garden.
+  Où sont vos clés ? | Where are your keys?
+talk: The dog
+  Neighbor: C’est votre chien ? | Is that your dog?
+  Paul: Non, c’est leur chien. | No, it’s their dog.
+  Neighbor: Et c’est leur chaussure ? | And is that their shoe?
+  Paul: Non ... c’est votre chaussure ! | No ... it’s your shoe!
+? “their dogs” and “their dog” sound alike in French. True? | yes, leurs and leur sound the same before a consonant | no, the s of leurs is always heard clearly | no, chiens has a longer vowel than chien | yes, but only in the south | Before a vowel you hear z: leurs‿amis.
+
+= Who is it? | Talk about a family photo. | talk
+voc: The photo
+  à gauche | on the left
+  à droite | on the right
+  au milieu | in the middle
+  derrière | behind
+  devant | in front of
+  à côté de | next to
+  un bébé | a baby
+talk: The photo
+  Tom: Qui est-ce, à gauche ? | Who is that, on the left?
+  Nadia: C’est ma tante Rosa. À côté d’elle, c’est mon oncle. | That’s my aunt Rosa. Next to her is my uncle.
+  Tom: Et le bébé, au milieu ? | And the baby in the middle?
+  Nadia: C’est moi ! | That’s me!
+match: Match the opposites.
+  à gauche = à droite
+  devant = derrière
+  sur = sous
+  près de = loin de
+gap: Choose the word.
+  Le chien est [devant] la maison. | gauche | milieu = The dog is in front of the house.
+  Elle est à côté [de] Paul. | le | à = She is next to Paul.
+build: Put the words in order.
+  Mon oncle est derrière la voiture. | My uncle is behind the car.
+  Le bébé est au milieu. | The baby is in the middle.
+sort: Family or not?
+  Family: tante ; oncle ; cousin
+  Not: voisin ; professeur
+? c’est or il est? “Qui est-ce?” “... mon oncle.” | C’est | Il est | Il a | Ce sont | Before mon, un, le: c’est.
+order: Look at the photo from left to right.
+  à gauche
+  à côté
+  au milieu
+  à droite
+
+= Of the, to the | du, des, au, aux.
+**de** and **à** melt with le and les: de + le = **du**, de + les = **des**, à + le = **au**, à + les = **aux**. With la and l’ nothing changes.
+|melts|stays
+|du, des|de la, de l’
+|au, aux|à la, à l’
+voc: Of and to
+  le chat du voisin | the neighbor’s cat
+  la porte de la maison | the door of the house
+  au café | at the café, to the café
+  à la gare | at the station, to the station
+  aux enfants | to the children
+  le bureau | the office; the desk
+  le marché | the market
+gap: Choose the word.
+  Je suis [au] café. | à le | à la = I am at the café.
+  C’est la voiture [du] médecin. | de le | de la = It is the doctor’s car.
+  Elle est [à la] gare. | au | aux = She is at the station.
+sort: au, à la or aux?
+  au: marché ; bureau
+  à la: maison ; gare
+  aux: enfants ; amis
+match: Match the parts and the whole.
+  de + le = du
+  de + les = des
+  à + le = au
+  à + les = aux
+build: Put the words in order.
+  C’est la clé du bureau. | It is the key of the office.
+  Nous sommes au marché. | We are at the market.
+? “Paul’s sister’s cat” | le chat de la sœur de Paul | le Paul de la sœur du chat | Paul sœur chat | le chat du sœur à Paul | French begins with the thing.
+order: From small to large.
+  la porte
+  la porte de la maison
+  la porte de la maison du médecin
+  la porte de la maison du médecin de Paul
+
+= Look back: the family tree | Read and draw. | read
+voc: The tree
+  marié | married (of a man)
+  célibataire | single, unmarried
+  un jumeau | a twin (boy)
+  l’aîné | the eldest
+  ensemble | together
+  un neveu | a nephew
+read: My family
+  Mes grands-parents, Louis et Jeanne, ont trois enfants. | My grandparents, Louis and Jeanne, have three children.
+  L’aîné, Martin, est mon père. Il est marié. Ma mère est italienne. | The eldest, Martin, is my father. He is married. My mother is Italian.
+  Ma tante Claire est célibataire. Elle a sept chats. | My aunt Claire is single. She has seven cats.
+  Mon oncle Luc a des jumeaux. Ils ont deux ans et ils ont toujours faim. | My uncle Luc has twins. They are two and always hungry.
+  Le dimanche, tout le monde est chez ma grand-mère. Il y a quatorze personnes, un chien et un grand gâteau. | On Sundays everybody is at my grandmother’s. There are fourteen people, a dog and a big cake.
+match: Match the person and the fact.
+  Martin = the writer’s father
+  Claire = seven cats
+  Luc = father of twins
+  Jeanne = everybody is at her house
+gap: Choose the word.
+  [Mes] grands-parents ont trois enfants. | Mon | Ma = My grandparents have three children.
+  Il a [des] jumeaux. | un | du = He has twins.
+sort: Who is married or has children?
+  Yes: Martin ; Luc
+  No: Claire
+? chez ma grand-mère means | at my grandmother’s home | near my grandmother’s chair | with my grandmother’s money | for my grandmother | chez = at the home or shop of: chez le boulanger.
+order: From old to young.
+  Louis et Jeanne
+  Martin
+  l’auteur
+  les jumeaux
+build: Put the words in order.
+  Tout le monde est chez ma grand-mère. | Everybody is at my grandmother’s.
+  Ma tante a sept chats. | My aunt has seven cats.
+
+= Adjectives agree | Grand, grande, grands, grandes.
+An adjective takes **e** for a she-word and **s** for many. Most stand **after** the noun: une voiture **rouge**.
+voc: Colors
+  rouge | red
+  bleu | blue
+  vert | green
+  noir | black
+  jaune | yellow
+  gris | gray
+  marron | brown | never changes
+  de quelle couleur | what color
+gap: Choose the form.
+  une voiture [verte] | vert | verts = a green car
+  des yeux [bleus] | bleu | bleue = blue eyes
+  un chat [noir] | noire | noires = a black cat
+match: Match he and she.
+  vert = verte
+  gris = grise
+  blanc = blanche
+  rouge = rouge
+sort: Do you hear a difference between he and she?
+  Yes: vert, verte ; gris, grise ; grand, grande
+  No: noir, noire ; bleu, bleue
+build: Put the words in order.
+  J’ai une voiture rouge. | I have a red car.
+  Elle a les yeux verts. | She has green eyes.
+? A black cat is | un chat noir | un noir chat | une chat noire | un chat noirs | Colors come after.
+talk: The car
+  Paul: Ma voiture est bleue. | My car is blue.
+  Clerk: De quel bleu, monsieur ? Il y a trente voitures bleues. | What blue, sir? There are thirty blue cars.
+  Paul: Bleue ... et sale. | Blue ... and dirty.
+
+= The short ones come first | Un beau jardin, une petite maison.
+A few short, common adjectives stand **before** the noun: beau, bon, grand, petit, jeune, vieux, nouveau, joli, mauvais. Some have odd she-forms.
+|he|he + vowel|she
+|beau|bel|belle
+|vieux|vieil|vieille
+|nouveau|nouvel|nouvelle
+|bon|bon|bonne
+voc: Before the noun
+  un beau jardin | a beautiful garden
+  une belle maison | a beautiful house
+  un vieil ami | an old friend
+  une vieille dame | an old lady
+  un bon livre | a good book
+  une bonne idée | a good idea
+  un jeune homme | a young man
+gap: Choose the form.
+  une [belle] fleur | beau | bel = a beautiful flower
+  un [vieil] arbre | vieux | vieille = an old tree
+  une [bonne] idée | bon | bons = a good idea
+sort: Before or after the noun?
+  Before: petit ; vieux ; bon
+  After: rouge ; français ; intéressant
+match: Match he and she.
+  beau = belle
+  vieux = vieille
+  bon = bonne
+  nouveau = nouvelle
+build: Put the words in order.
+  C’est un vieil ami de mon père. | He is an old friend of my father’s.
+  Nous avons une petite maison blanche. | We have a little white house.
+? un homme grand is a tall man. And un grand homme? | a great man | a fat man | two men | an old man’s son | The place changes the sense.
+order: Put the words in the French order.
+  une
+  petite
+  table
+  ronde
+
+= What is she like? | Character. | words
+voc: Character
+  gentil | kind (of a man) | zhahn-tee
+  gentille | kind (of a woman)
+  drôle | funny
+  intelligent | intelligent (of a man)
+  timide | shy
+  calme | calm
+  triste | sad
+  content | glad, content (of a man)
+  un peu | a little
+talk: The new neighbor
+  Léa: Elle est comment, la nouvelle voisine ? | What is the new neighbor like?
+  Hugo: Elle est gentille et un peu timide. | She is kind and a little shy.
+  Léa: Et son chien ? | And her dog?
+  Hugo: Il n’est pas timide ! | He is not shy!
+match: Match the opposites.
+  content = triste
+  jeune = vieux
+  timide = sûr de lui
+  calme = nerveux
+gap: Choose the form.
+  Ma sœur est très [gentille]. | gentil | gentils = My sister is very kind.
+  Il est un [peu] timide. | petit | très = He is a little shy.
+sort: Same for he and she, or not?
+  Same: drôle ; timide ; calme
+  Not the same: gentil ; content
+build: Put the words in order.
+  Mon professeur est très drôle. | My teacher is very funny.
+  Elle n’est pas timide. | She is not shy.
+? Elle est comment ? asks | what she is like | how she is feeling today | where she comes from | how old she is | For health: comment va-t-elle ?
+order: Stronger and stronger.
+  un peu timide
+  assez timide
+  très timide
+  trop timide
+
+= This and that | Ce, cet, cette, ces.
+voc: This one
+  ce livre | this book, that book
+  cet homme | this man, that man | before a vowel sound
+  cette femme | this woman, that woman
+  ces enfants | these children, those children
+  la chemise | the shirt
+  la robe | the dress
+  les chaussures | the shoes
+gap: Choose the word.
+  [Cette] robe est belle. | Ce | Cet = This dress is beautiful.
+  [Cet] arbre est vieux. | Ce | Cette = This tree is old.
+  [Ces] chaussures sont chères. | Cette | Ce = These shoes are expensive.
+sort: ce, cet or cette?
+  ce: chien ; jardin
+  cet: ami ; hôtel
+  cette: maison ; idée
+match: Match “the” and “this”.
+  le sac = ce sac
+  l’enfant = cet enfant
+  la clé = cette clé
+  les fleurs = ces fleurs
+build: Put the words in order.
+  Cet homme est mon oncle. | That man is my uncle.
+  Ces fleurs sont pour vous. | These flowers are for you.
+? cet and cette sound | the same | very different | the same only before a vowel in slow speech | like ces | The spelling shows he or she.
+talk: Shopping with a friend
+  Léa: Cette robe ou cette robe ? | This dress or that dress?
+  Hugo: Cette robe. | This dress.
+  Léa: La rouge ? | The red one?
+  Hugo: Non ... euh ... oui ! | No ... er ... yes!
+
+= Look back: wanted | Read a description and find the thief. | read
+voc: Wanted
+  un voleur | a thief
+  le visage | the face
+  les cheveux | hair
+  courts | short (many)
+  longs | long (many)
+  la moustache | mustache
+  un chapeau | a hat
+read: Who took the cake?
+  Le gâteau n’est pas sur la table ! | The cake is not on the table!
+  Le voleur est petit. Il a les cheveux longs et gris, une moustache blanche et les yeux verts. | The thief is small. He has long gray hair, a white mustache and green eyes.
+  Il est très calme. Il n’a pas de chapeau. Il n’a pas de chaussures ! | He is very calm. He has no hat. He has no shoes!
+  Mon oncle ? Non, il est grand. Mon grand-père ? Non, il a les yeux noirs. | My uncle? No, he is tall. My grandfather? No, he has black eyes.
+  Il est sous la chaise. Il est content. Miaou ! | He is under the chair. He is content. Meow!
+match: Match the feature and the thief.
+  les cheveux = longs et gris
+  la moustache = blanche
+  les yeux = verts
+  les chaussures = none
+order: The search.
+  le gâteau n’est pas là
+  mon oncle ?
+  mon grand-père ?
+  sous la chaise
+gap: Choose the form.
+  une moustache [blanche] | blanc | blancs = a white mustache
+  Il a les yeux [verts]. | verte | vert = He has green eyes.
+? Who is the thief? | the cat | the uncle | the grandfather without his hat | the neighbor’s dog | Miaou !
+sort: Before or after the noun?
+  Before: un petit voleur
+  After: une moustache blanche ; des yeux verts
+build: Put the words in order.
+  Le voleur est sous la chaise. | The thief is under the chair.
+  Il a les yeux verts. | He has green eyes.

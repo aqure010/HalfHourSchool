@@ -1,0 +1,730 @@
+= Where is ...? | Ask the way and follow it. | talk
+voc: Directions
+  tout droit | straight on
+  tournez à gauche | turn left
+  tournez à droite | turn right
+  la première rue | the first street
+  la deuxième rue | the second street
+  au coin | at the corner
+  le feu | the traffic light; the fire
+  jusqu’à | as far as, until
+talk: Lost
+  Tom: Excusez-moi, madame, où est la gare ? | Excuse me, ma’am, where is the station?
+  Woman: Allez tout droit jusqu’au feu. Prenez la deuxième rue à gauche. | Go straight on as far as the light. Take the second street on the left.
+  Tom: C’est loin ? | Is it far?
+  Woman: Non, cinq minutes à pied. | No, five minutes on foot.
+order: Follow the way.
+  allez tout droit
+  au feu, tournez à gauche
+  prenez la première rue
+  la gare est au coin
+gap: Choose the word.
+  Allez tout [droit]. | droite | gauche = Go straight on.
+  Prenez la [première] rue. | premier | un = Take the first street.
+match: Match the number and its order.
+  un = premier
+  deux = deuxième
+  trois = troisième
+  neuf = neuvième
+build: Put the words in order.
+  Où est la gare, s’il vous plaît ? | Where is the station, please?
+  Tournez à droite au coin. | Turn right at the corner.
+sort: Turn or no turn?
+  Turn: à gauche ; à droite
+  No turn: tout droit
+? tout droit and à droite look alike. What is the difference? | straight on; to the right | to the right; straight on | far to the right; near to the right | on foot; by car | The final e wakes the t: drwat.
+
+= Places in town | À, dans, sur, entre, en face de. | words
+voc: In town
+  la poste | the post office
+  la mairie | the town hall
+  l’église | the church
+  le pont | the bridge
+  la place | the square
+  en face de | opposite
+  entre | between
+  au bout de | at the end of
+gap: Choose the word.
+  La poste est en face [de la] mairie. | du | des = The post office is opposite the town hall.
+  Le café est [entre] la banque et l’église. | face | bout = The café is between the bank and the church.
+  C’est au bout [de la] rue. | le | du = It is at the end of the street.
+match: Match the need and the place.
+  a stamp = la poste
+  medicine = la pharmacie
+  to marry = la mairie
+  to cross the river = le pont
+build: Put the words in order.
+  La banque est en face de la poste. | The bank is opposite the post office.
+  Il y a un marché sur la place. | There is a market on the square.
+sort: Buildings or not?
+  Buildings: mairie ; église ; poste
+  Open air: place ; pont ; parc
+? Every French town has a mairie. What is it? | the town hall | the wife of the mayor | a church near the sea | a market for fish | From maire, mayor.
+order: Walk from one end to the other.
+  l’église
+  la place
+  le pont
+  la gare au bout
+talk: A small town
+  Anna: Il y a une banque ici ? | Is there a bank here?
+  Man: Oui, en face de l’église. | Yes, opposite the church.
+  Anna: Et où est l’église ? | And where is the church?
+  Man: En face de la banque ! | Opposite the bank!
+
+= By bus, on foot | En, à, prendre. | words
+voc: Getting there
+  en voiture | by car
+  en train | by train
+  en avion | by plane
+  à pied | on foot
+  à vélo | by bicycle
+  un arrêt | a (bus) stop
+  un ticket | a (bus, metro) ticket
+  descendre | to get off; to go down
+sort: en or à?
+  en: train ; bus ; avion
+  à: pied ; vélo ; cheval
+gap: Choose the word.
+  Je vais au travail [à] pied. | en | par = I go to work on foot.
+  Nous voyageons [en] train. | à | sur = We travel by train.
+talk: On the bus
+  Tom: Un ticket, s’il vous plaît. C’est bien le bus pour la gare ? | One ticket, please. Is this the bus for the station?
+  Driver: Oui. Descendez au troisième arrêt. | Yes. Get off at the third stop.
+  Tom: Merci ! Un, deux ... | Thanks! One, two ...
+match: Match the vehicle and its place.
+  le train = la gare
+  l’avion = l’aéroport
+  le bus = l’arrêt
+  le bateau = le port
+build: Put the words in order.
+  Je vais au bureau à vélo. | I go to the office by bicycle.
+  Où est-ce que je descends ? | Where do I get off?
+order: From slow to fast.
+  à pied
+  à vélo
+  en voiture
+  en avion
+? on foot is à pied, by car en voiture. A rule of thumb: | en when one sits inside | à when it is fast | en only for long journeys | à for all that has wheels | Inside a car, a train, a plane: en.
+
+= The metro | Lines, changes, exits. | talk
+voc: The metro
+  la ligne | the line
+  la station | the (metro) station
+  changer | to change
+  la correspondance | the connection
+  la direction | the direction
+  un carnet | a notebook; (once) ten tickets
+  monter | to get on; to go up
+talk: Which line?
+  Anna: Pour aller au Louvre, s’il vous plaît ? | How do I get to the Louvre, please?
+  Clerk: Prenez la ligne quatre, direction Bagneux. Changez à Châtelet. | Take line 4, direction Bagneux. Change at Châtelet.
+  Anna: Et après ? | And then?
+  Clerk: La ligne un, deux stations. | Line 1, two stations.
+order: Put the trip in order.
+  prendre la ligne quatre
+  changer à Châtelet
+  prendre la ligne un
+  descendre au Louvre
+gap: Choose the word.
+  Il faut [changer] à Châtelet. | change | changez = One must change at Châtelet.
+  C’est [quelle] ligne ? | quel | qui = Which line is it?
+match: Match the word and the thing.
+  direction = the last stop of the line
+  correspondance = where two lines meet
+  sortie = to the street
+  ligne = a color and a number
+build: Put the words in order.
+  Pour aller à la gare, s’il vous plaît ? | How do I get to the station, please?
+  Je dois changer deux fois. | I have to change twice.
+? il faut changer: who must change? | anyone: one has to | only the man who speaks | he, the driver of the train | nobody at all, it is free | il faut never changes its form.
+sort: In or out?
+  In: entrée ; monter
+  Out: sortie ; descendre
+
+= Look back: the map upside down | Read a walk. | read
+voc: The walk
+  un plan | a (town) map
+  perdu | lost
+  le musée | the museum
+  suivre | to follow
+  à l’envers | upside down
+  un touriste | a tourist
+read: The museum of clocks
+  Tom cherche le musée des horloges. Sur le plan, c’est facile : tout droit, puis à droite. | Tom is looking for the museum of clocks. On the map it is easy: straight on, then right.
+  Il va tout droit. Il tourne à droite. Il y a un pont, une boulangerie ... mais pas de musée. | He goes straight on. He turns right. There is a bridge, a bakery ... but no museum.
+  « Pardon, madame, je suis perdu. Où est le musée ? » La dame regarde le plan. Elle sourit. | “Excuse me, ma’am, I am lost. Where is the museum?” The lady looks at the map. She smiles.
+  Elle tourne le plan. « Voilà, monsieur. Votre plan est à l’envers. » | She turns the map. “There, sir. Your map is upside down.”
+  Le musée est derrière lui. Il ferme dans cinq minutes. Mais la boulangerie est ouverte ! | The museum is behind him. It closes in five minutes. But the bakery is open!
+order: Put the walk in order.
+  tout droit
+  à droite
+  le pont et la boulangerie
+  la dame tourne le plan
+gap: Choose the word.
+  Je suis [perdu]. | plan | envers = I am lost.
+  Le musée est [derrière] lui. | dans | entre = The museum is behind him.
+match: Match the place and the fact.
+  le musée = closes soon
+  la boulangerie = is open
+  le pont = is not on his way
+  le plan = is upside down
+? What will Tom do now, do you think? | eat a cake | sleep in the museum | buy a clock | go home angry | la boulangerie est ouverte !
+sort: Right or wrong?
+  Right: le musée est derrière lui
+  Wrong: le musée est après le pont
+build: Put the words in order.
+  Votre plan est à l’envers. | Your map is upside down.
+  Le musée ferme dans cinq minutes. | The museum closes in five minutes.
+
+= At the market | Prices and polite asking. | talk
+voc: Buying
+  combien ça coûte ? | how much is it?
+  c’est combien ? | how much is that?
+  cher | expensive
+  bon marché | cheap
+  un euro | one euro
+  la monnaie | change, small coins
+  ce sera tout | that will be all
+talk: Tomatoes
+  Seller: Bonjour, madame ! Vous désirez ? | Good morning, ma’am! What would you like?
+  Claire: Un kilo de tomates, s’il vous plaît. | A kilo of tomatoes, please.
+  Seller: Voilà. Et avec ça ? | Here you are. Anything else?
+  Claire: Ce sera tout. C’est combien ? | That will be all. How much is it?
+  Seller: Trois euros cinquante. | Three euros fifty.
+order: Buy tomatoes.
+  Bonjour !
+  Un kilo de tomates, s’il vous plaît.
+  Ce sera tout.
+  C’est combien ?
+  Merci, au revoir !
+gap: Choose the word.
+  Ces cerises sont trop [chères]. | cher | chère = These cherries are too expensive.
+  Vous avez la [monnaie] ? | cher | combien = Do you have change?
+match: Match the speaker and the line.
+  the seller begins = Vous désirez ?
+  the seller goes on = Et avec ça ?
+  the buyer ends = Ce sera tout.
+  the buyer pays = C’est combien ?
+build: Put the words in order.
+  C’est combien, le kilo ? | How much is a kilo?
+  Je voudrais six œufs, s’il vous plaît. | I would like six eggs, please.
+sort: Cheap or expensive?
+  Cheap: bon marché ; pas cher
+  Expensive: trop cher
+? Prices are said “trois euros cinquante”. How are they written? | 3,50 € | € 3.50 | 3 € et 50 ct | 3.50 euro | A comma, and the sign after it.
+
+= Clothes and sizes | Je peux essayer ? | talk
+voc: Clothes
+  un pantalon | trousers
+  un pull | a sweater
+  une jupe | a skirt
+  un manteau | a coat
+  essayer | to try (on)
+  la taille | the size (clothes)
+  la pointure | the shoe size
+  trop grand | too big
+talk: In the shop
+  Anna: Je peux essayer ce manteau ? | May I try on this coat?
+  Clerk: Bien sûr. Quelle est votre taille ? | Of course. What is your size?
+  Anna: Trente-huit. ... Il est trop grand. | Thirty-eight. ... It is too big.
+  Clerk: Voilà un trente-six. | Here is a thirty-six.
+  Anna: Il me va bien ! Je le prends. | It suits me! I’ll take it.
+match: Match the question and the thing.
+  Quelle taille ? = un pull
+  Quelle pointure ? = des chaussures
+  Quelle couleur ? = rouge
+  Quel prix ? = quarante euros
+gap: Choose the form.
+  [Quelle] est votre taille ? | Quel | Quels = What is your size?
+  Cette jupe est trop [petite]. | petit | petits = This skirt is too small.
+order: Buy a coat.
+  regarder
+  essayer
+  demander une autre taille
+  payer
+build: Put the words in order.
+  Je peux essayer ce pantalon ? | May I try on these trousers?
+  Ce pull me va bien. | This sweater suits me.
+sort: Winter or summer?
+  Winter: manteau ; pull ; écharpe
+  Summer: maillot de bain ; sandales
+? un pantalon is one thing. How many legs, and how many pantalons? | two legs, one pantalon | two legs, two pantalons | one leg, one pantalon | one always buys them in pairs | Singular in French: mon pantalon est noir.
+
+= More than, less than | Plus ... que, moins ... que, aussi ... que. | grammar
+voc: Comparing
+  plus grand que | bigger than, taller than
+  moins cher que | less expensive than
+  aussi vieux que | as old as
+  le plus beau | the most beautiful (he-word)
+  la plus belle | the most beautiful (she-word)
+  meilleur que | better than (a thing)
+  mieux | better (how one does it)
+  pire | worse
+gap: Choose the word.
+  Le train est [plus] rapide que le bus. | mieux | très = The train is faster than the bus.
+  Ce café est [meilleur] que l’autre. | mieux | plus bon = This coffee is better than the other.
+  Elle chante [mieux] que moi. | meilleure | plus bien = She sings better than I do.
+match: Match the sentence and the truth.
+  Un chat est moins grand qu’un cheval = vrai
+  Un vélo est plus rapide qu’un avion = faux
+  Janvier est aussi long que mars = vrai, 31 days
+  L’or est moins cher que le fer = faux aussi
+sort: meilleur or mieux?
+  meilleur, with a thing: un gâteau ; une idée
+  mieux, with a verb: dormir ; parler
+build: Put the words in order.
+  Lyon est plus petit que Paris. | Lyon is smaller than Paris.
+  C’est le plus vieux pont de la ville. | It is the oldest bridge in the town.
+order: From cheap to expensive.
+  le moins cher
+  moins cher
+  plus cher
+  le plus cher
+? How does one say “more good”? | meilleur, never plus bon | plus bon, always | plus mieux | le bon plus | As in English: better.
+talk: Two shops
+  Man: Ici, le fromage est plus cher ! | The cheese is more expensive here!
+  Seller: Oui, mais il est meilleur. | Yes, but it is better.
+  Man: Et là-bas ? | And over there?
+  Seller: Là-bas, il est moins cher ... et moins bon. | Over there it is cheaper ... and not as good.
+
+= At the restaurant | From la carte to l’addition. | talk
+voc: At table
+  la carte | the menu
+  le menu | set meal at a fixed price
+  l’entrée | the first course
+  le plat du jour | dish of the day
+  une carafe d’eau | a jug of (free) tap water
+  l’addition | the bill
+  le pourboire | the tip
+  réserver | to book
+talk: Dinner
+  Waiter: Bonsoir ! Vous avez réservé ? | Good evening! Have you booked?
+  Paul: Oui, une table pour deux, au nom de Moreau. | Yes, a table for two, in the name of Moreau.
+  Waiter: Voici la carte. Et comme boisson ? | Here is the menu. And to drink?
+  Paul: Une carafe d’eau, s’il vous plaît. Le plat du jour, qu’est-ce que c’est ? | A jug of water, please. What is the dish of the day?
+  Waiter: Du poisson avec du riz. | Fish with rice.
+order: The evening.
+  réserver
+  regarder la carte
+  commander
+  manger
+  demander l’addition
+match: Match the need and the sentence.
+  to order = Je vais prendre le poisson.
+  to pay = L’addition, s’il vous plaît.
+  to praise = C’était délicieux !
+  to drink for nothing = Une carafe d’eau, s’il vous plaît.
+gap: Choose the word.
+  Je vais [prendre] la soupe. | prends | prend = I’ll have the soup.
+  L’[addition], s’il vous plaît ! | entrée de | carte = The bill, please!
+build: Put the words in order.
+  Une table pour deux, s’il vous plaît. | A table for two, please.
+  Je ne mange pas de viande. | I don’t eat meat.
+sort: Waiter or guest?
+  Waiter: Vous avez choisi ? ; Bon appétit !
+  Guest: L’addition, s’il vous plaît ; Je vais prendre ...
+? In France l’entrée is | the first course, not the main one | the main course, as in America | the price for coming in | the salad after the cheese | One enters the meal.
+
+= Look back: the coat | Read a shopping story. | read
+voc: The coat
+  la vitrine | the shop window
+  un cadeau | a present
+  doux | soft; gentle (he-word)
+  la poche | the pocket
+  un mot | a word; a short note
+  la vendeuse | the saleswoman
+read: The coat in the window
+  Dans la vitrine, il y a un beau manteau vert. Il est plus cher que mon vieux manteau, beaucoup plus cher. | In the shop window there is a beautiful green coat. It is more expensive than my old coat, much more.
+  « Je peux l’essayer ? » « Bien sûr, madame. » Il est doux. Il me va bien. Mais 200 euros ! | “May I try it on?” “Of course, ma’am.” It is soft. It suits me. But 200 euros!
+  Dans la poche, il y a un petit mot : « Bon anniversaire, maman. Il est déjà payé. Hugo ». | In the pocket there is a little note: “Happy birthday, Mom. It is already paid for. Hugo.”
+  La vendeuse sourit. « Votre fils vient de partir, madame. » | The saleswoman smiles. “Your son has just left, ma’am.”
+order: Put the story in order.
+  la vitrine
+  elle essaie le manteau
+  le mot dans la poche
+  la vendeuse sourit
+gap: Choose the word.
+  Il est [plus] cher que mon vieux manteau. | mieux | meilleur = It is more expensive than my old coat.
+  Votre fils [vient] de partir. | va | est = Your son has just left.
+match: Match the person and the deed.
+  Hugo = pays and goes
+  la mère = finds the note
+  la vendeuse = keeps the secret
+  le vieux manteau = may rest
+? How did the son know what she wanted? | the text does not say; he had looked | she had written him a long letter | the saleswoman had telephoned her | it was the only coat in the shop | Perhaps she stopped at that window every day.
+sort: Old coat or new?
+  New: vert ; doux ; cher
+  Old: moins cher
+build: Put the words in order.
+  Il y a un mot dans la poche. | There is a note in the pocket.
+  Ce manteau me va bien. | This coat suits me.
+
+= It and them | Le, la, les before the verb. | grammar
+Le café ? Je **le** bois. The little word goes **before** the verb: je **la** connais, je **les** aime. Before a vowel: l’.
+voc: Him, her, it, them
+  je le vois | I see him, I see it
+  je la connais | I know her
+  je l’aime | I love it, I love him, I love her
+  je les prends | I’ll take them
+  voir | to see
+  attendre | to wait for
+  oublier | to forget
+gap: Choose the word.
+  Ce livre ? Je [le] lis. | la | les = This book? I am reading it.
+  Marie ? Je [la] connais. | le | lui = Marie? I know her.
+  Tes clés ? Je ne [les] vois pas. | la | des = Your keys? I don’t see them.
+match: Match the noun and the sentence.
+  le pain = Je le coupe.
+  la lettre = Je la lis.
+  les enfants = Je les attends.
+  l’adresse = Je l’oublie toujours.
+sort: le, la or les?
+  le: ton frère ; le film
+  la: ma mère ; la porte
+  les: les fleurs ; mes amis
+build: Put the words in order.
+  Je ne le connais pas. | I don’t know him.
+  Nous les attendons à la gare. | We are waiting for them at the station.
+? With two verbs, where does the word stand? “I want to see it.” | Je veux le voir. | Je le veux voir le. | Je veux voir le. | Le je veux voir. | Before the verb it belongs to.
+order: Answer “Tu connais mes parents ?” with no.
+  Non,
+  je
+  ne
+  les
+  connais pas
+talk: The keys
+  Paul: Tu vois mes clés ? | Do you see my keys?
+  Léa: Oui, je les vois. | Yes, I see them.
+  Paul: Où ? | Where?
+  Léa: Dans ta main. | In your hand.
+
+= To him, to them | Lui, leur; me, te, nous, vous. | grammar
+**à Paul → lui**, **à mes parents → leur**. For me, you, us there is only one form: me, te, nous, vous.
+voc: To whom
+  je lui parle | I speak to him, to her
+  je leur écris | I write to them
+  tu me donnes | you give me
+  je te téléphone | I’ll call you
+  donner | to give
+  répondre | to answer
+  demander | to ask
+  écrire | to write
+gap: Choose the word.
+  Je [lui] donne un livre. | le | leur à = I give him a book.
+  Je [leur] téléphone le dimanche. | les | lui eux = I call them on Sundays.
+  Tu [me] donnes ton numéro ? | moi | je = Will you give me your number?
+sort: le or lui?
+  le: voir Paul ; attendre Paul
+  lui: parler à Paul ; répondre à Paul
+match: Match the long and the short form.
+  Je parle à ma sœur = Je lui parle
+  Je vois ma sœur = Je la vois
+  J’écris à mes amis = Je leur écris
+  Je connais tes amis = Je les connais
+build: Put the words in order.
+  Je lui écris une lettre. | I am writing her a letter.
+  Vous pouvez me répondre demain. | You can answer me tomorrow.
+? téléphoner à, demander à, répondre à: with these the person is | lui or leur | le or la | always vous | left out | à + person.
+talk: The present
+  Anna: Qu’est-ce qu’on offre à Paul ? | What do we give Paul?
+  Hugo: On lui offre un livre ? | Do we give him a book?
+  Anna: Il en a déjà un. | He already has one.
+  Hugo: Alors, on lui offre un deuxième livre ! | Then we give him a second book!
+order: Build “I don’t answer him.”
+  Je
+  ne
+  lui
+  réponds
+  pas
+
+= Me, you, him after a small word | Avec moi, chez toi, pour lui. | grammar
+voc: Strong forms
+  avec moi | with me
+  chez toi | at your home
+  pour lui | for him
+  sans elle | without her
+  chez nous | at our home
+  avec eux | with them (men, or mixed)
+  c’est à moi | it is mine
+  à qui | whose; to whom
+gap: Choose the word.
+  Tu viens avec [moi] ? | me | je = Are you coming with me?
+  Ce cadeau est pour [eux]. | les | ils = This present is for them.
+  [Moi], je préfère le thé. | Me | Je = Me, I prefer tea.
+match: Match the person and the strong form.
+  je = moi
+  il = lui
+  elles = elles
+  ils = eux
+  tu = toi
+sort: Before the verb or after a small word?
+  Before the verb: me ; te ; leur
+  After a small word: moi ; toi ; eux
+build: Put the words in order.
+  C’est à qui, ce parapluie ? | Whose umbrella is this?
+  Il habite encore chez eux. | He still lives with them.
+? “Who is there?” “... !” | C’est moi | C’est je | C’est me | Je suis moi | Never je alone.
+talk: The bag
+  Man: C’est à vous, ce sac ? | Is this bag yours?
+  Claire: Non, ce n’est pas à moi. C’est à lui. | No, it’s not mine. It’s his.
+  Man: Et lui, où est-il ? | And where is he?
+  Claire: Il court derrière le bus ! | He is running after the bus!
+order: Pass it on.
+  de moi à toi
+  de toi à lui
+  de lui à elle
+  d’elle à nous
+
+= I’d like it, I take it | Pronouns in a shop. | talk
+voc: In the shop again
+  je le prends | I’ll take it (he-word)
+  je la prends | I’ll take it (she-word)
+  je vais réfléchir | I’ll think about it
+  celui-ci | this one (he-word)
+  celle-ci | this one (she-word)
+  un autre | another
+  offrir | to give as a present
+talk: The lamp
+  Clerk: Celle-ci est très belle. | This one is very beautiful.
+  Tom: Oui, je l’aime beaucoup. Je la prends. | Yes, I like it a lot. I’ll take it.
+  Clerk: C’est pour offrir ? | Is it a present?
+  Tom: Oui, pour ma femme. Je vais lui dire que c’est moi qui la fais ! | Yes, for my wife. I am going to tell her that I made it myself!
+gap: Choose the word.
+  Quelle robe ? [Celle-ci]. | Celui-ci | Cette = Which dress? This one.
+  Ces gants ? Je [les] prends. | le | leur = These gloves? I’ll take them.
+match: Match the thing and the sentence.
+  un pull = Je le prends.
+  une montre = Je la prends.
+  des chaussures = Je les prends.
+  à ma mère = Je lui offre une fleur.
+sort: he-word or she-word?
+  celui-ci: le sac ; le livre
+  celle-ci: la lampe ; la veste
+build: Put the words in order.
+  Je vais réfléchir, merci. | I’ll think about it, thank you.
+  C’est pour offrir ? | Is it a present?
+? “C’est pour offrir ?” asks the saleswoman, because she would | wrap it nicely, for free | like to have it herself | ask for a higher price | like to know your name | Say oui, and you get paper and ribbon.
+order: Buy a present.
+  je regarde
+  celle-ci est belle
+  je la prends
+  c’est pour offrir
+
+= Look back: the letter without a name | Read with little words. | read
+voc: The letter
+  une enveloppe | an envelope
+  ouvrir | to open
+  signer | to sign
+  retrouver | to find again; to meet
+  un banc | a bench
+  une voix | a voice
+read: The envelope
+  Madame Durand trouve une enveloppe sous sa porte. Elle l’ouvre. | Mrs. Durand finds an envelope under her door. She opens it.
+  « Je vous écoute tous les soirs. Vous chantez dans votre cuisine. Votre voix me donne du courage. » Pas de nom. | “I listen to you every evening. You sing in your kitchen. Your voice gives me courage.” No name.
+  Elle regarde ses voisins. Est-ce lui ? Est-ce elle ? Elle ne leur demande rien. | She looks at her neighbors. Is it he? Is it she? She asks them nothing.
+  Le soir, elle ouvre la fenêtre et elle chante plus fort. | In the evening she opens the window and sings louder.
+  En face, derrière un rideau, une petite fille malade l’écoute et sourit. | Opposite, behind a curtain, a sick little girl listens to her and smiles.
+order: Put the story in order.
+  elle trouve la lettre
+  elle l’ouvre
+  elle regarde ses voisins
+  elle chante plus fort
+match: Match the little word and the person.
+  elle l’ouvre = la lettre
+  je vous écoute = Madame Durand
+  elle ne leur demande rien = les voisins
+  la petite fille l’écoute = Madame Durand, again
+gap: Choose the word.
+  Votre voix [me] donne du courage. | moi | je = Your voice gives me courage.
+  Elle ne [leur] demande rien. | les | lui = She asks them nothing.
+? Who wrote the letter? | the sick little girl | the postman | Mrs. Durand herself | a famous singer | Derrière un rideau ...
+sort: Knows or does not know?
+  Knows: la petite fille
+  Does not know: Madame Durand ; les voisins
+build: Put the words in order.
+  Je vous écoute tous les soirs. | I listen to you every evening.
+  Elle ouvre la fenêtre et elle chante. | She opens the window and sings.
+
+= At the station | Tickets and trains. | talk
+voc: The train
+  un aller simple | a one-way ticket
+  un aller-retour | a round-trip ticket
+  le quai | the platform
+  le départ | the departure
+  l’arrivée | the arrival
+  en retard | late, delayed
+  à l’heure | on time
+  la place | the seat; the square
+talk: To Bordeaux
+  Anna: Un aller-retour pour Bordeaux, s’il vous plaît. | A round trip to Bordeaux, please.
+  Clerk: Vous partez quand ? | When are you leaving?
+  Anna: Demain matin, et je reviens dimanche. | Tomorrow morning, and I come back on Sunday.
+  Clerk: Il y a un train à 8 h 12. Fenêtre ou couloir ? | There is a train at 8:12. Window or aisle?
+  Anna: Fenêtre ! | Window!
+match: Match the word and the thing.
+  aller simple = there, and not back
+  aller-retour = there and back
+  quai = where one waits
+  couloir = one can stretch one’s legs
+gap: Choose the word.
+  Le train [part] à huit heures. | partir | pars = The train leaves at eight.
+  Il a dix minutes de [retard]. | heure | quai = It is ten minutes late.
+order: Travel.
+  acheter un billet
+  chercher le quai
+  monter dans le train
+  arriver à Bordeaux
+build: Put the words in order.
+  Le train pour Lyon part de quel quai ? | From which platform does the train to Lyon leave?
+  Je reviens dimanche soir. | I come back on Sunday evening.
+sort: Good news or bad?
+  Good: à l’heure
+  Bad: en retard ; annulé
+? partir, sortir, quitter all mean “leave”. Which one needs a place or a person after it? | quitter: je quitte Paris | partir: je pars Paris | sortir: je sors la maison | none of the three | Je pars, je sors; je quitte la maison.
+
+= At the hotel | A room for two nights. | talk
+voc: The hotel
+  une chambre | a room, bedroom
+  une nuit | a night
+  avec salle de bains | with a bathroom
+  le petit déjeuner compris | breakfast included
+  la clé | the key
+  l’étage | the floor, story
+  l’ascenseur | the elevator
+  complet | full, booked up
+talk: At the desk
+  Tom: Bonsoir. Vous avez une chambre pour deux nuits ? | Good evening. Do you have a room for two nights?
+  Clerk: Oui, au quatrième étage. Quatre-vingts euros, petit déjeuner compris. | Yes, on the fourth floor. Eighty euros, breakfast included.
+  Tom: Il y a un ascenseur ? | Is there an elevator?
+  Clerk: Non, monsieur. Mais il y a une belle vue ! | No, sir. But there is a beautiful view!
+gap: Choose the word.
+  Une chambre [pour] trois nuits, s’il vous plaît. | par | en = A room for three nights, please.
+  Le petit déjeuner est [compris]. | comprend | comprendre = Breakfast is included.
+match: Match the problem and the sentence.
+  no hot water = Il n’y a pas d’eau chaude.
+  a noisy street = Je peux avoir une autre chambre ?
+  no key = J’ai oublié ma clé dans la chambre.
+  an early train = Vous pouvez me réveiller à six heures ?
+build: Put the words in order.
+  Je voudrais une chambre calme. | I would like a quiet room.
+  À quelle heure est le petit déjeuner ? | At what time is breakfast?
+order: Arrive.
+  sonner
+  donner son nom
+  prendre la clé
+  monter au quatrième
+sort: In the room or not?
+  In the room: lit ; douche ; fenêtre
+  Not: ascenseur ; réception
+? The French premier étage is for an American | the second floor | the first floor | the cellar | the roof | The ground floor is le rez-de-chaussée.
+
+= Countries | En France, au Canada, aux États-Unis. | words
+Countries in **-e** are mostly she-words: **la** France, **en** France. Others are he-words: **le** Canada, **au** Canada. Towns take **à**.
+voc: Countries
+  la France | France
+  l’Espagne | Spain
+  l’Allemagne | Germany
+  le Japon | Japan
+  le Maroc | Morocco
+  les États-Unis | the United States
+  le monde | the world
+  à l’étranger | abroad
+sort: en, au or aux?
+  en: France ; Italie ; Allemagne
+  au: Canada ; Japon ; Maroc
+  aux: États-Unis ; Pays-Bas
+gap: Choose the word.
+  J’habite [aux] États-Unis. | au | en = I live in the United States.
+  Il travaille [au] Sénégal. | en | à la = He works in Senegal.
+  Nous allons [à] Rome. | en | au = We are going to Rome.
+match: Match the country and the language.
+  l’Allemagne = l’allemand
+  l’Espagne = l’espagnol
+  le Brésil = le portugais
+  la Suisse = l’allemand, le français, l’italien
+build: Put the words in order.
+  Mon frère vit au Japon. | My brother lives in Japan.
+  Elle vient des États-Unis. | She comes from the United States.
+? le français and un Français: why one small f and one big F? | the language is small, the person is big | the person is small, the language is big | both should be small in modern print | the big one is older than the small one | As adjective small, too: le pain français.
+order: From near to far, seen from Paris.
+  la Belgique
+  l’Italie
+  le Maroc
+  le Japon
+talk: On the plane
+  Woman: Vous allez au Maroc ? | Are you going to Morocco?
+  Tom: Non, en France. | No, to France.
+  Woman: Monsieur ... cet avion va au Maroc. | Sir ... this plane goes to Morocco.
+
+= Shall we? | Invite, accept, refuse. | talk
+voc: Plans
+  ça te dit ? | do you feel like it?
+  on pourrait | we could
+  bonne idée ! | good idea!
+  désolé | sorry (said by a man)
+  une autre fois | another time
+  ce soir | tonight
+  chez moi | at my place
+  apporter | to bring (a thing)
+talk: Friday evening
+  Nadia: Tu es libre vendredi ? Je fais un dîner chez moi. | Are you free on Friday? I am giving a dinner at my place.
+  Paul: Avec plaisir ! Qu’est-ce que j’apporte ? | With pleasure! What shall I bring?
+  Nadia: Un dessert, si tu veux. À huit heures ? | A dessert, if you like. At eight?
+  Paul: Parfait. À vendredi ! | Perfect. See you on Friday!
+sort: Yes or no?
+  Yes: avec plaisir ; bonne idée ! ; d’accord
+  No: désolé, je ne peux pas ; une autre fois
+match: Match the invitation and the answer.
+  On va au parc ? = Bonne idée, il fait beau !
+  On prend un café ? = Désolé, je dois travailler.
+  Tu veux danser ? = Oh non, je danse mal !
+  À huit heures ? = Parfait, à ce soir !
+gap: Choose the word.
+  Tu es [libre] samedi ? | livre | complet = Are you free on Saturday?
+  On [pourrait] aller au cinéma. | peuvent | pouvons = We could go to the movies.
+order: Make a plan.
+  Tu es libre samedi ?
+  On pourrait faire un pique-nique.
+  Qu’est-ce que j’apporte ?
+  À samedi !
+build: Put the words in order.
+  Ça te dit d’aller à la plage ? | Do you feel like going to the beach?
+  Désolé, je ne suis pas libre. | Sorry, I am not free.
+? You are asked for eight o’clock to dinner at home. When does a French guest ring? | ten minutes after eight | at half past seven | at eight sharp, or earlier | at half past nine | The host is glad of the ten minutes.
+
+= Look back: three days in Brittany | Read and use the whole stage. | read
+voc: The trip
+  un phare | a lighthouse
+  une crêpe | a thin pancake
+  la pluie | the rain
+  une carte postale | a postcard
+  le vent | the wind
+  heureux | happy (of a man)
+read: Postcards
+  Vendredi. Chers parents, je suis en Bretagne. Il pleut. Je mange des crêpes. | Friday. Dear parents, I am in Brittany. It is raining. I am eating crêpes.
+  Samedi. Il pleut encore. Je voudrais voir le phare, mais je ne le vois pas : trop de pluie. Les crêpes sont délicieuses. | Saturday. It is still raining. I would like to see the lighthouse, but I don’t see it: too much rain. The crêpes are delicious.
+  Dimanche matin. Il fait beau ! Je vais au phare à vélo. Il y a trois cents marches. Je les monte ... | Sunday morning. The weather is fine! I am going to the lighthouse by bicycle. There are three hundred steps. I climb them ...
+  Dimanche soir. D’en haut, on voit toute la mer. Le gardien m’offre un café. Il me dit : « Vous avez de la chance, il pleut toujours le dimanche ! » | Sunday evening. From the top one sees the whole sea. The keeper offers me a coffee. He says to me: “You are lucky, it always rains on Sundays!”
+  Je suis heureux. Je reviens l’année prochaine. Tom | I am happy. I’ll come back next year. Tom
+order: Put the trip in order.
+  la pluie et les crêpes
+  encore la pluie
+  le phare à vélo
+  un café avec le gardien
+match: Match the day and the fact.
+  vendredi = il pleut
+  samedi = il ne voit pas le phare
+  dimanche matin = il fait beau
+  dimanche soir = il voit toute la mer
+gap: Use all you know.
+  Je suis [en] Bretagne. | au | à la = I am in Brittany.
+  Le phare ? Je ne [le] vois pas. | la | lui = The lighthouse? I don’t see it.
+  Trois cents marches ! Je [les] monte. | leur | la = Three hundred steps! I climb them.
+  Il [m’] offre un café. | moi | je = He offers me a coffee.
+? What does Tom do on both rainy days? | eat crêpes | climb the lighthouse | swim in the sea | write to the keeper | Et elles sont délicieuses.
+sort: Rain or sun?
+  Rain: vendredi ; samedi
+  Sun: dimanche
+build: Put the words in order.
+  Je vais au phare à vélo. | I am going to the lighthouse by bicycle.
+  On voit toute la mer. | One sees the whole sea.

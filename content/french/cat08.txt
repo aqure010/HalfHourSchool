@@ -1,0 +1,750 @@
+= Head to toe | Name the parts of the body.
+voc: The body
+  la tête | the head
+  le cou | the neck
+  l’épaule | the shoulder
+  le bras | the arm
+  le dos | the back
+  le ventre | the belly
+  la jambe | the leg
+  le genou | the knee
+  le pied | the foot
+voc: The face
+  les yeux | the eyes
+  l’oreille | the ear
+  le nez | the nose
+  la bouche | the mouth
+  les dents | the teeth
+order: From top to bottom.
+  la tête
+  le cou
+  le ventre
+  le genou
+  le pied
+match: Match the part and what it does.
+  les yeux = voir
+  l’oreille = entendre
+  la main = prendre
+  les jambes = marcher
+gap: Choose the word.
+  Il s’est cassé [le] bras. | son | un du = He broke his arm.
+  Elle a [les] yeux bleus. | ses | des ses = She has blue eyes.
+sort: One or two of them?
+  One: le nez ; la bouche ; le dos
+  Two: le bras ; l’oreille ; le genou
+build: Put the words in order.
+  Je me lave les mains. | I wash my hands.
+? Why “le bras” and not “son bras”? | the owner is clear already | because arms are he-words | it is somebody else’s arm | because it is broken | French uses the article with parts of the body.
+
+= Where does it hurt? | J’ai mal à la tête. | talk
+voc: Complaints
+  j’ai mal à la tête | I have a headache
+  j’ai mal au dos | my back hurts
+  j’ai de la fièvre | I have a fever
+  je tousse | I cough
+  un rhume | a cold
+  la grippe | the flu
+  enrhumé | having a cold (of a man)
+  se sentir | to feel
+talk: At the doctor’s
+  Doctor: Qu’est-ce qui ne va pas ? | What is the matter?
+  Tom: J’ai mal à la gorge et je tousse. | I have a sore throat and I cough.
+  Doctor: Depuis quand ? | Since when?
+  Tom: Depuis trois jours. | For three days.
+  Doctor: Ouvrez la bouche. Dites « aaah ». Ce n’est pas grave, c’est un rhume. | Open your mouth. Say “aaah”. It is not serious, it’s a cold.
+> This lesson teaches words, not medicine. When you are ill, ask a doctor.
+gap: Choose the word.
+  J’ai mal [au] ventre. | à le | du = I have a stomach ache.
+  J’ai mal [aux] dents. | au | des = I have a toothache.
+  Je me [sens] mieux. | sent | sentir = I feel better.
+match: Match the person and the pain.
+  a runner = j’ai mal aux pieds
+  a reader at midnight = j’ai mal aux yeux
+  a gardener = j’ai mal au dos
+  a child after the feast = j’ai mal au ventre
+build: Put the words in order.
+  J’ai mal à la tête depuis hier. | I have had a headache since yesterday.
+order: Get well.
+  je tousse
+  je vais chez le médecin
+  je me repose
+  je me sens mieux
+sort: Well or ill?
+  Well: je me sens bien ; en pleine forme
+  Ill: j’ai de la fièvre ; je tousse
+? “Qu’est-ce qui ne va pas ?” word for word: | what is it that is not going? | who is not coming today? | why don’t you go away? | where are you not going? | Health goes, or does not go.
+
+= At the pharmacy | How to take a medicine. | talk
+The green cross marks a pharmacy.
+voc: Medicine
+  un médicament | a medicine
+  une ordonnance | a prescription
+  un comprimé | a tablet
+  une goutte | a drop
+  fois par jour | times a day
+  avant les repas | before meals
+  un pansement | an adhesive bandage
+talk: At the counter
+  Pharmacist: Voilà. Un comprimé trois fois par jour, après les repas. | Here you are. One tablet three times a day, after meals.
+  Claire: Pendant combien de temps ? | For how long?
+  Pharmacist: Cinq jours. Et beaucoup d’eau. | Five days. And a lot of water.
+  Claire: Je peux conduire ? | May I drive?
+  Pharmacist: Lisez la notice, madame. Avec celui-ci, non. | Read the leaflet, ma’am. With this one, no.
+match: Match the word and the thing.
+  ordonnance = a paper from the doctor
+  notice = the folded leaflet in the box
+  gouttes = for the nose or eyes
+  pansement = for a cut finger
+gap: Choose the word.
+  Trois fois [par] jour. | pour | à la = Three times a day.
+  [Avant] les repas. | Devant | Avec de = Before meals.
+order: The way of a medicine.
+  le médecin
+  l’ordonnance
+  la pharmacie
+  la notice
+  un verre d’eau
+build: Put the words in order.
+  Prenez un comprimé le soir. | Take one tablet in the evening.
+  Vous avez quelque chose contre la toux ? | Do you have something for a cough?
+sort: Before or after eating?
+  Before: avant les repas ; à jeun
+  After: après les repas
+? avant and devant: which is for time? | avant | devant | both | neither | avant midi, devant la maison.
+
+= Staying well | Habits that help. | words
+voc: Habits
+  dormir assez | to sleep enough
+  bouger | to move
+  fumer | to smoke
+  arrêter de | to stop (doing)
+  équilibré | balanced
+  être en forme | to be fit
+  maigrir | to lose weight, grow thin
+  la santé | health
+build: Put the words in order.
+  Je dors huit heures par nuit. | I sleep eight hours a night.
+  Il a arrêté de fumer. | He has stopped smoking.
+match: Match the habit and its enemy.
+  dormir = l’écran à minuit
+  bouger = le canapé
+  boire de l’eau = le soda
+  se calmer = trop de café
+gap: Choose the word.
+  Il faut [bouger] un peu chaque jour. | bouge | bougé = One should move a little every day.
+  Elle a arrêté [de] fumer. | à | pour = She has stopped smoking.
+sort: Good for sleep?
+  Yes: une promenade ; un livre
+  No: un café à dix heures du soir ; un film d’horreur
+talk: New habits
+  Hugo: Maintenant, je prends l’escalier. | Now I take the stairs.
+  Léa: Bravo ! Tu habites à quel étage ? | Well done! Which floor do you live on?
+  Hugo: Au premier. | On the first.
+  Léa: Et tu descends aussi à pied ? | And do you walk down, too?
+  Hugo: Non, il ne faut pas exagérer. | No, one must not overdo it.
+? À ta santé ! at table, said with a raised glass, means | to your health! | take your medicine! | are you ill? | don’t drink so much! | And after a sneeze: à tes souhaits !
+order: A quiet evening.
+  dîner tôt
+  faire une promenade
+  lire un peu
+  éteindre la lumière
+
+= Look back: the waiting room | Read what people say while they wait. | read
+voc: The waiting room
+  la salle d’attente | the waiting room
+  un patient | a patient (man)
+  le tour | the turn
+  se plaindre | to complain
+  guéri | cured, well again (of a man)
+  un bouquet | a bunch of flowers
+read: Next, please
+  Dans la salle d’attente, il y avait cinq personnes. Tout le monde regardait ses chaussures. | In the waiting room there were five people. Everybody was looking at his shoes.
+  « J’ai mal au genou quand il pleut », a dit une dame. « Moi, au dos », a dit un monsieur. | “My knee hurts when it rains,” said a lady. “With me it is the back,” said a gentleman.
+  Ils ont parlé de la pluie, puis de leurs jardins, puis de recettes. Ils riaient. | They talked about the rain, then about their gardens, then about recipes. They were laughing.
+  Le médecin a ouvert la porte. « À qui le tour ? » Personne ne bougeait. | The doctor opened the door. “Whose turn is it?” Nobody moved.
+  « Merci, docteur, je me sens mieux ! » Et la dame a donné sa recette de soupe au monsieur. | “Thank you, doctor, I feel better!” And the lady gave the gentleman her soup recipe.
+order: Put the scene in order.
+  chacun regarde ses chaussures
+  la pluie
+  les jardins
+  les recettes
+  « je me sens mieux ! »
+match: Match the person and the pain.
+  la dame = au genou
+  le monsieur = au dos
+  le médecin = aucun
+  le lecteur = aucun, j’espère
+gap: Choose the form.
+  J’ai mal au genou quand il [pleut]. | pluie | pleuvoir = My knee hurts when it rains.
+  Personne ne [bougeait]. | bougeaient | a bouger = Nobody moved.
+? What was the medicine? | company | a tablet | the doctor’s look | the rain | Ils riaient.
+sort: Before or after the talk?
+  Before: le silence ; les chaussures
+  After: les rires ; la recette
+build: Put the words in order.
+  Je me sens beaucoup mieux. | I feel much better.
+  Tout le monde regardait ses chaussures. | Everybody was looking at his shoes.
+
+= Rooms | Describe where you live. | words
+voc: At home
+  un appartement | an apartment
+  une pièce | a room (any room of a home)
+  la cuisine | the kitchen
+  le salon | the living room
+  la salle de bains | the bathroom
+  le balcon | the balcony
+  le loyer | the rent
+  déménager | to move house
+talk: The flat
+  Agent: Voici un deux-pièces, au sixième étage. | Here is a two-room apartment, on the sixth floor.
+  Tom: Il est clair ! Et la cuisine ? | It is bright! And the kitchen?
+  Agent: Derrière cette porte. | Behind this door.
+  Tom: C’est un placard. | That’s a cupboard.
+  Agent: C’est une cuisine parisienne, monsieur. | It’s a Paris kitchen, sir.
+match: Match the room and the deed.
+  la cuisine = faire à manger
+  la chambre = dormir
+  la salle de bains = se laver
+  le salon = recevoir des amis
+gap: Choose the word.
+  Le [loyer] est de six cents euros. | salon | étage = The rent is six hundred euros.
+  Nous allons [déménager] en juin. | déménage | déménagé = We are going to move in June.
+build: Put the words in order.
+  J’habite un appartement au troisième étage. | I live in an apartment on the third floor.
+  La cuisine donne sur la cour. | The kitchen looks onto the courtyard.
+sort: Inside or outside?
+  Inside: le salon ; la chambre
+  Outside: le balcon ; la cour ; le jardin
+? In an ad “F3” or “3 pièces” counts | living room and bedrooms, not kitchen and bath | only the bedrooms | all doors | three floors | Two bedrooms, then.
+order: Find a home.
+  lire les annonces
+  visiter
+  signer
+  déménager
+
+= Things in the house | Furniture and where it stands. | words
+voc: Furniture
+  un meuble | a piece of furniture
+  une armoire | a wardrobe
+  un canapé | a sofa
+  une étagère | a shelf
+  un tapis | a rug
+  un rideau | a curtain
+  un miroir | a mirror
+  un frigo | a refrigerator
+  le mur | the wall
+match: Match the thing and its place.
+  les livres = sur l’étagère
+  les robes = dans l’armoire
+  le tapis = sous la table
+  le miroir = au mur
+  le lait = dans le frigo
+gap: Choose the word.
+  Le chat dort [sur] le canapé. | sous de | entre = The cat sleeps on the sofa.
+  Il a mis la lampe [à côté du] lit. | à côté le | entre = He put the lamp beside the bed.
+build: Put the words in order.
+  Les livres sont sur l’étagère. | The books are on the shelf.
+  Il y a un tapis devant la porte. | There is a rug in front of the door.
+sort: Hard or soft?
+  Hard: armoire ; étagère ; miroir
+  Soft: tapis ; rideau ; coussin
+talk: Moving in
+  Man: Et l’armoire, on la met où ? | And the wardrobe, where do we put it?
+  Claire: Là, contre le mur. | There, against the wall.
+  Man: Elle ne passe pas par la porte. | It won’t go through the door.
+  Claire: Elle est bien passée quand je l’ai achetée ! | It did go through when I bought it!
+  Man: La porte était peut-être plus jeune. | Perhaps the door was younger.
+? “Ça ne passe pas !” says the man with the wardrobe. It is | too wide | too heavy | too old | too expensive | passer: to go through.
+order: Hang a picture.
+  choisir le mur
+  planter un clou
+  accrocher le tableau
+  le redresser
+  reculer et regarder
+
+= Who does what? | Housework. | talk
+voc: Housework
+  faire le ménage | to do the cleaning
+  passer l’aspirateur | to vacuum
+  faire la lessive | to do the laundry
+  repasser | to iron
+  sortir la poubelle | to take out the garbage
+  ranger | to tidy up
+  mettre la table | to set the table
+  chacun son tour | each in turn
+talk: Three in a flat
+  Nadia: C’est à qui de faire la vaisselle ? | Whose turn is it to wash up?
+  Tom: Je l’ai faite hier. | I did it yesterday.
+  Paul: Et moi avant-hier. | And I the day before yesterday.
+  Nadia: Alors c’est à moi ... On commande une pizza ? | Then it’s me ... Shall we order a pizza?
+match: Match the mess and the work.
+  des miettes par terre = passer l’aspirateur
+  des chemises sales = faire la lessive
+  des jouets partout = ranger
+  un sac qui sent mauvais = sortir la poubelle
+gap: Choose the word.
+  C’est [à] toi de mettre la table. | pour | de = It’s your turn to set the table.
+  J’ai [fait] la vaisselle. | faite | faire = I washed the dishes.
+build: Put the words in order.
+  Tu peux sortir la poubelle ? | Can you take out the garbage?
+  Chacun range sa chambre. | Everyone tidies his own room.
+order: The laundry.
+  trier
+  laver
+  sécher
+  repasser
+  ranger
+sort: With water or without?
+  With: la vaisselle ; la lessive
+  Without: ranger ; repasser à sec
+? The bin with the yellow lid in many French towns takes | packaging and paper | glass bottles | old food | clothes | Glass goes into its own container in the street.
+
+= It doesn’t work | Call for help. | talk
+voc: Repairs
+  ça ne marche pas | it doesn’t work
+  en panne | out of order, broken down
+  une fuite | a leak
+  un plombier | a plumber
+  réparer | to repair
+  une prise | a socket
+  brancher | to plug in
+  appuyer sur | to press
+talk: The telephone call
+  Claire: Allô ? Mon lave-linge est en panne. | Hello? My washing machine has broken down.
+  Technician: Il fait du bruit ? | Does it make a noise?
+  Claire: Non, rien du tout. | No, nothing at all.
+  Technician: Il est branché, madame ? | Is it plugged in, ma’am?
+  Claire: ... Oh. Merci. Au revoir ! | ... Oh. Thank you. Goodbye!
+match: Match the problem and the person.
+  de l’eau par terre = le plombier
+  plus de lumière = l’électricien
+  une clé perdue = le serrurier
+  une voiture en panne = le garagiste
+gap: Choose the word.
+  L’ascenseur est en [panne]. | fuite | pain = The elevator is out of order.
+  Il faut [appuyer] sur le bouton. | appuie | appuyé = One must press the button.
+build: Put the words in order.
+  Le téléphone ne marche plus. | The telephone no longer works.
+  Quand pouvez-vous venir ? | When can you come?
+sort: Works or not?
+  Works: ça marche ; réparé
+  Does not: en panne ; cassé
+order: Before you call.
+  regarder la prise
+  appuyer sur le bouton
+  lire le mode d’emploi
+  téléphoner
+? “Ça marche !” as an answer to “à huit heures ?” means | OK, that’s fine | it walks well | the machine is repaired | on foot, please | A plan can “walk”, too.
+
+= Look back: the noise from below | Read about neighbors. | read
+voc: The neighbors
+  un immeuble | an apartment building
+  le bruit | the noise
+  une batterie | a drum set; a battery
+  se fâcher | to get angry
+  un mot | a word; a short note
+  des bouchons d’oreilles | earplugs
+read: The drummer
+  Au rez-de-chaussée habitait un batteur. Tous les soirs, boum, boum ! | On the ground floor lived a drummer. Every evening boom, boom!
+  Madame Leroy, au premier, a mis un mot sur sa porte : « Monsieur, je me lève à cinq heures. » | Mrs. Leroy, on the floor above, put a note on his door: “Sir, I get up at five.”
+  Le lendemain, elle a trouvé un paquet : des bouchons d’oreilles et un billet de concert. | The next day she found a packet: earplugs and a concert ticket.
+  Elle s’est fâchée. Puis elle a mis sa plus belle robe et elle y est allée. | She got angry. Then she put on her best dress and went.
+  Maintenant, il joue de six à sept. Et à sept heures moins cinq, madame Leroy frappe trois fois par terre : « Encore une ! » | Now he plays from six to seven. And at five to seven Mrs. Leroy knocks on the floor three times: “One more!”
+order: Put the story in order.
+  boum, boum !
+  le mot sur la porte
+  le billet de concert
+  elle y est allée
+  « Encore une ! »
+match: Match the thing and the message.
+  le mot = please be quiet
+  les bouchons = I am sorry
+  le billet = come and listen
+  trois coups par terre = play on
+gap: Choose the word.
+  Elle [s’est] fâchée. | a | se a = She got angry.
+  Elle [y] est allée. | en | lui = She went there.
+? What do three knocks on the floor mean at the end? | she wants more music | she wants silence | she has fallen down | she calls the police | Encore une !
+sort: Before or after the concert?
+  Before: elle ne pouvait pas dormir
+  After: elle demande encore une chanson
+build: Put the words in order.
+  Elle a mis sa plus belle robe. | She put on her best dress.
+  Il joue de six à sept heures. | He plays from six to seven.
+
+= School words | Subjects, marks, exams. | words
+voc: At school
+  une matière | a school subject
+  les maths | math
+  l’histoire | history; the story
+  une note | a grade, mark; a note
+  un devoir | a homework task; a duty
+  passer un examen | to take an exam | not “to pass”!
+  réussir | to succeed, pass
+  échouer | to fail
+match: Match the subject and the question.
+  les maths = Combien font sept fois huit ?
+  l’histoire = Quand est mort Louis XIV ?
+  la géographie = Où est la Loire ?
+  les sciences = Pourquoi le ciel est-il bleu ?
+gap: Choose the word.
+  Demain, je [passe] un examen. | réussis de | échoue = Tomorrow I am taking an exam.
+  Elle a [réussi] ! | réussie | passer = She has passed!
+sort: Glad or sad?
+  Glad: une bonne note ; réussir
+  Sad: échouer ; zéro
+build: Put the words in order.
+  Quelle est ta matière préférée ? | What is your favorite subject?
+  J’ai eu une bonne note en histoire. | I got a good grade in history.
+talk: The report
+  Dad: Alors, tes notes ? | Well, your grades?
+  Paul: En sport, dix-huit sur vingt ! | In sports, eighteen out of twenty!
+  Dad: Et en maths ? | And in math?
+  Paul: En sport, dix-huit sur vingt. | In sports, eighteen out of twenty.
+? French marks go up to 20. What is 14 out of 20? | a good mark | a very poor mark | a fail | the best there is | Ten is enough; twenty is almost never given.
+order: The road to the exam.
+  apprendre
+  réviser
+  passer l’examen
+  attendre
+  réussir
+
+= Work | Jobs, contracts, applying. | talk
+voc: Working life
+  un emploi | a job
+  un salaire | a salary
+  un CV | a résumé
+  un entretien | an interview
+  embaucher | to hire
+  un collègue | a colleague (man)
+  être au chômage | to be out of work
+  un métier | a trade, profession
+talk: The interview
+  Boss: Pourquoi voulez-vous travailler dans notre boulangerie ? | Why do you want to work in our bakery?
+  Anna: J’aime le pain et je suis matinale. | I like bread, and I am an early riser.
+  Boss: Vous avez de l’expérience ? | Do you have experience?
+  Anna: J’ai travaillé deux ans dans un café. | I worked in a café for two years.
+  Boss: Bien. Vous commencez demain, à quatre heures. | Good. You start tomorrow, at four.
+  Anna: De l’après-midi ? | In the afternoon?
+  Boss: Du matin ! | In the morning!
+order: Find a job.
+  écrire son CV
+  envoyer une lettre
+  passer un entretien
+  signer le contrat
+match: Match the word and the thing.
+  CV = one page about you
+  entretien = questions face to face
+  salaire = money each month
+  collègue = sits next to you
+gap: Choose the word.
+  Il est au [chômage] depuis mars. | métier | salaire = He has been out of work since March.
+  Elle [cherche] un emploi. | regarde pour | cherche pour = She is looking for a job.
+build: Put the words in order.
+  J’ai un entretien jeudi matin. | I have an interview on Thursday morning.
+  Qu’est-ce que vous faites dans la vie ? | What do you do for a living?
+sort: Before the job or in it?
+  Before: CV ; entretien
+  In it: collègue ; salaire ; réunion
+? chercher un emploi: how many small words stand between? | none; English adds “for” | pour | à | de | chercher, attendre, regarder, écouter: straight to the thing.
+
+= In the office | Mails, meetings, coffee. | talk
+voc: The office
+  un ordinateur | a computer
+  une réunion | a meeting
+  un dossier | a file
+  imprimer | to print
+  un courriel | an e-mail
+  en pièce jointe | attached
+  la pause | the break
+  un rendez-vous | an appointment
+talk: Ten to six
+  Boss: Tom, vous pourriez finir ce dossier pour demain ? | Tom, could you finish this file for tomorrow?
+  Tom: Pour demain ... midi ? | For tomorrow ... noon?
+  Boss: Disons onze heures. | Let’s say eleven.
+  Tom: D’accord. Et la réunion ? | All right. And the meeting?
+  Boss: Quelle réunion ? Ah ! Elle a commencé il y a dix minutes ! | What meeting? Ah! It began ten minutes ago!
+match: Match the thing and the verb.
+  un courriel = envoyer
+  un document = imprimer
+  un rendez-vous = prendre
+  une pause = faire
+gap: Choose the word.
+  Vous trouverez le document en pièce [jointe]. | joint | joindre = You will find the document attached.
+  La réunion [a lieu] à dix heures. | prend place | est lieu = The meeting takes place at ten.
+build: Put the words in order.
+  Je vous envoie le dossier ce soir. | I will send you the file tonight.
+  On fait une pause ? | Shall we take a break?
+sort: Work or break?
+  Work: réunion ; dossier
+  Break: café ; déjeuner ; promenade
+? un rendez-vous with one’s dentist is | an ordinary appointment | a secret meeting | a mistake | a long holiday | Every appointment is a rendez-vous.
+order: A paper’s way.
+  écrire
+  relire
+  corriger
+  imprimer
+  signer
+
+= Write a message | Polite and short. | read
+voc: In a message
+  Madame, Monsieur, | Dear Sir or Madam,
+  je vous écris pour | I am writing to you to
+  je vous prie de | I kindly ask you to
+  cordialement | kind regards
+  dès que possible | as soon as possible
+  ci-dessous | below
+  répondre à | to answer
+read: To the teacher
+  Bonjour Madame Moreau, | Good morning, Mrs. Moreau,
+  Je vous écris pour vous dire que je serai absent demain. J’ai de la fièvre. | I am writing to tell you that I will be absent tomorrow. I have a fever.
+  Pourriez-vous m’envoyer les exercices ? Vous trouverez mon devoir en pièce jointe. | Could you send me the exercises? You will find my homework attached.
+  Je vous remercie. Cordialement, Tom Baker | Thank you. Kind regards, Tom Baker
+read: To a friend
+  Salut Léa ! Je suis malade :( Pas de cours demain. Tu me racontes ? Bises, Tom | Hi Léa! I’m ill :( No class tomorrow. Will you tell me about it? Hugs, Tom
+order: Write to a teacher.
+  Bonjour Madame,
+  Je vous écris pour ...
+  Pourriez-vous ... ?
+  Je vous remercie.
+  Cordialement
+sort: Teacher or friend?
+  Teacher: cordialement ; pourriez-vous
+  Friend: bises ; salut ; tu me racontes ?
+match: Match the opening and the reader.
+  Madame, Monsieur, = an office, name unknown
+  Bonjour Madame Moreau, = a teacher
+  Chère Jeanne, = an old friend
+  Coucou ! = a sister
+gap: Choose the word.
+  Je vous écris [pour] vous remercier. | de | à = I am writing to thank you.
+  J’attends votre [réponse]. | répondre | répondu = I await your answer.
+build: Put the words in order.
+  Je serai absent demain matin. | I will be absent tomorrow morning.
+? A formal letter in France may end with a sentence of twelve words. In a mail one word does it: | Cordialement | Bises | Amour | Coucou | Veuillez agréer, Madame, l’expression de ... is for paper.
+
+= Look back: the first day | Read about a new job. | read
+voc: The first day
+  se présenter | to introduce oneself
+  occupé | busy
+  la photocopieuse | the copy machine
+  la femme de ménage | the cleaning woman
+  un code | a code
+  deviner | to guess
+read: The most important person
+  C’était mon premier jour. J’avais mis une cravate. J’avais mal au ventre. | It was my first day. I had put on a tie. My stomach hurt.
+  Le directeur était en réunion. Ma collègue était au téléphone. Personne n’avait le temps. | The director was in a meeting. My colleague was on the phone. Nobody had time.
+  Près de la photocopieuse, une dame m’a souri. « Vous êtes nouveau ? Venez, je vous montre. » | Near the copy machine a lady smiled at me. “Are you new? Come, I’ll show you.”
+  Elle savait tout : le code de la porte, le café que le directeur aime, la fenêtre qui ferme mal. | She knew everything: the code of the door, the coffee the director likes, the window that does not close.
+  « Et vous, qu’est-ce que vous faites ici ? » « Le ménage, depuis vingt ans. » Depuis ce jour, j’achète deux cafés le matin. | “And you, what do you do here?” “The cleaning, for twenty years.” Since that day I buy two coffees in the morning.
+order: Put the day in order.
+  la cravate
+  personne n’a le temps
+  la dame près de la photocopieuse
+  deux cafés
+match: Match the person and the fact.
+  le directeur = en réunion
+  la collègue = au téléphone
+  la dame = sait tout
+  le nouveau = achète deux cafés
+gap: Choose the form.
+  J’[avais] mal au ventre. | étais | ai eu un = My stomach hurt.
+  Personne n’[avait] le temps. | avaient | ait eu un = Nobody had time.
+? For whom is the second coffee? | the lady who cleans | the director | the colleague | himself | Depuis ce jour ...
+sort: Important on paper or in truth?
+  On paper: le directeur
+  In truth: la dame
+build: Put the words in order.
+  Venez, je vous montre. | Come, I’ll show you.
+  J’achète deux cafés le matin. | I buy two coffees in the morning.
+
+= The year of feasts | Noël, l’Épiphanie, Pâques, le 14 Juillet. | words
+voc: Feasts
+  une fête | a feast, party, holiday
+  Noël | Christmas
+  le Nouvel An | New Year
+  la galette des rois | the kings’ cake of January
+  Pâques | Easter
+  un jour férié | a public holiday
+  le feu d’artifice | the fireworks
+  souhaiter | to wish
+order: Put the feasts in the order of the year.
+  la galette des rois
+  Pâques
+  le 14 Juillet
+  Noël
+match: Match the feast and the thing.
+  l’Épiphanie = une galette avec une fève
+  Pâques = des œufs en chocolat
+  le 14 Juillet = le feu d’artifice
+  Noël = la bûche, a cake like a log
+gap: Choose the word.
+  [Bonne] année ! | Bon | Bien = Happy New Year!
+  [Joyeux] Noël ! | Joyeuse | Joie = Merry Christmas!
+build: Put the words in order.
+  Je te souhaite une bonne année. | I wish you a happy New Year.
+  Le 14 Juillet est un jour férié. | July 14 is a public holiday.
+sort: Winter or not?
+  Winter: Noël ; le Nouvel An ; l’Épiphanie
+  Not: le 14 Juillet ; Pâques
+talk: The kings’ cake
+  Dad: Qui a la fève ? | Who has the bean?
+  Léa: Pas moi. | Not me.
+  Hugo: Pas moi. | Not me.
+  Dad: Alors, où est-elle ? | Then where is it?
+  Grandfather: Hmm ... je crois que j’ai avalé le roi. | Hmm ... I think I have swallowed the king.
+? Who finds the fève, the small figure in the cake, | is king for the day and gets a paper crown | must wash the dishes | has to bake the next cake at once | may go to bed as late as the grown-ups do | The youngest sits under the table and says who gets which piece.
+
+= Birthdays and invitations | Say the right thing. | talk
+voc: Celebrating
+  un anniversaire | a birthday
+  bon anniversaire ! | happy birthday!
+  une invitation | an invitation
+  un invité | a guest (man)
+  une bougie | a candle
+  souffler | to blow (out)
+  fêter | to celebrate
+  un mariage | a wedding
+talk: The invitation
+  Jeanne: Samedi, je fête mes quatre-vingt-dix ans. Vous venez ? | On Saturday I celebrate my ninetieth birthday. Will you come?
+  Karim: Avec joie ! On sera combien ? | With joy! How many will we be?
+  Jeanne: Quarante, et quatre-vingt-dix bougies. | Forty, and ninety candles.
+  Karim: J’apporte un seau d’eau. | I’ll bring a bucket of water.
+match: Match the occasion and the words.
+  un anniversaire = Bon anniversaire !
+  un mariage = Tous mes vœux de bonheur !
+  un examen = Bonne chance !
+  un repas = Bon appétit !
+  un départ = Bon voyage !
+gap: Choose the word.
+  [Bon] courage ! | Bonne | Bien = Hang in there!
+  [Bonnes] vacances ! | Bons | Bonne = Have a good holiday!
+build: Put the words in order.
+  Je vous invite à mon anniversaire. | I invite you to my birthday.
+  Merci pour votre invitation. | Thank you for your invitation.
+sort: bon or bonne?
+  bon: voyage ; week-end ; anniversaire
+  bonne: nuit ; année ; idée
+order: The birthday cake.
+  allumer les bougies
+  éteindre la lumière
+  chanter
+  souffler
+  couper le gâteau
+? You are invited at home. Which flowers had better not be brought? | chrysanthemums, they are for graves | tulips, they are too short | roses of any color, even white ones | sunflowers, they are too tall | On November 1 the cemeteries are full of them.
+
+= Among friends | Talk about people kindly. | words
+voc: People
+  un copain | a pal (boy)
+  une copine | a pal (girl)
+  faire connaissance | to get to know each other
+  s’entendre bien | to get on well
+  se disputer | to quarrel
+  avoir confiance en | to trust
+  aider | to help
+  drôle | funny
+gap: Choose the word.
+  Nous nous [entendons] bien. | entendez | entendre = We get on well.
+  J’ai [confiance] en lui. | confident | chance = I trust him.
+match: Match the friend and the sentence.
+  Il écoute sans regarder l’heure = un vrai ami
+  Il téléphone quand il a besoin d’argent = un faux ami
+  Nous avons grandi ensemble = une amie d’enfance
+  On s’est vus une fois = une connaissance
+order: How a friendship grows.
+  on fait connaissance
+  on rit ensemble
+  on se dispute
+  on se réconcilie
+  on se connaît
+sort: Good or bad between two people?
+  Good: s’entendre ; s’aider
+  Bad: se disputer ; se mentir
+build: Put the words in order.
+  Je le connais depuis l’école. | I have known him since school.
+  Nous nous sommes disputés hier. | We quarreled yesterday.
+? French “actuellement” is a false friend. It means | at present | actually, in fact | in action | truly | “Actually” is en fait.
+talk: Two old friends
+  Paul: On s’est disputés pourquoi, en 1998 ? | What did we quarrel about in 1998?
+  Luc: Je ne sais plus. Et toi ? | I no longer know. And you?
+  Paul: Moi non plus. Mais j’avais raison. | Me neither. But I was right.
+voc: More false friends
+  la librairie | the bookstore
+  la bibliothèque | the library
+  la journée | the day (as it passes)
+  rester | to stay
+  assister à | to attend
+
+= A table for everyone | Read about the feast of neighbors. | read
+Once a year, on an evening in May, many French streets put out tables: **la Fête des voisins**, begun in Paris in 1999.
+voc: The table
+  sortir | to go out; to take out
+  une nappe | a tablecloth
+  apporter | to bring (a thing)
+  se connaître | to know each other
+  tard | late
+  un plat | a dish
+read: The feast
+  Les enfants ont sorti les tables. Madame Leroy a apporté sa nappe blanche. | The children took out the tables. Mrs. Leroy brought her white tablecloth.
+  Karim avait fait un couscous, Anna une tarte, et le batteur du rez-de-chaussée des sandwichs un peu tristes. | Karim had made couscous, Anna a tart, and the drummer from the ground floor somewhat sad sandwiches.
+  « Vous habitez ici depuis longtemps ? » « Depuis onze ans. Et vous ? » « Depuis neuf ans, au même étage ! » | “Have you lived here long?” “For eleven years. And you?” “For nine years, on the same floor!”
+  À minuit, il pleuvait un peu. Personne n’est rentré. | At midnight it was raining a little. Nobody went home.
+match: Match the person and the dish.
+  Karim = le couscous
+  Anna = la tarte
+  le batteur = les sandwichs
+  madame Leroy = la nappe
+order: Put the evening in order.
+  les tables
+  la nappe
+  les plats
+  la pluie
+gap: Choose the form.
+  Karim [avait] fait un couscous. | était | a eu = Karim had made couscous.
+  J’habite ici [depuis] onze ans. | il y a | pendant que = I have been living here for eleven years.
+? What had two people not known for nine years? | that they live next to each other | that couscous is good | that it often rains in Paris in May | that the drummer can cook | Au même étage !
+sort: Before the feast or after?
+  Before: on se disait à peine bonjour
+  After: on se connaît
+build: Put the words in order.
+  Les enfants ont sorti les tables. | The children took out the tables.
+  Personne n’est rentré avant minuit. | Nobody went home before midnight.
+
+= Look back: ninety candles | Read and use the whole stage. | read
+voc: The feast
+  un discours | a speech
+  une chaise vide | an empty chair
+  arriver | to arrive; to happen
+  se lever | to get up, stand up
+  un sourire | a smile
+  la moitié | half
+read: Jeanne’s birthday
+  Jeanne avait quatre-vingt-dix ans. Il y avait quarante invités, deux gâteaux et une chaise vide. | Jeanne was ninety. There were forty guests, two cakes and one empty chair.
+  « C’est pour qui ? » a demandé un enfant. « Pour quelqu’un qui viendra peut-être. » | “Who is it for?” asked a child. “For someone who will perhaps come.”
+  On a mangé, on a chanté. Elle a soufflé les bougies en trois fois. Tout le monde l’a aidée. | We ate, we sang. She blew out the candles in three goes. Everybody helped her.
+  À dix heures, quelqu’un a frappé. Un vieil homme tenait un petit bouquet. « Je suis en retard. De soixante ans. » | At ten somebody knocked. An old man was holding a small bunch of flowers. “I am late. By sixty years.”
+  C’était son frère. Ils s’étaient disputés en 1966. Jeanne a dit : « Assieds-toi. Il reste du gâteau. » | It was her brother. They had quarreled in 1966. Jeanne said, “Sit down. There is some cake left.”
+order: Put the evening in order.
+  la chaise vide
+  les bougies
+  on a frappé
+  le bouquet
+  « Assieds-toi. »
+gap: Use all you know.
+  Elle [avait] quatre-vingt-dix ans. | était | a eu = She was ninety.
+  Quelqu’un [a frappé]. | frappait à | frappera = Somebody knocked.
+  Ils [s’étaient] disputés en 1966. | s’avaient | se sont eu = They had quarreled in 1966.
+  Il reste [du] gâteau. | de | un = There is some cake left.
+sort: Which past?
+  Imparfait: il y avait quarante invités ; il tenait un bouquet
+  Passé composé: elle a soufflé ; il a frappé
+  Plus-que-parfait: ils s’étaient disputés
+match: Match the line and what lies in it.
+  « Je suis en retard. » = I am sorry
+  « De soixante ans. » = I know how long
+  « Assieds-toi. » = you are forgiven
+  « Il reste du gâteau. » = we begin again
+? How long had the chair been empty, do you think? | for many birthdays | since ten o’clock | for one hour | since the soup was served | “For someone who will perhaps come.”
+build: Put the words in order.
+  Assieds-toi, il reste du gâteau. | Sit down, there is some cake left.
+  Tout le monde l’a aidée. | Everybody helped her.
