@@ -13,8 +13,8 @@ function drill(el, items, show, done) {
   step();
 }
 function tiles(el, b, split, glue, done) {
-  drill(el, b.x, (v, [w, s, m], top, go) => {
-    const parts = split(w), mix = shuffle(parts.map((_, i) => i)), picked = []; let shut = false;
+  drill(el, b.x, (v, [w, s, m, cut], top, go) => {
+    if (cut) glue = ''; const parts = cut ?? split(w), mix = shuffle(parts.map((_, i) => i)), picked = []; let shut = false;
     v.innerHTML = `${top}<p class="ask"><span>${rich(m)}</span></p><div class="built fl"${tongueAttr()} aria-live="polite"></div><div class="tiles"${tongueAttr()}></div><p class="small say" role="status"></p><div class="row"><button class="btn small check">Check</button><button class="btn alt small back">Take back</button></div>`;
     const out = $('.built', v), pool = $('.tiles', v), msg = $('.say', v);
     const draw = () => { out.textContent = picked.map(i => parts[i]).join(glue) || '\u00a0'; pool.innerHTML = mix.map(i => `<button class="step fl" data-i="${i}"${picked.includes(i) ? ' disabled' : ''}>${esc(parts[i])}</button>`).join(''); $$('.step', pool).forEach(t => t.onclick = () => { if (shut) return; picked.push(+t.dataset.i); msg.textContent = ''; draw(); }); };

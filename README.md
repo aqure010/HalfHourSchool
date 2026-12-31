@@ -76,7 +76,14 @@ Learners write real pages and see them in a sandboxed frame (`public/frame.html`
 |---|---|
 | All 4 stages (categories 1-16), from the first vowel to Don Quijote, the poets, translation and a work of your own: 320 lessons | Ready |
 
-Language lessons use `voc`, `build`, `spell`, `gap`, `talk`, `read` and `letters` blocks (see `scripts/courses.mjs`). `WORDS=1 npm run build:courses` lists words that are used before a lesson teaches them. Speech comes from a voice on the learner's device.
+### Japanese
+
+| Part | Status |
+|---|---|
+| Stage 1 (categories 1-5): hiragana, katakana and first kanji, polite sentences, daily life, getting around: 100 lessons | Ready |
+| Stages 2-4 (categories 6-17) | Being written |
+
+Language lessons use `voc`, `glyphs`, `build`, `spell`, `gap`, `talk`, `read` and `letters` blocks (see `scripts/courses.mjs`). `WORDS=1 npm run build:courses` lists words that are used before a lesson teaches them. Speech comes from a voice on the learner's device.
 
 ### Next, in this order
 

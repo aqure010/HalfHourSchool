@@ -1,0 +1,686 @@
+= Is, is not | Say X is Y, and X is not Y.
+|Form|Polite
+|is|学生**です**
+|is not|学生**じゃないです**, more formal **ではありません**
+|was|学生**でした**
+|was not|学生**じゃなかったです**
+は sets the topic: “as for ...”. When it is clear, leave it out: 学生です, “I am a student”.
+voc: Professions
+  会社員 | kaishain | company employee
+  医者 | isha | doctor
+  歌手 | kashu | singer
+  弁護士 | bengoshi | lawyer
+  主婦 | shufu | housewife
+  店員 | ten’in | shop assistant
+  仕事 | shigoto | work, job
+  父 | chichi | my father
+  あの人 | ano hito | that person
+gap: Choose the form.
+  わたしは医者[じゃないです]。 | でしたか | ですか = I am not a doctor.
+  父は先生[でした]。 | です | じゃないです = My father was a teacher.
+  あの人は歌手[です]。 | を | の = That person is a singer.
+build: Put the pieces in order.
+  わたし は 学生 じゃないです。 | watashi wa gakusei ja nai desu | I am not a student.
+  お仕事 は なん です か。 | oshigoto wa nan desu ka | What is your job?
+match: Match yes and no.
+  です = じゃないです
+  でした = じゃなかったです
+  はい = いいえ
+  そうです, that is so = ちがいます, that is wrong
+? “田中さんですか。” – “いいえ、___。” Which is the usual answer? | ちがいます | そうです | おはよう | ください | It differs: no, you are mistaken.
+sort: Now or then?
+  Now: です ; じゃないです
+  Then: でした ; じゃなかったです
+
+= は and も, と and の | Use four small words.
+|Word|Job|Example
+|は|topic|わたし**は**学生です。
+|も|too|妹**も**学生です。
+|と|and, between nouns|父**と**母
+|の|of, ’s|父**の**車
+voc: The family
+  母 | haha | my mother
+  兄 | ani | my older brother
+  姉 | ane | my older sister
+  弟 | otōto | my younger brother
+  妹 | imōto | my younger sister
+  家族 | kazoku | family
+  車 | kuruma | car
+  お父さん | otōsan | someone’s father; dad
+  お母さん | okāsan | someone’s mother; mum
+gap: Choose the piece.
+  これは母[の]本です。 | も | は = This is my mother’s book.
+  姉は医者です。兄[も]医者です。 | の | と = My sister is a doctor. My brother is a doctor too.
+  父[と]母は先生です。 | を | か = My father and mother are teachers.
+build: Put the pieces in order.
+  これ は 弟 の 車 です。 | kore wa otōto no kuruma desu | This is my younger brother’s car.
+  わたし も 会社員 です。 | watashi mo kaishain desu | I am a company employee too.
+match: Match your own family and someone else’s.
+  父 = お父さん
+  母 = お母さん
+  姉 = お姉さん
+  兄 = お兄さん
+  妹 = 妹さん
+? To a stranger you speak of your own mother as ... | 母 | お母さん | ママさん | 母さま | Plain for one’s own, polite for theirs.
+sort: Mine or theirs?
+  Mine: 父 ; 姉 ; 弟
+  Theirs: お父さん ; お姉さん
+
+= Who and how old? | Ask about people.
+voc: Asking about people
+  どなた | donata | who, polite
+  おいくつ | oikutsu | how old, polite
+  何歳 | nansai | how old
+  二十歳 | hatachi | twenty years old
+  独身 | dokushin | single
+  結婚しています | kekkon shite imasu | am, is married
+  赤ちゃん | akachan | baby
+  祖母 | sobo | my grandmother
+  祖父 | sofu | my grandfather
+gap: Choose the piece.
+  妹は十八[歳]です。 | 人 | 円 = My younger sister is eighteen.
+  あの方は[どなた]ですか。 | おいくつ | 何歳 = Who is that person? (polite)
+talk: A family photo
+  Aiko: この人はだれですか。 | kono hito wa dare desu ka | Who is this person?
+  Tom: 祖母です。九十歳です。 | sobo desu. kyūjussai desu | My grandmother. She is ninety.
+  Aiko: お元気ですね。このバイクは？ | ogenki desu ne. kono baiku wa? | She looks well. And this motorcycle?
+  Tom: 祖母のです。 | sobo no desu | It is my grandmother’s.
+build: Put the pieces in order.
+  お母さん は お元気 です か。 | okāsan wa ogenki desu ka | Is your mother well?
+  弟 は 何歳 です か。 | otōto wa nansai desu ka | How old is your younger brother?
+match: Match the age and its reading.
+  1歳 = issai
+  8歳 = hassai
+  10歳 = jussai
+  20歳 = hatachi
+? 二十歳 is not read nijussai. What does that tell you? | some words keep an old reading | it is an error | twenty has no kanji | nobody is twenty | hatachi, the age of coming of age for long.
+sort: To a friend or politely?
+  Friend: だれ ; 何歳
+  Polite: どなた ; おいくつ
+
+= Nationality and language | Add 人 and 語.
+|Country|Person|Language
+|日本|日本**人**|日本**語**
+|中国, China|中国人|中国語
+|韓国, Korea|韓国人|韓国語
+|スペイン|スペイン人|スペイン語
+|アメリカ|アメリカ人|**英語**
+voc: Countries and speech
+  中国 | chūgoku | China
+  韓国 | kankoku | Korea
+  英語 | eigo | English
+  国 | kuni | country
+  どこの国 | doko no kuni | which country
+  出身 | shusshin | place of origin
+  外国人 | gaikokujin | foreigner
+  分かります | wakarimasu | I understand
+  どちら | dochira | where, which, polite
+gap: Choose the piece.
+  パクさんは韓国[人]です。 | 語 | 国 = Ms. Park is Korean.
+  これは英[語]の本です。 | 人 | 国 = This is a book in English.
+build: Put the pieces in order.
+  ご出身 は どちら です か。 | goshusshin wa dochira desu ka | Where are you from? (polite)
+  先生 は 中国人 です。 | sensei wa chūgokujin desu | The teacher is Chinese.
+match: Match the word and its parts.
+  外国 = outside + country
+  外国人 = outside + country + person
+  国語 = country + language, the school subject
+  英語 = Eng- + language
+? “Do you speak English?” is 英語が分かりますか. What does 分かります say literally? | is understood | speak loudly | to divide only | to learn | English is understandable (to you)?
+sort: Person or language?
+  Person: スペイン人 ; 外国人
+  Language: 韓国語 ; 英語
+
+= The new neighbors | Read a short talk with new people. | read
+voc: The neighbors
+  隣 | tonari | next door, beside
+  新しい | atarashii | new
+  お菓子 | okashi | sweets
+  つまらない物 | tsumaranai mono | a small thing, said of one’s gift
+  引っ越し | hikkoshi | moving house
+  猫 | neko | cat
+  うちの | uchi no | our, of my home
+  お国 | okuni | your country, polite
+read: At the door
+  はじめまして。隣のブラウンです。 | hajimemashite. tonari no buraun desu | How do you do. I am Brown, from next door.
+  山本です。はじめまして。お国はどちらですか。 | yamamoto desu. hajimemashite. okuni wa dochira desu ka | I am Yamamoto. How do you do. Which country are you from?
+  カナダです。これ、つまらない物ですが。 | kanada desu. kore, tsumaranai mono desu ga | Canada. This is just a small thing.
+  ありがとうございます。あ、日本のお菓子ですね！ | arigatō gozaimasu. a, nihon no okashi desu ne | Thank you very much. Oh, Japanese sweets!
+  はい。カナダのお菓子は、うちの猫の中です。 | hai. kanada no okashi wa, uchi no neko no naka desu | Yes. The Canadian sweets are inside our cat.
+order: Put the visit in order.
+  はじめまして。
+  お国はどちらですか。
+  つまらない物ですが。
+  ありがとうございます。
+gap: Choose the piece.
+  隣[の]ブラウンです。 | を | も = I am Brown from next door.
+  カナダ[です]。 | では | と = I am from Canada.
+build: Put the pieces in order.
+  これ は 日本 の お菓子 です。 | kore wa nihon no okashi desu | These are Japanese sweets.
+  隣 の 人 は 新しい 先生 です。 | tonari no hito wa atarashii sensei desu | The person next door is the new teacher.
+? つまらない物 is literally “a boring thing”. Why say so of a gift? | to be modest | because it is boring | to get it back | to joke | Today many say 気持ちだけですが, just a thought.
+sort: Who says it?
+  The guest: つまらない物ですが
+  The host: ありがとうございます ; お国はどちらですか
+
+= Here, there, where | Point to places.
+|Near me|Near you|Far|Question
+|これ, この|それ, その|あれ, あの|どれ, どの which
+|ここ here|そこ there|あそこ over there|どこ where
+|こちら|そちら|あちら|どちら, polite
+voc: Places
+  あそこ | asoko | over there
+  どれ | dore | which one, of several
+  銀行 | ginkō | bank
+  病院 | byōin | hospital
+  学校 | gakkō | school
+  郵便局 | yūbinkyoku | post office
+  お手洗い | otearai | toilet, polite
+  どの | dono | which ..., before a noun
+  建物 | tatemono | building
+gap: Choose the piece.
+  銀行は[あそこ]です。 | あの | あれの = The bank is over there.
+  田中さんの車は[どれ]ですか。 | どの | どこの = Which is Mr. Tanaka’s car?
+  [この]学校は大きいです。 | これ | ここ = This school is big.
+build: Put the pieces in order.
+  お手洗い は どこ です か。 | otearai wa doko desu ka | Where is the toilet?
+  病院 は あそこ です。 | byōin wa asoko desu | The hospital is over there.
+match: Match the word and its question.
+  これ = どれ
+  この本 = どの本
+  ここ = どこ
+  こちら = どちら
+? The four beginnings こ, そ, あ, ど always mean ... | near me, near you, far, which | one, two, three, four | big to small | past to future | One pattern for all: こそあど.
+sort: Thing or place?
+  Thing: これ ; どれ
+  Place: ここ ; あそこ ; どこ
+
+= Whose is this? | Say mine, yours, Tanaka’s.
+の without a noun stands for the thing: これは**わたしの**です, this is mine.
+voc: Things on a desk
+  鍵 | kagi | key
+  財布 | saifu | wallet
+  傘 | kasa | umbrella
+  眼鏡 | megane | glasses
+  ペン | pen | pen
+  机 | tsukue | desk
+  椅子 | isu | chair
+voc: Then, somebody
+  じゃあ | jā | well then
+  だれか | dareka | somebody
+  ぼく | boku | I, said by men and boys
+gap: Choose the piece.
+  この傘は[だれの]ですか。 | だれが | だれと = Whose is this umbrella?
+  これは山田さん[の]じゃないです。 | を | も = This is not Mr. Yamada’s.
+talk: At the end of the party
+  Ken: この眼鏡はだれのですか。 | kono megane wa dare no desu ka | Whose glasses are these?
+  Aiko: わたしのじゃないです。 | watashi no ja nai desu | Not mine.
+  Ken: じゃあ、田中さんのですか。 | jā, tanaka-san no desu ka | Then are they Mr. Tanaka’s?
+  Tanaka: ぼくの眼鏡はどこですか。だれか、ぼくの眼鏡 ... | boku no megane wa doko desu ka. dareka, boku no megane | Where are my glasses? Somebody, my glasses ...
+build: Put the pieces in order.
+  この 財布 は わたし の です。 | kono saifu wa watashi no desu | This wallet is mine.
+  机 の 上 の 鍵 は だれ の です か。 | tsukue no ue no kagi wa dare no desu ka | Whose is the key on the desk?
+match: Match the long and the short.
+  わたしの傘 = わたしの
+  先生の車 = 先生の
+  だれの本 = だれの
+  新しいペン = 新しいの
+? 新しいの: what does の do after an adjective? | it stands for “one”: the new one | it says “of” | it asks | it denies | the new one.
+sort: Who says “I” this way?
+  Anyone: わたし
+  Mostly men and boys: ぼく ; おれ, rough
+
+= A department store | Ask for floors. | talk
+voc: Floors
+  一階 | ikkai | first floor, ground level
+  二階 | nikai | second floor
+  三階 | sangai | third floor
+  地下 | chika | basement
+  売り場 | uriba | sales floor, department
+  靴 | kutsu | shoes
+  服 | fuku | clothes
+  来週 | raishū | next week
+  食べ物 | tabemono | food
+talk: At the information desk
+  Sara: すみません、靴の売り場は何階ですか。 | sumimasen, kutsu no uriba wa nangai desu ka | Excuse me, on what floor is the shoe department?
+  Clerk: 四階でございます。 | yonkai de gozaimasu | It is on the fourth floor.
+  Sara: 食べ物は？ | tabemono wa? | And food?
+  Clerk: 地下でございます。 | chika de gozaimasu | In the basement.
+  Sara: じゃあ、地下です。靴は来週です。 | jā, chika desu. kutsu wa raishū desu | Then the basement. Shoes are for next week.
+gap: Choose the word.
+  服の[売り場]はどこですか。 | 地下 | 一階 = Where is the clothes department?
+  お手洗いは二[階]です。 | 歳 | 人 = The toilet is on the second floor.
+match: Match the number and the reading.
+  1階 = ikkai
+  3階 = sangai
+  6階 = rokkai
+  何階 = nangai
+build: Put the pieces in order.
+  靴 は 何階 です か。 | kutsu wa nangai desu ka | On what floor are the shoes?
+  レストラン は 八階 です。 | resutoran wa hakkai desu | The restaurants are on the eighth floor.
+? でございます is said by the clerk. What is it? | a very polite です | the past of です | a question | a place | You need only understand it.
+sort: What is in the basement of a Japanese department store?
+  Usually: 食べ物 ; お菓子
+  Upstairs: 靴 ; 服 ; レストラン
+
+= Guess the thing | Describe without naming. | talk
+voc: The game
+  物 | mono | thing
+  動物 | dōbutsu | animal
+  色 | iro | color
+  赤い | akai | red
+  白い | shiroi | white
+  黒い | kuroi | black
+  何色 | nani-iro | what color
+voc: Blue, night, apple
+  青い | aoi | blue
+  りんご | ringo | apple
+  夜 | yoru | night
+talk: Three questions
+  Aiko: 動物ですか。 | dōbutsu desu ka | Is it an animal?
+  Ken: はい、動物です。 | hai, dōbutsu desu | Yes, it is an animal.
+  Aiko: 何色ですか。 | nani-iro desu ka | What color is it?
+  Ken: 白と黒です。 | shiro to kuro desu | White and black.
+  Aiko: パンダですね。 | panda desu ne | A panda, right?
+  Ken: いいえ、うちの猫です。 | iie, uchi no neko desu | No, our cat.
+gap: Choose the piece.
+  これは何[色]ですか。 | 人 | 語 = What color is this?
+  りんごは[赤い]です。 | 黒い | 白い = The apple is red.
+match: Match the thing and its color.
+  雪 = 白い
+  夜 = 黒い
+  りんご = 赤い
+  空 = 青い
+build: Put the pieces in order.
+  あの 赤い 車 は だれ の です か。 | ano akai kuruma wa dare no desu ka | Whose is that red car?
+  わたし の 傘 は 黒い です。 | watashi no kasa wa kuroi desu | My umbrella is black.
+? A Japanese traffic light says “go” in 青. What does 青い cover? | blue, and some greens | red | only the sky | white | An old word wider than “blue”.
+sort: Color with い or without?
+  With い: 赤い ; 青い ; 白い
+  Without, a noun: 緑, green ; ピンク
+
+= Lost property | Read notices about lost things. | read
+voc: Lost things
+  忘れ物 | wasuremono | something left behind
+  交番 | kōban | police box
+  電話 | denwa | telephone
+  昨日 | kinō | yesterday
+  中 | naka | inside
+  電車 | densha | train
+  写真 | shashin | photograph
+  足 | ashi | foot, leg
+  あたたかい | atatakai | warm
+read: On the board at the station
+  昨日の忘れ物です。 | kinō no wasuremono desu | Yesterday’s lost property.
+  一、黒い傘、二十三本。 | ichi, kuroi kasa, nijūsan-bon | One: black umbrellas, twenty-three.
+  二、赤い財布。中は写真です。お金じゃないです。 | ni, akai saifu. naka wa shashin desu. okane ja nai desu | Two: a red wallet. Inside there are photographs, not money.
+  三、小さい靴、一つ。だれの足ですか。 | san, chiisai kutsu, hitotsu. dare no ashi desu ka | Three: one small shoe. Whose foot is it?
+  四、カレー。あたたかいです。 | yon, karē. atatakai desu | Four: a curry. It is warm.
+match: Match the thing and the detail.
+  傘 = 二十三本
+  財布 = 写真
+  靴 = 一つだけ
+  カレー = あたたかい
+sort: Colors in the text
+  Black: 傘
+  Red: 財布
+gap: Choose the piece.
+  財布の[中]は写真です。 | 上手 | 昨日 = Inside the wallet are photographs.
+  これはわたしの傘[じゃないです]。 | ですか | でしたか = This is not my umbrella.
+build: Put the pieces in order.
+  忘れ物 は 赤い 財布 です。 | wasuremono wa akai saifu desu | The lost thing is a red wallet.
+  交番 は 駅 の 前 です。 | kōban wa eki no mae desu | The police box is in front of the station.
+? The curry is warm. What does that mean? | it was left a moment ago | it is spicy | it is summer | it is for sale | Run after the owner!
+
+= There is: あります and います | Say what exists.
+**います** for people and animals, **あります** for things and plants. The one that exists takes **が**; the place takes **に**: 駅の前**に**銀行**が**あります。
+voc: Existing
+  あります | arimasu | there is, of things
+  います | imasu | there is, of people and animals
+  公園 | kōen | park
+  店 | mise | shop
+  木 | ki | tree
+  子供 | kodomo | child
+  何もありません | nani mo arimasen | there is nothing
+  時間 | jikan | time
+  魚 | sakana | fish
+gap: Choose the piece.
+  公園に子供が[います]。 | あります | です = There are children in the park.
+  机の上に本が[あります]。 | います | でした = There is a book on the desk.
+  駅の前[に]店があります。 | を | も = There is a shop in front of the station.
+  猫[が]います。 | を | に = There is a cat.
+sort: あります or います?
+  あります: 銀行 ; 花 ; 時間
+  います: 犬 ; 先生 ; 魚, in the pond
+build: Put the pieces in order.
+  公園 に 大きい 木 が あります。 | kōen ni ōkii ki ga arimasu | There is a big tree in the park.
+  トイレ に だれか います。 | toire ni dareka imasu | There is somebody in the toilet.
+match: Match yes and no.
+  あります = ありません
+  います = いません
+  何か, something = 何も ... ません
+  だれか, somebody = だれも ... ません
+? 魚があります and 魚がいます. Where are they? | on a plate, and in the water | both in the sea | both on a plate | in the sky | Alive takes います.
+
+= In front, behind, between | Place things.
+Place words follow の: 机**の上**, on the desk; 駅**の前**, in front of the station.
+voc: Place words
+  後ろ | ushiro | behind
+  右 | migi | right
+  左 | hidari | left
+  間 | aida | between
+  隣 | tonari | next to
+  近く | chikaku | near, vicinity
+  外 | soto | outside
+voc: Shops
+  本屋 | hon’ya | bookshop
+  花屋 | hanaya | flower shop
+  箱 | hako | box
+  遠い | tōi | far
+match: Match the opposites.
+  上 = 下
+  前 = 後ろ
+  右 = 左
+  中 = 外
+  近い = 遠い
+gap: Choose the word.
+  銀行は駅の[隣]です。 | 右手 | 何 = The bank is next to the station.
+  猫は箱の[中]にいます。 | 円 | 歳 = The cat is in the box.
+  花屋は本屋とパン屋の[間]です。 | 上手 | 時 = The flower shop is between the bookshop and the bakery.
+build: Put the pieces in order.
+  車 の 後ろ に 犬 が います。 | kuruma no ushiro ni inu ga imasu | There is a dog behind the car.
+  この 近く に 郵便局 が あります か。 | kono chikaku ni yūbinkyoku ga arimasu ka | Is there a post office near here?
+? 本屋, パン屋, 花屋: what does 屋 say? | shop, and its keeper | house for sale | room | street | 魚屋, fishmonger.
+sort: Which can stand after の as a place?
+  Yes: 前 ; 下 ; 間
+  No: 赤い ; です
+
+= How many? Counters | Count people, thin things, flat things and more.
+Japanese counts with a small word that fits the shape. The number goes after the noun: 猫が**二匹**います。
+|Counter|For|1, 2, 3
+|つ|things in general|一つ 二つ 三つ
+|人|people|ひとり ふたり さんにん
+|本|long things: pens, bottles|いっぽん にほん さんぼん
+|枚|flat things: paper, shirts|いちまい にまい さんまい
+|匹|small animals|いっぴき にひき さんびき
+|冊|books|いっさつ にさつ さんさつ
+|杯|cups, glasses|いっぱい にはい さんばい
+voc: Counted things
+  一本 | ippon | one long thing
+  二枚 | nimai | two flat things
+  三匹 | sanbiki | three small animals
+  一杯 | ippai | one cup; full
+  紙 | kami | paper
+  切手 | kitte | postage stamp
+  ビール | bīru | beer
+  シャツ | shatsu | shirt
+  何本 | nanbon | how many long things
+match: Match the thing and its counter.
+  ペン = 本
+  切手 = 枚
+  犬 = 匹
+  コーヒー = 杯
+  雑誌, magazine = 冊
+gap: Choose the piece.
+  ビールを二[本]ください。 | 枚 | 人 = Two bottles of beer, please.
+  切手を五[枚]ください。 | 匹 | 冊 = Five stamps, please.
+  猫が三[匹]います。 | 人 | 杯 = There are three cats.
+build: Put the pieces in order.
+  公園 に 子供 が 五人 います。 | kōen ni kodomo ga gonin imasu | There are five children in the park.
+  コーヒー を 二杯 ください。 | kōhī o nihai kudasai | Two coffees, please.
+? You forget the right counter. What saves you? | ひとつ, ふたつ, みっつ | silence | 一, 二, 三 alone | English | Good for all things up to ten, but not for people.
+sort: 本 or 枚?
+  本: 傘 ; バナナ ; 木
+  枚: シャツ ; 写真 ; 皿, plate
+
+= My town | Read about a small town. | read
+voc: The town
+  町 | machi | town
+  川 | kawa | river
+  橋 | hashi | bridge
+  神社 | jinja | Shinto shrine
+  お寺 | otera | Buddhist temple
+  人口 | jinkō | population
+  静か | shizuka | quiet
+  鳥 | tori | bird
+  だから | dakara | so, therefore
+  羽 | wa | counter for birds
+read: Mori
+  わたしの町に駅がありません。 | watashi no machi ni eki ga arimasen | There is no station in my town.
+  コンビニもありません。川と橋と神社があります。 | konbini mo arimasen. kawa to hashi to jinja ga arimasu | There is no convenience store either. There are a river, a bridge and a shrine.
+  神社に大きい木があります。木の中に鳥が三百羽います。 | jinja ni ōkii ki ga arimasu. ki no naka ni tori ga sanbyappa imasu | At the shrine there is a big tree. In the tree there are three hundred birds.
+  人は二百人です。 | hito wa nihyakunin desu | There are two hundred people.
+  だから、とても静かな町じゃないです。 | dakara, totemo shizuka na machi ja nai desu | So it is not a very quiet town.
+sort: What is there in Mori?
+  There is: 川 ; 橋 ; 神社
+  There is not: 駅 ; コンビニ
+match: Match the number and the one counted.
+  三百羽 = 鳥
+  二百人 = 人
+  一本 = 大きい木
+  ゼロ = 駅
+gap: Choose the piece.
+  町[に]神社があります。 | を | で = There is a shrine in the town.
+  駅が[ありません]。 | いません | じゃないです = There is no station.
+build: Put the pieces in order.
+  木 の 中 に 鳥 が います。 | ki no naka ni tori ga imasu | There are birds in the tree.
+  川 の 近く に お寺 が あります。 | kawa no chikaku ni otera ga arimasu | There is a temple near the river.
+? Why is the town not quiet? | the birds outnumber the people | the station | the bridge | the shops | Three hundred against two hundred.
+
+= Where is the cat? | Search a room. | talk
+voc: The room
+  部屋 | heya | room
+  窓 | mado | window
+  冷蔵庫 | reizōko | refrigerator
+  ベッド | beddo | bed
+  ドア | doa | door
+  棚 | tana | shelf
+  押し入れ | oshiire | closet for bedding
+  ふとん | futon | futon, Japanese bedding
+talk: Ten minutes before the taxi
+  Ken: ミミはどこ？ベッドの下？ | mimi wa doko? beddo no shita? | Where is Mimi? Under the bed?
+  Aiko: いません。 | imasen | Not there.
+  Ken: 棚の上？押し入れの中？ | tana no ue? oshiire no naka? | On the shelf? In the closet?
+  Aiko: いません。あ、冷蔵庫の前に ... | imasen. a, reizōko no mae ni | Not there. Ah, in front of the refrigerator ...
+  Ken: いますか！ | imasu ka | Is she there?
+  Aiko: いいえ、魚がありません。 | iie, sakana ga arimasen | No, the fish is not there.
+order: Put the search in order.
+  ベッドの下
+  棚の上
+  押し入れの中
+  冷蔵庫の前
+gap: Choose the piece.
+  ミミは部屋に[いません]。 | ありません | です中 = Mimi is not in the room.
+  窓[の]近くに椅子があります。 | に | を = There is a chair near the window.
+build: Put the pieces in order.
+  ドア の 後ろ に だれ が います か。 | doa no ushiro ni dare ga imasu ka | Who is behind the door?
+  冷蔵庫 の 中 に 何 も ありません。 | reizōko no naka ni nani mo arimasen | There is nothing in the refrigerator.
+? Among family Ken says どこ？ without ですか. What does that show? | closeness | anger | a mistake | the past | Plain speech, the theme of Stage 2.
+match: Match the thing and its usual place.
+  牛乳, milk = 冷蔵庫の中
+  ふとん = 押し入れの中
+  本 = 棚の上
+  靴 = ドアの近く
+sort: います or ありません in the scene?
+  Missing cat: いません
+  Missing fish: ありません
+
+= Adjectives with い | Describe and deny.
+|Form|高い, high, dear|いい, good
+|is|高い**です**|いいです
+|is not|高**くない**です|**よくない**です
+|was|高**かった**です|**よかった**です
+|was not|高**くなかった**です|よくなかったです
+voc: い adjectives
+  高い | takai | high; expensive
+  安い | yasui | cheap
+  古い | furui | old, of things
+  おもしろい | omoshiroi | interesting, funny
+  つまらない | tsumaranai | boring
+  難しい | muzukashii | difficult
+  寒い | samui | cold, of weather
+voc: Film and weather
+  映画 | eiga | film
+  天気 | tenki | weather
+  暑い | atsui | hot, of weather
+gap: Choose the form.
+  この本は[おもしろくない]です。 | おもしろいじゃない | おもしろなく = This book is not interesting.
+  昨日は[寒かった]です。 | 寒いでした | 寒くて = Yesterday was cold.
+  天気は[よくない]です。 | いくない | いいない = The weather is not good.
+match: Match the opposites.
+  高い = 安い
+  新しい = 古い
+  おもしろい = つまらない
+  大きい = 小さい
+  寒い = 暑い
+build: Put the pieces in order.
+  日本語 は 難しくない です。 | nihongo wa muzukashikunai desu | Japanese is not difficult.
+  映画 は とても おもしろかった です。 | eiga wa totemo omoshirokatta desu | The film was very interesting.
+? What is wrong with 高いでした? | the adjective itself goes into the past | it is too polite | でした is a question | nothing | 高かったです.
+sort: Now or then?
+  Now: 安いです ; 古くないです
+  Then: 安かったです ; 古くなかったです
+
+= Adjectives with な | Use the second group.
+These behave like nouns: きれい**です**, きれい**じゃない**です. Before a noun they take **な**: きれい**な**花.
+|い adjective|な adjective
+|高い山|きれい**な**山
+|高くないです|きれいじゃないです
+|高かったです|きれいでした
+voc: な adjectives
+  静か | shizuka | quiet
+  にぎやか | nigiyaka | lively
+  有名 | yūmei | famous
+  元気 | genki | well, full of energy
+  便利 | benri | convenient
+  親切 | shinsetsu | kind
+  大変 | taihen | hard, tough
+  京都 | kyōto | Kyoto
+  みんな | minna | everybody
+gap: Choose the form.
+  京都は[有名な]町です。 | 有名い | 有名の = Kyoto is a famous town.
+  山田さんは[親切]です。 | 親切い | 親切な = Mr. Yamada is kind.
+  この町は[静かじゃない]です。 | 静かくない | 静かなくて = This town is not quiet.
+sort: い or な?
+  い: 高い ; 難しい ; 寒い
+  な: 静か ; きれい ; 有名
+build: Put the pieces in order.
+  きれいな 花 です ね。 | kirei na hana desu ne | Pretty flowers, aren’t they?
+  東京 は にぎやかな 町 です。 | tōkyō wa nigiyaka na machi desu | Tokyo is a lively town.
+match: Match the person and the adjective.
+  八十歳、毎日テニス = 元気
+  みんなの名前を知っています = 親切
+  テレビに毎日います = 有名
+  子供が五人います = 大変
+? きれい ends in い. Why is it a な adjective? | きれい was borrowed, and い is part of it | it is an error | it has no past | it is a verb | Also 有名, 嫌い.
+
+= More than, most | Compare.
+|Turn|Example
+|AはBより ...|東京は京都**より**大きいです。
+|Aのほうが ...|猫**のほうが**好きです。
+|いちばん|富士山は日本で**いちばん**高いです。
+|AとBとどちらが|犬と猫と**どちら**が好きですか。
+voc: Comparing
+  より | yori | than
+  ほう | hō | side, the ... one of two
+  いちばん | ichiban | most, number one
+  どちら | dochira | which of two
+  同じ | onaji | same
+  世界 | sekai | world
+  もっと | motto | more
+voc: Fast, winter, but
+  速い | hayai | fast
+  冬 | fuyu | winter
+  でも | demo | but
+gap: Choose the piece.
+  電車はバス[より]速いです。 | ほう | で = The train is faster than the bus.
+  富士山は日本で[いちばん]高いです。 | もっと | より = Mount Fuji is the highest in Japan.
+  夏と冬と[どちら]が好きですか。 | どこ | なに = Which do you like better, summer or winter?
+build: Put the pieces in order.
+  兄 は 父 より 大きい です。 | ani wa chichi yori ōkii desu | My brother is bigger than my father.
+  コーヒー の ほう が 好き です。 | kōhī no hō ga suki desu | I like coffee better.
+talk: Two shops
+  Sara: この店とあの店と、どちらが安いですか。 | kono mise to ano mise to, dochira ga yasui desu ka | Which is cheaper, this shop or that one?
+  Ken: あの店のほうが安いです。でも、この店のほうがおいしいです。 | ano mise no hō ga yasui desu. demo, kono mise no hō ga oishii desu | That one is cheaper. But this one is tastier.
+  Sara: じゃあ、もっと遠い店は？ | jā, motto tōi mise wa? | Then what about a shop farther away?
+  Ken: いちばんおいしいです。今日は休みです。 | ichiban oishii desu. kyō wa yasumi desu | It is the best of all. Today it is closed.
+? Japanese has no “-er” on the adjective. What carries the comparison? | より, ほう, いちばん | the length of the vowel | the past form | です | The adjective stays the same.
+match: Match the word and the English.
+  もっと = more
+  いちばん = most
+  同じ = same
+  より = than
+sort: Of two or of many?
+  Two: どちら ; ほう
+  Many: どれ ; いちばん
+
+= Joined adjectives | Say big and cheap.
+|First word|Joined|Example
+|い adjective|**くて**|安**くて**おいしい店, a cheap and good shop
+|な adjective, noun|**で**|静か**で**きれいな町
+|いい|**よくて**|頭がよくて、親切です。
+For a contrast use が or でも: 高いです**が**、おいしいです。
+voc: Two qualities
+  頭がいい | atama ga ii | clever
+  明るい | akarui | bright, cheerful
+  暗い | kurai | dark, gloomy
+  広い | hiroi | wide, spacious
+  狭い | semai | narrow, cramped
+  短い | mijikai | short
+  長い | nagai | long
+  頭 | atama | head
+gap: Choose the form.
+  この部屋は[広くて]、明るいです。 | 広いで | 広いくて = This room is spacious and bright.
+  京都は[きれいで]、静かです。 | きれいくて | きれいなくて = Kyoto is beautiful and quiet.
+  高いです[が]、おいしいです。 | で | の = It is expensive, but delicious.
+build: Put the pieces in order.
+  姉 は 頭 が よくて 親切 です。 | ane wa atama ga yokute shinsetsu desu | My sister is clever and kind.
+  わたし の 部屋 は 狭くて 暗い です。 | watashi no heya wa semakute kurai desu | My room is cramped and dark.
+match: Match the opposites.
+  明るい = 暗い
+  広い = 狭い
+  長い = 短い
+  にぎやか = 静か
+? 安くておいしい praises. 安いですがおいしいです says ... | cheap, but good all the same | cheap and bad | good because cheap | not cheap | が sets one against the other.
+sort: Join with くて or で?
+  くて: 古い ; 寒い
+  で: 便利 ; 有名 ; 学生
+
+= Look back: rooms for rent | Read three adverts and choose. | read
+voc: Adverts
+  アパート | apāto | apartment, simple building
+  家賃 | yachin | rent
+  歩いて | aruite | on foot
+  五分 | gofun | five minutes
+  一万円 | ichiman-en | ten thousand yen
+  ピアノ | piano | piano
+  お風呂 | ofuro | bath
+  みそ汁 | misoshiru | miso soup
+  家 | ie | house
+read: Three rooms
+  一、駅から歩いて三分。新しくて明るい部屋です。家賃は九万円。とても狭いです。 | ichi, eki kara aruite sanpun. atarashikute akarui heya desu. yachin wa kyūman-en. totemo semai desu | One: three minutes on foot from the station. A new and bright room. The rent is 90,000 yen. It is very small.
+  二、駅から歩いて四十分。広くて静かな家です。家賃は四万円。近くに山があります。店はありません。 | ni, eki kara aruite yonjuppun. hirokute shizuka na ie desu. yachin wa yonman-en. chikaku ni yama ga arimasu. mise wa arimasen | Two: forty minutes on foot from the station. A spacious and quiet house. The rent is 40,000 yen. There is a mountain nearby. There are no shops.
+  三、おばあさんの家の二階。家賃は二万円。ピアノと猫とみそ汁があります。 | san, obāsan no ie no nikai. yachin wa niman-en. piano to neko to misoshiru ga arimasu | Three: the second floor of an old lady’s house. The rent is 20,000 yen. There are a piano, a cat and miso soup.
+match: Match the person and the room.
+  会社員、時間がありません = 一
+  家族、車があります = 二
+  学生、お金がありません = 三
+  ピアニスト、お金がありません = 三 too, for the piano
+gap: Use what this category taught.
+  二の家は一の部屋[より]広いです。 | ほう | から = House two is more spacious than room one.
+  三の家に猫が[います]。 | あります | です = In house three there is a cat.
+  二の家は[静かで]広いです。 | 静かくて | 静かいで = House two is quiet and spacious.
+spot: Find the wrong lines.
+  公園に犬がいます。
+  * 机の上に猫があります。 :: a living cat: います
+  この部屋は安くないです。
+  * 映画はおもしろいでした。 :: おもしろかったです
+  * 京都はきれい町です。 :: before a noun: きれいな町
+build: Put the pieces in order.
+  三 の 部屋 が いちばん 安い です。 | san no heya ga ichiban yasui desu | Room three is the cheapest.
+  駅 から 歩いて 三分 です。 | eki kara aruite sanpun desu | It is three minutes on foot from the station.
+? What does advert one say last, and quietly? | the room is very small | the rent | the light | the station | The good first, the bad at the end.
+sort: Which room?
+  一: 新しい ; 駅の近く
+  二: 山 ; 静か
+  三: みそ汁 ; 二万円

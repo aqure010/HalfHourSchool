@@ -1,0 +1,694 @@
+= Polite verbs: ます | Say what you do.
+A verb ends the sentence. The polite form ends in **ます** for now-in-general and for the future. It never changes with the person.
+|Form|食べます, to eat|行きます, to go
+|do, will do|食べ**ます**|行き**ます**
+|do not|食べ**ません**|行き**ません**
+|did|食べ**ました**|行き**ました**
+|did not|食べ**ませんでした**|行き**ませんでした**
+voc: First verbs
+  食べます | tabemasu | eat
+  飲みます | nomimasu | drink
+  見ます | mimasu | see, watch
+  聞きます | kikimasu | listen; ask
+  読みます | yomimasu | read
+  書きます | kakimasu | write
+  寝ます | nemasu | sleep, go to bed
+  起きます | okimasu | get up
+  明日 | ashita | tomorrow
+  肉 | niku | meat
+match: Match do and do not.
+  食べます = 食べません
+  見ます = 見ません
+  寝ます = 寝ません
+  飲みます = 飲みません
+gap: Choose the form.
+  明日、映画を[見ます]。 | 見ました | 見ませんでした = Tomorrow I will watch a film.
+  わたしは肉を[食べません]。 | 食べじゃない | 食べませんでした = I do not eat meat.
+build: Put the pieces in order.
+  毎日 コーヒー を 飲みます。 | mainichi kōhī o nomimasu | I drink coffee every day.
+  父 は テレビ を 見ません。 | chichi wa terebi o mimasen | My father does not watch television.
+? 食べます can mean “I eat”, “she eats”, “they will eat”. What tells you which? | the situation | the ending of the verb | the tone of voice | nothing ever tells | Japanese leaves out what is clear.
+sort: Eyes, ears or mouth?
+  Eyes: 見ます ; 読みます
+  Ears: 聞きます
+  Mouth: 食べます ; 飲みます
+
+= The object: を | Mark what the verb acts on.
+**を** (said o) follows the object: パン**を**食べます. **します**, do, turns nouns into verbs: 勉強**します**, study; 電話**します**, phone.
+voc: Doing
+  します | shimasu | do
+  勉強します | benkyō shimasu | study
+  電話します | denwa shimasu | make a phone call
+  買います | kaimasu | buy
+  作ります | tsukurimasu | make
+  話します | hanashimasu | speak
+  新聞 | shinbun | newspaper
+  音楽 | ongaku | music
+  で | de | at, in (where one does something); by means of
+  手紙 | tegami | letter
+gap: Choose the piece.
+  音楽[を]聞きます。 | が | に = I listen to music.
+  日本語を[勉強します]。 | 勉強です | 勉強を = I study Japanese.
+  母はケーキを[作ります]。 | 買いです | 話します = My mother makes a cake.
+match: Match the noun and its verb.
+  新聞 = 読みます
+  音楽 = 聞きます
+  手紙, letter = 書きます
+  写真 = 撮ります, take
+  ケーキ = 作ります
+build: Put the pieces in order.
+  スーパー で 肉 を 買います。 | sūpā de niku o kaimasu | I buy meat at the supermarket.
+  何 を 飲みます か。 | nani o nomimasu ka | What will you drink?
+? を is written differently from お. When do you write を? | only for the object mark | at the start of words | in katakana | whenever you hear o | One sign, one job.
+sort: With します or not?
+  With します: 勉強 ; 電話 ; 料理, cooking
+  Own verb: 食べます ; 買います
+
+= Going: に, へ, で | Say where to and how.
+**行きます** go, **来ます** come, **帰ります** go home. The goal takes **に** or **へ** (said e); the means takes **で**: 電車**で**行きます.
+voc: Moving
+  行きます | ikimasu | go
+  来ます | kimasu | come
+  帰ります | kaerimasu | go home, return
+  自転車 | jitensha | bicycle
+  バス | basu | bus
+  地下鉄 | chikatetsu | subway
+  会社 | kaisha | company, office
+  友達 | tomodachi | friend
+  遊びます | asobimasu | play, have fun
+gap: Choose the piece.
+  学校[に]行きます。 | を | が = I go to school.
+  バス[で]行きます。 | に | を = I go by bus.
+  八時に家に[帰ります]。 | 来ます | 買います = I go home at eight.
+build: Put the pieces in order.
+  毎日 自転車 で 会社 に 行きます。 | mainichi jitensha de kaisha ni ikimasu | Every day I go to the office by bicycle.
+  明日 友達 が うち に 来ます。 | ashita tomodachi ga uchi ni kimasu | Tomorrow a friend is coming to my place.
+match: Match the sentence and the place of the speaker.
+  うちに来ます = the speaker is at home
+  うちに行きます = the speaker is elsewhere, not his home
+  うちに帰ります = he goes back to his own home
+  歩いて行きます = on foot
+? Who can say 日本に帰ります? | a person at home there | any tourist with a ticket | only the pilot of the plane | nobody at all | 帰ります is to return where one belongs.
+sort: に or で?
+  に, the goal: 東京 ... 行きます ; 家 ... 帰ります
+  で, the means or place of action: 車 ... 行きます ; 公園 ... 遊びます
+
+= Where one acts: で or に | Keep the two apart.
+|に|で
+|where something **is**: 公園**に**います|where something is **done**: 公園**で**走ります
+|goal: 駅**に**行きます|means: 箸**で**食べます
+|time: 七時**に**起きます|material, group: 三人**で**
+voc: Doing in places
+  走ります | hashirimasu | run
+  泳ぎます | oyogimasu | swim
+  働きます | hatarakimasu | work
+  住んでいます | sunde imasu | live, reside
+  図書館 | toshokan | library
+  プール | pūru | swimming pool
+  箸 | hashi | chopsticks
+  いつ | itsu | when
+  台所 | daidokoro | kitchen
+gap: Choose the piece.
+  図書館[で]勉強します。 | に | を = I study at the library.
+  母は台所[に]います。 | で | を = My mother is in the kitchen.
+  箸[で]食べます。 | に | が = I eat with chopsticks.
+  京都[に]住んでいます。 | で | を = I live in Kyoto.
+sort: に or で?
+  に: 銀行 ... あります ; 椅子 ... 座ります, sit
+  で: プール ... 泳ぎます ; 会社 ... 働きます
+build: Put the pieces in order.
+  姉 は 病院 で 働きます。 | ane wa byōin de hatarakimasu | My sister works at a hospital.
+  三人 で 公園 に 行きます。 | sannin de kōen ni ikimasu | The three of us go to the park.
+match: Match the piece and the question.
+  七時に = いつ, when
+  駅で = どこで, where
+  バスで = 何で, by what
+  母と = だれと, with whom
+? 図書館にいます and 図書館で寝ます. Which one is a problem for the librarian? | the second | the first | both | neither | Being there is fine; sleeping is an action.
+
+= A day in one breath | Read about a baker’s day. | read
+voc: The day
+  朝 | asa | morning
+  昼 | hiru | noon, daytime
+  夜 | yoru | night
+  パン屋 | pan’ya | bakery; baker
+  お客さん | okyaku-san | customer, guest
+  夫 | otto | my husband
+  猫 | neko | cat
+  最初 | saisho | first
+  言います | iimasu | say
+read: Mrs. Mori, the baker
+  わたしは朝三時に起きます。夜じゃないです。朝です。 | watashi wa asa sanji ni okimasu. yoru ja nai desu. asa desu | I get up at three in the morning. It is not night. It is morning.
+  パンを二百個作ります。 | pan o nihyakko tsukurimasu | I make two hundred loaves.
+  七時に最初のお客さんが来ます。猫です。 | shichiji ni saisho no okyaku-san ga kimasu. neko desu | At seven the first customer comes. It is a cat.
+  昼に夫と話します。夫は夜働きます。 | hiru ni otto to hanashimasu. otto wa yoru hatarakimasu | At noon I talk with my husband. My husband works at night.
+  わたしたちは昼に「おはよう」と「おやすみ」を言います。 | watashitachi wa hiru ni “ohayō” to “oyasumi” o iimasu | At noon we say “good morning” and “good night”.
+order: Put the day in order.
+  三時に起きます
+  パンを作ります
+  猫が来ます
+  夫と話します
+gap: Choose the piece.
+  七時[に]お客さんが来ます。 | で | を = A customer comes at seven.
+  パンを二百個[作ります]。 | 来ます | 言います = I make two hundred loaves.
+build: Put the pieces in order.
+  夫 は 夜 働きます。 | otto wa yoru hatarakimasu | My husband works at night.
+  最初 の お客さん は 猫 です。 | saisho no okyaku-san wa neko desu | The first customer is a cat.
+? Why both greetings at noon? | one gets up, one goes to bed | they like to joke with each other | noon is midnight for both | they forget the hour | His morning is her evening.
+sort: Mrs. Mori or her husband?
+  Mrs. Mori: 朝働きます
+  Her husband: 夜働きます
+
+= The clock | Tell the time.
+Hours: number + **時**; minutes: + **分** (fun, pun); half: **半**. 三時**半**, half past three. At: **に**.
+voc: Time words
+  今 | ima | now
+  四時 | yoji | four o’clock
+  九時 | kuji | nine o’clock
+  十分 | juppun | ten minutes
+  半 | han | half
+  何時 | nanji | what time
+  何分 | nanpun | how many minutes
+voc: From, to
+  から | kara | from
+  まで | made | until, as far as
+  時間 | jikan | hour, as a length; time
+match: Match the clock and the words.
+  4:10 = 四時十分
+  9:30 = 九時半
+  7:15 = 七時十五分
+  12:00 = 十二時
+  1:05 = 一時五分
+gap: Choose the piece.
+  七時[半]に起きます。 | 分 | 人 = I get up at half past seven.
+  映画は何時[から]ですか。 | を | と = From what time is the film?
+  九時から五時[まで]働きます。 | に | も = I work from nine to five.
+build: Put the pieces in order.
+  今 何時 です か。 | ima nanji desu ka | What time is it now?
+  店 は 十時 から 八時 まで です。 | mise wa jūji kara hachiji made desu | The shop is open from ten to eight.
+? 五分, ごふん; 六分, ろっぷん; 十分, じゅっぷん. What changes with the number? | fun or pun | the kanji | nothing | the hour | 1, 3, 4, 6, 8, 10 take pun.
+sort: Point of time or stretch?
+  Point: 三時に ; 九時半
+  Stretch: 三時間 ; 十分間
+
+= Days, months, dates | Say when.
+|1日|2日|3日|4日|5日|10日|20日
+|ついたち|ふつか|みっか|よっか|いつか|とおか|はつか
+From 11 on mostly number + にち, but 14日 is じゅうよっか.
+voc: Dates
+  誕生日 | tanjōbi | birthday
+  何月 | nangatsu | what month
+  何日 | nannichi | what day of the month
+  今日 | kyō | today
+  今週 | konshū | this week
+  先週 | senshū | last week
+  来月 | raigetsu | next month
+  今年 | kotoshi | this year
+  今月 | kongetsu | this month
+  先月 | sengetsu | last month
+match: Match last, this, next.
+  先週 = last week
+  今週 = this week
+  来週 = next week
+  先月 = last month
+  来年 = next year
+gap: Choose the piece.
+  誕生日は五[月]三日です。 | 時 | 人 = My birthday is on the third of May.
+  日曜日[に]京都に行きます。 | で | を = On Sunday I go to Kyoto.
+  [明日]友達が来ます。 | 先週 | 昨日 = Tomorrow a friend is coming.
+build: Put the pieces in order.
+  お誕生日 は いつ です か。 | otanjōbi wa itsu desu ka | When is your birthday?
+  来月 日本 に 行きます。 | raigetsu nihon ni ikimasu | Next month I am going to Japan.
+sort: Takes に or not?
+  Takes に: 三時 ; 日曜日 ; 五月
+  No に: 今日 ; 明日 ; 来週
+? Why no に after 明日? | “today” words need none | the word is too short for it | it is a common mistake | the word takes で instead | Clock and calendar take に; “tomorrow” does not.
+
+= How often? | Tell habits.
+voc: How often
+  いつも | itsumo | always
+  よく | yoku | often; well
+  時々 | tokidoki | sometimes
+  あまり ... ません | amari ... masen | not very often
+  全然 ... ません | zenzen ... masen | not at all
+  毎朝 | maiasa | every morning
+  毎晩 | maiban | every evening
+  お酒 | osake | alcohol, sake
+  運動 | undō | physical exercise
+order: From most to least.
+  いつも行きます
+  よく行きます
+  時々行きます
+  あまり行きません
+  全然行きません
+gap: Choose the piece.
+  お酒は[全然]飲みません。 | いつも | 時々 = I do not drink alcohol at all.
+  [よく]映画を見ます。 | 全然 | あまり = I often watch films.
+  あまり肉を[食べません]。 | 食べます | 食べました = I do not eat meat very often.
+talk: At the doctor’s
+  Doctor: 運動しますか。 | undō shimasu ka | Do you exercise?
+  Ken: はい、よくします。 | hai, yoku shimasu | Yes, often.
+  Doctor: いつしますか。 | itsu shimasu ka | When do you?
+  Ken: ... 時々します。 | ... tokidoki shimasu | ... Sometimes.
+  Doctor: 今年は？ | kotoshi wa? | And this year?
+  Ken: 今年はまだ三月です。 | kotoshi wa mada sangatsu desu | This year it is still only March.
+build: Put the pieces in order.
+  毎朝 新聞 を 読みます。 | maiasa shinbun o yomimasu | I read the newspaper every morning.
+  弟 は あまり 勉強しません。 | otōto wa amari benkyō shimasen | My little brother does not study much.
+? あまり and 全然 call for which ending? | ません | ます | ました only | です | The denial comes at the end; wait for it.
+sort: Goes with ます or ません?
+  ます: いつも ; よく ; 時々
+  ません: あまり ; 全然
+
+= Shall we? Let’s | Invite someone. | talk
+|Form|Sense
+|行き**ませんか**|won’t you come? a gentle invitation
+|行き**ましょう**|let’s go
+|行き**ましょうか**|shall we go?; shall I ...?
+voc: Invitations
+  一緒に | issho ni | together
+  いいですね | ii desu ne | that sounds good
+  ちょっと ... | chotto | well, a little ..., a soft no
+  忙しい | isogashii | busy
+  暇 | hima | free, having time
+  また今度 | mata kondo | another time
+  会います | aimasu | meet, with に
+  昼ご飯 | hirugohan | lunch
+  お茶 | ocha | tea
+talk: Saturday?
+  Tom: 土曜日、暇ですか。 | doyōbi, hima desu ka | Are you free on Saturday?
+  Aiko: 土曜日はちょっと ... | doyōbi wa chotto | Saturday is a little ...
+  Tom: じゃあ、日曜日に映画を見ませんか。 | jā, nichiyōbi ni eiga o mimasen ka | Then won’t you watch a film on Sunday?
+  Aiko: いいですね。何時に会いましょうか。 | ii desu ne. nanji ni aimashō ka | That sounds good. At what time shall we meet?
+  Tom: 二時に駅の前で会いましょう。 | niji ni eki no mae de aimashō | Let’s meet at two in front of the station.
+order: Put the talk in order.
+  土曜日、暇ですか。
+  土曜日はちょっと ...
+  日曜日に見ませんか。
+  何時に会いましょうか。
+  駅の前で会いましょう。
+gap: Choose the form.
+  一緒にお茶を[飲みませんか]。 | 飲みました | 飲みませんでした = Won’t you have tea with me?
+  じゃあ、[行きましょう]。 | 行きました | 行きません = Well then, let’s go.
+build: Put the pieces in order.
+  一緒に 昼ご飯 を 食べませんか。 | issho ni hirugohan o tabemasen ka | Won’t you have lunch with me?
+  六時 に 会いましょう。 | rokuji ni aimashō | Let’s meet at six.
+? 「土曜日はちょっと ...」 She stops in the middle. What did she say? | no | yes | maybe Saturday night | she forgot | The unfinished sentence is the polite refusal.
+sort: Yes or no?
+  Yes: いいですね ; 行きましょう
+  No: ちょっと ... ; また今度
+
+= The diary of a busy man | Read a week. | read
+voc: The week
+  会議 | kaigi | meeting
+  出張 | shutchō | business trip
+  大阪 | ōsaka | Osaka
+  残業 | zangyō | overtime
+  掃除します | sōji shimasu | clean
+  洗濯します | sentaku shimasu | do the laundry
+  予定 | yotei | plan, schedule
+  遅く | osoku | late
+  早く | hayaku | early, quickly
+read: Mr. Sato’s calendar
+  月曜日　会議が三つあります。 | getsuyōbi: kaigi ga mittsu arimasu | Monday: there are three meetings.
+  火曜日　大阪に行きます。水曜日　東京に帰ります。 | kayōbi: ōsaka ni ikimasu. suiyōbi: tōkyō ni kaerimasu | Tuesday: I go to Osaka. Wednesday: I return to Tokyo.
+  木曜日　十一時まで残業します。 | mokuyōbi: jūichiji made zangyō shimasu | Thursday: I work overtime until eleven.
+  金曜日　会社の人とお酒を飲みます。 | kin’yōbi: kaisha no hito to osake o nomimasu | Friday: I drink with people from the office.
+  土曜日　寝ます。日曜日　もっと寝ます。 | doyōbi: nemasu. nichiyōbi: motto nemasu | Saturday: I sleep. Sunday: I sleep more.
+match: Match the day and the plan.
+  月曜日 = 会議
+  火曜日 = 大阪
+  木曜日 = 残業
+  金曜日 = お酒
+  日曜日 = 寝ます
+gap: Choose the piece.
+  火曜日に大阪に[行きます]。 | 帰ります | 寝ます = On Tuesday I go to Osaka.
+  会社の人[と]お酒を飲みます。 | を | が = I drink with people from the office.
+build: Put the pieces in order.
+  十一時 まで 残業します。 | jūichiji made zangyō shimasu | I work overtime until eleven.
+  土曜日 に 部屋 を 掃除します。 | doyōbi ni heya o sōji shimasu | On Saturday I clean my room.
+? What word joins the last two days? | もっと, more | 会議 | お酒 | まで | A comic little word.
+sort: Work or home?
+  Work: 会議 ; 残業 ; 出張
+  Home: 掃除 ; 洗濯
+
+= Yesterday: ました | Tell what you did.
+食べ**ました**, ate; 食べ**ませんでした**, did not eat. Time words come first: **昨日**、友達に会いました。
+voc: Past time
+  昨日 | kinō | yesterday
+  おととい | ototoi | the day before yesterday
+  昨日の夜 | kinō no yoru | last night
+  週末 | shūmatsu | weekend
+  もう | mō | already
+  まだです | mada desu | not yet
+  旅行します | ryokō shimasu | travel
+voc: Homework, breakfast, sea
+  宿題 | shukudai | homework
+  朝ご飯 | asagohan | breakfast
+  海 | umi | sea
+gap: Choose the form.
+  昨日、何を[しましたか]。 | しますか | しましょう = What did you do yesterday?
+  朝ご飯を[食べませんでした]。 | 食べませんました | 食べじゃない = I did not eat breakfast.
+  もう宿題を[しました]。 | します | しません = I have already done my homework.
+build: Put the pieces in order.
+  週末 に 友達 と 海 に 行きました。 | shūmatsu ni tomodachi to umi ni ikimashita | At the weekend I went to the sea with a friend.
+  昨日 の 夜 十二時 に 寝ました。 | kinō no yoru jūniji ni nemashita | Last night I went to bed at twelve.
+match: Match the present and the past.
+  行きます = 行きました
+  行きません = 行きませんでした
+  です = でした
+  寒いです = 寒かったです
+talk: Monday
+  Aiko: 週末は何をしましたか。 | shūmatsu wa nani o shimashita ka | What did you do at the weekend?
+  Tom: 富士山に行きました。 | fujisan ni ikimashita | I went to Mount Fuji.
+  Aiko: いいですね。きれいでしたか。 | ii desu ne. kirei deshita ka | How nice. Was it beautiful?
+  Tom: 見ませんでした。雨でした。 | mimasendeshita. ame deshita | I did not see it. It rained.
+? もう食べましたか。 You have not. The answer is ... | いいえ、まだです | いいえ、もうです | はい、まだです | 食べません | not yet.
+sort: Past or future?
+  Past: おととい ; 先週
+  Future: 明日 ; 来週 ; 来年
+
+= First, then, after that | Order a story.
+voc: Ordering
+  まず | mazu | first of all
+  それから | sorekara | and then
+  その後 | sono ato | after that
+  最後に | saigo ni | last of all
+  そして | soshite | and, and then
+  でも | demo | but
+  突然 | totsuzen | suddenly
+voc: Falling, washing
+  降ります | furimasu | fall, of rain and snow
+  野菜 | yasai | vegetables
+  洗います | araimasu | wash
+order: Put the outing in order.
+  まず、駅で会いました。
+  それから、昼ご飯を食べました。
+  その後、映画を見ました。
+  最後に、お茶を飲みました。
+gap: Choose the word.
+  [まず]、野菜を洗います。 | でも | 最後に = First of all I wash the vegetables.
+  高かったです。[でも]、おいしかったです。 | まず | から = It was expensive. But it was delicious.
+  本を読みました。[それから]寝ました。 | でも | まず = I read a book. Then I went to bed.
+build: Put the pieces in order.
+  それから 銀行 に 行きました。 | sorekara ginkō ni ikimashita | Then I went to the bank.
+  突然 雨 が 降りました。 | totsuzen ame ga furimashita | Suddenly it rained.
+match: Match the word and its job.
+  まず = opens
+  それから = goes on
+  でも = turns
+  最後に = closes
+? 雨が降ります says literally “rain falls”. What else 降ります? | snow | the sun | wind | a train | 雪が降ります. (The same sound with 下 or 降 also means getting off.)
+sort: Good for the start or for the end?
+  Start: まず ; 最初に
+  End: 最後に
+
+= How was it? | Give impressions. | talk
+voc: Impressions
+  どうでしたか | dō deshita ka | how was it
+  楽しかった | tanoshikatta | was fun
+  すごい | sugoi | great, amazing
+  残念 | zannen | a pity
+  本当 | hontō | really, true
+  大丈夫 | daijōbu | all right, OK
+  疲れました | tsukaremashita | I am tired
+  席 | seki | seat
+  点 | ten | point, mark
+talk: The concert
+  Ken: コンサートはどうでしたか。 | konsāto wa dō deshita ka | How was the concert?
+  Sara: すごかったです！でも、ちょっと高かったです。 | sugokatta desu! demo, chotto takakatta desu | It was amazing! But a little expensive.
+  Ken: いい席でしたか。 | ii seki deshita ka | Was it a good seat?
+  Sara: 外でした。 | soto deshita | It was outside.
+  Ken: 外？ | soto? | Outside?
+  Sara: 家の窓から聞きました。コーヒーが高かったです。 | ie no mado kara kikimashita. kōhī ga takakatta desu | I listened from the window of my home. The coffee was expensive.
+match: Match the news and the reaction.
+  テストは百点でした = すごい！
+  雨で行きませんでした = 残念ですね
+  昨日十五時間働きました = 大変ですね
+  猫が日本語を話しました = 本当ですか
+gap: Choose the form.
+  旅行は[楽しかった]です。 | 楽しいでした | 楽しくて = The trip was fun.
+  映画は[どう]でしたか。 | 何を | だれ = How was the film?
+build: Put the pieces in order.
+  とても 疲れました。 | totemo tsukaremashita | I am very tired.
+  天気 は あまり よくなかった です。 | tenki wa amari yokunakatta desu | The weather was not very good.
+? 大丈夫です can mean “I am fine”. To a waiter with more tea it means ... | no, thank you | yes, a little more | it is too hot | the bill, please | A modern soft refusal.
+sort: Glad or sorry?
+  Glad: 楽しかった ; よかった
+  Sorry: 残念 ; 大変
+
+= A trip to Nara | Read a travel diary. | read
+voc: The trip
+  奈良 | nara | Nara
+  鹿 | shika | deer
+  大仏 | daibutsu | great Buddha statue
+  お弁当 | obentō | boxed lunch
+  地図 | chizu | map
+  おなか | onaka | belly, stomach
+  逃げます | nigemasu | run away
+voc: Way, many, cute
+  道 | michi | road, way
+  たくさん | takusan | many, a lot
+  かわいい | kawaii | cute
+read: Deer and lunch
+  日曜日に家族と奈良に行きました。 | nichiyōbi ni kazoku to nara ni ikimashita | On Sunday I went to Nara with my family.
+  公園に鹿がたくさんいました。鹿はとてもかわいかったです。 | kōen ni shika ga takusan imashita. shika wa totemo kawaikatta desu | There were many deer in the park. The deer were very cute.
+  弟は鹿にお弁当を見せました。鹿はお弁当を食べました。 | otōto wa shika ni obentō o misemashita. shika wa obentō o tabemashita | My little brother showed a deer his lunch box. The deer ate the lunch.
+  それから、地図も食べました。 | sorekara, chizu mo tabemashita | Then it ate the map too.
+  大仏は見ませんでした。道が分かりませんでしたから。 | daibutsu wa mimasendeshita. michi ga wakarimasendeshita kara | We did not see the great Buddha, because we did not know the way.
+order: Put the day in order.
+  奈良に行きました
+  鹿がいました
+  鹿がお弁当を食べました
+  鹿が地図を食べました
+  大仏を見ませんでした
+gap: Choose the form.
+  鹿は[かわいかった]です。 | かわいいでした | かわいで = The deer were cute.
+  大仏を[見ませんでした]。 | 見ましたか | 見ません = We did not see the great Buddha.
+build: Put the pieces in order.
+  鹿 が 地図 を 食べました。 | shika ga chizu o tabemashita | A deer ate the map.
+  家族 と 奈良 に 行きました。 | kazoku to nara ni ikimashita | I went to Nara with my family.
+? Why did they miss the Buddha? | a deer ate the map | the temple was closed | it rained all day | the brother fell asleep | 道が分かりませんでした.
+sort: Eaten by the deer?
+  Eaten: お弁当 ; 地図
+  Not eaten: 弟 ; 大仏
+
+= Because: から | Give reasons.
+**から** after a sentence means because: 寒いです**から**、行きません。 Ask **どうして**; answer with ...**からです**。
+voc: Reasons
+  どうして | dōshite | why
+  なぜ | naze | why, a little formal
+  だから | dakara | that is why
+  痛い | itai | hurts, painful
+  眠い | nemui | sleepy
+  病気 | byōki | illness, ill
+  お金がない | okane ga nai | to have no money
+voc: Medicine, close, open
+  薬 | kusuri | medicine
+  閉めます | shimemasu | close
+  開けます | akemasu | open
+match: Match the halves.
+  雨ですから = 傘を持っていきます
+  おなかが痛いですから = 薬を飲みます
+  眠いですから = 寝ます
+  日曜日ですから = 会社は休みです
+gap: Choose the piece.
+  忙しいです[から]、行きません。 | まで | より = I am busy, so I will not go.
+  [どうして]食べませんか。 | どこ | だれが = Why don’t you eat?
+build: Put the pieces in order.
+  寒い です から 窓 を 閉めます。 | samui desu kara mado o shimemasu | It is cold, so I will close the window.
+  どうして 日本語 を 勉強します か。 | dōshite nihongo o benkyō shimasu ka | Why do you study Japanese?
+talk: The empty chair
+  Teacher: トムさんはどうして来ませんか。 | tomu-san wa dōshite kimasen ka | Why does Tom not come?
+  Sara: 頭が痛いですから。 | atama ga itai desu kara | Because he has a headache.
+  Teacher: 今日はテストですからね。 | kyō wa tesuto desu kara ne | Because there is a test today, right?
+? In Japanese the reason comes ... | first, then から | last | after です always | nowhere | Reason + から, result.
+sort: Reason or result?
+  Reason: 病気ですから ; 高いですから
+  Result: 寝ます ; 買いません
+
+= I like it: が好きです | Say likes and skills.
+What you like takes **が**: 犬**が好きです**. So do 嫌い, 上手, 下手, 分かります.
+voc: Likes and skills
+  好き | suki | liked, one likes it
+  大好き | daisuki | loved
+  嫌い | kirai | disliked
+  上手 | jōzu | good at
+  下手 | heta | bad at
+  料理 | ryōri | cooking, dish
+  歌 | uta | song, singing
+  どんな | donna | what kind of
+  まだまだ | madamada | not good yet, far from it
+gap: Choose the piece.
+  音楽[が]好きです。 | を | に = I like music.
+  母は料理が[上手]です。 | 便利 | 静か = My mother is good at cooking.
+  虫が[嫌い]です。 | 上手 | 元気 = I dislike insects.
+order: From love to dislike.
+  大好きです
+  好きです
+  あまり好きじゃないです
+  嫌いです
+build: Put the pieces in order.
+  どんな 音楽 が 好き です か。 | donna ongaku ga suki desu ka | What kind of music do you like?
+  わたし は 歌 が 下手 です。 | watashi wa uta ga heta desu | I am bad at singing.
+match: Match the praise and the modest answer.
+  日本語が上手ですね = いいえ、まだまだです
+  きれいな部屋ですね = いいえ、狭いです
+  おいしいですね = よかったです
+  若いですね, you look young = いえいえ
+? “I am good at tennis” about yourself sounds proud with 上手. What do people say? | テニスが好きです | テニスがとても上手です | テニスがきれいです | nothing at all | 上手 is for praising others.
+sort: Praise of others or oneself?
+  Others: 上手ですね
+  Oneself: まだまだです ; 得意です
+
+= I want it, I want to | Express wishes.
+|Want|Form|Example
+|a thing|が**ほしい**です|新しい靴**がほしいです**。
+|to do|stem + **たい**です|日本に行き**たいです**。
+|not want to do|たくない|働き**たくないです**。
+voc: Wishes
+  ほしい | hoshii | wanted, one wants it
+  行きたい | ikitai | want to go
+  食べたい | tabetai | want to eat
+  何もしたくない | nani mo shitakunai | do not want to do anything
+  将来 | shōrai | future, in the future
+  夢 | yume | dream
+  パイロット | pairotto | pilot
+  なります | narimasu | become
+  所 | tokoro | place
+gap: Choose the form.
+  寿司が[食べたい]です。 | 食べほしい | 食べました = I want to eat sushi.
+  新しい車が[ほしい]です。 | したい | 買う = I want a new car.
+  今日は何もしたく[ない]です。 | ます | ほしい = I do not want to do anything today.
+build: Put the pieces in order.
+  将来 医者 に なりたい です。 | shōrai isha ni naritai desu | In the future I want to become a doctor.
+  静かな 所 に 住みたい です。 | shizuka na tokoro ni sumitai desu | I want to live in a quiet place.
+talk: Christmas list
+  Mother: 何がほしい？ | nani ga hoshii? | What do you want?
+  Child: 犬がほしい。 | inu ga hoshii | I want a dog.
+  Mother: うちは狭いから ... | uchi wa semai kara | Our home is small, so ...
+  Child: じゃあ、広いうちがほしい。それから、犬。 | jā, hiroi uchi ga hoshii. sorekara, inu | Then I want a big home. And then a dog.
+? To a guest you do not ask 飲みたいですか but ... | 何か飲みませんか | 何か飲みたくないですか | もう飲みましたか | 飲みほしいですか | Asking after wishes directly is too close.
+match: Match the wish and the reason.
+  寝たいです = 眠いですから
+  水がほしいです = 暑いですから
+  帰りたいです = つまらないですから
+  薬がほしいです = 頭が痛いですから
+sort: Thing or action?
+  Thing, ほしい: 時間 ; 猫
+  Action, たい: 泳ぎ ; 食べ
+
+= Hobbies | Talk about free time. | talk
+**Verb + こと** makes a noun: 本を読む**こと**が好きです, I like reading. For now learn these as phrases; the plain form 読む comes in Stage 2.
+voc: Free time
+  趣味 | shumi | hobby
+  読むこと | yomu koto | reading
+  写真を撮ること | shashin o toru koto | taking photographs
+  山に登ること | yama ni noboru koto | climbing mountains
+  弾きます | hikimasu | play, of strings and piano
+  ギター | gitā | guitar
+  試合 | shiai | match, game
+  撮ります | torimasu | take, of a photo
+  歌います | utaimasu | sing
+talk: At a party
+  Aiko: ご趣味は何ですか。 | goshumi wa nan desu ka | What are your hobbies?
+  Tom: 写真を撮ることです。アイコさんは？ | shashin o toru koto desu. aiko-san wa? | Taking photographs. And you, Aiko?
+  Aiko: 寝ることです。 | neru koto desu | Sleeping.
+  Tom: 上手ですか。 | jōzu desu ka | Are you good at it?
+  Aiko: プロです。 | puro desu | I am a professional.
+match: Match the hobby and its verb.
+  ギター = 弾きます
+  写真 = 撮ります
+  サッカー = します
+  絵, picture = かきます
+  歌 = 歌います
+gap: Choose the piece.
+  趣味は本を読む[こと]です。 | もの | とき = My hobby is reading books.
+  週末にギターを[弾きます]。 | 撮ります | 登ります = At the weekend I play the guitar.
+build: Put the pieces in order.
+  趣味 は 山 に 登る こと です。 | shumi wa yama ni noboru koto desu | My hobby is climbing mountains.
+  毎晩 ピアノ を 弾きます。 | maiban piano o hikimasu | I play the piano every evening.
+? 山に登ります: why に? | it is the goal | it is a point of time | it is a means | it is the object | The mountain is the goal.
+sort: Indoors or outdoors?
+  Indoors: ピアノ ; 料理
+  Outdoors: 山登り ; サッカー
+
+= The four seasons | Describe the year. | words
+voc: Seasons
+  春 | haru | spring
+  夏 | natsu | summer
+  秋 | aki | autumn
+  冬 | fuyu | winter
+  桜 | sakura | cherry blossom
+  花火 | hanabi | fireworks
+  紅葉 | kōyō | autumn leaves
+  雪 | yuki | snow
+  梅雨 | tsuyu | rainy season in June
+voc: Bloom, season
+  咲きます | sakimasu | bloom
+  季節 | kisetsu | season
+  温泉 | onsen | hot spring
+match: Match the season and a custom.
+  春 = 花見, viewing cherry blossom
+  夏 = 花火
+  秋 = 紅葉を見ます
+  冬 = 温泉, hot springs
+order: Put the year in order, from January.
+  雪
+  桜
+  梅雨
+  花火
+  紅葉
+gap: Choose the word.
+  春に[桜]が咲きます。 | 雪 | 花火 = In spring the cherry trees bloom.
+  冬に[雪]が降ります。 | 桜 | 夏 = In winter it snows.
+build: Put the pieces in order.
+  日本 の 夏 は とても 暑い です。 | nihon no natsu wa totemo atsui desu | The Japanese summer is very hot.
+  どの 季節 が いちばん 好き です か。 | dono kisetsu ga ichiban suki desu ka | Which season do you like best?
+? 花 + 火, flower and fire, is ... | fireworks | a candle | a red flower | a forest fire | hanabi.
+sort: Warm or cold?
+  Warm: 春 ; 夏
+  Cold: 冬
+
+= Look back: a letter from winter | Read and use the whole category. | read
+voc: The letter
+  北海道 | hokkaidō | Hokkaido, the northern island
+  毎年 | maitoshi | every year
+  祭り | matsuri | festival
+  氷 | kōri | ice
+  手袋 | tebukuro | gloves
+  世界 | sekai | world
+  寒くても | samukute mo | even if it is cold
+voc: Enter, have, next year
+  入ります | hairimasu | enter, get into a bath
+  持っています | motte imasu | have, hold
+  来年 | rainen | next year
+read: From Hokkaido
+  サラさん、お元気ですか。わたしは今、北海道にいます。 | sara-san, ogenki desu ka. watashi wa ima, hokkaidō ni imasu | Sarah, how are you? I am in Hokkaido now.
+  昨日、雪祭りを見ました。氷の家、氷の象、氷の田中さん！ | kinō, yukimatsuri o mimashita. kōri no ie, kōri no zō, kōri no tanaka-san! | Yesterday I saw the snow festival. An ice house, an ice elephant, an ice Mr. Tanaka!
+  いいえ、田中さんは氷じゃなかったです。とても寒かったですから。 | iie, tanaka-san wa kōri ja nakatta desu. totemo samukatta desu kara | No, Mr. Tanaka was not ice. It was very cold, that is why.
+  夜、温泉に入りました。それから、ラーメンを二杯食べました。 | yoru, onsen ni hairimashita. sorekara, rāmen o nihai tabemashita | In the evening I went into a hot spring. Then I ate two bowls of ramen.
+  来年、一緒に来ませんか。手袋を二つ持っています。 | rainen, issho ni kimasen ka. tebukuro o futatsu motte imasu | Won’t you come with me next year? I have two pairs of gloves.
+sort: What does the letter say?
+  True: She saw the snow festival. ; She ate two bowls of ramen.
+  False: Mr. Tanaka was made of ice. ; She is in Tokyo.
+gap: Use what this category taught.
+  昨日、雪祭り[を]見ました。 | が | に = Yesterday I saw the snow festival.
+  バス[で]行きました。 | に | を = I went by bus.
+  昨日は[寒かった]です。 | 寒いでした | 寒くない = Yesterday was cold.
+  北海道に[行きたい]です。 | 行きほしい | 行くです = I want to go to Hokkaido.
+spot: Find the wrong lines.
+  毎日七時に起きます。
+  * 明日映画を見ました。 :: 明日 is the future: 見ます
+  図書館で勉強します。
+  * 学校を行きます。 :: the goal takes に: 学校に
+  * あまり肉を食べます。 :: あまり wants ません
+build: Put the pieces in order.
+  来年 一緒に 来ませんか。 | rainen issho ni kimasen ka | Won’t you come with me next year?
+  ラーメン を 二杯 食べました。 | rāmen o nihai tabemashita | I ate two bowls of ramen.
+? 「手袋を二つ持っています。」 Why does she mention it at the end? | one is for Sarah | she likes to spend money | she lost one pair | it is summer | An invitation in wool.
+order: Put her day in order.
+  雪祭りを見ました
+  温泉に入りました
+  ラーメンを食べました
+  手紙を書きました

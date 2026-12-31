@@ -1,0 +1,768 @@
+= How much is it? | Ask prices and read big numbers. | talk
+|100|1,000|10,000|100,000
+|百 hyaku|千 sen|一万 ichiman|十万 jūman
+Japanese counts in **ten thousands**: 25,000 is 二**万**五千.
+voc: Prices
+  いくら | ikura | how much
+  三百円 | sanbyaku-en | 300 yen
+  六千円 | rokusen-en | 6,000 yen
+  八千円 | hassen-en | 8,000 yen
+  二万円 | niman-en | 20,000 yen
+  値段 | nedan | price
+  これをください | kore o kudasai | I will take this
+  お皿 | osara | plate
+  見せてください | misete kudasai | please show me
+match: Match the figure and the word.
+  600 = 六百, roppyaku
+  3,000 = 三千, sanzen
+  10,000 = 一万
+  100,000 = 十万
+gap: Choose the piece.
+  このかばんは[いくら]ですか。 | いくつ | いつ = How much is this bag?
+  すみません、これ[を]ください。 | が | に = Excuse me, I will take this.
+talk: At the flea market
+  Tom: このお皿はいくらですか。 | kono osara wa ikura desu ka | How much is this plate?
+  Seller: 三千円です。とても古いですよ。 | sanzen-en desu. totemo furui desu yo | 3,000 yen. It is very old.
+  Tom: ここに「2019」がありますが ... | koko ni “2019” ga arimasu ga | Here it says “2019”, but ...
+  Seller: 五百円です。 | gohyaku-en desu | 500 yen.
+build: Put the pieces in order.
+  この 赤い かばん は いくら です か。 | kono akai kaban wa ikura desu ka | How much is this red bag?
+  あの 時計 を 見せて ください。 | ano tokei o misete kudasai | Please show me that watch over there.
+? How do you say 45,000 yen? | 四万五千円 | 四十五千円 | 四五万円 | 四百五十円 | four ten-thousands and five thousands.
+sort: Cheap or dear for lunch?
+  Cheap: 三百円 ; 五百円
+  Dear: 八千円 ; 二万円
+
+= Clothes and sizes | Try things on. | talk
+Japanese has different verbs for wearing: 着ます for the upper body, はきます for legs and feet, かぶります for the head, かけます for glasses.
+voc: Clothes
+  シャツ | shatsu | shirt
+  ズボン | zubon | trousers
+  帽子 | bōshi | hat
+  着ます | kimasu | wear, put on (upper body)
+  はきます | hakimasu | wear, put on (legs, feet)
+  かぶります | kaburimasu | wear on the head
+  サイズ | saizu | size
+  試着 | shichaku | trying on
+voc: Other and only
+  ほかの | hoka no | other
+  だけ | dake | only
+  もう少し | mō sukoshi | a little more
+match: Match the thing and its verb.
+  シャツ = 着ます
+  靴 = はきます
+  帽子 = かぶります
+  眼鏡 = かけます
+talk: In the shop
+  Sara: このシャツ、試着してもいいですか。 | kono shatsu, shichaku shite mo ii desu ka | May I try on this shirt?
+  Clerk: はい、どうぞ。いかがですか。 | hai, dōzo. ikaga desu ka | Yes, please. How is it?
+  Sara: ちょっと小さいです。大きいのがありますか。 | chotto chiisai desu. ōkii no ga arimasu ka | It is a little small. Do you have a bigger one?
+  Clerk: 大きいのは緑だけです。 | ōkii no wa midori dake desu | The bigger one comes only in green.
+gap: Choose the piece.
+  もう少し[安い]のがありますか。 | 安くて | 安かった = Do you have a slightly cheaper one?
+  試着しても[いい]ですか。 | よく | いく = May I try it on?
+build: Put the pieces in order.
+  ほか の 色 が あります か。 | hoka no iro ga arimasu ka | Do you have other colors?
+  この 靴 は ちょっと 大きい です。 | kono kutsu wa chotto ōkii desu | These shoes are a little big.
+? 着ます kimasu sounds like 来ます, “come”. What tells them apart? | the object: シャツを | the volume | nothing at all, ever | the time of day | And the kanji on paper.
+sort: 着ます or はきます?
+  着ます: コート ; セーター
+  はきます: スカート ; 靴下, socks
+
+= At the supermarket | Ask where things are and pay. | talk
+voc: At the till
+  卵 | tamago | egg
+  牛乳 | gyūnyū | milk
+  果物 | kudamono | fruit
+  袋 | fukuro | bag, sack
+  いりません | irimasen | I do not need it
+  カード | kādo | card
+  現金 | genkin | cash
+  レシート | reshīto | receipt
+  お願いします | onegai shimasu | please, I ask you
+  温めます | atatamemasu | warm up
+talk: Three questions
+  Clerk: 袋はご利用ですか。 | fukuro wa goriyō desu ka | Would you like a bag?
+  Tom: はい？ | hai? | Pardon?
+  Clerk: 袋、いりますか。 | fukuro, irimasu ka | A bag, do you need one?
+  Tom: あ、いりません。カードでお願いします。 | a, irimasen. kādo de onegai shimasu | Ah, no. By card, please.
+  Clerk: ポイントカードは？ | pointo kādo wa? | And a points card?
+  Tom: いりません。いりません。 | irimasen. irimasen | No. No, thank you.
+gap: Choose the piece.
+  カード[で]お願いします。 | を | が = By card, please.
+  袋は[いりません]。 | いません | ではない = I do not need a bag.
+match: Match the clerk’s question and your answer.
+  袋は？ = いりません
+  お支払いは？ = カードで
+  温めますか, shall I warm it up? = お願いします
+  お箸は？ = 二つください
+build: Put the pieces in order.
+  牛乳 は どこ に あります か。 | gyūnyū wa doko ni arimasu ka | Where is the milk?
+  現金 で お願いします。 | genkin de onegai shimasu | In cash, please.
+? お願いします is the most useful word at any counter. What does it do? | it makes a request | it says no, thank you | it says goodbye | it asks the price | please, I ask it of you.
+sort: Yes or no at the till?
+  Yes: お願いします ; はい、ください
+  No: いりません ; 大丈夫です
+
+= Gifts and wrapping | Buy something for someone. | talk
+voc: Gifts
+  お土産 | omiyage | souvenir, gift from a trip
+  プレゼント | purezento | present
+  包みます | tsutsumimasu | wrap
+  人気 | ninki | popularity, popular
+  箱 | hako | box
+  甘い | amai | sweet
+  おすすめ | osusume | recommendation
+  おもちゃ | omocha | toy
+  クッキー | kukkī | cookie
+talk: For the office
+  Sara: 会社のお土産です。おすすめはありますか。 | kaisha no omiyage desu. osusume wa arimasu ka | It is a gift for the office. What do you recommend?
+  Clerk: このクッキーは人気がありますよ。 | kono kukkī wa ninki ga arimasu yo | These cookies are popular.
+  Sara: 何枚入っていますか。 | nanmai haitte imasu ka | How many are in it?
+  Clerk: 十二枚です。 | jūnimai desu | Twelve.
+  Sara: じゃあ、二箱ください。会社は十一人です。 | jā, futahako kudasai. kaisha wa jūichinin desu | Then two boxes, please. We are eleven at the office.
+gap: Choose the piece.
+  これは母[への]プレゼントです。 | をの | がの = This is a present for my mother.
+  箱に[入れて]ください。 | 入って | 出て = Please put it in a box.
+build: Put the pieces in order.
+  プレゼント です から 包んで ください。 | purezento desu kara tsutsunde kudasai | It is a present, so please wrap it.
+  いちばん 人気 が ある の は どれ です か。 | ichiban ninki ga aru no wa dore desu ka | Which is the most popular one?
+match: Match the person and a gift.
+  同僚, colleagues = 小さいお菓子、たくさん
+  母 = 花
+  子供 = おもちゃ, toy
+  隣の人 = タオル
+? Eleven people, twenty-four cookies. Who gets the rest? | Sara, perhaps | the clerk | the boss, by law | nobody | Two each, and two left over.
+sort: Give or not in Japan?
+  Fine: お菓子 ; タオル
+  Better not: 四つの物, four sounds like death ; 高すぎる物, much too dear
+
+= The clever shop | Read a story of a shop. | read
+voc: The shop
+  駄菓子屋 | dagashiya | shop for cheap sweets
+  十円 | jū-en | ten yen
+  おばあさん | obāsan | old woman, grandmother
+  当たり | atari | a win
+  はずれ | hazure | a blank, no win
+  笑います | waraimasu | laugh
+  小学生 | shōgakusei | primary school child
+voc: Stick, get
+  棒 | bō | stick
+  もらいます | moraimasu | receive, get
+  アイス | aisu | ice cream
+read: One more ice cream
+  学校の前に小さい駄菓子屋がありました。 | gakkō no mae ni chiisai dagashiya ga arimashita | In front of the school there was a small sweet shop.
+  アイスは五十円でした。棒に「当たり」がありますから、もう一本もらいます。 | aisu wa gojū-en deshita. bō ni “atari” ga arimasu kara, mō ippon moraimasu | Ice cream was fifty yen. If the stick said “win”, one got another.
+  お金がない日、おばあさんは言いました。「あ、これ、当たりですね。」 | okane ga nai hi, obāsan wa iimashita. “a, kore, atari desu ne” | On days when I had no money the old woman said: “Ah, this one is a win, isn’t it?”
+  棒には何もありませんでした。 | bō ni wa nani mo arimasendeshita | There was nothing on the stick.
+  わたしは今、小学校の先生です。机の中に棒が一本あります。 | watashi wa ima, shōgakkō no sensei desu. tsukue no naka ni bō ga ippon arimasu | Today I am a primary school teacher. In my desk there is a stick.
+order: Put the story in order.
+  駄菓子屋がありました
+  お金がありませんでした
+  「当たりですね」
+  先生になりました
+gap: Choose the piece.
+  学校の前[に]店がありました。 | を | で = There was a shop in front of the school.
+  棒には何も[ありませんでした]。 | いませんでした | ありましたか = There was nothing on the stick.
+build: Put the pieces in order.
+  アイス は 五十円 でした。 | aisu wa gojū-en deshita | The ice cream was fifty yen.
+  机 の 中 に 棒 が 一本 あります。 | tsukue no naka ni bō ga ippon arimasu | In the desk there is one stick.
+? What did the old woman really give? | ice cream without shame | a ticket for a lottery | a stick | a lesson in counting | She let the child win.
+sort: Win or blank?
+  Written: はずれ, nothing
+  Said: 当たり
+
+= Into a restaurant | Get a seat and order. | talk
+voc: At the door
+  何名様 | nanmei-sama | how many persons, polite
+  予約 | yoyaku | reservation
+  禁煙 | kin’en | no smoking
+  メニュー | menyū | menu
+  注文 | chūmon | order
+  水 | mizu | water
+  定食 | teishoku | set meal
+  少々お待ちください | shōshō omachi kudasai | just a moment, please
+  お会計 | okaikei | the bill
+  アレルギー | arerugī | allergy
+talk: Lunch
+  Waiter: いらっしゃいませ。何名様ですか。 | irasshaimase. nanmei-sama desu ka | Welcome. How many are you?
+  Aiko: 二人です。 | futari desu | Two.
+  Waiter: こちらへどうぞ。ご注文は？ | kochira e dōzo. gochūmon wa? | This way, please. Your order?
+  Aiko: てんぷら定食を一つお願いします。 | tenpura teishoku o hitotsu onegai shimasu | One tempura set, please.
+  Tom: わたしも同じので。 | watashi mo onaji no de | The same for me.
+order: Put the visit in order.
+  いらっしゃいませ。
+  何名様ですか。
+  こちらへどうぞ。
+  ご注文は？
+  てんぷら定食をお願いします。
+gap: Choose the word.
+  [二人]です。 | 二つ | 二枚 = We are two.
+  メニューを[お願いします]。 | いただきます | ごちそうさま = The menu, please.
+build: Put the pieces in order.
+  七時 に 予約 しました。 | shichiji ni yoyaku shimashita | I made a reservation for seven.
+  肉 が 入って います か。 | niku ga haitte imasu ka | Does it contain meat?
+match: Match the need and the sentence.
+  no meat = 肉は食べません
+  an allergy = 卵アレルギーです
+  a knife and fork = フォークをください
+  the bill = お会計をお願いします
+? How do you call the waiter? | すみません！ | もしもし！ | 店員！ | ねえ、君！ | Loud and friendly.
+sort: Said by the guest or by the staff?
+  Guest: お願いします ; すみません
+  Staff: 何名様ですか ; こちらへどうぞ
+
+= At the table | Say the words before and after. | talk
+Before eating everyone says **いただきます**, “I humbly receive”; after it **ごちそうさまでした**, “it was a feast”.
+voc: At the table
+  いただきます | itadakimasu | said before eating
+  ごちそうさまでした | gochisōsama deshita | said after eating
+  おいしい | oishii | delicious
+  辛い | karai | spicy hot
+  塩 | shio | salt
+  乾杯 | kanpai | cheers
+  おかわり | okawari | a second helping
+  おなかがいっぱい | onaka ga ippai | full, no longer hungry
+voc: Tea and rice
+  抹茶 | matcha | powdered green tea
+  わさび | wasabi | wasabi
+  ご飯 | gohan | rice; meal
+match: Match the moment and the words.
+  before the first bite = いただきます
+  glasses up = 乾杯
+  more rice = おかわりください
+  the last bite = ごちそうさまでした
+talk: The green cream
+  Tom: このアイス、緑ですね。抹茶ですか。 | kono aisu, midori desu ne. matcha desu ka | This ice cream is green. Is it green tea?
+  Ken: いいえ、それはわさび ... | iie, sore wa wasabi | No, that is wasabi ...
+  Tom: いただきます！ | itadakimasu! | Here goes!
+  Ken: ... 水、お願いします！ | ... mizu, onegai shimasu! | ... Water, please!
+gap: Choose the word.
+  この料理は[辛い]です。 | 眠い | 若い = This dish is spicy.
+  もう[おなか]がいっぱいです。 | 頭 | 足 = I am full.
+build: Put the pieces in order.
+  この 料理 は とても おいしい です。 | kono ryōri wa totemo oishii desu | This dish is very delicious.
+  ご飯 の おかわり を ください。 | gohan no okawari o kudasai | Another bowl of rice, please.
+? What must chopsticks never do? | stand upright in rice | touch fish or meat | lie on a small rest | be made of plain wood | That is how rice is offered to the dead.
+sort: Good manners or bad?
+  Good: いただきますと言います ; お椀を持ちます, lift the bowl
+  Bad: 箸をご飯に立てます ; 箸で人を指します, point at people
+
+= Which do you recommend? | Choose with help. | talk
+voc: Choosing food
+  魚 | sakana | fish
+  野菜 | yasai | vegetables
+  味 | aji | taste
+  温かい | atatakai | warm, hot, of food and drink
+  冷たい | tsumetai | cold, to the touch
+  生 | nama | raw; draft beer
+  にします | ni shimasu | I will have, I decide on
+  飲み物 | nomimono | drink
+  申し訳ありません | mōshiwake arimasen | I am very sorry, formal
+gap: Choose the piece.
+  わたしは魚[にします]。 | がします | をです = I will have the fish.
+  [冷たい]水をください。 | 寒い | 冬の = Cold water, please.
+talk: Hard to decide
+  Sara: おすすめは何ですか。 | osusume wa nan desu ka | What do you recommend?
+  Waiter: 今日は魚がおいしいですよ。 | kyō wa sakana ga oishii desu yo | Today the fish is good.
+  Sara: じゃあ、魚にします。 | jā, sakana ni shimasu | Then I will have the fish.
+  Waiter: 申し訳ありません。魚はもうありません。おいしかったです。 | mōshiwake arimasen. sakana wa mō arimasen. oishikatta desu | I am very sorry. The fish is finished. It was good.
+build: Put the pieces in order.
+  飲み物 は 何 に します か。 | nomimono wa nan ni shimasu ka | What will you have to drink?
+  わたし は 温かい お茶 に します。 | watashi wa atatakai ocha ni shimasu | I will have hot tea.
+match: Match the two colds and hots.
+  寒い = the weather is cold
+  冷たい = the water is cold
+  暑い = the weather is hot
+  熱い = the soup is hot
+? おいしいですよ and おいしいですね. What does よ add? | news for you | a question | agreement | the past | よ tells, ね shares.
+sort: Weather or thing?
+  Weather: 寒い ; 暑い
+  Thing: 冷たい ; 熱い
+
+= Ramen for one | Buy from a ticket machine. | read
+voc: The machine
+  食券 | shokken | meal ticket
+  機械 | kikai | machine
+  ボタン | botan | button
+  押します | oshimasu | press, push
+  入れます | iremasu | put in
+  出ます | demasu | come out, leave
+  大盛り | ōmori | large portion
+voc: Soon and later
+  すぐ | sugu | at once
+  後で | ato de | later
+  渡します | watashimasu | hand over
+read: How to eat here
+  一、お金を入れます。 | ichi, okane o iremasu | One: put in the money.
+  二、ボタンを押します。写真を見てください。 | ni, botan o oshimasu. shashin o mite kudasai | Two: press a button. Look at the photographs.
+  三、食券が出ます。店の人に渡してください。 | san, shokken ga demasu. mise no hito ni watashite kudasai | Three: a ticket comes out. Hand it to the staff.
+  四、ラーメンが来ます。すぐ食べてください。写真は後で。 | yon, rāmen ga kimasu. sugu tabete kudasai. shashin wa ato de | Four: the ramen comes. Eat at once. Photographs later.
+  五、おいしかったですか。じゃあ、一に戻ってください。 | go, oishikatta desu ka. jā, ichi ni modotte kudasai | Five: was it good? Then go back to one.
+order: Put the steps in order.
+  お金を入れます
+  ボタンを押します
+  食券が出ます
+  店の人に渡します
+  食べます
+gap: Choose the piece.
+  ボタン[を]押します。 | が | に = I press the button.
+  食券[が]出ます。 | を | で = A ticket comes out.
+build: Put the pieces in order.
+  お金 を 入れて ください。 | okane o irete kudasai | Please put in the money.
+  写真 は 後で 撮って ください。 | shashin wa ato de totte kudasai | Please take photographs later.
+match: Match the pair: I do it, or it happens.
+  入れます = 入ります
+  出します, take out = 出ます
+  開けます = 開きます
+  閉めます = 閉まります
+? Why photographs later? | the noodles go soft | the machine is slow | photos are forbidden | it is dark | すぐ食べてください!
+sort: を or が?
+  を, I do it: ドア ... 開けます ; 電気 ... つけます, switch on
+  が, it happens: ドア ... 開きます ; 雨 ... 降ります
+
+= A cook who does not speak | Read a scene in a small bar. | read
+voc: The bar
+  居酒屋 | izakaya | Japanese pub
+  客 | kyaku | guest, customer
+  焼き鳥 | yakitori | grilled chicken skewers
+  黙っています | damatte imasu | is silent
+  味噌 | miso | fermented soy paste
+  一口 | hitokuchi | one bite
+  泣きます | nakimasu | cry
+voc: Lonely, sit, for the first time
+  寂しい | sabishii | lonely
+  座ります | suwarimasu | sit down
+  初めて | hajimete | for the first time
+  おにぎり | onigiri | rice ball
+read: Counter, seat seven
+  その居酒屋の主人は話しません。 | sono izakaya no shujin wa hanashimasen | The owner of that pub does not talk.
+  客が座ります。主人は顔を見ます。そして、料理を作ります。 | kyaku ga suwarimasu. shujin wa kao o mimasu. soshite, ryōri o tsukurimasu | A guest sits down. The owner looks at the face. Then he cooks.
+  忙しい顔には、おにぎり。寂しい顔には、温かいスープ。 | isogashii kao ni wa, onigiri. sabishii kao ni wa, atatakai sūpu | For a busy face, a rice ball. For a lonely face, warm soup.
+  ある夜、わたしの前に、母の味噌汁がありました。 | aru yoru, watashi no mae ni, haha no misoshiru ga arimashita | One night, in front of me, there was my mother’s miso soup.
+  「どうして？」と聞きました。主人は初めて話しました。「三年前、隣に座っていましたよ。お母さんと。」 | “dōshite?” to kikimashita. shujin wa hajimete hanashimashita. “sannen mae, tonari ni suwatte imashita yo. okāsan to” | “How?” I asked. The owner spoke for the first time: “Three years ago you sat next to her here. With your mother.”
+match: Match the face and the dish.
+  忙しい顔 = おにぎり
+  寂しい顔 = 温かいスープ
+  わたしの顔 = 母の味噌汁
+  お客さんの顔 = メニュー
+gap: Choose the piece.
+  主人は客[の]顔を見ます。 | を | に = The owner looks at the guest’s face.
+  三年[前]、母と来ました。 | 後ろ | 中 = Three years ago I came with my mother.
+build: Put the pieces in order.
+  主人 は 初めて 話しました。 | shujin wa hajimete hanashimashita | The owner spoke for the first time.
+  忙しい 顔 に は おにぎり です。 | isogashii kao ni wa onigiri desu | For a busy face, a rice ball.
+? What is the owner’s menu? | the guest’s face | the old blackboard | the price list on the wall | the season | お客さんの顔.
+order: Put the evening in order.
+  座りました
+  主人が顔を見ました
+  味噌汁がありました
+  「どうして？」と聞きました
+  主人が話しました
+sort: Warm or not?
+  Warm: スープ ; 味噌汁
+  Not: おにぎり ; ビール
+
+= Which train? | Ask for trains and platforms. | talk
+voc: At the station
+  切符 | kippu | ticket
+  何番線 | nan-bansen | which track
+  乗ります | norimasu | get on, ride, with に
+  降ります | orimasu | get off
+  乗り換えます | norikaemasu | change trains
+  次 | tsugi | next
+  新幹線 | shinkansen | high-speed train
+  急行 | kyūkō | express train
+  東京行き | tōkyō-iki | bound for Tokyo
+  三分後 | sanpungo | three minutes later
+talk: To Asakusa
+  Tom: すみません、浅草に行きたいんですが。 | sumimasen, asakusa ni ikitai n desu ga | Excuse me, I would like to go to Asakusa.
+  Clerk: 上野で銀座線に乗り換えてください。 | ueno de ginza-sen ni norikaete kudasai | Please change to the Ginza Line at Ueno.
+  Tom: 上野行きは何番線ですか。 | ueno-iki wa nan-bansen desu ka | From which track does the train to Ueno leave?
+  Clerk: 三番線です。あ、今、出ました。 | sanbansen desu. a, ima, demashita | Track three. Ah, it has just left.
+  Tom: 次は？ | tsugi wa? | And the next?
+  Clerk: 三分後です。 | sanpungo desu | In three minutes.
+gap: Choose the piece.
+  電車[に]乗ります。 | を | で = I get on the train.
+  次の駅で[降ります]。 | 乗ります | 着ます = I get off at the next station.
+  この電車は京都[まで]行きますか。 | から | を = Does this train go as far as Kyoto?
+order: Put the journey in order.
+  切符を買います
+  三番線に行きます
+  電車に乗ります
+  上野で乗り換えます
+  浅草で降ります
+build: Put the pieces in order.
+  京都 まで 切符 を 二枚 ください。 | kyōto made kippu o nimai kudasai | Two tickets to Kyoto, please.
+  この 電車 は 新宿 に 行きます か。 | kono densha wa shinjuku ni ikimasu ka | Does this train go to Shinjuku?
+? 「行きたいんですが ...」 ends in the air. What does が invite? | help from the other | a long argument about it | goodbye | payment | I would like to go, but ...
+match: Match the verb and its piece.
+  乗ります = 電車に
+  降ります = 電車を
+  乗り換えます = 銀座線に
+  買います = 切符を
+sort: Fast or slow?
+  Fast: 新幹線 ; 急行
+  Slow: 各駅停車, stops everywhere
+
+= Turn right at the corner | Ask and follow the way. | talk
+voc: The way
+  まっすぐ | massugu | straight ahead
+  角 | kado | corner
+  曲がります | magarimasu | turn
+  信号 | shingō | traffic light
+  渡ります | watarimasu | cross
+  二つ目 | futatsume | the second
+  左側 | hidarigawa | left side
+  右側 | migigawa | right side
+  歩きます | arukimasu | walk
+gap: Choose the piece.
+  この道をまっすぐ[行って]ください。 | 行きて | 行くと = Please go straight along this road.
+  二つ目の角[を]右に曲がってください。 | が | で = Please turn right at the second corner.
+  橋を[渡ります]。 | 降ります | 乗ります = One crosses the bridge.
+talk: The post office
+  Sara: すみません、郵便局はどこですか。 | sumimasen, yūbinkyoku wa doko desu ka | Excuse me, where is the post office?
+  Man: まっすぐ行って、信号を左に曲がってください。 | massugu itte, shingō o hidari ni magatte kudasai | Go straight and turn left at the traffic light.
+  Sara: 遠いですか。 | tōi desu ka | Is it far?
+  Man: 歩いて五分です。わたしも行きます。一緒に行きましょう。 | aruite gofun desu. watashi mo ikimasu. issho ni ikimashō | Five minutes on foot. I am going too. Let’s go together.
+order: Follow the directions.
+  まっすぐ行きます
+  信号を左に曲がります
+  橋を渡ります
+  右側にあります
+match: Match the hand and the words.
+  pointing right = 右に曲がってください
+  pointing ahead = まっすぐ行ってください
+  open palm = 止まってください
+  pointing across = 渡ってください
+build: Put the pieces in order.
+  次 の 角 を 左 に 曲がって ください。 | tsugi no kado o hidari ni magatte kudasai | Please turn left at the next corner.
+  駅 から 歩いて 何分 です か。 | eki kara aruite nanpun desu ka | How many minutes is it on foot from the station?
+? 道を行きます, 橋を渡ります, 角を曲がります: why を? | one passes along it | it is the thing one eats | it is polite | the verb is in the past | を also marks the ground one passes.
+sort: に or を?
+  を: 橋 ... 渡ります ; 公園 ... 歩きます
+  に: 右 ... 曲がります ; 駅 ... 行きます
+
+= In a taxi, at a hotel | Give an address and check in. | talk
+voc: Arriving
+  運転手 | untenshu | driver
+  住所 | jūsho | address
+  ここで | koko de | here (is fine)
+  チェックイン | chekku in | check-in
+  荷物 | nimotsu | luggage
+  朝食 | chōshoku | breakfast, formal
+  非常口 | hijōguchi | emergency exit
+  うるさい | urusai | noisy
+  三泊 | sanpaku | three nights’ stay
+talk: Two talks, one evening
+  Tom: この住所までお願いします。 | kono jūsho made onegai shimasu | To this address, please.
+  Driver: はい。... お客さん、これは日本じゃないですよ。 | hai. ... okyaku-san, kore wa nihon ja nai desu yo | Yes. ... Sir, this is not in Japan.
+  Tom: あ、それはうちの住所です。ホテルはこちらです。 | a, sore wa uchi no jūsho desu. hoteru wa kochira desu | Ah, that is my home address. The hotel is this one.
+  Clerk: いらっしゃいませ。お名前をお願いします。 | irasshaimase. onamae o onegai shimasu | Welcome. Your name, please.
+  Tom: ベイカーです。今日から三泊です。 | beikā desu. kyō kara sanpaku desu | Baker. From today, three nights.
+gap: Choose the piece.
+  東京駅[まで]お願いします。 | から | より = To Tokyo station, please.
+  [ここで]いいです。 | ここを | これは = Here is fine.
+  二[泊]します。 | 杯 | 匹 = I am staying two nights.
+build: Put the pieces in order.
+  朝食 は 何時 から です か。 | chōshoku wa nanji kara desu ka | From what time is breakfast?
+  荷物 が 三つ あります。 | nimotsu ga mittsu arimasu | I have three pieces of luggage.
+match: Match the problem and the sentence.
+  the room is cold = 部屋が寒いです
+  no towel = タオルがありません
+  the key does not open = 鍵が開きません
+  noise next door = 隣がうるさいです
+? A Japanese taxi stops. What should you not do? | open the door yourself | pay the driver by card | say thank you | show a map | The driver opens it for you.
+sort: Taxi or hotel?
+  Taxi: 運転手 ; ここでいいです
+  Hotel: 朝食 ; 三泊
+
+= Help! | Say what is wrong. | talk
+voc: Emergencies
+  助けて | tasukete | help!
+  警察 | keisatsu | police
+  救急車 | kyūkyūsha | ambulance
+  火事 | kaji | fire
+  地震 | jishin | earthquake
+  なくしました | nakushimashita | I have lost
+  気をつけて | ki o tsukete | be careful, take care
+  パスポート | pasupōto | passport
+  どろぼう | dorobō | thief
+> In Japan 110 is the police, 119 fire and ambulance. Check the numbers of the place you visit.
+match: What do you say?
+  your bag is gone = かばんをなくしました
+  someone has fallen = 救急車をお願いします
+  you see flames = 火事です！
+  your head aches = 頭が痛いです
+talk: At the police box
+  Sara: 財布をなくしました。 | saifu o nakushimashita | I have lost my wallet.
+  Police: どんな財布ですか。 | donna saifu desu ka | What kind of wallet?
+  Sara: 赤くて小さい財布です。 | akakute chiisai saifu desu | A small red one.
+  Police: 中に何がありますか。 | naka ni nani ga arimasu ka | What is in it?
+  Sara: 猫の写真と、二百円です。 | neko no shashin to, nihyaku-en desu | A photograph of my cat, and 200 yen.
+  Police: ... 猫の写真は三枚ですか。どうぞ。 | ... neko no shashin wa sanmai desu ka. dōzo | ... Three photographs of a cat? Here you are.
+gap: Choose the piece.
+  パスポートを[なくしました]。 | 忘れ物 | 助けて = I have lost my passport.
+  おなか[が]痛いです。 | を | に = My stomach hurts.
+build: Put the pieces in order.
+  警察 に 電話 して ください。 | keisatsu ni denwa shite kudasai | Please phone the police.
+  英語 が 分かる 人 は いません か。 | eigo ga wakaru hito wa imasen ka | Is there nobody who understands English?
+? Someone leaving on a journey hears 気をつけて！ What is meant? | take care on the way | hurry up, you are late | come back | be quiet | Put your spirit to it.
+order: Put the visit to the police box in order.
+  交番に行きます
+  「なくしました」と言います
+  どんな財布か話します
+  財布が出てきます
+sort: Which number in Japan?
+  110: どろぼう, thief ; けんか
+  119: 火事 ; 救急車
+
+= The last train | Read a story of the night. | read
+voc: The night
+  終電 | shūden | the last train
+  ホーム | hōmu | platform
+  間に合います | ma ni aimasu | be in time
+  駅員 | ekiin | station attendant
+  ベンチ | benchi | bench
+  始発 | shihatsu | the first train of the day
+  星 | hoshi | star
+  着きます | tsukimasu | arrive, with に
+  数えます | kazoemasu | count
+read: 0:15
+  終電は十二時十五分です。わたしは走りました。 | shūden wa jūniji jūgofun desu. watashi wa hashirimashita | The last train is at 0:15. I ran.
+  ホームに着きました。電車のドアが閉まりました。 | hōmu ni tsukimashita. densha no doa ga shimarimashita | I reached the platform. The doors of the train closed.
+  ベンチに女の人が一人いました。「間に合いませんでしたね。」「あなたも？」「はい。」 | benchi ni onna no hito ga hitori imashita. “ma ni aimasendeshita ne” “anata mo?” “hai” | On the bench there was a woman. “Not in time, were you?” “You too?” “Yes.”
+  始発まで五時間。わたしたちは星を数えました。 | shihatsu made gojikan. watashitachi wa hoshi o kazoemashita | Five hours until the first train. We counted stars.
+  五時に始発が来ました。二人は乗りませんでした。 | goji ni shihatsu ga kimashita. futari wa norimasendeshita | At five the first train came. The two of us did not get on.
+order: Put the night in order.
+  走りました
+  ドアが閉まりました
+  女の人と話しました
+  星を数えました
+  始発が来ました
+gap: Choose the piece.
+  ホーム[に]着きました。 | を | で = I reached the platform.
+  始発[まで]五時間です。 | より | も = It is five hours until the first train.
+build: Put the pieces in order.
+  電車 の ドア が 閉まりました。 | densha no doa ga shimarimashita | The doors of the train closed.
+  二人 は 乗りませんでした。 | futari wa norimasendeshita | The two did not get on.
+? Why did they not get on? | they liked talking | the train was full | they were asleep | it was the wrong train | The story does not say it; it trusts you.
+match: Match the word and its opposite.
+  終電 = 始発
+  乗ります = 降ります
+  開きます = 閉まります
+  夜 = 朝
+sort: Event or state?
+  Event: 走りました ; 着きました
+  State: ベンチに女の人がいました
+
+= I am going to: plans | Tell your plans. | talk
+**つもりです** says what you intend, **予定です** what is scheduled. They follow the plain form, which you will learn in Stage 2; learn these as wholes.
+voc: Plans
+  行くつもりです | iku tsumori desu | I intend to go
+  行く予定です | iku yotei desu | I am scheduled to go
+  計画 | keikaku | plan
+  連休 | renkyū | several days off in a row
+  泊まります | tomarimasu | stay overnight
+  多分 | tabun | perhaps, probably
+  まだ分かりません | mada wakarimasen | I do not know yet
+  飛行機 | hikōki | airplane
+  二日 | futsuka | two days; the second of the month
+talk: Golden Week
+  Aiko: 連休は何をしますか。 | renkyū wa nani o shimasu ka | What will you do during the holidays?
+  Ken: 沖縄に行く予定です。 | okinawa ni iku yotei desu | I am scheduled to go to Okinawa.
+  Aiko: いいですね！ホテルは？ | ii desu ne! hoteru wa? | How nice! And the hotel?
+  Ken: まだ予約していません。飛行機もまだです。 | mada yoyaku shite imasen. hikōki mo mada desu | Not booked yet. Nor the plane.
+  Aiko: ... 多分、うちにいるつもりですね。 | ... tabun, uchi ni iru tsumori desu ne | ... So perhaps you intend to stay at home.
+gap: Choose the piece.
+  来年、日本に行く[つもり]です。 | こと | まで = I intend to go to Japan next year.
+  友達の家に[泊まります]。 | 止まります | 閉まります = I will stay at a friend’s house.
+build: Put the pieces in order.
+  夏休み に どこ に 行きます か。 | natsuyasumi ni doko ni ikimasu ka | Where are you going in the summer holiday?
+  多分 京都 に 二日 泊まります。 | tabun kyōto ni futsuka tomarimasu | Perhaps I will stay in Kyoto for two days.
+order: From sure to unsure.
+  もう切符を買いました
+  行く予定です
+  行くつもりです
+  多分行きます
+  まだ分かりません
+match: Match the plan and what is needed.
+  海に行きます = 水着, swimsuit
+  山に登ります = いい靴
+  外国に行きます = パスポート
+  うちで寝ます = 何もいりません
+? つもり and 予定: the train leaves at 9:04. Which? | 予定 | つもり | both | neither | A train has a schedule, not an intention.
+sort: My will or the calendar?
+  My will: つもり ; たいです
+  The calendar: 予定
+
+= On the telephone | Call and leave a message. | talk
+voc: On the phone
+  もしもし | moshi moshi | hello, on the phone
+  番号 | bangō | number
+  留守 | rusu | not at home
+  伝言 | dengon | message
+  後でかけます | ato de kakemasu | I will call later
+  失礼します | shitsurei shimasu | goodbye, polite; excuse me
+  もう一度 | mō ichido | once more
+  間違えます | machigaemasu | make a mistake
+  声 | koe | voice
+talk: The wrong Tanaka
+  Sara: もしもし、田中さんのお宅ですか。 | moshi moshi, tanaka-san no otaku desu ka | Hello, is this the Tanaka home?
+  Voice: はい、田中です。 | hai, tanaka desu | Yes, Tanaka here.
+  Sara: あいこさんはいらっしゃいますか。 | aiko-san wa irasshaimasu ka | Is Aiko there?
+  Voice: うちにあいこはいません。三毛はいますが。 | uchi ni aiko wa imasen. mike wa imasu ga | There is no Aiko here. There is a Mike, though.
+  Sara: 三毛さん？ | mike-san? | Mr. Mike?
+  Voice: 猫です。 | neko desu | A cat.
+  Sara: すみません、間違えました。失礼します。 | sumimasen, machigaemashita. shitsurei shimasu | I am sorry, wrong number. Goodbye.
+order: Put the call in order.
+  もしもし、田中さんのお宅ですか。
+  あいこさんはいらっしゃいますか。
+  今、留守です。
+  じゃあ、後でかけます。
+  失礼します。
+gap: Choose the word.
+  [もう一度]お願いします。 | 一度も | 一つ = Once more, please.
+  すみません、[間違えました]。 | 間に合いました | 曲がりました = Sorry, I made a mistake.
+build: Put the pieces in order.
+  電話番号 を もう一度 お願いします。 | denwa bangō o mō ichido onegai shimasu | Your telephone number once more, please.
+  後で また 電話 します。 | ato de mata denwa shimasu | I will call again later.
+match: Match the phrase and the situation.
+  もしもし = you begin
+  声が小さいです = you cannot hear well
+  留守です = the person is out
+  失礼します = you end
+? いらっしゃいますか is a very polite form of ... | いますか | 行きましたか | 言いますか | いりますか | You need only recognize it now.
+sort: Begin or end the call?
+  Begin: もしもし
+  End: 失礼します ; じゃあ、また
+
+= Visiting a home | Enter, sit, and leave politely. | talk
+voc: At the door
+  おじゃまします | ojama shimasu | said on entering a home, “I disturb you”
+  玄関 | genkan | entrance hall, where shoes come off
+  脱ぎます | nugimasu | take off, of clothes and shoes
+  上がります | agarimasu | come up, come in
+  スリッパ | surippa | slippers
+  畳 | tatami | straw mat floor
+  そろそろ | sorosoro | it is about time
+  靴下 | kutsushita | socks
+talk: Three slippers
+  Aiko: いらっしゃい！どうぞ、上がってください。 | irasshai! dōzo, agatte kudasai | Welcome! Please, come in.
+  Tom: おじゃまします。靴はここで脱ぎますか。 | ojama shimasu. kutsu wa koko de nugimasu ka | Thank you. Do I take off my shoes here?
+  Aiko: はい。スリッパをどうぞ。畳ではスリッパも脱ぎます。 | hai. surippa o dōzo. tatami de wa surippa mo nugimasu | Yes. Here are slippers. On the tatami the slippers come off too.
+  Tom: トイレは？ | toire wa? | And the toilet?
+  Aiko: トイレには、トイレのスリッパがあります。 | toire ni wa, toire no surippa ga arimasu | In the toilet there are toilet slippers.
+  Tom: ... 靴下は大丈夫ですか。 | ... kutsushita wa daijōbu desu ka | ... Are socks all right?
+order: Put the visit in order.
+  おじゃまします
+  靴を脱ぎます
+  お茶を飲みます
+  そろそろ失礼します
+  おじゃましました
+gap: Choose the word.
+  玄関で靴を[脱ぎます]。 | 着ます | 押します = I take off my shoes in the hall.
+  [そろそろ]失礼します。 | まっすぐ | もしもし = It is about time for me to go.
+build: Put the pieces in order.
+  どうぞ 上がって ください。 | dōzo agatte kudasai | Please come in.
+  ここ で 靴 を 脱ぎます か。 | koko de kutsu o nugimasu ka | Do I take off my shoes here?
+match: Match the moment and the words.
+  you step in = おじゃまします
+  you hand over sweets = つまらない物ですが
+  you look at the clock = そろそろ失礼します
+  you step out = おじゃましました
+? Where do slippers never go? | on tatami | in the corridor | in the kitchen | on wooden floors | Tatami is for socks and bare feet.
+sort: Guest or host?
+  Guest: おじゃまします ; そろそろ失礼します
+  Host: いらっしゃい ; 上がってください
+
+= What is it like? A city guide | Read about one day in Kyoto. | read
+voc: Kyoto
+  庭 | niwa | garden
+  石 | ishi | stone
+  金閣寺 | kinkakuji | the Golden Pavilion
+  着物 | kimono | kimono
+  込んでいます | konde imasu | is crowded
+  開いています | aite imasu | is open
+  閉まっています | shimatte imasu | is closed
+  豆腐 | tōfu | tofu
+  見えます | miemasu | can be seen, is visible
+read: One day, on foot and by bus
+  朝六時、神社はもう開いています。人はいません。鳥だけです。 | asa rokuji, jinja wa mō aite imasu. hito wa imasen. tori dake desu | At six in the morning the shrine is already open. There are no people. Only birds.
+  九時に金閣寺に行きます。とてもきれいです。そして、とても込んでいます。 | kuji ni kinkakuji ni ikimasu. totemo kirei desu. soshite, totemo konde imasu | At nine go to the Golden Pavilion. It is very beautiful. And very crowded.
+  昼は豆腐を食べます。白くて静かな味です。 | hiru wa tōfu o tabemasu. shirokute shizuka na aji desu | At noon eat tofu. It has a white and quiet taste.
+  午後は石の庭です。石は十五あります。一度に十四だけ見えます。 | gogo wa ishi no niwa desu. ishi wa jūgo arimasu. ichido ni jūyon dake miemasu | In the afternoon, the stone garden. There are fifteen stones. Only fourteen can be seen at once.
+  夜、川の近くで足を休めます。十五番目の石は、多分、あなたです。 | yoru, kawa no chikaku de ashi o yasumemasu. jūgobanme no ishi wa, tabun, anata desu | In the evening rest your feet by the river. The fifteenth stone is, perhaps, you.
+order: Put the day in order.
+  神社
+  金閣寺
+  豆腐
+  石の庭
+  川
+gap: Choose the piece.
+  金閣寺はとても[込んでいます]。 | 閉めます | 曲がります = The Golden Pavilion is very crowded.
+  石は十五[あります]。 | います | ですか = There are fifteen stones.
+build: Put the pieces in order.
+  朝 六時 に 神社 は 開いて います。 | asa rokuji ni jinja wa aite imasu | At six in the morning the shrine is open.
+  川 の 近く で 休みましょう。 | kawa no chikaku de yasumimashō | Let’s rest near the river.
+match: Match the place and the word for it.
+  神社 = 静か
+  金閣寺 = 込んでいます
+  豆腐 = 白くて静かな味
+  石の庭 = 十五と十四
+? In the garden of Ryoanji one stone is always hidden. What does the guide make of it? | the one who looks completes it | it was stolen | it is a joke on tourists | nothing | 十五番目の石は、多分、あなたです。
+sort: Open or closed at six in the morning?
+  Open: 神社
+  Closed: 銀行 ; 店 ; 美術館, art museum
+
+= Look back: five days in Japan | Read a diary and use Stage 1. | read
+voc: The diary
+  空港 | kūkō | airport
+  眠い | nemui | sleepy
+  雨 | ame | rain
+  道 | michi | way, road
+  飴 | ame | candy
+  迷いました | mayoimashita | I got lost
+  忘れません | wasuremasen | I will not forget
+voc: Udon, forget, memory
+  うどん | udon | udon noodles
+  忘れます | wasuremasu | forget
+  思い出 | omoide | memory
+read: Sara’s five days
+  一日目　空港は寒かったです。うどんは温かかったです。 | ichinichime: kūkō wa samukatta desu. udon wa atatakakatta desu | Day one. The airport was cold. The udon was warm.
+  二日目　東京で道に迷いました。三人に聞きました。三人とも駅まで一緒に来ました。 | futsukame: tōkyō de michi ni mayoimashita. sannin ni kikimashita. sannin tomo eki made issho ni kimashita | Day two. I got lost in Tokyo. I asked three people. All three came with me to the station.
+  三日目　雨。傘を買いました。五百円でした。 | mikkame: ame. kasa o kaimashita. gohyaku-en deshita | Day three. Rain. I bought an umbrella. It was 500 yen.
+  四日目　京都。小さい神社でおばあさんと話しました。何も分かりませんでした。二人で笑いました。 | yokkame: kyōto. chiisai jinja de obāsan to hanashimashita. nani mo wakarimasendeshita. futari de waraimashita | Day four. Kyoto. At a small shrine I talked with an old lady. I understood nothing. We laughed together.
+  五日目　空港。傘を忘れました。おばあさんの飴は、まだあります。 | itsukame: kūkō. kasa o wasuremashita. obāsan no ame wa, mada arimasu | Day five. Airport. I forgot the umbrella. The old lady’s candy I still have.
+order: Put the five days in order.
+  うどんを食べました
+  道に迷いました
+  傘を買いました
+  おばあさんと話しました
+  傘を忘れました
+gap: One from each category.
+  この傘は[いくら]でしたか。 | いくつ | どれ = How much was this umbrella?
+  東京駅[で]友達に会いました。 | を | が = I met a friend at Tokyo station.
+  神社に大きい木が[あります]。 | います | 来ます = There is a big tree at the shrine.
+  昨日は[寒かった]です。 | 寒いでした | 寒いな = Yesterday was cold.
+spot: Find the wrong lines.
+  切符を二枚ください。
+  * 切符を二匹ください。 :: flat things: 二枚
+  電車に乗ります。
+  * 角で右を曲がります。 :: 角を右に曲がります
+  * おばあさんは親切い人でした。 :: な adjective: 親切な人
+build: Put the pieces in order.
+  三人 と も 駅 まで 一緒に 来ました。 | sannin tomo eki made issho ni kimashita | All three came with me to the station.
+  日本 に また 行きたい です。 | nihon ni mata ikitai desu | I want to go to Japan again.
+spell: Spell the word.
+  ありがとう | arigatō | thank you
+  さようなら | sayōnara | goodbye, for longer
+? 飴 and 雨 are both ame. Which one does Sara still have? | candy | rain | both | neither | Kanji keep the two apart; so does her pocket.
+match: Match the day and the feeling.
+  一日目 = warm at last
+  二日目 = lost, and not alone
+  四日目 = laughing without words
+  五日目 = a small thing kept
+sort: Lost or kept?
+  Lost: 傘
+  Kept: 飴 ; 思い出, memories

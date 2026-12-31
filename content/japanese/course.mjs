@@ -1,0 +1,32 @@
+const S = n => `Stage ${n} of this course`;
+export default {
+  tongue: { lang: 'ja', solid: true },
+  headline: 'Read, speak and love Japanese, from あ to haiku',
+  intro: 'Japanese is written with two sets of 46 signs, hiragana and katakana, and with kanji, the characters that came from China. Learn the signs first, one row at a time, and use them at once in real words and short talks. Kanji come in small families, always inside words. Tap any Japanese text to hear it, if your device has a Japanese voice.',
+  skills: { read: 'Reading and writing', words: 'Words', grammar: 'Grammar', talk: 'Conversation', texts: 'Texts and literature' },
+  stages: [
+    { n: 1, title: 'First steps', about: 'Kana, first kanji, polite sentences, daily life and getting around.' },
+    { n: 2, title: 'Telling about your life', about: 'The te-form, plain speech, the past, kanji families, health, home and work.', needs: S(1) },
+    { n: 3, title: 'On your own in Japanese', about: 'Conditions, giving and receiving, honorific speech, news and good writing.', needs: S(2) },
+    { n: 4, title: 'Mastery', about: 'Prose, haiku and tanka, idiom and register, translation and a work of your own.', needs: S(3) },
+  ],
+  categories: [
+    { stage: 1, skill: 'read', script: true, spaced: true, title: 'Hiragana', about: 'Read and spell all 46 signs of the first set, with first words and greetings.', weeks: ['From あ to そ', 'From た to ほ', 'From ま to ん', 'Marks and small signs'] },
+    { stage: 1, skill: 'read', script: true, spaced: true, title: 'Katakana and first kanji', about: 'The second set, borrowed words, numbers and thirty kanji.', weeks: ['ア to ト', 'ナ to ン', 'Borrowed words', 'First kanji'] },
+    { stage: 1, skill: 'grammar', script: true, title: 'People, places, things', about: 'です sentences, this and that, whose, where, and adjectives.', weeks: ['X is Y', 'This, that, whose', 'There is', 'Adjectives'] },
+    { stage: 1, skill: 'grammar', script: true, title: 'Daily life', about: 'Polite verbs, the little words は が を に で, time and likes.', weeks: ['I eat, I go', 'Time', 'Yesterday', 'Likes and wants'] },
+    { stage: 1, skill: 'talk', script: true, title: 'Getting around', about: 'Shops, restaurants, trains and asking the way.', weeks: ['Shopping', 'Eating out', 'Trains and streets', 'Plans'] },
+    { stage: 2, skill: 'grammar', script: true, title: 'The te-form', about: 'Requests, what is going on, permission, and joining actions.', weeks: ['Please do', 'I am doing', 'May and must not', 'One after another'] },
+    { stage: 2, skill: 'talk', script: true, title: 'Plain speech', about: 'How friends talk, and the plain forms behind all grammar.', weeks: ['Plain present', 'Plain past', 'Among friends', 'I think that'] },
+    { stage: 2, skill: 'words', script: true, title: 'Kanji families', about: 'How kanji are built, two ways of reading, and two hundred words.', weeks: ['Parts of kanji', 'Two readings', 'Nature and people', 'Town and school'] },
+    { stage: 2, skill: 'words', script: true, title: 'Health, home and work', about: 'The words of the body, the house, school and the office.', weeks: ['Body and health', 'Home', 'Study and work', 'Feasts and seasons'] },
+    { stage: 3, skill: 'grammar', script: true, title: 'If, can, must', about: 'Conditions, ability, duty, advice and guesses.', weeks: ['Can', 'If', 'Must and should', 'It seems'] },
+    { stage: 3, skill: 'grammar', script: true, title: 'Who does what for whom', about: 'Giving and receiving, passive, causative.', weeks: ['Giving and receiving', 'The passive', 'Making and letting', 'Long sentences'] },
+    { stage: 3, skill: 'talk', script: true, title: 'Honorific speech', about: 'Raise others, lower yourself, and know when not to.', weeks: ['Polite to honorific', 'Humble forms', 'At work', 'Letters'] },
+    { stage: 3, skill: 'texts', script: true, title: 'News, opinion and writing', about: 'Read reports, argue politely, and write.', weeks: ['Headlines', 'Reports', 'Opinions', 'Writing'] },
+    { stage: 4, skill: 'words', script: true, title: 'Idiom and register', about: 'Proverbs, four-character words, sound words and the layers of Japanese.', weeks: ['Sound words', 'Idioms', 'Four characters', 'Layers'] },
+    { stage: 4, skill: 'texts', script: true, title: 'Prose', about: 'Folk tales, Soseki, Akutagawa and Miyazawa.', weeks: ['Folk tales', 'Scenes', 'The modern story', 'Voices'] },
+    { stage: 4, skill: 'texts', script: true, title: 'Poetry', about: 'Tanka, haiku and the modern turn.', weeks: ['Tanka', 'Basho', 'Buson, Issa, Shiki', 'The modern turn'] },
+    { stage: 4, skill: 'texts', script: true, title: 'Translation and your own work', about: 'Carry sense and tone, then write and present a work of your own.', weeks: ['Sense', 'Tone', 'Your work', 'Presenting'] },
+  ],
+};

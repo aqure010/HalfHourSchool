@@ -24,7 +24,7 @@ const examTitle = id => { const e = parseExam(id, RULES[course.id]); return { le
 async function useCourse(id) {
   if (course?.id === id) return; const c = loaded[id] ??= await get(`/courses/${id}/course.json`);
   if (id === QA && !letters) { const l = await get(`/courses/${QA}/letters.json`); letters = l.letters; places = l.places; setLetters(letters); setData(l); }
-  await openCourse(id); course = c; GATE_CATEGORY = RULES[id].gate; LAST_WRITTEN = RULES[id].last; setPlain(id !== QA); setTongue(c.tongue ?? null); setVoice(c.tongue?.lang ?? null);
+  await openCourse(id); course = c; GATE_CATEGORY = RULES[id].gate; LAST_WRITTEN = RULES[id].last; setPlain(id !== QA); setTongue(c.tongue ?? null); setVoice(c.tongue?.lang ?? null); document.body.dataset.tongue = c.tongue?.lang ?? '';
 }
 const pct = b => b ? `${b.score}%` : '';
 const dateOf = t => new Date(t).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
