@@ -1,0 +1,750 @@
+= Giving: あげる, くれる | See from whose side a gift is told.
+Japanese has two words for “give”.
+|Word|Direction
+|**あげる**|from me or anyone, outward: 友達に本を**あげた**
+|**くれる**|toward me or my family: 友達が本を**くれた**
+**もらう** is “receive”: 友達**に**本を**もらった**.
+voc: Gifts
+  くれる | くれる | give to me or mine
+  もらう | もらう | receive, get
+  贈り物 | おくりもの | gift
+  お返し | おかえし | return gift
+  包む | つつむ | wrap
+  喜ぶ | よろこぶ | be delighted
+  みかん | みかん | tangerine
+match: Match the scene and the verb.
+  I → friend = あげる
+  friend → me = くれる
+  me ← friend = もらう
+  I → my cat = やる
+gap: Choose the verb.
+  祖母がわたしに時計を[くれた]。 | あげた | もらった = My grandmother gave me a watch.
+  わたしは祖母に時計を[もらった]。 | くれた | やった = I got a watch from my grandmother.
+  母の日に花を[あげた]。 | くれた | くださった = On Mother’s Day I gave flowers.
+sort: Toward me or away from me?
+  Toward me: くれる ; もらう
+  Away from me: あげる ; やる
+build: Put the pieces in order.
+  父 が 妹 に 自転車 を くれた。 | My father gave my little sister a bicycle.
+  友達 に もらった 本 を 読んで いる。 | I am reading a book I got from a friend.
+? 田中さんが弟に本をくれた. Whose younger brother is it? | the speaker’s | Tanaka’s own brother | nobody can tell from this sentence | the teacher’s | くれる draws the receiver to my side.
+talk: Return gifts
+  Tom: 隣の人がりんごをくれました。 | となりの ひとが りんごを くれました | The neighbor gave me apples.
+  Aiko: お返しは？ | おかえしは | And a return gift?
+  Tom: ケーキをあげました。次の日、みかんをくれました。 | ケーキを あげました。つぎの ひ、みかんを くれました | I gave cake. The next day he gave me tangerines.
+  Aiko: いつ終わりますか。 | いつ おわりますか | When will it end?
+  Tom: 引っ越します。 | ひっこします | I am moving.
+
+= Doing a favor: てくれる, てもらう | Tell who helped whom.
+|Form|Sense
+|手伝っ**てくれた**|(someone) kindly helped me
+|手伝っ**てもらった**|I had (someone) help me
+|手伝っ**てあげた**|I helped (someone), as a kindness
+> てあげる to a superior sounds as if you wanted thanks. Say お手伝いします.
+voc: Favors
+  助かる | たすかる | be a great help, be saved
+  駅まで送る | えきまでおくる | see someone to the station
+  見せる | みせる | show
+  貸す | かす | lend
+  おかげで | おかげで | thanks to
+  親切 | しんせつ | kind, helpful
+  引っ越し | ひっこし | moving house
+  応援 | おうえん | cheering, support
+gap: Choose the form.
+  友達が駅まで送って[くれた]。 | あげた | もらった = A friend kindly saw me to the station.
+  兄に宿題を見て[もらった]。 | くれた | あげた = I had my brother look at my homework.
+match: Match the helper and the sentence.
+  兄が～ = 教えてくれた
+  兄に～ = 教えてもらった
+  弟に～ = 教えてあげた
+  先生のおかげで～ = 合格した
+sort: Who did the work?
+  I did: 運んであげた ; 作ってあげた
+  Someone else: 運んでもらった ; 作ってくれた
+build: Put the pieces in order.
+  知らない 人 が 道 を 教えて くれた。 | A stranger kindly told me the way.
+  医者 に 薬 を 変えて もらった。 | I had the doctor change my medicine.
+talk: Help
+  Ken: 引っ越し、手伝ってあげるよ。 | ひっこし、てつだってあげるよ | I’ll help you move.
+  Yuki: ありがとう。助かる。 | ありがとう。たすかる | Thank you. That is a great help.
+  Ken: 重い物は、だれかに運んでもらって。 | おもい ものは、だれかに はこんでもらって | Have someone carry the heavy things.
+  Yuki: ... ケンは何をしてくれるの？ | ... ケンは なにを してくれるの | ... And what will you do for me?
+  Ken: 応援。 | おうえん | Cheering.
+? 雨に降ってもらった would be a joke because ... | rain does no favors | rain is always plural | it is grammatically the future | もらう needs money | Unless you are a farmer.
+
+= Asking for favors well | Use てほしい, ていただく, てくれない.
+|To|Form
+|a friend|手伝っ**てくれない**？, 手伝っ**てほしい**んだけど
+|a colleague|手伝っ**てもらえませんか**
+|a superior|手伝っ**ていただけませんか**, ... **いただけないでしょうか**
+voc: Asking
+  てほしい | てほしい | I want (you) to do
+  お願いがある | おねがいがある | have a favor to ask
+  迷惑 | めいわく | trouble, bother
+  遠慮 | えんりょ | holding back, reserve
+  断る | ことわる | refuse
+  代わりに | かわりに | instead, in place of
+  推薦状 | すいせんじょう | letter of recommendation
+  喜んで | よろこんで | gladly
+order: From casual to most polite.
+  ちょっと見て
+  ちょっと見てくれない？
+  ちょっと見てもらえませんか
+  ちょっと見ていただけないでしょうか
+gap: Choose the form.
+  先生、推薦状を書いて[いただけませんか]。 | くれない | もらうか = Professor, could you write me a recommendation?
+  もう少し静かにして[ほしい]。 | ほしがる人 | たい = I want you to be a little quieter.
+match: Match the opening and its use.
+  すみませんが = before any request
+  お忙しいところ = to a busy person
+  もしよければ = leaves a way out
+  お願いがあるんだけど = to a friend
+talk: The favor
+  Ken: お願いがあるんだけど。 | おねがいが あるんだけど | I have a favor to ask.
+  Aiko: いくら？ | いくら | How much?
+  Ken: お金じゃないよ。猫を一週間、見てほしいんだ。 | おかねじゃないよ。ねこを いっしゅうかん、みてほしいんだ | It’s not money. I’d like you to look after my cat for a week.
+  Aiko: いいよ。何時間でも見る。 | いいよ。なんじかんでも みる | Sure. I’ll look at her for hours.
+build: Put the pieces in order.
+  もし よければ 、 わたし の 代わり に 行って くれない？ | If it is all right, would you go in my place?
+  お 忙しい ところ すみません が 、 見て いただけません か。 | I am sorry to trouble you when you are busy, but could you look at it?
+sort: Accepting or refusing?
+  Accepting: いいですよ ; 喜んで
+  Refusing: 今日はちょっと ... ; また今度
+? Why is いただけないでしょうか softer than いただけますか？ | the not lets the other refuse easily | the word is longer to write out | it is the past form | it is spoken by children | More distance, more freedom.
+
+= Feeling and thanks | Understand debt and kindness. | words
+voc: The bond
+  恩 | おん | kindness received, debt of gratitude
+  恩返し | おんがえし | repaying a kindness
+  感謝 | かんしゃ | gratitude
+  気を遣う | きをつかう | be considerate, take trouble
+  お土産 | おみやげ | souvenir gift
+  つまらない物 | つまらないもの | a trifle (said of one’s gift)
+  遠慮なく | えんりょなく | without holding back
+  渡す | わたす | hand over
+  先日 | せんじつ | the other day
+match: Match the moment and the phrase.
+  you hand over a gift = つまらない物ですが
+  you receive one = お気遣いありがとうございます
+  you invite people to eat = 遠慮なくどうぞ
+  you meet again after a favor = 先日はありがとうございました
+sort: Said by the giver or the receiver?
+  Giver: つまらない物ですが ; 心ばかりですが
+  Receiver: お気遣いなく ; いただきます
+gap: Choose the word.
+  この[恩]は忘れません。 | 音 | 御 = I shall not forget this kindness.
+  [遠慮]なく食べてください。 | 感謝 | 迷惑 = Please eat without holding back.
+talk: A trifle
+  Tom: つまらない物ですが。 | つまらない ものですが | It is only a trifle.
+  Aiko: ありがとうございます。まあ、大きい！ | ありがとうございます。まあ、おおきい | Thank you. Oh, how big!
+  Tom: はい。大きくて、つまらない物です。 | はい。おおきくて、つまらない ものです | Yes. It is a big trifle.
+build: Put the pieces in order.
+  先日 は 本当 に ありがとう ございました。 | Thank you very much for the other day.
+  いつか 恩返し が したい。 | One day I want to repay the kindness.
+? People thank twice in Japan: now and ... | when they next meet | only at New Year | never aloud | through a lawyer in writing | 先日はありがとうございました.
+order: Put a visit in order.
+  チャイムを鳴らす, ring
+  お邪魔しますと言う
+  お土産を渡す
+  次に会った時、お礼を言う
+
+= The crane’s cloth | Read an old tale about giving. | read
+An old folk tale, retold in simple words for this lesson.
+voc: The crane
+  鶴 | つる | crane (bird)
+  罠 | わな | trap
+  布 | ぬの | cloth
+  織る | おる | weave
+  覗く | のぞく | peep
+  羽 | はね | feather, wing
+  貧しい | まずしい | poor
+  間 | あいだ | while, between
+  約束を破る | やくそくをやぶる | break a promise
+read: The gift
+  貧しい男が、罠の鶴を助けてあげた。 | まずしい おとこが、わなの つるを たすけてあげた | A poor man freed a crane from a trap.
+  その夜、娘が来て、布を織ってくれた。「織っている間、見ないでください。」 | その よる、むすめが きて、ぬのを おってくれた。おっている あいだ、みないで ください | That night a girl came and wove cloth for him. “While I weave, please do not look.”
+  布は高く売れた。男はもう一枚織ってもらった。そして、もう一枚。 | ぬのは たかく うれた。おとこは もういちまい おってもらった。そして、もういちまい | The cloth sold for a high price. He had her weave another. And another.
+  娘は、だんだんやせた。男は部屋を覗いた。鶴が、自分の羽で布を織っていた。 | むすめは、だんだん やせた。おとこは へやを のぞいた。つるが、じぶんの はねで ぬのを おっていた | The girl grew thinner and thinner. He peeped into the room. A crane was weaving the cloth with its own feathers.
+  「助けていただいた鶴です。見られたから、もういられません。」鶴は、雪の空へ飛んでいった。 | たすけていただいた つるです。みられたから、もう いられません。つるは、ゆきの そらへ とんでいった | “I am the crane you saved. You have seen me, so I can stay no longer.” The crane flew off into the snowy sky.
+order: Put the tale in order.
+  男が鶴を助ける
+  娘が布を織る
+  布が高く売れる
+  男が部屋を覗く
+  鶴が飛んでいく
+gap: Choose the form.
+  男は鶴を助けて[あげた]。 | くれた | もらった = The man freed the crane.
+  娘は布を織って[くれた]。 | あげられた | もらった = The girl wove cloth for him.
+match: Match the act and its word.
+  罠から出す = 恩
+  布を織る = 恩返し
+  もう一枚と言う = 欲, greed
+  部屋を覗く = 約束を破る
+build: Put the pieces in order.
+  鶴 が 自分 の 羽 で 布 を 織って いた。 | The crane was weaving cloth with its own feathers.
+  見られた から 、 もう ここ に は いられません。 | I have been seen, so I can no longer stay here.
+? What did the man fail to see before he peeped? | she was getting thinner | the price of the cloth | the snow outside the house | the trap in the field | He looked at the cloth, not at her.
+sort: Gift or price?
+  Gift: 鶴を助ける ; 初めの布
+  Price: もう一枚、もう一枚 ; やせた娘
+
+= The passive | Turn the sentence round.
+|Group|Plain|Passive
+|1: u → **areru**|書く, 読む, 買う|書**かれる**, 読**まれる**, 買**われる**
+|2: **られる**|食べる, 見る|食べ**られる**, 見**られる**
+|3|する, 来る|**される**, **来られる** (こられる)
+The doer takes **に**: 先生**に**褒め**られた**, I was praised by the teacher.
+voc: What is done to us
+  褒める | ほめる | praise
+  叱る | しかる | scold
+  呼ばれる | よばれる | be called, be invited
+  誘う | さそう | invite along
+  盗む | ぬすむ | steal
+  選ばれる | えらばれる | be chosen
+  出席 | しゅっせき | attendance
+match: Match the plain verb and the passive.
+  叱る = 叱られる
+  盗む = 盗まれる
+  言う = 言われる
+  見る = 見られる
+  注意する = 注意される
+gap: Choose the form.
+  先生に[褒められた]。 | 褒めれた | 褒まれた = I was praised by the teacher.
+  パーティーに[誘われた]。 | 誘あれた | 誘いられた = I was invited to a party.
+sort: Pleasant or unpleasant?
+  Pleasant: 褒められた ; 選ばれた ; 誘われた
+  Unpleasant: 叱られた ; 盗まれた
+build: Put the pieces in order.
+  母 に 部屋 を 片付ける よう に 言われた。 | I was told by my mother to tidy my room.
+  財布 を 盗まれた ので 、 交番 に 行った。 | My purse was stolen, so I went to the police box.
+? 食べられる has two readings. Which? | can eat; is eaten | eats; ate | wants to eat; must eat | will eat; may eat | Group 2 shares one form; the sentence decides.
+talk: At school
+  Mother: 今日、先生に何か言われた？ | きょう、せんせいに なにか いわれた | Did the teacher say anything to you today?
+  Son: うん、呼ばれた。 | うん、よばれた | Yes, I was called.
+  Mother: えっ、叱られたの？ | えっ、しかられたの | Oh, were you scolded?
+  Son: ううん。名前を。出席の時。 | ううん。なまえを。しゅっせきの とき | No. By my name. At roll call.
+
+= The suffering passive | Say that something happened to your cost.
+Japanese can make even “rain” and “die” passive, to show that **I** suffer: 雨に降**られた**, I got rained on. 子供に泣**かれて**、眠れなかった.
+voc: To my cost
+  降られる | ふられる | be rained on
+  泣かれる | なかれる | have someone cry on one
+  足を踏む | あしをふむ | step on a foot
+  騒ぐ | さわぐ | make a noise, make a fuss
+  隣 | となり | next door
+  濡れる | ぬれる | get wet
+  泥棒 | どろぼう | thief
+  一晩中 | ひとばんじゅう | all night long
+gap: Choose the form.
+  帰りに雨に[降られて]、濡れた。 | 降りられて | 降らされ = On the way home I was caught in the rain and got wet.
+  電車で足を[踏まれた]。 | 踏みられた | 踏めた = Someone stepped on my foot in the train.
+match: Match the plain fact and the complaint.
+  雨が降った = 雨に降られた
+  子供が泣いた = 子供に泣かれた
+  隣の人が騒いだ = 隣の人に騒がれた
+  犬が手紙を食べた = 犬に手紙を食べられた
+sort: Whose is the thing in を?
+  Mine: 足を踏まれた ; 財布を盗まれた ; ケーキを食べられた
+  Nobody’s: 雨が降った ; 花が咲いた
+build: Put the pieces in order.
+  弟 に ケーキ を 食べられた。 | My brother ate my cake (alas).
+  赤ちゃん に 泣かれて 、 一晩中 眠れなかった。 | The baby cried and I could not sleep all night.
+? わたしの足が踏まれた is odd. Natural is わたしは足を踏まれた because ... | the person suffers, not the foot | the foot is too small a thing | 足 never takes が in Japanese | the train is the topic | I am the topic; the foot is the place.
+talk: A bad day
+  Ken: 雨に降られて、足を踏まれて、財布を盗まれた。 | あめに ふられて、あしを ふまれて、さいふを ぬすまれた | I was rained on, stepped on, and my purse was stolen.
+  Aiko: 大変だったね。お金は？ | たいへんだったね。おかねは | How awful. And the money?
+  Ken: 入っていなかった。泥棒に手紙を入れられた。「頑張ってください」と。 | はいっていなかった。どろぼうに てがみを いれられた。がんばって くださいと | There was none in it. The thief put a letter in: “Keep your chin up.”
+
+= The passive of facts | Read news and guidebooks.
+For things made or done, the doer is left out or takes **によって**.
+|Example|Sense
+|この寺は八世紀に建て**られた**。|This temple was built in the 8th century.
+|この小説は紫式部**によって**書か**れた**。|This novel was written by Murasaki Shikibu.
+|英語は世界中で話さ**れている**。|English is spoken all over the world.
+voc: In guidebooks
+  寺 | てら | temple
+  世紀 | せいき | century
+  建てられる | たてられる | be built
+  発明 | はつめい | invention
+  発見 | はっけん | discovery
+  開かれる | ひらかれる | be held, be opened
+  世界中 | せかいじゅう | all over the world
+voc: Burn down, castle, sake
+  焼ける | やける | burn, be burned
+  城 | しろ | castle
+  日本酒 | にほんしゅ | sake
+gap: Choose the form.
+  この城は四百年前に[建てられた]。 | 建てた | 建たれた = This castle was built 400 years ago.
+  オリンピックは四年に一度[開かれる]。 | 開いた人 | 開きられる = The Olympic Games are held once in four years.
+match: Match the work and the phrase.
+  『源氏物語』 = 紫式部によって書かれた
+  電話 = 十九世紀に発明された
+  世界遺産 = ユネスコに選ばれた
+  日本酒 = 米から作られる
+sort: By a named hand or in general?
+  Named hand: ベルによって発明された ; 北斎によってかかれた
+  In general: 世界中で読まれている ; 米から作られる
+build: Put the pieces in order.
+  この 歌 は 世界中 で 歌われて いる。 | This song is sung all over the world.
+  この 寺 は 八世紀 に 建てられた。 | This temple was built in the eighth century.
+? Why is によって used, not に, for makers? | に would sound like harm or address | によって is shorter and quicker | に is only for places | the maker must be dead | 書く, 作る, 発明する take によって.
+talk: The guide
+  Guide: この寺は千二百年前に建てられました。 | この てらは せんにひゃくねんまえに たてられました | This temple was built 1,200 years ago.
+  Tom: 本当に古いですね。 | ほんとうに ふるいですね | Really old.
+  Guide: 三回焼けて、三年前に建て直されました。 | さんかい やけて、さんねんまえに たてなおされました | It burned three times and was rebuilt three years ago.
+  Tom: ... 古い寺ですか、新しい寺ですか。 | ... ふるい てらですか、あたらしい てらですか | ... Is it an old temple or a new one?
+  Guide: はい。 | はい | Yes.
+
+= By itself or by someone | Choose between three ways.
+|Way|Example|Sense
+|by itself|ドアが閉まった|the door closed
+|somebody|（だれかが）ドアを閉めた|somebody closed it
+|passive|ドアが閉められた|it was closed (by someone)
+voc: Pairs
+  閉まる | しまる | close by itself
+  閉める | しめる | close something
+  変える | かえる | change something
+  集める | あつめる | collect
+  壊れる | こわれる | break by itself
+  決まる | きまる | be decided
+match: Match “itself” and “something”.
+  閉まる = 閉める
+  集まる = 集める
+  壊れる = 壊す
+  変わる = 変える
+  決まる = 決める
+sort: Which particle?
+  が, by itself: ドア~閉まる ; 時間~変わる ; 人~集まる
+  を, something: ドア~閉める ; 時間~変える ; 人~集める
+gap: Choose the verb.
+  会議の日が[決まりました]。 | 決めました | 決まられた = The day of the meeting has been fixed.
+  切手を[集めて]いる。 | 集まって | 集めれて = I collect stamps.
+build: Put the pieces in order.
+  電車 の ドア が 閉まります。 ご 注意 ください。 | The train doors are closing. Please take care.
+  約束 の 時間 を 変えて も いい です か。 | May I change the time we agreed on?
+? 結婚することになりました, “it has come about that we marry”. Why so? | modest: as if it decided itself | the parents forced the two of them | the wedding was cancelled | they do not know when | Japanese likes events to become.
+talk: Decided
+  Boss: 来月から、大阪で働くことになりました。 | らいげつから、おおさかで はたらく ことに なりました | It has been decided that from next month you work in Osaka.
+  Ken: だれが決めたんですか。 | だれが きめたんですか | Who decided it?
+  Boss: 決まったんです。 | きまったんです | It was decided.
+  Ken: ひとりで決まったんですか。 | ひとりで きまったんですか | It decided itself?
+
+= The bell that was asked | Read a passage with passives. | read
+voc: The bell
+  鐘 | かね | temple bell
+  戦争 | せんそう | war
+  溶かす | とかす | melt something
+  鳴る | なる | ring, sound
+  鳴らす | ならす | ring something
+  村 | むら | village
+  隠す | かくす | hide something
+  池 | いけ | pond
+  抜く | ぬく | pull out, drain
+  答える | こたえる | answer, reply
+read: The village bell
+  この村の鐘は、三百年前に作られた。 | この むらの かねは、さんびゃくねんまえに つくられた | The bell of this village was made 300 years ago.
+  戦争の時、鐘は集められ、溶かされた。村にも命令が来た。 | せんそうの とき、かねは あつめられ、とかされた。むらにも めいれいが きた | In the war bells were collected and melted down. The order came to the village too.
+  鐘は、ある夜、なくなった。「盗まれました」と村の人は言った。 | かねは、ある よる、なくなった。ぬすまれましたと むらの ひとは いった | One night the bell was gone. “It has been stolen,” said the villagers.
+  だれが盗んだか、何度も聞かれた。だれも答えなかった。 | だれが ぬすんだか、なんども きかれた。だれも こたえなかった | They were asked many times who had stolen it. Nobody answered.
+  戦争が終わった日、池の水が抜かれた。鐘が鳴らされた。村の人は、みんな、その音を知っていた。 | せんそうが おわった ひ、いけの みずが ぬかれた。かねが ならされた。むらの ひとは、みんな、その おとを しっていた | On the day the war ended the pond was drained. The bell was rung. Everybody in the village knew that sound.
+order: Put the bell’s story in order.
+  三百年前に作られる
+  集めるように命令される
+  「盗まれました」と言う
+  池の水が抜かれる
+  鐘が鳴らされる
+gap: Choose the passive.
+  鐘は三百年前に[作られた]。 | 作れた | 作らられた = The bell was made 300 years ago.
+  何度も[聞かれた]。 | 聞けた | 聞きられた = They were asked many times.
+match: Match the passive and the hidden doer.
+  作られた = old craftsmen
+  溶かされた = the state
+  聞かれた = the officials
+  鳴らされた = the villagers
+build: Put the pieces in order.
+  だれ が 盗んだ か 、 だれ も 答えなかった。 | Nobody answered who had stolen it.
+  戦争 が 終わった 日 、 鐘 が 鳴らされた。 | On the day the war ended the bell was rung.
+? Who had taken the bell? | the whole village | a thief from the city | soldiers in the night | nobody, it had sunk | The pond was no secret to them.
+sort: True or a useful untruth?
+  True: 鐘は三百年前に作られた ; 命令が来た
+  Untruth: 盗まれました
+
+= Make and let: させる | Say who makes whom do.
+|Group|Plain|Causative
+|1: u → **aseru**|行く, 飲む|行**かせる**, 飲**ませる**
+|2: **させる**|食べる|食べ**させる**
+|3|する, 来る|**させる**, **来させる** (こさせる)
+The same form means “make” and “let”: 子供に野菜を食べ**させる**, make eat; 好きな物を食べ**させる**, let eat.
+voc: Making and letting
+  行かせる | いかせる | make or let go
+  笑わせる | わらわせる | make laugh
+  待たせる | またせる | keep waiting
+  塾 | じゅく | cram school
+  好きなだけ | すきなだけ | as much as one likes
+  心配させる | しんぱいさせる | make worry
+match: Match the plain verb and the causative.
+  飲む = 飲ませる
+  食べる = 食べさせる
+  書く = 書かせる
+  する = させる
+  笑う = 笑わせる
+sort: Make or let?
+  Make: 嫌いな野菜を食べさせる ; 無理に走らせる
+  Let: 好きなだけ寝かせる ; 遊びたい子を遊ばせる
+gap: Choose the form.
+  お[待たせ]しました。 | 待たれ | 待て = I have kept you waiting. (Thank you for waiting.)
+  母は弟に部屋を[片付けさせた]。 | 片付かせた物 | 片付けれた = My mother made my brother tidy the room.
+build: Put the pieces in order.
+  父 は いつも みんな を 笑わせる。 | My father always makes everybody laugh.
+  子供 に 好きな だけ 本 を 読ませた。 | I let the child read as much as it liked.
+talk: Good parents
+  Aiko: 子供に何をさせていますか。 | こどもに なにを させていますか | What do you have your child do?
+  Mother: ピアノを習わせて、泳がせて、塾に行かせています。 | ピアノを ならわせて、およがせて、じゅくに いかせています | I have him learn piano, swim and go to cram school.
+  Aiko: 遊ばせないんですか。 | あそばせないんですか | Don’t you let him play?
+  Mother: 遊びの塾を探しています。 | あそびの じゅくを さがしています | I am looking for a cram school for play.
+? お待たせしました is said by a waiter even after one minute. It is ... | a courtesy | an admission of a serious mistake | a question to the guest | a complaint | The formula comes with every dish.
+
+= Let me: させてください | Offer and ask with させる.
+**させてください**, let me do. **させていただきます**, humble: I will take the liberty of. 休**ませてください**, please let me take the day off.
+voc: Let me
+  考えさせてください | かんがえさせてください | let me think about it
+  早退 | そうたい | leaving early
+  払わせてください | はらわせてください | let me pay
+  自己紹介 | じこしょうかい | self-introduction
+  おごる | おごる | treat someone to a meal
+  今度 | こんど | next time; this time
+  体調 | たいちょう | physical condition
+gap: Choose the form.
+  少し[考えさせて]ください。 | 考えれて | 考えられて = Please let me think a little.
+  今日は、わたしに[払わせて]ください。 | 払われて | 払えて = Please let me pay today.
+match: Match the situation and the sentence.
+  you feel ill at work = 早退させてください
+  a new colleague = 自己紹介させていただきます
+  an unclear offer = 考えさせてください
+  the bill arrives = わたしに払わせてください
+talk: The bill
+  Aiko: わたしに払わせてください。 | わたしに はらわせて ください | Please let me pay.
+  Boss: いやいや、わたしが。 | いやいや、わたしが | No, no, I will.
+  Aiko: いえ、わたしが。 | いえ、わたしが | No, please, I.
+  Tom: じゃ、二人で払ってください。 | じゃ、ふたりで はらって ください | Then please pay it, both of you.
+build: Put the pieces in order.
+  体調 が 悪い ので 、 休ませて ください。 | I am not feeling well, so please let me take the day off.
+  その 仕事 、 わたし に やらせて ください。 | Please let me do that job.
+sort: Real permission or formula?
+  Real: 休ませてください ; やらせてください
+  Formula: 始めさせていただきます ; 閉店させていただきます
+? 考えさせてください after a sales talk most often means ... | no | yes, at once and gladly | tell me the price again | I have not understood | Thinking may last forever.
+
+= Made to do: させられる | Complain with the causative passive.
+Causative + passive: 食べ**させられる**, be made to eat; group 1 is shortened: 飲**まされる**, 行**かされる**, 待**たされる**. Verbs in す keep the long form: 話**させられる**.
+voc: Against one’s will
+  待たされる | またされる | be kept waiting
+  歌わされる | うたわされる | be made to sing
+  飲まされる | のまされる | be made to drink
+  考えさせられる | かんがえさせられる | be made to think, be moved to reflect
+  無理に | むりに | by force
+  嫌 | いや | unpleasant, unwilling
+match: Match the plain verb and “be made to”.
+  書く = 書かされる
+  食べる = 食べさせられる
+  する = させられる
+  話す = 話させられる
+  待つ = 待たされる
+gap: Choose the form.
+  病院で三時間[待たされた]。 | 待てられた | 待ちされた = I was kept waiting for three hours at the hospital.
+  カラオケで無理に[歌わされた]。 | 歌いされた | 歌われた = At karaoke I was made to sing by force.
+sort: Who suffers?
+  I, the speaker: 残業させられた ; 飲まされた
+  The other: 残業させた ; 飲ませた
+build: Put the pieces in order.
+  子供 の 時 、 毎日 ピアノ を 練習 させられた。 | As a child I was made to practice the piano every day.
+  この 映画 に は 考えさせられた。 | This film made me think.
+talk: Karaoke
+  Aiko: 昨日のカラオケ、どうだった？ | きのうの カラオケ、どうだった | How was karaoke yesterday?
+  Ken: 部長に歌わされた。 | ぶちょうに うたわされた | The boss made me sing.
+  Aiko: 嫌だったね。 | いやだったね | That was unpleasant.
+  Ken: 最初はね。二十曲目からは、部長が聞かされていた。 | さいしょはね。にじゅっきょくめからは、ぶちょうが きかされていた | At first. From the twentieth song on, the boss was made to listen.
+? Which is a compliment to a book? | 考えさせられる本だ | 読まされた本だ | 買わされた本だ | 覚えさせられた本だ | 考えさせられる, it gives one to think.
+
+= Up, down and in the middle | Choose a natural voice. | words
+One event, five views:
+|Sentence|View
+|先生がトムに本を読ませた|the teacher as the one who causes
+|トムは先生に本を読まされた|Tom, unwilling
+|トムは本を読ませてもらった|Tom, grateful
+|本が読まれた|the book
+|トムは本を読んだ|the bare fact
+match: Match the feeling and the form.
+  unwilling = 行かされた
+  grateful = 行かせてもらった
+  proud of deciding = 行くことにした
+  bare fact = 行った
+sort: Thankful or annoyed?
+  Thankful: 教えてもらった ; 休ませてもらった ; 送ってくれた
+  Annoyed: 待たされた ; 食べられた ; 降られた
+voc: Views
+  立場 | たちば | position, standpoint
+  気持ち | きもち | feeling
+  自分から | じぶんから | of one’s own accord
+  仕方なく | しかたなく | because there is no help for it
+gap: Choose the form that fits the feeling.
+  （嬉しい）父に留学[させてもらった]。 | させられた | された = (glad) My father let me study abroad.
+  （嫌だ）母に塾に[行かされた]。 | 行かせてもらった | 行ってくれた = (unwilling) My mother made me go to cram school.
+build: Put the pieces in order.
+  仕方なく 、 みんな の 前 で 話した。 | Having no choice, I spoke in front of everybody.
+  相手 の 立場 で 考えて みよう。 | Let us try to think from the other’s standpoint.
+talk: Two brothers, one holiday
+  Older: 祖父の畑で働かされた。 | そふの はたけで はたらかされた | I was made to work in grandfather’s field.
+  Younger: 祖父の畑で働かせてもらった。 | そふの はたけで はたらかせてもらった | I was allowed to work in grandfather’s field.
+  Mother: 同じ畑だよね？ | おなじ はたけだよね | The same field, right?
+  Grandfather: うん。同じスイカも食べた。 | うん。おなじ スイカも たべた | Yes. They ate the same watermelon too.
+? The two brothers tell the same summer. What differs? | the voice of the verb | the number of melons that were eaten | the field and its owner | the length of the holiday | Grammar is an attitude.
+order: From most to least willing.
+  自分から行った
+  行かせてもらった
+  行くことになった
+  行かされた
+
+= The marathon of my father | Read a story of made and let. | read
+voc: The run
+  走らせる | はしらせる | make or let run
+  応援する | おうえんする | cheer for
+  転ぶ | ころぶ | fall over
+  完走 | かんそう | running the whole way
+  息子 | むすこ | son
+  坂道 | さかみち | hill road
+  汗 | あせ | sweat
+  お前 | おまえ | you, rough or fatherly
+read: Forty-two kilometers
+  子供の時、父に毎朝走らされた。嫌だった。 | こどもの とき、ちちに まいあさ はしらされた。いやだった | As a child I was made to run every morning by my father. I hated it.
+  「どうして走らせるの？」と聞いた。父は答えなかった。 | どうして はしらせるのと きいた。ちちは こたえなかった | “Why do you make me run?” I asked. He did not answer.
+  二十年後、父が病気になった。歩かせてもらえなくなった。 | にじゅうねんご、ちちが びょうきに なった。あるかせてもらえなくなった | Twenty years later he fell ill. He was no longer allowed to walk.
+  わたしはマラソンに出た。坂道で転んだ。ベッドの父が、テレビの前で「走れ」と言ったそうだ。 | わたしは マラソンに でた。さかみちで ころんだ。ベッドの ちちが、テレビの まえで はしれと いったそうだ | I entered a marathon. On the hill I fell. I hear that my father, in bed before the television, said “Run”.
+  次の朝、父は初めて答えた。「お前と一緒にいる時間が、朝しかなかったんだ。」 | つぎの あさ、ちちは はじめて こたえた。おまえと いっしょに いる じかんが、あさしか なかったんだ | The next morning my father answered for the first time. “The morning was the only time I had to be with you.”
+order: Put the years in order.
+  毎朝走らされる
+  「どうして？」と聞く
+  父が病気になる
+  マラソンに出る
+  父が答える
+gap: Choose the form.
+  父に毎朝[走らされた]。 | 走れた | 走りされた = I was made to run every morning by my father.
+  朝[しか]時間がなかった。 | だけに | でも = There was no time but the morning.
+match: Match the time and the voice.
+  子供の時 = 走らされた
+  マラソンの日 = 自分から走った
+  父、病院で = 歩かせてもらえない
+  次の朝 = 初めて答えた
+build: Put the pieces in order.
+  父 は テレビ の 前 で 応援 して いた。 | My father was cheering in front of the television.
+  朝 しか 一緒 に いる 時間 が なかった。 | We had only the morning to be together.
+? How would the son tell his childhood today? | 走らせてもらった | 走らされた | 走らなかった | 走られた | The same mornings, another verb.
+sort: Said or unsaid for twenty years?
+  Said: 走れ
+  Unsaid: 一緒にいたかった ; ありがとう
+
+= A sentence before a noun | Build relative clauses.
+What English puts after the noun, Japanese puts before it, in plain form.
+|Japanese|English
+|**昨日買った**本|the book **I bought yesterday**
+|**隣に住んでいる**人|the person **who lives next door**
+|**母が作ってくれた**ケーキ|the cake **my mother made for me**
+voc: Before the noun
+  作者 | さくしゃ | author
+  着物姿 | きものすがた | figure in a kimono
+  失くす | なくす | lose
+  新入社員 | しんにゅうしゃいん | new employee
+  眠っている | ねむっている | is asleep
+  理想 | りそう | ideal
+match: Match the clause and the noun.
+  毎朝パンを焼く = 人
+  昨日失くした = 鍵
+  海が見える = 部屋
+  だれも知らない = 秘密
+  花が咲く = 季節
+gap: Choose the form.
+  これは祖父が[かいた]絵です。 | かきました | かいての = This is a picture my grandfather painted.
+  日本語が[話せる]人を探しています。 | 話せます | 話せるの = We are looking for a person who can speak Japanese.
+order: Build the sentence, longest part last to be said.
+  本
+  買った本
+  昨日買った本
+  駅前の店で昨日買った本
+build: Put the pieces in order.
+  眼鏡 を かけて いる 人 が 山田さん です。 | The person who is wearing glasses is Mr. Yamada.
+  母 が 作って くれた 弁当 を 忘れた。 | I forgot the lunch my mother had made for me.
+sort: Whole sentence or part of one?
+  Whole: 本を買った。 ; 海が見える。
+  Part: 本を買った人 ; 海が見える部屋
+? No word for “who” or “which” is needed because ... | the place before the noun says it | Japanese has no questions for people | the noun is repeated | the verb is changed to polite form | Order does the work of the pronoun.
+talk: The man
+  Police: どんな人でしたか。 | どんな ひとでしたか | What was he like?
+  Tom: 黒い帽子をかぶって、赤い傘を持って、走っている人でした。 | くろい ぼうしを かぶって、あかい かさを もって、はしっている ひとでした | He was a man in a black hat, with a red umbrella, running.
+  Police: あの人ですか。 | あの ひとですか | That man?
+  Tom: いいえ、あれは、その人を探しているわたしの友達です。 | いいえ、あれは、その ひとを さがしている わたしの ともだちです | No, that is my friend, who is looking for him.
+
+= Making a thing of it: こと, の | Put a sentence into a sentence.
+|Word|Use|Example
+|**の**|what one sees, hears, feels|子供が泣いている**の**が聞こえる
+|**こと**|ideas, facts, rules|大切なのは続ける**こと**だ
+|**か**|a question inside|どこにいる**か**、分からない
+|**かどうか**|whether|来る**かどうか**、聞いてみる
+voc: Sentence in a sentence
+  大切 | たいせつ | important, dear
+  続けること | つづけること | to keep going
+  かどうか | かどうか | whether or not
+  気になる | きになる | be on one’s mind
+  確かめる | たしかめる | make sure
+  想像 | そうぞう | imagination
+gap: Choose the word.
+  彼が来る[かどうか]、分からない。 | どうか | のどうか = I do not know whether he will come.
+  鳥が飛んでいる[の]が見える。 | こと | もの = I can see birds flying.
+  どこに住んでいる[か]、教えてください。 | の | を = Please tell me where you live.
+sort: の or こと?
+  の, seen or heard: 笛を吹いている~が聞こえる ; 雪が降る~を見ていた
+  こと, idea or fact: 見る~は信じる~だ ; 日本に行った~がある
+build: Put the pieces in order.
+  大切 な の は 毎日 続ける こと だ。 | What matters is to go on every day.
+  鍵 を かけた か どう か 、 気 に なる。 | It bothers me whether I locked the door.
+match: Match the question and its place inside.
+  いつ帰りますか = いつ帰るか、知らない
+  だれが来ますか = だれが来るか、知らない
+  おいしいですか = おいしいかどうか、知らない
+  何を買いましたか = 何を買ったか、忘れた
+? 忘れたのは鍵だ says ... | what I forgot is the key | the key forgot something | I never forget keys | I forgot which key it was | の ... は puts the light on the last word.
+talk: Did I?
+  Aiko: 窓を閉めたかどうか、覚えてる？ | まどを しめたかどうか、おぼえてる | Do you remember whether we closed the window?
+  Ken: 閉めたのは覚えてる。 | しめたのは おぼえてる | I remember closing it.
+  Aiko: よかった。 | よかった | Good.
+  Ken: どの家のか、覚えてない。 | どの いえのか、おぼえてない | I don’t remember in which house.
+
+= Reasons and contrasts | Join thoughts in written style.
+|Talk|Written|Sense
+|から, ので|**ため（に）**, stem: 雨が降り、|because; and
+|でも, けど|**が**, **しかし**|but
+|のに|**にもかかわらず**|although
+|だから|**したがって**, **そのため**|therefore
+|と、それから|**また**, **さらに**|also, furthermore
+voc: Joining words
+  しかし | しかし | however
+  そのため | そのため | for that reason
+  したがって | したがって | therefore
+  また | また | also; again
+  例えば | たとえば | for example
+  一方 | いっぽう | on the other hand
+  つまり | つまり | in other words
+  大勢 | おおぜい | many people
+  若者 | わかもの | young people
+match: Match the talk word and the written one.
+  でも = しかし
+  だから = したがって
+  のに = にもかかわらず
+  それから = さらに
+sort: What does the word announce?
+  Contrast: しかし ; 一方 ; ところが
+  Result: そのため ; したがって
+  Example or rewording: 例えば ; つまり
+gap: Choose the word.
+  昨日は大雪だった。[そのため]、電車が止まった。 | しかし | 例えば = There was heavy snow yesterday. For that reason the trains stopped.
+  兄は静かだ。[一方]、弟はよく話す。 | つまり | そのため = The older brother is quiet. The younger, on the other hand, talks a lot.
+build: Put the pieces in order.
+  大雨 に も かかわらず 、 大勢 の 人 が 集まった。 | In spite of heavy rain many people gathered.
+  日本 に は 火山 が 多い。 その ため 、 温泉 も 多い。 | Japan has many volcanoes. For that reason there are many hot springs too.
+order: Put the argument in order.
+  この町には若者が少ない。
+  そのため、学校が閉まった。
+  しかし、去年、三つの家族が来た。
+  つまり、町はまだ生きている。
+? 読み終わり、部屋を出た instead of 読み終わって、部屋を出た: the stem alone is ... | written style | baby talk at home | a mistake in the grammar | an order to a pupil | Stem for て in writing.
+talk: The essay
+  Teacher: 「しかし」が七回ありますね。 | しかしが ななかい ありますね | There are seven “however”s.
+  Tom: はい。しかし、大切な言葉です。 | はい。しかし、たいせつな ことばです | Yes. However, it is an important word.
+  Teacher: 八回。 | はっかい | Eight.
+
+= Taking a long sentence apart | Read long sentences with calm. | words
+1. Go to the end: what is the verb?
+2. Find は: who or what is it about?
+3. Put brackets round everything before a noun.
+4. Read the small sentences first, then the frame.
+Example: [昨日駅で会った]人は、[十年前、同じ学校で働いていた]先生だった。
+Frame: 人は先生だった. The rest hangs on it.
+order: Take a long sentence apart.
+  Look at the verb at the end
+  Find the topic, は
+  Bracket the clauses before nouns
+  Read the clauses
+  Read the whole again
+match: Match the noun and its clause in the example.
+  人 = 昨日駅で会った
+  先生 = 十年前、同じ学校で働いていた
+  frame = 人は先生だった
+  time of the first clause = 昨日
+voc: From long sentences
+  主語 | しゅご | subject of a sentence
+  述語 | じゅつご | predicate
+  括弧 | かっこ | brackets
+  文 | ぶん | sentence
+  段落 | だんらく | paragraph
+gap: Choose what closes the frame.
+  母がくれた時計は、去年[壊れた]。 | くれた | 母 = The watch my mother gave me broke last year.
+  駅で会った人は、昔の[先生だった]。 | 会った | 駅だった = The person I met at the station was a former teacher.
+build: Put the pieces in order.
+  昨日 駅 で 会った 人 は 、 昔 の 先生 だった。 | The person I met at the station yesterday was my old teacher.
+  祖母 が 住んで いた 家 は 、 もう ない。 | The house my grandmother lived in is no longer there.
+sort: Frame or hanging part?
+  Frame: 時計は壊れた ; 家はもうない
+  Hanging: 母がくれた ; 祖母が住んでいた
+? 赤い帽子の女の子が乗っている自転車は古い. What is old? | the bicycle | the girl in the picture | the hat of the girl | the road | Frame: 自転車は古い.
+? 弟が好きな先生が来た can be read in two ways. Which? | he likes her; she likes him | she came; she did not come | one teacher; many teachers | today; yesterday evening | が before 好き may mark the lover or the loved.
+talk: One sentence
+  Student: 先生、この文は半ページです。 | せんせい、この ぶんは はんページです | Teacher, this sentence is half a page long.
+  Teacher: 動詞は？ | どうしは | The verb?
+  Student: ... 最後にあります。「寝た。」 | ... さいごに あります。ねた | ... At the end. “Slept.”
+  Teacher: だれが？ | だれが | Who?
+  Student: ... わたしも寝たいです。 | ... わたしも ねたいです | ... I want to sleep too.
+
+= Look back: the umbrella that came back | Use the whole category. | read
+voc: The umbrella
+  折りたたみ傘 | おりたたみがさ | folding umbrella
+  忘れ物 | わすれもの | thing left behind
+  返ってくる | かえってくる | come back, of things
+  結ぶ | むすぶ | tie
+  巡る | めぐる | go round
+  見知らぬ | みしらぬ | unknown, strange
+voc: String, handle, hold out
+  紐 | ひも | string
+  柄 | え | handle
+  差し出す | さしだす | hold out, offer
+read: One umbrella, many hands
+  急に雨に降られた。見知らぬ女の人が、傘を貸してくれた。「返さなくてもいいですよ。だれかに貸してあげてください。」 | きゅうに あめに ふられた。みしらぬ おんなの ひとが、かさを かしてくれた。かえさなくても いいですよ。だれかに かしてあげて ください | I was suddenly caught in the rain. A strange woman lent me an umbrella. “You need not give it back. Please lend it to somebody.”
+  次の雨の日、駅で濡れている学生に、その傘を渡した。同じことを言わせてもらった。 | つぎの あめの ひ、えきで ぬれている がくせいに、その かさを わたした。おなじ ことを いわせてもらった | On the next rainy day I handed it to a student who was getting wet at the station. I took the liberty of saying the same.
+  二年後、病院の前で、雨がやむのを待っていた。母の結果を聞かされた日だった。 | にねんご、びょういんの まえで、あめが やむのを まっていた。ははの けっかを きかされた ひだった | Two years later I was waiting in front of a hospital for the rain to stop. It was the day I had been told my mother’s results.
+  小さい男の子に、傘を差し出された。柄に、紐が結ばれていた。青い紐を結んだのは、わたしだった。 | ちいさい おとこのこに、かさを さしだされた。えに、ひもが むすばれていた。あおい ひもを むすんだのは、わたしだった | A small boy held out an umbrella to me. A string was tied to the handle. It was I who had tied that blue string.
+  「返さなくてもいいんだって」と、男の子は言った。 | かえさなくても いいんだってと、おとこのこは いった | “They say you needn’t give it back,” said the boy.
+order: Put the umbrella’s way in order.
+  女の人が貸してくれる
+  学生に渡す
+  病院の前で雨を待つ
+  男の子に差し出される
+gap: Use what this category taught.
+  女の人が傘を貸して[くれた]。 | あげた | もらった = The woman lent me an umbrella.
+  急に雨に[降られた]。 | 降らせた | 降りた = I was suddenly caught in the rain.
+  青い紐を結んだ[のは]、わたしだった。 | ことを | のに = It was I who had tied the blue string.
+spot: Find the wrong lines.
+  兄に教えてもらった。
+  * 友達が本をあげてくれた。 :: One verb of giving is enough: くれた
+  電車で足を踏まれた。
+  * この寺は八世紀に建てさせた。 :: Passive: 建てられた
+  * 昨日買いました本を読んだ。 :: Plain form before a noun: 買った本
+build: Put the pieces in order.
+  濡れて いる 学生 に 傘 を 渡した。 | I handed the umbrella to a student who was getting wet.
+  返さなく て も いい です よ。 | You need not give it back.
+? What did the first woman really give? | a kindness that goes round | an old thing she no longer needed | a debt with a deadline | the address of the hospital | だれかに貸してあげてください.
+match: Match the form and its line.
+  suffering passive = 雨に降られた
+  favor received = 貸してくれた
+  letting oneself = 言わせてもらった
+  state after a deed = 結ばれていた
+sort: Given or received by the teller?
+  Given: 学生に傘を渡した ; 紐を結んだ
+  Received: 傘を差し出された ; 貸してくれた

@@ -1,0 +1,775 @@
+= Three kinds of respect | See the system before the words. | words
+|Kind|Name|What it does|“go”
+|polite|丁寧語 (ていねいご)|kind to the listener: です, ます|行きます
+|honorific|尊敬語 (そんけいご)|lifts the other|いらっしゃいます
+|humble|謙譲語 (けんじょうご)|lowers me and mine|参ります
+Ask first: **who does the action?** The other: lift. I: lower.
+voc: The system
+  丁寧語 | ていねいご | polite language
+  尊敬語 | そんけいご | honorific language, lifts the other
+  謙譲語 | けんじょうご | humble language, lowers oneself
+  目上の人 | めうえのひと | a superior
+  立てる | たてる | stand something up; show respect to
+  身内 | みうち | one’s own people
+sort: Lift or lower?
+  Lift: 先生がいらっしゃいました ; 社長がおっしゃいました
+  Lower: わたしが参ります ; 母が申しました
+match: Match the doer and the kind of speech.
+  the customer reads = 尊敬語
+  I read for the customer = 謙譲語
+  the train arrives = 丁寧語
+  my own boss, spoken of to a client = 謙譲語 also
+gap: Choose the word.
+  （客に）明日、わたしが[参ります]。 | いらっしゃいます | 来い = (to a client) I will come tomorrow.
+  先生は何時に[いらっしゃいます]か。 | 参ります | 来るの = At what time are you coming, professor?
+> To outsiders even your own company president is “mine”: 社長の山田は今、席を外して**おります**.
+build: Put the pieces in order.
+  先生 が 教室 に いらっしゃいました。 | The teacher has come to the classroom.
+  明日 、 わたし が 参ります。 | I shall come tomorrow.
+? You say わたしがいらっしゃいます. The listener ... | smiles: you lifted yourself | feels greatly honored by it | does not notice anything | believes you are a teacher | Never lift the “I”.
+
+= Honorific by pattern: お～になる | Lift any verb.
+|Pattern|Example
+|**お** + stem + **になる**|お読み**になる**, お帰り**になる**
+|**ご** + Chinese-style noun + **になる**|ご出発**になる**
+|passive form, lighter|読ま**れる**, 行か**れる**
+|request: **お** + stem + **ください**|お待ち**ください**, ご記入**ください**
+voc: Requests at the counter
+  お待ちください | おまちください | please wait
+  お掛けください | おかけください | please take a seat
+  ご記入ください | ごきにゅうください | please fill in
+  ご覧ください | ごらんください | please look
+  少々 | しょうしょう | a little, formal
+  お呼びする | およびする | I shall call you
+  お客様 | おきゃくさま | customer, guest, polite
+  番号 | ばんごう | number
+match: Match the plain and the respectful form.
+  読む = お読みになる
+  帰る = お帰りになる
+  使う = お使いになる
+  出発する = ご出発になる
+gap: Choose the form.
+  こちらで少々[お待ち]ください。 | お待って | 待つ = Please wait here a moment.
+  先生はもう[お帰りに]なりました。 | お帰って | 帰るに = The professor has already gone home.
+sort: お or ご?
+  お: 名前 ; 電話 ; 手紙 ; 仕事
+  ご: 住所 ; 家族 ; 連絡 ; 案内
+build: Put the pieces in order.
+  お名前 と ご住所 を ご記入 ください。 | Please fill in your name and address.
+  この 本 を お読み に なりました か。 | Have you read this book?
+? お usually joins Japanese words and ご ... | words of Chinese sound | words for food and drink | words of one syllable | katakana words | Exceptions: お電話, お食事.
+talk: At the city hall
+  Clerk: 番号でお呼びしますので、お掛けになってお待ちください。 | ばんごうで およびしますので、おかけに なって おまちください | We will call your number, so please take a seat and wait.
+  Tom: はい。... 何番ですか。 | はい。... なんばんですか | Yes. ... What number is it?
+  Clerk: お客様は二百八番です。 | おきゃくさまは にひゃくはちばんです | You are number 208.
+  Tom: 今は？ | いまは | And now?
+  Clerk: 三番でございます。 | さんばんで ございます | It is number 3.
+
+= Honorific verbs with a face of their own | Learn the special verbs. | words
+|Plain|Honorific
+|行く, 来る, いる|**いらっしゃる**
+|言う|**おっしゃる**
+|食べる, 飲む|**召し上がる**
+|見る|**ご覧になる**
+|する|**なさる**
+|くれる|**くださる**
+|知っている|**ご存じだ**
+> ます-forms: いらっしゃ**い**ます, おっしゃ**い**ます, なさ**い**ます, くださ**い**ます.
+voc: Special honorifics
+  いらっしゃる | いらっしゃる | go, come, be (of the other)
+  おっしゃる | おっしゃる | say (of the other)
+  召し上がる | めしあがる | eat, drink (of the other)
+  ご覧になる | ごらんになる | look at (of the other)
+  なさる | なさる | do (of the other)
+  くださる | くださる | give me (of a superior)
+  ご存じ | ごぞんじ | knowing (of the other)
+match: Match the plain verb and the honorific.
+  言う = おっしゃる
+  食べる = 召し上がる
+  見る = ご覧になる
+  する = なさる
+  知っている = ご存じだ
+gap: Choose the verb.
+  先生は何と[おっしゃいました]か。 | 申しました | 言うました = What did the teacher say?
+  コーヒーを[召し上がります]か。 | いただきます | 食べられ = Will you have coffee?
+sort: Which question to a guest?
+  About food: 何を召し上がりますか
+  About plans: 明日は何をなさいますか ; いつまでいらっしゃいますか
+  About knowledge: 田中さんをご存じですか
+build: Put the pieces in order.
+  この 映画 を ご覧 に なりました か。 | Have you seen this film?
+  社長 は 今 、 会議室 に いらっしゃいます。 | The president is in the meeting room now.
+? 先生が本をくださいました. Who gave to whom? | the teacher gave me a book | I gave the teacher a book | the teacher bought a book | the book was given back | くださる = くれる, lifted.
+talk: The famous guest
+  Waiter: 何を召し上がりますか。 | なにを めしあがりますか | What will you have, sir?
+  Guest: 水。 | みず | Water.
+  Waiter: ほかに何かご覧になりますか。 | ほかに なにか ごらんに なりますか | Would you care to look at anything else?
+  Guest: うん。財布。 | うん。さいふ | Yes. My wallet.
+
+= The guest of honor | Hear honorifics in a scene. | talk
+voc: The welcome
+  歓迎会 | かんげいかい | welcome party
+  社長 | しゃちょう | company president
+  乾杯 | かんぱい | cheers!
+  ご趣味 | ごしゅみ | your hobby
+  ご家族 | ごかぞく | your family
+  ゴルフ | ゴルフ | golf
+  お住まい | おすまい | your residence
+  一言 | ひとこと | a few words
+talk: The president at table 4
+  Aiko: 社長、お酒を召し上がりますか。 | しゃちょう、おさけを めしあがりますか | Mr. President, will you have some sake?
+  President: ありがとう。 | ありがとう | Thank you.
+  Aiko: ご趣味は何でいらっしゃいますか。 | ごしゅみは なんで いらっしゃいますか | What is your hobby?
+  President: 歩くことです。毎朝、会社まで歩きます。 | あるくことです。まいあさ、かいしゃまで あるきます | Walking. Every morning I walk to the company.
+  Tom: ゴルフはしない？ | ゴルフは しない | Don’t you play golf?
+  Aiko: ... トムさん。 | ... トムさん | ... Tom.
+  Tom: ゴルフは ... おしない？ | ゴルフは ... おしない | Don’t you ... o-play golf?
+  President: ははは。おしません。 | ははは。おしません | Ha ha. I o-don’t.
+match: Match Tom’s words and the right ones.
+  ゴルフはしない？ = ゴルフはなさいませんか
+  どこに住んでる？ = どちらにお住まいですか
+  もう食べた？ = もう召し上がりましたか
+  これ、見た？ = これをご覧になりましたか
+gap: Choose the form.
+  社長は毎朝[お歩きになります]。 | 歩きになり | お歩くます = The president walks every morning.
+  何時に[お帰りに]なりますか。 | 帰るに | お帰って = At what time are you going home?
+build: Put the pieces in order.
+  ご家族 は お元気 でいらっしゃいます か。 | Is your family well?
+  どちら に お住まい です か。 | Where do you live?
+? Why did the president answer おしません? | to laugh with Tom, not at him | because it is the correct humble form | to end the talk quickly | he had not understood | Respect goes both ways.
+sort: Asked of a guest or of a friend?
+  Guest: どちらにお住まいですか ; いかがなさいますか
+  Friend: どこに住んでる？ ; どうする？
+order: Put a toast in order.
+  皆が座る
+  グラスに飲み物を入れる
+  社長が一言言う
+  「乾杯！」
+  飲む
+
+= The shop that bowed too deep | Read about too much respect. | read
+voc: The shop
+  看板娘 | かんばんむすめ | the girl everybody comes for
+  新人 | しんじん | newcomer
+  二重敬語 | にじゅうけいご | doubled honorific
+  頭を下げる | あたまをさげる | bow one’s head
+  常連 | じょうれん | regular customer
+  心 | こころ | heart, mind
+  温める | あたためる | warm up
+  完璧 | かんぺき | perfect
+  店長 | てんちょう | shop manager
+read: The new clerk
+  新人のミナさんは、敬語が完璧だった。「お弁当をお温めになられますか。」 | しんじんの ミナさんは、けいごが かんぺきだった。おべんとうを おあたために なられますか | Mina, the newcomer, was perfect in polite language. “Would you be pleased to deign to warm your lunch?”
+  常連のおじいさんは、いつも困った顔で「はい」と言った。 | じょうれんの おじいさんは、いつも こまった かおで はいと いった | The old regular always said “yes” with a troubled face.
+  店長は教えた。「『温めますか』で十分です。目を見て言ってください。」 | てんちょうは おしえた。あたためますかで じゅうぶんです。めを みて いってください | The manager taught her: “‘Shall I warm it?’ is enough. Say it looking at the eyes.”
+  次の日、ミナさんは目を見た。おじいさんの目は赤かった。 | つぎの ひ、ミナさんは めを みた。おじいさんの めは あかかった | The next day Mina looked at the eyes. The old man’s eyes were red.
+  「今日は、寒いですね。温めますね。」おじいさんは初めて笑って、「頼むよ」と言った。 | きょうは、さむいですね。あたためますね。おじいさんは はじめて わらって、たのむよと いった | “It is cold today. I’ll warm it for you.” The old man smiled for the first time and said, “Please do.”
+order: Put the story in order.
+  敬語が完璧だった
+  店長が教える
+  目を見る
+  おじいさんが笑う
+match: Match the doubled form and the good one.
+  お温めになられますか = 温めますか
+  おっしゃられました = おっしゃいました
+  ご覧になられますか = ご覧になりますか
+  お帰りになられました = お帰りになりました
+gap: Choose the simple right form.
+  先生が[おっしゃいました]。 | おっしゃられましてた | お言いになられ = The teacher said so.
+  [温めますか]。 | お温めになられますですか | 温めろか = Shall I warm it?
+build: Put the pieces in order.
+  目 を 見て 言って ください。 | Please say it looking at the eyes.
+  おじいさん は 初めて 笑った。 | The old man smiled for the first time.
+? What did perfect forms hide from Mina? | the man in front of her | the price of the lunch | the door of the shop | the way to the kitchen | She looked at the grammar, not at him.
+sort: Too much or enough?
+  Too much: お温めになられますか ; おっしゃられました
+  Enough: 温めますか ; おっしゃいました
+
+= Humble by pattern: お～する | Lower what you do for another.
+**お** + stem + **する** (or いたす): お持ち**します**, I will carry it for you. ご案内**します**, let me show you around. Only for acts that touch the other.
+voc: What I do for you
+  お持ちします | おもちします | I will carry it, bring it
+  ご案内します | ごあんないします | I will show you the way
+  お手伝いします | おてつだいします | let me help
+  ご連絡します | ごれんらくします | I will get in touch
+  お借りする | おかりする | borrow, humbly
+  お知らせ | おしらせ | notice, information
+  荷物 | にもつ | luggage
+  両方 | りょうほう | both
+match: Match the need and the offer.
+  a heavy bag = お持ちします
+  a guest who looks for room 5 = ご案内します
+  a question without an answer yet = 後でご連絡します
+  too much work = お手伝いします
+gap: Choose the form.
+  そのかばん、[お持ちします]。 | お持ちになります | 持たれます = Let me carry that bag for you.
+  結果は明日、[ご連絡します]。 | ご連絡になる | 連絡される = I will let you know the result tomorrow.
+sort: Can it be humbled?
+  Yes, it touches you: お送りします ; お見せします
+  No, it is my own affair: 昼寝します ; 歯を磨きます
+build: Put the pieces in order.
+  お部屋 まで ご案内 します。 | I will show you to your room.
+  この ペン を お借り して も よろしい です か。 | May I borrow this pen?
+? お読みになる and お読みする: who reads? | the other; I, for the other | I; the other person for me | both together, in turns | nobody, it is a wish | になる lifts, する lowers.
+talk: Two porters
+  Porter 1: お荷物をお持ちします。 | おにもつを おもちします | Let me carry your luggage.
+  Porter 2: いえ、わたしがお持ちします。 | いえ、わたしが おもちします | No, let me carry it.
+  Tom: ありがとう。二つありますから。 | ありがとう。ふたつ ありますから | Thank you. There are two pieces.
+  Porter 1: 両方お持ちします。 | りょうほう おもちします | I will carry both.
+  Porter 2: では、わたしはお客様をお持ちします。 | では、わたしは おきゃくさまを おもちします | Then I will carry the guest.
+
+= Humble verbs with a face of their own | Learn the special verbs. | words
+|Plain|Humble
+|行く, 来る|**参る**, to the other’s place **伺う**
+|いる|**おる**
+|言う|**申す**, to a superior **申し上げる**
+|食べる, もらう|**いただく**
+|する|**いたす**
+|見る|**拝見する**
+|会う|**お目にかかる**
+|知っている|**存じている**
+voc: Special humble verbs
+  参る | まいる | go, come (humbly)
+  伺う | うかがう | visit, ask (humbly)
+  申す | もうす | say, be called (humbly)
+  いただく | いただく | receive, eat (humbly)
+  拝見する | はいけんする | see, read (humbly)
+  お目にかかる | おめにかかる | meet (humbly)
+  存じる | ぞんじる | know, think (humbly)
+match: Match the honorific and the humble verb for one act.
+  いらっしゃる = 参る
+  おっしゃる = 申す
+  召し上がる = いただく
+  ご覧になる = 拝見する
+  なさる = いたす
+sort: Whose act?
+  The other’s: おっしゃる ; ご覧になる ; なさる
+  Mine: 申す ; 拝見する ; いたす
+gap: Choose the verb.
+  山田と[申します]。 | おっしゃいます | 言われ = My name is Yamada.
+  お手紙を[拝見しました]。 | ご覧になりました | 見られろ = I have read your letter.
+  明日、三時に[伺います]。 | いらっしゃいます | 来させ = I shall call on you at three tomorrow.
+build: Put the pieces in order.
+  はじめまして 、 トム と 申します。 | How do you do, my name is Tom.
+  お目 に かかれて 嬉しい です。 | I am glad to meet you.
+? いただきます before a meal says ... | I humbly receive | I am extremely hungry | the meal looks good | please eat first | From people, animals and plants.
+talk: Which verb?
+  Client: 部長さんはいらっしゃいますか。 | ぶちょうさんは いらっしゃいますか | Is the department head in?
+  Ken: はい、部長はいらっしゃい ... おります。 | はい、ぶちょうは いらっしゃい ... おります | Yes, he is grac... he is in.
+  Client: ありがとうございます。伺ってもよろしいですか。 | ありがとうございます。うかがっても よろしいですか | Thank you. May I come over?
+  Ken: はい、参って ... いらしてください！ | はい、まいって ... いらしてください | Yes, humb... please do come!
+
+= Mine and yours: inside and outside | Change words for family and company. | words
+|Mine, to outsiders|Yours
+|父, 母|お父様, お母様
+|夫, 妻|ご主人, 奥様
+|弊社 (へいしゃ), our company|御社 (おんしゃ), spoken; 貴社 (きしゃ), written
+|うちの山田, no さん|山田様
+voc: Inside and outside
+  弊社 | へいしゃ | our company, humble
+  御社 | おんしゃ | your company, in speech
+  貴社 | きしゃ | your company, in writing
+  夫 | おっと | my husband
+  妻 | つま | my wife
+  ご主人 | ごしゅじん | your husband
+  奥様 | おくさま | your wife, polite
+  外出する | がいしゅつする | go out
+  製品 | せいひん | product
+sort: Mine or yours?
+  Mine: 弊社 ; 妻 ; 夫
+  Yours: 御社 ; 奥様 ; ご主人
+match: Match the listener and the sentence about one’s own boss.
+  a client on the phone = 部長の山田は外出しております
+  a colleague = 山田部長は外出していらっしゃいます
+  my wife at home = 部長、出かけてるよ
+  the boss himself = 部長、お出かけですか
+gap: Choose the word.
+  （客に）[弊社]の製品をご覧ください。 | 御社 | 貴社 = (to a client) Please have a look at our products.
+  [奥様]はお元気ですか。 | 妻 | うちの = Is your wife well?
+build: Put the pieces in order.
+  父 が よろしく と 申して おりました。 | My father asked me to give you his regards.
+  部長 の 山田 は 外出 して おります。 | Mr. Yamada, our department head, is out.
+? A clerk tells a client うちの社長様がおっしゃいました. What is wrong? | she lifted her own side | she forgot the name of the client | she spoke too plainly | she used the past tense | Own side: 社長が申しました.
+talk: On the phone
+  Client: 山田様をお願いします。 | やまださまを おねがいします | Mr. Yamada, please.
+  Ken: 申し訳ございません。山田は席を外しております。 | もうしわけございません。やまだは せきを はずしております | I am very sorry. Yamada is away from his desk.
+  Client: いつお戻りですか。 | いつ おもどりですか | When will he be back?
+  Yamada: 戻りました！ | もどりました | I am back!
+  Ken: ... 山田は、今、戻って参りました。 | ... やまだは、いま、もどってまいりました | ... Yamada has just returned.
+
+= Visiting a home politely | Go through a formal visit. | talk
+voc: The visit
+  訪問 | ほうもん | visit
+  ごめんください | ごめんください | hello, is anybody home?
+  お邪魔します | おじゃまします | I am intruding, on entering
+  おかまいなく | おかまいなく | please do not go to any trouble
+  そろそろ | そろそろ | it is about time
+  お粗末様 | おそまつさま | it was nothing, of the host after a meal
+  招く | まねく | invite
+order: Put the visit in order.
+  ごめんください
+  お邪魔します
+  つまらない物ですが
+  おかまいなく
+  そろそろ失礼いたします
+  お邪魔しました
+talk: One cup, then another
+  Host: どうぞお上がりください。 | どうぞ おあがりください | Please come in.
+  Tom: お邪魔します。 | おじゃまします | Thank you, I am intruding.
+  Host: お茶をどうぞ。 | おちゃを どうぞ | Please have some tea.
+  Tom: いただきます。... そろそろ失礼いたします。 | いただきます。... そろそろ しつれいいたします | Thank you. ... It is about time for me to go.
+  Host: まあ、まだよろしいじゃありませんか。 | まあ、まだ よろしいじゃ ありませんか | Oh, but it is still early.
+  Tom: そうですか。では、晩ご飯は何ですか。 | そうですか。では、ばんごはんは なんですか | Is it? Then what is for dinner?
+match: Match the host’s words and the guest’s.
+  どうぞお上がりください = お邪魔します
+  お茶をどうぞ = いただきます
+  まだよろしいじゃありませんか = 明日、早いものですから
+  またいらしてください = ありがとうございます。お邪魔しました
+gap: Choose the phrase.
+  どうぞ、[おかまいなく]。 | おかえりなく | お邪魔なく = Please do not go to any trouble.
+  そろそろ[失礼いたします]。 | 失礼なさいます | 失礼される = It is about time for me to leave.
+sort: Guest or host?
+  Guest: お邪魔します ; おかまいなく ; ごちそうさまでした
+  Host: どうぞお上がりください ; お粗末様でした
+build: Put the pieces in order.
+  今日 は お招き いただき 、 ありがとう ございます。 | Thank you for inviting me today.
+  遅く まで お邪魔 しました。 | Forgive me for staying so late.
+? まだよろしいじゃありませんか is ... | a courtesy, not an invitation to dinner | an order to stay until the morning | a question about the clock | a complaint about the guest | One declines once, warmly.
+
+= The old inn | Read honorifics inside a story. | read
+voc: The inn
+  旅館 | りょかん | Japanese inn
+  女将 | おかみ | landlady of an inn
+  廊下 | ろうか | corridor
+  灯り | あかり | light
+  到着 | とうちゃく | arrival
+  寝ずに | ねずに | without sleeping
+  夜中 | よなか | middle of the night
+  真っ暗 | まっくら | pitch dark
+read: 1:40 at night
+  電車が止まり、旅館に着いたのは夜中の一時四十分だった。 | でんしゃが とまり、りょかんに ついたのは よなかの いちじ よんじゅっぷんだった | The train had stopped, and it was 1:40 at night when I reached the inn.
+  真っ暗だと思っていた。玄関に灯りがついていた。 | まっくらだと おもっていた。げんかんに あかりが ついていた | I had thought all would be dark. There was a light in the entrance.
+  女将さんが座っていた。「お疲れでございましょう。お風呂も、お食事も、温かいままでございます。」 | おかみさんが すわっていた。おつかれで ございましょう。おふろも、おしょくじも、あたたかいままで ございます | The landlady was sitting there. “You must be tired. The bath and your meal are both still warm.”
+  「寝ずに待っていてくださったんですか。」 | ねずに まっていてくださったんですか | “Did you wait for me without sleeping?”
+  「いいえ」と女将さんは言った。「わたくしは、今、起きたところでございます。」膝の上に、読み終わった本が、二冊あった。 | いいえと おかみさんは いった。わたくしは、いま、おきたところで ございます。ひざの うえに、よみおわった ほんが、にさつ あった | “No,” she said, “I have only just got up.” On her knees lay two books, read to the end.
+order: Put the night in order.
+  電車が止まる
+  旅館に着く
+  玄関の灯りを見る
+  女将さんが挨拶する
+  本を二冊見つける
+match: Match the everyday and the inn’s words.
+  疲れたでしょう = お疲れでございましょう
+  わたし = わたくし
+  待っていてくれた = 待っていてくださった
+  です = でございます
+gap: Choose the form.
+  待っていて[くださった]んですか。 | さしあげた | いたした = Did you kindly wait for me?
+  今、[起きたところ]です。 | 起きるばかり | 起きのところ = I have just got up.
+build: Put the pieces in order.
+  旅館 に 着いた の は 夜中 だった。 | It was the middle of the night when I arrived at the inn.
+  玄関 に 灯り が ついて いた。 | There was a light in the entrance.
+? How do we know her “no” is a kindness? | two finished books lie on her knees | the narrator asks another guest later | the bath has gone cold | she says it very loudly | The text shows; it does not explain.
+sort: Said or shown?
+  Said: 今、起きたところでございます
+  Shown: 読み終わった本が二冊 ; 玄関の灯り
+
+= Telephone at work | Take a call from outside. | talk
+voc: The call
+  いつもお世話になっております | いつもおせわになっております | the business greeting: thank you for your continued support
+  席を外す | せきをはずす | be away from one’s desk
+  折り返し | おりかえし | calling back
+  伝言 | でんごん | message for someone
+  承る | うけたまわる | take an order or message, humble
+  念のため | ねんのため | just to make sure
+order: Put the call in order.
+  はい、山本商事でございます
+  いつもお世話になっております
+  申し訳ございません、山田は外出しております
+  伝言を承ります
+  念のため、お電話番号をお願いいたします
+  失礼いたします
+talk: The message
+  Client: 田中と申しますが、山田様はいらっしゃいますか。 | たなかと もうしますが、やまださまは いらっしゃいますか | This is Tanaka; is Mr. Yamada there?
+  Ken: 申し訳ございません。山田は会議中でございます。 | もうしわけございません。やまだは かいぎちゅうで ございます | I am very sorry. Yamada is in a meeting.
+  Client: では、折り返しお電話をいただけますか。 | では、おりかえし おでんわを いただけますか | Then could he call me back?
+  Ken: かしこまりました。念のため、お電話番号を ... | かしこまりました。ねんのため、おでんわばんごうを | Certainly. To make sure, your phone number ...
+  Client: 山田様の隣の部屋におります。 | やまださまの となりの へやに おります | I am in the room next to Mr. Yamada’s.
+match: Match the plain sentence and the telephone one.
+  今いません = 席を外しております
+  分かりました = かしこまりました
+  だれですか = どちら様でしょうか
+  電話してください = お電話をいただけますか
+gap: Choose the form.
+  [折り返し]お電話いたします。 | 繰り返し | 引き出し = I will call you back.
+  どちら[様]でしょうか。 | 者 | 人 = Who is calling, please?
+sort: Never say to a client, or fine?
+  Never: だれ？ ; 山田さんはいらっしゃいません ; 分かった
+  Fine: どちら様でしょうか ; 山田は外出しております
+build: Put the pieces in order.
+  いつも お世話 に なって おります。 | Thank you for your continued support.
+  山田 に 伝言 を お願い できます か。 | Could you take a message for Mr. Yamada?
+? お世話になっております is said even to a caller one has never met. It is ... | the handshake of business | a mistake of the new employee | a joke between two firms | proof of an old friendship | Roughly: hello from our firm to yours.
+
+= Cards and first meetings | Exchange business cards. | talk
+voc: The exchange
+  名刺交換 | めいしこうかん | exchange of business cards
+  頂戴する | ちょうだいする | receive, humble
+  担当 | たんとう | being in charge
+  両手 | りょうて | both hands
+  肩書き | かたがき | title on a card
+  いたします | いたします | do, humble
+  今後 | こんご | from now on
+  受け取る | うけとる | receive, accept
+order: Put the exchange in order.
+  立つ
+  名前を言う
+  両手で名刺を渡す
+  相手の名刺を両手で受け取る
+  読む
+  テーブルに置く
+sort: Good or bad manners?
+  Good: 両手で受け取る ; 名刺をよく見る
+  Bad: 名刺に書き込む ; ポケットにすぐ入れる
+talk: Two cards
+  Tanaka: 田中と申します。よろしくお願いいたします。 | たなかと もうします。よろしく おねがいいたします | My name is Tanaka. Pleased to meet you.
+  Tom: 頂戴します。トムと申します。 | ちょうだいします。トムと もうします | Thank you. My name is Tom.
+  Tanaka: ... これは、クリーニング屋のカードですね。 | ... これは、クリーニングやの カードですね | ... This is a card from the dry cleaner’s.
+  Tom: ... わたしのシャツの担当者です。 | ... わたしの シャツの たんとうしゃです | ... He is in charge of my shirts.
+gap: Choose the form.
+  お名刺を[頂戴します]。 | くださります | もらえろ = Thank you, I accept your card.
+  この仕事を[担当して]おります。 | 担当になさって | 担当され = I am in charge of this work.
+match: Match the title and the English.
+  社長 = president
+  部長 = department head
+  課長 = section chief
+  担当者 = person in charge
+  新入社員 = new employee
+build: Put the pieces in order.
+  今後 とも よろしく お願い いたします。 | I look forward to working with you.
+  お名前 は 何 と お読み する の でしょう か。 | How does one read your name?
+? Why ask how a name is read? | it shows care for the person | it is a test of the other | the card is badly printed | it is asked by law | Nobody minds; wrong readings are minded.
+
+= In a meeting | Agree, disagree and ask with tact. | talk
+voc: Meeting talk
+  議題 | ぎだい | item on the agenda
+  提案 | ていあん | proposal
+  検討する | けんとうする | examine, consider
+  ご指摘 | ごしてき | pointing out, your remark
+  課題 | かだい | problem to be solved
+  結論 | けつろん | conclusion
+  前向き | まえむき | forward-looking, positive
+  機会 | きかい | occasion, chance
+|Blunt|With tact
+|違います|おっしゃることは分かりますが、...
+|できません|それは少し難しいかと存じます
+|分かりません|確認してご連絡いたします
+|早く決めて|そろそろ結論を出したいと思いますが
+match: Match the blunt thought and the tactful sentence.
+  違う = おっしゃることは分かりますが
+  できない = 少し難しいかと存じます
+  知らない = 確認いたします
+  長い = そろそろ結論を
+gap: Choose the phrase.
+  その日はちょっと[難しいかと]存じます。 | 難しいだと | 難しくと = I am afraid that day is a little difficult.
+  社に戻って[検討]いたします。 | 結論 | 課題 = We will go back and consider it.
+talk: Consideration
+  Client: この提案、いかがでしょうか。 | この ていあん、いかがでしょうか | How do you find this proposal?
+  Boss: 大変おもしろいですね。前向きに検討いたします。 | たいへん おもしろいですね。まえむきに けんとういたします | Very interesting. We will consider it positively.
+  Tom: （小さい声で）やった！ | やった | (in a low voice) We did it!
+  Aiko: （小さい声で）だめだった。 | だめだった | (in a low voice) We didn’t.
+sort: Yes, no or not yet?
+  Yes: ぜひお願いいたします
+  No, softly: 少し難しいかと存じます ; またの機会に
+  Not yet: 検討いたします ; 確認いたします
+build: Put the pieces in order.
+  ご指摘 ありがとう ございます。 | Thank you for pointing that out.
+  次 の 議題 に 移りたい と 思います。 | I would like to move on to the next item.
+? 前向きに検討します: what does an experienced listener do? | asks for a date | opens the champagne at once | goes home and never writes again | repeats the proposal | A date turns politeness into a promise.
+order: Put the meeting in order.
+  議題を出す
+  提案を聞く
+  意見を言う
+  結論を出す
+  次の会議の日を決める
+
+= Apologizing at work | Say sorry step by step. | talk
+|Weight|Phrase
+|light|すみません
+|work|申し訳ありません, 申し訳ございません
+|grave|深くお詫び申し上げます
+Order: apology, fact, cause without excuse, what I do now, thanks.
+voc: Sorry at work
+  申し訳ない | もうしわけない | inexcusable: I am very sorry
+  お詫び | おわび | apology
+  ご迷惑をおかけする | ごめいわくをおかけする | cause you trouble
+  確認不足 | かくにんぶそく | lack of checking
+  再発 | さいはつ | happening again
+  防ぐ | ふせぐ | prevent
+  言い訳 | いいわけ | excuse
+  二度と | にどと | never again (with not)
+order: Put the apology in order.
+  申し訳ございません
+  数字が一つ間違っておりました
+  わたくしの確認不足です
+  今日中に直してお送りいたします
+  ご指摘ありがとうございました
+gap: Choose the phrase.
+  ご迷惑を[おかけして]、申し訳ございません。 | お掛けになって | かかって = I am very sorry for the trouble I have caused you.
+  再発を[防ぐ]ため、二人で確認いたします。 | 壊す | 増やす = To prevent it happening again, two people will check.
+sort: Apology or excuse?
+  Apology: わたくしの確認不足です ; お詫び申し上げます
+  Excuse: 電車が遅れたので ... ; だれも言わなかったので ...
+talk: One zero
+  Ken: 申し訳ございません。椅子を十脚注文するところを、百脚注文しました。 | もうしわけございません。いすを じゅっきゃく ちゅうもんする ところを、ひゃっきゃく ちゅうもんしました | I am very sorry. Instead of ten chairs I ordered a hundred.
+  Boss: ... 座って話しましょう。 | ... すわって はなしましょう | ... Let us sit down and talk.
+  Ken: はい。どこにでも、お座りになれます。 | はい。どこにでも、おすわりに なれます | Yes. You may sit absolutely anywhere.
+match: Match the case and the phrase.
+  you step on a foot = すみません
+  you are late with a report = 申し訳ございません
+  a company after an accident = 深くお詫び申し上げます
+  you break a friend’s cup = 本当にごめんね
+build: Put the pieces in order.
+  この たび は ご迷惑 を おかけ しました。 | We have caused you trouble on this occasion.
+  二度 と この よう な こと が ない よう に いたします。 | We will see to it that this never happens again.
+? Why leave the cause for the third place? | cause first sounds like an excuse | the cause is never important | the boss knows it already | causes must be written, not spoken | First the person, then the reason.
+
+= The hundred chairs | Read how a mistake ended. | read
+voc: The chairs
+  脚 | きゃく | counter for chairs
+  倉庫 | そうこ | warehouse
+  体育館 | たいいくかん | gymnasium
+  避難 | ひなん | taking refuge
+  届ける | とどける | deliver
+  課長 | かちょう | section chief
+  始末書 | しまつしょ | written apology to the firm
+  床 | ゆか | floor
+  お年寄り | おとしより | elderly person
+read: What became of them
+  百脚の椅子が、倉庫に並んだ。わたしは始末書を書いた。三枚目で、手が止まった。 | ひゃっきゃくの いすが、そうこに ならんだ。わたしは しまつしょを かいた。さんまいめで、てが とまった | A hundred chairs stood in rows in the warehouse. I wrote my written apology. At the third page my hand stopped.
+  その夜、川の水が増えた。町の人が、学校の体育館に避難した。 | その よる、かわの みずが ふえた。まちの ひとが、がっこうの たいいくかんに ひなんした | That night the river rose. The people of the town took refuge in the school gymnasium.
+  床は冷たい。お年寄りが多い。 | ゆかは つめたい。おとしよりが おおい | The floor is cold. There are many old people.
+  課長が電話をくださった。「椅子、何脚あったかな。」 | かちょうが でんわを くださった。いす、なんきゃく あったかな | The section chief called me. “How many chairs were there again?”
+  朝までに九十脚届けた。一番後ろの椅子で、課長が寝ていらっしゃった。始末書は、二枚で終わった。 | あさまでに きゅうじゅっきゃく とどけた。いちばん うしろの いすで、かちょうが ねていらっしゃった。しまつしょは、にまいで おわった | By morning we had delivered ninety. On the last chair at the back the section chief was asleep. The apology ended at two pages.
+order: Put the events in order.
+  椅子が倉庫に並ぶ
+  始末書を書く
+  川の水が増える
+  課長が電話をくださる
+  椅子を届ける
+match: Match the number and the thing.
+  百 = 倉庫の椅子
+  九十 = 届けた椅子
+  三枚目 = 手が止まった
+  二枚 = 終わった始末書
+gap: Choose the form for the chief.
+  課長が電話を[くださった]。 | 差し上げた | いただいた = The section chief called me.
+  課長は椅子で[寝ていらっしゃった]。 | 寝ておった | 寝申した = The section chief was asleep on a chair.
+build: Put the pieces in order.
+  朝 まで に 椅子 を 九十脚 届けた。 | By morning we had delivered ninety chairs.
+  町 の 人 が 体育館 に 避難 した。 | The people of the town took refuge in the gymnasium.
+? Why did the apology shrink from three pages to two? | the third page was no longer needed | the paper had got wet that night | the chief had torn it up | he had run out of ink | The mistake had found its use.
+sort: Lifted or plain?
+  Lifted: くださった ; 寝ていらっしゃった
+  Plain: 届けた ; 手が止まった
+
+= The shape of a letter | Know the parts of a formal letter. | words
+|Part|Example
+|opening word|**拝啓** (はいけい)
+|season greeting|桜の季節になりました。
+|health|お元気でいらっしゃいますか。
+|matter|**さて**、...
+|closing wish|お体を大切になさってください。
+|closing word|**敬具** (けいぐ)
+|date, name, addressee|日付, 名前, ～様
+order: Put the letter in order.
+  拝啓
+  季節の挨拶
+  さて、で始まる用件
+  お体を大切に
+  敬具
+  日付と名前
+voc: The letter
+  拝啓 | はいけい | Dear Sir or Madam, opening word
+  敬具 | けいぐ | Yours sincerely, closing word
+  さて | さて | now then, to turn to the matter
+  用件 | ようけん | the matter, business
+  日付 | ひづけ | date
+  様 | さま | Mr., Ms., on letters
+  宛名 | あてな | addressee
+  びっくりする | びっくりする | be startled
+match: Match the month and the greeting.
+  四月 = 桜の季節になりました
+  六月 = 雨の日が続いております
+  八月 = 暑い日が続いております
+  十二月 = 今年も残り少なくなりました
+gap: Choose the word.
+  [さて]、この度、引っ越しました。 | 拝啓 | 敬具 = Now, I have recently moved house.
+  田中一郎[様] | 君さん | 私 = Mr. Ichiro Tanaka (on the envelope)
+sort: Beginning or end?
+  Beginning: 拝啓 ; 季節の挨拶
+  End: 敬具 ; お体を大切に
+build: Put the pieces in order.
+  暑い 日 が 続いて おります が 、 お元気 でいらっしゃいます か。 | The hot days continue; are you well?
+  お体 を 大切 に なさって ください。 | Please take good care of yourself.
+? 拝啓 must be answered at the end by ... | 敬具 | こんにちは | さようならと元気で | 様 | They are a pair; a letter opens and closes.
+talk: The first letter
+  Teacher: トムさん、「拝啓、お母さん」と書きましたね。 | トムさん、はいけい、おかあさんと かきましたね | Tom, you wrote “Dear Madam, Mum”.
+  Tom: 正しくないですか。 | ただしくないですか | Isn’t it right?
+  Teacher: 正しいです。お母さんはびっくりします。 | ただしいです。おかあさんは びっくりします | It is right. Your mother will be startled.
+
+= Business mail | Write a short clear mail.
+A mail needs less than a letter: name of the addressee, お世話になっております, who I am, the matter, a request, よろしくお願いいたします.
+voc: The mail
+  件名 | けんめい | subject line
+  添付 | てんぷ | attachment
+  資料 | しりょう | material, documents
+  日程 | にってい | schedule, dates
+  ご都合 | ごつごう | your convenience
+  返信 | へんしん | reply
+  承知いたしました | しょうちいたしました | understood, humble
+  幸い | さいわい | fortunate; I would be glad
+  見積書 | みつもりしょ | written estimate
+order: Put the mail in order.
+  山田様
+  お世話になっております。山本商事のトムです
+  会議の日程についてご連絡いたします
+  ご都合のいい日をお知らせください
+  よろしくお願いいたします
+gap: Choose the phrase.
+  資料を[添付]いたします。 | 件名 | 返信 = I attach the documents.
+  ご[都合]はいかがでしょうか。 | 日程表 | 資料 = Would it be convenient for you?
+match: Match the subject line and the mail.
+  会議の日程について = which day suits you?
+  資料の送付 = documents attached
+  お礼 = thank you for yesterday
+  お詫び = we are sorry
+sort: Good subject line or poor?
+  Good: 六月三日の会議の件 ; 見積書の送付
+  Poor: こんにちは ; トムです ; 件名なし
+talk: Reply to all
+  Aiko: ケン、今のメール、全員に返信したよ。 | ケン、いまの メール、ぜんいんに へんしんしたよ | Ken, that mail just now, you replied to everybody.
+  Ken: え？「会議、眠い」って書いたのに。 | え？かいぎ、ねむいって かいたのに | What? But I wrote “the meeting makes me sleepy”.
+  Aiko: 社長から返信。「わたしも。」 | しゃちょうから へんしん。わたしも | A reply from the president: “Me too.”
+build: Put the pieces in order.
+  ご都合 の いい 日 を お知らせ ください。 | Please let me know a day that suits you.
+  明日 まで に ご返信 いただけます と 幸い です。 | I would be grateful for a reply by tomorrow.
+? ご返信いただけますと幸いです is a soft form of ... | please reply | do not reply | thank you for the reply | I replied with pleasure | 幸い, fortunate.
+
+= A letter of thanks | Read and write a thank-you letter. | read
+voc: The thanks
+  お礼 | おれい | thanks
+  滞在 | たいざい | stay
+  温かい | あたたかい | warm, of things and hearts
+  心に残る | こころにのこる | stay in one’s heart
+  お目にかかる | おめにかかる | meet, humble
+  日々 | ひび | days, day by day
+  卵焼き | たまごやき | rolled omelet
+  楽しみにする | たのしみにする | look forward to
+read: To the host family
+  拝啓　桜の季節になりました。皆様、お元気でいらっしゃいますか。 | はいけい　さくらの きせつに なりました。みなさま、おげんきで いらっしゃいますか | Dear all, the season of cherry blossom has come. I hope you are all well.
+  さて、滞在中は、大変お世話になり、ありがとうございました。 | さて、たいざいちゅうは、たいへん おせわに なり、ありがとうございました | Now, thank you very much for all your kindness during my stay.
+  お母様の卵焼きを、こちらで作ってみました。形は日本の地図のようになりましたが、味は少し似ておりました。 | おかあさまの たまごやきを、こちらで つくってみました。かたちは にほんの ちずのように なりましたが、あじは すこし にておりました | I tried to make your rolled omelet here. The shape came out like a map of Japan, but the taste was a little like yours.
+  毎朝六時のお父様の「いってきます」が、今も心に残っております。 | まいあさ ろくじの おとうさまの いってきますが、いまも こころに のこっております | Father’s “I’m off” at six every morning is still in my heart.
+  またお目にかかれる日を楽しみにしております。お体を大切になさってください。敬具 | また おめにかかれる ひを たのしみに しております。おからだを たいせつに なさって ください。けいぐ | I look forward to the day we can meet again. Please take good care of yourselves. Yours sincerely
+order: Put the letter in order.
+  桜の季節の挨拶
+  滞在のお礼
+  卵焼きの話
+  「いってきます」の思い出
+  またお目にかかりたい
+match: Match the sentence and its job.
+  桜の季節になりました = season
+  さて = turn to the matter
+  卵焼きの話 = a detail only they share
+  お体を大切に = closing wish
+gap: Choose the form.
+  またお目に[かかれる]日を楽しみにしております。 | かけられた | かける = I look forward to the day we can meet again.
+  滞在中は、大変[お世話になり]ました。 | お世話をし | 世話され = Thank you for all your kindness during my stay.
+build: Put the pieces in order.
+  お父様 の 声 が 今 も 心 に 残って おります。 | Your father’s voice is still in my heart.
+  お母様 の 料理 を 作って みました。 | I tried to make your mother’s dish.
+? Which sentence makes this letter impossible to copy? | the one about the omelet | the one about the season | the one about good health | the one with 敬具 | Forms carry; details warm.
+sort: Formula or own words?
+  Formula: 桜の季節になりました ; お体を大切に
+  Own: 形は日本の地図のよう ; 朝六時の「いってきます」
+
+= Joy and sorrow in one line | Write congratulations and condolences.
+|Occasion|Line
+|wedding|ご結婚おめでとうございます。末永くお幸せに。
+|birth|ご出産おめでとうございます。
+|illness|一日も早いご回復をお祈りしております。
+|death|心よりお悔やみ申し上げます。
+> At weddings avoid words of parting: 別れる, 切れる, 終わる. In condolences avoid words of repeating: 重ね重ね, また.
+voc: Occasions
+  末永く | すえながく | for ever after
+  回復 | かいふく | recovery
+  祈る | いのる | pray, wish
+  お悔やみ | おくやみ | condolences
+  お祝い | おいわい | congratulation; gift for it
+  香典 | こうでん | money offering at a funeral
+  縁起が悪い | えんぎがわるい | of bad omen
+match: Match the occasion and the line.
+  結婚 = 末永くお幸せに
+  入院 = 一日も早いご回復を
+  葬式, funeral = お悔やみ申し上げます
+  出産 = お健やかなご成長を
+sort: Fit for a wedding or of bad omen?
+  Fit: 幸せ ; 結ぶ ; 末永く
+  Bad omen: 切れる ; 別れる ; 終わる
+gap: Choose the word.
+  心よりお[悔やみ]申し上げます。 | 祝い | 礼 = I offer my heartfelt condolences.
+  ご結婚[おめでとう]ございます。 | お大事に | お疲れ様で = Congratulations on your wedding.
+build: Put the pieces in order.
+  一日 も 早い ご回復 を お祈り して おります。 | I wish you a speedy recovery.
+  お二人 の 末永い 幸せ を お祈り いたします。 | I wish you both lasting happiness.
+? 30,000 yen is a common wedding gift, 20,000 less so. The old reason is that an even sum ... | can be split in two | is hard to put into an envelope | looks like the price of the meal | belongs to the state | A couple should not divide.
+talk: The speech
+  Ken: スピーチ、「終わる」と言ってはいけないんだ。 | スピーチ、おわると いっては いけないんだ | In the speech I must not say “end”.
+  Aiko: じゃ、どうやって終わるの？ | じゃ、どうやって おわるの | Then how will you end it?
+  Ken: 終わらない。 | おわらない | I won’t.
+
+= Look back: the first day at the office | Use every kind of respect. | read
+voc: The first day
+  初日 | しょにち | first day
+  受付 | うけつけ | reception
+  作業服 | さぎょうふく | work clothes
+  掃除機 | そうじき | vacuum cleaner
+  緊張 | きんちょう | nervousness
+  会長 | かいちょう | chairman
+  全員 | ぜんいん | all members, everybody
+  お言葉 | おことば | words of a respected person
+read: The man with the vacuum cleaner
+  初日。わたしは緊張して、七時に着いた。だれもいない。作業服のおじいさんが、掃除機をかけていらっしゃった。 | しょにち。わたしは きんちょうして、しちじに ついた。だれも いない。さぎょうふくの おじいさんが、そうじきを かけていらっしゃった | First day. I was nervous and arrived at seven. Nobody there. An old man in work clothes was vacuuming.
+  「おはようございます。トムと申します。お手伝いします。」 | おはようございます。トムと もうします。おてつだいします | “Good morning. My name is Tom. Let me help you.”
+  「ありがとう。では、窓をお願いします。」二人で一時間、掃除した。 | ありがとう。では、まどを おねがいします。ふたりで いちじかん、そうじした | “Thank you. Then the windows, please.” For an hour the two of us cleaned.
+  九時、全員が集まった。部長がおっしゃった。「会長からお言葉をいただきます。」作業服のおじいさんが、前にいらっしゃった。 | くじ、ぜんいんが あつまった。ぶちょうが おっしゃった。かいちょうから おことばを いただきます。さぎょうふくの おじいさんが、まえに いらっしゃった | At nine all gathered. The department head said, “We shall now hear a few words from our chairman.” The old man in work clothes stepped forward.
+  「窓がきれいですね」と、会長はおっしゃった。 | まどが きれいですねと、かいちょうは おっしゃった | “The windows are clean, aren’t they,” said the chairman.
+order: Put the morning in order.
+  七時に着く
+  おじいさんに挨拶する
+  窓を拭く
+  全員が集まる
+  会長が話す
+gap: Use what this category taught.
+  トムと[申します]。 | おっしゃいます | 召します = My name is Tom.
+  会長が[いらっしゃいました]。 | 参りました | おりました人 = The chairman has come.
+  荷物を[お持ちします]。 | お持ちになります | 持っていらっしゃいます = Let me carry your luggage.
+spot: Find the wrong lines.
+  先生が召し上がりました。
+  * わたしが召し上がりました。 :: Lower yourself: いただきました
+  少々お待ちください。
+  * （客に）うちの部長さんはいらっしゃいません。 :: Own side: 部長は外出しております
+  * 先生がおっしゃられました。 :: Doubled: おっしゃいました
+build: Put the pieces in order.
+  会長 から お言葉 を いただきます。 | We shall now hear a few words from our chairman.
+  おじいさん と 二人 で 掃除 した。 | I cleaned together with the old man.
+? What made Tom’s respect real? | he gave it before he knew the title | he knew all the special verbs by heart | he arrived two hours too early | the chairman wore work clothes | The windows remembered.
+match: Match the plain and the respectful word in the story.
+  言った = おっしゃった
+  来た = いらっしゃった
+  かけていた = かけていらっしゃった
+  もらう = いただく
+sort: Lifted or lowered?
+  Lifted: おっしゃった ; いらっしゃった
+  Lowered: 申します ; お手伝いします ; いただきます

@@ -1,0 +1,787 @@
+= How headlines work | Read lines without verbs and particles.
+A headline drops です, する, and most particles. A noun may stand for a whole verb; **に** and **へ** at the end mean “will”.
+|Headline|Full sentence
+|首相、訪米**へ**|首相がアメリカを訪問する予定だ
+|台風、九州**に**|台風が九州に来る
+|駅前で火事|駅前で火事があった
+voc: In headlines
+  首相 | しゅしょう | prime minister
+  政府 | せいふ | government
+  発表 | はっぴょう | announcement
+  値上げ | ねあげ | price rise
+  決定 | けってい | decision
+  相次ぐ | あいつぐ | come one after another
+  市長 | しちょう | mayor
+  料金 | りょうきん | charge, rate
+match: Match the headline and the sentence.
+  新駅、来春完成へ = the new station will be finished next spring
+  牛乳値上げ相次ぐ = one milk price after another goes up
+  市長、辞任を発表 = the mayor has announced he resigns
+  山で男性不明 = a man is missing in the mountains
+sort: Past or future?
+  Past: 駅前で火事 ; 市長が辞任
+  Future: 首相、訪米へ ; 新駅、来春完成へ
+gap: Choose the word for a headline.
+  電気料金、来月から[値上げ] | 値上がった人 | 値上げします = Electricity rates to rise from next month
+  新しい橋、来年完成[へ] | を | が = New bridge to be finished next year
+build: Put the pieces in order.
+  政府 は 新しい 計画 を 発表 した。 | The government announced a new plan.
+  来月 から 牛乳 が 値上げ される。 | From next month the price of milk is raised.
+? Why do headlines love kanji compounds? | much sense in little space | readers cannot read hiragana | the law demands it of papers | they are easier for children | Two signs do the work of a clause.
+talk: The local paper
+  Aiko: 「猫、市役所へ」だって。 | ねこ、しやくしょへ だって | It says, “Cat to city hall”.
+  Ken: 市長になるの？ | しちょうに なるの | Is it becoming mayor?
+  Aiko: ううん、入っちゃったの。 | ううん、はいっちゃったの | No, it got in.
+
+= Numbers in the news | Read figures, rises and falls.
+|Word|Sense
+|**約**, **およそ**|about
+|**以上, 以下, 未満**|or more, or less, under
+|**割** (わり)|tenths: 三割 = 30 %
+|**倍** (ばい)|times: 二倍
+|増加, 減少|increase, decrease
+voc: Figures
+  約 | やく | about, approximately
+  以上 | いじょう | or more
+  未満 | みまん | less than, under
+  増加 | ぞうか | increase
+  減少 | げんしょう | decrease
+  平均 | へいきん | average
+  調査 | ちょうさ | survey
+  満足 | まんぞく | satisfaction
+  残り | のこり | the rest
+match: Match the phrase and the figure.
+  三割 = 30 %
+  半数 = 50 %
+  二倍 = twice as many
+  五人に一人 = 20 %
+  九割以上 = 90 % or more
+gap: Choose the word.
+  二十歳[未満]は入れません。 | 以上 | 約 = Those under twenty may not enter.
+  人口は十年で一割[減少した]。 | 増加された物 | 平均した = The population fell by a tenth in ten years.
+sort: Up or down?
+  Up: 増加 ; 上昇 ; 二倍になる
+  Down: 減少 ; 低下 ; 半分になる
+order: From smallest to largest share.
+  五人に一人
+  三割
+  半数
+  三分の二
+  九割
+build: Put the pieces in order.
+  調査 に よる と 、 三割 の 人 が 朝ご飯 を 食べない。 | According to a survey 30 % of people do not eat breakfast.
+  平均 で 一日 約 八千歩 歩く。 | On average one walks about 8,000 steps a day.
+? 十八歳以上 includes a person who is exactly 18? | yes | no | only on the birthday | only in shops | 以 takes the number in; 未満 leaves it out.
+talk: The survey
+  Reporter: 九割の人が「満足」と答えました。 | きゅうわりの ひとが まんぞくと こたえました | Ninety percent answered “satisfied”.
+  Aiko: 何人に聞きましたか。 | なんにんに ききましたか | How many did you ask?
+  Reporter: 十人です。 | じゅうにんです | Ten.
+  Aiko: 残りの一人は？ | のこりの ひとりは | And the remaining one?
+  Reporter: 店長です。 | てんちょうです | The manager.
+
+= Who, when, where, what | Take the facts from a short report. | read
+voc: The report
+  午後 | ごご | afternoon, p.m.
+  けが | けが | injury
+  警察 | けいさつ | police
+  救助 | きゅうじょ | rescue
+  消防 | しょうぼう | fire service
+  現場 | げんば | the scene, the spot
+  詳しい | くわしい | detailed
+  本人 | ほんにん | the person himself
+  出来事 | できごと | event
+read: Written for this lesson
+  三日午後四時ごろ、市内の公園で、木に登った男性が下りられなくなり、消防に救助された。けがはなかった。 | みっか ごご よじごろ、しないの こうえんで、きに のぼった だんせいが おりられなくなり、しょうぼうに きゅうじょされた。けがは なかった | On the 3rd at about 4 p.m. in a park in the city a man who had climbed a tree could not get down and was rescued by the fire service. He was not hurt.
+  男性は「猫を助けようとした」と話している。 | だんせいは ねこを たすけようとしたと はなしている | The man says he “was trying to help a cat”.
+  警察によると、猫は自分で下りたという。 | けいさつに よると、ねこは じぶんで おりたという | According to the police the cat is said to have come down by itself.
+match: Match the question and the fact.
+  いつ = 三日午後四時ごろ
+  どこで = 市内の公園で
+  だれが = 木に登った男性
+  どうなった = 救助された
+  けがは = なかった
+gap: Choose the form.
+  男性は消防に[救助された]。 | 救助した | 救助させる = The man was rescued by the fire service.
+  猫は自分で下りた[という]。 | といい | をいう = The cat is said to have come down by itself.
+sort: Fact or somebody’s words?
+  Fact: けがはなかった ; 三日午後四時ごろ
+  Somebody’s words: 猫を助けようとした ; 猫は自分で下りた
+build: Put the pieces in order.
+  警察 は 詳しい 原因 を 調べて いる。 | The police are looking into the exact cause.
+  現場 は 駅 から 約 五百 メートル の 道路。 | The scene is a road about 500 meters from the station.
+? The first sentence of a report gives nearly everything. Why? | readers may stop there | the second is always a quotation | long sentences are polite | the police write it | Most important first.
+order: Put the report in order.
+  日時と場所
+  出来事
+  けがの有無, hurt or not
+  本人の話
+  警察の話
+
+= Weather warnings and trains | Act on public announcements. | read
+voc: Warnings
+  警報 | けいほう | warning, high alert
+  注意報 | ちゅういほう | advisory, lower alert
+  津波 | つなみ | tsunami
+  運休 | うんきゅう | service suspended
+  見合わせる | みあわせる | put off for now
+  高台 | たかだい | high ground
+  備える | そなえる | prepare for
+|Announcement|Sense
+|運転を**見合わせて**おります|trains are stopped for now
+|始発から**運休**|cancelled from the first train
+|**避難指示**|order to evacuate
+|**余震**に注意|beware of aftershocks
+order: From lower to higher alarm.
+  何も出ていない
+  注意報
+  警報
+  特別警報
+match: Match the announcement and the right act.
+  津波警報 = 高台へ逃げる
+  地震です = 机の下に入る
+  運転見合わせ = 駅員に聞くか、待つ
+  大雨注意報 = 傘と天気予報
+gap: Choose the word.
+  大雪のため、電車は[運休]しています。 | 急行 | 発車 = Because of heavy snow the trains are not running.
+  地震に[備えて]、水を買っておく。 | 比べて | 並んで = I keep water ready against an earthquake.
+build: Put the pieces in order.
+  ただいま 運転 を 見合わせて おります。 | Service is suspended at present.
+  海 の 近く に いる 人 は 、 すぐ に 高台 へ 避難 して ください。 | Those near the sea, please move to high ground at once.
+? After a strong quake by the sea with no announcement yet, one should ... | go up at once | wait for the official word | look at the sea from the beach | call the station first | The wave may come before the word.
+sort: At once or in advance?
+  At once: 高台へ逃げる ; 机の下に入る
+  In advance: 水を買っておく ; 家族と場所を決めておく
+talk: The announcement
+  Station: 大雪のため、運転を見合わせております。 | おおゆきの ため、うんてんを みあわせております | Because of heavy snow, service is suspended.
+  Tom: いつ動きますか。 | いつ うごきますか | When will it run?
+  Staff: 雪に聞いてください。 | ゆきに きいて ください | Please ask the snow.
+  Tom: ... 降ると言っています。 | ... ふると いっています | ... It says it will go on falling.
+
+= The newspaper of one street | Read a small paper made by children. | read
+voc: The paper
+  発行 | はっこう | publication
+  編集長 | へんしゅうちょう | editor in chief
+  記事 | きじ | article
+  訂正 | ていせい | correction
+  天気 | てんき | weather
+  迷子 | まいご | lost child
+  配る | くばる | hand out
+  亀 | かめ | tortoise
+  値下げ | ねさげ | price cut
+read: “Third Street News”, No. 12
+  「八百屋のトマト、十円値下げ。理由は不明。」 | やおやの トマト、じゅうえん ねさげ。りゆうは ふめい | “Tomatoes at the greengrocer’s down ten yen. Reason unknown.”
+  「迷子の亀、見つかる。本人は『散歩だった』と話しているようだ。」 | まいごの かめ、みつかる。ほんにんは さんぽだったと はなしているようだ | “Lost tortoise found. The person concerned seems to be saying it was a walk.”
+  「訂正。前の号で、山田さんを『百歳』と書きました。正しくは七十歳です。山田さんが新聞を持って走ってきました。」 | ていせい。まえの ごうで、やまださんを ひゃくさいと かきました。ただしくは ななじゅっさいです。やまださんが しんぶんを もって はしってきました | “Correction. In our last number we wrote that Mr. Yamada is a hundred. He is seventy. He came running with the paper in his hand.”
+  「明日の天気：晴れ。おばあさんの膝によると、夕方から雨。」 | あしたの てんき：はれ。おばあさんの ひざに よると、ゆうがたから あめ | “Weather tomorrow: fine. According to grandmother’s knee, rain from the evening.”
+  「編集長は明日から学校です。次の号は夏休みに。」 | へんしゅうちょうは あしたから がっこうです。つぎの ごうは なつやすみに | “The editor in chief goes back to school tomorrow. Next number in the summer holidays.”
+match: Match the item and its source.
+  トマト = 八百屋の値段
+  亀 = 「本人」の話, no doubt invented
+  山田さん = 走ってきた本人
+  雨 = おばあさんの膝
+sort: Which sources hold?
+  Checked: 山田さんは七十歳 ; トマトは十円安い
+  Doubtful: 亀の話 ; 膝の天気予報
+gap: Choose the headline form.
+  迷子の亀、[見つかる] | 見つかりました | 見つけてください = Lost tortoise found
+  トマト、十円[値下げ] | 値下げです | 値下がって = Tomatoes down ten yen
+build: Put the pieces in order.
+  正しく は 七十歳 です。 | The correct age is seventy.
+  次 の 号 は 夏休み に 出ます。 | The next number appears in the summer holidays.
+? What do the children do better than many papers? | they print the correction in full | they sell more copies each week | they have a longer weather page | they never make mistakes | With the man and his running.
+order: Put the paper in order.
+  値下げの記事
+  亀の記事
+  訂正
+  天気
+  お知らせ
+
+= Written style: である | Shift from です to である.
+|Talk|Report, essay
+|です|**である**, だ
+|じゃない|**ではない**
+|たくさん|**多く**, 多数
+|とても|**非常に**, 極めて
+|だんだん|**次第に**
+|でも|**しかし**
+|ている|**ている**; して → **し**
+voc: Written words
+  である | である | is, in written style
+  非常に | ひじょうに | extremely
+  次第に | しだいに | gradually
+  多く | おおく | many, much
+  述べる | のべる | state, express
+  示す | しめす | show, indicate
+  重要 | じゅうよう | important
+  島国 | しまぐに | island country
+match: Match talk and written style.
+  とても大事です = 非常に重要である
+  でも、だめでした = しかし、失敗した
+  たくさんの人 = 多くの人
+  そう言いました = そう述べた
+sort: Talk or written?
+  Talk: じゃない ; すごく ; だんだん
+  Written: ではない ; 極めて ; 次第に
+gap: Choose the written form.
+  日本は島国[である]。 | だよ | ですね = Japan is an island country.
+  これは簡単な問題[ではない]。 | じゃないよ | ないです = This is not a simple problem.
+build: Put the pieces in order.
+  水 は 命 に とって 非常 に 重要 で ある。 | Water is extremely important for life.
+  人口 は 次第 に 減少 して いる。 | The population is gradually decreasing.
+? You mix です and である in one essay. The reader feels ... | two people are speaking | a richer style of writing | great politeness | nothing at all | Choose one and keep it.
+talk: At breakfast
+  Tom: このパンは非常においしいのである。 | この パンは ひじょうに おいしいのである | This bread is extremely delicious, indeed.
+  Aiko: ... レポートを書いているでしょう。 | ... レポートを かいているでしょう | ... You are writing a paper, aren’t you.
+  Tom: 次第に終わりつつある。 | しだいに おわりつつある | It is gradually nearing its end.
+
+= Describing a graph | Turn figures into sentences.
+|Line|Sentence
+|goes up|増加している, 上昇している
+|goes down|減少している, 低下している
+|flat|横ばいである
+|jumps|急増した
+|peak|2010年が最も多い
+voc: The graph
+  グラフ | グラフ | graph
+  横ばい | よこばい | flat, unchanged
+  急増する | きゅうぞうする | rise sharply
+  最も | もっとも | most
+  割合 | わりあい | proportion
+  占める | しめる | account for, occupy
+  比べる | くらべる | compare
+  目立つ | めだつ | stand out
+  挙げる | あげる | raise, give (an example)
+|年|本を読む人
+|1990|六割
+|2000|五割
+|2010|五割
+|2020|三割
+gap: Read the table and choose.
+  1990年に[比べて]、2020年は半分になった。 | 占めて | 急増して = Compared with 1990, it was half in 2020.
+  2000年から2010年までは[横ばい]である。 | 急増 | 最高 = From 2000 to 2010 it is flat.
+  2020年の割合は[三割]である。 | 五割 | 六割 = The proportion in 2020 is 30 %.
+match: Match the years and the movement.
+  1990 → 2000 = 一割減少した
+  2000 → 2010 = 横ばいである
+  2010 → 2020 = 二割減少した
+  1990 → 2020 = 半分になった
+order: Describe a graph.
+  何のグラフかを述べる
+  全体の動きを述べる
+  目立つ点を挙げる
+  理由を考える
+build: Put the pieces in order.
+  この グラフ は 本 を 読む 人 の 割合 を 示して いる。 | This graph shows the proportion of people who read books.
+  二十代 が 全体 の 半分 を 占めて いる。 | People in their twenties make up half of the whole.
+? The graph shows less reading and more phones. May you write “phones are the cause”? | no, only that both changed together | yes, the graph proves it clearly | yes, if the teacher agrees with it | no, graphs are always wrong | Two lines are not yet a reason.
+sort: Seen in the table or guessed?
+  Seen: 2020年は三割である ; 2000年から横ばいだった
+  Guessed: 若者は忙しいからだ ; これからも減るだろう
+
+= Cause and result | Explain why in written style.
+|Pattern|Example
+|**ため（に）**|大雪の**ため**、電車が止まった
+|**によって**|地震**によって**橋が壊れた
+|**ことから**|足が速い**ことから**「馬」と呼ばれる
+|**その結果**|道を広げた。**その結果**、事故が減った
+|**おかげで / せいで**|thanks to / through the fault of
+voc: Causes
+  影響 | えいきょう | influence, effect
+  与える | あたえる | give, cause
+  その結果 | そのけっか | as a result
+  せいで | せいで | through the fault of
+  地球温暖化 | ちきゅうおんだんか | global warming
+  高齢化 | こうれいか | aging of society
+sort: おかげで or せいで?
+  おかげで: 薬の~治った ; 先生の~合格した
+  せいで: 雨の~試合がなくなった ; 事故の~遅れた
+gap: Choose the word.
+  気温の上昇は農業に[影響]を与えている。 | 結論 | 割合 = The rise in temperature is affecting farming.
+  道を広げた。[その結果]、事故が減った。 | 例えば | 一方で = The road was widened. As a result accidents fell.
+match: Match the cause and the result.
+  雨が少なかった = 米が高くなった
+  若者が町を出た = 学校が閉まった
+  橋ができた = 船の仕事がなくなった
+  図書館が夜も開くようになった = 利用者が増えた
+order: Put the chain in order.
+  若者が町を出る
+  子供が減る
+  学校が閉まる
+  若い家族が来なくなる
+build: Put the pieces in order.
+  地震 に よって 多く の 家 が 壊れた。 | Many houses were destroyed by the earthquake.
+  母 の おかげ で 、 今 の わたし が ある。 | Thanks to my mother I am what I am.
+? あなたのおかげで遅れました is ... | irony | sincere thanks | a grammar mistake no one makes | an apology | おかげ for a bad thing bites.
+talk: Whose fault
+  Ken: 雨のせいで負けた。 | あめの せいで まけた | We lost because of the rain.
+  Yuki: 相手も濡れてたよ。 | あいても ぬれてたよ | The others got wet too.
+  Ken: じゃ、雨のおかげで勝ったんだ、相手は。 | じゃ、あめの おかげで かったんだ、あいては | Then they won thanks to the rain.
+
+= Quoting and naming sources | Say who says it.
+|Pattern|Sense
+|～**によると**、...**という**|according to ..., it is said
+|～は「...」と**述べている**|states
+|～と**されている**|it is held that
+|～と**考えられている**|it is thought that
+voc: Sources
+  専門家 | せんもんか | expert
+  研究 | けんきゅう | research
+  引用 | いんよう | quotation
+  出典 | しゅってん | source of a quotation
+  述べている | のべている | states
+  とされている | とされている | it is held that
+match: Match the phrase and how much is known.
+  ことが分かった = shown by research
+  と考えられている = most experts think so
+  という説もある = some say so
+  と言う人もいる = somebody says so
+order: From best supported to least.
+  調査で分かった
+  多くの専門家が考えている
+  という説がある
+  と言う人もいる
+gap: Choose the form.
+  専門家に[よると]、来年も暑いという。 | よって | ついて = According to experts next year too will be hot.
+  この絵は十六世紀の作[とされている]。 | とさせている | をされた = This painting is held to be a work of the 16th century.
+build: Put the pieces in order.
+  研究 に よって 、 新しい こと が 分かった。 | Through research something new was found out.
+  出典 を 必ず 書いて ください。 | Please always give the source.
+? 「健康にいいと言われている」 on a packet. What is missing? | who says so, and how they know | the price of the packet | the date of the last meal | nothing, it is clear | The passive hides the speaker.
+sort: Named or hidden source?
+  Named: 山本教授は...と述べている ; 国の調査によると
+  Hidden: と言われている ; という噂だ
+talk: The expert
+  Ken: 専門家によると、朝は運動しない方がいいそうだ。 | せんもんかに よると、あさは うんどうしない ほうが いいそうだ | According to an expert one had better not exercise in the morning.
+  Aiko: 何の専門家？ | なんの せんもんか | An expert in what?
+  Ken: 布団。 | ふとん | Futons.
+
+= The report on the river | Read a school report from start to finish. | read
+voc: The report
+  川岸 | かわぎし | river bank
+  目的 | もくてき | aim, purpose
+  方法 | ほうほう | method
+  蛍 | ほたる | firefly
+  水質 | すいしつ | water quality
+  農薬 | のうやく | farm chemicals
+  再び | ふたたび | again, once more
+  考察 | こうさつ | discussion of results
+  ただし | ただし | however, with this reserve
+read: “Why the fireflies came back”
+  目的。蛍が二十年ぶりに戻った理由を調べる。 | もくてき。ほたるが にじゅうねんぶりに もどった りゆうを しらべる | Aim. To find out why the fireflies returned after twenty years.
+  方法。水質の記録を調べ、川岸の農家八軒に話を聞いた。 | ほうほう。すいしつの きろくを しらべ、かわぎしの のうか はちけんに はなしを きいた | Method. We examined the records of water quality and talked with eight farms on the bank.
+  結果。農薬の使用は、五年間で七割減少した。水質も、次第によくなっている。 | けっか。のうやくの しようは、ごねんかんで ななわり げんしょうした。すいしつも、しだいに よくなっている | Result. The use of farm chemicals fell by 70 % in five years. The water quality too is gradually improving.
+  考察。農薬が減ったことが、蛍が戻った理由の一つだと考えられる。ただし、ほかの理由も否定できない。 | こうさつ。のうやくが へったことが、ほたるが もどった りゆうの ひとつだと かんがえられる。ただし、ほかの りゆうも ひていできない | Discussion. The fall in chemicals is thought to be one of the reasons. However, other reasons cannot be ruled out.
+  付記。農家の一人は、こう述べた。「孫が『蛍って、絵の中の虫でしょう』と言ったから。」 | ふき。のうかの ひとりは、こう のべた。まごが ほたるって、えの なかの むしでしょうと いったから | Note. One of the farmers said: “Because my grandchild said, ‘Fireflies are insects in pictures, aren’t they?’”
+order: Put a report in order.
+  目的
+  方法
+  結果
+  考察
+match: Match the part and its question.
+  目的 = what do we want to know?
+  方法 = how did we look?
+  結果 = what did we find?
+  考察 = what may it mean?
+gap: Choose the careful form.
+  理由の一つだと[考えられる]。 | 決まっている | 絶対だ = It is thought to be one of the reasons.
+  ほかの理由も[否定できない]。 | 否定しろ | 肯定だ = Other reasons cannot be ruled out.
+build: Put the pieces in order.
+  水質 は 次第 に よく なって いる。 | The water quality is gradually improving.
+  農家 八軒 に 話 を 聞いた。 | We talked with eight farms.
+? Which reason stands in no table? | the grandchild’s sentence | the seventy percent | the water quality | the eight farms | Figures say how; the note says why.
+sort: Result or discussion?
+  Result: 七割減少した ; 水質がよくなった
+  Discussion: 理由の一つだと考えられる ; ほかの理由も否定できない
+
+= An opinion with reasons | Build an argument.
+Frame: わたしは...と考える。理由は二つある。**第一に**...。**第二に**...。以上の理由から、...と考える.
+voc: Arguing
+  主張 | しゅちょう | claim
+  根拠 | こんきょ | grounds, basis
+  第一に | だいいちに | first, in the first place
+  第二に | だいにに | second
+  以上 | いじょう | the above
+  確かに | たしかに | certainly, it is true
+  べきではない | べきではない | ought not to
+  価値 | かち | worth, value
+order: Put the argument in order.
+  主張：図書館は夜も開けるべきだ
+  第一に、昼は働いている人が多い
+  第二に、静かな場所がほかにない
+  確かに、お金はかかる
+  しかし、週に二日ならできる
+  以上の理由から、夜も開けるべきだ
+match: Match the sentence and its job.
+  ～べきだと考える = claim
+  第一に = first ground
+  確かに = granting a point
+  しかし = answer to that point
+gap: Choose the word.
+  [確かに]、お金はかかる。しかし、価値がある。 | 例えば | 第一に = It is true that it costs money. But it is worth it.
+  以上の[理由]から、賛成である。 | 結果的 | 質問 = For the reasons above I am in favor.
+build: Put the pieces in order.
+  わたし は 制服 を なくす べき だ と 考える。 | I think uniforms ought to be abolished.
+  理由 は 二つ ある。 | There are two reasons.
+? What does 確かに...しかし gain? | the reader sees you heard the other side | the essay gets a little longer | the claim is taken back | the teacher finds more kanji | Granting makes the “but” strong.
+sort: Ground or mere feeling?
+  Ground: 調査で七割が困っていた ; 週に二日ならできる
+  Feeling: なんとなく嫌だ ; 普通はそうだ
+talk: The debate
+  Yuki: 理由は三つあります。第一に、安いです。 | りゆうは みっつ あります。だいいちに、やすいです | There are three reasons. First, it is cheap.
+  Ken: 第二に？ | だいにに | Second?
+  Yuki: とても安いです。 | とても やすいです | It is very cheap.
+  Ken: 第三に？ | だいさんに | Third?
+  Yuki: ... お金がありません。 | ... おかねが ありません | ... I have no money.
+
+= The soft way to disagree | Contradict on paper with tact.
+|Strong|Softer, more usual
+|違う|必ずしもそうとは**言えない**
+|間違いだ|疑問が**残る**
+|～だ|～**のではないだろうか**
+|全部だ|～**とは限らない**
+voc: Careful words
+  必ずしも | かならずしも | (not) necessarily
+  とは限らない | とはかぎらない | it is not always so that
+  疑問 | ぎもん | doubt, question
+  のではないだろうか | のではないだろうか | might it not be that
+  むしろ | むしろ | rather
+  見方 | みかた | way of looking at it
+  逆 | ぎゃく | the reverse
+  絶対に | ぜったいに | absolutely
+match: Match the strong and the soft.
+  それは嘘だ = 疑問が残る
+  高い物はいい = 高い物がいいとは限らない
+  君は間違っている = 別の見方もあるのではないだろうか
+  だめだ = 十分とは言えない
+gap: Choose the form.
+  安い物が悪い[とは限らない]。 | と限る | は限り = Cheap things are not always bad.
+  [むしろ]、逆ではないだろうか。 | 必ず | 第一に = Is it not rather the reverse?
+sort: Flat claim or left open?
+  Flat: 原因は一つだ ; 絶対に無理だ
+  Left open: 原因は一つではないのではないだろうか ; 難しいと言えるかもしれない
+build: Put the pieces in order.
+  多数 の 意見 が 必ずしも 正しい と は 限らない。 | The opinion of the majority is not necessarily right.
+  もう 一つ の 見方 も ある の で は ない だろう か。 | Might there not be another way of looking at it?
+? 正しいのではないだろうか: is the writer for or against? | for, gently | against, sharply | neither of the two sides | he has not read the text | “Is it not right?” expects a yes.
+talk: Soft
+  Teacher: 「この本は、必ずしもおもしろいとは言えないのではないだろうか。」 | この ほんは、かならずしも おもしろいとは いえないのではないだろうか | “May it not be that this book cannot necessarily be called interesting?”
+  Tom: はい。やわらかく書きました。 | はい。やわらかく かきました | Yes. I wrote it softly.
+  Teacher: 書いたのは、わたしです。 | かいたのは、わたしです | The author is me.
+  Tom: ... 必ずしも、です。 | ... かならずしも、です | ... Not NECESSARILY.
+
+= Two letters to the editor | Compare two opinions. | read
+voc: The question
+  投書 | とうしょ | letter to the editor
+  電子書籍 | でんししょせき | electronic book
+  紙の本 | かみのほん | paper book
+  便利 | べんり | convenient
+  書き込み | かきこみ | note written in a book
+  文字 | もじ | letter, character
+voc: Tear, recommend, enemy
+  涙 | なみだ | tear
+  勧める | すすめる | recommend
+  敵 | てき | enemy
+read: Paper or screen?
+  （七十歳）わたしは電子書籍を勧めたい。文字を大きくできるからだ。目が悪くなって、本を諦めていた。今は、毎晩読んでいる。重い全集も、片手で持てる。 | （ななじゅっさい）わたしは でんししょせきを すすめたい。もじを おおきく できるからだ。めが わるくなって、ほんを あきらめていた。いまは、まいばん よんでいる。おもい ぜんしゅうも、かたてで もてる | (Aged 70) I recommend electronic books, because one can make the letters large. My eyes had got bad and I had given up books. Now I read every night. Even heavy collected works I can hold in one hand.
+  （十七歳）わたしは紙の本を守りたい。先月、祖父の本を開いたら、書き込みがあった。「ここで泣いた。十七歳。」電子書籍は、だれの涙も覚えていない。 | （じゅうななさい）わたしは かみの ほんを まもりたい。せんげつ、そふの ほんを ひらいたら、かきこみが あった。ここで ないた。じゅうななさい。でんししょせきは、だれの なみだも おぼえていない | (Aged 17) I want to protect paper books. Last month I opened a book of my grandfather’s and found a note: “Here I wept. Aged 17.” Electronic books remember nobody’s tears.
+match: Match the writer and the ground.
+  七十歳 = 文字を大きくできる
+  七十歳, too = 全集が軽い
+  十七歳 = 祖父の書き込み
+  neither = 値段が安い
+sort: Which letter?
+  七十歳: 諦めていた本がまた読める ; 片手で持てる
+  十七歳: 書き込みが残る ; 祖父と同じ年
+gap: Choose the form.
+  文字を大きく[できる]からだ。 | でき | できて = Because one can make the letters larger.
+  本を開い[たら]、書き込みがあった。 | ると | ば = When I opened the book, there was a note.
+build: Put the pieces in order.
+  電子書籍 は だれ の 涙 も 覚えて いない。 | Electronic books remember nobody’s tears.
+  目 が 悪く なって 、 本 を 諦めて いた。 | My eyes had got bad and I had given up books.
+? What is odd about the ages? | one expects the opposite sides | both of them are the same age | the older writer is not named | the younger is not allowed to write | Reasons, not years, decide.
+order: Put a fair answer to both in order.
+  七十歳の人の理由は確かだ
+  一方、書き込みも大切だ
+  二つは敵ではない
+  家に両方置けばいい
+
+= Reading an editorial | Find claim, ground and gap. | words
+1. What is claimed? Look for べきだ, 必要がある, 求められる.
+2. On what grounds? から, ため, によると.
+3. What is granted? 確かに, もちろん.
+4. What is left out?
+voc: Editorial words
+  社説 | しゃせつ | editorial
+  求められる | もとめられる | be required, called for
+  取り組む | とりくむ | tackle
+  対策 | たいさく | measures
+  課題が残る | かだいがのこる | a problem remains
+  解決 | かいけつ | solution
+  費用 | ひよう | costs
+  変化 | へんか | change
+match: Match the phrase and the question.
+  ～が求められる = what is claimed?
+  調査によると = on what grounds?
+  もちろん ... だが = what is granted?
+  財源には触れていない, says nothing of funds = what is left out?
+gap: Choose the word.
+  国は早く[対策]を取るべきである。 | 解答用紙 | 社説 = The state ought to take measures soon.
+  この問題に[取り組む]必要がある。 | 取り消す | 取り出し = It is necessary to tackle this problem.
+sort: Claim or ground?
+  Claim: 対策を急ぐべきだ ; 話し合いが求められる
+  Ground: 五年で二割減った ; 専門家も同じ意見だ
+build: Put the pieces in order.
+  問題 の 解決 に は 時間 が かかる。 | It takes time to solve the problem.
+  もちろん 費用 は 必要 だ が 、 命 に は 代えられない。 | Of course it costs money, but nothing can replace life.
+? “All sensible people agree that ...” What kind of ground is it? | none, it only shames doubters | a strong one, from a survey | a law of the state | an example | Count the grounds, not the adjectives.
+order: Read an editorial with care.
+  主張を探す
+  根拠に線を引く
+  反対の意見があるか見る
+  書いていないことを考える
+talk: The headline and the text
+  Ken: 「若者、車を買わず」だって。 | わかもの、くるまを かわず だって | It says, “Young people not buying cars”.
+  Yuki: 理由は？ | りゆうは | The reason?
+  Ken: 「心の変化」。 | こころの へんか | “A change of heart”.
+  Yuki: 給料の記事は？ | きゅうりょうの きじは | And the article on wages?
+  Ken: ... 次のページ。 | ... つぎの ページ | ... On the next page.
+
+= The debate at the bath house | Read a dispute with many voices. | read
+voc: The bath house
+  銭湯 | せんとう | public bath house
+  煙突 | えんとつ | chimney
+  常連 | じょうれん | regulars
+  赤字 | あかじ | deficit, in the red
+  集会 | しゅうかい | meeting
+  残す | のこす | keep, leave behind
+  案 | あん | plan, idea
+  流す | ながす | wash off, let flow
+  広い | ひろい | wide, spacious
+read: Keep it or close it?
+  店主：お客様は十年で半分になりました。毎月赤字です。 | てんしゅ：おきゃくさまは じゅうねんで はんぶんに なりました。まいつき あかじです | Owner: Our guests have halved in ten years. Every month we are in the red.
+  若い父親：家に風呂があるから、要らないのでは？ | わかい ちちおや：いえに ふろが あるから、いらないのでは | Young father: We have baths at home, so is it not unnecessary?
+  おばあさん：家の風呂では、だれも背中を流してくれないよ。 | おばあさん：いえの ふろでは、だれも せなかを ながしてくれないよ | Old lady: In the bath at home nobody washes your back.
+  学生：昼は、勉強する場所にしたらどうですか。湯気は困りますが、広いし、暖かいです。 | がくせい：ひるは、べんきょうする ばしょに したら どうですか。ゆげは こまりますが、ひろいし、あたたかいです | Student: How about making it a place to study in the daytime? The steam is a problem, but it is large and warm.
+  若い父親：... 子供が、泳ぎたいと言っていました。日曜日の朝なら、手伝えます。 | わかい ちちおや：... こどもが、およぎたいと いっていました。にちようびの あさなら、てつだえます | Young father: ... My child was saying he wants to swim. On Sunday mornings I could help.
+match: Match the speaker and the point.
+  店主 = 数字
+  若い父親, first = 必要がない
+  おばあさん = 人と人
+  学生 = 新しい使い方
+gap: Choose the form.
+  昼は勉強する場所に[したらどうですか]。 | するどうか | しろですか = How about making it a study place in the daytime?
+  日曜日の朝[なら]、手伝えます。 | のに | でも = If it is Sunday morning, I can help.
+order: Put the turn of the talk in order.
+  赤字の説明
+  「要らないのでは？」
+  背中の話
+  新しい案
+  「手伝えます」
+build: Put the pieces in order.
+  お客様 は 十年 で 半分 に なりました。 | Our guests have halved in ten years.
+  家 の 風呂 で は だれ も 背中 を 流して くれない。 | In the bath at home nobody washes your back.
+? What changed the father’s mind? | he found a place for himself in it | the owner showed him the exact figures | the old lady insulted him | the student paid for the bath | From “not needed” to “I can help”.
+sort: Problem or idea?
+  Problem: 毎月赤字 ; 客が半分
+  Idea: 昼の勉強部屋 ; 日曜の朝の子供の時間
+
+= One paragraph, one thought | Write a clear paragraph. | words
+1. First sentence: the thought.
+2. Middle: a reason or an example.
+3. Last sentence: what follows from it.
+Leave one square empty at the start of a paragraph. In vertical writing 「 」 turn with the line; 。 and 、 get a square of their own.
+voc: Writing
+  原稿用紙 | げんこうようし | squared manuscript paper
+  マス | マス | square on the paper
+  句点 | くてん | full stop 。
+  読点 | とうてん | comma 、
+  縦書き | たてがき | vertical writing
+  横書き | よこがき | horizontal writing
+order: Put the paragraph in order.
+  わたしは朝の散歩が好きだ。
+  朝は、昼とは違う音が聞こえる。
+  例えば、新聞配達の自転車の音だ。
+  だから、わたしは音楽を聞かずに歩く。
+match: Match the sentence and its job.
+  わたしは朝の散歩が好きだ = the thought
+  昼とは違う音が聞こえる = reason
+  新聞配達の自転車 = example
+  だから、音楽を聞かずに歩く = what follows
+sort: Does it belong in the paragraph on morning walks?
+  Belongs: 鳥の声も近い ; 空気が冷たい
+  Does not: 夕飯はカレーだった ; 兄は医者だ
+gap: Choose the joining word.
+  朝は静かだ。[だから]、鳥の声がよく聞こえる。 | しかし | ところが = The morning is quiet. So one hears the birds well.
+  犬が好きだ。[しかし]、飼ったことはない。 | だから | 例えば = I like dogs. But I have never kept one.
+build: Put the pieces in order.
+  一つ の 段落 に は 一つ の こと だけ を 書く。 | One writes only one thing in one paragraph.
+  読点 が 多すぎる と 読みにくい。 | Too many commas make it hard to read.
+? Where must a 、 save this sentence: 「ここではきものを脱いでください」 | after ここで or after ここでは | after を | after 脱いで | nowhere | ここで、はきもの: shoes. ここでは、きもの: kimono!
+talk: Commas
+  Teacher: 読点が一つもありませんね。 | とうてんが ひとつも ありませんね | There is not one comma.
+  Tom: はい最後にまとめて書きました。 | はい さいごに まとめて かきました | Yes I wrote them all together at the end.
+  Teacher: 「、、、、、、、、」 | ...... | “, , , , , , , ,”
+
+= Beginning, turn, end: 起承転結 | Use the classic four steps.
+Old Chinese poems and Japanese comics share four steps.
+|Step|Reading|Job
+|起|き|begin
+|承|しょう|carry on
+|転|てん|turn, surprise
+|結|けつ|close
+voc: The four steps
+  起承転結 | きしょうてんけつ | the four steps of a text
+  展開 | てんかい | development
+  意外 | いがい | unexpected
+  書き出し | かきだし | opening of a text
+  結び | むすび | closing
+  こうして | こうして | in this way
+  ところが | ところが | but then, however
+order: Put the comic in order.
+  男の子が犬に「お手」と言う
+  犬は手を出さない
+  猫が手を出す
+  男の子が猫にお菓子をやる、犬は知っていた顔
+match: Match the step and the picture.
+  起 = 「お手」
+  承 = 犬は動かない
+  転 = 猫が手を出す
+  結 = 猫がお菓子をもらう
+sort: Which step brings surprise in these texts?
+  転: 「しかし、鍵は、中にあった」 ; 「その時、電話が鳴った」
+  起: 「ある村に、男が住んでいた」 ; 「去年の春のことである」
+gap: Choose the opener.
+  [その時]、ドアが開いた。 | 以上の理由から | 例えば = At that moment the door opened.
+  [こうして]、二人は友達になった。 | ところが | その時 = In this way the two became friends.
+build: Put the pieces in order.
+  ところが 、 次 の 朝 、 意外 な こと が 起こった。 | But the next morning something unexpected happened.
+  こう して 、 村 に 蛍 が 戻って きた。 | In this way the fireflies came back to the village.
+? In an essay with an argument the 転 can confuse readers from abroad. Why? | they expect the claim to go straight on | they cannot count to four in Japanese | essays have no beginning there | surprises are forbidden | Know which reader you have.
+talk: Four pictures
+  Yuki: 四コマ漫画をかいたよ。 | よんコマまんがを かいたよ | I drew a four-panel comic.
+  Ken: ... 転がないね。 | ... てんがないね | ... There is no turn.
+  Yuki: 四コマ目、見て。 | よんコマめ、みて | Look at panel four.
+  Ken: 白いよ。 | しろいよ | It is blank.
+  Yuki: 転。 | てん | Turn.
+
+= Rewriting | Improve a text step by step. | words
+|Before|After|Why
+|とてもとてもきれいな花がたくさんたくさんあった|赤い花が、道の両側に続いていた|show, do not shout
+|わたしは思うのですが、わたしは|わたしは|say it once
+|食べることができなかった|食べられなかった|shorter
+|～という、～という、～という|cut one|repetition
+voc: Revising
+  書き直す | かきなおす | rewrite
+  削る | けずる | cut, shave off
+  繰り返し | くりかえし | repetition
+  具体的 | ぐたいてき | concrete
+  抽象的 | ちゅうしょうてき | abstract
+  推敲 | すいこう | polishing a text
+match: Match the weak and the strong line.
+  天気がよかった = 雲が一つもなかった
+  彼は怒っていた = 彼は返事をしないで、ドアを閉めた
+  古い家だった = 階段が一段ごとに鳴った
+  時間が過ぎた = コーヒーが冷たくなった
+sort: Concrete or abstract?
+  Concrete: 階段が鳴った ; 赤い傘
+  Abstract: 美しい景色 ; 大切な思い出
+gap: Choose the leaner form.
+  雨で試合が[できなかった]。 | することができないのであった | できることがなかった = Because of rain the match could not be held.
+  もう一度[書き直して]ください。 | 書くを直して | 書き直って = Please rewrite it once more.
+build: Put the pieces in order.
+  要らない 言葉 を 三つ 削った。 | I cut three words that were not needed.
+  声 に 出して 読む と 、 おかしい ところ が 分かる。 | If you read aloud, you find the odd places.
+order: Polish a text.
+  一日置く
+  声に出して読む
+  要らない言葉を削る
+  だれかに読んでもらう
+> 推敲, “push or knock”: a Tang poet could not decide whether the monk in his line should push the gate or knock at it. A high official, into whose procession he had wandered while thinking, said: knock.
+? What does the old word 推敲 remember? | a poet choosing between two verbs | a carpenter who shaved a gate too thin | a letter that never arrived | a lost manuscript | 推 push, 敲 knock.
+talk: Shorter
+  Editor: 十枚を五枚にしてください。 | じゅうまいを ごまいに してください | Please make ten pages five.
+  Writer: 五枚を三枚にしました。 | ごまいを さんまいに しました | I made the five three.
+  Editor: いいですね。もう一度。 | いいですね。もう いちど | Good. Once more.
+  Writer: ... これは俳句です。 | ... これは はいくです | ... This is a haiku.
+
+= A short essay: my tool | Read a model and plan your own. | read
+voc: The essay
+  道具 | どうぐ | tool
+  包丁 | ほうちょう | kitchen knife
+  研ぐ | とぐ | sharpen
+  減る | へる | grow less
+  黙って | だまって | silently
+  刃 | は | blade
+read: “My grandfather’s knife”
+  祖父の包丁は小さい。初めから小さかったのだと思っていた。 | そふの ほうちょうは ちいさい。はじめから ちいさかったのだと おもっていた | My grandfather’s knife is small. I had thought it had been small from the beginning.
+  祖父は毎朝、黙って包丁を研いだ。五十年、一日も休まなかった。 | そふは まいあさ、だまって ほうちょうを といだ。ごじゅうねん、いちにちも やすまなかった | Every morning he sharpened it in silence. For fifty years he did not miss a day.
+  ある日、写真を見つけた。若い祖父が、大きな包丁を持って立っていた。同じ包丁だった。 | ある ひ、しゃしんを みつけた。わかい そふが、おおきな ほうちょうを もって たっていた。おなじ ほうちょうだった | One day I found a photograph. My grandfather, young, stood holding a large knife. It was the same knife.
+  今、わたしが毎朝研いでいる。いつか、もっと小さくなった包丁を、だれかに渡すつもりだ。 | いま、わたしが まいあさ といでいる。いつか、もっと ちいさくなった ほうちょうを、だれかに わたす つもりだ | Now I sharpen it every morning. One day I mean to hand the knife, grown smaller still, to somebody.
+match: Match the paragraph and the step.
+  小さい包丁 = 起
+  毎朝研いだ = 承
+  写真 = 転
+  いつか渡す = 結
+gap: Choose the form.
+  初めから小さかった[のだと]思っていた。 | のに | ので = I had thought it had been small from the start.
+  五十年、一日[も]休まなかった。 | が | を = For fifty years he did not miss a single day.
+order: Plan your own essay on a tool.
+  道具を一つ選ぶ
+  だれが、どう使ったかを書く
+  意外なことを一つ見つける
+  今の自分につなぐ
+build: Put the pieces in order.
+  若い 祖父 が 大きな 包丁 を 持って 立って いた。 | My grandfather, young, stood holding a large knife.
+  祖父 は 毎朝 黙って 包丁 を 研いだ。 | Every morning my grandfather sharpened the knife in silence.
+? Where does the essay speak of love? | nowhere in so many words | in the first sentence of the text | in the title of the essay | in the last paragraph, with the word 愛 | The steel that is gone says it.
+sort: Seen or concluded?
+  Seen: 小さい包丁 ; 写真の祖父
+  Concluded: 五十年で小さくなった ; 同じ包丁だ
+talk: In class
+  Teacher: トムさんの道具は何ですか。 | トムさんの どうぐは なんですか | What is your tool, Tom?
+  Tom: 消しゴムです。毎日小さくなります。 | けしゴムです。まいにち ちいさくなります | My eraser. It gets smaller every day.
+  Teacher: よく働いていますね。 | よく はたらいていますね | It works hard.
+  Tom: はい。わたしがよく間違えますから。 | はい。わたしが よく まちがえますから | Yes. Because I make many mistakes.
+
+= Look back: the report and the letter | Use news, report and opinion together. | read
+voc: The case
+  停留所 | ていりゅうじょ | bus stop
+  利用者 | りようしゃ | user
+  廃止する | はいしする | abolish, close down
+  市長殿 | しちょうどの | To the Mayor
+  一人だけ | ひとりだけ | only one person
+  数字 | すうじ | figure, number
+  来春 | らいしゅん | next spring
+read: Bus stop “Kitamachi 3”
+  （記事）市は、利用者の少ない停留所「北町三丁目」を来春廃止すると発表した。利用者は、一日平均一人。 | （きじ）しは、りようしゃの すくない ていりゅうじょ きたまち さんちょうめを らいしゅん はいしすると はっぴょうした。りようしゃは、いちにち へいきん ひとり | (Article) The city announced that next spring it will close the little-used stop “Kitamachi 3”. Users: one a day on average.
+  （手紙）市長殿。その一人は、わたしです。八十一歳です。毎日、妻の病院へ行きます。 | （てがみ）しちょうどの。その ひとりは、わたしです。はちじゅういっさいです。まいにち、つまの びょういんへ いきます | (Letter) To the Mayor. That one is I. I am 81. Every day I go to my wife’s hospital.
+  確かに、一人は少ない。しかし、一日も休んだことのない一人です。 | たしかに、ひとりは すくない。しかし、いちにちも やすんだ ことの ない ひとりです | It is true that one is few. But it is one who has never missed a day.
+  （記事、三か月後）市は、停留所の廃止を見合わせた。「平均という数字では見えないものがあった」と市長は述べている。 | （きじ、さんかげつご）しは、ていりゅうじょの はいしを みあわせた。へいきんという すうじでは みえない ものが あったと しちょうは のべている | (Article, three months later) The city has put off the closure. “There was something that the figure called average does not show,” states the mayor.
+order: Put the case in order.
+  市が廃止を発表する
+  利用者が手紙を書く
+  市長が手紙を読む
+  廃止を見合わせる
+match: Match the text and its style.
+  記事 = である, 発表した
+  手紙 = です, 確かに...しかし
+  市長の言葉 = quoted with 述べている
+  平均一人 = figure
+gap: Use what this category taught.
+  専門家に[よると]、雨が増えるという。 | よって | つれて = According to experts there will be more rain.
+  多数が正しい[とは限らない]。 | に限る | と限った = The majority is not always right.
+  [確かに]、一人は少ない。しかし、毎日来る。 | 例えば | その結果 = True, one is few. But he comes every day.
+spot: Find the wrong lines.
+  人口は次第に減少している。
+  * 日本は島国であるです。 :: One or the other: である or です
+  専門家によると、暑くなるという。
+  * 十八歳未満 includes those who are eighteen. :: 未満 leaves the number out
+  * 雨のおかげで試合に負けた、残念だ。 :: A bad result takes せいで
+build: Put the pieces in order.
+  市 は 停留所 を 廃止 する と 発表 した。 | The city announced that it would close the bus stop.
+  数字 で は 見えない もの が ある。 | There are things that figures do not show.
+? What did the letter do to the number? | gave it a face | proved that the number was false | hid it from the mayor | made it larger than before | One was right, and not enough.
+sort: Claim, ground or granting?
+  Claim: 停留所を残してほしい
+  Ground: 毎日、病院へ行く ; 一日も休んだことがない
+  Granting: 確かに、一人は少ない

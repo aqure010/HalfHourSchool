@@ -1,0 +1,790 @@
+= Counting the beats | Hear 5-7-5-7-7.
+Japanese verse counts **beats** (音, or mora), not stresses and not rhymes. Every kana is one beat; so are ん, っ and the long mark. きょ and しゃ are one.
+|Word|Beats
+|さくら|3
+|とうきょう (to-u-kyo-u)|4
+|きって (ki-t-te)|3
+|ほん|2
+**短歌** (tanka) has 5-7-5-7-7, **俳句** (haiku) 5-7-5.
+voc: Verse
+  短歌 | たんか | poem of 31 beats
+  俳句 | はいく | poem of 17 beats
+  音 | おん | beat, sound unit
+  上の句 | かみのく | upper part, 5-7-5
+  下の句 | しものく | lower part, 7-7
+  歌人 | かじん | tanka poet
+  挨拶 | あいさつ | greeting
+sort: How many beats?
+  Three: さくら ; きって ; でんわ
+  Four: とうきょう ; ともだち ; せんせい
+  Five: ありがとう ; こんにちは
+match: Match the word and its split.
+  しゃしん = sha-shi-n, 3
+  がっこう = ga-k-ko-u, 4
+  きょう = kyo-u, 2
+  コーヒー = ko-o-hi-i, 4
+gap: Fill the line so that it has the right beats.
+  （五）[はるのよる] | はる | はるのよるです = (five beats) spring night
+  （七）[ねこがまどから] | ねこがいる | ねこ = (seven beats) the cat, from the window
+build: Put the pieces in order.
+  短歌 は 三十一音 で できて いる。 | A tanka is made of 31 beats.
+  指 で 音 を 数えて ください。 | Please count the beats on your fingers.
+? Why does Japanese verse not rhyme? | too many words end alike | rhyme was forbidden by the court | the words have no sounds in common | poems are only read silently | Five vowels and ん: rhyme would be no art.
+talk: On the fingers
+  Teacher: 「いただきます」は、何音ですか。 | いただきますは、なんおんですか | How many beats has “itadakimasu”?
+  Tom: 六音です。 | ろくおんです | Six.
+  Teacher: では、五音で挨拶を。 | では、ごおんで あいさつを | Then a greeting in five beats.
+  Tom: こんにちは。 | こんにちは | Konnichiwa.
+  Teacher: 七音は？ | しちおんは | Seven?
+  Tom: おなかすきました。 | おなかすきました | O-na-ka-su-ki-ma-shi-ta. Eight. I am too hungry to count.
+
+= The color of the flower | Read Komachi’s double words. | read
+Ono no Komachi (9th century): **花の色は移りにけりないたづらにわが身世にふるながめせしまに**
+The flower’s color has faded, in vain, while I passed my days gazing at the long rain.
+|Word|First sense|Second sense
+|ふる|経る, pass one’s days|降る, fall (of rain)
+|ながめ|眺め, gazing in thought|長雨, long rain
+|花の色|the blossom|her own beauty
+Such a word is a **掛詞** (pivot word).
+voc: Komachi
+  掛詞 | かけことば | pivot word with two senses
+  移る | うつる | fade, pass over
+  いたづらに | いたずらに | in vain, idly
+  眺め | ながめ | gazing; view
+  長雨 | ながあめ | long rain
+  わが身 | わがみ | myself, my own body
+match: Match the old and the modern words.
+  移りにけりな = 色あせてしまったなあ
+  いたづらに = むなしく, in vain
+  わが身 = わたしの身
+  せしまに = していた間に
+order: Put the line’s thought in order.
+  花の色
+  色が移った
+  むなしく
+  わたしが世を過ごし
+  長雨を眺めていた間に
+gap: Choose the word.
+  花の色が[移って]しまった。 | 降って | 数えて = The flower’s color has faded.
+  窓から雨を[眺めて]いた。 | 掛けて | 短くて = I was gazing at the rain from the window.
+sort: Rain or time?
+  Rain: 長雨 ; 降る
+  Time: 経る ; 世 ; 移る
+build: Put the pieces in order.
+  雨 を 眺めて いる 間 に 、 花 が 散った。 | While I was gazing at the rain the blossoms fell.
+  この 言葉 に は 意味 が 二つ ある。 | This word has two senses.
+? What does the pivot word do that two sentences could not? | rain and life fall in one breath | it makes the poem two lines shorter | it hides the name of the poet | it tells the year of the rain | ふる: both at once.
+talk: The gloss
+  Tom: 注が、詩より長いですね。 | ちゅうが、しより ながいですね | The notes are longer than the poem.
+  Aiko: 千年分ですから。 | せんねんぶんですから | They are for a thousand years.
+
+= Petals and a deer | Read two poems of season. | read
+Ki no Tomonori: **ひさかたの光のどけき春の日にしづ心なく花の散るらむ** On a spring day of such mild light, why do the blossoms fall with no quiet heart?
+Sarumaru: **奥山に紅葉踏み分け鳴く鹿の声聞く時ぞ秋は悲しき** Deep in the hills a deer steps through red leaves and cries: when I hear that voice, autumn is sad.
+voc: Two seasons
+  光 | ひかり | light
+  のどか | のどか | mild, calm
+  しづ心 | しずごころ | quiet heart, old word
+  奥山 | おくやま | deep in the mountains
+  鹿 | しか | deer
+  踏み分ける | ふみわける | make one’s way treading
+  紅葉 | もみじ | red autumn leaves
+  落ち着く | おちつく | calm down, settle
+match: Match the old and the modern words.
+  のどけき = のどかな
+  しづ心なく = 落ち着いた心もなく
+  散るらむ = 散っているのだろう
+  悲しき = 悲しい
+sort: Which poem?
+  Petals: 光 ; 春の日 ; しづ心
+  Deer: 奥山 ; 紅葉 ; 声
+gap: Choose the word.
+  春の[光]がのどかだ。 | 声 | 鹿 = The light of spring is mild.
+  どうして花は急いで[散る]のだろう。 | 鳴く | 踏む = Why do the blossoms fall in such haste?
+order: Put the deer poem in order.
+  奥山
+  紅葉を踏み分ける
+  鹿が鳴く
+  声を聞く
+  秋は悲しい
+build: Put the pieces in order.
+  山 の 奥 で 鹿 が 鳴いて いる。 | A deer is crying deep in the mountains.
+  のどか な 春 の 日 に 花 が 散る。 | On a mild spring day the blossoms fall.
+? Who steps through the red leaves, the deer or the poet? | the line allows both | only the deer, as the verb proves | only the poet, for he hears | a hunter who follows them | No subject is named; scholars still differ.
+talk: Hanami
+  Ken: 花がどんどん散るね。 | はなが どんどん ちるね | The blossoms keep falling.
+  Aiko: しづ心なく。 | しずごころなく | With no quiet heart.
+  Ken: え？ぼくのビールに入った。 | え？ぼくの ビールに はいった | What? One fell into my beer.
+  Aiko: それも、春の日に。 | それも、はるの ひに | That too, “on a spring day”.
+
+= A poem as a letter | Read how poems were sent. | read
+At court a poem was a letter: written on fine paper, tied to a branch, answered by a poem. Here is a story made for this lesson.
+voc: The letter poem
+  返歌 | へんか | answering poem
+  枝 | えだ | branch
+  香り | かおり | scent
+  届ける | とどける | deliver
+  袖 | そで | sleeve
+  途中 | とちゅう | on the way
+  梅 | うめ | plum tree, plum blossom
+  訪ねる | たずねる | visit
+read: The messenger’s poem
+  姫は歌を書いた。「あの人が来ない夜は、月も来ない。」紙を梅の枝に結んだ。 | ひめは うたを かいた。あの ひとが こない よるは、つきも こない。かみを うめの えだに むすんだ | The princess wrote a poem: “On nights when he does not come the moon does not come either.” She tied the paper to a plum branch.
+  使いの少年は、途中で雨に降られた。字が流れて、読めなくなった。 | つかいの しょうねんは、とちゅうで あめに ふられた。じが ながれて、よめなくなった | On the way the messenger boy was caught in the rain. The letters ran and could not be read.
+  少年は、困って、自分の歌を書いた。「梅の香り、ここまで来れば、もう届いた。」 | しょうねんは、こまって、じぶんの うたを かいた。うめの かおり、ここまで くれば、もう とどいた | In his trouble he wrote a poem of his own: “Plum scent, once it has come this far it is already delivered.”
+  男は、その歌を読んで、その夜、姫を訪ねた。「だれの歌ですか」と、姫は聞いた。 | おとこは、その うたを よんで、その よる、ひめを たずねた。だれの うたですかと、ひめは きいた | The man read the poem and visited the princess that night. “Whose poem is this?” she asked.
+order: Put the story in order.
+  姫が歌を書く
+  枝に結ぶ
+  雨で字が流れる
+  少年が歌を書く
+  男が姫を訪ねる
+match: Match the thing and its part in the letter.
+  紙の色 = the mood
+  枝 = the season
+  字 = the writer’s character
+  返歌 = the answer, before evening
+gap: Choose the form.
+  雨で字が[流れて]、読めなくなった。 | 流して | 結んで = In the rain the letters ran and could not be read.
+  紙を枝に[結んだ]。 | 訪ねた | 香った = She tied the paper to a branch.
+build: Put the pieces in order.
+  あの 人 が 来ない 夜 は 、 月 も 来ない。 | On nights when he does not come, the moon does not come either.
+  男 は その 夜 、 姫 を 訪ねた。 | That night the man visited the princess.
+? What had been delivered in spite of the rain? | the scent, and with it the wish | the first poem, word for word | the paper of the finest quality | nothing, the man came by chance | ここまで来れば、もう届いた.
+sort: Princess or messenger?
+  Princess: 月も来ない ; 梅の枝
+  Messenger: もう届いた ; 途中の雨
+
+= Write a tanka of today | Make 31 beats of your own. | words
+1. Take one moment of today, not a feeling.
+2. Upper part 5-7-5: what one sees.
+3. Lower part 7-7: what turns, or where the eye goes.
+4. Count on your fingers; one beat more or less is allowed.
+A model made for this lesson:
+> えきまえで / かさをひらいた / ひとをみて / ぬれてあるいた / わたしもひらく
+order: Put the model in order.
+  えきまえで
+  かさをひらいた
+  ひとをみて
+  ぬれてあるいた
+  わたしもひらく
+match: Match the line of the model and its sense.
+  えきまえで = in front of the station
+  かさをひらいた = opened an umbrella
+  ひとをみて = seeing someone
+  わたしもひらく = I open mine too
+sort: Five beats or seven?
+  Five: えきまえで ; ひとをみて ; あめのおと
+  Seven: かさをひらいた ; わたしもひらく ; あめがやまない
+voc: Making verse
+  瞬間 | しゅんかん | moment, instant
+  字余り | じあまり | one beat too many
+  字足らず | じたらず | one beat too few
+  句切れ | くぎれ | break in a poem
+  詠む | よむ | compose a poem
+  直す | なおす | correct, repair
+  胃 | い | stomach
+  だいたい | だいたい | roughly, mostly
+gap: Fill with the right number of beats.
+  （五）[あめのおと] | あめ | あめのおとです = (five) sound of rain
+  （七）[ははのてがみに] | ははより | てがみ = (seven) in mother’s letter
+build: Put the pieces in order.
+  今日 の 瞬間 を 一つ 選んで ください。 | Please choose one moment of today.
+  一音 多くて も かまいません。 | One beat too many does not matter.
+? Which upper part is a moment, not a report? | でんしゃから 降りるひとみな 空を見て | さくねんの 利用者数は 三割減 | わたしはね とってもとっても かなしいの | こうつうの ルールをみんな 守りましょう | “Getting off the train, everybody looks at the sky.”
+talk: The first try
+  Tom: できました。「おなかすいた / おなかがすいた / すきました / とてもすいたよ / なにかください」 | できました。おなかすいた | Done. “Hungry / I am hungry / hungry am I / very hungry / give me something please”.
+  Teacher: ... 音は、だいたい合っています。 | ... おんは、だいたい あっています | ... The beats are about right.
+  Tom: 心も入っています。 | こころも はいっています | My heart is in it too.
+  Teacher: 胃です。 | いです | Your stomach.
+
+= The frame of a haiku | Find season word and cutting word. | words
+A classic haiku has 5-7-5, a **季語** (season word) and often a **切れ字** (cutting word): や, かな, けり.
+|Cutting word|Effect
+|**や**|after a line: look! then silence
+|**かな**|at the end: ah, how ...
+|**けり**|at the end: so it was, I now see
+voc: Haiku tools
+  季語 | きご | season word
+  切れ字 | きれじ | cutting word
+  余韻 | よいん | echo that lingers
+  取り合わせ | とりあわせ | putting two images together
+  俳人 | はいじん | haiku poet
+  一句 | いっく | one haiku
+  一年中 | いちねんじゅう | all year round
+sort: Season of the word?
+  春: 桜 ; 蛙, frog ; 燕, swallow
+  夏: 蝉 ; 夏草 ; 五月雨
+  秋: 月 ; 柿, persimmon ; 天の川
+  冬: 雪 ; 枯野, withered field
+match: Match the cutting word and its place.
+  や = end of the first line, mostly
+  かな = end of the poem, after a noun
+  けり = end of the poem, after a verb
+  no cutting word = the noun itself cuts
+gap: Choose the word.
+  haiku の「蛙」は、[春]の季語だ。 | 秋 | 冬 = In haiku “frog” is a season word of spring.
+  俳句は[十七]音だ。 | 三十一 | 二十 = A haiku has 17 beats.
+build: Put the pieces in order.
+  俳句 に は 季語 を 一つ 入れる。 | One puts one season word into a haiku.
+  言わない こと が 余韻 を 残す。 | What is not said leaves an echo.
+? The moon can be seen all year. Why is 月 an autumn word? | autumn air shows it best | it rises only in autumn there | an emperor was born in autumn | it stands for cold weather | Season words follow the heart’s calendar.
+order: Read a haiku.
+  声に出して読む
+  季語を見つける
+  切れる所を探す
+  二つの絵を並べる
+  黙って待つ
+talk: The season
+  Tom: 「アイスクリーム」は、季語ですか。 | アイスクリームは、きごですか | Is “ice cream” a season word?
+  Teacher: はい、夏の季語です。 | はい、なつの きごです | Yes, a summer one.
+  Tom: 一年中食べています。 | いちねんじゅう たべています | I eat it all year round.
+  Teacher: では、一年中、夏ですね。 | では、いちねんじゅう、なつですね | Then it is summer all year for you.
+
+= The old pond | Read the most famous haiku. | read
+Bashō, 1686: **古池や蛙飛びこむ水の音** An old pond: a frog jumps in, the sound of water.
+|Beats|Line|Reading
+|5|古池や|ふるいけや
+|7|蛙飛びこむ|かわずとびこむ
+|5|水の音|みずのおと
+voc: The pond
+  古池 | ふるいけ | old pond
+  蛙 | かわず | frog, in poetry
+  飛び込む | とびこむ | jump in
+  静けさ | しずけさ | stillness
+  破る | やぶる | break
+  永遠 | えいえん | eternity
+  騒がしい | さわがしい | noisy, bustling
+match: Match the part and its time.
+  古池 = long, unmoving
+  飛びこむ = one instant
+  水の音 = already fading
+  after the poem = stillness, now heard
+order: Put the haiku in order.
+  古池や
+  蛙飛びこむ
+  水の音
+  そして、静けさ
+build: Put the pieces in order.
+  蛙 が 池 に 飛び込んだ。 | A frog jumped into the pond.
+  水 の 音 が して 、 また 静か に なった。 | There was a sound of water and it was still again.
+gap: Choose the word.
+  音の後で、[静けさ]が聞こえる。 | 泥棒 | 残業 = After the sound one hears the stillness.
+  蛙は[春]の季語だ。 | 冬 | 秋 = The frog is a season word of spring.
+sort: What earlier poets heard, and what Bashō heard?
+  Earlier poets: 蛙の歌声
+  Bashō: 水の音 ; 静けさ
+? What is seen of the frog? | nothing: it is already a sound | its green back in the evening sun | its whole jump from start to end | its shadow on the bottom | The eye comes too late.
+talk: By the pond
+  Tom: 蛙は一匹ですか、たくさんですか。 | かわずは いっぴきですか、たくさんですか | Is it one frog or many?
+  Aiko: 日本語は、言いません。 | にほんごは、いいません | Japanese does not say.
+  Tom: 英語では、言わなければなりません。 | えいごでは、いわなければ なりません | In English one must.
+  Aiko: だから、池が騒がしくなるんですね。 | だから、いけが さわがしくなるんですね | So that is why the pond gets noisy.
+
+= Cicadas and summer grass | Read two poems of the journey. | read
+Bashō, 1689: **閑さや岩にしみ入る蝉の声** Stillness: into the rocks sinks the voice of the cicadas.
+**夏草や兵どもが夢の跡** Summer grass: all that is left of the warriors’ dreams.
+voc: On the road north
+  岩 | いわ | rock
+  しみ入る | しみいる | sink in, soak in
+  夏草 | なつくさ | summer grass
+  兵 | つわもの | warrior, old word
+  跡 | あと | trace, what remains
+  城跡 | しろあと | ruins of a castle
+  生える | はえる | grow, sprout
+  戦い | たたかい | battle
+match: Match the word and what it sets against another.
+  閑さ = 蝉の声
+  岩 = しみ入る
+  夏草 = 兵ども
+  夢 = 跡
+order: Put the two poems in order, first the cicadas.
+  閑さや
+  岩にしみ入る
+  蝉の声
+  夏草や
+  兵どもが
+  夢の跡
+gap: Choose the word.
+  昔の戦場に、[夏草]が生えている。 | 蝉の声 | 岩石 = On the old battlefield summer grass is growing.
+  水が土に[しみ込む]。 | 飛び込む | 申し込む = Water sinks into the soil.
+sort: Loud or silent?
+  Loud: 蝉の声 ; 戦い, battle
+  Silent: 閑さ ; 夏草 ; 跡
+build: Put the pieces in order.
+  ここ で 昔 、 大きな 戦い が あった。 | Here, long ago, there was a great battle.
+  蝉 の 声 が 岩 に しみ込む よう だ。 | The voice of the cicadas seems to soak into the rock.
+? How can hundreds of cicadas be stillness? | one steady sound shuts out all others | they had stopped just before the poem | Bashō was hard of hearing by then | the rocks sent the sound back | Sound so full that it stands still.
+talk: At the ruins
+  Tom: 何もありませんね。 | なにも ありませんね | There is nothing here.
+  Aiko: 草があります。 | くさが あります | There is grass.
+  Tom: お城は？ | おしろは | And the castle?
+  Aiko: 看板があります。 | かんばんが あります | There is a sign.
+  Tom: 夢の跡の、跡ですね。 | ゆめの あとの、あとですね | The trace of the trace of a dream.
+
+= The narrow road north | Read the opening of a travel book. | read
+Bashō’s “Oku no hosomichi” begins: **月日は百代の過客にして、行かふ年も又旅人也。** Months and days are guests of a hundred ages, and the years that come and go are travelers too.
+voc: The traveler
+  月日 | つきひ | months and days, time
+  旅人 | たびびと | traveler
+  百代 | はくたい | a hundred ages
+  過客 | かかく | passing guest
+  草鞋 | わらじ | straw sandals
+  旅立つ | たびだつ | set out on a journey
+  指す | さす | point at
+match: Match the old and the modern words.
+  百代の過客 = 永遠の旅人
+  行かふ年 = 行ったり来たりする年
+  又 = また
+  也 = である
+gap: Choose the word.
+  時間も[旅人]である。 | 泥棒 | 店員 = Time too is a traveler.
+  春、二人は北へ[旅立った]。 | 飛び込んだ | しみ込んだ = In spring the two set out for the north.
+order: Put the journey in order.
+  家を売る
+  春に旅立つ
+  北の海まで歩く
+  大垣に着く
+  また舟に乗る
+sort: Prose or haiku? The book mixes both.
+  Prose: 月日は百代の過客にして ; 宿の話
+  Haiku: 夏草や兵どもが夢の跡 ; 閑さや岩にしみ入る蝉の声
+build: Put the pieces in order.
+  一日 に 四十 キロ 歩いた 日 も あった。 | There were days when they walked forty kilometers.
+  旅 の 途中 で 句 を 詠んだ。 | On the way he composed haiku.
+? The book ends and he steps into a boat again. What does that say? | the road is the home | the journey had been a failure | the house was sold too cheaply | the sea was near by chance | 旅を栖とす: he makes the journey his dwelling.
+read: A page in his manner, made for this lesson
+  朝、宿を出た。昨日の足が、まだ昨日を歩いている。 | あさ、やどを でた。きのうの あしが、まだ きのうを あるいている | In the morning I left the inn. Yesterday’s feet are still walking yesterday.
+  橋の上で、子供が聞いた。「どこから来たの。」北の方を指すと、「遠いね」と言った。 | はしの うえで、こどもが きいた。どこから きたの。きたの ほうを さすと、とおいねと いった | On the bridge a child asked, “Where do you come from?” I pointed north. “That’s far,” it said.
+  行く方も、北だった。 | いく ほうも、きただった | The way I was going was north as well.
+
+= Late autumn, last road | Read Bashō’s last poems. | read
+1694: **此道や行人なしに秋の暮** This road: nobody goes along it; autumn evening.
+**秋深き隣は何をする人ぞ** Deep autumn: my neighbor, what does he do, I wonder.
+On his sickbed: **旅に病んで夢は枯野をかけ廻る** Ill on a journey, my dreams run round over withered fields.
+voc: Last autumn
+  秋の暮 | あきのくれ | autumn evening; end of autumn
+  枯野 | かれの | withered field
+  病む | やむ | be ill
+  かけ廻る | かけめぐる | run round and round
+  孤独 | こどく | solitude
+  隣人 | りんじん | neighbor
+  漬物 | つけもの | pickles
+match: Match the old and the modern words.
+  行人なしに = 行く人がいない
+  秋深き = 秋が深い
+  何をする人ぞ = 何をする人だろう
+  旅に病んで = 旅で病気になって
+sort: Which poem?
+  Road: だれも行かない ; 夕方
+  Neighbor: 壁の向こう ; 知りたい
+  Dream: 病気 ; 走る
+gap: Choose the word.
+  この[道]には、だれもいない。 | 壁 | 枝 = On this road there is nobody.
+  夢だけが枯野を[かけ巡る]。 | 飛び込む | 降りる = Only the dreams run round the withered fields.
+build: Put the pieces in order.
+  隣 の 人 は 何 を して いる 人 だろう。 | I wonder what my neighbor does.
+  秋 が 深く なって 、 日 が 短い。 | Autumn has deepened and the days are short.
+order: From near to far.
+  自分の布団
+  隣の家
+  この道
+  枯野の夢
+? The last poem has eighteen beats: 旅に病んで is six. A flaw? | no, the extra beat staggers with him | yes, and pupils later corrected it | yes, he had forgotten the rule | no, six was the usual number | 字余り with a reason.
+talk: Through the wall
+  Yuki: 隣の人、毎晩、何かを切っている音がする。 | となりの ひと、まいばん、なにかを きっている おとが する | Every night one hears the neighbor cutting something.
+  Aiko: 「秋深き隣は何をする人ぞ。」 | あきふかき となりは なにを する ひとぞ | “Deep autumn: my neighbor, what does he do?”
+  Yuki: 今日、聞いてみた。 | きょう、きいてみた | I asked him today.
+  Aiko: 何だって？ | なんだって | What did he say?
+  Yuki: 漬物屋さん。一本くれた。 | つけものやさん。いっぽん くれた | A pickle maker. He gave me one.
+
+= Buson, the painter | Read poems that are pictures. | read
+Yosa Buson (1716-1784) was a painter. **春の海終日のたりのたりかな** Spring sea: all day long, rising and falling, rising and falling.
+**菜の花や月は東に日は西に** Rape blossoms: the moon in the east, the sun in the west.
+**夏河を越すうれしさよ手に草履** The joy of crossing a summer river, sandals in hand.
+voc: Buson’s colors
+  終日 | ひねもす | all day long, poetic
+  菜の花 | なのはな | rape blossom, yellow
+  東 | ひがし | east
+  西 | にし | west
+  草履 | ぞうり | sandals
+  越す | こす | cross, go over
+match: Match the poem and the picture.
+  春の海 = one slow blue
+  菜の花 = yellow between two lights
+  夏河 = bare feet in cold water
+  のたりのたり = the sound word of long low waves
+order: Put the yellow evening in order.
+  菜の花や
+  月は東に
+  日は西に
+  そして、夜
+sort: Which sense works most?
+  Eye: 月は東に日は西に ; 菜の花
+  Skin: 夏河を越す ; 冷たい水
+  Slow motion: のたりのたり ; 終日
+gap: Choose the word.
+  月は[東]から上る。 | 西 | 下 = The moon rises in the east.
+  波が[のたりのたり]と動く。 | さくさく | ぴかぴか = The waves move slowly up and down.
+build: Put the pieces in order.
+  草履 を 手 に 持って 、 川 を 渡った。 | Sandals in hand, I crossed the river.
+  一日中 海 を 見て いた。 | I looked at the sea all day.
+? Moon in the east, sun in the west: what kind of moon is it? | near full | a thin sickle at dawn | no moon at all | half, high in the south | At sunset the full moon rises opposite.
+talk: Two tools
+  Tom: 絵の方が、詩より難しいですか。 | えの ほうが、しより むずかしいですか | Is painting harder than poetry?
+  Teacher: 蕪村は、絵で食べて、句で休みました。 | ぶそんは、えで たべて、くで やすみました | Buson lived by painting and rested in haiku.
+  Tom: わたしは、食べて、休みます。 | わたしは、たべて、やすみます | I eat and rest.
+
+= Issa, friend of the small | Read poems to frogs and flies. | read
+Kobayashi Issa (1763-1828), orphan, poor, father of children who died.
+**雀の子そこのけそこのけ御馬が通る** Baby sparrow, out of the way, out of the way, a horse is coming through!
+**痩蛙まけるな一茶これにあり** Thin frog, do not give up: Issa is here!
+**やれ打つな蝿が手をすり足をする** Hey, do not swat: the fly wrings its hands, wrings its feet.
+voc: Issa’s friends
+  雀 | すずめ | sparrow
+  蝿 | はえ | fly
+  痩せた | やせた | thin, lean
+  通る | とおる | pass through
+  手をする | てをする | rub one’s hands, beg
+  味方 | みかた | ally, one on your side
+  露 | つゆ | dew
+  世 | よ | world, one’s time
+match: Match the animal and what Issa says to it.
+  雀の子 = 気をつけて！
+  痩蛙 = 負けるな！
+  蝿 = （人に）打つな！
+  馬 = nothing: it is the great one
+gap: Choose the form.
+  痩せた蛙よ、[負けるな]。 | 負けろ | 負けたい = Thin frog, do not give up.
+  雀の子、[どいて]。馬が通るよ。 | 飛び込んで | 打って = Baby sparrow, move aside. A horse is coming.
+sort: Big or small in Issa’s world?
+  Big: 御馬 ; 殿様, the lord
+  Small: 雀の子 ; 蝿 ; 痩蛙
+build: Put the pieces in order.
+  弱い 者 の 味方 を する。 | He takes the side of the weak.
+  蝿 が 手 を すって いる。 | The fly is rubbing its hands.
+? Over his dead child he wrote 露の世は露の世ながらさりながら. “This world of dew is a world of dew, and yet, and yet.” What does さりながら do? | grief refuses the lesson | it names the day of the burial | it explains what dew is | it thanks the priest | He knows the doctrine; it does not help.
+order: Put the thought of the dew in order.
+  この世は露のようだ
+  それは知っている
+  それでも
+  それでも ... （悲しい）
+talk: The fly
+  Ken: 蝿だ！ | はえだ | A fly!
+  Aiko: 「やれ打つな。」 | やれ うつな | “Hey, do not swat.”
+  Ken: 手をすっている。 | てを すっている | It is rubbing its hands.
+  Aiko: お願いしているんだよ。 | おねがいしているんだよ | It is begging.
+  Ken: ぼくのケーキの上で？ | ぼくの ケーキの うえで | On top of my cake?
+  Aiko: 「いただきます」かもしれない。 | いただきますかもしれない | It may be saying grace.
+
+= Chiyo and the morning glory | Read a poem that is a story. | read
+Kaga no Chiyo (1703-1775): **朝顔に釣瓶とられてもらひ水** The morning glory has taken my well bucket; I ask next door for water.
+voc: At the well
+  朝顔 | あさがお | morning glory
+  釣瓶 | つるべ | well bucket
+  井戸 | いど | well
+  巻きつく | まきつく | wind itself round
+  取られる | とられる | have taken from one
+  優しさ | やさしさ | gentleness
+order: Put the morning in order.
+  朝、井戸へ行く
+  朝顔が釣瓶に巻きついている
+  花を切らない
+  隣の家へ行く
+  水をもらう
+match: Match the old and the modern words.
+  とられて = 取られて
+  もらひ水 = もらい水
+  朝顔に = 朝顔によって
+  釣瓶 = 水をくむ桶
+gap: Choose the form.
+  朝顔に釣瓶を[取られた]。 | 取らせた | 取れた = The morning glory has taken my bucket.
+  隣の人に水を[もらった]。 | くれた | あげた = I got water from the neighbor.
+sort: Said or unsaid?
+  Said: 釣瓶を取られた ; 水をもらう
+  Unsaid: 花が美しかった ; 切りたくなかった
+build: Put the pieces in order.
+  花 を 切らないで 、 隣 で 水 を もらった。 | I did not cut the flower but got water next door.
+  朝顔 が 桶 に 巻きついて いた。 | The morning glory had wound itself round the bucket.
+? Where is the feeling in this poem? | in the walk to the neighbor | in the word “beautiful” | in the name of the well | in the tears of the last line | An act of kindness, told as a small trouble.
+? “Has taken” is the suffering passive. Why does it charm? | she plays the victim of a flower | it proves that the bucket was new | it blames the neighbor for the loss | it is the normal form for plants | Mock complaint, real tenderness.
+talk: Next door
+  Yuki: すみません、水をください。 | すみません、みずを ください | Excuse me, may I have some water?
+  Neighbor: また朝顔ですか。 | また あさがおですか | The morning glory again?
+  Yuki: はい、今日は、水道に。 | はい、きょうは、すいどうに | Yes, today it is on the tap.
+
+= Shiki’s sketch from life | Read the reformer. | read
+Masaoka Shiki (1867-1902) asked for 写生, sketching from life. He was ill for years and wrote lying down.
+**柿くへば鐘が鳴るなり法隆寺** I bite into a persimmon: the bell sounds, Hōryūji.
+**いくたびも雪の深さを尋ねけり** Again and again I asked how deep the snow was.
+voc: From the sickbed
+  写生 | しゃせい | sketch from life
+  柿 | かき | persimmon
+  幾度も | いくたびも | again and again
+  尋ねる | たずねる | ask
+  深さ | ふかさ | depth
+  寝たきり | ねたきり | bedridden
+  障子 | しょうじ | paper sliding door
+match: Match the old and the modern words.
+  くへば = 食べると
+  鳴るなり = 鳴っている
+  いくたびも = 何度も
+  尋ねけり = 尋ねたことだ
+order: Put the snow poem’s room in order.
+  外で雪が降っている
+  病人は起きられない
+  「どのぐらい積もった？」と聞く
+  また聞く
+gap: Choose the word.
+  何度も雪の[深さ]を尋ねた。 | 深く | 深い = Again and again I asked the depth of the snow.
+  柿を食べると、鐘が[鳴った]。 | 泣いた | 成った = As I ate a persimmon, the bell sounded.
+sort: Seen or only heard about?
+  Tasted, heard: 柿 ; 鐘
+  Only asked about: 雪の深さ
+build: Put the pieces in order.
+  病気 で 起きられない ので 、 妹 に 聞いた。 | As he was ill and could not get up, he asked his sister.
+  柿 を 食べて いる と 、 寺 の 鐘 が 鳴った。 | As I was eating a persimmon, the temple bell sounded.
+? Persimmon and bell have no reason to meet. What joins them? | the same instant | an old temple custom of eating fruit | the color of the bronze | a pun on the name of the temple | Life put them side by side; he only drew.
+talk: The lift
+  Father, in hospital: 雪、どのぐらい？ | ゆき、どのぐらい | How deep is the snow?
+  Daughter: 十センチ。 | じゅっセンチ | Ten centimeters.
+  Father: ... 今は？ | ... いまは | ... And now?
+  Daughter: 見てくる。... はい、手を出して。 | みてくる。... はい、てを だして | I’ll go and see. ... Here, hold out your hand.
+  Father: 冷たい。ありがとう。 | つめたい。ありがとう | It’s cold. Thank you.
+
+= A haiku party | Read how poems are judged. | read
+At a 句会 (haiku meeting) poems are copied without names, chosen, and only then claimed. The poems here were made for this lesson.
+voc: The party
+  句会 | くかい | haiku meeting
+  無記名 | むきめい | without a name
+  選ぶ | えらぶ | choose
+  票 | ひょう | vote
+  作者 | さくしゃ | author
+  名乗る | なのる | give one’s name
+  帰り道 | かえりみち | way home
+  重さ | おもさ | weight
+read: Five poems on the wall
+  一番「雨やんで傘の重さが残りけり」。三票。 | いちばん。あめやんで かさの おもさが のこりけり。さんぴょう | No. 1: “Rain has stopped; the weight of the umbrella has remained.” Three votes.
+  二番「駅の猫だれの帰りも待っていず」。四票。 | にばん。えきの ねこ だれの かえりも まっていず。よんひょう | No. 2: “Station cat, waiting for nobody’s return.” Four votes.
+  三番「春の風とてもきれいなはるのかぜ」。零票。 | さんばん。はるの かぜ とても きれいな はるのかぜ。れいひょう | No. 3: “Spring wind, very beautiful spring wind.” No votes.
+  先生は聞いた。「三番の作者は？」だれも名乗らなかった。 | せんせいは きいた。さんばんの さくしゃは？だれも なのらなかった | The teacher asked, “The author of No. 3?” Nobody gave a name.
+  帰り道、先生は一人で言った。「春の風 ... 本当に、きれいだったんだがなあ。」 | かえりみち、せんせいは ひとりで いった。はるの かぜ ... ほんとうに、きれいだったんだがなあ | On the way home the teacher said to himself, “Spring wind ... it really was beautiful, though.”
+order: Put a haiku meeting in order.
+  句を紙に書く
+  名前を書かないで出す
+  みんなで選ぶ
+  理由を話す
+  作者が名乗る
+match: Match the poem and the judgment.
+  傘の重さ = a feeling made into weight
+  駅の猫 = turns a hope around
+  きれいな春の風 = says and does not show
+  だれも名乗らなかった = the author is ashamed
+gap: Choose the word.
+  句には名前を書かないで、[無記名]で出す。 | 味方 | 永遠 = One hands in the poems without a name.
+  二番が一番多く[票]を集めた。 | 露 | 柿 = No. 2 gathered the most votes.
+sort: Shows or says?
+  Shows: 傘の重さが残りけり ; 駅の猫
+  Says: とてもきれい ; 悲しい一日
+build: Put the pieces in order.
+  作者 の 名前 は 最後 に 分かる。 | One learns the author’s name at the end.
+  だれ も 三番 を 選ばなかった。 | Nobody chose number three.
+? Who wrote No. 3? | the teacher | the youngest pupil in the class | the station cat’s owner | a poet of the last century | きれいだったんだがなあ.
+
+= Takuboku’s three lines | Read a tanka of modern life. | read
+Ishikawa Takuboku, “A Handful of Sand”, 1910, breaks the tanka into three lines.
+**はたらけど / はたらけど猶わが生活楽にならざり / ぢつと手を見る** I work and work, and still my life gets no easier: I look long at my hands.
+**たはむれに母を背負ひて / そのあまり軽きに泣きて / 三歩あゆまず** In fun I took my mother on my back; she was so light that I wept, and could not walk three steps.
+voc: A handful of sand
+  生活 | せいかつ | life, livelihood
+  楽 | らく | easy, comfortable
+  じっと | じっと | fixedly, without moving
+  背負う | せおう | carry on one’s back
+  軽い | かるい | light, not heavy
+  たわむれに | たわむれに | in fun, playfully
+  ふざける | ふざける | fool about
+match: Match the old and the modern words.
+  はたらけど = 働いても
+  楽にならざり = 楽にならない
+  ぢつと = じっと
+  三歩あゆまず = 三歩も歩けない
+order: Put the poem of the mother in order.
+  ふざけて母を背負う
+  軽い
+  泣く
+  三歩も歩けない
+gap: Choose the word.
+  働いても、[生活]が楽にならない。 | 背中 | 三歩 = Though I work, my life gets no easier.
+  彼は[じっと]手を見ていた。 | ザーザー | ぺらぺら = He was looking fixedly at his hands.
+sort: Spoken or left out?
+  Spoken: 軽い ; 手を見る
+  Left out: 母は年を取った ; お金がない
+build: Put the pieces in order.
+  母 は 思った より ずっと 軽かった。 | My mother was much lighter than I had thought.
+  働いて も 働いて も 楽 に ならない。 | However much I work, it gets no easier.
+? “I look at my hands.” Why the hands? | they did the work and hold nothing | they are the prettiest part of him | he wants to wash them | he is reading his fortune | One gesture instead of an accusation.
+talk: The end of the month
+  Ken: 働けど、働けど。 | はたらけど、はたらけど | “I work and work.”
+  Aiko: じっと手を見る。 | じっと てを みる | “I look long at my hands.”
+  Ken: 新しい時計がある。 | あたらしい とけいが ある | There is a new watch on it.
+  Aiko: 原因が分かったね。 | げんいんが わかったね | Well, we have found the cause.
+
+= Akiko in the cherry night | Read a voice of joy. | read
+Yosano Akiko, “Tangled Hair”, 1901, aged twenty-two: **清水へ祇園をよぎる桜月夜こよひ逢ふ人みなうつくしき** To Kiyomizu, crossing Gion, on a moonlit night of cherry blossom: all whom I meet tonight are beautiful.
+voc: The cherry night
+  桜月夜 | さくらづきよ | moonlit night with cherry blossom
+  よぎる | よぎる | pass through, cross
+  今宵 | こよい | this evening, poetic
+  逢う | あう | meet, in poetry often lovers
+  若さ | わかさ | youth
+  誇る | ほこる | be proud of
+  すれ違う | すれちがう | pass one another
+match: Match the old and the modern words.
+  こよひ = 今夜
+  逢ふ人 = 会う人
+  みなうつくしき = みんな美しい
+  祇園をよぎる = 祇園を通っていく
+order: Follow her through Kyoto.
+  家を出る
+  祇園を通る
+  桜の下で人とすれ違う
+  清水に着く
+gap: Choose the word.
+  今夜は、会う人が[みんな]美しい。 | 決して | あいにく = Tonight everybody I meet is beautiful.
+  月と桜の夜を「[桜月夜]」と言う。 | 終日 | 枯野 = A night of moon and cherry is called “sakurazukiyo”.
+sort: Old themes or new voice?
+  Old: 桜 ; 月 ; 京都
+  New: わたしが美しいと決める ; 若さを誇る
+build: Put the pieces in order.
+  桜 の 下 で 会う 人 は みんな 笑って いる。 | Everybody one meets under the cherry trees is smiling.
+  彼女 は 自分 の 若さ を 歌った。 | She sang of her own youth.
+? Why is everybody beautiful tonight? | she sees them with her own joy | Kyoto had chosen its best that evening | they are all dressed for a wedding | the moon hides their faces from her | The light comes from within as well.
+talk: Tonight
+  Aiko: 今夜は、会う人がみんなきれい。 | こんやは、あう ひとが みんな きれい | Tonight everybody I meet is beautiful.
+  Ken: ぼくも？ | ぼくも | Me too?
+  Aiko: ... 桜を見て。 | ... さくらを みて | ... Look at the blossom.
+  Ken: 答えは？ | こたえは | And the answer?
+  Aiko: みんな、と言ったでしょう。 | みんな、と いったでしょう | I did say everybody.
+
+= New verse: the road and the apple tree | Leave the count behind. | read
+Shimazaki Tōson, “First Love”, 1896, keeps 7-5: **まだあげ初めし前髪の / 林檎のもとに見えしとき** When under the apple tree I saw the hair above your brow, newly put up ...
+Takamura Kōtarō, “The Journey”, 1914, is free verse: **僕の前に道はない / 僕の後ろに道は出来る** Before me there is no road; behind me a road comes into being.
+voc: New verse
+  初恋 | はつこい | first love
+  前髪 | まえがみ | fringe, hair over the brow
+  林檎 | りんご | apple
+  道程 | どうてい | the way, journey
+  自由詩 | じゆうし | free verse
+  後ろ | うしろ | behind
+  大根 | だいこん | large white radish
+sort: Counted or free?
+  Counted: 短歌 ; 俳句 ; 「初恋」, 7-5
+  Free: 「道程」
+match: Match the line and its picture.
+  林檎のもとに = under an apple tree
+  前髪 = no longer a child
+  前に道はない = nobody has gone here before
+  後ろに道は出来る = my steps make it
+gap: Choose the word.
+  僕の[前]に道はない。 | 後ろ | 隣 = Before me there is no road.
+  僕の[後ろ]に道はできる。 | 前 | 上 = Behind me a road comes into being.
+order: Put a century of verse in order.
+  古今の短歌, court tanka
+  芭蕉の俳句
+  藤村の「初恋」
+  光太郎の「道程」
+build: Put the pieces in order.
+  だれ も 歩いて いない 所 を 歩く。 | I walk where nobody has walked.
+  歩いた 後 に 道 が できる。 | After one has walked, there is a road.
+? The two lines of the road differ in two spots. Which? | front and back; is not and comes to be | I and you; day and night in the hills | road and river; past and present | none, they repeat each other | The smallest change, the whole life.
+talk: No road
+  Tom: 「僕の前に道はない。」 | ぼくの まえに みちは ない | “Before me there is no road.”
+  Farmer: そこは畑だよ。 | そこは はたけだよ | That is a field.
+  Tom: 「僕の後ろに道はできる。」 | ぼくの うしろに みちは できる | “Behind me a road comes into being.”
+  Farmer: 大根を踏んだだろう！ | だいこんを ふんだだろう | You have trodden on my radishes!
+
+= Seventeen beats in another tongue | Translate a haiku and write one. | words
+|Try of 古池や|What it keeps
+|The old pond; a frog jumps in: the sound of water.|order, plainness
+|Listen! a frog leaps into the quiet of the ancient pond.|adds “listen” and “quiet”
+|pond / frog / plop!|the sound, with a grin
+Seventeen English syllables hold far more than 17 beats. Many translators prefer about ten to twelve.
+voc: Carrying over
+  語順 | ごじゅん | word order
+  音数 | おんすう | number of beats
+  足す | たす | add
+  引く | ひく | take away, subtract
+  比喩 | ひゆ | figure of speech
+  間 | ま | pause, space between
+  足跡 | あしあと | footprint
+  驚き | おどろき | surprise
+order: Write a haiku.
+  外に出る
+  見た物を一つ選ぶ
+  季節の言葉を入れる
+  五・七・五に数える
+  説明を引く
+match: Match the fault and the example.
+  explains = 悲しいので雨を見る
+  two seasons = 雪の夜 蝉の声する 桜かな
+  too many beats = わたしはきのうえきまえのみせで
+  no second image = はるのそら はるのそらかな はるのそら
+gap: Choose the line with the right count.
+  （五）[ゆきのあさ] | ゆきのひのあさ | ゆき = (five) snowy morning
+  （七）[だれのあしあと] | あしあと | だれのあしあとかな = (seven) whose footprints?
+sort: Added by the translator or in the text?
+  In the text: 古い池 ; 蛙 ; 水の音
+  Added: “Listen!” ; “the quiet” ; “ancient mystery”
+build: Put the pieces in order.
+  説明 を 引く と 、 間 が 生まれる。 | Take away the explanation and a pause is born.
+  語順 を 変える と 、 驚き が 消える。 | Change the word order and the surprise is gone.
+? A translation puts the frog first, then the pond. What is lost? | the stillness that comes before the jump | the number of frogs in the pond | the name of the season word | the correct grammar of the English | First the pond, long; then the instant.
+talk: Mine
+  Tom: 「ゆきのあさ / だれのあしあと / ぼくのだった」 | ゆきの あさ。だれの あしあと。ぼくの だった | “Snowy morning / whose footprints are these / they were mine.”
+  Teacher: ... 最後の行、六音ですね。 | ... さいごの ぎょう、ろくおんですね | ... The last line has six beats.
+  Tom: 字余りです。 | じあまりです | One beat over.
+  Teacher: いいえ。いい字余りです。 | いいえ。いい じあまりです | No. A GOOD beat over.
+
+= Look back: a poem on the platform | Use everything about verse. | read
+voc: The station poems
+  投句箱 | とうくばこ | box for haiku
+  月替わり | つきがわり | changing every month
+  駅長 | えきちょう | stationmaster
+  廃線 | はいせん | closed railway line
+  貼る | はる | stick, put up
+  続く | つづく | continue
+  入学 | にゅうがく | entering school
+  白し | しろし | white, classical form
+read: The box at Minami Station
+  小さい駅に、投句箱があった。月に一度、駅長が一句選んで、壁に貼った。 | ちいさい えきに、とうくばこが あった。つきに いちど、えきちょうが いっく えらんで、かべに はった | At a small station there was a box for haiku. Once a month the stationmaster chose one and put it on the wall.
+  四月「入学の/靴まだ白し/一番線」。八月「蝉の声/電車の後に/また蝉の声」。字余りだった。駅長は直さなかった。 | しがつ。にゅうがくの くつ まだ しろし いちばんせん。はちがつ。せみの こえ でんしゃの あとに また せみのこえ。じあまりだった。えきちょうは なおさなかった | April: “First day of school, the shoes still white, platform one.” August: “Cicada voices, after the train again cicada voices.” It was over the count. He did not correct it.
+  十二月、廃線が決まった。箱には、一枚だけ。「この道や/行く人のあり/雪の朝」。 | じゅうにがつ、はいせんが きまった。はこには、いちまいだけ。このみちや ゆく ひとの あり ゆきの あさ | In December the line was to be closed. In the box there was only one: “This road: there are people who go along it; snowy morning.”
+  芭蕉の句を、だれかが、返していた。駅長は、その字を知っていた。白い靴の子の字だった。 | ばしょうの くを、だれかが、かえしていた。えきちょうは、その じを しっていた。しろい くつの この じだった | Somebody had answered Bashō’s poem. The stationmaster knew the hand. It was that of the child with the white shoes.
+order: Put the year in order.
+  白い靴の句
+  蝉の句
+  廃線が決まる
+  雪の朝の句
+match: Match the poem and what it uses.
+  入学の靴 = season word of spring
+  また蝉の声 = one beat too many, with a reason
+  この道や = cutting word
+  行く人のあり = answer to 行人なしに
+gap: Use what this category taught.
+  俳句は五・七・[五]だ。 | 七 | 三 = A haiku is 5-7-5.
+  「古池や」の「や」は[切れ字]だ。 | 季語 | 題名 = The “ya” of “old pond” is a cutting word.
+  説明しないことが[余韻]を残す。 | 投票 | 井戸 = What is not explained leaves an echo.
+spot: Find the wrong lines.
+  A tanka has 31 beats.
+  * とうきょう counts as two beats. :: to-u-kyo-u: four
+  Issa spoke to frogs and flies.
+  * 月 is a season word of summer. :: Autumn
+  * Buson earned his bread as a train driver. :: As a painter
+build: Put the pieces in order.
+  駅長 は 毎月 一句 選んで 、 壁 に 貼った。 | Every month the stationmaster chose a haiku and put it on the wall.
+  箱 の 中 に は 紙 が 一枚 だけ あった。 | There was only one sheet of paper in the box.
+? How does the child answer Bashō? | where he saw nobody, she sees people going | she corrects his count of the beats | she copies his poem word for word | she asks him where the road goes | 行人なしに → 行く人のあり.
+sort: Whose poem?
+  芭蕉: 古池や ; 夏草や
+  一茶: 痩蛙 ; 雀の子
+  子規: 柿くへば ; いくたびも

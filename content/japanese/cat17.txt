@@ -1,0 +1,808 @@
+= Sense first | Translate what is meant, not what is written. | words
+Ask three questions before you translate a sentence: **Who speaks? To whom? What should happen?**
+|Japanese|Word for word|What it does
+|お疲れ様です|you must be tired|greets a colleague
+|よろしくお願いします|I beg you well|closes a request, opens a relation
+|いってきます|I go and come|says goodbye at the door
+voc: The translator’s desk
+  翻訳 | ほんやく | translation, written
+  通訳 | つうやく | interpreting, spoken
+  原文 | げんぶん | original text
+  訳文 | やくぶん | translated text
+  文脈 | ぶんみゃく | context
+  意図 | いと | intention
+  自然 | しぜん | natural; nature
+match: Match the phrase and an English that does the same job.
+  お疲れ様です = Hi there
+  いってきます = See you later!
+  お先に失礼します = Good night, I’m off
+  ごちそうさまでした = Thank you, that was lovely
+gap: Choose the word.
+  一語だけでは分からない。[文脈]を見よう。 | 訳文集 | 通訳者 = One word alone does not tell. Let us look at the context.
+  会議で[通訳]をした。 | 翻訳書 | 原文 = I interpreted at a meeting.
+sort: Spoken or written work?
+  Spoken, interpreting: 会議 ; 電話 ; 病院の診察
+  Written, translation: 小説 ; 契約書, contract ; 字幕
+order: Translate a sentence.
+  文脈を読む
+  だれが、だれに言うかを決める
+  意図をつかむ
+  自然な文を書く
+  原文と比べる
+build: Put the pieces in order.
+  言葉 で は なく 、 意図 を 訳す。 | One translates not the words but the intention.
+  この 言葉 は 文脈 に よって 意味 が 変わる。 | This word changes its sense with the context.
+? よろしくお願いします at the end of a mail to a plumber: best English? | Thanks in advance | Please be good to me | I beg you to treat it well | Nice to meet you | It asks him to see to it.
+talk: The label
+  Tom: 「お疲れ様」を「You are tired」と訳しました。 | おつかれさまを、と やくしました | I translated “otsukaresama” as “You are tired”.
+  Boss: それで、お客様が全員帰りました。 | それで、おきゃくさまが ぜんいん かえりました | So that is why all the guests went home.
+
+= What Japanese leaves out | Put in subjects, numbers and tense. | words
+|Left out in Japanese|English must choose
+|subject|I, you, he, we, one
+|number|a frog, frogs
+|the or a|the letter, a letter
+|future|I go, I will go
+Example: 手紙、来た。 “The letter has come.” or “I got a letter.” or “Did a letter come?” with a rising voice.
+voc: What is missing
+  主語 | しゅご | subject
+  省略 | しょうりゃく | omission
+  単数 | たんすう | singular
+  複数 | ふくすう | plural
+  補う | おぎなう | supply, fill in
+  曖昧 | あいまい | vague, ambiguous
+match: Match the scene and the subject to supply.
+  食べた？ (mother to child) = you
+  食べた。(child) = I
+  食べた。(looking at the dog and the empty plate) = he
+  食べよう。 = we
+gap: Choose the word.
+  日本語では、主語をよく[省略]する。 | 複数 | 直訳 = In Japanese the subject is often left out.
+  この文は意味が[曖昧]だ。 | 補う | 単数 = The sense of this sentence is vague.
+sort: Must English add it?
+  Must: 主語 ; 単数か複数か
+  Need not: 「ね」 ; 「は」
+build: Put the pieces in order.
+  主語 が ない 時 は 、 前 の 文 を 見る。 | When there is no subject, look at the sentence before.
+  足りない 言葉 を 補って 訳す。 | One translates supplying the missing words.
+? 好きです。 A girl says it on the bridge, looking at the river. What must the translator not do? | decide too soon between “you” and “it” | leave the bridge in the text | use the word “like” at all | write it as one sentence | “I like it ... being here.” The doubt is the scene.
+talk: Who?
+  Aiko: 「結婚するって。」 | けっこんするって | “Says getting married.”
+  Ken: だれが？ | だれが | Who?
+  Aiko: 書いてない。母からのメール。 | かいてない。ははからの メール | It doesn’t say. A message from my mother.
+  Ken: お母さんが？ | おかあさんが | Your mother is?
+  Aiko: ... 電話する。 | ... でんわする | ... I’ll call her.
+order: From most to least certain subject.
+  わたしは行きます。
+  行きます。
+  行くって。
+  行く、か。
+
+= Words with no twin | Handle words that do not match. | words
+|Word|Near it
+|木漏れ日 (こもれび)|sunlight that falls through leaves
+|懐かしい|dear because it brings back the past
+|甘える (あまえる)|lean on another’s kindness, as a child does
+|もったいない|it is a pity to waste
+|しょうがない|it cannot be helped
+Three ways: **explain** in a few words, **replace** by something near, **keep** the word and let the scene explain.
+voc: No twin
+  木漏れ日 | こもれび | sunlight through leaves
+  甘える | あまえる | lean on someone’s indulgence
+  しょうがない | しょうがない | it cannot be helped
+  間 | ま | pause, meaningful space
+  注 | ちゅう | note, annotation
+  言い換え | いいかえ | paraphrase
+match: Match the word and the case.
+  懐かしい = the smell of chalk
+  もったいない = half a loaf in the bin
+  甘える = a grown son who lets mother peel his orange
+  しょうがない = the last train has gone
+sort: Explain, replace or keep?
+  Keep: 着物 ; 寿司 ; 俳句
+  Replace: しょうがない, “oh well” ; もったいない, “what a waste”
+  Explain: 木漏れ日 ; 炬燵
+gap: Choose the word.
+  森の中の[木漏れ日]が美しい。 | 注文 | 言い換え = The sunlight through the leaves in the wood is beautiful.
+  分からない言葉に[注]を付ける。 | 枝 | 票 = One adds a note to a word that is not understood.
+build: Put the pieces in order.
+  この 歌 を 聞く と 、 懐かしく なる。 | When I hear this song I grow nostalgic.
+  雨 だ から しょうがない。 家 で 遊ぼう。 | It is raining; it cannot be helped. Let us play at home.
+? A novel has 炬燵 in every winter scene. What serves the reader best? | explain once, then keep “kotatsu” | a footnote at every appearance | replace it by “fireplace” | leave out all winter scenes | After the first page the word is at home.
+talk: The test of a word
+  Tom: 英語にない言葉ですね。 | えいごに ない ことばですね | A word that English does not have.
+  Aiko: じゃあ、英語の人は感じませんか。 | じゃあ、えいごの ひとは かんじませんか | So English speakers do not feel it?
+  Tom: 感じます。名前がないだけです。 | かんじます。なまえが ないだけです | They do. There is only no name for it.
+order: Handle a word with no twin.
+  意味を短く説明してみる
+  近い言葉を探す
+  場面に置いてみる
+  残すか、換えるか決める
+
+= Signs, menus, instructions | Translate so that people act right. | words
+A practical text is good when the reader does the right thing.
+|Japanese|Bad|Good
+|足元にご注意ください|Please be careful about your feet|Mind your step
+|手を触れないでください|Please do not touch hands|Please do not touch
+|ご自由にお取りください|Please take freely|Please take one
+|準備中|preparing|Closed
+voc: Practical texts
+  取扱説明書 | とりあつかいせつめいしょ | instruction manual
+  触れる | ふれる | touch, formal
+  ご自由に | ごじゆうに | as you please
+  使用法 | しようほう | directions for use
+  警告 | けいこく | warning
+  誤訳 | ごやく | mistranslation
+  作品 | さくひん | work of art
+match: Match the sign and good English.
+  頭上注意 = Mind your head
+  関係者以外立入禁止 = Staff only
+  ペンキ塗り立て = Wet paint
+  お手洗い = Restroom
+sort: Harmless slip or dangerous one?
+  Harmless: 「Please take freely」 ; 「Closed」 for 準備中 at noon
+  Dangerous: wrong dose on a medicine ; 「pull」 for 押す on an emergency exit
+gap: Choose the word.
+  ご[自由]にお取りください。 | 注意 | 禁止 = Please take one.
+  薬の説明書の[誤訳]は危ない。 | 木漏れ日 | 余白 = A mistranslation in a medicine leaflet is dangerous.
+build: Put the pieces in order.
+  作品 に 手 を 触れないで ください。 | Please do not touch the works.
+  使用 の 前 に 説明書 を 必ず お読み ください。 | Always read the manual before use.
+order: Test a translated instruction.
+  知らない人に渡す
+  その人に、書いてある通りにしてもらう
+  どこで止まるかを見る
+  そこを直す
+? A leaflet says 一日三回、食後. Which English is safest? | three times a day, after meals | thrice, when you have eaten | after eating three meals | with every third meal | Plain, in the usual order.
+talk: The hotel towel
+  Guest: 「Please hang yourself here.」 | ... | “Please hang yourself here.”
+  Tom: 申し訳ございません！タオルです、タオル！ | もうしわけございません！タオルです、タオル | I am terribly sorry! The towel, the towel!
+  Guest: よかった。 | よかった | What a relief.
+
+= The interpreter at the bedside | Read about sense that saves. | read
+voc: At the hospital
+  通訳者 | つうやくしゃ | interpreter
+  患者 | かんじゃ | patient
+  手術 | しゅじゅつ | operation
+  我慢 | がまん | endurance, bearing it
+  大したことない | たいしたことない | nothing serious
+  正確 | せいかく | accurate
+  握る | にぎる | grip, clasp
+  勝手に | かってに | at one’s own will, without asking
+read: Made for this lesson
+  患者は八十歳の日本人だった。医者が聞いた。「痛みは、十のうち、いくつですか。」 | かんじゃは はちじゅっさいの にほんじんだった。いしゃが きいた。いたみは、じゅうの うち、いくつですか | The patient was a Japanese man of eighty. The doctor asked, “How bad is the pain, out of ten?”
+  「大したことないです。二、かな。」わたしは、「二」と訳した。 | たいしたこと ないです。に、かな。わたしは、にと やくした | “Nothing serious. Two, perhaps.” I translated: “Two.”
+  それから、言った。「先生、これは通訳ではありません。この年の日本人は、我慢します。手を見てください。」 | それから、いった。せんせい、これは つうやくでは ありません。この としの にほんじんは、がまんします。てを みてください | Then I said, “Doctor, this is not interpreting. Japanese people of his age endure. Please look at his hands.”
+  手は、シーツを強く握っていた。すぐに手術になった。 | ては、シーツを つよく にぎっていた。すぐに しゅじゅつに なった | His hands were gripping the sheet. He was operated on at once.
+  三日後、患者は言った。「本当は、九でした。」わたしは、「九」と訳した。医者は、わたしの手を握った。 | みっかご、かんじゃは いった。ほんとうは、きゅうでした。わたしは、きゅうと やくした。いしゃは、わたしの てを にぎった | Three days later the patient said, “In truth it was nine.” I translated: “Nine.” The doctor took my hand.
+order: Put the scene in order.
+  医者が痛みを聞く
+  患者が「二」と言う
+  通訳者が「二」と訳す
+  通訳者が手のことを言う
+  手術をする
+match: Match the sentence and its kind.
+  「二」と訳した = interpreting, exact
+  これは通訳ではありません = marks her own words
+  この年の日本人は、我慢します = knowledge of a culture
+  手を見てください = lets the doctor judge
+gap: Choose the word.
+  通訳は[正確]でなければならない。 | 曖昧 | 我慢 = Interpreting must be accurate.
+  祖父は痛くても[我慢]する。 | 省略 | 手術 = My grandfather bears it even when it hurts.
+sort: Allowed or not for an interpreter?
+  Allowed: 自分の言葉だと言ってから話す ; 「もう一度お願いします」と言う
+  Not allowed: 「九」と勝手に訳す ; 難しい所を黙って飛ばす
+build: Put the pieces in order.
+  患者 の 言葉 を そのまま 正確 に 訳した。 | I translated the patient’s words exactly as they were.
+  手 は シーツ を 強く 握って いた。 | His hands were gripping the sheet.
+? Why did she first say “two”? | the patient has a right to his own words | she had not noticed the hands | the doctor would not have believed nine | she did not know the number | First his voice, then hers, and marked as hers.
+
+= Which English is polite? | Carry distance across. | words
+|Japanese|To|English
+|座って|child|Sit down.
+|お座りください|guest|Please, have a seat.
+|お掛けになりませんか|guest, warm|Won’t you sit down?
+|座れ！|film sergeant|Sit!
+English has no お～になる. It uses please, would, a name, Sir, softer verbs and sometimes silence.
+voc: Distance
+  距離 | きょり | distance
+  丁寧 | ていねい | polite, careful
+  親しい | したしい | close, intimate
+  乱暴 | らんぼう | rough, violent
+  口調 | くちょう | tone of voice
+  敬意 | けいい | respect
+  恐れ入ります | おそれいります | I am sorry to trouble you; thank you, very polite
+match: Match the Japanese and the English of the same distance.
+  何？ = What?
+  何でしょうか。 = Yes, may I help you?
+  何だよ。 = What do you want?
+  何かご用でいらっしゃいますか。 = Good morning, Sir. How may I help you?
+order: From roughest to most polite.
+  どけ！
+  どいて。
+  ちょっと通してください。
+  恐れ入りますが、お通しいただけますでしょうか。
+sort: Close or distant?
+  Close: 食べた？ ; またね
+  Distant: 召し上がりましたか ; 失礼いたします
+gap: Choose the word.
+  店員は[丁寧]な口調で話した。 | 乱暴 | 曖昧 = The clerk spoke in a polite tone.
+  二人は[親しい]友達だ。 | 遠い | 正確な = The two are close friends.
+build: Put the pieces in order.
+  同じ 意味 で も 口調 が 違う。 | Even with the same sense, the tone differs.
+  恐れ入ります が 、 少々 お待ち ください。 | I am sorry to trouble you, but please wait a moment.
+? A shy girl changes from 山田さん to 太郎さん in chapter 9. The English has “you” all through. What can the translator do? | let her use his first name there | add a note on every page before it | leave the change out without a word | make her shout his name | The step must be heard somewhere.
+talk: Too polite
+  Tom: 妻に「お茶を召し上がりますか」と言いました。 | つまに おちゃを めしあがりますかと いいました | I said to my wife, “Would you care to partake of tea?”
+  Aiko: 何と言われましたか。 | なんと いわれましたか | What did she say?
+  Tom: 「何をしたの？」 | なにを したの | “What have you done?”
+
+= Voices of a family | Give each figure its own tone. | read
+voc: At table
+  頑固 | がんこ | stubborn
+  おしゃべり | おしゃべり | talkative; chat
+  無口 | むくち | of few words
+  生意気 | なまいき | cheeky
+  食卓 | しょくたく | dining table
+  味噌汁 | みそしる | miso soup
+  反抗期 | はんこうき | rebellious age
+read: Breakfast, made for this lesson
+  祖父：うむ。塩が足らん。 | そふ：うむ。しおが たらん | Grandfather: Hm. Wants salt.
+  母：お医者さんがだめって言ったでしょう。ほら、海苔、海苔。 | はは：おいしゃさんが だめって いったでしょう。ほら、のり、のり | Mother: The doctor said no, didn’t he. Here, have some seaweed, come on.
+  娘：おじいちゃん、反抗期？ | むすめ：おじいちゃん、はんこうき | Daughter: Going through a phase, Grandpa?
+  父：（新聞の後ろで）...ああ。 | ちち：（しんぶんの うしろで）...ああ | Father: (behind the paper) ... Mm.
+  祖父：わしの若い頃はな、 ... | そふ：わしの わかい ころはな | Grandfather: Now when I was a lad ...
+  全員：塩だけで食べた。 | ぜんいん：しおだけで たべた | All: You ate it with nothing but salt.
+match: Match the figure and the mark of the voice.
+  祖父 = 足らん, わし
+  母 = でしょう, ほら
+  娘 = 反抗期？
+  父 = ...ああ
+sort: Whose line could it be?
+  祖父: いかんな ; 昔はよかった
+  娘: うざっ ; それ、やばくない？
+  母: 早く食べなさい ; 忘れ物ない？
+gap: Choose the word.
+  父は[無口]で、あまり話さない。 | おしゃべり | 生意気 = My father is a man of few words.
+  祖父は[頑固]で、医者の言うことを聞かない。 | 丁寧 | 親切 = My grandfather is stubborn and does not listen to the doctor.
+build: Put the pieces in order.
+  父 は 新聞 の 後ろ から 返事 を した。 | My father answered from behind the newspaper.
+  医者 が だめ だ と 言った でしょう。 | The doctor said no, didn’t he.
+? In English there is one “I”. How can わし still be heard? | old turns of phrase, short sentences | “I” in larger letters on the page | a footnote after every line of his | the word “Washi” left as it is | Hm. Wants salt.
+order: Give a figure a voice.
+  年と仕事を決める
+  よく使う言葉を三つ選ぶ
+  文の長さを決める
+  声に出して読む
+  名前を隠しても分かるか試す
+
+= Jokes and puns across the sea | Save the laugh, not the words. | words
+Old pun: 布団が**ふっとん**だ, “the futon flew off”. Two ways to save it: another pun in the same place, or a laugh from the scene.
+|Japanese|Trick|English try
+|布団がふっとんだ|futon / flew|The duvet did a do-flay ... better: tell another
+|アルミ缶の上にあるみかん|arumi-kan / aru mikan|a new pun with fruit and tin
+voc: Laughing
+  駄洒落 | だじゃれ | silly pun
+  落ち | おち | punch line
+  笑い | わらい | laughter
+  すべる | すべる | slip; fall flat, of a joke
+  漫才 | まんざい | comic duo dialogue
+  落語 | らくご | comic storytelling, one teller seated
+  冗談 | じょうだん | joke
+match: Match the word and the case.
+  駄洒落 = father makes one at every meal
+  落ち = the last line turns all round
+  すべる = nobody laughs
+  漫才 = one says nonsense, the other hits back
+gap: Choose the word.
+  この話には[落ち]がない。 | 塩 | 距離 = This story has no punch line.
+  彼の冗談は[すべった]。 | 転がした | 握った = His joke fell flat.
+sort: Can it be carried over?
+  Easily: a man looks for the glasses he is wearing ; 猫が市長の椅子に座る
+  Hardly: 布団がふっとんだ ; アルミ缶の上にあるみかん
+order: Save a joke.
+  なぜおかしいかを考える
+  落ちを最後に置く
+  同じ場所で笑えるかを試す
+  説明は一つも残さない
+build: Put the pieces in order.
+  父 の 駄洒落 に だれ も 笑わなかった。 | Nobody laughed at my father’s pun.
+  冗談 を 説明 する と おかしく なく なる。 | A joke explained is no longer funny.
+? A guide translates a speaker’s pun for the foreign guests: “He has made a joke that cannot be translated. Please laugh.” They laugh. Good work? | yes, the laugh arrived on time | no, a guide must never be honest | no, he should have explained it fully | yes, for the joke was a poor one | The effect was carried.
+talk: Father
+  Father: 布団がふっとんだ！ | ふとんが ふっとんだ | The futon flew off!
+  Daughter: ... | ... | ...
+  Father: 「ふとんが」と「ふっとんだ」が ... | ふとんがと ふっとんだが | You see, “futon” and “futton” ...
+  Daughter: 分かってるから、笑わないの。 | わかってるから、わらわないの | I’m not laughing because I DO get it.
+
+= Two translations side by side | Judge with reasons. | words
+|Question|Look at
+|Is it right?|facts, numbers, who does what
+|Is it alive?|would a person say it?
+|Is it the same voice?|register, length, rhythm
+|Is anything lost or added?|put them side by side
+Text: 祖母は笑った。歯が一本、なかった。
+A: My grandmother laughed. One tooth was missing.
+B: My dear old grandmother gave a lovely laugh, which showed that she had unfortunately lost one of her teeth.
+voc: Judging
+  比較 | ひかく | comparison
+  忠実 | ちゅうじつ | faithful
+  大げさ | おおげさ | exaggerated
+  簡潔 | かんけつ | concise
+  評価 | ひょうか | evaluation
+  長所と短所 | ちょうしょとたんしょ | strengths and weaknesses
+match: Match the comment and the version.
+  簡潔で忠実だ = A
+  大げさだ = B
+  the pause is gone = B, too
+  both sentences kept = A, too
+sort: Fact in the text or added in B?
+  In the text: 笑った ; 歯が一本なかった
+  Added: 残念ながら, unfortunately ; 優しい, dear
+gap: Choose the word.
+  この訳は原文に[忠実]だ。 | 大げさ | 乱暴 = This translation is faithful to the original.
+  文は短くて[簡潔]だ。 | 無口 | 頑固 = The sentences are short and concise.
+build: Put the pieces in order.
+  二つ の 訳 を 比較 して 、 理由 を 述べて ください。 | Compare the two translations and give your reasons.
+  祖母 が 笑う と 、 歯 が 一本 なかった。 | When my grandmother laughed, one tooth was missing.
+order: Review a translation fairly.
+  原文を読む
+  いい所を一つ言う
+  間違いを例で示す
+  よりよい案を出す
+? B is not wrong in any fact. Why is A the better one? | it trusts the reader as the original does | it is shorter, and short is always best | it was printed first | it leaves out the tooth | No “dear”, no “unfortunately”: the tooth does it.
+talk: The review
+  Editor: 「優しい」は、どこにありますか。 | やさしいは、どこに ありますか | Where does it say “dear”?
+  Translator: 心の中に。 | こころの なかに | In my heart.
+  Editor: では、心の中に置いてください。 | では、こころの なかに おいてください | Then please leave it in your heart.
+
+= Subtitles for one minute | Translate under pressure of time. | read
+Subtitles: about 4 characters a second in Japanese, about 15 in English; two lines at most. One cannot say everything.
+voc: Subtitles
+  字幕 | じまく | subtitle
+  吹き替え | ふきかえ | dubbing
+  秒 | びょう | second
+  画面 | がめん | screen, picture
+  省く | はぶく | leave out
+  要点 | ようてん | main point
+  台詞 | せりふ | line of a play
+  俳優 | はいゆう | actor
+read: From an invented film
+  （三秒）「おい、ちょっと待てよ、どこ行くんだよ、こんな時間に。」 → “Where are you going?” | （さんびょう）おい、ちょっと まてよ、どこ いくんだよ、こんな じかんに | (three seconds) “Hey, wait a minute, where are you off to at this hour?”
+  （二秒）「... 海。」 → “The sea.” | （にびょう）... うみ | (two seconds) “... The sea.”
+  （三秒）「海って、お前、今、二月だぞ。泳げないくせに。」 → “In February? You can’t swim.” | （さんびょう）うみって、おまえ、いま、にがつだぞ。およげないくせに | (three seconds) “The sea? It’s February, and you can’t even swim.”
+  （四秒）「だから、見に行くの。」 → “That’s why I’m going to look.” | （よんびょう）だから、みに いくの | (four seconds) “That’s why I’m going to look at it.”
+match: Match what is left out and why it may go.
+  おい = one hears the voice
+  こんな時間に = one sees the night
+  お前 = one sees two people
+  泳げないくせに = this must stay: the answer needs it
+sort: Keep or drop?
+  Keep: 二月 ; 泳げない ; だから
+  Drop: おい ; ちょっと待てよ
+gap: Choose the word.
+  時間がないから、[要点]だけを訳す。 | 吹雪 | 画面 = As there is no time, one translates only the main point.
+  子供の映画は[吹き替え]が多い。 | 省く | 秒速 = Children’s films are often dubbed.
+order: Make a subtitle.
+  場面を音なしで見る
+  要点を一つ決める
+  秒数を数える
+  短く書く
+  画面と一緒に読む
+build: Put the pieces in order.
+  字幕 は 一行 が 短い ほど 読みやすい。 | The shorter a line of subtitles, the easier it is to read.
+  見れば 分かる こと は 省く。 | One leaves out what one can see.
+? Why not cut “You can’t swim”? | the punch line だから rests on it | it is the longest part of the talk | the actor is paid for every word | February needs an explanation | No swim, so: only look.
+talk: Cut
+  Aiko: 三秒の台詞に、二十秒の訳？ | さんびょうの せりふに、にじゅうびょうの やく | Twenty seconds of translation for a three-second line?
+  Tom: 全部、大切なんです。 | ぜんぶ、たいせつなんです | It is all important.
+  Aiko: 俳優は、もう隣の町です。 | はいゆうは、もう となりの まちです | The actor is already in the next town.
+
+= Choose your work | Decide form and subject. | words
+In the last ten lessons you make a work of your own in Japanese. Choose one:
+- an essay on one thing (随筆)
+- a short story of about 800 characters (短編)
+- ten haiku with a short preface
+- a letter you never sent
+- a report on something you found out
+voc: The project
+  企画 | きかく | project plan
+  短編 | たんぺん | short story
+  題材 | だいざい | subject matter
+  締め切り | しめきり | deadline
+  読者 | どくしゃ | reader
+  こだわり | こだわり | something one will not give up on
+  思い浮かべる | おもいうかべる | picture in one’s mind
+match: Match the subject and the form that suits it.
+  a smell from childhood = 随筆
+  two people and one secret = 短編
+  thirty mornings at one window = 俳句十句
+  why the pond has no more frogs = 調査の報告
+sort: Too large or the right size?
+  Too large: 人生について ; 日本の歴史
+  Right size: 祖母の台所の時計 ; 最後の電車の五分間
+order: Plan the work.
+  形を選ぶ
+  題材を小さくする
+  読者を一人思い浮かべる
+  締め切りを決める
+gap: Choose the word.
+  一人の[読者]を思いながら書く。 | 俳優 | 患者 = I write thinking of one reader.
+  この[題材]は、短編に合う。 | 締め切り | 画面 = This subject suits a short story.
+build: Put the pieces in order.
+  題材 は 小さい ほど 書きやすい。 | The smaller the subject, the easier it is to write.
+  来月 の 十日 を 締め切り に した。 | I made the tenth of next month my deadline.
+? “About my grandmother” is too large. Which is the best next step? | her hands when she peeled an apple | her whole life in ten chapters | grandmothers in world literature | why all grandmothers are kind | One gesture; the rest comes by itself.
+talk: The plan
+  Teacher: 題材は決まりましたか。 | だいざいは きまりましたか | Have you decided on a subject?
+  Tom: はい、「世界」です。 | はい、せかいです | Yes: “the world”.
+  Teacher: もう少し小さく。 | もう すこし ちいさく | A little smaller.
+  Tom: 「わたしの世界」。 | わたしの せかい | “My world”.
+  Teacher: もっと。 | もっと | Smaller.
+  Tom: 「わたしの机の下」。 | わたしの つくえの した | “Under my desk”.
+  Teacher: 読みたいです。 | よみたいです | That I want to read.
+
+= First sentences | Write five openings, keep one. | words
+|Kind|Example, made for this lesson
+|in the middle|「それは、わたしの傘じゃない。」
+|one thing|机の下に、釘が一本ある。
+|a claim|わたしは、雨の日しか働かない。
+|a sound|カタン、と郵便受けが鳴った。
+voc: Openings
+  書き出し | かきだし | opening of a text
+  惹きつける | ひきつける | attract, draw in
+  釘 | くぎ | nail
+  郵便受け | ゆうびんうけ | mailbox
+  いきなり | いきなり | abruptly, all of a sudden
+  期待 | きたい | expectation
+match: Match the opening and the question it wakes.
+  「それは、わたしの傘じゃない。」 = whose is it?
+  机の下に、釘が一本ある。 = who left it there?
+  わたしは、雨の日しか働かない。 = what work can that be?
+  カタン、と郵便受けが鳴った。 = who writes to me?
+sort: Draws in or warms up?
+  Draws in: いきなり、電気が消えた ; 母は、一度だけ嘘をついた
+  Warms up: 今日は、わたしの犬について書きます ; みなさんは、犬が好きですか
+gap: Choose the word.
+  いい[書き出し]は、読者を惹きつける。 | 締め切り | 釘 = A good opening draws the reader in.
+  [いきなり]、ドアが開いた。 | だいたい | 長年 = All of a sudden the door opened.
+order: Find your opening.
+  五つ書く
+  一日置く
+  一番おもしろい質問を残すものを選ぶ
+  最初の説明を消す
+build: Put the pieces in order.
+  母 は 一度 だけ 嘘 を ついた。 | My mother told a lie only once.
+  郵便受け に 知らない 名前 の 手紙 が 入って いた。 | In the mailbox was a letter with an unknown name.
+? Many first drafts improve when one cuts ... | the first paragraph | the last word of each line | every second sentence | all the names of people | It was the author clearing the throat.
+talk: Five
+  Yuki: 五つ書いた。どれがいい？ | いつつ かいた。どれが いい | I wrote five. Which is good?
+  Aiko: 三つ目。「父は、まだ帰らない。」 | みっつめ。ちちは、まだ かえらない | The third. “Father has not come home yet.”
+  Yuki: それ、メモだよ。今夜の。 | それ、メモだよ。こんやの | That’s a memo. For tonight.
+  Aiko: ... 続きを書いて。 | ... つづきを かいて | ... Write on.
+
+= The draft | Write to the end without looking back. | words
+Rule for the first draft: **止まらない、直さない、読み返さない。** Do not stop, do not correct, do not reread. If a word is missing write 〇〇 and go on.
+voc: Drafting
+  下書き | したがき | draft
+  読み返す | よみかえす | read over again
+  勢い | いきおい | momentum, force
+  行き詰まる | いきづまる | get stuck
+  仮の | かりの | provisional
+  書き上げる | かきあげる | write to the end
+  景色 | けしき | scenery, view
+match: Match the trouble and the help.
+  a word is missing = 〇〇と書いて、進む
+  no idea what comes next = 一番書きたい場面へ飛ぶ
+  it sounds bad = それは、明日のわたしの仕事
+  one’s own critic is speaking = 十分間、手を止めない
+sort: Now or later?
+  Now: 最後まで書く ; 仮の題を付ける
+  Later: 漢字を直す ; 言葉を削る
+order: Write a draft.
+  時計を二十五分に合わせる
+  書き出しを写す
+  最後まで止まらない
+  日付を書く
+  引き出しに入れる
+gap: Choose the word.
+  まず、最後まで[書き上げる]。 | 読み返す | 行き詰まる = First, write to the end.
+  題は、まだ[仮の]ものだ。 | 永遠の | 丁寧の = The title is still a provisional one.
+build: Put the pieces in order.
+  行き詰まったら 、 書きたい 場面 へ 飛ぶ。 | If you get stuck, jump to the scene you want to write.
+  下書き は だれ に も 見せない。 | One shows the draft to nobody.
+? 二十五分書いて、五分休む. What is the pause for? | the hand, and the back of the mind | reading what was written so far | correcting the kanji of the page | looking for a better subject | Not reading: that would wake the critic.
+talk: The enemy
+  Tom: 一行目を直しています。 | いちぎょうめを なおしています | I am correcting line one.
+  Teacher: いつから？ | いつから | Since when?
+  Tom: 月曜日から。 | げつようびから | Since Monday.
+  Teacher: 二行目へ行ってください。景色が変わりますよ。 | にぎょうめへ いってください。けしきが かわりますよ | Please go on to line two. The view changes there.
+
+= A model work: The nail | Read a finished short piece. | read
+Made for this lesson.
+voc: The piece
+  釘 | くぎ | nail
+  柱時計 | はしらどけい | wall clock
+  外す | はずす | take down, take off
+  打つ | うつ | hit, drive in
+  高さ | たかさ | height
+  背 | せ | back; body height
+voc: Uncle, cousin, jacket
+  叔父 | おじ | uncle
+  従弟 | いとこ | younger male cousin
+  上着 | うわぎ | jacket
+read: 釘
+  祖母の家の壁に、釘が一本ある。何もかかっていない。 | そぼの いえの かべに、くぎが いっぽん ある。なにも かかっていない | On the wall of my grandmother’s house there is a nail. Nothing hangs on it.
+  「柱時計があったんだよ」と母は言う。「絵だったよ」と叔父は言う。祖母は、笑っている。 | はしらどけいが あったんだよと ははは いう。えだったよと おじは いう。そぼは、わらっている | “There was a clock,” says my mother. “It was a picture,” says my uncle. My grandmother smiles.
+  釘は、低い所にある。時計にも、絵にも、低すぎる。わたしの胸の高さだ。 | くぎは、ひくい ところに ある。とけいにも、えにも、ひくすぎる。わたしの むねの たかさだ | The nail is low, too low for a clock or a picture. It is at the height of my chest.
+  祖母の葬式の日、五歳の従弟が、上着を脱いで、その釘にかけた。ちょうどよかった。 | そぼの そうしきの ひ、ごさいの いとこが、うわぎを ぬいで、その くぎに かけた。ちょうどよかった | On the day of her funeral my cousin, five years old, took off his jacket and hung it on that nail. It was just right.
+  母と叔父が、同時に、「あ」と言った。 | ははと おじが、どうじに、あと いった | My mother and my uncle said “oh” at the same moment.
+order: Put the piece in order.
+  釘を見る
+  母と叔父が違うことを言う
+  高さに気がつく
+  従弟が上着をかける
+  二人が「あ」と言う
+match: Match the part and its job.
+  一本の釘 = the one object
+  時計か、絵か = a false trail
+  胸の高さ = the clue
+  五歳の従弟 = the turn without words
+gap: Choose the word.
+  釘は、わたしの胸の[高さ]にある。 | 重さ | 深さ = The nail is at the height of my chest.
+  従弟が上着を釘に[かけた]。 | 打った | 外した = My cousin hung his jacket on the nail.
+sort: Told or left to the reader?
+  Told: 釘は低い ; 二人は「あ」と言った
+  Left: 昔、小さい二人の上着がかかっていた ; 祖母は知っていた
+build: Put the pieces in order.
+  壁 に 釘 が 一本 ある が 、 何も かかって いない。 | There is a nail in the wall, but nothing hangs on it.
+  二人 は 同時 に 「あ」 と 言った。 | The two said “oh” at the same time.
+? Why did the grandmother only smile? | she knew, and let them look for it | she could no longer hear them well | she had forgotten the nail herself | she wanted to sell the house | She kept the nail for the next small jacket.
+
+= Cut and polish | Work through your text four times. | words
+Four readings, each with one question:
+1. 筋: does it hold together?
+2. 声: is it one voice?
+3. 言葉: which words can go?
+4. 音: how does it sound aloud?
+voc: Polishing
+  筋 | すじ | plot, thread of a story
+  重複 | ちょうふく | duplication
+  接続詞 | せつぞくし | joining word
+  語尾 | ごび | sentence ending
+  磨く | みがく | polish
+  手放す | てばなす | let go, part with
+  単調 | たんちょう | monotonous
+match: Match the fault and the reading that finds it.
+  a figure dies on page 2 and eats on page 3 = 筋
+  です and だ mixed without reason = 声
+  しかし five times on one page = 言葉
+  three endings in た one after another = 音
+sort: Can it go?
+  Can go: とても、とても ; そして、そして ; わたしは思うのだが
+  Must stay: 胸の高さ ; 「あ」
+gap: Choose the word.
+  同じ言葉の[重複]を消す。 | 筋 | 景色 = One removes duplications of the same word.
+  文章を[磨く]には、時間がかかる。 | 握る | 打つ = It takes time to polish a text.
+order: Polish in the right order.
+  筋を確かめる
+  声をそろえる
+  言葉を削る
+  声に出して読む
+build: Put the pieces in order.
+  気 に 入った 文 を 手放す の は 難しい。 | It is hard to let go of a sentence one likes.
+  語尾 が 三回 同じ だ と 、 単調 に なる。 | With the same ending three times it becomes monotonous.
+? You love one sentence, but it does nothing for the text. Then ... | cut it and keep it in a notebook | build a new scene just around it | put it at the very beginning | print it in larger letters | It may be the seed of the next work.
+talk: Polished
+  Ken: 半分になったよ。 | はんぶんに なったよ | It is down to half.
+  Yuki: よくなった？ | よくなった | Is it better?
+  Ken: うん。もう半分で、完璧だ。 | うん。もう はんぶんで、かんぺきだ | Yes. Another half and it’s perfect.
+  Yuki: 何が残るの？ | なにが のこるの | What will be left?
+  Ken: 題。 | だい | The title.
+
+= Give and take criticism | Read others with care, and be read. | talk
+|Instead of|Say
+|つまらない|三段落目で、少し止まりました
+|分からない|この「彼」は、だれですか
+|いいですね|最後の「あ」が、心に残りました
+As author: 黙って聞く, take notes, say thank you, decide at home.
+voc: Reading each other
+  感想 | かんそう | impression
+  批評 | ひひょう | criticism, review
+  指摘する | してきする | point out
+  受け止める | うけとめる | take, accept
+  傷つく | きずつく | be hurt
+  具体的に | ぐたいてきに | concretely
+  迷う | まよう | be puzzled, lose one’s way
+  無視 | むし | ignoring
+sort: Helpful or not?
+  Helpful: 三行目で、だれが話しているか迷いました ; 釘の高さが、よかったです
+  Not: よくない ; わたしなら、別の話を書く
+match: Match the comment and what the author can do.
+  ここで止まった = look at that line
+  この人はだれ？ = give a name earlier
+  最後がよく分からない = ask what was understood
+  全部いい = ask for one favorite place
+order: Receive criticism.
+  黙って聞く
+  メモを取る
+  お礼を言う
+  一晩置く
+  自分で決める
+gap: Choose the word.
+  間違いを[指摘]してくれて、ありがとう。 | 無視 | 我慢 = Thank you for pointing out the mistake.
+  もう少し[具体的に]言ってください。 | 曖昧に | 乱暴に = Please say it a little more concretely.
+build: Put the pieces in order.
+  最初 に いい 所 を 一つ 言う。 | First one names one good place.
+  一番 好き な 場面 は どこ です か。 | Which is your favorite scene?
+talk: The circle
+  Aiko: 感想を、お願いします。 | かんそうを、おねがいします | Your impressions, please.
+  Ken: 猫が、いいですね。 | ねこが、いいですね | The cat is good.
+  Aiko: 猫は、出てきません。 | ねこは、でてきません | There is no cat in it.
+  Ken: だから、いいんです。ずっと、待っていました。 | だから、いいんです。ずっと、まっていました | That is what is good. I was waiting for it all the time.
+? Three readers stop at the same line. The author likes it. What is likely? | the line needs work | the readers are too tired today | the line is the best of all | the readers should be changed | One may err; three show a hole.
+
+= A preface and a title | Introduce your work. | words
+A **まえがき** is short: what it is, how it came about, thanks. Do not explain the work.
+|Title|Kind
+|釘|the object
+|父はまだ帰らない|a sentence
+|三月、窓|time and place
+|返さなくてもいい傘|a riddle
+voc: Framing a work
+  まえがき | まえがき | preface
+  あとがき | あとがき | afterword
+  きっかけ | きっかけ | what started it
+  感謝する | かんしゃする | thank, be grateful
+  捧げる | ささげる | dedicate
+  目次 | もくじ | table of contents
+order: Put the preface in order.
+  これは、十の俳句です。
+  三月、熱を出して、窓を見ていました。
+  姉が、毎日、カーテンを開けてくれました。
+  この十句を、姉に捧げます。
+match: Match the sentence and its job.
+  これは、十の俳句です = what it is
+  熱を出して、窓を見ていました = how it came about
+  姉が、カーテンを開けてくれました = a helper
+  姉に捧げます = dedication
+sort: Title that gives away or opens?
+  Gives away: 子供の上着の釘 ; 実は父が犯人だった話
+  Opens: 釘 ; 父はまだ帰らない
+gap: Choose the word.
+  この本を母に[捧げる]。 | 避ける | 投げる = I dedicate this book to my mother.
+  書く[きっかけ]は、古い写真だった。 | 目次 | 語尾 = What started the writing was an old photograph.
+build: Put the pieces in order.
+  姉 が 毎日 カーテン を 開けて くれた。 | My sister opened the curtain for me every day.
+  まえがき で は 、 作品 を 説明 しない。 | In the preface one does not explain the work.
+? What does the preface with the curtain give the ten haiku? | light, and a person at the side | the explanation of each poem | the exact temperature of the fever | an excuse for their mistakes | Four sentences; now one sees the window.
+talk: The title
+  Yuki: 題は「猫」。 | だいは ねこ | The title is “Cat”.
+  Aiko: 猫は出てくるの？ | ねこは でてくるの | Does a cat come into it?
+  Yuki: 最後まで、出てこない。 | さいごまで、でてこない | Not until the end.
+  Ken: 読む！ | よむ | I’ll read it!
+
+= Present it | Speak about your work for five minutes. | talk
+|Step|Sentence
+|greeting|本日は、お集まりいただき、ありがとうございます。
+|theme|今日は、...についてお話しします。
+|turn|では、作品をお聞きください。
+|close|以上です。ご質問があれば、どうぞ。
+voc: On the stage
+  発表 | はっぴょう | presentation
+  本日 | ほんじつ | today, formal
+  お聞きください | おききください | please listen
+  質疑応答 | しつぎおうとう | questions and answers
+  間を取る | まをとる | make a pause
+  拍手 | はくしゅ | applause
+  黙る | だまる | fall silent, be silent
+order: Put the presentation in order.
+  挨拶
+  作品のきっかけ
+  朗読
+  質疑応答
+  お礼
+match: Match the difficulty and the sentence.
+  a question not understood = もう一度おっしゃっていただけますか
+  no answer ready = いい質問ですね。少し考えさせてください
+  time is up = そろそろ時間ですので
+  a slip of the tongue = 失礼しました。もう一度読みます
+gap: Choose the phrase.
+  では、作品を[お聞きください]。 | お聞きします | 聞かれます = Now please listen to the work.
+  [以上です]。ご質問があれば、どうぞ。 | 以下です | 未満です = That is all. If you have questions, please.
+sort: Do or avoid?
+  Do: 間を取る ; 一人の目を見る ; ゆっくり読む
+  Avoid: 紙だけを見る ; 謝ってから始める
+build: Put the pieces in order.
+  本日 は お集まり いただき 、 ありがとう ございます。 | Thank you for coming together today.
+  読む 前 に 、 三秒 、 黙る。 | Before reading, be silent for three seconds.
+? 下手ですが、すみません as an opening: what does it do today? | makes people listen for faults | shows the best manners | wins more time for the reading | is required by custom | Modesty may stay in the preface; begin with the work.
+talk: Question time
+  Guest: 釘は、だれが打ったんですか。 | くぎは、だれが うったんですか | Who drove in the nail?
+  Tom: 書いてありません。 | かいてありません | It does not say.
+  Guest: 知りたいです。 | しりたいです | I want to know.
+  Tom: ... ありがとうございます。それが、一番の拍手です。 | ... ありがとうございます。それが、いちばんの はくしゅです | ... Thank you. That is the best applause.
+
+= The way on | Plan your life with Japanese. | words
+Mastery is not an end but a habit. A plan for a year:
+|How often|What
+|every day|15 minutes of reading, 5 of reading aloud
+|every week|one page written, one talk with a person
+|every month|one book or film, one letter
+|every year|one work of your own; begin one old text
+voc: The way on
+  習慣 | しゅうかん | habit
+  積み重ね | つみかさね | accumulation, steady effort
+  生涯 | しょうがい | one’s whole life
+  学び続ける | まなびつづける | go on learning
+  目標 | もくひょう | goal
+  仲間 | なかま | companion, fellow
+  印 | しるし | mark, sign
+match: Match the wish and the habit.
+  read faster = 毎日、少し難しい物を読む
+  speak freely = 週に一度、人と話す
+  write well = 毎週一ページ書いて、直してもらう
+  understand old texts = 短い古文を声に出す
+sort: A goal one can check, or a mere wish?
+  Can check: 六月までに一冊読む ; 毎週一ページ書く
+  Wish: いつか完璧に話す ; もっと頑張る
+gap: Choose the word.
+  毎日の[積み重ね]が大切だ。 | 重複 | 目次 = Daily steady effort is what counts.
+  本を読む[習慣]をつける。 | 期待 | 拍手 = One forms the habit of reading.
+build: Put the pieces in order.
+  六月 まで に 本 を 一冊 読む の が 目標 だ。 | My goal is to read one book by June.
+  生涯 学び続ける 人 で ありたい。 | I want to be a person who goes on learning all his life.
+order: Make a habit.
+  小さく始める
+  毎日同じ時間にする
+  カレンダーに印を付ける
+  休んでも、次の日に続ける
+? 千里の道も一歩から: which plan does the proverb suit? | ten minutes today | a thousand hours next summer | a new course each month | waiting for the right teacher | A thousand miles begin with one step.
+talk: Fluent
+  Friend: もう、ぺらぺらですね。 | もう、ぺらぺらですね | You are fluent now.
+  Tom: いいえ、まだまだです。 | いいえ、まだまだです | No, I still have a long way to go.
+  Friend: それが言えたら、ぺらぺらです。 | それが いえたら、ぺらぺらです | If you can say that, you are fluent.
+
+= Look back: the road from あ | Close the course and open the door. | read
+voc: The road
+  最初の一歩 | さいしょのいっぽ | the first step
+  振り返る | ふりかえる | look back
+  扉 | とびら | door, leaf of a book
+  続く | つづく | go on, continue
+  渡す | わたす | hand over
+  ノート | ノート | notebook
+  よくできました | よくできました | well done
+read: The notebook, made for this lesson
+  引っ越しの箱から、古いノートが出てきた。最初のページに、曲がった「あ」が、三十個、並んでいた。 | ひっこしの はこから、ふるい ノートが でてきた。さいしょの ページに、まがった あが、さんじゅっこ、ならんでいた | From a moving box came an old notebook. On the first page stood thirty crooked あ in a row.
+  二ページ目は「わたしはトムです」。十ページ目は「傘を忘れました」。 | にページめは わたしは トムです。じゅっページめは かさを わすれました | Page two: “I am Tom.” Page ten: “I forgot my umbrella.”
+  読みながら、笑った。それから、笑わなくなった。どのページにも、赤い字で、小さく、「よくできました」と書いてあった。先生の字だ。 | よみながら、わらった。それから、わらわなくなった。どの ページにも、あかい じで、ちいさく、よくできましたと かいてあった。せんせいの じだ | I laughed as I read. Then I stopped laughing. On every page, small, in red: “Well done.” The teacher’s hand.
+  最後のページは白かった。わたしは鉛筆を取って、一行書いた。 | さいごの ページは しろかった。わたしは えんぴつを とって、いちぎょう かいた | The last page was blank. I took a pencil and wrote one line.
+  隣の部屋で、娘が呼んだ。「ねえ、これ、何て読むの？」わたしは、新しいノートを持って、立ち上がった。 | となりの へやで、むすめが よんだ。ねえ、これ、なんて よむの？わたしは、あたらしい ノートを もって、たちあがった | In the next room my daughter called, “Hey, how do you read this?” I took a new notebook and stood up.
+order: Put the road in order.
+  曲がった「あ」
+  わたしはトムです
+  傘を忘れました
+  最後の白いページ
+  新しいノート
+match: Match the stage and what it brought.
+  Stage 1 = かなと挨拶
+  Stage 2 = 普通の言葉と漢字の家族
+  Stage 3 = 敬語と意見
+  Stage 4 = 物語と詩と、自分の作品
+gap: Use what this course taught.
+  ノートを[読みながら]、笑った。 | 読むながら | 読んでながら = I laughed as I read the notebook.
+  「よくできました」と[書いてあった]。 | 書いておった人 | 書かせた = It said “well done”.
+  先生に漢字を[教えていただいた]。 | 教えてあげた | お教えになった = I had the kindness of my teacher teaching me kanji.
+spot: Find the wrong lines.
+  いつか恩返しがしたい。
+  * わたしが召し上がりました。 :: For oneself: いただきました
+  雨が降っても、行く。
+  * 昨日行いた。 :: 行った
+  * この本は高いだ。 :: い-adjectives take no だ
+build: Put the pieces in order.
+  最後 の ページ に 一行 書いた。 | I wrote one line on the last page.
+  新しい ノート を 持って 、 立ち上がった。 | I took a new notebook and stood up.
+? What did he write in the one line? The text does not say. What would you write? There is one safe answer: | something of your own | the thirty signs once more | the correct solution from the book | nothing, the page must stay blank | From here on the words are yours.
+sort: What ends, what goes on?
+  Ends: この課 ; このノート
+  Goes on: 読むこと ; 書くこと ; 人に渡すこと
