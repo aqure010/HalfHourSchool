@@ -1,0 +1,686 @@
+= What is meant | Translate the deed, not the words. | texts
+수고하세요, said on leaving a shop, is word for word “please take pains”. What it **does** is say goodbye with respect for the other’s work: “Have a good day.”
+voc: Translating
+  번역 | beonyeok | translation (written)
+  통역 | tongyeok | interpreting (spoken)
+  원문 | wonmun | original text
+  번역문 | beonyeongmun | translated text
+  직역 | jigyeok | literal translation
+  의역 | uiyeok | free translation
+  뜻 | tteut | meaning
+match: Match the words and what they do.
+  수고하세요 = goodbye, to one who works
+  잘 먹겠습니다 = thanks before a meal
+  다녀오겠습니다 = I’m off, back later
+  들어가세요 = get home safely
+gap: Choose the word.
+  이 [번역]은 아주 자연스럽다. | 통역이 | 원문을 = This translation is very natural.
+  [직역]하면 이상하게 들린다. | 의역이 | 뜻 = Translated literally it sounds strange.
+sort: Literal or by sense?
+  Literal works: 물이 차다 ; 나는 학생이다
+  By sense: 시원하다! (hot soup) ; 수고하세요 ; 화이팅!
+order: Translate a sentence.
+  read it to the end, where the verb is
+  ask who says it to whom
+  say it freely
+  compare with the original
+? A man drinks burning-hot soup and sighs 시원하다! What is that in English? | That hits the spot! | How cool this is! | It has gone cold, take it back! | I am freezing! | It refreshes; the temperature does not matter.
+build: Put the words in order.
+  번역은 단어를 바꾸는 일이 아니다. | Beonyeogeun daneoreul bakkuneun iri anida | Translating is not exchanging words.
+  원문을 끝까지 읽으세요. | Wonmuneul kkeutkkaji ilgeuseyo | Read the original to the end.
+
+= Who did it? | Supply what Korean leaves out. | texts
+갔어요? Who went? Korean says it once, or never. English must choose I, you, he, she, they. To choose is to interpret.
+voc: Leaving out
+  주어 | jueo | subject
+  생략하다 | saengnyakhada | to omit
+  문맥 | munmaek | context
+  단수 | dansu | singular
+  복수 | boksu | plural
+  대명사 | daemyeongsa | pronoun
+match: Match the gap and what English must decide.
+  갔어요? = you, he, she or they?
+  친구가 왔다 = a friend or friends?
+  우리 엄마 = our or my?
+  책을 읽는다 = a book, the book, books?
+gap: Choose the word.
+  한국어에서는 주어를 자주 [생략한다]. | 복수로 | 문맥이 = In Korean the subject is often omitted.
+  [문맥]을 보면 누구인지 알 수 있다. | 대명사가 | 단수 = The context shows who it is.
+sort: What helps to find the missing person?
+  Helps: 시 for an honored one ; 드리다 ; the sentence before
+  Does not: the length of the word
+? 주무셨어요? has no “you” or “he”. Who can it not be? | I, the speaker | my grandmother | my teacher | an old neighbor | 시 is never for oneself.
+order: Find the subject.
+  look at the verb
+  is there 시 or 드리다?
+  look at the sentence before
+  choose the pronoun
+build: Put the words in order.
+  주어가 없는 문장이 많다. | Jueoga eomneun munjangi manta | There are many sentences without a subject.
+  문맥이 답을 알고 있다. | Munmaegi dabeul algo itda | The context knows the answer.
+
+= Turn it round | From the last word to the first. | texts
+|English|Korean
+|the man, who sold me the ticket, yesterday at the station|어제 역에서, 저한테 표를 판, 남자
+Korean is English **read backwards**: the verb last, what describes before the described.
+voc: Order
+  순서 | sunseo | order
+  거꾸로 | geokkuro | the other way round
+  꾸미다 | kkumida | to modify; to decorate
+  나누다 | nanuda | to divide
+  앞 | ap | front, before
+  뒤 | dwi | behind, after
+build: Put the Korean in order.
+  어제 역에서 저한테 표를 판 남자 | Eoje yeogeseo jeohante pyoreul pan namja | the man who sold me the ticket at the station yesterday
+  할머니가 만들어 주신 만두 | Halmeoniga mandeureo jusin mandu | the dumplings that Grandmother made for me
+  비가 와서 집에 있었다고 했어요. | Biga waseo jibe isseotdago haesseoyo | He said that he had stayed at home because it rained.
+match: Match the English piece and its Korean place.
+  “because it rained” at the end = at the front, 비가 와서
+  “that ...” after “he said” = before 했어요, with 고
+  “who ...” after the noun = before the noun
+  “not” before the verb = 지 않다 at the end
+gap: Choose the form.
+  제가 어제 [산] 책 | 사요 | 사서 = the book that I bought yesterday
+  내일 온[다고] 했어요. | 는데서 | 자마자 = He said he would come tomorrow.
+order: Translate “I know the woman who lives next door.”
+  저는
+  옆집에
+  사는
+  여자를
+  알아요
+? A long English sentence with three “who” and “which”: best in Korean? | two or three shorter sentences | one noun with three clauses piled before it | the English order, with 누구 for each “who” | leaving out two of them | The reader should not hold his breath.
+sort: Before or after the noun in Korean?
+  Before: 큰 ; 어제 산 ; 제가 좋아하는
+  After: 이, 가 ; 에서 ; 도
+
+= Too many words | From English into Korean: cut. | texts
+**When I got home, I took off my coat and washed my hands.** Learners write 저는 four times. Good Korean: 집에 와서 코트를 벗고 손을 씻었다. No “I”, no “my”.
+voc: Cutting
+  줄이다 | jurida | to shorten
+  반복 | banbok | repetition
+  필요 없는 | piryo eomneun | unnecessary ...
+  자연스럽게 | jayeonseureopge | naturally
+  벗다 | beotda | to take off
+  번역 투 | beonyeok tu | “translationese”
+match: Match the English word and its fate.
+  my (hands) = dropped: whose else?
+  the = no such word
+  it (rains) = 비 is the subject instead
+  you (in a question) = the name, or nothing
+gap: Choose the shorter good version.
+  집에 와서 [손을] 씻었다. | 나의 두 손들을 | 그 손을 나는 = I came home and washed my hands.
+  [비가] 온다. | 그것은 비가 | 날씨는 비를 = It is raining.
+spot: Find the lines that smell of translation.
+  어제 친구를 만났다.
+  * 나는 나의 친구를 어제 만났다. :: 어제 친구를 만났다
+  시간이 없다.
+  * 나는 시간을 가지고 있지 않다. :: 시간이 없다
+  * 그것은 나에 의해 만들어졌다. :: 내가 만들었다
+sort: Keep or cut?
+  Cut: “my” with hands and family ; “it” of the weather
+  Keep: 도 ; 만 ; the honoring 시
+? “She has two brothers.” Best Korean: | 오빠가 둘 있어요. | 그녀는 두 명의 오빠들을 가지고 있어요. | 그녀는 오빠 두 명을 소유해요. | 둘의 오빠는 그녀예요. | There is, not to have; no 그녀 in talk.
+order: Cut a sentence.
+  나는 나의 집에 왔을 때 나는 나의 손을 씻었다
+  나는 집에 왔을 때 손을 씻었다
+  집에 와서 손을 씻었다
+  집에 와 손 씻음
+build: Put the words in order.
+  필요 없는 말은 줄이자. | Piryo eomneun mareun jurija | Let’s cut unnecessary words.
+  집에 와서 손을 씻었다. | Jibe waseo soneul ssiseotda | I came home and washed my hands.
+
+= Look back: the sign on the mountain | Read a story of a translation. | read
+voc: The sign
+  표지판 | pyojipan | sign
+  번역기 | beonyeokgi | translation machine
+  곰탕 | gomtang | long-boiled beef soup
+  곰 | gom | bear
+  등산객 | deungsangaek | hiker
+  주방장 | jubangjang | chef
+read: Bear soup
+  산 밑 식당 주인이 번역기로 메뉴를 번역했다. “곰탕”은 “Bear Soup”이 됐다. | San mit sikdang juini beonyeokgiro menyureul beonyeokhaetda. “Gomtang”eun “Bear Soup”i dwaetda | The owner of an inn below the mountain had his menu translated by machine. “Gom-tang” became “Bear Soup”.
+  외국인 등산객들이 메뉴를 보고 산을 봤다. 그리고 다시 메뉴를 봤다. | Oegugin deungsangaekdeuri menyureul bogo saneul bwatda. Geurigo dasi menyureul bwatda | Foreign hikers looked at the menu, and at the mountain, and at the menu again.
+  “곰은 어디에서 잡아요?” “네? 저희 곰탕은 소고기예요. 열두 시간 끓여요.” | “Gomeun eodieseo jabayo?” “Ne? Jeohui gomtangeun sogogiyeyo. Yeoldu sigan kkeuryeoyo.” | “Where do you catch the bears?” “What? Our gomtang is beef. We boil it for twelve hours.”
+  한 손님이 연필로 메뉴를 고쳤다. “Beef Soup, simmered 12 hours. No bears were harmed.” | Han sonnimi yeonpillo menyureul gochyeotda. “Beef Soup, simmered 12 hours. No bears were harmed.” | A guest corrected the menu in pencil: “Beef Soup, simmered 12 hours. No bears were harmed.”
+  주인은 그 메뉴를 바꾸지 않았다. 지금 그 식당에서 제일 유명한 음식이다. | Juineun geu menyureul bakkuji anatda. Jigeum geu sikdangeseo jeil yumyeonghan eumsigida | The owner never changed that menu. It is now the most famous dish of the house.
+order: Put the story in order.
+  번역기로 번역했다
+  손님들이 산을 봤다
+  주인이 설명했다
+  손님이 연필로 고쳤다
+match: Match the word and the thing.
+  곰 = a bear
+  고다, to simmer long = the root of 곰탕
+  소고기 = what is in the pot
+  표지판 = a sign
+gap: Choose the word.
+  메뉴를 [번역기]로 번역했다. | 등산객 | 곰탕 = He had the menu translated by machine.
+  저희 곰탕은 [소고기]예요. | 곰 | 연필 = Our gomtang is beef.
+? Why was the guest’s version better? | it told what is in the bowl, with a smile | it was written in pencil, not by machine | it was shorter than the Korean word | it kept the bear in the soup | Sense, and tone.
+sort: True or a mistake of the machine?
+  True: 열두 시간 끓인다 ; 소고기
+  Mistake: 곰을 잡는다
+build: Put the words in order.
+  손님이 연필로 메뉴를 고쳤다. | Sonnimi yeonpillo menyureul gochyeotda | A guest corrected the menu in pencil.
+  우리는 열두 시간 끓여요. | Urineun yeoldu sigan kkeuryeoyo | We boil it for twelve hours.
+
+= Levels in English | How to carry 요, 습니다 and 반말. | texts
+English has no 요. But it has “would you mind”, “sir”, “hey”, first names, short forms.
+|Korean|English
+|앉으십시오|Please be seated.
+|앉으세요|Have a seat.
+|앉아|Sit down.
+|앉아라|Sit, child.
+voc: Tone
+  말투 | maltu | way of speaking
+  높임말 | nopimmal | honoring speech
+  거리 | geori | distance; street
+  친근하다 | chingeunhada | to be familiar, friendly
+  딱딱하다 | ttakttakhada | to be stiff, hard
+  부드럽다 | budeureopda | to be soft
+match: Match the line and the English of the same tone.
+  밥 먹었어? = Eaten yet?
+  식사하셨어요? = Have you had lunch?
+  식사하셨습니까? = I trust you have dined, sir?
+  밥은 먹었느냐? = Hast thou eaten?
+sort: Stiff or friendly?
+  Stiff: 앉으십시오 ; 말씀해 주십시오
+  Friendly: 앉아 ; 말해 봐
+gap: Choose the word.
+  그 편지는 너무 [딱딱하다]. | 친근해서는 | 거리 = That letter is too stiff.
+  선생님께는 [높임말]을 쓴다. | 반말이 | 말투 = To a teacher one uses honoring speech.
+? In a novel two friends stop using 요 on page 80. How can English show it? | they begin to use first names or nicknames | a footnote on each of the next pages | the letters are printed in a larger type | it is better to leave the page out | Find the English sign of closeness.
+order: From far to near.
+  김민수 씨, 말씀하십시오
+  민수 씨, 말해 보세요
+  민수야, 말해 봐
+  야, 말해
+build: Put the words in order.
+  말투가 갑자기 부드러워졌다. | Maltuga gapjagi budeureowojyeotda | His way of speaking suddenly grew soft.
+  두 사람은 말을 놓았다. | Du sarameun mareul noatda | The two dropped the polite forms.
+
+= Endings that smile | 네, 지, 거든, 잖아 in English. | texts
+voc: Small endings
+  네 | ne | (noticing) oh!
+  잖아 | jana | as you know
+  거든 | geodeun | you see
+  구나 | guna | so that is how it is
+  더라 | deora | I saw, I found
+  텐데 | tende | it must be; I’m afraid
+match: Match the ending and its English shape.
+  예쁘네 = Oh, how pretty!
+  말했잖아 = I told you, didn’t I?
+  바쁘거든 = I’m busy, you see.
+  그렇구나 = Ah, I see.
+  맛있더라 = It was good, I found.
+  추울 텐데 = You’ll be cold, I’m afraid.
+gap: Choose the ending.
+  벌써 봄이[네]! | 거든 | 잖아 = Oh, it is spring already!
+  내가 어제 말했[잖아]. | 네 | 구나 = I told you yesterday, didn’t I?
+sort: Warm or cool?
+  Warm: 추울 텐데 ; 예쁘네
+  Cool: 말했잖아 ; 바쁘거든
+? 가야 할 텐데 ... said with a look at the clock and no movement. Translate. | I really should be going ... | I am going right now! | You must leave at once! | I was not allowed to go. | He should, but he sits.
+talk: One word, four endings
+  Mom: 왔네! | Wanne! | Oh, you’re here!
+  Dad: 왔구나. | Watguna | So you have come.
+  Grandmother: 왔니? 추웠지? | Wanni? Chuwotji? | Are you back? Cold, wasn’t it?
+  Brother: 내가 온다고 했잖아. | Naega ondago haetjana | I told you he would come.
+build: Put the words in order.
+  밖이 추울 텐데 코트를 입으세요. | Bakki chuul tende koteureul ibeuseyo | It must be cold outside; put on a coat.
+  그 식당은 정말 맛있더라. | Geu sikdangeun jeongmal masitdeora | That restaurant was really good, I found.
+order: From surprise to old news.
+  눈이 오네!
+  눈이 오는구나
+  눈이 온다
+  눈이 온다고 했잖아
+
+= Words without a partner | 정, 눈치, 한. | texts
+**정** is the warmth that grows between people who share meals and years; it can even bind those who quarrel. **한** is old sorrow that has not found words.
+|Way|Example
+|keep|kimchi, hanbok, sijo
+|explain|ondol, floor heating
+|replace|떡볶이: spicy rice cakes
+|describe|정이 들었다: we had grown fond of each other
+voc: Without a partner
+  정 | jeong | attachment, warmth between people
+  한 | han | old, unspoken sorrow
+  눈치 | nunchi | sense for others’ feelings
+  효도 | hyodo | care for one’s parents
+  설명하다 | seolmyeonghada | to explain
+  문화 | munhwa | culture
+match: Match the sentence and a fitting English.
+  정이 들었다 = we had grown fond of the place
+  정이 없다 = he is cold-hearted
+  눈치를 봤다 = he watched her face
+  눈치가 없다 = he can’t take a hint
+gap: Choose the word.
+  오래 살아서 이 동네에 [정]이 들었다. | 눈치 | 효도가 = I have lived here long and grown fond of this neighborhood.
+  그는 [눈치]가 없어서 계속 말했다. | 한 | 문화 = He could not take the hint and went on talking.
+sort: Known in English, or in need of help?
+  Known: kimchi ; hanbok
+  Needs help: 정 ; 눈치 ; 한
+? A mother puts one more spoon of rice into the bowl: “한 숟가락은 정이 없지.” What is the thought? | one spoon alone looks unloving; two show warmth | the guest has asked for a second bowl | the first spoon was too small for him | rice is cheap this year | So nobody gets just one.
+order: Introduce a foreign word.
+  use it once in its own form
+  add four words of explanation
+  use it again without them
+  trust the reader
+build: Put the words in order.
+  이 말은 번역하기 어렵다. | I mareun beonyeokhagi eoryeopda | This word is hard to translate.
+  우리는 이 집에 정이 들었다. | Urineun i jibe jeongi deureotda | We have grown fond of this house.
+
+= Carry a sijo across | Compare versions. | texts
+> 동창이 밝았느냐 노고지리 우지진다
+|Version|What it keeps
+|Has the east window brightened, are the larks crying?|the order
+|Up! There’s light in the window, and larks in the sky.|the voice
+|Sun’s up, larks loud.|the brevity
+voc: Versions
+  판 | pan | version, edition
+  운율 | unyul | rhythm
+  살리다 | sallida | to keep alive
+  포기하다 | pogihada | to give up
+  고르다 | goreuda | to choose
+  낭독 | nangdok | reading aloud
+match: Match the choice and the loss.
+  keep every word = it grows heavy
+  keep the syllable count = sense is squeezed
+  keep the shortness = the bird loses its name
+  keep the voice = the old words go
+gap: Choose the word.
+  번역가는 무엇을 [포기할지] 정한다. | 낭독한지 | 운율이 = A translator decides what to give up.
+  이 번역은 원문의 목소리를 [살렸다]. | 골랐다가 | 잃을까 = This translation has kept the voice of the original alive.
+? What must not be lost from “Is the east window bright?” | the gruff voice waking someone | the exact number of syllables | the Latin name of the skylark | the direction in which the house stands | Without it there is no poem, only a morning.
+order: Translate a sijo.
+  read it aloud three times
+  find the turn
+  decide what must stay
+  write three versions
+  sleep, and choose
+sort: Can be carried, or stays behind?
+  Can be carried: picture ; voice ; turn
+  Stays behind: old endings ; the count of syllables
+build: Put the words in order.
+  번역가는 세 가지 판을 썼다. | Beonyeokganeun se gaji paneul sseotda | The translator wrote three versions.
+  소리 내어 읽으면 알 수 있다. | Sori naeeo ilgeumyeon al su itda | One can tell by reading aloud.
+
+= Look back: the interpreter | Read a talk between two old friends. | read
+voc: The interpreter
+  통역사 | tongyeoksa | interpreter
+  재회 | jaehoe | reunion
+  전우 | jeonu | comrade in war
+  손짓 | sonjit | gesture
+  고개를 끄덕이다 | gogaereul kkeudeogida | to nod
+  필요 없다 | piryo eopda | is not needed
+read: No interpreter needed
+  두 노인이 칠십 년 만에 만났다. 한 사람은 한국인, 한 사람은 미국인이었다. | Du noini chilsip nyeon mane mannatda. Han sarameun Hangugin, han sarameun Miguginieotda | Two old men met again after seventy years. One was Korean, the other American.
+  통역사 지영은 긴장했다. “뭐라고 하십니까?” 그런데 두 사람은 말이 없었다. | Tongyeoksa Jiyeongeun ginjanghaetda. “Mworago hasimnikka?” Geureonde du sarameun mari eopseotda | Jiyeong, the interpreter, was nervous. “What is he saying?” But the two said nothing.
+  미국인이 주머니에서 낡은 숟가락을 꺼냈다. 한국인이 웃었다. “그걸 아직도!” | Migugini jumeonieseo nalgeun sutgarageul kkeonaetda. Hangugini useotda. “Geugeol ajikdo!” | The American took an old spoon from his pocket. The Korean laughed: “You still have that!”
+  지영이 통역하려고 하자 미국인이 손을 들었다. “알아들었어요.” 한국어였다. | Jiyeongi tongyeokharyeogo haja Migugini soneul deureotda. “Aradeureosseoyo.” Hangugeoyeotda | When Jiyeong was about to interpret, the American raised his hand. “I understood.” It was in Korean.
+  “겨울에 그 숟가락 하나로 둘이 먹었지요.” 지영은 그 말만 통역했다. 자기 자신에게. | “Gyeoure geu sutgarak hanaro duri meogeotjiyo.” Jiyeongeun geu malman tongyeokhaetda. Jagi jasinege | “That winter the two of us ate with this one spoon.” Only this did Jiyeong interpret, for herself.
+order: Put the meeting in order.
+  두 사람이 만났다
+  말이 없었다
+  숟가락을 꺼냈다
+  알아들었어요
+match: Match the person and the need.
+  지영 = to be useful
+  한국인 = to see his friend
+  미국인 = to show the spoon
+  숟가락 = says everything
+gap: Choose the form.
+  두 사람은 칠십 년 [만에] 만났다. | 동안에게 | 뿐 = The two met after seventy years.
+  지영이 통역하려고 [하자] 손을 들었다. | 해도는 | 하거나 = When Jiyeong was about to interpret he raised his hand.
+? What was the interpreter’s best decision? | to be silent | to speak louder | to take notes of everything | to ask for the spoon | Some things arrive by themselves.
+sort: Words or no words?
+  Words: 알아들었어요 ; 그걸 아직도!
+  No words: 숟가락 ; 손짓 ; 웃음
+build: Put the words in order.
+  그는 낡은 숟가락을 꺼냈다. | Geuneun nalgeun sutgarageul kkeonaetda | He took out an old spoon.
+  통역이 필요 없었다. | Tongyeogi piryo eopseotda | No interpreter was needed.
+
+= Your work: choose | Plan one page of your own. | texts
+For two weeks you will write one page in Korean: a portrait, a memory, a letter, three sijo, or a small story. Choose something you can **see and touch**.
+voc: Planning
+  글감 | geulgam | subject to write about
+  계획 | gyehoek | plan
+  기억 | gieok | memory
+  장소 | jangso | place
+  인물 | inmul | person, character
+  초고 | chogo | first draft
+match: Match the kind and a first line.
+  portrait = 아버지의 손은 항상 차갑다
+  memory = 그해 여름, 우리 집에는 선풍기가 하나였다
+  letter = 열 살의 나에게
+  story = 문 앞에 신발이 세 켤레 있었다
+sort: Small enough for one page?
+  Fits: 할머니의 시장 가방 ; 막차를 놓친 밤 ; 고장 난 우산
+  Too big: 한국의 역사 ; 나의 인생 ; 행복이란 무엇인가
+gap: Choose the word.
+  먼저 [초고]를 쓰세요. | 장소가 | 기억은 = First write a draft.
+  제 [글감]은 할머니의 가방이에요. | 계획을 | 인물에 = My subject is Grandmother’s bag.
+order: Plan the page.
+  choose one thing
+  put one person beside it
+  let one thing happen
+  find the last sentence
+? Which style should you choose, 요 or 다? | either, but only one in the whole page | both, changing in every paragraph | 요 for the title and 다 for the rest | none, one writes without endings | 다 for a story, 요 for a letter.
+build: Put the words in order.
+  저는 할머니의 가방에 대해 쓰고 싶어요. | Jeoneun halmeoniui gabange daehae sseugo sipeoyo | I want to write about my grandmother’s bag.
+  문 앞에 신발이 세 켤레 있었다. | Mun ape sinbari se kyeolle isseotda | There were three pairs of shoes at the door.
+
+= Open the door | The first sentence. | texts
+voc: Opening
+  첫머리 | cheonmeori | opening
+  궁금하게 | gunggeumhage | so as to make one curious
+  끌다 | kkeulda | to pull, attract
+  평범하다 | pyeongbeomhada | to be ordinary
+  모순 | mosun | contradiction
+  질문 | jilmun | question
+match: Match the opening and its way.
+  할머니는 글을 모르셨지만 매일 편지를 쓰셨다. = a contradiction
+  “그 문은 열지 마라.” = a voice
+  신발이 세 켤레 있었다. 우리 집에는 두 사람이 산다. = a riddle
+  눈이 오는데 그는 맨발이었다. = a picture
+sort: Opens or delays?
+  Opens: 신발이 세 켤레 있었다 ; “그 문은 열지 마라.”
+  Delays: 오늘은 이야기를 하나 쓰겠다 ; 누구나 할머니가 있다
+gap: Choose the word.
+  좋은 첫 문장은 독자를 [끈다]. | 평범하다가 | 질문한 = A good first sentence attracts the reader.
+  이 시작은 너무 [평범하다]. | 궁금하게만 | 끌고 = This opening is too ordinary.
+? “Shoes, three pairs. In our house live two.” What does the reader ask? | who is in the house | how much the shoes had cost | whether it is raining outside | why shoes are taken off in Korea | A door with somebody behind it.
+order: Improve an opening.
+  우리 할머니는 좋은 분이다
+  우리 할머니는 글을 모르셨다
+  할머니는 글을 모르셨지만 매일 편지를 쓰셨다
+  할머니의 편지에는 글자가 없었다
+build: Put the words in order.
+  할머니의 편지에는 글자가 없었다. | Halmeoniui pyeonjieneun geuljaga eopseotda | In Grandmother’s letters there were no words.
+  눈이 오는데 그는 맨발이었다. | Nuni oneunde geuneun maenbarieotda | It was snowing, and he was barefoot.
+
+= Let it happen | Detail, sound word, turn. | texts
+voc: The middle
+  세부 | sebu | detail
+  반전 | banjeon | turn, twist
+  대화 | daehwa | dialogue
+  움직임 | umjigim | movement
+  의성어 | uiseongeo | sound word
+  갑자기 | gapjagi | suddenly
+match: Match the plain and the shown.
+  그는 긴장했다 = 컵을 들었다가 다시 놓았다
+  집이 가난했다 = 차를 세 번 우려 마셨다
+  추웠다 = 말할 때마다 하얀 김이 나왔다
+  둘은 친했다 = 문을 두드리지 않고 들어왔다
+gap: Choose the word.
+  [대화]는 짧아야 살아 있다. | 세부가 | 움직임을 = Dialogue must be short to be alive.
+  문이 [삐걱] 열렸다. | 바삭 | 반짝 = The door creaked open.
+order: Build the middle.
+  신발이 세 켤레 있었다
+  부엌에서 소리가 났다
+  “누구세요?”
+  이십 년 전에 떠난 형이었다
+? What is the turn in this story? | the third pair is the lost brother’s | a thief has left his shoes behind | the shoes were bought by the mother | the noise in the kitchen was only the cat | Home again after twenty years.
+sort: Say it or show it?
+  Say in one word: how much time passed ; the place
+  Show: fear ; joy ; pride
+build: Put the words in order.
+  부엌에서 달그락 소리가 났다. | Bueokeseo dalgeurak soriga natda | There was a clatter in the kitchen.
+  이십 년 전에 떠난 형이었다. | Isip nyeon jeone tteonan hyeongieotda | It was my brother, who had left twenty years before.
+talk: Advice
+  Tom: 이 문장 어때요? “그는 매우 매우 슬펐다.” | I munjang eottaeyo? “Geuneun maeu maeu seulpeotda.” | How is this sentence? “He was very, very sad.”
+  Suji: “매우” 하나를 빼세요. | “Maeu” hanareul ppaeseyo | Take out one “very”.
+  Tom: “그는 매우 슬펐다.” | “Geuneun maeu seulpeotda.” | “He was very sad.”
+  Suji: 하나 더요. 그리고 슬펐다도요. | Hana deoyo. Geurigo seulpeotdadoyo | One more. And “sad”, too.
+
+= Close softly | The last sentence. | texts
+voc: Endings
+  결말 | gyeolmal | ending
+  여운 | yeoun | aftertaste, lingering echo
+  교훈 | gyohun | moral, lesson
+  조용히 | joyonghi | quietly
+  돌아오다 | doraoda | to come back
+  지우다 | jiuda | to erase
+match: Match the ending and its way.
+  신발은 이제 네 켤레이다 = the first thing again, changed
+  “밥은 먹었니?” = a voice
+  부엌 불은 밤새 꺼지지 않았다 = a picture
+  그래서 가족은 소중하다 = a moral, too loud
+sort: Soft or loud?
+  Soft: 부엌 불은 밤새 꺼지지 않았다 ; “밥은 먹었니?”
+  Loud: 이 이야기의 교훈은 ... ; 나는 그날 인생을 깨달았다
+gap: Choose the word.
+  좋은 결말에는 [여운]이 있다. | 교훈을 | 지우개 = A good ending has an echo.
+  마지막 문장을 [지워] 보세요. | 돌아와 | 조용해 = Try erasing the last sentence.
+? The brother stands there after twenty years. Mother says only 밥은 먹었니? Why is it strong? | all her love is in the everyday question | she has not recognized him at first sight | she is angry and wants to hide her tears | in Korea one greets every guest with it | No word about the years.
+order: Find the end.
+  write your ending
+  erase the last sentence
+  read again
+  perhaps erase one more
+build: Put the words in order.
+  부엌 불은 밤새 꺼지지 않았다. | Bueok bureun bamsae kkeojiji anatda | The light in the kitchen did not go out all night.
+  신발은 이제 네 켤레이다. | Sinbareun ije ne kyeolleida | Now there are four pairs of shoes.
+
+= Look back: a finished page | Read a model from start to end. | read
+voc: The page
+  켤레 | kyeolle | pair (shoes)
+  달그락 | dalgeurak | clatter (dishes)
+  등 | deung | back (of the body); lamp
+  흰머리 | huinmeori | gray hair
+  국 | guk | soup
+  꺼지다 | kkeojida | to go out (light)
+read: Three pairs of shoes, made for this lesson
+  문 앞에 신발이 세 켤레 있었다. 우리 집에는 어머니와 나, 두 사람이 산다. | Mun ape sinbari se kyeolle isseotda. Uri jibeneun eomeoniwa na, du sarami sanda | There were three pairs of shoes at the door. In our house live two, my mother and I.
+  부엌에서 달그락 소리가 났다. 어머니는 국을 끓이고 계셨다. 한 남자의 등이 보였다. 흰머리가 많았다. | Bueokeseo dalgeurak soriga natda. Eomeonineun gugeul kkeurigo gyesyeotda. Han namjaui deungi boyeotda. Huinmeoriga manatda | There was a clatter in the kitchen. My mother was making soup. I saw a man’s back. He had much gray hair.
+  “형?” 등이 움직이지 않았다. 이십 년이었다. | “Hyeong?” Deungi umjigiji anatda. Isip nyeonieotda | “Brother?” The back did not move. It had been twenty years.
+  어머니가 그릇을 상에 놓으셨다. “밥은 먹었니?” | Eomeoniga geureuseul sange noeusyeotda. “Babeun meogeonni?” | Mother set a bowl on the table. “Have you eaten?”
+  형은 고개를 숙이고 국을 먹었다. 두 그릇을 먹었다. 아무도 이유를 묻지 않았다. | Hyeongeun gogaereul sugigo gugeul meogeotda. Du geureuseul meogeotda. Amudo iyureul mutji anatda | My brother bent his head and ate the soup. He ate two bowls. Nobody asked for reasons.
+  그날 부엌 불은 밤새 꺼지지 않았다. | Geunal bueok bureun bamsae kkeojiji anatda | That night the light in the kitchen did not go out.
+order: Put the page in order.
+  신발 세 켤레
+  달그락 소리
+  “형?”
+  “밥은 먹었니?”
+  꺼지지 않은 불
+match: Match the detail and what it tells.
+  흰머리 = the years
+  움직이지 않는 등 = shame
+  두 그릇 = he has been hungry
+  불 = they are still together
+gap: Choose the form.
+  어머니는 국을 끓이고 [계셨다]. | 있자 | 드렸다 = Mother was making soup.
+  아무도 이유를 묻지 [않았다]. | 못하자 | 말았고도 = Nobody asked for reasons.
+? Where does the text say that he is forgiven? | nowhere, and in every bowl | in the first sentence, in one word | in the answer that he gives to her | in the title of the story | Soup, twice.
+sort: What does each part do?
+  Opening: 신발 세 켤레
+  Turn: “형?”
+  Ending: 밤새 꺼지지 않은 불
+build: Put the words in order.
+  형은 고개를 숙이고 국을 먹었다. | Hyeongeun gogaereul sugigo gugeul meogeotda | My brother bent his head and ate the soup.
+  한 남자의 등이 보였다. | Han namjaui deungi boyeotda | I saw a man’s back.
+
+= Mend your draft | Four rounds. | texts
+|Round|Question
+|1|Is the verb last? Do the clauses stand before their nouns?
+|2|은/는 or 이/가? 에 or 에서?
+|3|One level from start to end?
+|4|What can go?
+voc: Mending
+  고치다 | gochida | to correct, repair
+  조사 | josa | particle; survey
+  문체 | munche | style of writing
+  어순 | eosun | word order
+  소리 내어 | sori naeeo | aloud
+  다듬다 | dadeumda | to polish, trim
+spot: Find the lines that need mending.
+  문 앞에 신발이 있었다.
+  * 신발이 있었다 문 앞에. :: The verb comes last
+  도서관에서 공부했다.
+  * 도서관에 공부했다. :: 에서: something is done there
+  * 나는 갔다. 그리고 왔어요. :: One level: 갔다, 왔다
+gap: Mend the line.
+  부엌[에서] 소리가 났다. | 을 | 로는 = There was a noise in the kitchen.
+  누[가] 왔어요? | 는 | 를 = Who has come?
+match: Match the round and an example.
+  어순 = 형이 국을 먹었다
+  조사 = 집에 있다, 집에서 먹다
+  문체 = 다 or 요, not both
+  다듬기 = without the third “매우”
+? A Korean friend says: “맞는 말인데, 우리는 그렇게 말 안 해요.” What do you ask? | 그럼 어떻게 말해요? | 어느 책에 써 있어요? | 문법이 틀렸어요, 안 틀렸어요? | 한국어를 잘 아세요? | Collect whole sentences.
+order: Mend.
+  put the page away for a day
+  read it aloud
+  mend it
+  show it to someone
+build: Put the words in order.
+  소리 내어 읽으면 틀린 곳이 들린다. | Sori naeeo ilgeumyeon teullin gosi deullinda | Reading aloud, one hears what is wrong.
+  이 문장은 어떻게 고칠까요? | I munjangeun eotteoke gochilkkayo? | How shall I mend this sentence?
+
+= Give it your voice | Read aloud. | talk
+voc: Reading aloud
+  낭독하다 | nangdokhada | to read aloud
+  쉬다 | swida | to pause; to rest
+  목소리 | moksori | voice
+  억양 | eogyang | intonation
+  속도 | sokdo | speed
+  녹음 | nogeum | recording
+  청중 | cheongjung | listeners, audience
+match: Match the place and what the voice does.
+  after a clause with 는데 = a short rest
+  at the end with 다 = the voice comes down
+  at the end of a yes-no question = the voice goes up
+  before the turn = silence
+gap: Choose the word.
+  여기에서 잠깐 [쉬세요]. | 녹음을 | 빨리 = Pause here for a moment.
+  [속도]가 너무 빨라요. | 청중이 | 목소리를 = The speed is too fast.
+order: Practice.
+  mark the rests
+  read slowly
+  record yourself
+  listen, and mark three words
+  read once more
+sort: Helps the listener or not?
+  Helps: 쉬기 ; 청중을 보기 ; 천천히 읽기
+  Does not: 종이만 보기 ; 갈수록 빨라지기
+talk: The first reading
+  Tom: 어땠어요? | Eottaesseoyo? | How was it?
+  Suji: 발음은 좋아요. 그런데 “밥은 먹었니?” 앞에서 쉬세요. | Bareumeun joayo. Geureonde “babeun meogeonni?” Apeseo swiseyo | The pronunciation is good. But pause before “Have you eaten?”
+  Tom: 얼마나요? | Eolmanayo? | How long?
+  Suji: 제가 눈물을 참을 때까지요. | Jega nunmureul chameul ttaekkajiyo | Until I can hold back my tears.
+? 밥은 먹었니? should be read | softly, as on any day | loudly, for it is the climax | very quickly, like a question in an exam | with a laugh | The plainness carries it.
+build: Put the words in order.
+  천천히 읽어 주세요. | Cheoncheonhi ilgeo juseyo | Please read slowly.
+  저는 제 목소리를 녹음했어요. | Jeoneun je moksorireul nogeumhaesseoyo | I recorded my own voice.
+
+= Talk about your work | Present and answer. | talk
+voc: Presenting
+  소개하다 | sogaehada | to introduce
+  작품 | jakpum | work (of art)
+  계기 | gyegi | occasion, what led to it
+  발표 | balpyo | presentation
+  질문을 받다 | jilmuneul batda | to take questions
+  소감 | sogam | impressions
+build: Put the words in order.
+  안녕하십니까? 제 작품을 소개하겠습니다. | Annyeonghasimnikka? Je jakpumeul sogaehagetseumnida | Good evening. I shall introduce my work.
+  이 글을 쓴 계기는 사진 한 장이었습니다. | I geureul sseun gyegineun sajin han jangieotseumnida | What led me to write this was a photograph.
+  질문 있으십니까? | Jilmun isseusimnikka? | Are there any questions?
+talk: After the reading
+  Listener: 이거 실제 이야기예요? | Igeo silje iyagiyeyo? | Is it a true story?
+  Tom: 국은 진짜예요. | Gugeun jinjjayeyo | The soup is real.
+  Listener: 왜 한국어로 쓰셨어요? | Wae Hangugeoro sseusyeosseoyo? | Why did you write it in Korean?
+  Tom: “밥은 먹었니?”는 한국어로만 쓸 수 있어서요. | “Babeun meogeonni?”neun Hangugeoroman sseul su isseoseoyo | Because “밥은 먹었니?” can only be written in Korean.
+order: Present in one minute.
+  안녕하십니까? 저는 ...
+  제가 쓴 글은 ...
+  쓴 계기는 ...
+  감사합니다
+match: Match the question and a good answer.
+  얼마나 걸렸어요? = 두 주일이요
+  어디가 제일 어려웠어요? = 마지막 문장이요
+  다음에는 뭐 쓰실 거예요? = 아직 비밀이에요
+  누가 도와줬어요? = 친구가 맞춤법을 봐 줬어요
+gap: Choose the form.
+  제 작품을 [소개하겠습니다]. | 소개하자마자 | 소개받으래 = I shall introduce my work.
+  들어 [주셔서] 감사합니다. | 드려서 | 주자고 = Thank you for listening.
+? You did not understand a question. You say | 죄송하지만 다시 말씀해 주시겠습니까? | 그 질문은 재미없습니다. | 제 글을 다시 읽으십시오. 다 있습니다. | 네. | Calm and polite.
+sort: Opening, middle or end?
+  Opening: 안녕하십니까?
+  Middle: 쓴 계기는 ... ; 제일 어려웠던 것은 ...
+  End: 들어 주셔서 감사합니다
+
+= How to go on | A plan for the years ahead. | words
+voc: Going on
+  꾸준히 | kkujunhi | steadily
+  목표 | mokpyo | goal
+  자막 | jamak | subtitles
+  라디오 | radio | radio
+  언어 교환 | eoneo gyohwan | language exchange
+  한국어능력시험 | Hangugeoneungnyeoksiheom | Korean proficiency test (TOPIK)
+  즐겁게 | jeulgeopge | with pleasure
+match: Match the time you have and a habit.
+  five minutes = one sijo by heart
+  half an hour = two pages of an essay
+  an evening = a film with Korean subtitles
+  a year = one novel
+sort: Input or output?
+  Input: 책 읽기 ; 라디오 듣기 ; 영화 보기
+  Output: 일기 쓰기 ; 언어 교환 ; 낭독
+gap: Choose the word.
+  하루 삼십 분, [꾸준히] 하는 것이 중요하다. | 갑자기 | 목표가 = Half an hour a day: what matters is to do it steadily.
+  영화는 한국어 [자막]으로 보세요. | 라디오 | 시험 = Watch films with Korean subtitles.
+order: Read a text above your level.
+  read once without a dictionary
+  mark what blocks the sense
+  look up only that
+  read it again
+  tell it to someone
+? 가다가 중지하면 아니 간 것만 못하다: to stop on the way is worse than | not to have gone at all | to go too fast at the beginning | to go alone without a friend | to have come home late | An old saying against giving up. But any lesson you did is yours!
+build: Put the words in order.
+  제 목표는 소설을 한 권 읽는 것이에요. | Je mokpyoneun soseoreul han gwon ingneun geosieyo | My goal is to read a novel.
+  배우는 길은 길지만 즐겁다. | Baeuneun gireun giljiman jeulgeopda | The road of learning is long, but a pleasure.
+talk: The next step
+  Suji: 이제 뭐 할 거예요? | Ije mwo hal geoyeyo? | What will you do now?
+  Tom: 할머니들하고 버스를 탈 거예요. | Halmeonideulhago beoseureul tal geoyeyo | I will ride the bus with the old ladies.
+  Suji: 왜요? | Waeyo? | Why?
+  Tom: 최고의 듣기 연습이니까요. | Choegoui deutgi yeonseubinikkayo | Because it is the best listening practice.
+
+= Look back: the last page of the course | Read and use everything. | read
+voc: The last page
+  쪽 | jjok | page; side
+  여행 | yeohaeng | journey
+  첫 글자 | cheot geulja | first letter
+  씨앗 | ssiat | seed
+  계속 | gyesok | on and on
+read: A letter to you
+  이 글을 읽는 분께. 안녕하세요? | I geureul ingneun bunkke. Annyeonghaseyo? | To you who read this. Hello.
+  첫날 “아이”를 읽었지요? 동그라미와 막대기 두 개였어요. | Cheonnal “ai”reul ilgeotjiyo? Donggeuramiwa makdaegi du gaeyeosseoyo | On the first day you read “ai”, child, didn’t you? A ring and two sticks.
+  그 후 열쇠를 찾고, 이 호선을 한 바퀴 돌고, 닭의 규칙을 배웠어요. 호랑이한테 떡도 줬어요. | Geu hu yeolsoereul chatgo, i hoseoneul han bakwi dolgo, dalgui gyuchigeul baewosseoyo. Horangihante tteokdo jwosseoyo | Since then you have looked for a key, ridden once around on line 2, and learned the rooster’s rules. You even gave the tiger a rice cake.
+  시작이 반이라고 했어요. 나머지 반은 버스에, 시장에, 책 속에 있어요. | Sijagi banirago haesseoyo. Nameoji baneun beoseue, sijange, chaek soge isseoyo | They said, beginning is half. The other half is on the bus, in the market, in books.
+  수고 많으셨습니다. 그런데 ... 밥은 먹었어요? | Sugo maneusyeotseumnida. Geureonde ... Babeun meogeosseoyo? | You have worked hard. But ... have you eaten?
+order: Put the course in order.
+  아이
+  저는 톰이에요
+  떡 하나 주면 안 잡아먹지
+  태산이 높다 하되
+  밥은 먹었니?
+gap: Use all you know.
+  밥을 다 [먹고] 이를 닦았어요. | 먹지만은 | 먹자고 = I finished my meal and brushed my teeth.
+  할머니[께서] 만두를 만드셨어요. | 를 | 한테서 = Grandmother made dumplings.
+  비가 [와도] 갈 거예요. | 와서 | 오면은 = Even if it rains I will go.
+  이건 제가 어제 [산] 책이에요. | 살 | 사는 = This is the book I bought yesterday.
+spot: Find the wrong lines.
+  저는 톰이에요.
+  * 저 톰 씨예요. :: No 씨 for yourself
+  도서관에서 공부해요.
+  * 할아버지, 밥 먹어. :: 할아버지, 진지 드세요
+  * 아무도 왔어요. :: 아무도 안 왔어요
+match: Match the line and where you met it.
+  오르고 또 오르면 = 양사언
+  엄마야 누나야 강변 살자 = 김소월
+  새로 스물여덟 글자를 만드니 = 세종대왕
+  어린이가 잠을 잔다 = 방정환
+build: Put the words in order.
+  시작이 반이에요. | Sijagi banieyo | Beginning is half.
+  나머지 반은 책 속에 있어요. | Nameoji baneun chaek soge isseoyo | The other half is in books.
+? Why does the letter end with 밥은 먹었어요? | it is care, in the plainest words | the writer has just cooked some soup | the course closes at lunchtime every day | it is the last question of the exam | You know this by now.

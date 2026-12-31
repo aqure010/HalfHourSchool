@@ -1,0 +1,729 @@
+= A clause before the noun | 제가 읽는 책.
+Korean has no “which” or “that”. The whole clause stands **before** the noun, and the verb takes **는** (now), **(으)ㄴ** (past), **(으)ㄹ** (future).
+|Time|Clause|English
+|now|읽**는** 책|the book I am reading
+|past|읽**은** 책|the book I read
+|future|읽**을** 책|the book I will read
+voc: Three times
+  가는 사람 | ganeun saram | a person who is going
+  간 사람 | gan saram | a person who went
+  갈 사람 | gal saram | a person who will go
+  만든 음식 | mandeun eumsik | food (someone) made
+  사는 곳 | saneun got | the place where one lives
+  할 일 | hal il | things to do
+match: Match the clause and the time.
+  보는 영화 = the film I am watching
+  본 영화 = the film I saw
+  볼 영화 = the film I will see
+  자주 보던 영화 = the film I used to watch
+gap: Choose the form.
+  어제 [산] 가방이에요. | 사는 | 살 = It is the bag I bought yesterday.
+  내일 [만날] 친구예요. | 만난 | 만나는 = It is the friend I shall meet tomorrow.
+build: Put the words in order.
+  제가 요즘 읽는 책이에요. | Jega yojeum ingneun chaegieyo | It is the book I am reading these days.
+  오늘은 할 일이 많아요. | Oneureun hal iri manayo | I have many things to do today.
+sort: Now, past or future?
+  Now: 자는 아이 ; 먹는 빵
+  Past: 잔 아이 ; 먹은 빵
+  Future: 잘 아이 ; 먹을 빵
+? “The man who sold me the ticket” is | 저한테 표를 판 남자 | 남자가 저한테 표를 팔아요 그 | 표를 파는 저한테 남자 | 누구 저한테 표를 팔 남자예요 | Clause first, noun last.
+order: Build it.
+  책
+  읽은 책
+  어제 읽은 책
+  제가 어제 읽은 책
+
+= Things that one does: 것 | -는 것, -(으)ㄴ 것.
+**것** (in talk 거) turns a whole clause into a thing: 걷**는 것**을 좋아해요, I like walking.
+voc: With 것
+  것 | geot | thing; (the fact) that
+  걷는 것 | geonneun geot | walking (as a thing)
+  중요한 것 | jungyohan geot | the important thing
+  먹을 것 | meogeul geot | something to eat
+  마실 것 | masil geot | something to drink
+  필요한 것 | piryohan geot | what is needed
+build: Put the words in order.
+  저는 혼자 걷는 것을 좋아해요. | Jeoneun honja geonneun geoseul joahaeyo | I like walking alone.
+  중요한 것은 건강이에요. | Jungyohan geoseun geongangieyo | The important thing is health.
+  마실 것 좀 있어요? | Masil geot jom isseoyo? | Is there something to drink?
+match: Match the full and the short form.
+  것이 = 게
+  것은 = 건
+  것을 = 걸
+  것이에요 = 거예요
+gap: Choose the form.
+  아이들을 [가르치는] 것이 제 일이에요. | 가르쳐 | 가르치고 = Teaching children is my work.
+  그 사람이 온 [것]을 몰랐어요. | 때 | 수 = I did not know that he had come.
+sort: Eat, drink or read?
+  먹을 것: 빵 ; 떡
+  마실 것: 물 ; 차
+  읽을 것: 신문 ; 소설
+? 제가 좋아하는 건 여름이 아니라 겨울이에요. What does the speaker like? | winter, not summer | summer, not winter | neither summer nor winter | both of the two seasons | 건 is 것은: “what I like”.
+talk: Packing
+  Mom: 필요한 거 다 넣었어? | Piryohan geo da neoeosseo? | Have you packed everything you need?
+  Son: 네! 먹을 거, 마실 거, 읽을 거. | Ne! Meogeul geo, masil geo, ilgeul geo | Yes! Things to eat, to drink, to read.
+  Mom: 입을 거는? | Ibeul geoneun? | And to wear?
+  Son: 아 ... | A  | Oh ...
+order: From short to long.
+  걷는 것
+  혼자 걷는 것
+  아침에 혼자 걷는 것
+  아침에 혼자 걷는 것을 좋아해요
+
+= People, places, reasons | -는 사람, -는 곳, -는 이유. | grammar
+voc: Nouns that love clauses
+  곳 | got | place
+  이유 | iyu | reason
+  방법 | bangbeop | way, method
+  편 | pyeon | side; tendency
+  적 | jeok | experience, occasion
+  사실 | sasil | fact
+  중 | jung | in the middle of
+match: Match the clause and the thing meant.
+  빵을 만드는 사람 = 제빵사
+  책을 빌리는 곳 = 도서관
+  비행기를 타는 곳 = 공항
+  그림을 그리는 사람 = 화가
+build: Put the words in order.
+  한국어를 배우는 이유가 뭐예요? | Hangugeoreul baeuneun iyuga mwoyeyo? | What is your reason for learning Korean?
+  김치를 만드는 방법을 배웠어요. | Gimchireul mandeuneun bangbeobeul baewosseoyo | I learned the way to make kimchi.
+  지금 회의하는 중이에요. | Jigeum hoeuihaneun jungieyo | We are in the middle of a meeting.
+gap: Choose the noun.
+  여기는 담배를 피우는 [곳]이 아니에요. | 이유 | 방법 = This is not a place for smoking.
+  늦은 [이유]가 뭐예요? | 곳 | 사람 = What is the reason you were late?
+sort: What does the clause ask for?
+  곳: 표를 사는 ... ; 쉬는 ...
+  방법: 기계를 고치는 ...
+  이유: 그 사람이 화난 ...
+? How would you ask “Where do I buy tickets?” with a clause? | 표 사는 곳이 어디예요? | 표를 어디에서 사는 곳에 가요예요? | 어디 표가 곳을 사요? | 표는 사는 사람이 어디예요? | “Where is the ticket-buying place?”
+order: Learn to cook.
+  만드는 방법을 읽어요
+  필요한 것을 사요
+  만들어요
+  먹을 사람을 불러요
+talk: The sign
+  Tom: 여기는 뭐 하는 곳이에요? | Yeogineun mwo haneun gosieyo? | What is this place for?
+  Guard: 아무것도 안 하는 곳이에요. | Amugeotdo an haneun gosieyo | It is a place for doing nothing.
+  Tom: 네? | Ne? | Pardon?
+  Guard: 공원이에요. | Gongwonieyo | It is a park.
+
+= What used to be | -던, -았/었던. | grammar
+**-던** looks back at something that went on or was left unfinished: 제가 마시**던** 커피, the coffee I was drinking. **-았/었던**: once, and no longer.
+voc: Looking back
+  마시던 | masideon | (which I) was drinking
+  다니던 | danideon | (which I) used to attend
+  살던 | saldeon | (where I) used to live
+  갔던 | gatdeon | (where I) once went
+  그리워요 | geuriwoyo | I miss (it)
+  옛날 | yennal | old times
+  그대로 | geudaero | just as it was
+build: Put the words in order.
+  여기가 제가 다니던 학교예요. | Yeogiga jega danideon hakgyoyeyo | This is the school I used to attend.
+  어렸을 때 살던 집이 그리워요. | Eoryeosseul ttae saldeon jibi geuriwoyo | I miss the house where I lived as a child.
+match: Match the clause and the picture.
+  마시던 커피 = half full, still warm
+  마신 커피 = an empty cup
+  마실 커피 = still in the pot
+  마시는 커피 = at my lips
+gap: Choose the form.
+  이거 누가 [먹던] 빵이에요? | 먹을 | 먹어 = Whose half-eaten bread is this?
+  작년에 [갔던] 식당에 또 갔어요. | 갈 | 가는 = We went again to the restaurant where we had been last year.
+sort: Finished or left open?
+  Finished: 다 읽은 책 ; 먹은 빵
+  Left open: 읽던 책 ; 먹던 빵
+? A mother says 읽던 책은 어디 있니? Which book does she mean? | the one the child had begun to read | the one the child will get for his birthday | the one that nobody has ever opened | the one the child has finished for good | Begun, not ended.
+talk: The old school
+  Father: 여기가 아빠가 다니던 학교야. | Yeogiga appaga danideon hakgyoya | This is the school I used to go to.
+  Son: 아빠가 앉던 의자도 있어요? | Appaga andeon uijado isseoyo? | Is the chair you sat on still there, too?
+  Father: 있네! 이름도 그대로 있어. | Inne! Ireumdo geudaero isseo | It is! And my name is still on it.
+  Son: 의자에 이름을 쓰면 안 되잖아요! | Uijae ireumeul sseumyeon an doejanayo! | One mustn’t write one’s name on chairs!
+order: Look back.
+  살던 동네에 갔어요
+  다니던 학교를 봤어요
+  놀던 나무를 찾았어요
+  나무는 그대로 있었어요
+
+= Look back: the café of things left behind | Read clause upon clause. | read
+voc: The café
+  두고 간 | dugo gan | left behind
+  주인 | juin | owner
+  선반 | seonban | shelf
+  장갑 | janggap | glove
+  찾으러 온 | chajeureo on | who came to fetch
+read: The shelf
+  우리 동네에는 손님이 두고 간 물건을 버리지 않는 카페가 있어요. | Uri dongneeneun sonnimi dugo gan mulgeoneul beoriji anneun kapega isseoyo | In our neighborhood there is a café that does not throw away the things its guests leave behind.
+  창문 옆 선반에는 한 짝만 남은 장갑, 누가 읽던 소설, 주인 없는 우산이 있어요. | Changmun yeop seonbaneneun han jjangman nameun janggap, nuga ikdeon soseol, juin eomneun usani isseoyo | On the shelf by the window there are a single glove, a novel someone was reading, an umbrella without an owner.
+  읽던 소설에는 표시가 있어요. 백이십 쪽. 그래서 저는 백이십 쪽부터 읽기 시작했어요. | Ikdeon soseoreneun pyosiga isseoyo. Baegisip jjok. Geuraeseo jeoneun baegisip jjokbuteo ilgi sijakhaesseoyo | The novel has a mark in it. Page 120. So I began to read from page 120.
+  다음 주에 그 책을 찾으러 온 할머니를 만났어요. “백이십 쪽까지 읽었는데 ...” | Daeum jue geu chaegeul chajeureo on halmeonireul mannasseoyo. “Baegisip jjokkkaji ilgeonneunde ...” | The next week I met an old lady who had come for the book. “I had read up to page 120 ...”
+  “저는 그다음부터 읽었어요!” 우리는 서로 모르는 부분을 이야기해 줬어요. | “Jeoneun geudaeumbuteo ilgeosseoyo!” Urineun seoro moreuneun bubuneul iyagihae jwosseoyo | “I read from there on!” We told each other the part the other did not know.
+order: Put the story in order.
+  할머니가 책을 두고 갔어요
+  카페 주인이 선반에 놓았어요
+  제가 백이십 쪽부터 읽었어요
+  할머니가 책을 찾으러 왔어요
+  서로 이야기해 줬어요
+match: Match the clause and the thing.
+  한 짝만 남은 = 장갑
+  누가 읽던 = 소설
+  주인 없는 = 우산
+  책을 찾으러 온 = 할머니
+gap: Choose the form.
+  손님이 [두고 간] 물건 | 두고 갈 | 두고 가요 = things that guests left behind
+  누가 [읽던] 소설 | 읽을 | 읽어 = a novel someone was reading
+? What did each get from the other? | the missing half of the story | the address of a better café | a new copy of the same novel | the glove that was missing | 서로 모르는 부분.
+sort: Who read what?
+  The old lady: 처음부터 백이십 쪽까지
+  The writer: 백이십 쪽부터 끝까지
+build: Put the words in order.
+  누가 읽던 소설이 있어요. | Nuga ikdeon soseori isseoyo | There is a novel someone was reading.
+  우리는 서로 이야기해 줬어요. | Urineun seoro iyagihae jwosseoyo | We told each other.
+
+= He says that | -다고 해요.
+To report a statement: verbs **-ㄴ/는다고**, adjectives **-다고**, past **-았/었다고**, nouns **(이)라고**; then **해요** or **했어요**.
+|Direct|Reported
+|“바빠요.”|바쁘**다고** 해요
+|“매일 가요.”|매일 **간다고** 해요
+|“봤어요.”|**봤다고** 해요
+|“학생이에요.”|학생이**라고** 해요
+voc: Reporting
+  간다고 해요 | gandago haeyo | says (he) goes
+  먹는다고 해요 | meongneundago haeyo | says (he) eats
+  좋다고 해요 | jotago haeyo | says it is good
+  왔다고 해요 | watdago haeyo | says (he) came
+  이라고 해요 | irago haeyo | says it is; is called
+  소문 | somun | rumor
+match: Match the words and the report.
+  “추워요.” = 춥다고 해요
+  “비가 와요.” = 비가 온다고 해요
+  “먹었어요.” = 먹었다고 해요
+  “의사예요.” = 의사라고 해요
+gap: Choose the form.
+  내일 눈이 [온다고] 해요. | 와다고 | 오라고는 = They say it will snow tomorrow.
+  수지 씨는 아주 [바쁘다고] 했어요. | 바쁜다고 | 바빠라고 = Suji said she was very busy.
+build: Put the words in order.
+  내일 비가 온다고 해요. | Naeil biga ondago haeyo | They say it will rain tomorrow.
+  민수 씨는 벌써 먹었다고 했어요. | Minsu ssineun beolsseo meogeotdago haesseoyo | Minsu said that he had already eaten.
+sort: ㄴ/는다고 or 다고?
+  ㄴ/는다고: 가다 ; 읽다
+  다고: 좋다 ; 비싸다
+? In talk one hears 온대요, 바쁘대요. What is it? | the short form of -다고 해요 | a question with the last word missing | a dialect of the far south | the form for talking to children | 온다고 해요 → 온대요.
+order: Pass on the news.
+  수지: “합격했어요!”
+  지영: “수지가 합격했대요.”
+  톰: “누가 합격했다고 해요?”
+  민수: “톰이 합격했대요!”
+
+= He asks, he tells me to | -냐고, -(으)라고, -자고. | grammar
+|Kind|Direct|Reported
+|question|“어디 가요?”|어디 가**냐고** 물었어요
+|request|“앉으세요.”|앉**으라고** 했어요
+|proposal|“갑시다.”|가**자고** 했어요
+voc: Reported
+  가냐고 | ganyago | (asks) whether one goes
+  오라고 | orago | (tells) to come
+  하지 말라고 | haji mallago | (tells) not to do
+  가자고 | gajago | (proposes) to go
+  달라고 | dallago | (asks) to give me
+  부탁했어요 | butakhaesseoyo | asked a favor
+match: Match the words and the report.
+  “몇 시예요?” = 몇 시냐고 물었어요
+  “기다리세요.” = 기다리라고 했어요
+  “먹읍시다.” = 먹자고 했어요
+  “가지 마세요.” = 가지 말라고 했어요
+  “물 주세요.” = 물을 달라고 했어요
+gap: Choose the form.
+  의사가 푹 [쉬라고] 했어요. | 쉬자고 | 쉬냐고 = The doctor told me to have a good rest.
+  친구가 같이 [가자고] 했어요. | 가라고를 | 간다고 = My friend suggested going together.
+build: Put the words in order.
+  엄마가 빨리 오라고 했어요. | Eommaga ppalli orago haesseoyo | Mom told me to come quickly.
+  어디에 사냐고 물었어요. | Eodie sanyago mureosseoyo | She asked where I live.
+sort: What was the original?
+  A question: 왜 우냐고 했어요
+  An order: 앉으라고 했어요 ; 하지 말라고 했어요
+  A proposal: 놀자고 했어요
+? “Give it to me” reported is 달라고. What would 주라고 mean? | to give it to somebody else | to give it back to me later | to give it away for free | to give up all hope | 동생한테 주라고 했어요.
+talk: Messages
+  Mom: 아빠한테 저녁 먹으라고 해. | Appahante jeonyeok meogeurago hae | Tell Dad to come to dinner.
+  Child: 아빠, 엄마가 저녁 먹으래요. | Appa, eommaga jeonyeok meogeuraeyo | Dad, Mom says to come to dinner.
+  Dad: 오 분만 기다리라고 해. | O bunman gidarirago hae | Tell her to wait five minutes.
+  Child: 저한테 전화기 하나 사 달라고 하고 싶어요. | Jeohante jeonhwagi hana sa dallago hago sipeoyo | I would like to ask you both to buy me a telephone.
+order: The message goes round.
+  엄마: 저녁 먹으라고 해
+  아이: 저녁 먹으래요
+  아빠: 기다리라고 해
+  아이: 기다리래요
+
+= I think, I hear, it seems | -다고 생각해요, -(으)ㄴ/는 것 같아요, -나 봐요. | grammar
+voc: Degrees of sure
+  생각해요 | saenggakhaeyo | think
+  것 같아요 | geot gatayo | it seems, I think
+  나 봐요 | na bwayo | it looks as if
+  들었어요 | deureosseoyo | heard
+  아마 | ama | perhaps, probably
+  확실해요 | hwaksilhaeyo | is certain
+  틀림없이 | teullimeopsi | without doubt
+order: From guess to certainty.
+  올지도 몰라요
+  아마 올 거예요
+  올 것 같아요
+  틀림없이 와요
+match: Match the sign and the conclusion.
+  불이 꺼져 있어요 = 자나 봐요
+  우산을 들고 있어요 = 비가 오나 봐요
+  가게가 닫혀 있어요 = 쉬는 날인가 봐요
+  아이가 웃어요 = 기분이 좋은가 봐요
+gap: Choose the form.
+  비가 [올] 것 같아요. | 와서 | 온다고 = It looks like rain.
+  좋은 생각이[라고] 생각해요. | 자고 | 냐고 = I think it is a good idea.
+build: Put the words in order.
+  아무도 없나 봐요. | Amudo eomna bwayo | It looks as if nobody is there.
+  저는 그게 맞다고 생각해요. | Jeoneun geuge matdago saenggakhaeyo | I think that is right.
+sort: Seen or heard?
+  Seen: 비가 오나 봐요
+  Heard: 비가 온다고 들었어요 ; 비가 온대요
+? 맛있는 것 같아요 is said even with one’s mouth full. Why not simply 맛있어요? | many like to state their view softly | they are not sure what they are eating | it means that the food is too hot | the word 맛있어요 is only for guests | Teachers sometimes grumble about it.
+talk: The dark house
+  Tom: 아무도 없나 봐요. | Amudo eomna bwayo | It looks as if nobody is in.
+  Suji: 이상해요. 여덟 시에 오라고 했는데 ... | Isanghaeyo. Yeodeol sie orago haenneunde  | Strange. They told us to come at eight ...
+  All: 생일 축하합니다! | Saengil chukhahamnida! | Happy birthday!
+
+= The news from mouth to mouth | Write and talk about what others say. | talk
+voc: Saying verbs
+  전했어요 | jeonhaesseoyo | passed on
+  설명했어요 | seolmyeonghaesseoyo | explained
+  약속했어요 | yaksokhaesseoyo | promised
+  거짓말 | geojinmal | lie
+  불평했어요 | bulpyeonghaesseoyo | complained
+  칭찬했어요 | chingchanhaesseoyo | praised
+match: Match the words and the verb.
+  “제가 꼭 갈게요.” = 약속했어요
+  “정말 잘했어요!” = 칭찬했어요
+  “너무 춥고 비싸요.” = 불평했어요
+  “버튼을 누르면 돼요.” = 설명했어요
+gap: Choose the form.
+  꼭 [온다고] 약속했어요. | 오냐고 | 오자고는 = He promised that he would surely come.
+  수지 씨가 노래를 [잘한다고] 칭찬했어요. | 잘하라고 | 잘하자고 = He praised Suji for singing well.
+build: Put the words in order.
+  내일까지 끝낸다고 약속했어요. | Naeilkkaji kkeunnaendago yaksokhaesseoyo | He promised to finish it by tomorrow.
+  선생님이 천천히 설명해 주셨어요. | Seonsaengnimi cheoncheonhi seolmyeonghae jusyeosseoyo | The teacher explained it slowly.
+sort: Kind or unkind words?
+  Kind: 칭찬 ; 약속
+  Unkind: 거짓말 ; 불평
+read: The rumor
+  지영이 말했어요. “톰이 고양이를 찾고 있어요.” | Jiyeongi malhaesseoyo. “Tomi goyangireul chatgo isseoyo.” | Jiyeong said, “Tom is looking for a cat.”
+  수지는 톰이 고양이를 잃어버렸다고 전했어요. | Sujineun Tomi goyangireul ireobeoryeotdago jeonhaesseoyo | Suji passed on that Tom had lost a cat.
+  민수는 톰이 아주 슬퍼한다고 전했어요. | Minsuneun Tomi aju seulpeohandago jeonhaesseoyo | Minsu passed on that Tom was very sad.
+  저녁에 톰의 집 앞에 고양이가 네 마리 있었어요. | Jeonyeoge Tomui jip ape goyangiga ne mari isseosseoyo | In the evening there were four cats at Tom’s door.
+  톰은 사실 고양이 “그림”을 찾고 있었어요. | Tomeun sasil goyangi “geurim”eul chatgo isseosseoyo | In truth Tom had been looking for a cat picture.
+order: How the rumor grew.
+  고양이 그림을 찾아요
+  고양이를 찾아요
+  고양이를 잃어버렸대요
+  아주 슬퍼한대요
+? What should one ask when hearing -대요? | who said it first | how much it will cost | when the speaker was born | why the verb is so short | The road of a rumor is long.
+
+= Look back: the wise fool | Read an old tale with much reported speech. | read
+A tale about a fox and a tiger, very old in East Asia; retold here.
+voc: The tale
+  호랑이 | horangi | tiger
+  여우 | yeou | fox
+  잡아먹다 | jabameokda | to catch and eat
+  왕 | wang | king
+  뒤에서 | dwieseo | behind
+  도망갔어요 | domanggasseoyo | ran away
+read: The fox and the tiger
+  호랑이가 여우를 잡았어요. 여우는 자기를 먹으면 안 된다고 했어요. | Horangiga yeoureul jabasseoyo. Yeouneun jagireul meogeumyeon an doendago haesseoyo | A tiger caught a fox. The fox said that he must not eat him.
+  “하늘이 나를 동물의 왕으로 만들었다. 못 믿겠으면 내 뒤에서 따라와 봐라.” | “Haneuri nareul dongmurui wangeuro mandeureotda. Mot mitgesseumyeon nae dwieseo ttarawa bwara.” | “Heaven has made me king of the animals. If you cannot believe it, follow behind me.”
+  호랑이는 그러자고 했어요. 둘은 숲으로 걸어갔어요. | Horangineun geureojago haesseoyo. Dureun supeuro georeogasseoyo | The tiger said, let us do so. The two walked into the forest.
+  동물들이 보자마자 모두 도망갔어요. 호랑이는 여우가 정말 왕이라고 생각했어요. | Dongmuldeuri bojamaja modu domanggasseoyo. Horangineun yeouga jeongmal wangirago saenggakhaesseoyo | As soon as the animals saw them they all ran away. The tiger thought that the fox really was king.
+  그런데 동물들은 누구를 보고 도망갔을까요? | Geureonde dongmuldeureun nugureul bogo domanggasseulkkayo? | But whom had the animals seen when they ran?
+order: Put the tale in order.
+  호랑이가 여우를 잡았어요
+  여우가 왕이라고 했어요
+  둘이 숲으로 갔어요
+  동물들이 도망갔어요
+  호랑이가 여우를 믿었어요
+gap: Choose the form.
+  여우는 자기가 [왕이라고] 했어요. | 왕이냐고 | 왕이자고 = The fox said that he was king.
+  뒤에서 [따라오라고] 했어요. | 따라온다고 | 따라오냐고 = He told him to follow behind.
+match: Match the animal and the thought.
+  여우 = I walk in front of his teeth
+  호랑이 = he must be king
+  토끼 = run!
+  the reader = poor tiger
+? Of whom do Koreans say 호가호위, “fox borrows tiger’s might”? | of a small man who struts with a great man’s power | of a strong man who hides behind a weak one out of fear | of two friends who always help each other in danger | of a hunter who comes home without a catch | The power is borrowed.
+sort: True or a lie?
+  True: 동물들이 도망갔어요
+  A lie: 여우가 왕이에요
+build: Put the words in order.
+  동물들이 보자마자 도망갔어요. | Dongmuldeuri bojamaja domanggasseoyo | As soon as they saw them the animals ran away.
+  호랑이는 여우를 믿었어요. | Horangineun yeoureul mideosseoyo | The tiger believed the fox.
+
+= It opens, I open it | Pairs: 열리다 and 열다.
+Many verbs come as pairs: one **does**, one **happens**. The second has 이, 히, 리 or 기 inside.
+|I do it|It happens
+|열다|열**리**다
+|닫다|닫**히**다
+|보다|보**이**다
+|끊다|끊**기**다
+voc: It happens
+  열려요 | yeollyeoyo | opens (by itself)
+  닫혀요 | dachyeoyo | closes (by itself)
+  보여요 | boyeoyo | is visible
+  들려요 | deullyeoyo | is heard
+  바뀌었어요 | bakkwieosseoyo | has changed
+  잡혔어요 | japyeosseoyo | was caught
+  막혀요 | makyeoyo | is blocked
+match: Match doing and happening.
+  열어요 = 열려요
+  봐요 = 보여요
+  들어요 = 들려요
+  잡아요 = 잡혀요
+  닫아요 = 닫혀요
+gap: Choose the form.
+  바람 때문에 문이 [닫혔어요]. | 닫았어요 | 닫자고 = The door was shut by the wind.
+  여기에서 산이 [보여요]. | 봐요를 | 봤어요 = From here one can see the mountain.
+build: Put the words in order.
+  음악 소리가 들려요. | Eumak soriga deullyeoyo | One can hear music.
+  도둑이 경찰한테 잡혔어요. | Dodugi gyeongchalhante japyeosseoyo | The thief was caught by the police.
+sort: 이/가 or 을/를 before it?
+  이 or 가: 문 ... 열려요 ; 산 ... 보여요
+  을 or 를: 문 ... 열어요 ; 산 ... 봐요
+? On the phone: 잘 안 들려요. What does the speaker say? | I can’t hear you well | I don’t want to listen | I am not picking up | I have no time now | 들리다: to be heard.
+talk: A bad line
+  Tom: 여보세요? 잘 들려요? | Yeoboseyo? Jal deullyeoyo? | Hello? Can you hear me well?
+  Grandmother: 응, 잘 들려. 네 얼굴은 안 보여. | Eung, jal deullyeo. Ne eolgureun an boyeo | Yes, I hear you well. I can’t see your face.
+  Tom: 할머니, 이거 전화예요. | Halmeoni, igeo jeonhwayeyo | Grandma, this is a phone.
+order: Behind the door.
+  소리가 들려요
+  문이 열려요
+  얼굴이 보여요
+  인사해요
+
+= Done to, become | 되다, 받다, -아/어지다. | grammar
+With 하다 verbs the passive is **되다** or **받다**: 사용하다 → 사용**되다**, 초대하다 → 초대**받다**. Others take **-아/어지다**: 만들다 → 만들어지다.
+voc: Passive
+  사용돼요 | sayongdwaeyo | is used
+  시작됐어요 | sijakdwaesseoyo | began, was begun
+  초대받았어요 | chodaebadasseoyo | was invited
+  만들어졌어요 | mandeureojyeosseoyo | was made
+  알려졌어요 | allyeojyeosseoyo | became known
+  칭찬받았어요 | chingchanbadasseoyo | was praised
+build: Put the words in order.
+  한글은 1443년에 만들어졌어요. | Hangeureun 1443nyeone mandeureojyeosseoyo | Hangul was made in 1443.
+  저는 생일 파티에 초대받았어요. | Jeoneun saengil patie chodaebadasseoyo | I was invited to a birthday party.
+match: Match active and passive.
+  사용하다 = 사용되다
+  만들다 = 만들어지다
+  초대하다 = 초대받다
+  시작하다 = 시작되다
+  알리다 = 알려지다
+gap: Choose the form.
+  영화가 벌써 [시작됐어요]. | 시작했을을 | 시작하라고 = The film has already begun.
+  선생님께 [칭찬받았어요]. | 칭찬했다가 | 칭찬하자고 = I was praised by the teacher.
+sort: Pleasant or unpleasant?
+  Pleasant: 초대받았어요 ; 칭찬받았어요
+  Unpleasant: 취소됐어요 ; 잊혀졌어요
+? Korean uses fewer passives than English. “I was given a book by my aunt” is best said | 이모가 저한테 책을 주셨어요 | 저는 이모에 의해서 책이 주어졌어요 | 책은 저한테 이모가 받아졌어요 | 저는 책에게 이모를 받았어요 | Let the giver be the subject.
+order: The history of an object.
+  만들어졌어요
+  사용됐어요
+  잊혀졌어요
+  다시 발견됐어요
+talk: The invitation
+  Suji: 저는 초대받지 못했어요. | Jeoneun chodaebatji motaesseoyo | I was not invited.
+  Tom: 이상해요. 누구 생일인데요? | Isanghaeyo. Nugu saengirindeyo? | Strange. Whose birthday is it?
+  Suji: 제 생일이요! | Je saengiriyo! | Mine!
+  Tom: 아 ... 비밀이었어요. | A ... Bimirieosseoyo | Oh ... it was meant to be a surprise.
+
+= Make somebody do it | 먹이다, 입히다, -게 하다. | grammar
+|He does it|I make him do it
+|먹다 eat|먹**이**다 feed
+|입다 wear|입**히**다 dress someone
+|자다 sleep|재**우**다 put to bed
+|웃다 laugh|웃**기**다 make laugh
+With any verb: **-게 하다**.
+voc: Making others do
+  먹여요 | meogyeoyo | feed
+  입혀요 | ipyeoyo | dress (someone)
+  재워요 | jaewoyo | put to bed
+  웃겨요 | utgyeoyo | make laugh; is funny
+  깨워요 | kkaewoyo | wake (someone)
+  울렸어요 | ullyeosseoyo | made (someone) cry
+  가게 했어요 | gage haesseoyo | let or made (someone) go
+match: Match the one who does and the one who causes.
+  먹어요 = 먹여요
+  입어요 = 입혀요
+  자요 = 재워요
+  일어나요 = 깨워요
+  웃어요 = 웃겨요
+order: A father’s evening.
+  아기를 씻겨요
+  옷을 입혀요
+  우유를 먹여요
+  아기를 재워요
+  자기도 자요
+gap: Choose the form.
+  엄마가 아기에게 밥을 [먹여요]. | 먹혀서 | 먹으래 = The mother feeds the baby.
+  선생님이 우리를 많이 [웃기셨어요]. | 웃으래요 | 웃자고 = The teacher made us laugh a lot.
+build: Put the words in order.
+  내일 일곱 시에 깨워 주세요. | Naeil ilgop sie kkaewo juseyo | Please wake me at seven tomorrow.
+  아버지가 저를 혼자 가게 하셨어요. | Abeojiga jeoreul honja gage hasyeosseoyo | My father let me go alone.
+sort: Who moves?
+  I do it myself: 입어요 ; 자요
+  I do it to a child: 입혀요 ; 재워요
+? 저 사람 진짜 웃겨요! is said about someone | who is really funny | who laughs at everything he hears | who never laughs at all | who has been laughed at | He makes others laugh.
+talk: Bedtime
+  Mom: 아기 재웠어요? | Agi jaewosseoyo? | Have you put the baby to bed?
+  Child: 쉿! 아빠가 자요. 아기가 아빠를 재웠어요. | Swit! Appaga jayo. Agiga appareul jaewosseoyo | Shh! Dad is asleep. The baby has put him to bed.
+
+= Left as it is | -아/어 있다, -아/어 놓다, -아/어 버리다. | grammar
+|Form|Shade
+|열려 **있어요**|stands open (state)
+|열어 **놓았어요**|have opened it and left it so, on purpose
+|먹어 **버렸어요**|ate it all up; gone, alas or at last
+|해 **냈어요**|managed to do it
+voc: Shades
+  앉아 있어요 | anja isseoyo | is seated
+  써 있어요 | sseo isseoyo | is written (there)
+  해 놓았어요 | hae noasseoyo | have done it in advance
+  먹어 버렸어요 | meogeo beoryeosseoyo | ate it all up
+  잊어버렸어요 | ijeobeoryeosseoyo | forgot completely
+  해냈어요 | haenaesseoyo | managed it
+match: Match the sentence and the feeling.
+  케이크를 먹어 버렸어요 = there is none left
+  밥을 해 놓았어요 = it is ready for you
+  드디어 해냈어요 = what a struggle, but done
+  문이 열려 있어요 = just how it stands
+gap: Choose the form.
+  벽에 이름이 [써 있어요]. | 쓰고 있어요 | 써 버려요 = A name is written on the wall.
+  표를 미리 사 [놓았어요]. | 있어요 | 냈으래요 = I have bought the tickets in advance.
+build: Put the words in order.
+  동생이 케이크를 다 먹어 버렸어요. | Dongsaengi keikeureul da meogeo beoryeosseoyo | My little brother ate up the whole cake.
+  할머니는 의자에 앉아 있어요. | Halmeonineun uijae anja isseoyo | Grandmother is sitting on a chair.
+sort: Going on or already so?
+  Going on: 앉고 있어요 ; 문을 열고 있어요
+  Already so: 앉아 있어요 ; 문이 열려 있어요
+? 가 버렸어요, “he went off”, tells more than 갔어요. What? | that I feel his leaving, with regret or relief | that he went very slowly and on foot | that he will come back within the hour | that I sent him away myself on purpose | 버리다, to throw away, colors the verb.
+talk: The cake
+  Suji: 케이크를 냉장고에 넣어 놓았는데 ... | Keikeureul naengjanggoe neoeo noanneunde  | I had put the cake into the refrigerator ...
+  Minsu: 미안해. 내가 먹어 버렸어. | Mianhae. Naega meogeo beoryeosseo | Sorry. I ate it up.
+  Suji: 그거 비누 케이크였어 ... | Geugeo binu keikeuyeosseo  | That was a cake of soap ...
+order: Ready for guests.
+  청소를 해 놓았어요
+  음식을 만들어 놓았어요
+  문을 열어 놓았어요
+  손님을 기다리고 있어요
+
+= Look back: the door in the wall | Read doing and happening. | read
+voc: The door
+  벽 | byeok | wall
+  손잡이 | sonjabi | handle
+  삐걱 | ppigeok | (sound) creak
+  정원 | jeongwon | garden
+  씨 | ssi | seed
+  심어요 | simeoyo | plant
+read: The green door
+  할머니 집 뒤에 벽이 있었는데, 벽에 작은 문이 있었어요. 문은 항상 닫혀 있었어요. | Halmeoni jip dwie byeogi isseonneunde, byeoge jageun muni isseosseoyo. Muneun hangsang dachyeo isseosseoyo | Behind Grandmother’s house there was a wall, and in the wall a small door. The door was always shut.
+  “저 문은 왜 안 열려요?” “열리지 않는 게 아니라 아무도 안 여는 거야.” | “Jeo muneun wae an yeollyeoyo?” “Yeolliji anneun ge anira amudo an yeoneun geoya.” | “Why doesn’t that door open?” “It’s not that it doesn’t open. Nobody opens it.”
+  저는 손잡이를 당겼어요. 삐걱! 문이 열렸어요. 정원이 보였어요. 새소리가 들렸어요. | Jeoneun sonjabireul danggyeosseoyo. Ppigeok! Muni yeollyeosseoyo. Jeongwoni boyeosseoyo. Saesoriga deullyeosseoyo | I pulled the handle. Creak! The door opened. A garden came into view. Birds could be heard.
+  정원은 오래 잊혀져 있었어요. 할머니가 저에게 씨를 주셨어요. | Jeongwoneun orae ichyeojyeo isseosseoyo. Halmeoniga jeoege ssireul jusyeosseoyo | The garden had long been forgotten. Grandmother gave me seeds.
+  지금 그 문은 항상 열려 있어요. 제가 열어 놓았거든요. | Jigeum geu muneun hangsang yeollyeo isseoyo. Jega yeoreo noatgeodeunyo | Now that door is always open. For I have left it open.
+sort: Doing or happening?
+  Doing: 당겼어요 ; 열어 놓았어요
+  Happening: 열렸어요 ; 보였어요 ; 들렸어요
+order: Put the story in order.
+  문이 닫혀 있었어요
+  손잡이를 당겼어요
+  문이 열렸어요
+  정원이 보였어요
+  씨를 심었어요
+gap: Choose the form.
+  새소리가 [들렸어요]. | 들었어요를 | 듣자고 = Birds could be heard.
+  문은 항상 [닫혀] 있었어요. | 닫아 | 닫으라고 = The door was always shut.
+match: Match the sense and the verb.
+  눈 = 보였어요
+  귀 = 들렸어요
+  손 = 당겼어요
+  time = 잊혀져 있었어요
+? “It’s not that it doesn’t open. Nobody opens it.” Grandmother speaks of doors, and of | many things in life that only wait for a hand | the bad work of the carpenter who had built it | the garden key that she lost long ago | the weather, which had been bad for years | One has to pull.
+build: Put the words in order.
+  제가 문을 열어 놓았어요. | Jega muneul yeoreo noasseoyo | I have left the door open.
+  정원이 오래 잊혀져 있었어요. | Jeongwoni orae ichyeojyeo isseosseoyo | The garden had long been forgotten.
+
+= As far as I know, it depends | -(으)ㄴ/는지, -(으)ㄹ지. | grammar
+Questions inside sentences: 어디 있**는지** 알아요? Do you know where it is?
+voc: Questions inside
+  는지 | neunji | whether, (know) what, who, where ...
+  궁금해요 | gunggeumhaeyo | I wonder, am curious
+  기억나요 | gieongnayo | I remember
+  잘 모르겠어요 | jal moreugesseoyo | I am not sure
+  갈지 말지 | galji malji | whether to go or not
+  정했어요 | jeonghaesseoyo | decided
+build: Put the words in order.
+  화장실이 어디에 있는지 아세요? | Hwajangsiri eodie inneunji aseyo? | Do you know where the restroom is?
+  그 사람이 누구인지 궁금해요. | Geu sarami nuguinji gunggeumhaeyo | I wonder who that person is.
+match: Match the direct and the inner question.
+  어디예요? = 어디인지
+  언제 와요? = 언제 오는지
+  왜 갔어요? = 왜 갔는지
+  뭐 할까요? = 뭐 할지
+gap: Choose the form.
+  몇 시에 [시작하는지] 알아요? | 시작하라고 | 시작해서 = Do you know at what time it begins?
+  갈지 [말지] 아직 안 정했어요. | 못지 | 안지 = I haven’t decided yet whether to go or not.
+sort: Known or open?
+  Known: 어디인지 알아요 ; 기억나요
+  Open: 뭐 할지 모르겠어요 ; 궁금해요
+? The politest way to ask the way: | 역이 어디에 있는지 아세요? | 역 어디야? | 역이 어디예요? | 역은 어디에 있어? 빨리요. | An inner question leaves room for “no”.
+talk: Remember?
+  Grandfather: 내 안경이 어디 있는지 아니? | Nae angyeongi eodi inneunji ani? | Do you know where my glasses are?
+  Girl: 할아버지 머리 위에요. | Harabeoji meori wieyo | On your head, Grandpa.
+  Grandfather: 내가 왜 찾았는지도 기억이 안 나네. | Naega wae chajanneunjido gieogi an nane | Now I don’t even remember what I needed them for.
+order: Make up your mind.
+  갈지 말지 고민해요
+  친구한테 물어봐요
+  가기로 정했어요
+  표를 사요
+
+= Decide, pretend, almost | -기로 하다, -는 척하다, -(으)ㄹ 뻔하다. | grammar
+voc: Useful patterns
+  기로 했어요 | giro haesseoyo | decided to
+  는 척했어요 | neun cheokhaesseoyo | pretended to
+  뻔했어요 | ppeonhaesseoyo | almost (did, but no)
+  자는 척 | janeun cheok | pretending to sleep
+  죽을 뻔했어요 | jugeul ppeonhaesseoyo | nearly died
+  만하다 | manhada | is worth (doing)
+build: Put the words in order.
+  내일부터 운동하기로 했어요. | Naeilbuteo undonghagiro haesseoyo | I have decided to exercise from tomorrow.
+  넘어질 뻔했어요! | Neomeojil ppeonhaesseoyo! | I almost fell!
+match: Match the sentence and the truth.
+  자는 척했어요 = he was awake
+  늦을 뻔했어요 = he was just in time
+  가기로 했어요 = it is settled
+  볼 만해요 = worth seeing
+gap: Choose the form.
+  버스를 [놓칠] 뻔했어요. | 놓친 | 놓쳐 = I almost missed the bus.
+  못 [들은] 척했어요. | 들어 | 들을래 = He pretended not to have heard.
+sort: Did it happen?
+  Yes: 결국 했어요 ; 하기로 해서 했어요
+  No: 할 뻔했어요 ; 하는 척했어요
+? 한번 가 볼 만해요 about a museum means | it is worth a visit | it is only open once a year | one nearly got lost in it | one should pretend to go | Praise, not too loud.
+talk: Asleep?
+  Mom: 민수야, 자니? | Minsuya, jani? | Minsu, are you asleep?
+  Minsu: 네, 자요. | Ne, jayo | Yes, I am.
+  Mom: 자는 척하지 말고 설거지해! | Janeun cheokhaji malgo seolgeojihae! | Stop pretending to sleep and wash up!
+order: A near miss.
+  길을 건너려고 했어요
+  차가 갑자기 왔어요
+  다칠 뻔했어요
+  다행히 괜찮아요
+
+= Only, even, as well as | 만, 밖에, 조차, 뿐만 아니라. | grammar
+|Word|Goes with|Example
+|만|any verb|물만 마셔요, only water
+|밖에|a **negative** verb|물밖에 없어요, nothing but water
+|조차|a negative, stronger|이름조차 몰라요, not even the name
+voc: Only and even
+  만 | man | only
+  밖에 | bakke | nothing but (with a negative)
+  조차 | jocha | not even
+  까지 | kkaji | even, up to
+  뿐만 아니라 | ppunman anira | not only ... but
+  마저 | majeo | even the last one
+match: Match the sentence and the sense.
+  천 원만 있어요 = I have only 1,000 won
+  천 원밖에 없어요 = I have no more than 1,000 won
+  천 원조차 없어요 = I have not even 1,000 won
+  천 원이나 있어요 = I have as much as 1,000 won
+gap: Choose the word.
+  한 명[밖에] 안 왔어요. | 만은 | 뿐 = Only one person came.
+  노래[뿐만 아니라] 춤도 잘 춰요. | 밖에 | 조차 = She not only sings but also dances well.
+build: Put the words in order.
+  시간이 십 분밖에 없어요. | Sigani sip bunbakke eopseoyo | There are only ten minutes left.
+  그 사람은 이름조차 몰라요. | Geu sarameun ireumjocha mollayo | I don’t even know that person’s name.
+sort: Positive or negative verb?
+  Positive: 만 ; 뿐만 아니라
+  Negative: 밖에 ; 조차
+? 한 시간이나 기다렸어요: how does the speaker feel? | an hour was long | an hour was short | an hour was just right | an hour has not passed yet | 이나 after a number: as much as.
+talk: Dinner for two
+  Tom: 달걀이 하나밖에 없어요. | Dalgyari hanabakke eopseoyo | There is only one egg.
+  Minsu: 밥은요? | Babeunyo? | And rice?
+  Tom: 밥조차 없어요. | Bapjocha eopseoyo | Not even rice.
+  Minsu: 그럼 전화기만 있으면 돼요. | Geureom jeonhwagiman isseumyeon dwaeyo | Then all we need is a phone.
+order: Less and less money.
+  만 원이나 있어요
+  천 원만 있어요
+  백 원밖에 없어요
+  십 원조차 없어요
+
+= Written hinges | -(으)며, -(으)므로, 따라서, 즉. | texts
+In reports and notices other hinges are used than in talk.
+|Talk|Writing
+|-고|-(으)며
+|-(으)니까|-(으)므로
+|그래서|따라서
+|그러니까|즉 (that is)
+|하지만|그러나
+voc: Hinges of writing
+  으며 | eumyeo | and (written)
+  므로 | meuro | since (written)
+  따라서 | ttaraseo | therefore
+  즉 | jeuk | that is
+  그러나 | geureona | but, however (written)
+  또한 | ttohan | moreover
+  반드시 | bandeusi | by all means
+match: Match talk and writing.
+  그래서 = 따라서
+  하지만 = 그러나
+  그리고 또 = 또한
+  꼭 = 반드시
+gap: Choose the hinge.
+  위험하[므로] 들어가지 마십시오. | 자고 | 네요 = As it is dangerous, please do not enter.
+  비가 많이 왔다. [따라서] 경기는 취소되었다. | 즉시 | 비록 = It rained heavily. Therefore the match was canceled.
+sort: Talk or writing?
+  Talk: 그래서 ; 니까 ; 꼭
+  Writing: 따라서 ; 므로 ; 반드시
+build: Put the words in order.
+  공사 중이므로 조심하십시오. | Gongsa jungimeuro josimhasipsio | As work is in progress, please take care.
+  또한 비용도 적게 든다. | Ttohan biyongdo jeokge deunda | Moreover, it costs little.
+? 십시오 at the end of a notice is | a very formal “please do” | a friendly word for children | a question about safety | the past of 하세요 | 주의하십시오.
+order: Build an argument in writing.
+  버스는 싸다
+  또한 자주 온다
+  그러나 느리다
+  따라서 지하철을 탄다
+
+= Look back: the last page of the guest book | Read shades of meaning. | read
+voc: The guest book
+  방명록 | bangmyeongnok | guest book
+  등산객 | deungsangaek | hiker
+  산장 | sanjang | mountain hut
+  길을 잃다 | gireul ilta | to lose one’s way
+  불빛 | bulbit | light (of a lamp)
+read: The hut
+  산장의 방명록에는 짧은 글이 많아요. “볼 만했어요.” “다시 오기로 했어요.” | Sanjangui bangmyeongnogeneun jjalbeun geuri manayo. “Bol manhaesseoyo.” “Dasi ogiro haesseoyo.” | In the guest book of the mountain hut there are many short entries. “Worth seeing.” “We have decided to come again.”
+  그런데 마지막 쪽에 긴 글이 있었어요. | Geureonde majimak jjoge gin geuri isseosseoyo | But on the last page there was a long one.
+  “어젯밤에 길을 잃을 뻔했습니다. 휴대폰은 꺼졌고 물밖에 없었습니다. 무섭지 않은 척했지만 아이도 알고 있었습니다.” | “Eojetbame gireul ireul ppeonhaetseumnida. Hyudaeponeun kkeojyeotgo mulbakke eopseotseumnida. Museopji aneun cheokhaetjiman aido algo isseotseumnida.” | “Last night we almost lost our way. The phone was dead and we had nothing but water. I pretended not to be afraid, but my child knew, too.”
+  “그때 멀리서 불빛이 보였습니다. 누가 창문에 등불을 켜 놓았습니다. 누구인지 알고 싶습니다.” | “Geuttae meolliseo bulbichi boyeotseumnida. Nuga changmune deungbureul kyeo noatseumnida. Nuguinji algo sipseumnida.” | “Then a light came into view in the distance. Someone had left a lamp burning in the window. I would like to know who it was.”
+  밑에 다른 글씨로 써 있었어요. “저도 옛날에 길을 잃은 적이 있어서요. 산장 할아버지.” | Mite dareun geulssiro sseo isseosseoyo. “Jeodo yennare gireul ireun jeogi isseoseoyo. Sanjang harabeoji.” | Below, in another hand, was written: “Because I, too, once lost my way. The old man of the hut.”
+order: Put the night in order.
+  길을 잃을 뻔했습니다
+  휴대폰이 꺼졌습니다
+  불빛이 보였습니다
+  산장에 도착했습니다
+  방명록에 썼습니다
+gap: Choose the form.
+  물[밖에] 없었습니다. | 만은 | 조차도를 = We had nothing but water.
+  등불을 켜 [놓았습니다]. | 뻔했습니다 | 버리자고 = Someone had left a lamp burning.
+match: Match the pattern and the sense.
+  볼 만해요 = worth seeing
+  오기로 했어요 = decided to come
+  잃을 뻔했어요 = almost lost
+  무섭지 않은 척했어요 = hid the fear
+? Why does the old man light the lamp every night? | he knows what it is to be lost | the law for huts demands it | he is afraid of the dark | he wants more guests to pay | 저도 길을 잃은 적이 있어서요.
+sort: Who wrote it?
+  The hiker: 누구인지 알고 싶습니다
+  The old man: 저도 길을 잃은 적이 있어서요
+build: Put the words in order.
+  멀리서 불빛이 보였습니다. | Meolliseo bulbichi boyeotseumnida | In the distance a light came into view.
+  누가 등불을 켜 놓았습니다. | Nuga deungbureul kyeo noatseumnida | Someone had left a lamp burning.

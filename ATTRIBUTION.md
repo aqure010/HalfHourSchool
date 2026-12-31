@@ -23,3 +23,7 @@ By the site owner's rule, no course quotes, retells or describes literature abou
 ## Chinese texts
 
 Quoted Chinese works are in the public domain: the Analects, the Laozi, the Zhuangzi and old fables, Tao Yuanming, Liu Yuxi, Tang and Song poems, and short passages first published before 1929 by Shen Yinmo, Hu Shi, Lu Xun and Zhu Ziqing. Later writers are only described. Stories marked "made for this lesson" and all translations were written for this course.
+
+## Korean texts
+
+Quoted Korean works are in the public domain: the preface of the Hunminjeongeum (1446, in modern wording), sijo of the 14th to 17th centuries, the first number of the Independent (1896), the declaration of 1919, and short passages first published before 1929 by Choe Nam-seon, Hyun Jin-geon, Bang Jeong-hwan, Choe Seo-hae, Kim Sowol and Yi Sang-hwa. Later writers are only described. Folk tales are retold, and stories marked "made for this lesson" and all translations were written for this course.

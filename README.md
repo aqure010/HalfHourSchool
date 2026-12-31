@@ -101,15 +101,13 @@ Learners write real pages and see them in a sandboxed frame (`public/frame.html`
 
 | Part | Status |
 |---|---|
-| Stage 1, First steps (categories 1-4): 80 lessons on Hangul, first sentences, daily life and getting around | Ready |
-| Stage 2, Telling about your life (categories 5-8): 80 lessons on past and future, comparing, can and must, word families, health, home, work and the feasts | Ready |
-| Stages 3-4 (categories 9-16) | Planned |
+| All 4 stages (categories 1-16), from the first letter to levels of politeness, news, folk tales, King Sejong's preface, sijo, translation and a work of your own: 320 lessons, 1,857 activities | Ready |
 
 Language lessons use `voc`, `glyphs`, `build`, `spell`, `gap`, `talk`, `read` and `letters` blocks (see `scripts/courses.mjs`). `WORDS=1 npm run build:courses` lists words that are used before a lesson teaches them. Speech comes from a voice on the learner's device.
 
 ### Next, in this order
 
-The rest of Korean, then French, Russian, German. Java is on hold until there is a way to run it on the page. The list with prerequisites is in `content/catalog.mjs`.
+French, Russian, German. Java is on hold until there is a way to run it on the page. The list with prerequisites is in `content/catalog.mjs`.
 
 ### Writing a course
 

@@ -1,0 +1,701 @@
+= The tale of the sun and moon | Read a first old tale. | read
+Folk tales, **옛날이야기**, open with 옛날 옛적에 and close with 잘 살았대요. All tales here are retold for this course.
+voc: 옛날 옛적에
+  옛날 옛적에 | yennal yetjeoge | once upon a time
+  호랑이 | horangi | tiger
+  고개 | gogae | mountain pass; head
+  남매 | nammae | brother and sister
+  밧줄 | batjul | rope
+  썩은 | sseogeun | rotten ...
+  수수밭 | susubat | millet field
+read: The rope from heaven
+  옛날 옛적에 어머니와 남매가 산속에 살았대요. 어머니는 떡을 팔았어요. | Yennal yetjeoge eomeoniwa nammaega sansoge saratdaeyo. Eomeonineun tteogeul parasseoyo | Once upon a time a mother and her two children lived in the mountains. She sold rice cakes.
+  고개에서 호랑이가 말했어요. “떡 하나 주면 안 잡아먹지!” 고개마다 떡을 달라고 했어요. | Gogaeeseo horangiga malhaesseoyo. “Tteok hana jumyeon an jabameokji!” Gogaemada tteogeul dallago haesseoyo | At the pass a tiger said, “Give me a rice cake and I won’t eat you!” At every pass he asked for one.
+  떡이 없어지자 호랑이는 어머니 옷을 입고 집에 갔어요. “애들아, 엄마 왔다. 문 열어라.” | Tteogi eopseojija horangineun eomeoni oseul ipgo jibe gasseoyo. “Aedeura, eomma watda. Mun yeoreora.” | When there were no more, the tiger put on the mother’s clothes and went to the house. “Children, Mom is back. Open the door.”
+  “손을 보여 주세요.” 손에 털이 있었어요! 남매는 나무 위로 도망갔어요. | “Soneul boyeo juseyo.” Sone teori isseosseoyo! Nammaeneun namu wiro domanggasseoyo | “Show us your hand.” There was fur on it! Brother and sister fled up a tree.
+  “하늘님, 저희를 살리시려면 새 밧줄을 내려 주세요.” 새 밧줄이 내려왔어요. 호랑이한테는 썩은 밧줄이 내려왔어요. | “Haneullim, jeohuireul sallisiryeomyeon sae batjureul naeryeo juseyo.” Sae batjuri naeryeowasseoyo. Horangihanteneun sseogeun batjuri naeryeowasseoyo | “Heaven, if you want to save us, let down a new rope.” A new rope came down. For the tiger there came a rotten one.
+  오빠는 달이 되고 동생은 해가 됐대요. | Oppaneun dari doego dongsaengeun haega dwaetdaeyo | The brother became the moon, they say, and the sister the sun.
+order: Put the tale in order.
+  떡 하나 주면 안 잡아먹지
+  엄마 왔다, 문 열어라
+  나무 위로 도망갔어요
+  밧줄이 내려왔어요
+  해와 달이 됐대요
+gap: Choose the form.
+  떡 하나 [주면] 안 잡아먹지! | 주지만 | 주려고 = Give me one rice cake and I won’t eat you!
+  오빠는 달이 [됐대요]. | 됐냐고 | 되자고 = The brother became the moon, they say.
+match: Match the sign and the thought.
+  털이 있는 손 = that is not Mom
+  새 밧줄 = heaven helps
+  썩은 밧줄 = heaven judges
+  고개마다 = he never has enough
+? Why do tales end in -대요? | the teller passes on what he has heard | the teller himself was there and saw it | it is the form for children’s questions | it is an order to go to sleep | “So they say.”
+sort: Who?
+  호랑이: 떡을 달라고 하다 ; 엄마 옷을 입다
+  남매: 손을 보여 달라고 하다 ; 나무에 올라가다
+
+= The dutiful daughter | Sim Cheong, a tale of a child’s devotion. | read
+voc: The daughter
+  효녀 | hyonyeo | devoted daughter
+  눈이 멀다 | nuni meolda | to be blind
+  쌀 | ssal | rice (uncooked)
+  바다 | bada | sea
+  연꽃 | yeonkkot | lotus flower
+  잔치 | janchi | feast
+  용왕 | yongwang | dragon king of the sea
+read: Sim Cheong
+  심청의 아버지는 앞을 못 보셨어요. 심청은 어렸을 때부터 아버지를 모셨어요. | Simcheongui abeojineun apeul mot bosyeosseoyo. Simcheongeun eoryeosseul ttaebuteo abeojireul mosyeosseoyo | Sim Cheong’s father could not see. From childhood she took care of him.
+  쌀 삼백 석을 바치면 눈을 뜰 수 있다는 말을 들었어요. 심청은 쌀을 받고 배를 탔어요. | Ssal sambaek seogeul bachimyeon nuneul tteul su itdaneun mareul deureosseoyo. Simcheongeun ssareul batgo baereul tasseoyo | She heard that he could see again if three hundred sacks of rice were offered. For the rice she went aboard a ship.
+  뱃사람들은 바다의 용왕에게 바칠 사람이 필요했어요. 심청은 바다에 들어갔어요. | Baetsaramdeureun badaui yongwangege bachil sarami piryohaesseoyo. Simcheongeun badae deureogasseoyo | The sailors needed someone to give to the dragon king of the sea. Sim Cheong went into the sea.
+  용왕은 심청의 마음에 감동해서 연꽃에 태워 돌려보냈어요. 심청은 왕비가 됐어요. | Yongwangeun simcheongui maeume gamdonghaeseo yeonkkoche taewo dollyeobonaesseoyo. Simcheongeun wangbiga dwaesseoyo | The dragon king was moved by her heart and sent her back in a lotus flower. She became queen.
+  왕비는 앞을 못 보는 사람들을 위해 잔치를 열었어요. “아버지!” “이 목소리는 ... 청이냐?” 그 순간 아버지가 눈을 떴어요. | Wangbineun apeul mot boneun saramdeureul wihae janchireul yeoreosseoyo. “Abeoji!” “I moksorineun ... Cheonginya?” Geu sungan abeojiga nuneul tteosseoyo | The queen gave a feast for all who could not see. “Father!” “That voice ... is it you, Cheong?” At that moment her father opened his eyes.
+order: Put the tale in order.
+  쌀 삼백 석
+  바다
+  연꽃
+  잔치
+  아버지가 눈을 떴어요
+match: Match the thing and its part in the tale.
+  쌀 = the price
+  용왕 = is moved by her heart
+  연꽃 = brings her back
+  목소리 = tells him who she is
+gap: Choose the form.
+  눈을 뜰 [수] 있다는 말을 들었어요. | 줄이 | 때 = She heard that he could see again.
+  [앞을 못 보는] 사람들을 위해 잔치를 열었어요. | 앞을 못 봐서 | 앞을 볼 때 = She gave a feast for people who could not see.
+? How does the queen look for her father? | she invites all who are blind | she sends soldiers to every house | she asks the dragon king | she writes to the sailors | He must come, sooner or later.
+sort: What does each give?
+  심청: 목숨 ; 잔치
+  용왕: 연꽃
+build: Put the words in order.
+  심청은 어렸을 때부터 아버지를 모셨어요. | Simcheongeun eoryeosseul ttaebuteo abeojireul mosyeosseoyo | From childhood Sim Cheong took care of her father.
+  그 순간 아버지가 눈을 떴어요. | Geu sungan abeojiga nuneul tteosseoyo | At that moment her father opened his eyes.
+
+= The rabbit’s liver | Wit saves a life. | read
+voc: Under the sea
+  토끼 | tokki | rabbit
+  거북이 | geobugi | turtle
+  간 | gan | liver
+  병이 나다 | byeongi nada | to fall ill
+  속다 | sokda | to be fooled
+  꾀 | kkoe | trick, ready wit
+  육지 | yukji | dry land
+read: The liver on the rock
+  용왕이 병이 났어요. 의사는 토끼의 간을 먹어야 낫는다고 했어요. | Yongwangi byeongi nasseoyo. Uisaneun tokkiui ganeul meogeoya nanneundago haesseoyo | The dragon king fell ill. The doctor said he would only get well by eating a rabbit’s liver.
+  거북이가 육지로 올라가서 토끼에게 바다 구경을 가자고 했어요. | Geobugiga yukjiro ollagaseo tokkiege bada gugyeongeul gajago haesseoyo | The turtle went up on land and invited a rabbit to come and see the sea.
+  용궁에 도착하자마자 토끼는 속은 것을 알았어요. 그런데 웃으면서 말했어요. | Yonggunge dochakhajamaja tokkineun sogeun geoseul arasseoyo. Geureonde useumyeonseo malhaesseoyo | As soon as he reached the palace the rabbit knew he had been fooled. But he said with a smile:
+  “아이고, 진작 말씀하시지요! 간은 바위 위에 말리려고 놓고 왔습니다.” | “Aigo, jinjak malsseumhasijiyo! Ganeun bawi wie malliryeogo noko watseumnida.” | “Oh dear, had you only told me sooner! I left my liver on a rock to dry.”
+  거북이는 토끼를 다시 육지로 데려다줬어요. 토끼는 뛰어내리면서 소리쳤어요. “간을 빼 놓고 다니는 동물이 어디 있냐!” | Geobugineun tokkireul dasi yukjiro deryeodajwosseoyo. Tokkineun ttwieonaerimyeonseo sorichyeosseoyo. “Ganeul ppae noko danineun dongmuri eodi innya!” | The turtle took him back to land. Jumping off, the rabbit shouted, “What animal walks about without its liver!”
+order: Put the tale in order.
+  용왕이 병이 났어요
+  거북이가 토끼를 데려왔어요
+  토끼가 간을 놓고 왔다고 했어요
+  다시 육지로 갔어요
+  토끼가 도망갔어요
+match: Match the animal and the trait.
+  용왕 = ill and hopeful
+  거북이 = loyal, not quick
+  토끼 = quick of wit
+  의사 = knows only one remedy
+gap: Choose the form.
+  간을 바위 위에 [놓고] 왔습니다. | 놓을 | 놓는 = I left my liver on a rock.
+  토끼는 [속은] 것을 알았어요. | 속을 | 속이 = The rabbit knew that he had been fooled.
+? What saves the rabbit? | a calm lie, told with a smile | the pity of the dragon king | a swift boat that is waiting for him at the palace | the help of a fish | 꾀!
+sort: True or a trick?
+  Trick: 간을 바위 위에 놓고 왔습니다 ; 바다 구경을 갑시다
+  True: 용왕이 병이 났어요
+talk: Two views
+  Suji: 거북이가 불쌍해요. 열심히 했는데. | Geobugiga bulssanghaeyo. Yeolsimhi haenneunde | I feel sorry for the turtle. He tried so hard.
+  Tom: 저는 토끼 편이에요. 간은 하나잖아요. | Jeoneun tokki pyeonieyo. Ganeun hanajanayo | I am on the rabbit’s side. One has only one liver, after all.
+
+= The goblin’s club | Kind and greedy, once more. | read
+voc: The goblins
+  도깨비 | dokkaebi | goblin
+  방망이 | bangmangi | club
+  개암 | gaeam | hazelnut
+  나무꾼 | namukkun | woodcutter
+  지붕 | jibung | roof
+  혼나다 | honnada | to be punished, scolded
+read: Crack!
+  착한 나무꾼이 산에서 개암을 주웠어요. “이건 할아버지, 이건 어머니, 이건 내 것.” | Chakhan namukkuni saneseo gaeameul juwosseoyo. “Igeon harabeoji, igeon eomeoni, igeon nae geot.” | A good woodcutter found hazelnuts on the mountain. “This one is for Grandfather, this one for Mother, this one for me.”
+  밤이 돼서 빈집에서 자는데 도깨비들이 왔어요. “금 나와라, 뚝딱! 은 나와라, 뚝딱!” | Bami dwaeseo binjibeseo janeunde dokkaebideuri wasseoyo. “Geum nawara, ttukttak! Eun nawara, ttukttak!” | Night fell, and he slept in an empty house. Then goblins came. “Come out, gold, tock-tock! Come out, silver, tock-tock!”
+  배가 고파진 나무꾼은 개암을 깨물었어요. 딱! “지붕이 무너진다!” 도깨비들은 방망이를 두고 도망갔어요. | Baega gopajin namukkuneun gaeameul kkaemureosseoyo. Ttak! “Jibungi muneojinda!” Dokkaebideureun bangmangireul dugo domanggasseoyo | The woodcutter grew hungry and bit on a hazelnut. Crack! “The roof is falling!” The goblins ran off and left the club.
+  욕심쟁이가 이 이야기를 듣고 똑같이 했어요. “이건 내 것, 이것도 내 것.” 딱! | Yoksimjaengiga i iyagireul deutgo ttokgachi haesseoyo. “Igeon nae geot, igeotdo nae geot.” Ttak! | A greedy man heard of it and did the same. “This one is mine, and this one is mine, too.” Crack!
+  “아, 어제 그 사람이다!” 욕심쟁이는 혼나고 돌아왔어요. | “A, eoje geu saramida!” Yoksimjaengineun honnago dorawasseoyo | “Ah, that is the man of yesterday!” The greedy one came home well punished.
+order: Put the tale in order.
+  개암을 주웠어요
+  도깨비들이 왔어요
+  딱!
+  방망이를 두고 도망갔어요
+  욕심쟁이가 똑같이 했어요
+sort: Whose words?
+  나무꾼: 이건 할아버지, 이건 어머니
+  욕심쟁이: 이건 내 것, 이것도 내 것
+  도깨비: 금 나와라, 뚝딱!
+match: Match the sound and the meaning.
+  뚝딱 = the club makes gold
+  딱 = a nut cracks
+  후다닥 = goblins run
+  쿨쿨 = he sleeps
+gap: Choose the form.
+  빈집에서 [자는데] 도깨비들이 왔어요. | 잘게 | 자라고 = He was sleeping in an empty house when goblins came.
+  지붕이 [무너진다]! | 무너지자 | 무너질래 = The roof is falling!
+? How do we know at once who is good? | by the order in which he shares the nuts | by the clothes that the two men wear | by the size of the two houses | by the words of the goblins | Grandfather first, himself last.
+build: Put the words in order.
+  도깨비들은 방망이를 두고 도망갔어요. | Dokkaebideureun bangmangireul dugo domanggasseoyo | The goblins ran off and left the club.
+  이건 어머니 것이에요. | Igeon eomeoni geosieyo | This one is for Mother.
+
+= Look back: tell a tale | Use the formulas of the teller. | talk
+voc: The teller’s tools
+  살았대요 | saratdaeyo | lived, they say
+  그러던 어느 날 | geureodeon eoneu nal | then one day
+  그러자 | geureoja | at that
+  교훈 | gyohun | moral, lesson
+  끝 | kkeut | the end
+  행복하게 | haengbokhage | happily
+order: The frame of a tale.
+  옛날 옛적에
+  그러던 어느 날
+  그러자
+  마침내
+  행복하게 살았대요
+match: Match the tale and its lesson.
+  흥부와 놀부 = kindness without a plan is rewarded
+  토끼의 간 = wit saves
+  도깨비방망이 = greed is punished
+  해와 달 = look at the hand before you open
+gap: Choose the formula.
+  [옛날 옛적에] 한 나무꾼이 살았대요. | 그러자 | 끝으로는 = Once upon a time there lived a woodcutter.
+  두 사람은 [행복하게] 살았대요. | 행복한 | 행복이 = The two lived happily ever after.
+talk: The very short tale
+  Child: 할머니, 옛날이야기 해 주세요! | Halmeoni, yennariyagi hae juseyo! | Grandma, tell me a story!
+  Grandmother: 옛날 옛적에 이야기를 좋아하는 아이가 있었대. | Yennal yetjeoge iyagireul joahaneun aiga isseotdae | Once upon a time there was a child who loved stories.
+  Child: 그래서요? | Geuraeseoyo? | And then?
+  Grandmother: 이야기를 듣다가 잠이 들었대. 끝. | Iyagireul deutdaga jami deureotdae. Kkeut | It fell asleep while listening. The end.
+? A second teller changes the end of the tale. May he? | yes, tales live by being retold | no, the words are fixed by law | yes, but only if he is a teacher | no, for the first teller was there | Each region has its own version.
+sort: Opening, turn or close?
+  Opening: 옛날 옛적에
+  Turn: 그러던 어느 날 ; 그러자
+  Close: 행복하게 살았대요
+build: Put the words in order.
+  이야기를 듣다가 잠이 들었대요. | Iyagireul deutdaga jami deureotdaeyo | It fell asleep while listening, they say.
+  옛날에 호랑이가 살았대요. | Yennare horangiga saratdaeyo | Once there lived a tiger, they say.
+
+= Before Hangul | A people that wrote in another language. | texts
+Until the 15th century Koreans wrote mostly in **classical Chinese**. Only those with years to study could read. A farmer could not read a law, nor a mother write to her son.
+voc: Before
+  세종대왕 | Sejongdaewang | King Sejong the Great (ruled 1418–1450)
+  백성 | baekseong | the people, common folk
+  한자 | hanja | Chinese characters
+  양반 | yangban | nobleman (of old Korea)
+  농부 | nongbu | farmer
+  법 | beop | law
+  어렵다 | eoryeopda | to be difficult
+match: Match the person and the script.
+  양반 = 한자를 배운다
+  농부 = 읽을 수 없다
+  세종대왕 = 새 글자를 만든다
+  오늘의 아이 = 한글을 배운다
+gap: Choose the word.
+  [백성]은 한자를 읽을 수 없었다. | 양반 | 왕이 = The common people could not read Chinese characters.
+  한자는 배우기 [어려웠다]. | 쉬웠다가 | 많았다 = Chinese characters were hard to learn.
+order: Put the history in order.
+  한자로만 글을 썼다
+  1443년에 한글을 만들었다
+  1446년에 백성에게 알렸다
+  지금은 모두 한글을 쓴다
+sort: Then or now?
+  Then: 글은 양반의 것이었다 ; 농부는 편지를 못 썼다
+  Now: 누구나 읽을 수 있다
+? Why was it not enough to teach everybody Chinese characters? | a farmer had no years to spare for it | the king did not like their shape | there were no brushes in the country | the characters were a secret | And they did not fit Korean sounds and endings.
+build: Put the words in order.
+  농부는 법을 읽을 수 없었다. | Nongbuneun beobeul ilgeul su eopseotda | The farmer could not read the law.
+  왕은 백성을 불쌍히 여겼다. | Wangeun baekseongeul bulssanghi yeogyeotda | The king felt pity for the people.
+> The tale that the king saw farmers unable to read a warning picture-book is true in spirit: such a book, with pictures, was printed in 1434.
+
+= The king’s preface | Read the most famous sentence on Hangul. | texts
+In 1446 the new letters were published as **훈민정음**, “the right sounds to teach the people”. The king’s preface, here in today’s spelling and wording:
+voc: The preface
+  훈민정음 | hunminjeongeum | the right sounds to teach the people
+  달라 | dalla | being different
+  통하다 | tonghada | to get through, to communicate
+  뜻을 펴다 | tteuseul pyeoda | to unfold one’s meaning
+  가엾게 | gayeopge | with pity
+  스물여덟 | seumuryeodeol | twenty-eight
+  편안하게 | pyeonanhage | with ease
+read: 1446
+  우리나라 말이 중국과 달라 한자와는 서로 통하지 아니하므로, | Urinara mari Junggukgwa dalla hanjawaneun seoro tonghaji anihameuro, | The speech of our land differs from that of China and does not flow into its characters;
+  백성이 말하고자 하는 바가 있어도 끝내 제 뜻을 펴지 못하는 사람이 많다. | Baekseongi malhagoja haneun baga isseodo kkeunnae je tteuseul pyeoji motaneun sarami manta | therefore many among the people have something to say and in the end cannot unfold their meaning.
+  내가 이를 가엾게 여겨 새로 스물여덟 글자를 만드니, | Naega ireul gayeopge yeogyeo saero seumuryeodeol geuljareul mandeuni, | I have felt pity for this, and newly made twenty-eight letters,
+  사람마다 쉽게 익혀 날마다 쓰는 데 편안하게 하고자 할 따름이다. | Sarammada swipge ikyeo nalmada sseuneun de pyeonanhage hagoja hal ttareumida | wishing only that everyone may learn them easily and use them with ease day by day.
+match: Match the old phrase and the plain one.
+  아니하므로 = 않으니까
+  말하고자 하는 바 = 말하고 싶은 것
+  사람마다 = 모든 사람이
+  할 따름이다 = 할 뿐이다
+order: The thought of the preface.
+  말이 중국과 다르다
+  백성이 뜻을 펴지 못한다
+  왕이 가엾게 여긴다
+  글자를 만든다
+  쉽게 익혀 날마다 쓴다
+gap: Choose the word.
+  새로 스물여덟 [글자]를 만드니 | 백성 | 나라 = I have newly made twenty-eight letters
+  사람마다 쉽게 [익혀] | 가엾게 | 통하지 = that everyone may learn them easily
+sort: Reason or aim?
+  Reason: 말이 중국과 다르다 ; 뜻을 펴지 못한다
+  Aim: 쉽게 익히다 ; 편안하게 쓰다
+? Which three feelings carry the preface? | independence, compassion, usefulness | anger, pride and the wish for war | sadness, doubt and a hope for fame | joy, thanks and love of beauty | Our speech is our own; I pity; for daily use.
+build: Put the words in order.
+  우리나라 말이 중국과 다르다. | Urinara mari Junggukgwa dareuda | The speech of our land differs from that of China.
+  사람마다 쉽게 익힌다. | Sarammada swipge ikinda | Everyone learns it easily.
+
+= How the letters were thought | Mouth, sky, earth, man. | texts
+In 1940 the lost handbook of 1446 was found. It explains the design: consonants draw the **speech organs**, vowels are made of three signs: sky ㆍ, earth ㅡ, man ㅣ.
+voc: The design
+  입술 | ipsul | lips
+  혀 | hyeo | tongue
+  목구멍 | mokgumeong | throat
+  하늘 | haneul | sky
+  땅 | ttang | earth
+  획 | hoek | stroke
+  모양 | moyang | shape
+match: Match the letter and its picture.
+  ㄱ = the back of the tongue closes the throat
+  ㄴ = the tip of the tongue touches the gum
+  ㅁ = the shape of the mouth
+  ㅅ = a tooth
+  ㅇ = the throat
+sort: Which family?
+  Tongue tip: ㄴ ; ㄷ ; ㅌ
+  Lips: ㅁ ; ㅂ ; ㅍ
+  Throat: ㅇ ; ㅎ
+order: Add strokes, add strength.
+  ㄴ
+  ㄷ
+  ㅌ
+  ㄸ
+gap: Choose the word.
+  ㅁ은 [입]의 모양이다. | 하늘 | 땅 = ㅁ is the shape of the mouth.
+  획을 하나 더하면 [소리]가 세진다. | 모양을 | 혀 = When one adds a stroke the sound becomes stronger.
+? What is unusual about Hangul among the world’s scripts? | we know who made it, when, and why | it is the oldest script still in use | it is written without any vowels | it has a letter for every word | Most scripts grew; this one was designed.
+build: Put the words in order.
+  자음은 입과 혀의 모양이다. | Jaeumeun ipgwa hyeoui moyangida | The consonants are the shape of mouth and tongue.
+  모음은 하늘과 땅과 사람이다. | Moeumeun haneulgwa ttanggwa saramida | The vowels are sky, earth and man.
+read: A pupil’s poem, made for this lesson
+  입을 다물면 ㅁ, 웃으면 ㅣ. | Ibeul damulmyeon ㅁ, useumyeon ㅣ | Close your lips: ㅁ. Smile: ㅣ.
+  혀를 올리면 ㄴ, 놀라면 ㅇ. | Hyeoreul ollimyeon ㄴ, nollamyeon ㅇ | Lift your tongue: ㄴ. Be surprised: ㅇ.
+  내 얼굴이 공책이네. | Nae eolguri gongchaegine | Why, my face is a notebook!
+
+= The long road of Hangul | From “women’s letters” to the newspaper. | texts
+Scholars protested in 1444: why leave the great script of China? For centuries nobles looked down on Hangul. But women, monks and storytellers used it: letters, songs, novels. In 1896 the newspaper **독립신문** appeared in Hangul only.
+voc: The road
+  반대하다 | bandaehada | to oppose
+  편지 | pyeonji | letter
+  소설 | soseol | novel
+  독립신문 | dongnipsinmun | The Independent (newspaper, 1896)
+  상하귀천 | sanghagwicheon | high and low, noble and humble
+  국문 | gungmun | the national script (old name of Hangul)
+read: From the first number, April 7, 1896 (today’s spelling)
+  우리 신문이 한문은 아니 쓰고 다만 국문으로만 쓰는 것은 | Uri sinmuni hanmuneun ani sseugo daman gungmuneuroman sseuneun geoseun | That our newspaper uses no Chinese but only the national script
+  상하귀천이 다 보게 함이라. | Sanghagwicheoni da boge hamira | is so that high and low may all read it.
+match: Match the year and the event.
+  1443 = the letters are made
+  1446 = the letters are published
+  1896 = a newspaper in Hangul only
+  1940 = the lost handbook is found
+order: Put the road in order.
+  학자들이 반대했다
+  여자들이 편지를 한글로 썼다
+  독립신문이 나왔다
+  한글날이 생겼다
+sort: For or against Hangul?
+  For: 세종대왕 ; 편지를 쓰는 어머니 ; 독립신문
+  Against: 1444년의 학자들
+gap: Choose the word.
+  어머니들은 한글로 [편지]를 썼다. | 신문이 | 법 = Mothers wrote letters in Hangul.
+  상하귀천이 다 [보게] 하려고 국문으로 썼다. | 반대 | 못 = They wrote in the national script so that high and low might read it.
+? What does 상하귀천 say in four syllables? | above, below, precious, humble: everybody | east, west, south, north: everywhere | spring, summer, fall and winter: always | father, mother, brother, sister: the family | All ranks.
+build: Put the words in order.
+  독립신문은 한글로만 썼다. | Dongnipsinmuneun Hangeulloman sseotda | The Independent was written in Hangul only.
+  여자들은 한글로 소설을 읽었다. | Yeojadeureun Hangeullo soseoreul ilgeotda | Women read novels in Hangul.
+
+= Look back: a letter in a grave | Read about a mother’s voice. | read
+Old letters in Hangul have been found in graves of the 16th century, some of them from children to parents, from mothers to sons. The letter below is **invented for this lesson**, in their spirit.
+voc: The letter
+  아들 | adeul | son
+  추위 | chuwi | the cold
+  솜옷 | somot | padded coat
+  글씨 | geulssi | handwriting
+  답장 | dapjang | reply
+  걱정 | geokjeong | worry
+read: To my son in the capital
+  아들 보아라. 글을 배운 지 한 달이라 글씨가 밉다. | Adeul boara. Geureul baeun ji han darira geulssiga mipda | To my son. I have been learning to write for a month, and my hand is ugly.
+  네가 떠난 후 첫눈이 왔다. 솜옷을 보내니 아끼지 말고 입어라. | Nega tteonan hu cheonnuni watda. Somoseul bonaeni akkiji malgo ibeora | Since you left the first snow has fallen. I am sending a padded coat; wear it, don’t save it.
+  네 아버지는 “편지가 길다”고 하신다. 말은 안 하셔도 날마다 문밖을 보신다. | Ne abeojineun “pyeonjiga gilda”go hasinda. Mareun an hasyeodo nalmada munbakkeul bosinda | Your father says, “The letter is long.” He does not speak of it, but every day he looks out of the gate.
+  예전에는 남에게 써 달라고 했다. 이제 내 손으로 쓴다. 답장은 짧아도 된다. 네 글씨만 보면 된다. | Yejeoneneun namege sseo dallago haetda. Ije nae soneuro sseunda. Dapjangeun jjalbado doenda. Ne geulssiman bomyeon doenda | Once I had to ask others to write for me. Now I write with my own hand. Your answer may be short. It is enough to see your writing.
+order: Put the letter in order.
+  글씨가 밉다
+  첫눈이 왔다
+  솜옷을 보낸다
+  아버지는 날마다 문밖을 보신다
+  답장은 짧아도 된다
+match: Match the line and what is felt.
+  아끼지 말고 입어라 = you are worth it
+  날마다 문밖을 보신다 = he misses you
+  이제 내 손으로 쓴다 = I am proud
+  글씨만 보면 된다 = just let me know you live
+gap: Choose the form.
+  아끼지 [말고] 입어라. | 않고는도 | 못해 = Wear it, don’t save it.
+  답장은 짧아[도] 된다. | 서 | 면 = Your answer may be short.
+? What did Hangul give this woman? | a voice of her own over a distance | a better coat for her son | a place at the king’s court | the latest news from the capital and the court | 이제 내 손으로 쓴다.
+sort: Said or left unsaid?
+  Said: 편지가 길다 ; 글씨가 밉다
+  Unsaid: 아버지가 아들을 그리워한다
+build: Put the words in order.
+  이제 내 손으로 편지를 쓴다. | Ije nae soneuro pyeonjireul sseunda | Now I write letters with my own hand.
+  네가 떠난 후 첫눈이 왔다. | Nega tteonan hu cheonnuni watda | Since you left the first snow has fallen.
+
+= A lucky day | Hyun Jin-geon’s rickshaw man, 1924. | texts
+**운수 좋은 날**, “A Lucky Day”, by Hyun Jin-geon (1900–1943) is one of the first great modern stories. A poor rickshaw man in Seoul earns more in one rainy day than in weeks. But he is afraid to go home, where his wife lies ill. The luck of the title is bitter.
+voc: The story
+  운수 | unsu | luck, fortune
+  인력거꾼 | illyeokgeokkun | rickshaw man
+  흐리다 | heurida | to be cloudy
+  추적추적 | chujeokchujeok | (rain) drearily, steadily
+  벌다 | beolda | to earn
+  설렁탕 | seolleongtang | beef-bone soup
+  불안하다 | buranhada | to be uneasy
+read: The first sentence (1924)
+  새침하게 흐린 품이 눈이 올 듯하더니 | Saechimhage heurin pumi nuni ol deuthadeoni | The sky, sullen and gray, had looked like snow,
+  눈은 아니 오고 얼다가 만 비가 추적추적 내리는 날이었다. | Nuneun ani ogo eoldaga man biga chujeokchujeok naerineun narieotda | but no snow came; it was a day when half-frozen rain kept dripping down.
+match: Match the detail and what it does.
+  얼다가 만 비 = the day itself is undecided
+  돈을 많이 벌다 = luck on the outside
+  집에 가기가 무섭다 = fear on the inside
+  설렁탕 = what she had wished for
+order: The arc of the story.
+  비가 내린다
+  손님이 자꾸 온다
+  불안해진다
+  설렁탕을 산다
+  집은 조용하다
+gap: Choose the word.
+  눈이 올 [듯하더니] 비가 내렸다. | 뻔했고도 | 자마자 = It had looked like snow, but rain fell.
+  얼다가 [만] 비가 내렸다. | 못 | 밖 = Rain that had half frozen was falling.
+sort: Luck or shadow?
+  Luck: 손님이 많다 ; 돈을 번다
+  Shadow: 흐린 하늘 ; 불안한 마음 ; 조용한 집
+? Why is the soup so sad at the end? | it comes too late | it has grown too salty on the way | it was bought with stolen money | the shop had given him the wrong one | He brings the wish home, and the house is silent.
+build: Put the words in order.
+  추적추적 비가 내리는 날이었다. | Chujeokchujeok biga naerineun narieotda | It was a day of steady, dreary rain.
+  그는 집에 가기가 무서웠다. | Geuneun jibe gagiga museowotda | He was afraid to go home.
+
+= A sleeping child | Bang Jeong-hwan, friend of children, 1924. | texts
+**방정환** (1899–1931) gave new life to the word **어린이**, a respectful name for a child, and helped to found Children’s Day. In an essay of 1924 he watches a child asleep.
+voc: The essay
+  어린이 | eorini | child (respectful)
+  무릎 | mureup | knee, lap
+  편안히 | pyeonanhi | peacefully
+  낮잠 | natjam | nap
+  달게 자다 | dalge jada | to sleep sweetly
+  평화 | pyeonghwa | peace
+read: The first lines (1924)
+  어린이가 잠을 잔다. | Eoriniga jameul janda | A child is asleep.
+  내 무릎 앞에 편안히 누워서 낮잠을 달게 자고 있다. | Nae mureup ape pyeonanhi nuwoseo natjameul dalge jago itda | Lying peacefully before my knees it is sweetly taking its nap.
+match: Match the word and the thought behind it.
+  어린이 = a small person, not a small thing
+  편안히 = nothing to fear
+  달게 = sleep tastes sweet
+  낮잠 = in bright day
+gap: Choose the form.
+  편안히 [누워서] 자고 있다. | 눕어서 | 눕고도는 = It is lying peacefully, asleep.
+  아이가 낮잠을 [달게] 잔다. | 달은 | 다는 = The child is sleeping sweetly.
+order: How the essay moves.
+  a child sleeps
+  one looks closer
+  one grows quiet oneself
+  one thinks of peace
+sort: Words for a child: which are respectful?
+  Respectful: 어린이
+  Everyday: 아이 ; 애
+? In 1923 he wrote to grown-ups: speak politely to children. Why was that new? | children were ordered about, not addressed | children had never been in school before | polite forms had just been invented | nobody had written for grown-ups yet | He gave them 존댓말.
+build: Put the words in order.
+  어린이가 잠을 잔다. | Eoriniga jameul janda | A child is asleep.
+  아이는 낮잠을 자고 있다. | Aineun natjameul jago itda | The child is taking a nap.
+talk: Children’s Day
+  Child: 어린이날은 누가 만들었어요? | Eorininareun nuga mandeureosseoyo? | Who made Children’s Day?
+  Teacher: 방정환 선생님이요. | Bangjeonghwan seonsaengnimiyo | Bang Jeong-hwan did.
+  Child: 그럼 어른날은요? | Geureom eoreunnareunyo? | And Grown-ups’ Day?
+  Teacher: 나머지 삼백육십사 일이요. | Nameoji sambaengnyuksipsa iriyo | The other three hundred and sixty-four.
+
+= A letter of escape | Choe Seo-hae and the poor, 1925. | texts
+**최서해** (1901–1932) had been a laborer and a wanderer in Manchuria. His **탈출기**, “Record of an Escape” (1925), is a letter to a friend who asks why he has left his family. He tells how hunger drove them, and how he came to believe that not laziness but the order of things was to blame.
+voc: The letter
+  수삼 차 | susam cha | several times (old)
+  반갑게 | bangapge | gladly
+  회답 | hoedap | reply (older word)
+  굶다 | gumda | to go hungry
+  떠나다 | tteonada | to leave
+  가난 | ganan | poverty
+read: The opening (1925)
+  김 군! 수삼 차 편지는 반갑게 받았다. | Gim gun! Susam cha pyeonjineun bangapge badatda | Dear Kim! I have gladly received your several letters.
+  그러나 한 번도 회답치 못하였다. | Geureona han beondo hoedapchi motayeotda | But not once have I been able to answer.
+match: Match old and new wording.
+  회답 = 답장
+  못하였다 = 못했다
+  수삼 차 = 여러 번
+  군 = 씨, for a younger man
+gap: Choose the word.
+  한 [번]도 회답치 못하였다. | 개 | 명 = Not once have I been able to answer.
+  편지는 [반갑게] 받았다. | 가난하게만 | 굶게 = I have gladly received the letters.
+sort: Letter form or story content?
+  Form: 김 군! ; 편지는 받았다
+  Content: 가난 ; 굶는 식구
+order: How the letter works.
+  he greets
+  he admits his silence
+  he tells of hunger
+  he explains his choice
+? Why tell a story as a letter? | the reader feels spoken to, like the friend | a letter is always shorter than a story | letters did not have to be printed | the writer had no other paper | “Dear Kim” is also you.
+build: Put the words in order.
+  나는 한 번도 답장하지 못했다. | Naneun han beondo dapjanghaji motaetda | I have not been able to answer even once.
+  편지는 반갑게 받았다. | Pyeonjineun bangapge badatda | I gladly received the letter.
+
+= The declaration of 1919 | A text in the high style. | texts
+On March 1, 1919, under Japanese rule, thirty-three men signed a declaration of independence, and people all over Korea marched without weapons. March 1 is a holiday, **삼일절**.
+voc: High style
+  선언하다 | seoneonhada | to declare
+  독립국 | dongnipguk | independent country
+  자주민 | jajumin | a self-governing people
+  오등 | odeung | we (very old, formal)
+  만세 | manse | long live! hurrah
+  평화적 | pyeonghwajeok | peaceful
+read: The first sentence (1919)
+  오등은 자에 아 조선의 독립국임과 | Odeungeun jae a joseonui dongnipgugimgwa | We hereby declare that our Korea is an independent country
+  조선인의 자주민임을 선언하노라. | Joseoninui jajuminimeul seoneonhanora | and that Koreans are a self-governing people.
+match: Match the old word and today’s.
+  오등 = 우리
+  자에 = 이에, 여기에서
+  아 조선 = 우리 조선
+  선언하노라 = 선언한다
+order: From oldest to plainest.
+  오등은 자에 선언하노라
+  우리는 이에 선언한다
+  우리는 선언합니다
+  우리가 말할게요
+gap: Choose the word.
+  삼월 일일은 [삼일절]이다. | 한글날 | 설날 = March 1 is Independence Movement Day.
+  우리는 [독립국]이다. | 만세를 | 오등 = We are an independent country.
+sort: High or plain?
+  High: 선언하노라 ; 오등
+  Plain: 말해요 ; 우리
+? Marchers carried no weapons, only flags and one word. Which? | 만세! | 안녕! | 화이팅! | 여보세요! | “Ten thousand years!”
+build: Put the words in order.
+  사람들은 만세를 불렀다. | Saramdeureun mansereul bulleotda | The people shouted “Manse!”
+  그들은 무기가 없었다. | Geudeureun mugiga eopseotda | They had no weapons.
+
+= Look back: the opening line | What a first sentence can do. | texts
+voc: First sentences
+  첫 문장 | cheot munjang | first sentence
+  분위기 | bunwigi | atmosphere
+  독자 | dokja | reader
+  작가 | jakga | author
+  시대 | sidae | era
+  배경 | baegyeong | background, setting
+match: Match the first line and the work.
+  새침하게 흐린 품이 눈이 올 듯하더니 = 운수 좋은 날
+  어린이가 잠을 잔다 = 방정환의 수필
+  김 군! 편지는 반갑게 받았다 = 탈출기
+  오등은 자에 선언하노라 = 독립 선언서
+  옛날 옛적에 = 옛날이야기
+sort: What opens the text?
+  Weather: 새침하게 흐린 품이
+  A person addressed: 김 군!
+  A quiet picture: 어린이가 잠을 잔다
+gap: Choose the word.
+  첫 [문장]이 분위기를 만든다. | 시대가 | 독자 = The first sentence creates the atmosphere.
+  이 이야기의 [배경]은 1920년대 서울이다. | 작가를 | 독자가 = The setting of this story is Seoul in the 1920s.
+order: Put the texts in order of time.
+  훈민정음 서문
+  독립신문
+  독립 선언서
+  운수 좋은 날
+? What do the three stories and essays of the 1920s share? | they look at the small and the poor with respect | they tell of kings and their great battles | they are written in classical Chinese | they were all meant to be sung | A rickshaw man, a child, a starving family.
+build: Put the words in order.
+  첫 문장이 제일 중요하다. | Cheot munjangi jeil jungyohada | The first sentence is the most important.
+  작가는 비 오는 날로 시작한다. | Jakganeun bi oneun nallo sijakhanda | The author begins with a rainy day.
+
+= Seen from outside, seen from inside | Who tells the story? | texts
+|Teller|Example
+|I|나는 문을 열었다. 가슴이 뛰었다.
+|he, from outside|남자가 문을 열었다. 손이 떨렸다.
+|he, from inside|그는 문을 열었다. 도망가고 싶었다.
+voc: The teller
+  시점 | sijeom | point of view
+  인물 | inmul | character, person
+  속마음 | songmaeum | inmost thoughts
+  겉모습 | geonmoseup | outward appearance
+  떨리다 | tteollida | to tremble
+  숨기다 | sumgida | to hide
+sort: Outside or inside?
+  Outside: 손이 떨렸다 ; 얼굴이 빨개졌다
+  Inside: 도망가고 싶었다 ; 무서웠다
+match: Match the feeling and what can be seen.
+  긴장 = 손이 떨린다
+  기쁨 = 눈이 반짝인다
+  부끄러움 = 얼굴이 빨개진다
+  지루함 = 자꾸 시계를 본다
+gap: Choose the word.
+  그는 [속마음]을 말하지 않았다. | 겉모습이 | 시점 = He did not tell his inmost thoughts.
+  손이 [떨렸다]. | 숨겼다 | 열었다 = His hand trembled.
+? “그는 자꾸 시계를 봤다.” Why not write “he was bored”? | the reader finds it out himself | it saves a word in the sentence | bored has no word in Korean | a clock is a sign of wealth | Showing trusts the reader.
+build: Put the words in order.
+  그는 자꾸 시계를 봤다. | Geuneun jakku sigyereul bwatda | He kept looking at the clock.
+  얼굴이 갑자기 빨개졌다. | Eolguri gapjagi ppalgaejyeotda | Her face suddenly turned red.
+order: Come nearer to a person.
+  집
+  창문
+  얼굴
+  속마음
+
+= Voices | Make people speak on paper. | texts
+Endings tell age, rank and mood; no “he said angrily” is needed.
+|Line|Who?
+|“왔느냐?”|an old man of rank
+|“왔니?”|a mother
+|“왔어?”|a friend
+|“오셨습니까?”|an employee
+voc: Voices
+  사투리 | saturi | dialect
+  말투 | maltu | way of speaking
+  느냐 | neunya | (old, stern question ending)
+  니 | ni | (gentle question to a child)
+  중얼거리다 | jungeolgeorida | to mumble
+  속삭이다 | soksagida | to whisper
+match: Match the line and the speaker.
+  “밥은 먹고 다니냐?” = a gruff father who cares
+  “밥 먹었니?” = a mother
+  “식사하셨습니까?” = a young employee
+  “밥 줘!” = a five-year-old
+sort: Loud or soft?
+  Loud: 소리치다
+  Soft: 속삭이다 ; 중얼거리다
+gap: Choose the ending for a mother to her child.
+  학교 잘 갔다 왔[니]? | 습니까 | 느냐고 = Did you have a good day at school?
+talk: In dialect
+  Grandmother: 밥 묵었나? | Bap mugeonna? | Have you eaten? (southeastern dialect)
+  Tom: 네? 묵이요? 묵은 안 먹었어요. | Ne? Mugiyo? Mugeun an meogeosseoyo | Pardon? Muk? No, I had no muk (jelly).
+  Suji: 하하, “먹었나?”예요. 부산 사투리예요. | Haha, “meogeonna?”yeyo. Busan saturiyeyo | Haha, it is “have you eaten?” in the dialect of Busan.
+? In translating “왔느냐?” one could write | “So you have come.” | “Hi, you’re here!” | “Did you come, sweetie?” | “Welcome aboard!” | Short, a little stiff.
+build: Put the words in order.
+  할머니는 사투리를 쓰신다. | Halmeonineun saturireul sseusinda | Grandmother speaks dialect.
+  아이가 귀에 대고 속삭였다. | Aiga gwie daego soksagyeotda | The child whispered into his ear.
+order: From highest to closest speech.
+  오셨습니까
+  오셨어요
+  왔어요
+  왔어
+
+= Time in a story | Jump, stretch, return. | texts
+voc: Time
+  회상 | hoesang | recollection
+  장면 | jangmyeon | scene
+  순간 | sungan | moment
+  세월 | sewol | the passing years
+  문득 | mundeuk | suddenly (a thought)
+  그 무렵 | geu muryeop | around that time
+match: Match the phrase and the movement.
+  십 년이 지났다 = jumps
+  그 순간 = stops
+  문득 어린 시절이 생각났다 = goes back
+  한편 부산에서는 = changes the place
+gap: Choose the word.
+  [문득] 할머니 생각이 났다. | 무렵 | 세월이 = Suddenly I thought of Grandmother.
+  그렇게 십 년의 [세월]이 흘렀다. | 장면을 | 순간 = Thus ten years passed.
+sort: Fast or slow telling?
+  Fast: 삼 년 후 그는 의사가 되었다
+  Slow: 물 한 방울이 천천히 떨어졌다 ; 그는 숨을 멈췄다
+read: The clock, made for this lesson
+  할아버지의 시계는 세 시 십 분에 멈춰 있었다. | Harabeojiui sigyeneun se si sip bune meomchwo isseotda | Grandfather’s clock had stopped at ten past three.
+  문득 그날이 생각났다. 세 시 십 분. 내가 태어난 시간이었다. | Mundeuk geunari saenggangnatda. Se si sip bun. Naega taeeonan siganieotda | Suddenly that day came to mind. Ten past three. It was the hour of my birth.
+  “고치지 마라.” 할아버지는 늘 그러셨다. 나는 이제 이유를 안다. | “Gochiji mara.” Harabeojineun neul geureosyeotda. Naneun ije iyureul anda | “Don’t repair it,” Grandfather always said. Now I know the reason.
+order: Put the clock story in the order of time.
+  내가 태어났다
+  시계가 멈췄다
+  할아버지가 “고치지 마라” 하셨다
+  나는 이유를 알았다
+? Why must the clock not be repaired? | it keeps the hour he was happiest | no clockmaker lives in the town | it was much too expensive to repair | the noise disturbed the baby | It is a memory, not a broken clock.
+build: Put the words in order.
+  시계는 세 시 십 분에 멈춰 있었다. | Sigyeneun se si sip bune meomchwo isseotda | The clock had stopped at ten past three.
+  나는 이제 이유를 안다. | Naneun ije iyureul anda | Now I know the reason.
+
+= The unsaid | Read between the lines. | texts
+voc: Between the lines
+  말없이 | mareopsi | without a word
+  행간 | haenggan | between the lines
+  암시하다 | amsihada | to hint at
+  빈자리 | binjari | empty seat, gap
+  내려놓다 | naeryeonota | to put down
+  여전히 | yeojeonhi | still, as ever
+read: Two spoons, made for this lesson
+  할머니는 상에 숟가락을 두 개 놓았다. | Halmeonineun sange sutgarageul du gae noatda | Grandmother laid two spoons on the table.
+  잠시 보다가 하나를 도로 넣었다. | Jamsi bodaga hanareul doro neoeotda | She looked at them for a while and put one back.
+  “오늘 국이 좀 짜네.” 할머니는 혼자 말했다. | “Oneul gugi jom jjane.” Halmeonineun honja malhaetda | “The soup is a bit salty today,” she said to herself.
+  밖에는 할아버지가 심은 감나무가 여전히 서 있었다. | Bakkeneun harabeojiga simeun gamnamuga yeojeonhi seo isseotda | Outside there still stood the persimmon tree Grandfather had planted.
+match: Match the detail and what it tells.
+  숟가락 두 개 = habit of many years
+  하나를 도로 넣었다 = he is no longer there
+  혼자 말했다 = nobody answers
+  감나무 = something of him stays
+gap: Choose the form.
+  할아버지가 [심은] 감나무 | 심을 | 심어서 = the persimmon tree Grandfather planted
+  하나를 도로 [넣었다]. | 넣자고 | 넣을래 = She put one back.
+order: Put the scene in order.
+  숟가락 두 개
+  숟가락 하나
+  짠 국
+  감나무
+? Which word is missing in the text, though all is about it? | death | soup | table | tree | The gap speaks.
+sort: Said or hinted?
+  Said: 국이 짜다 ; 감나무가 서 있다
+  Hinted: 할머니가 외롭다 ; 할아버지가 돌아가셨다
+build: Put the words in order.
+  할머니는 상에 숟가락을 두 개 놓았다. | Halmeonineun sange sutgarageul du gae noatda | Grandmother laid two spoons on the table.
+  감나무가 여전히 서 있었다. | Gamnamuga yeojeonhi seo isseotda | The persimmon tree was still standing.
+
+= Look back: the last bus | Read a whole short story. | read
+voc: The bus
+  막차 | makcha | the last bus
+  종점 | jongjeom | terminus
+  기사 | gisa | driver
+  보온병 | boonbyeong | thermos bottle
+  골목 | golmok | alley
+  내리다 | naerida | to get off
+read: The last bus, made for this lesson
+  막차에는 손님이 한 명뿐이었다. 매일 밤 열한 시 사십 분, 같은 할아버지였다. | Makchaeneun sonnimi han myeongppunieotda. Maeil bam yeolhan si sasip bun, gateun harabeojiyeotda | On the last bus there was only one passenger. Every night at eleven forty, the same old man.
+  할아버지는 종점까지 가서, 내리지 않고 다시 돌아왔다. 기사는 묻지 않았다. | Harabeojineun jongjeomkkaji gaseo, naeriji anko dasi dorawatda. Gisaneun mutji anatda | He rode to the terminus and, without getting off, back again. The driver did not ask.
+  어느 겨울밤 할아버지가 보온병을 내밀었다. “아내가 버스 기사였소. 이 길을 이십 년 다녔지.” | Eoneu gyeoulbam harabeojiga boonbyeongeul naemireotda. “Anaega beoseu gisayeotso. I gireul isip nyeon danyeotji.” | One winter night the old man held out a thermos bottle. “My wife was a bus driver. She drove this road for twenty years.”
+  기사는 차를 마셨다. 보리차였다. 그리고 다음 정류장을 아주 천천히 지났다. | Gisaneun chareul masyeotda. Borichayeotda. Geurigo daeum jeongnyujangeul aju cheoncheonhi jinatda | The driver drank the tea. It was barley tea. And he passed the next stop very slowly.
+  다음 날부터 막차는 늘 이 분 늦었다. 아무도 불평하지 않았다. | Daeum nalbuteo makchaneun neul i bun neujeotda. Amudo bulpyeonghaji anatda | From the next day on the last bus was always two minutes late. Nobody complained.
+order: Put the story in order.
+  같은 할아버지가 탔다
+  기사는 묻지 않았다
+  보온병을 내밀었다
+  아내 이야기를 했다
+  막차가 이 분 늦었다
+match: Match the detail and its meaning.
+  매일 밤 = faithfulness
+  묻지 않았다 = tact
+  보리차 = trust
+  이 분 = an answer without words
+gap: Choose the form.
+  손님이 한 명[뿐]이었다. | 밖에 | 조차 = There was only one passenger.
+  내리지 [않고] 다시 돌아왔다. | 않아서도 | 못하면 = Without getting off he came back.
+? Why is the bus two minutes late? | the driver gives him a little more of her road | the engine is old and does not like the cold winter | the drivers drink tea at every stop | the clock at the terminus is wrong | Slowly past the stops.
+sort: Who?
+  할아버지: 보온병 ; 매일 밤
+  기사: 천천히 운전하다 ; 묻지 않다
+build: Put the words in order.
+  기사는 아무것도 묻지 않았다. | Gisaneun amugeotdo mutji anatda | The driver did not ask anything.
+  막차는 늘 이 분 늦었다. | Makchaneun neul i bun neujeotda | The last bus was always two minutes late.

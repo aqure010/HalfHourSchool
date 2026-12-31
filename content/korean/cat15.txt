@@ -1,0 +1,685 @@
+= Three lines | How a sijo is built. | texts
+The **시조** is Korea’s own verse form, sung since the 14th century. It has **three lines**. Each line has four small groups of three or four syllables, with a breath in the middle. The first line opens, the second goes on, the third **turns**: it begins with exactly three syllables, then a longer group.
+voc: The form
+  시조 | sijo | sijo, a poem of three lines
+  초장 | chojang | first line (of a sijo)
+  중장 | jungjang | second line (of a sijo)
+  종장 | jongjang | third line (of a sijo)
+  글자 수 | geulja su | number of syllables
+  읊다 | eupda | to recite
+read: Yang Sa-eon (1517–1584)
+  태산이 높다 하되 하늘 아래 뫼이로다. | Taesani nopda hadoe haneul arae moeiroda | Great Mount Tai may be called high, yet it is but a hill below the sky.
+  오르고 또 오르면 못 오를 리 없건마는, | Oreugo tto oreumyeon mot oreul ri eopgeonmaneun, | Climb, and climb again, and there is none you could not climb;
+  사람이 제 아니 오르고 뫼만 높다 하더라. | Sarami je ani oreugo moeman nopda hadeora | but men do not climb, and only say: the hill is high.
+match: Match old and new Korean.
+  뫼 = 산
+  이로다 = 이다
+  제 아니 오르고 = 자기가 오르지 않고
+  없건마는 = 없지만
+gap: Choose the word.
+  오르고 또 [오르면] 못 오를 리 없건마는 | 오르자 | 오르니까 = Climb, and climb again, and there is none you could not climb
+  사람이 제 아니 오르고 [뫼]만 높다 하더라 | 물 | 말 = but men do not climb, and only say: the hill is high
+order: Put the thought in order.
+  산이 높다고 한다
+  오르면 오를 수 있다
+  그런데 오르지 않는다
+  산만 높다고 한다
+? The third line begins 사람이. Why these three syllables? | the last line always opens with a group of three | the poet had no longer word at hand | every line of a sijo has only three syllables | the word was taken from another poem | It is the hinge of the form.
+sort: Which line does what?
+  초장: 태산이 높다 하되
+  중장: 오르고 또 오르면
+  종장: 사람이 제 아니 오르고
+
+= Read aloud | Four groups and a breath. | read
+Nam Gu-man (1629–1711) wakes a sleepy boy.
+voc: Morning in the village
+  동창 | dongchang | east window
+  노고지리 | nogojiri | skylark (old word)
+  밝다 | bakda | to grow bright
+  소 치는 아이 | so chineun ai | cowherd boy
+  재 | jae | hill, pass
+  밭을 갈다 | bateul galda | to plow a field
+read: Is the east window bright?
+  동창이 밝았느냐 노고지리 우지진다. | Dongchangi balganneunya nogojiri ujijinda | Is the east window bright? The larks are singing.
+  소 치는 아이는 상기 아니 일었느냐. | So chineun aineun sanggi ani ireonneunya | Has the cowherd boy not risen yet?
+  재 너머 사래 긴 밭을 언제 갈려 하나니. | Jae neomeo sarae gin bateul eonje gallyeo hanani | That field of long furrows beyond the hill: when will you plow it?
+match: Match old and new Korean.
+  밝았느냐 = 밝았니?
+  우지진다 = 운다
+  상기 = 아직
+  일었느냐 = 일어났니?
+  갈려 하나니 = 갈려고 하니?
+order: Read the first line in its four groups.
+  동창이
+  밝았느냐
+  노고지리
+  우지진다
+gap: Choose the word.
+  [동창]이 밝았느냐 | 바다 | 저녁 = Is the east window bright?
+  재 너머 사래 긴 [밭]을 언제 갈려 하나니 | 말 | 옷 = That field of long furrows beyond the hill: when will you plow it?
+? Who speaks, do you think? | an older man who loves his fields | the boy himself in his dream | the lark at the window | a king to his ministers | Gruff and kind.
+sort: Hear or see?
+  Hear: 노고지리
+  See: 밝은 창 ; 긴 밭
+build: Put the words in order.
+  노고지리가 운다. | Nogojiriga unda | The skylark sings.
+  아이는 아직 안 일어났다. | Aineun ajik an ireonatda | The boy has not got up yet.
+
+= Old endings | 이로다, 하더라, 하노라. | grammar
+voc: Old endings
+  이로다 | iroda | is indeed (old)
+  하더라 | hadeora | so they do, I saw (old)
+  하노라 | hanora | I do, solemnly (old)
+  느냐 | neunya | (old question ending)
+  리라 | rira | shall (old)
+  어즈버 | eojeubeo | alas (old cry)
+match: Match the old ending and today’s.
+  뫼이로다 = 산이구나
+  높다 하더라 = 높다고 하더라고요
+  가노라 = 간다
+  하리라 = 하겠다
+  있느냐 = 있니?
+sort: Question, will or wonder?
+  Question: 밝았느냐 ; 갔느냐
+  Will: 하리라 ; 가리라
+  Wonder: 뫼이로다 ; 꽃이로다
+gap: Choose the ending.
+  달이 밝[도다]! | 았느냐를 | 리라고 = How bright the moon is!
+  나는 이제 가[노라]. | 느냐를 | 로다가 = Now I go.
+order: From oldest to newest.
+  꽃이로다
+  꽃이구나
+  꽃이네
+  꽃이네요
+? Where may you still meet 하노라 and 이로다? | in sijo, in songs, on old monuments, in jokes | in weather reports of the evening news | in messages between school friends at night | on the menu of a coffee shop | As “thou art” in English.
+build: Put the words in order.
+  달이 참 밝도다. | Dari cham bakdoda | How bright the moon is, truly.
+  나는 산으로 가노라. | Naneun saneuro ganora | I go to the mountains.
+talk: Tom speaks old
+  Suji: 톰 씨, 밥 먹었어요? | Tom ssi, bap meogeosseoyo? | Tom, have you eaten?
+  Tom: 아직 아니 먹었노라. 배가 고프도다. | Ajik ani meogeonnora. Baega gopeudoda | Not yet have I eaten. Hungry am I, indeed.
+  Suji: 하하! 조선 시대에서 왔느냐? | Haha! Joseon sidaeeseo wanneunya? | Haha! Comest thou from the Joseon age?
+
+= Write a first sijo | Count, turn, close. | texts
+A model in today’s Korean, made for this lesson:
+> 버스를 기다리다 하늘을 바라보니 / 구름이 천천히 어디론가 가고 있네 / 어쩌면 내가 탈 버스도 저 구름이 아닐까
+|Line|Groups
+|1|버스를 · 기다리다 · 하늘을 · 바라보니
+|2|구름이 · 천천히 · 어디론가 · 가고 있네
+|3|어쩌면 · 내가 탈 버스도 · 저 구름이 · 아닐까
+voc: For the poem
+  구름 | gureum | cloud
+  바라보다 | baraboda | to look at, gaze
+  어디론가 | eodironga | to somewhere
+  어쩌면 | eojjeomyeon | perhaps
+  아닐까 | anilkka | might it not be
+  떠나다 | tteonada | to leave
+order: Put the three lines in order, group by group.
+  버스를 기다리다
+  하늘을 바라보니
+  구름이 천천히
+  어디론가 가고 있네
+  어쩌면 저 구름이 아닐까
+match: Match the line and its work.
+  first line = where am I?
+  second line = what goes on?
+  first three syllables of the last line = the turn
+  end of the last line = an open thought
+gap: Choose three syllables for the turn.
+  [어쩌면] 내가 탈 버스도 저 구름이 아닐까 | 버스 | 기다렸는데도 = Perhaps the bus I am to take is that cloud
+? Which could open a third line? | 그러나 | 하지만은요 | 왜 | 기다리다가 | Exactly three syllables.
+sort: Three syllables or not?
+  Three: 어쩌면 ; 그러나 ; 아이야
+  Not three: 왜 ; 갑자기도 ; 구름
+build: Put the words in order.
+  구름이 천천히 가고 있네. | Gureumi cheoncheonhi gago inne | The clouds are slowly moving.
+  하늘을 바라보니 구름이 많다. | Haneureul baraboni gureumi manta | I look at the sky, and there are many clouds.
+
+= Look back: five friends | Yun Seon-do counts his company. | read
+Yun Seon-do (1587–1671), often banished, wrote on an island. His **오우가**, “Song of Five Friends”, opens so:
+voc: Five friends
+  벗 | beot | friend (literary)
+  수석 | suseok | water and stone
+  송죽 | songjuk | pine and bamboo
+  동산 | dongsan | eastern hill
+  반갑다 | bangapda | to be glad to see
+  더하다 | deohada | to add
+read: Song of Five Friends
+  내 벗이 몇이나 하니 수석과 송죽이라. | Nae beosi myeochina hani suseokgwa songjugira | How many friends have I? Water and stone, pine and bamboo.
+  동산에 달 오르니 그 더욱 반갑구나. | Dongsane dal oreuni geu deouk bangapguna | And when the moon climbs the eastern hill I am gladder still.
+  두어라 이 다섯밖에 또 더하여 무엇하리. | Dueora i daseotbakke tto deohayeo mueothari | Let be! Beyond these five, why should I ask for more?
+match: Match the friend and its gift.
+  물 = never stops
+  바위 = never changes
+  소나무 = green in snow
+  대나무 = straight, and empty of self
+  달 = sees all and says nothing
+order: Count the friends as they come.
+  물
+  바위
+  소나무
+  대나무
+  달
+gap: Choose the word.
+  이 다섯[밖에] 또 더하여 무엇하리 | 까지 | 에게 = Beyond these five, why should I ask for more?
+  내 [벗]이 몇이나 하니 | 달 | 밭 = How many friends have I?
+? What have all five in common? | they are faithful and do not flatter | they are useful for building houses | they can be seen only in winter | they live on the king’s hill | After banishment one values that.
+sort: Water or wood?
+  Water and stone: 물 ; 바위
+  Trees: 소나무 ; 대나무
+build: Put the words in order.
+  달이 오르니 더욱 반갑다. | Dari oreuni deouk bangapda | When the moon rises I am gladder still.
+  내 친구는 다섯뿐이다. | Nae chinguneun daseotppunida | My friends are only five.
+
+= Green hills, running water | Yi Hwang’s lesson. | texts
+Yi Hwang (Toegye, 1501–1570), the scholar on the 1,000-won note, wrote sijo for his pupils to sing.
+voc: Constancy
+  청산 | cheongsan | green hills
+  유수 | yusu | running water
+  만고 | mango | all ages
+  주야 | juya | day and night
+  푸르다 | pureuda | to be green, blue
+  그치다 | geuchida | to stop
+read: Green hills
+  청산은 어찌하여 만고에 푸르르며, | Cheongsaneun eojjihayeo mangoe pureureumyeo, | How is it that the green hills are green through all the ages,
+  유수는 어찌하여 주야에 그치지 아니는고. | Yusuneun eojjihayeo juyae geuchiji anineungo | how is it that the running water does not stop by day or night?
+  우리도 그치지 말아 만고상청하리라. | Urido geuchiji mara mangosangcheongharira | Let us not stop either, and be evergreen through all the ages.
+match: Match the root word and the plain word.
+  청산 = 푸른 산
+  유수 = 흐르는 물
+  주야 = 낮과 밤
+  만고 = 아주 오랜 세월
+gap: Choose the word.
+  우리도 [그치지] 말아 만고상청하리라 | 푸르지 | 흐르지 = Let us not stop either, and be evergreen
+  유수는 어찌하여 [주야]에 그치지 아니는고 | 청산 | 바위 = how is it that the water does not stop by day or night?
+order: How the poem thinks.
+  look at the hills
+  look at the water
+  ask why
+  turn to oneself
+? For a teacher, what does “not to stop” mean? | to go on learning | to go on walking in the hills | to go on speaking in class | to go on drinking water | He sang it with pupils.
+sort: Which stands, which moves?
+  Stands: 청산
+  Moves: 유수
+build: Put the words in order.
+  푸른 산은 늘 푸르다. | Pureun saneun neul pureuda | Green hills are always green.
+  물은 밤낮으로 흐른다. | Mureun bamnajeuro heureunda | Water flows day and night.
+
+= White hair takes a short cut | U Tak smiles at age. | read
+One of the oldest sijo, by U Tak (1262–1342).
+voc: Against age
+  막대 | makdae | stick
+  가시 | gasi | thorn
+  백발 | baekbal | white hair
+  늙다 | neukda | to grow old
+  지름길 | jireumgil | short cut
+  막다 | makda | to block
+read: A stick in one hand
+  한 손에 막대 잡고 또 한 손에 가시 쥐고, | Han sone makdae japgo tto han sone gasi jwigo, | In one hand a stick, in the other a bunch of thorns:
+  늙는 길 가시로 막고 오는 백발 막대로 치렸더니, | Neungneun gil gasiro makgo oneun baekbal makdaero chiryeotdeoni, | I meant to bar the road of age with thorns and beat back white hair with the stick,
+  백발이 제 먼저 알고 지름길로 오더라. | Baekbari je meonjeo algo jireumgillo odeora | but white hair knew it first and came by a short cut.
+order: Put the battle in order.
+  막대를 잡는다
+  가시로 길을 막는다
+  백발을 기다린다
+  백발이 지름길로 온다
+match: Match the weapon and its aim.
+  막대 = to beat back white hair
+  가시 = to bar the road
+  지름길 = the enemy’s trick
+  웃음 = the poet’s last weapon
+gap: Choose the word.
+  백발이 제 먼저 알고 [지름길]로 오더라 | 막대 | 가시 = but white hair knew it first and came by a short cut
+  한 손에 [막대] 잡고 | 백발 | 길을 = In one hand a stick
+? What makes the poem light? | age is told as a comic battle | the poet is still quite young | white hair is beaten in the end | he has forgotten where he put the stick | One laughs and is gray.
+sort: Whose move?
+  The poet: 막다 ; 치다
+  White hair: 먼저 알다 ; 지름길로 오다
+build: Put the words in order.
+  백발이 지름길로 왔다. | Baekbari jireumgillo watda | White hair came by a short cut.
+  그는 한 손에 막대를 잡았다. | Geuneun han sone makdaereul jabatda | He held a stick in one hand.
+talk: The mirror
+  Grandfather: 어, 흰머리가 하나 더 났네. | Eo, huinmeoriga hana deo nanne | Oh, one more white hair.
+  Girl: 할아버지, 지름길로 왔어요! | Harabeoji, jireumgillo wasseoyo! | Grandpa, it took the short cut!
+
+= Lay down your load | Jeong Cheol on helping the old. | read
+Jeong Cheol (1536–1593), as a governor, wrote sixteen sijo so that villagers could sing good manners.
+voc: The load
+  짐 | jim | load, luggage
+  이다 | ida | to carry on the head
+  지다 | jida | to carry on the back
+  젊다 | jeomda | to be young
+  돌 | dol | stone
+  서럽다 | seoreopda | to be sad, sorrowful
+read: You, old man
+  이고 진 저 늙은이 짐 풀어 나를 주오. | Igo jin jeo neulgeuni jim pureo nareul juo | Old man, loaded on head and back, undo your load and give it to me.
+  나는 젊었거니 돌이라 무거울까. | Naneun jeolmeotgeoni dorira mugeoulkka | I am young: would even stones be heavy?
+  늙기도 설워라커든 짐을조차 지실까. | Neulgido seorworakeodeun jimeuljocha jisilkka | Growing old is sad enough; must you carry a load as well?
+match: Match old and new Korean.
+  주오 = 주세요
+  젊었거니 = 젊으니까
+  설워라커든 = 서럽다고 하는데
+  짐을조차 = 짐까지
+gap: Choose the word.
+  짐 풀어 나를 [주오] | 가오 | 보오 = undo your load and give it to me
+  나는 젊었거니 [돌]이라 무거울까 | 꽃 | 종이 = I am young: would even stones be heavy?
+order: Do as the poem says.
+  노인을 본다
+  인사한다
+  짐을 받는다
+  같이 걷는다
+? In the bus, who acts in the spirit of this sijo? | the student who stands up | the driver who shouts at everybody | the man who looks out of the window | the girl who closes her eyes | And takes the bag, too.
+sort: On the head or on the back?
+  이다: 물동이 on a woman’s head
+  지다: 지게 on a farmer’s back
+build: Put the words in order.
+  할아버지, 짐을 저에게 주세요. | Harabeoji, jimeul jeoege juseyo | Grandfather, please give me your load.
+  저는 젊으니까 괜찮아요. | Jeoneun jeolmeunikka gwaenchanayo | I am young, so it is all right.
+
+= The old capital | Gil Jae rides back. | read
+Goryeo fell in 1392. Gil Jae (1353–1419) later visits its capital, Kaesong.
+voc: The old capital
+  도읍지 | doeupji | capital (old)
+  필마 | pilma | a single horse
+  산천 | sancheon | mountains and rivers
+  인걸 | ingeol | great men
+  태평 | taepyeong | great peace
+  꿈 | kkum | dream
+read: Five hundred years
+  오백 년 도읍지를 필마로 돌아드니, | Obaek nyeon doeupjireul pilmaro doradeuni, | To the capital of five hundred years I return, one man on one horse:
+  산천은 의구하되 인걸은 간 데 없다. | Sancheoneun uiguhadoe ingeoreun gan de eopda | hills and streams are as of old, the great men nowhere to be found.
+  어즈버 태평연월이 꿈이런가 하노라. | Eojeubeo taepyeongyeonwori kkumireonga hanora | Alas! Were those years of peace a dream?
+match: Match the word and the contrast.
+  산천 = has stayed
+  인걸 = are gone
+  오백 년 = the long glory
+  필마 = the lonely visitor
+gap: Choose the word.
+  [산천]은 의구하되 인걸은 간 데 없다 | 필마 | 꿈이 = hills and streams are as of old, the great men nowhere to be found
+  어즈버 태평연월이 [꿈]이런가 하노라 | 말 | 산 = Alas! Were those years of peace a dream?
+order: How the poem moves.
+  he arrives alone
+  he looks at the hills
+  he looks for the people
+  he sighs
+? 의구하다 is “to be as of old”. Which today’s sentence says the same? | 산은 옛날 그대로이다 | 산은 아주 높아졌다 | 산에는 사람이 많다 | 산이 보이지 않는다 | 그대로: just as it was.
+sort: Lasting or passing?
+  Lasting: 산천
+  Passing: 인걸 ; 태평연월
+build: Put the words in order.
+  산은 옛날 그대로이다. | Saneun yennal geudaeroida | The hills are as they were.
+  사람은 이제 없다. | Sarameun ije eopda | The people are gone now.
+
+= Look back: a walk with four poets | Compare four third lines. | texts
+voc: Comparing
+  종장 | jongjang | third line (of a sijo)
+  반전 | banjeon | turn, reversal
+  공통점 | gongtongjeom | common point
+  차이 | chai | difference
+  깊이 | gipi | depth
+  웃음 | useum | laughter
+match: Match the poet and the turn.
+  양사언 = 사람이 제 아니 오르고
+  윤선도 = 두어라 이 다섯밖에
+  우탁 = 백발이 제 먼저 알고
+  길재 = 어즈버 태평연월이
+  이황 = 우리도 그치지 말아
+sort: What does the third line bring?
+  A smile: 우탁
+  A sigh: 길재
+  A resolve: 이황
+order: Put the poets in order of time.
+  우탁 (1262)
+  길재 (1353)
+  이황 (1501)
+  윤선도 (1587)
+gap: Choose the word.
+  네 시조의 [공통점]은 세 줄이라는 것이다. | 차이를 | 웃음 = What the four sijo have in common is their three lines.
+  종장에는 늘 [반전]이 있다. | 깊이가 | 차이 = In the third line there is always a turn.
+? 두어라, 어즈버, 아이야: what do these openings have in common? | three syllables and a breath of feeling | they are all names of the poets’ friends | they are all words for the moon | they always stand in the first line | “Let be!”, “Alas!”, “Boy!”
+build: Put the words in order.
+  시조는 세 줄로 되어 있다. | Sijoneun se jullo doeeo itda | A sijo consists of three lines.
+  마지막 줄에서 생각이 바뀐다. | Majimak jureseo saenggagi bakkwinda | In the last line the thought changes.
+
+= Loyalty in two poems | A question and an answer, 1392. | read
+Before Goryeo fell, Yi Bang-won, son of the coming king, tested the minister Jeong Mong-ju (1338–1392) with a poem over wine. Jeong answered with another. It cost him his life, on a bridge in Kaesong.
+voc: Loyalty
+  드렁칡 | deureongchik | wild arrowroot vines
+  얽히다 | eolkida | to be entangled
+  충성 | chungseong | loyalty
+  백골 | baekgol | bleached bones
+  임 | im | lord; dear one (here: the king)
+  일편단심 | ilpyeondansim | one undivided red heart
+read: Yi Bang-won asks
+  이런들 어떠하리 저런들 어떠하리. | Ireondeul eotteohari jeoreondeul eotteohari | What if we go this way, what if we go that?
+  만수산 드렁칡이 얽혀진들 어떠하리. | Mansusan deureongchilgi eolkyeojindeul eotteohari | What if the vines on Mansu Hill are all entangled?
+  우리도 이같이 얽혀 백 년까지 누리리라. | Urido igachi eolkyeo baek nyeonkkaji nuririra | Let us entwine like them and enjoy a hundred years.
+read: Jeong Mong-ju answers
+  이 몸이 죽고 죽어 일백 번 고쳐 죽어, | I momi jukgo jugeo ilbaek beon gochyeo jugeo, | Though this body die and die, a hundred times die again,
+  백골이 진토 되어 넋이라도 있고 없고, | Baekgori jinto doeeo neoksirado itgo eopgo, | though my white bones turn to dust, my soul exist or not,
+  임 향한 일편단심이야 가실 줄이 있으랴. | Im hyanghan ilpyeondansimiya gasil juri isseurya | could this one red heart, turned to my lord, ever fade?
+match: Match the phrase and the poem.
+  어떠하리 = it does not matter
+  얽혀 = let us join
+  일백 번 = never, not for any price
+  일편단심 = I have one lord only
+sort: Who?
+  이방원: 이런들 어떠하리 ; 드렁칡
+  정몽주: 일편단심 ; 일백 번
+gap: Choose the word.
+  임 향한 [일편단심]이야 가실 줄이 있으랴 | 드렁칡 | 만수산 = could this one red heart, turned to my lord, ever fade?
+  이런들 [어떠하리] 저런들 어떠하리 | 있으랴 | 하노라 = What if we go this way, what if we go that?
+order: Put the event in order.
+  Yi Bang-won invites him
+  he asks with a poem
+  Jeong answers with a poem
+  Jeong dies on the bridge
+  Goryeo falls
+? What does the first poem really ask? | “Join us, the new house” | “Do you like the vines on this hill?” | “How old would you like to become?” | “Which way leads to the bridge?” | A political offer in a flower pot.
+
+= The admiral’s night | Yi Sun-sin before battle. | read
+Admiral Yi Sun-sin (1545–1598) defended Korea in the war of 1592–98 and kept a diary in camp.
+voc: The camp
+  한산섬 | hansanseom | Hansan Island
+  수루 | suru | watchtower
+  칼 | kal | sword; knife
+  시름 | sireum | worry, care
+  피리 | piri | flute, pipe
+  밝다 | bakda | to be bright
+read: Hansan Island
+  한산섬 달 밝은 밤에 수루에 혼자 앉아, | Hansanseom dal balgeun bame surue honja anja, | Hansan Island, a night of bright moon; alone I sit in the watchtower,
+  큰 칼 옆에 차고 깊은 시름 하는 차에, | Keun kal yeope chago gipeun sireum haneun chae, | my long sword at my side, sunk in deep care,
+  어디서 일성호가는 남의 애를 끊나니. | Eodiseo ilseonghoganeun namui aereul kkeunnani | when from somewhere the note of a pipe cuts through my very heart.
+match: Match the thing and what it tells.
+  달 = everything is still
+  혼자 = the burden is his
+  큰 칼 = war
+  피리 소리 = far from home
+gap: Choose the word.
+  한산섬 달 [밝은] 밤에 | 깊은 | 큰 = Hansan Island, a night of bright moon
+  큰 [칼] 옆에 차고 | 달 | 섬 = my long sword at my side
+order: From sight to sound.
+  달
+  수루
+  칼
+  시름
+  피리 소리
+? Which sense wins in the third line? | hearing | sight | touch | taste | 일성호가: one note of a pipe.
+sort: War or quiet?
+  War: 칼 ; 수루
+  Quiet: 달 ; 섬
+build: Put the words in order.
+  그는 혼자 수루에 앉아 있었다. | Geuneun honja surue anja isseotda | He was sitting alone in the watchtower.
+  어디서 피리 소리가 들렸다. | Eodiseo piri soriga deullyeotda | From somewhere came the sound of a pipe.
+
+= The pine in the snow | Seong Sam-mun, one of the six. | read
+Seong Sam-mun (1418–1456) helped King Sejong with Hangul. When the king’s young grandson was pushed from the throne, he stayed loyal and was put to death.
+voc: The pine
+  봉래산 | bongnaesan | Bongnae, the hill of the immortals
+  제일봉 | jeilbong | the highest peak
+  낙락장송 | nangnakjangsong | tall, spreading pine
+  백설 | baekseol | white snow
+  홀로 | hollo | alone (literary)
+  푸르다 | pureuda | to be green, blue
+read: What shall I become
+  이 몸이 죽어 가서 무엇이 될꼬 하니, | I momi jugeo gaseo mueosi doelkko hani, | When this body is dead and gone, what shall I become?
+  봉래산 제일봉에 낙락장송 되어 있어, | Bongnaesan jeilbonge nangnakjangsong doeeo isseo, | On the highest peak of Bongnae I shall be a tall, spreading pine,
+  백설이 만건곤할 제 독야청청하리라. | Baekseori mangeongonhal je dogyacheongcheongharira | and when white snow fills heaven and earth, I alone shall be green.
+match: Match the picture and the sense.
+  백설 = a time when all bend
+  소나무 = the one who does not
+  제일봉 = seen from afar
+  푸르다 = still alive in winter
+gap: Choose the word.
+  백설이 만건곤할 제 [독야청청]하리라 | 낙락장송 | 일편단심 = and when white snow fills heaven and earth, I alone shall be green
+  봉래산 [제일봉]에 | 수루 | 도읍지 = On the highest peak of Bongnae
+order: From question to vow.
+  무엇이 될까
+  소나무가 되겠다
+  눈이 온다
+  홀로 푸르겠다
+? Whose friend at the desk was he, years before? | the king’s who made Hangul | the admiral’s on his island | the cowherd’s on the hill | the governor’s with his songs | He worked on 훈민정음.
+sort: Two pines: which poem?
+  A friend: 윤선도
+  A vow: 성삼문
+build: Put the words in order.
+  눈이 와도 소나무는 푸르다. | Nuni wado sonamuneun pureuda | Even in snow the pine is green.
+  나는 소나무가 되겠다. | Naneun sonamuga doegetda | I will become a pine.
+
+= Verses for work | Songs that carry sacks. | texts
+Beside the sijo of scholars there were work songs, **노동요**, with a leader and a refrain. 어기여차 or 영차 has no meaning: it gives the beat.
+voc: Work songs
+  노동요 | nodongyo | work song
+  후렴 | huryeom | refrain
+  모내기 | monaegi | rice planting
+  그물 | geumul | fishing net
+  영차 | yeongcha | heave-ho!
+  박자 | bakja | beat
+read: Pulling the net, made for this lesson in the old manner
+  앞에 선 이: 그물을 당겨라! 모두: 영차! | Ape seon i: geumureul danggyeora! Modu: yeongcha! | Leader: Pull the net! All: Heave-ho!
+  앞에 선 이: 바다가 주신다! 모두: 영차! | Ape seon i: badaga jusinda! Modu: yeongcha! | Leader: The sea is giving! All: Heave-ho!
+  앞에 선 이: 큰 놈은 할머니께! 모두: 영차! | Ape seon i: keun nomeun halmeonikke! Modu: yeongcha! | Leader: The big one for Grandmother! All: Heave-ho!
+  앞에 선 이: 작은 놈은 바다로! 모두: 영차, 영차! | Ape seon i: jageun nomeun badaro! Modu: yeongcha, yeongcha! | Leader: The small one back to the sea! All: Heave-ho, heave-ho!
+match: Match the work and the beat.
+  모내기 = slow steps backwards in the mud
+  그물 당기기 = one strong pull, a rest
+  방아 찧기 = up and down
+  노 젓기 = forward and back
+sort: Leader or all?
+  Leader: 그물을 당겨라 ; 큰 놈은 할머니께
+  All: 영차
+gap: Choose the word.
+  모두 같이 [후렴]을 불렀다. | 그물 | 박자가 = All sang the refrain together.
+  [모내기]는 여러 사람이 같이 한다. | 영차 | 박자를 = Rice planting is done by many together.
+order: One pull.
+  앞사람이 노래한다
+  모두 “영차!”
+  그물을 당긴다
+  잠깐 쉰다
+? What does the refrain do for the worker? | it makes all pull at the same moment | it tells him the news of the village | it scares the birds from the field | it counts how much he has earned | 박자!
+build: Put the words in order.
+  그물을 같이 당기자. | Geumureul gachi danggija | Let’s pull the net together.
+  작은 물고기는 바다로 보낸다. | Jageun mulgogineun badaro bonaenda | The small fish are sent back to the sea.
+
+= Look back: a contest of answers | Answer an old poem in your own words. | texts
+voc: Answering
+  답하다 | daphada | to answer
+  화답 | hwadap | a poem in reply
+  현대 | hyeondae | present day
+  바꾸다 | bakkuda | to change
+  표현 | pyohyeon | expression
+match: Match the old line and a reply of today.
+  태산이 높다 하되 = 엘리베이터가 고장이라 하되
+  동창이 밝았느냐 = 알람이 울렸느냐
+  내 벗이 몇이나 하니 = 연락처가 몇이나 하니
+  백발이 지름길로 오더라 = 월요일이 지름길로 오더라
+read: Is the alarm ringing? made for this lesson
+  알람이 울렸느냐 휴대폰이 우지진다. | Allami ullyeonneunya hyudaeponi ujijinda | Has the alarm rung? The phone is singing.
+  회사 가는 아빠는 상기 아니 일었느냐. | Hoesa ganeun appaneun sanggi ani ireonneunya | Has Dad, who must go to work, not risen yet?
+  강 건너 막히는 길을 언제 가려 하나니. | Gang geonneo makineun gireul eonje garyeo hanani | That jammed road across the river: when will you take it?
+gap: Choose the word.
+  [알람]이 울렸느냐 | 노고지리 | 동창 = Has the alarm rung?
+  강 건너 막히는 [길]을 언제 가려 하나니 | 밭 | 달 = That jammed road across the river: when will you take it?
+sort: Old or new?
+  Old: 노고지리 ; 소 치는 아이 ; 밭
+  New: 휴대폰 ; 회사 가는 아빠 ; 막히는 길
+order: Write a reply.
+  read the old poem aloud
+  keep its frame
+  change the things
+  listen whether it still turns
+? What stays the same in both morning poems? | somebody is still asleep | the lark at the window | the long field beyond the hill | the telephone | 350 years, and the same warm blanket.
+build: Put the words in order.
+  아빠는 아직 안 일어났다. | Appaneun ajik an ireonatda | Dad has not got up yet.
+  옛 시에 새 말로 답했다. | Yet sie sae mallo daphaetda | I answered the old poem with new words.
+
+= The sea to the boys | Choe Nam-seon opens a door, 1908. | read
+In 1908 the first Korean magazine for the young opened with a poem in a new, free form: the sea speaks to boys.
+voc: The sea speaks
+  때리다 | ttaerida | to hit
+  부수다 | busuda | to smash
+  무너지다 | muneojida | to collapse
+  뫼 | moe | mountain (old)
+  집채 | jipchae | the bulk of a house
+  소년 | sonyeon | boy
+read: The first lines (1908, today’s spelling)
+  처얼썩, 처얼썩, 척, 쏴아아. | Cheoeolsseok, cheoeolsseok, cheok, sswaaa | Splash, splash, crack, whoosh.
+  때린다, 부순다, 무너 버린다. | Ttaerinda, busunda, muneo beorinda | I strike, I smash, I bring it down.
+  태산 같은 높은 뫼, 집채 같은 바윗돌이나, | Taesan gateun nopeun moe, jipchae gateun bawitdorina, | Be it a mountain high as Tai, or a rock as big as a house,
+match: Match the sound and the wave.
+  처얼썩 = the wave falls
+  척 = it hits the stone
+  쏴아아 = it runs back
+  때린다, 부순다 = the voice of the sea
+sort: Old form or new form?
+  Old, sijo: 세 줄 ; 넉 자씩
+  New: 줄 길이가 다르다 ; 소리로 시작한다
+gap: Choose the word.
+  [때린다], 부순다, 무너 버린다. | 앉는다 | 읽는다 = I strike, I smash, I bring it down.
+  집채 [같은] 바윗돌 | 처럼은 | 만큼을 = a rock as big as a house
+order: A wave.
+  처얼썩
+  때린다
+  부순다
+  쏴아아
+? Why does the sea speak to boys, and not to scholars? | the poet hopes for a new generation | boys can swim better than scholars | scholars were forbidden to go to the sea | the sea is a boy in all old tales | A country at a turning point.
+build: Put the words in order.
+  바다가 소년에게 말한다. | Badaga sonyeonege malhanda | The sea speaks to the boys.
+  집채 같은 바위가 무너졌다. | Jipchae gateun bawiga muneojyeotda | A rock as big as a house collapsed.
+
+= By the river | Kim Sowol: a child’s wish, 1922. | read
+Kim Sowol (1902–1934) wrote in the rhythm of folk song. This small poem is the wish of a child.
+voc: The river
+  강변 | gangbyeon | riverside
+  뜰 | tteul | yard, garden
+  금모래 | geummorae | golden sand
+  뒷문 | dwinmun | back gate
+  갈잎 | garip | reed leaves
+  반짝이다 | banjjagida | to glitter
+read: Mom, sister (1922)
+  엄마야 누나야 강변 살자. | Eommaya nunaya gangbyeon salja | Mom, sister, let us live by the river.
+  뜰에는 반짝이는 금모래 빛, | Tteureneun banjjagineun geummorae bit, | In the yard the glitter of golden sand,
+  뒷문 밖에는 갈잎의 노래. | Dwinmun bakkeneun garipui norae | behind the back gate the song of the reeds.
+  엄마야 누나야 강변 살자. | Eommaya nunaya gangbyeon salja | Mom, sister, let us live by the river.
+match: Match the place and the sense.
+  뜰 = something for the eye
+  뒷문 밖 = something for the ear
+  강변 = the wish
+  엄마야 누나야 = the voice of a small boy
+gap: Choose the word.
+  뜰에는 [반짝이는] 금모래 빛 | 노래하는 | 무너지는 = In the yard the glitter of golden sand
+  뒷문 밖에는 갈잎의 [노래] | 빛 | 모래 = behind the back gate the song of the reeds
+order: Put the lines in order.
+  엄마야 누나야
+  뜰에는 금모래 빛
+  뒷문 밖에는 갈잎의 노래
+  강변 살자
+? How do we know the speaker is a boy? | he says 누나 | he says 강변 | he says 엄마 | he says 살자 | A girl would say 언니.
+sort: Front or back of the house?
+  Front: 금모래 빛
+  Back: 갈잎의 노래
+build: Put the words in order.
+  엄마, 우리 강변에 살아요. | Eomma, uri gangbyeone sarayo | Mom, let’s live by the river.
+  모래가 햇빛에 반짝인다. | Moraega haetbiche banjjaginda | The sand glitters in the sunlight.
+
+= Flowers on the hill | Kim Sowol: they bloom, they fall. | read
+**산유화**, “Flowers on the Hill” (1920s), is perhaps the stillest poem in Korean.
+voc: The hill
+  피다 | pida | to bloom
+  지다 | jida | to fall (petals), to set
+  갈 | gal | fall, autumn (short for 가을)
+  저만치 | jeomanchi | over there, at that distance
+  혼자서 | honjaseo | all alone
+  작은 새 | jageun sae | small bird
+read: From the poem
+  산에는 꽃 피네 꽃이 피네. | Saneneun kkot pine kkochi pine | On the hill flowers bloom, flowers bloom.
+  갈 봄 여름 없이 꽃이 피네. | Gal bom yeoreum eopsi kkochi pine | Fall, spring and summer through, flowers bloom.
+  산에 산에 피는 꽃은 저만치 혼자서 피어 있네. | Sane sane pineun kkocheun jeomanchi honjaseo pieo inne | The flower that blooms on the hill, on the hill, blooms over there, all alone.
+match: Match the word and its weight.
+  피네 = softly noticed
+  저만치 = near, yet not mine
+  혼자서 = alone, and quiet
+  지네 = as softly as it came
+order: The circle of the poem.
+  꽃이 피네
+  혼자서 피어 있네
+  작은 새가 우네
+  꽃이 지네
+gap: Choose the word.
+  저만치 [혼자서] 피어 있네 | 같이 | 많이는 = blooms over there, all alone
+  갈 봄 여름 [없이] 꽃이 피네 | 있게 | 밖에 = Fall, spring and summer through, flowers bloom
+? The poem opens with 꽃 피네 and closes with 꽃 지네. What has happened between? | a whole life, in a few plain words | a storm that broke all the flowers | the poet has picked a flower for himself | nothing, the lines are the same | Bloom and fall, both with 네.
+sort: Two verbs 지다:
+  꽃이 지다, falls: 꽃잎
+  짐을 지다, carries: 짐
+build: Put the words in order.
+  산에 꽃이 혼자 피어 있다. | Sane kkochi honja pieo itda | On the hill a flower is in bloom, alone.
+  봄이 가면 꽃이 진다. | Bomi gamyeon kkochi jinda | When spring goes the flowers fall.
+
+= Does spring come to stolen fields? | Yi Sang-hwa, 1926. | read
+Yi Sang-hwa (1901–1943) walks through the fields of his home country in spring, under foreign rule.
+voc: The fields
+  들 | deul | field, plain
+  빼앗기다 | ppaeatgida | to be robbed of
+  남의 땅 | namui ttang | another’s land
+  조차 | jocha | even
+  봄 | bom | spring
+  걷다 | geotda | to walk
+read: First and last (1926)
+  지금은 남의 땅. 빼앗긴 들에도 봄은 오는가? | Jigeumeun namui ttang. Ppaeatgin deuredo bomeun oneunga? | Now it is another’s land. Does spring come even to stolen fields?
+  그러나 지금은 들을 빼앗겨 봄조차 빼앗기겠네. | Geureona jigeumeun deureul ppaeatgyeo bomjocha ppaeatgigenne | But now, robbed of our fields, we may be robbed of spring itself.
+match: Match the word and the feeling.
+  남의 땅 = estranged at home
+  오는가? = a question with no one to answer
+  조차 = the last thing one has
+  빼앗기겠네 = fear
+gap: Choose the word.
+  빼앗긴 들에도 [봄]은 오는가? | 겨울 | 밤 = Does spring come even to stolen fields?
+  봄[조차] 빼앗기겠네 | 부터 | 보다 = we may be robbed of spring itself
+order: The way of the poem.
+  he stands before the field
+  he walks as in a dream
+  he greets earth and wind
+  he remembers whose land it is
+? Spring comes anyway. Why does he ask? | what is spring worth when one is not free | he has lost his calendar on the way | the winter was longer than in other years | he is a farmer and waits for rain | The question is not about weather.
+sort: Can it be stolen?
+  Yes: 땅 ; 이름
+  The poet hopes not: 봄
+build: Put the words in order.
+  빼앗긴 들에도 봄은 온다. | Ppaeatgin deuredo bomeun onda | Spring comes even to stolen fields.
+  나는 들길을 혼자 걷는다. | Naneun deulgireul honja geonneunda | I walk alone on the path through the fields.
+
+= Look back: under one sky | Later poets, and a poem of your own. | texts
+Later poets are only described here, since their words are still protected in many countries. **Yun Dong-ju** (1917–1945) wrote of sky, wind, stars and shame; he died in a Japanese prison at twenty-seven, and his poems came out after his death. Seek them in a library: they are short and clear.
+voc: Your poem
+  시인 | siin | poet
+  하늘 | haneul | sky, heaven
+  바람 | baram | wind
+  별 | byeol | star
+  부끄러움 | bukkeureoum | shame, shyness
+  시집 | sijip | book of poems
+match: Match the poet and the picture.
+  김소월 = flowers on the hill
+  이상화 = stolen fields
+  최남선 = the sea and boys
+  윤동주 = sky, wind and stars
+order: Write a small poem.
+  look at one thing for five minutes
+  write what is there
+  cross out every adjective but one
+  end on the thing, not on the lesson
+read: The red umbrella, made for this lesson
+  비 그친 정류장에 | Bi geuchin jeongnyujange | At the stop, the rain over,
+  빨간 우산 하나. | Ppalgan usan hana | one red umbrella.
+  아무도 없는데 | Amudo eomneunde | Nobody is there,
+  혼자 비를 기억하네. | Honja bireul gieokhane | it alone remembers the rain.
+gap: Choose the word.
+  아무도 [없는데] 혼자 비를 기억하네 | 있으면 | 오려고 = Nobody is there, it alone remembers the rain
+  [시집]을 한 권 샀다. | 바람 | 별을 = I bought a book of poems.
+sort: Thing or thought?
+  Thing: 우산 ; 정류장 ; 별
+  Thought: 부끄러움 ; 자유
+? What does the umbrella do that people have not done? | it remembers | it speaks | it leaves | it opens | 혼자 비를 기억하네.
+build: Put the words in order.
+  시인은 별을 바라보았다. | Siineun byeoreul baraboatda | The poet looked at the stars.
+  정류장에 우산이 하나 있다. | Jeongnyujange usani hana itda | At the stop there is an umbrella.

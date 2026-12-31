@@ -1,0 +1,680 @@
+= Because: 아서 and 어서 | 바빠서 못 가요.
+Stem + **아서/어서**: cause and result. No past before it (늦**어서**, never 늦었어서), and no order or “let’s” after it.
+voc: Reasons
+  바빠서 | bappaseo | because (I am) busy
+  아파서 | apaseo | because (I am) ill
+  늦어서 | neujeoseo | because (I am) late
+  피곤해서 | pigonhaeseo | because (I am) tired
+  비가 와서 | biga waseo | because it rains
+  배가 고파서 | baega gopaseo | because (I am) hungry
+  반가워요 | bangawoyo | glad to see you
+match: Match the cause and the result.
+  늦어서 = 죄송합니다
+  비가 와서 = 안 나갔어요
+  배가 고파서 = 라면을 끓였어요
+  재미있어서 = 두 번 봤어요
+gap: Choose the form.
+  어제 [아파서] 학교에 못 갔어요. | 아팠어서 | 아프서 = Yesterday I was ill, so I could not go to school.
+  만나[서] 반가워요. | 고도 | 면은 = I am glad to meet you.
+build: Put the words in order.
+  늦어서 죄송합니다. | Neujeoseo joesonghamnida | I am sorry to be late.
+  너무 피곤해서 일찍 잤어요. | Neomu pigonhaeseo iljjik jasseoyo | I was so tired that I went to bed early.
+sort: A good reason for staying at home?
+  Good: 아파서 ; 눈이 많이 와서
+  Weak: 양말이 없어서 ; 월요일이라서
+? What is wrong with 추워서 창문을 닫으세요? | after 아서 no request may follow | 추워서 must be 추웠어서 | the window needs 이 | 닫으세요 is much too polite here | Then one needs 니까: 추우니까.
+order: A chain of causes.
+  비가 와서
+  길이 막혀서
+  버스가 늦어서
+  지각했어요
+
+= Because: 니까 | 추우니까 창문을 닫으세요.
+**-(으)니까** gives a reason for a request, a proposal or a view. The past is allowed: 했으니까.
+voc: With 니까
+  추우니까 | chuunikka | because it is cold
+  위험하니까 | wiheomhanikka | because it is dangerous
+  시간이 없으니까 | sigani eopseunikka | since there is no time
+  늦었으니까 | neujeosseunikka | since it has got late
+  비싸니까 | bissanikka | because it is expensive
+  서둘러요 | seodulleoyo | hurry
+build: Put the words in order.
+  추우니까 창문을 닫으세요. | Chuunikka changmuneul dadeuseyo | It is cold, so please close the window.
+  시간이 없으니까 택시를 탑시다. | Sigani eopseunikka taeksireul tapsida | We have no time, so let’s take a taxi.
+match: Match the reason and the request.
+  위험하니까 = 들어가지 마세요
+  비가 오니까 = 우산을 가져가세요
+  아기가 자니까 = 조용히 하세요
+  늦었으니까 = 내일 이야기해요
+gap: Choose the form.
+  길이 [막히니까] 지하철을 타자. | 막혀서 | 막히고도 = The roads are jammed, so let’s take the subway.
+  [만나서] 반갑습니다. | 만나니까 | 만났으니까 = Glad to meet you.
+sort: 아서 or 니까?
+  아서: 늦어 ... 미안해요 ; 와 주셔 ... 감사합니다
+  니까: 맛있 ... 드세요 ; 더우 ... 문을 엽시다
+? With 미안해요, 고마워요, 반가워요 one always uses | 아서/어서 | 니까 | 기 때문에 | 면서 | 늦었으니까 미안해요 would sound like an accusation.
+talk: The taxi
+  Suji: 늦었으니까 택시 타요! | Neujeosseunikka taeksi tayo! | We are late, so let’s take a taxi!
+  Tom: 길이 막히니까 지하철이 더 빨라요. | Giri makinikka jihacheori deo ppallayo | The roads are jammed, so the subway is faster.
+  Suji: 지하철은 멀잖아요. | Jihacheoreun meoljanayo | But the subway is far.
+  Tom: 그럼 뜁시다! | Geureom ttwipsida! | Then let’s run!
+order: Reason a friend into going home.
+  벌써 열두 시예요
+  내일 일찍 일어나야 해요
+  그러니까 갑시다
+  조심히 가요!
+
+= Because of a thing | 때문에 and 덕분에.
+**때문에** after a noun; after a verb **-기 때문에**, rather formal. **덕분에** when the effect is good.
+voc: Because of
+  때문에 | ttaemune | because of
+  기 때문에 | gi ttaemune | because (one does)
+  덕분에 | deokbune | thanks to
+  소음 | soeum | noise
+  태풍 | taepung | typhoon
+  취소됐어요 | chwisodwaesseoyo | was canceled
+  이유 | iyu | reason
+build: Put the words in order.
+  태풍 때문에 비행기가 취소됐어요. | Taepung ttaemune bihaenggiga chwisodwaesseoyo | Because of the typhoon the flight was canceled.
+  친구 덕분에 길을 찾았어요. | Chingu deokbune gireul chajasseoyo | Thanks to a friend I found the way.
+sort: 때문에 or 덕분에?
+  때문에: 소음 ; 태풍 ; 감기
+  덕분에: 좋은 선생님 ; 도와준 이웃
+gap: Choose the word.
+  선생님 [덕분에] 합격했어요. | 때문은 | 이유 = Thanks to my teacher I passed.
+  눈이 많이 왔기 [때문에] 학교를 쉬었어요. | 덕분을 | 이유가 = Because it had snowed a lot, there was no school.
+match: Match the cause and the effect.
+  소음 때문에 = 잠을 못 잤어요
+  감기 때문에 = 결석했어요
+  지도 덕분에 = 안 헤맸어요
+  태풍 때문에 = 배가 못 떠났어요
+? 너 때문이야! and 네 덕분이야! | “it’s your fault” and “it’s thanks to you” | both are thanks | both are reproaches, one of them quite strong | “it’s for you” and “it’s from you” | One word turns blame to praise.
+order: Ask and explain.
+  왜 안 왔어요?
+  이유가 있어요
+  태풍 때문에
+  비행기가 취소됐어요
+
+= So that is why | 그래서, 그러니까, -거든요, -느라고. | talk
+**-느라고**: busy with one thing, so the other went wrong: 숙제하**느라고** 못 잤어요.
+voc: Why it went wrong
+  느라고 | neurago | because of doing (and so failed)
+  놓쳤어요 | notchyeosseoyo | missed (a bus, a chance)
+  깜빡했어요 | kkamppakhaesseoyo | it slipped my mind
+  핑계 | pinggye | excuse
+  그러니까 | geureonikka | so, that is why
+  사실은 | sasireun | to tell the truth
+build: Put the words in order.
+  게임하느라고 숙제를 못 했어요. | Geimhaneurago sukjereul mot haesseoyo | I was busy gaming, so I didn’t do my homework.
+  전화하느라고 버스를 놓쳤어요. | Jeonhwahaneurago beoseureul notchyeosseoyo | I was on the phone and missed the bus.
+match: Match the deed and the loss.
+  드라마 보느라고 = 못 잤어요
+  이야기하느라고 = 역을 지나갔어요
+  짐을 싸느라고 = 점심을 못 먹었어요
+  시험 준비하느라고 = 친구를 못 만났어요
+gap: Choose the form.
+  책을 [읽느라고] 저녁을 안 먹었어요. | 읽으니까는 | 읽었느라고 = I was reading and did not eat dinner.
+  미안해요, [깜빡했어요]. | 놓쳤어서 | 핑계 = I’m sorry, it slipped my mind.
+talk: The homework
+  Teacher: 숙제는요? | Sukjeneunyo? | And your homework?
+  Pupil: 강아지가 먹었어요. | Gangajiga meogeosseoyo | The dog ate it.
+  Teacher: 어제는 고양이였잖아요. | Eojeneun goyangiyeotjanayo | Yesterday it was the cat.
+  Pupil: 사실은 ... 깜빡했어요. | Sasireun ... Kkamppakhaesseoyo | To tell the truth ... I forgot.
+sort: Excuse or truth?
+  Excuse: 강아지가 먹었어요 ; 비밀번호를 고양이가 바꿨어요
+  Truth: 깜빡했어요
+? 느라고 needs the same person in both halves. So which is wrong? | 비가 오느라고 못 갔어요 | 자느라고 전화를 못 받았어요 | 일하느라고 늦었어요 | 책을 읽느라고 못 들었어요 | The rain is not me: 비가 와서.
+order: Confess.
+  강아지가 먹었어요
+  사실은 ...
+  게임하느라고
+  숙제를 못 했어요
+  죄송합니다
+
+= Look back: ten reasons | Read a chain of small causes. | read
+voc: The chain
+  못 | mot | nail; cannot
+  양말 | yangmal | socks
+  구멍 | gumeong | hole
+  맨발 | maenbal | bare feet
+  계약 | gyeyak | contract
+read: The hole in the sock
+  아침에 양말에 구멍이 있었어요. 시간이 없어서 그냥 신었어요. | Achime yangmare gumeongi isseosseoyo. Sigani eopseoseo geunyang sineosseoyo | In the morning there was a hole in my sock. I had no time, so I just wore it.
+  점심에 중요한 손님과 식당에 갔어요. 신발을 벗는 식당이었기 때문에 저는 얼굴이 빨개졌어요. | Jeomsime jungyohan sonnimgwa sikdange gasseoyo. Sinbareul beonneun sikdangieotgi ttaemune jeoneun eolguri ppalgaejyeosseoyo | At noon I went to a restaurant with an important customer. As it was a restaurant where you take off your shoes, I went red.
+  발을 숨기느라고 이야기를 잘 못 들었어요. | Bareul sumgineurago iyagireul jal mot deureosseoyo | Busy hiding my foot, I did not hear the talk well.
+  손님이 제 발을 봤어요. 그리고 웃으면서 자기 발을 보여 줬어요. 구멍이 두 개 있었어요! | Sonnimi je bareul bwasseoyo. Geurigo useumyeonseo jagi bareul boyeo jwosseoyo. Gumeongi du gae isseosseoyo! | The customer saw my foot. And with a smile he showed me his own. There were two holes!
+  그 구멍 덕분에 우리는 친구가 됐어요. 계약도 했어요. | Geu gumeong deokbune urineun chinguga dwaesseoyo. Gyeyakdo haesseoyo | Thanks to that hole we became friends. We signed the contract, too.
+order: Put the chain in order.
+  양말에 구멍이 있었어요
+  신발을 벗었어요
+  발을 숨겼어요
+  손님도 발을 보여 줬어요
+  계약했어요
+gap: Choose the hinge.
+  시간이 [없어서] 그냥 신었어요. | 없었어서 | 없느라고 = I had no time, so I just wore it.
+  그 구멍 [덕분에] 친구가 됐어요. | 느라고 | 지만 = Thanks to that hole we became friends.
+match: Match the hinge and the clause.
+  시간이 없어서 = 그냥 신었어요
+  발을 숨기느라고 = 이야기를 못 들었어요
+  신발을 벗는 식당이었기 때문에 = 얼굴이 빨개졌어요
+  구멍 덕분에 = 친구가 됐어요
+? Why 덕분에 and not 때문에? | in the end the hole did good | the hole was very small | a customer is an honored person | the sock was a present | The effect is welcome.
+sort: Whose holes?
+  The writer: 구멍 한 개
+  The customer: 구멍 두 개
+build: Put the words in order.
+  양말에 구멍이 있었어요. | Yangmare gumeongi isseosseoyo | There was a hole in my sock.
+  손님이 자기 발을 보여 줬어요. | Sonnimi jagi bareul boyeo jwosseoyo | The customer showed me his own foot.
+
+= But: 지만 | 비싸지만 좋아요.
+voc: With 지만
+  비싸지만 | bissajiman | expensive, but
+  작지만 | jakjiman | small, but
+  어렵지만 | eoryeopjiman | difficult, but
+  맵지만 | maepjiman | spicy, but
+  했지만 | haetjiman | did, but
+  노력해요 | noryeokhaeyo | make an effort
+build: Put the words in order.
+  한국어는 어렵지만 재미있어요. | Hangugeoneun eoryeopjiman jaemiisseoyo | Korean is difficult but fun.
+  열심히 했지만 떨어졌어요. | Yeolsimhi haetjiman tteoreojyeosseoyo | I tried hard but failed.
+match: Match the halves.
+  비싸지만 = 품질이 좋아요
+  맵지만 = 맛있어요
+  나이는 많지만 = 아주 건강하세요
+  만났지만 = 이름은 몰라요
+gap: Choose the form.
+  방은 [작지만] 밝아요. | 작아서만 | 작으면도 = The room is small but bright.
+  어제 [전화했지만] 안 받았어요. | 전화해지만 | 전화하면 = I called yesterday, but nobody answered.
+sort: Is 지만 or 고 better between these?
+  지만: 싸다 / 맛없다 ; 피곤하다 / 즐겁다
+  고: 싸다 / 맛있다 ; 넓다 / 밝다
+? 실례지만 and 미안하지만 open | a polite question or request | a quarrel | a letter of farewell to a friend | a joke | “Excuse me, but ...”
+talk: The flat
+  Agent: 역에서 멀지만 아주 조용합니다. | Yeogeseo meoljiman aju joyonghamnida | It is far from the station but very quiet.
+  Anna: 저 소리는 뭐예요? | Jeo sorineun mwoyeyo? | What is that noise?
+  Agent: 조용하지만 ... 옆에 공항이 있습니다. | Joyonghajiman ... Yeope gonghangi itseumnida | Quiet, but ... there is an airport next door.
+order: Weigh it up.
+  비싸요
+  비싸지만 좋아요
+  좋지만 돈이 없어요
+  그래서 안 사요
+
+= The soft hinge 는데 | 비가 오는데 우산이 없어요.
+**-는데** (verbs), **-(으)ㄴ데** (adjectives), **인데** (nouns) sets the scene for what comes: “it’s raining, and ...”. It can be but, and, or simply “by the way”.
+voc: With 는데
+  오는데 | oneunde | (it) is coming, and
+  추운데 | chuunde | it is cold, and
+  학생인데 | haksaenginde | is a student, and
+  있는데 | inneunde | there is, and
+  갔는데 | ganneunde | went, and there
+  마침 | machim | just then, as luck would have it
+match: Match the scene and what follows.
+  비가 오는데 = 우산이 없어요
+  추운데 = 왜 창문을 열어요?
+  시장에 갔는데 = 문을 닫았어요
+  제 친구인데 = 아주 재미있어요
+gap: Choose the form.
+  날씨가 [좋은데] 산책할까요? | 좋는데 | 좋인데 = The weather is nice; shall we take a walk?
+  지금 밥을 [먹는데] 전화가 왔어요. | 먹은데서 | 먹인데 = I was eating when the phone rang.
+sort: 는데, ㄴ데 or 인데?
+  는데: 가다 ; 있다
+  ㄴ데 or 은데: 크다 ; 좋다
+  인데: 의사 ; 월요일
+build: Put the words in order.
+  배고픈데 뭐 먹을까요? | Baegopeunde mwo meogeulkkayo? | I’m hungry; what shall we eat?
+  시장에 갔는데 문을 닫았어요. | Sijange ganneunde muneul dadasseoyo | I went to the market, but it was closed.
+? A sentence may even end in 는데요: 지금 안 계시는데요. The listener hears | “he’s not in ... (can I help you otherwise?)” | an angry refusal | a question about the time when he will be back | an order to go away | It leaves a door open.
+talk: At the counter
+  Tom: 이 셔츠를 샀는데 좀 작아요. | I syeocheureul sanneunde jom jagayo | I bought this shirt, and it’s a bit small.
+  Clerk: 바꿔 드릴까요? | Bakkwo deurilkkayo? | Shall I exchange it?
+  Tom: 네. 그런데 벌써 입었는데요 ... | Ne. Geureonde beolsseo ibeonneundeyo  | Yes. But I have already worn it ...
+order: Lead up to a request.
+  지금 시장에 가는데
+  뭐 필요해요?
+  우유 하나 사다 주세요
+  네, 알겠어요
+
+= Even if | -아/어도.
+비가 와**도** 가요: even if it rains, I go. With 아무리, however much.
+voc: Even if
+  와도 | wado | even if it comes
+  바빠도 | bappado | even if busy
+  아무리 | amuri | however (much)
+  그래도 | geuraedo | even so, still
+  포기해요 | pogihaeyo | give up
+  끝까지 | kkeutkkaji | to the end
+build: Put the words in order.
+  비가 와도 갈 거예요. | Biga wado gal geoyeyo | Even if it rains I will go.
+  아무리 바빠도 밥은 먹어야 해요. | Amuri bappado babeun meogeoya haeyo | However busy you are, you must eat.
+match: Match the halves.
+  비가 와도 = 축구를 해요
+  돈이 많아도 = 시간은 살 수 없어요
+  늦어도 = 꼭 오세요
+  힘들어도 = 포기하지 않아요
+gap: Choose the form.
+  아무리 [불러도] 대답이 없어요. | 부르면서도 | 불러서 = However much I call, there is no answer.
+  싸[도] 안 살 거예요. | 서 | 니까는 = Even if it’s cheap I won’t buy it.
+sort: Does the result change?
+  Changes: 비가 오면 안 가요
+  Stays the same: 비가 와도 가요 ; 바빠도 전화해요
+? 그래도 alone at the start of an answer means | even so | therefore | for example | first of all | “All you say is true, and still ...”
+talk: The marathon
+  Suji: 발이 아파도 뛸 거예요? | Bari apado ttwil geoyeyo? | Will you run even if your feet hurt?
+  Tom: 네, 끝까지 뛸 거예요. | Ne, kkeutkkaji ttwil geoyeyo | Yes, I’ll run to the end.
+  Suji: 꼴찌를 해도요? | Kkoljjireul haedoyo? | Even if you come last?
+  Tom: 그래도 저는 끝까지 간 사람이에요. | Geuraedo jeoneun kkeutkkaji gan saramieyo | Even so I am one who went to the end.
+order: More and more stubborn.
+  비가 오면 안 가요
+  비가 조금 와도 가요
+  비가 많이 와도 가요
+  태풍이 와도 가요
+
+= Although, in spite of | -(으)ㄴ/는데도, 불구하고, 반면에. | grammar
+More weight than 지만: 노력했**는데도** 안 됐어요.
+voc: Heavier hinges
+  는데도 | neundedo | even though
+  불구하고 | bulguhago | in spite of
+  반면에 | banmyeone | on the other hand
+  오히려 | ohiryeo | rather, on the contrary
+  결과 | gyeolgwa | result
+  예상 | yesang | expectation
+build: Put the words in order.
+  약을 먹었는데도 머리가 아파요. | Yageul meogeonneundedo meoriga apayo | Although I took medicine, my head hurts.
+  비에도 불구하고 많이 왔어요. | Biedo bulguhago mani wasseoyo | In spite of the rain many came.
+match: Match the halves.
+  일찍 출발했는데도 = 늦었어요
+  추운데도 = 아이스크림을 먹어요
+  형은 조용한 반면에 = 동생은 활발해요
+  도와주려고 했는데 = 오히려 방해가 됐어요
+gap: Choose the word.
+  나이에도 [불구하고] 매일 수영하세요. | 반면에 | 오히려를 = In spite of his age he swims every day.
+  도시는 편한 [반면에] 시끄러워요. | 불구하고 | 결과 = The city is convenient; on the other hand it is noisy.
+sort: Talk or writing?
+  Talk: 지만 ; 는데
+  Rather writing: 불구하고 ; 반면에
+? 오히려 fits when | the result is the opposite of what one expected | the result is just as everyone had hoped for | two things happen together | one gives an example | He came to help and was in the way.
+order: A paragraph of contrast.
+  도시는 편하다
+  반면에 시끄럽다
+  시골은 조용하다
+  하지만 병원이 멀다
+
+= Look back: the two villages | Read contrasts. | read
+voc: The villages
+  마을 | maeul | village
+  다리 | dari | bridge; leg
+  강 | gang | river
+  싸웠어요 | ssawosseoyo | quarreled
+  이상하게도 | isanghagedo | strangely enough
+read: The bridge
+  강 양쪽에 마을이 있었어요. 윗마을은 부자였지만 재미가 없었어요. 아랫마을은 가난했지만 매일 노래했어요. | Gang yangjjoge maeuri isseosseoyo. Winmaeureun bujayeotjiman jaemiga eopseosseoyo. Araenmaeureun gananhaetjiman maeil noraehaesseoyo | On both sides of a river there was a village. The upper one was rich but dull. The lower one was poor but sang every day.
+  두 마을은 가까운데도 서로 몰랐어요. 다리가 없었기 때문이에요. | Du maeureun gakkaundedo seoro mollasseoyo. Dariga eopseotgi ttaemunieyo | Although the two villages were close, they did not know each other. For there was no bridge.
+  어느 해에 비가 많이 왔는데 아랫마을 집들이 물에 잠겼어요. | Eoneu haee biga mani wanneunde araenmaeul jipdeuri mure jamgyeosseoyo | One year it rained heavily, and the houses of the lower village stood under water.
+  윗마을 사람들이 배로 와서 도와줬어요. 힘들어도 밤새 일했어요. | Winmaeul saramdeuri baero waseo dowajwosseoyo. Himdeureodo bamsae ilhaesseoyo | The people of the upper village came by boat and helped. Though it was hard, they worked all night.
+  다음 해에 아랫마을 사람들이 다리를 만들었어요. 돈은 없었지만 손이 많았거든요. 이제 윗마을도 노래해요. | Daeum haee araenmaeul saramdeuri darireul mandeureosseoyo. Doneun eopseotjiman soni manatgeodeunyo. Ije winmaeuldo noraehaeyo | The next year the people of the lower village built a bridge. They had no money, but they had many hands. Now the upper village sings, too.
+sort: Which village at first?
+  윗마을: 부자 ; 재미없다
+  아랫마을: 가난하다 ; 노래하다
+order: Put the story in order.
+  서로 몰랐어요
+  비가 많이 왔어요
+  밤새 도와줬어요
+  다리를 만들었어요
+  같이 노래해요
+gap: Choose the hinge.
+  [가까운데도] 서로 몰랐어요. | 가까워서 | 가까우니까 = Although they were close they did not know each other.
+  돈은 [없었지만] 손이 많았어요. | 없어서 | 없으면 = They had no money but many hands.
+match: Match the gift and the giver.
+  밤새 일한 손 = 윗마을
+  다리 = 아랫마을
+  노래 = 아랫마을, once more
+  배 = 윗마을, on the night of the flood
+? What did the bridge bring the rich village? | songs | money | a new boat | cheap workers | 이제 윗마을도 노래해요.
+build: Put the words in order.
+  힘들어도 밤새 일했어요. | Himdeureodo bamsae ilhaesseoyo | Though it was hard, they worked all night.
+  두 마을은 서로 몰랐어요. | Du maeureun seoro mollasseoyo | The two villages did not know each other.
+
+= If and when: 면 | 시간이 있으면 오세요.
+**-(으)면** is both “if” and “when(ever)”.
+voc: With 면
+  있으면 | isseumyeon | if there is
+  가면 | gamyeon | if (one) goes
+  좋으면 | joeumyeon | if it is good
+  만약 | manyak | in case, suppose
+  도착하면 | dochakhamyeon | when (you) arrive
+  필요하면 | piryohamyeon | if necessary
+  누르면 | nureumyeon | if you press
+build: Put the words in order.
+  시간이 있으면 같이 가요. | Sigani isseumyeon gachi gayo | If you have time, let’s go together.
+  도착하면 전화하세요. | Dochakhamyeon jeonhwahaseyo | Call me when you arrive.
+match: Match the condition and the result.
+  이 버튼을 누르면 = 문이 열려요
+  봄이 오면 = 꽃이 펴요
+  모르면 = 물어보세요
+  많이 먹으면 = 배가 아파요
+gap: Choose the form.
+  날씨가 [좋으면] 산에 갈 거예요. | 좋면 | 좋아면 = If the weather is good, I’ll go to the mountains.
+  [만약] 비가 오면 집에 있을 거예요. | 별로 | 마침 = If it should rain, I’ll stay at home.
+sort: If or when?
+  If, maybe: 복권에 당첨되면 ; 시간이 있으면
+  When, for sure: 봄이 오면 ; 아침이 되면
+? 어떻게 하면 돼요? is a useful question. It asks | what one should do | who did it | whether it is finished | when it will be done | “How if I do, is it all right?”
+order: Use the vending machine.
+  돈을 넣으면
+  불이 켜져요
+  버튼을 누르면
+  음료수가 나와요
+talk: Lottery
+  Minsu: 복권에 당첨되면 뭐 할 거예요? | Bokgwone dangcheomdoemyeon mwo hal geoyeyo? | What will you do if you win the lottery?
+  Anna: 저는 복권을 안 사요. | Jeoneun bokgwoneul an sayo | I don’t buy lottery tickets.
+  Minsu: 그러면 어려워요. | Geureomyeon eoryeowoyo | Then it will be difficult.
+
+= I wish, if only | -(으)면 좋겠어요, -았/었으면.
+**-(으)면 좋겠어요**: it would be nice if. With the past form the wish is stronger or farther away: 키가 컸**으면** 좋겠어요.
+voc: Wishes
+  좋겠어요 | jokesseoyo | would be nice
+  오면 좋겠어요 | omyeon jokesseoyo | I wish (he) would come
+  컸으면 | keosseumyeon | if only (I) were tall
+  바라요 | barayo | hope
+  이루어져요 | irueojyeoyo | come true
+  소원 | sowon | wish
+build: Put the words in order.
+  내일 눈이 오면 좋겠어요. | Naeil nuni omyeon jokesseoyo | I wish it would snow tomorrow.
+  시간이 더 있었으면 좋겠어요. | Sigani deo isseosseumyeon jokesseoyo | I wish I had more time.
+match: Match the person and the wish.
+  a farmer in June = 비가 오면 좋겠어요
+  a pupil = 시험이 쉬웠으면 좋겠어요
+  a grandmother = 손자가 자주 왔으면 좋겠어요
+  a snowman = 겨울이 길었으면 좋겠어요
+gap: Choose the form.
+  모두 [건강했으면] 좋겠어요. | 건강해서 | 건강하지만 = I wish that everybody may be healthy.
+  소원이 [이루어졌어요]. | 바라요 | 좋겠어요 = The wish came true.
+sort: Wish or fact?
+  Wish: 집이 컸으면 좋겠어요 ; 방학이면 좋겠어요
+  Fact: 집이 커요 ; 방학이에요
+? 그랬으면 좋겠네요 as an answer to a hopeful guess means | I wish it were so | I am sure of it | I was there myself, too | I don’t like it | Hopeful, with a small sigh.
+talk: Shooting star
+  Child: 별이 떨어졌어요! 소원을 빌었어요. | Byeori tteoreojyeosseoyo! Sowoneul bireosseoyo | A star fell! I made a wish.
+  Dad: 무슨 소원? | Museun sowon? | What wish?
+  Child: 말하면 안 이루어져요. 그런데 ... 초콜릿하고 관계가 있어요. | Malhamyeon an irueojyeoyo. Geureonde ... Chokollithago gwangyega isseoyo | If I tell, it won’t come true. But ... it has to do with chocolate.
+order: From sure to dreaming.
+  갈 거예요
+  갈 수 있으면 갈게요
+  가면 좋겠어요
+  갔으면 좋았을 거예요
+
+= Whenever, as soon as, while | 자마자, 다가, 동안. | grammar
+|Ending|Sense|Example
+|-자마자|as soon as|눕자마자 잤어요
+|-다가|in the middle of, then another thing|자다가 깼어요
+|-는 동안|while|기다리는 동안 읽었어요
+voc: Time hinges
+  자마자 | jamaja | as soon as
+  다가 | daga | in the middle of doing, then
+  는 동안 | neun dongan | while
+  마다 | mada | every, each
+  깼어요 | kkaesseoyo | woke up
+  넘어졌어요 | neomeojyeosseoyo | fell over
+build: Put the words in order.
+  집에 오자마자 잤어요. | Jibe ojamaja jasseoyo | I slept as soon as I came home.
+  뛰다가 넘어졌어요. | Ttwidaga neomeojyeosseoyo | I was running and fell.
+  기다리는 동안 책을 읽었어요. | Gidarineun dongan chaegeul ilgeosseoyo | While waiting I read a book.
+match: Match the halves.
+  눈을 뜨자마자 = 휴대폰을 봐요
+  영화를 보다가 = 잠이 들었어요
+  엄마가 요리하는 동안 = 아빠가 청소해요
+  주말마다 = 산에 가요
+gap: Choose the ending.
+  졸업하[자마자] 취직했어요. | 다가는서 | 도록 = He found a job as soon as he graduated.
+  학교에 가[다가] 친구를 만났어요. | 자마자를 | 마다 = On my way to school I met a friend.
+sort: One after the other or at the same time?
+  One right after: 오자마자
+  Same time: 기다리는 동안
+  Broken off: 자다가
+? 자다가 봉창 두드린다, “to knock at the window in the middle of sleep”, is said of | someone who says something quite out of place | a very early riser | a burglar | a neighbor who looks after the whole street | He woke in the middle of a dream.
+order: An evening.
+  집에 오자마자
+  밥을 먹었어요
+  텔레비전을 보다가
+  소파에서 잤어요
+
+= It depends, whether or not | -(으)면 -(으)ㄹ수록, -든지, -거나. | grammar
+voc: Choices
+  을수록 | eulsurok | the more ... the more
+  든지 | deunji | whether ... or; any
+  거나 | geona | or (between verbs)
+  아니면 | animyeon | or, if not
+  에 따라 | e ttara | according to
+  경우 | gyeongu | case
+build: Put the words in order.
+  보면 볼수록 재미있어요. | Bomyeon bolsurok jaemiisseoyo | The more one looks at it, the more interesting it is.
+  주말에는 책을 읽거나 산책해요. | Jumareneun chaegeul ilgeona sanchaekhaeyo | On weekends I read or take a walk.
+match: Match the halves.
+  많을수록 = 좋아요
+  배우면 배울수록 = 어려워요
+  가든지 안 가든지 = 마음대로 하세요
+  나라에 따라 = 인사가 달라요
+gap: Choose the word.
+  차 드릴까요, [아니면] 커피 드릴까요? | 거나 | 든지를 = Shall I bring you tea, or coffee?
+  빠르면 [빠를수록] 좋아요. | 빨라서 | 빠르거나 = The faster the better.
+sort: Between nouns or between verbs?
+  Nouns: 이나 ; 아니면
+  Verbs: 거나 ; 든지
+? 벼는 익을수록 고개를 숙인다: the riper the rice, the lower it bows. Of whom is it said? | of people whose modesty grows with their knowledge | of lazy farmers in autumn | of old men with bad backs | of children who greet politely | A proverb you will hear often.
+talk: The choice
+  Waiter: 밥 드릴까요, 아니면 면 드릴까요? | Bap deurilkkayo, animyeon myeon deurilkkayo? | Rice or noodles?
+  Tom: 많을수록 좋아요. | Maneulsurok joayo | The more the better.
+  Waiter: 네? | Ne? | Pardon?
+  Tom: 둘 다 주세요. | Dul da juseyo | Both, please.
+order: The more, the more.
+  조금 알아요
+  알수록 재미있어요
+  재미있을수록 더 배워요
+  배울수록 모르는 게 많아요
+
+= Look back: if the moon were nearer | Read a playful “if”. | read
+voc: If ...
+  달 | dal | moon
+  사다리 | sadari | ladder
+  가까워지면 | gakkawojimyeon | if it came nearer
+  주인 | juin | owner
+  세금 | segeum | tax
+read: The moon for sale
+  만약 달이 지붕까지 가까워지면 어떻게 될까요? | Manyak dari jibungkkaji gakkawojimyeon eotteoke doelkkayo? | What would happen if the moon came down to the roofs?
+  아이들은 보자마자 사다리를 가져올 거예요. 어른들은 물을 거예요. “주인이 누구예요?” | Aideureun bojamaja sadarireul gajyeool geoyeyo. Eoreundeureun mureul geoyeyo. “Juini nuguyeyo?” | The children would bring a ladder as soon as they saw it. The grown-ups would ask, “Who owns it?”
+  달에 표를 파는 사람이 생기고, 달에 세금이 생길 거예요. | Dare pyoreul paneun sarami saenggigo, dare segeumi saenggil geoyeyo | Someone would sell tickets to the moon, and there would be a tax on it.
+  싸우면 싸울수록 달은 조금씩 멀어질 거예요. | Ssaumyeon ssaulsurok dareun jogeumssik meoreojil geoyeyo | The more they quarreled, the farther the moon would drift away.
+  그래서 달은 지금 저기 있어요. 모두가 볼 수 있지만 아무도 가질 수 없어요. 그랬으면 좋겠어요, 계속. | Geuraeseo dareun jigeum jeogi isseoyo. Moduga bol su itjiman amudo gajil su eopseoyo. Geuraesseumyeon jokesseoyo, gyesok | That is why the moon is up there. All can see it, but nobody can own it. I wish it may stay so.
+order: Put the thought in order.
+  달이 가까워지면
+  아이들이 사다리를 가져와요
+  어른들이 싸워요
+  달이 멀어져요
+sort: Children or grown-ups?
+  Children: 사다리
+  Grown-ups: 표 ; 세금 ; 주인
+gap: Choose the form.
+  달을 [보자마자] 사다리를 가져왔어요. | 보거나 | 볼수록 = As soon as they saw the moon they brought a ladder.
+  싸우면 [싸울수록] 멀어져요. | 싸우다가 | 싸워서 = The more they quarrel, the farther it goes.
+match: Match the hinge and the sense.
+  만약 = suppose
+  자마자 = at once
+  을수록 = the more
+  그래서 = that is why
+? Why is the moon far away, in this tale? | so that nobody can own it | because the ladder was too short | because the tax was too high | because children were afraid of it | 아무도 가질 수 없어요.
+build: Put the words in order.
+  아무도 달을 가질 수 없어요. | Amudo dareul gajil su eopseoyo | Nobody can own the moon.
+  모두가 달을 볼 수 있어요. | Moduga dareul bol su isseoyo | Everybody can see the moon.
+
+= In order to | -(으)려고, 기 위해서.
+**-(으)려고**: with the aim of. **-기 위해서** is weightier. After 려고 no request may follow; for that use **-(으)려면**: if you mean to.
+voc: Aims
+  려고 | ryeogo | in order to
+  위해서 | wihaeseo | for the sake of
+  려면 | ryeomyeon | if one wants to
+  돈을 모아요 | doneul moayo | save money
+  건강을 위해서 | geongangeul wihaeseo | for one’s health
+  목표 | mokpyo | goal
+build: Put the words in order.
+  여행 가려고 돈을 모아요. | Yeohaeng garyeogo doneul moayo | I am saving money to go traveling.
+  건강을 위해서 매일 걸어요. | Geongangeul wihaeseo maeil georeoyo | I walk every day for my health.
+match: Match the aim and the deed.
+  집을 사려고 = 돈을 모아요
+  살을 빼려고 = 저녁을 적게 먹어요
+  일찍 일어나려고 = 알람을 맞춰요
+  가족을 위해서 = 열심히 일해요
+gap: Choose the form.
+  서울역에 [가려면] 여기서 내리세요. | 가려고 | 가다가 = To get to Seoul Station, get off here.
+  시험에 [합격하려고] 매일 공부했어요. | 합격해서 | 합격하면 = I studied every day to pass the exam.
+sort: Aim or cause?
+  Aim: 사려고 ; 위해서
+  Cause: 비싸서 ; 때문에
+? 지금 막 나가려고 했어요! What does the speaker say? | I was just about to go out | I went out long ago | I don’t want to go out | I had to go out very quickly | -려고 하다: to be about to.
+talk: The alarm
+  Tom: 일찍 일어나려고 알람을 다섯 개 맞췄어요. | Iljjik ireonaryeogo allameul daseot gae matchwosseoyo | I set five alarms to get up early.
+  Suji: 그래서 일찍 일어났어요? | Geuraeseo iljjik ireonasseoyo? | And did you get up early?
+  Tom: 네, 이웃이요. | Ne, iusiyo | Yes, the neighbor did.
+order: Plan toward a goal.
+  목표를 정해요
+  돈을 모아요
+  표를 사요
+  떠나요
+
+= So that | -도록, -게.
+**-도록** and **-게**: so that, to the point that: 잊지 않**도록** 쓰세요, write it down so that you won’t forget.
+voc: So that
+  도록 | dorok | so that; until
+  잊지 않도록 | itji antorok | so as not to forget
+  잘 들리게 | jal deullige | so that one can hear well
+  맛있게 | masitge | tastily; enjoy (your meal)
+  늦지 않게 | neutji anke | so as not to be late
+  크게 | keuge | loudly, big
+build: Put the words in order.
+  잊지 않도록 여기에 쓰세요. | Itji antorok yeogie sseuseyo | Write it here so that you don’t forget.
+  잘 들리게 크게 말해 주세요. | Jal deullige keuge malhae juseyo | Please speak loudly so that we can hear.
+match: Match the halves.
+  아기가 깨지 않도록 = 조용히 걸었어요
+  모두 볼 수 있게 = 크게 썼어요
+  감기에 걸리지 않도록 = 따뜻하게 입으세요
+  밤이 새도록 = 이야기했어요
+gap: Choose the form.
+  [늦지] 않게 일찍 출발합시다. | 늦어서 | 늦은 = Let’s leave early so as not to be late.
+  [맛있게] 드세요! | 맛있도록이 | 맛있는 = Enjoy your meal!
+sort: Made with 게: from which adjective?
+  크다: 크게
+  늦다: 늦게
+  재미있다: 재미있게
+? 재미있게 보내세요! is a wish for | a good time | a quick letter | a good night’s sleep | an interesting book | “Spend it in a fun way.”
+talk: Shh, again
+  Dad: 아기가 깨지 않도록 조용히 해. | Agiga kkaeji antorok joyonghi hae | Be quiet so that the baby won’t wake up.
+  Child: 아빠, 아기가 아빠를 보고 있어요. | Appa, agiga appareul bogo isseoyo | Dad, the baby is looking at you.
+order: Put a baby to bed.
+  불을 어둡게 해요
+  조용히 노래해요
+  깨지 않도록 나가요
+  문을 천천히 닫아요
+
+= While, with two hands | -(으)면서.
+**-(으)면서**: one person, two deeds at once. 음악을 들**으면서** 공부해요.
+voc: Two at once
+  면서 | myeonseo | while (doing)
+  들으면서 | deureumyeonseo | while listening
+  걸으면서 | georeumyeonseo | while walking
+  웃으면서 | useumyeonseo | with a smile
+  동시에 | dongsie | at the same time
+  집중해요 | jipjunghaeyo | concentrate
+build: Put the words in order.
+  음악을 들으면서 공부해요. | Eumageul deureumyeonseo gongbuhaeyo | I study while listening to music.
+  웃으면서 인사했어요. | Useumyeonseo insahaesseoyo | She greeted me with a smile.
+match: Match the two deeds that go together.
+  커피를 마시면서 = 신문을 읽어요
+  걸으면서 = 이야기해요
+  샤워하면서 = 노래해요
+  울면서 = 웃었어요
+gap: Choose the form.
+  [운전하면서] 전화하면 안 돼요. | 운전해서는도 | 운전하자마자 = You must not phone while driving.
+  밥을 [먹으면서] 텔레비전을 봐요. | 먹면서 | 먹어면서 = I watch television while eating.
+sort: Good together or dangerous together?
+  Good: 음악을 들으면서 요리해요 ; 걸으면서 이야기해요
+  Dangerous: 운전하면서 문자를 보내요 ; 길을 건너면서 휴대폰을 봐요
+? Two different people do two things at once. Which hinge? | -는 동안 | -(으)면서 | -(으)려고 | -자마자 | 엄마가 요리하는 동안 아빠가 청소해요.
+talk: Multitasking
+  Suji: 숙제하면서 텔레비전을 봐요? | Sukjehamyeonseo tellebijeoneul bwayo? | You watch television while doing homework?
+  Jun: 아니요, 텔레비전을 보면서 숙제해요. | Aniyo, tellebijeoneul bomyeonseo sukjehaeyo | No, I do homework while watching television.
+  Suji: 뭐가 달라요? | Mwoga dallayo? | What is the difference?
+  Jun: 엄마한테는 달라요. | Eommahanteneun dallayo | To Mom it is different.
+order: A good breakfast.
+  물을 끓이면서 빵을 구워요
+  커피를 만들어요
+  커피를 마시면서 신문을 봐요
+  웃으면서 집을 나가요
+
+= Build a long sentence | Three ideas, one breath. | texts
+Hinges line up; the main verb waits at the end.
+|Step|Sentence
+|1|비가 왔어요. 우산이 없었어요. 뛰었어요.
+|2|비가 왔**는데** 우산이 없**어서** 뛰었어요.
+voc: For long sentences
+  문장 | munjang | sentence
+  짧은 | jjalbeun | short ...
+  연결해요 | yeongyeolhaeyo | connect
+  마지막 | majimak | last
+  순서 | sunseo | order
+  자연스럽게 | jayeonseureopge | naturally
+build: Put the pieces in order.
+  비가 왔는데 우산이 없어서 뛰었어요. | Biga wanneunde usani eopseoseo ttwieosseoyo | It rained and I had no umbrella, so I ran.
+  배가 고팠지만 시간이 없어서 못 먹었어요. | Baega gopatjiman sigani eopseoseo mot meogeosseoyo | I was hungry, but I had no time, so I couldn’t eat.
+  친구를 만나려고 서울에 갔는데 못 만났어요. | Chingureul mannaryeogo Seoure ganneunde mot mannasseoyo | I went to Seoul to meet a friend, but I didn’t meet him.
+order: Build it, step by step.
+  갔어요
+  시장에 갔어요
+  과일을 사려고 시장에 갔어요
+  과일을 사려고 시장에 갔는데 문을 닫았어요
+match: Match the hinge and its work.
+  서 = cause
+  는데 = scene
+  려고 = aim
+  면 = condition
+  지만 = contrast
+gap: Choose the hinge.
+  늦[어서] 택시를 탔어요. | 려고 | 도록 = I was late, so I took a taxi.
+  표를 사[려고] 줄을 섰는데 다 팔렸어요. | 서도 | 니까는 = I queued to buy a ticket, but they were sold out.
+sort: What comes before the comma?
+  Cause: 바빠서 ; 태풍 때문에
+  Aim: 배우려고 ; 건강을 위해서
+? What should a writer do with five hinges in one sentence? | make two sentences of it | add a sixth for balance | put the verb first | leave out the last verb | The reader waits for the verb.
+
+= Look back: the letter that took a year | Read long sentences. | read
+voc: The letter
+  우체통 | uchetong | mailbox
+  느린 | neurin | slow ...
+  배달돼요 | baedaldwaeyo | is delivered
+  미래 | mirae | future
+  잊고 있었어요 | itgo isseosseoyo | had forgotten
+read: The slow mailbox
+  한국의 어떤 관광지에는 “느린 우체통”이 있는데, 편지를 넣으면 일 년 후에 배달돼요. | Hangugui eotteon gwangwangjieneun “neurin uchetong”i inneunde, pyeonjireul neoeumyeon il nyeon hue baedaldwaeyo | At some sights in Korea there is a “slow mailbox”; if you put in a letter, it is delivered a year later.
+  작년 가을에 친구를 기다리는 동안 저는 저한테 편지를 썼어요. | Jangnyeon gaeure chingureul gidarineun dongan jeoneun jeohante pyeonjireul sseosseoyo | Last fall, while waiting for a friend, I wrote a letter to myself.
+  “지금은 일이 힘들지만, 일 년 후에는 웃으면서 이 편지를 읽었으면 좋겠다.” | “Jigeumeun iri himdeuljiman, il nyeon hueneun useumyeonseo i pyeonjireul ilgeosseumyeon joketda.” | “Work is hard now, but in a year I hope I will read this letter with a smile.”
+  쓰자마자 우체통에 넣고 잊고 있었어요. | Sseujamaja uchetonge neoko itgo isseosseoyo | As soon as I had written it I posted it, and forgot about it.
+  어제 집에 왔는데 편지가 있었어요. 글씨를 보고 “누구지?” 했는데, 저였어요. 저는 웃었어요. | Eoje jibe wanneunde pyeonjiga isseosseoyo. Geulssireul bogo “nuguji?” Haenneunde, jeoyeosseoyo. Jeoneun useosseoyo | Yesterday I came home and there was a letter. I looked at the writing: “Who can it be?” It was me. I smiled.
+order: Put the year in order.
+  친구를 기다렸어요
+  편지를 썼어요
+  우체통에 넣었어요
+  잊고 있었어요
+  편지를 받았어요
+gap: Choose the hinge.
+  친구를 [기다리는] 동안 편지를 썼어요. | 기다려서 | 기다리면 = While waiting for a friend I wrote a letter.
+  편지를 [넣으면] 일 년 후에 와요. | 넣으려고 | 넣느라고 = If you put in a letter, it comes a year later.
+match: Match the hinge and the clause.
+  지만 = 지금은 일이 힘들지만
+  으면서 = 웃으면서 읽었으면
+  자마자 = 쓰자마자 넣고
+  는데 = 집에 왔는데
+? Did the wish in the letter come true? | yes, he smiled | no, he had to cry | no, the letter was lost | nobody knows, for he did not open it | 저는 웃었어요.
+sort: Then or now?
+  Then: 일이 힘들다 ; 편지를 쓰다
+  Now: 편지를 받다 ; 웃다
+build: Put the words in order.
+  집에 왔는데 편지가 있었어요. | Jibe wanneunde pyeonjiga isseosseoyo | I came home and there was a letter.
+  저는 저한테 편지를 썼어요. | Jeoneun jeohante pyeonjireul sseosseoyo | I wrote a letter to myself.
