@@ -1,0 +1,31 @@
+const S = n => `Stage ${n} of this course`;
+export default {
+  tongue: { lang: 'es', latin: true, names: ['Ana', 'Luis', 'Marta', 'Pablo', 'Carmen', 'Diego', 'Lucía', 'Sofía', 'José', 'Juan', 'María', 'Pedro', 'Rosa', 'Madrid', 'México', 'España', 'Sevilla', 'Lima', 'Perú', 'Argentina', 'Colombia', 'Chile', 'Cuba', 'Buenos', 'Barcelona', 'Granada', 'Bogotá', 'América', 'Europa', 'Don', 'Quijote', 'Sancho'] },
+  headline: 'Speak, read and love Spanish, from hola to Don Quijote',
+  intro: 'Spanish is spoken by about half a billion people in more than twenty countries. Learn it in small steps, use every step at once in sentences and short talks, and grow into news, stories and poems. The course teaches the Spanish understood everywhere and tells you where Spain and Latin America differ. Tap any Spanish text to hear it, if your device has a Spanish voice.',
+  skills: { read: 'Reading and spelling', words: 'Words', grammar: 'Grammar', talk: 'Conversation', texts: 'Texts and literature' },
+  stages: [
+    { n: 1, title: 'First steps', about: 'Sounds, people, daily life and getting around.' },
+    { n: 2, title: 'Telling about your life', about: 'The two pasts, the future, health, work and first wishes.', needs: S(1) },
+    { n: 3, title: 'On your own in Spanish', about: 'The subjunctive, long sentences, news, opinion and good writing.', needs: S(2) },
+    { n: 4, title: 'Mastery', about: 'The Spanish of many countries, idiom, prose, poetry, translation and a work of your own.', needs: S(3) },
+  ],
+  categories: [
+    { stage: 1, skill: 'read', title: 'Sounds and first words', about: 'Say every letter, greet people, and name things with el and la.', weeks: ['Letters and sounds', 'Greetings and names', 'El and la', 'First talk'] },
+    { stage: 1, skill: 'grammar', title: 'People and things', about: 'The two verbs for “to be”, family, and describing.', weeks: ['Ser: who and what', 'Estar: how and where', 'Family and having', 'Describing'] },
+    { stage: 1, skill: 'grammar', title: 'Daily life', about: 'The present tense, the clock, food and likes.', weeks: ['Regular verbs', 'Verbs that change', 'Time and routine', 'Food and likes'] },
+    { stage: 1, skill: 'talk', title: 'Getting around', about: 'Directions, shopping, travel and plans.', weeks: ['Finding the way', 'Shopping', 'It, them, to me', 'Travel and plans'] },
+    { stage: 2, skill: 'grammar', title: 'What happened', about: 'Say what you did, yesterday and today.', weeks: ['I spoke, I ate', 'The strong pasts', 'What I have done', 'Telling a day'] },
+    { stage: 2, skill: 'grammar', title: 'How it used to be', about: 'The imperfect, and how the two pasts work together.', weeks: ['I used to', 'Scene and event', 'Memories', 'Telling a story'] },
+    { stage: 2, skill: 'grammar', title: 'Tomorrow and perhaps', about: 'Future, conditional, commands and advice.', weeks: ['The future', 'Would', 'Commands', 'Advice and rules'] },
+    { stage: 2, skill: 'words', title: 'Health, home and work', about: 'The words of the body, the house, school and the office.', weeks: ['Body and health', 'Home', 'Study and work', 'Feasts and friends'] },
+    { stage: 3, skill: 'grammar', title: 'I want you to: the subjunctive', about: 'Wishes, feelings and doubt.', weeks: ['The forms', 'Wishes and requests', 'Feelings and doubt', 'Looking for one that ...'] },
+    { stage: 3, skill: 'grammar', title: 'When, so that, if', about: 'The subjunctive in time, purpose and unreal conditions.', weeks: ['When and until', 'So that, unless', 'If I were', 'If I had known'] },
+    { stage: 3, skill: 'grammar', title: 'Fine tools', about: 'Se, por and para, relative clauses, and reported speech.', weeks: ['The many jobs of se', 'Por and para', 'Who, which, whose', 'He said that'] },
+    { stage: 3, skill: 'texts', title: 'News, opinion and writing', about: 'Read reports, argue politely, and write letters and essays.', weeks: ['Headlines', 'Reports', 'Opinions', 'Writing'] },
+    { stage: 4, skill: 'words', title: 'One language, many countries', about: 'Voices from Madrid to Buenos Aires, word building, idioms and proverbs.', weeks: ['Voices of Spanish', 'Building words', 'Formal Spanish', 'Idioms and proverbs'] },
+    { stage: 4, skill: 'texts', title: 'Prose', about: 'Scenes, voices, Don Quijote and the short story.', weeks: ['Scenes', 'Voices', 'Don Quijote', 'The short story'] },
+    { stage: 4, skill: 'texts', title: 'Poetry', about: 'Ballads, the Golden Age, Bécquer and Rubén Darío, and the modern turn.', weeks: ['Ballads and songs', 'The Golden Age', 'Bécquer and Darío', 'The modern turn'] },
+    { stage: 4, skill: 'texts', title: 'Translation and your own work', about: 'Carry sense and tone, then write and present a work of your own.', weeks: ['Sense', 'Tone', 'Your work', 'Presenting'] },
+  ],
+};

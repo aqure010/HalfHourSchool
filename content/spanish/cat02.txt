@@ -1,0 +1,677 @@
+= I am, you are: ser | Say who and what people are.
+**ser** is “to be” for who, what, from where, and what something is like.
+|Person|ser|Person|ser
+|yo|soy|nosotros, nosotras|somos
+|tú|eres|vosotros (Spain)|sois
+|él, ella, usted|es|ellos, ellas, ustedes|son
+> The verb already says who: “Soy Ana” needs no yo.
+voc: Professions
+  médico | doctor
+  enfermera | nurse, a woman
+  abogado | lawyer
+  cocinero | cook
+  camarero | waiter
+  periodista | journalist
+  músico | musician
+voc: Parents
+  padre | father
+  madre | mother
+  padres | parents
+gap: Choose the form.
+  Yo [soy] periodista. | es | eres = I am a journalist.
+  Nosotros [somos] amigos. | son | soy = We are friends.
+  Ellas [son] de Lima. | es | somos = They are from Lima.
+  ¿Tú [eres] médico? | es | soy = Are you a doctor?
+build: Put the words in order.
+  Mi padre es cocinero. | My father is a cook.
+  ¿Son ustedes músicos? | Are you musicians? (several people)
+match: Match the person and the form.
+  yo = soy
+  tú = eres
+  usted = es
+  nosotros = somos
+  ustedes = son
+? “I am a doctor” is ... | Soy médico | Soy un médico | Estoy médico | Es médico | With a plain profession Spanish leaves out un.
+
+= What is it like? | Describe with ser.
+Adjectives follow the noun and agree with it: un chico alt**o**, una chica alt**a**, chicos alt**os**, chicas alt**as**. Those in -e or a consonant have one form for both: inteligent**e**, fáci**l**.
+voc: Describing people
+  alto | tall
+  bajo | short, low
+  joven | young
+  mayor | older, elderly
+  guapo | good-looking
+  inteligente | intelligent
+  divertido | funny, fun
+  serio | serious
+voc: Easy and difficult
+  fácil | easy
+  difícil | difficult
+  chico | boy, young man
+  chica | girl, young woman
+gap: Choose the ending.
+  Ana es alt[a]. | o | as = Ana is tall.
+  Los chicos son simpátic[os]. | o | as = The boys are nice.
+  Mis hermanas son inteligente[s]. | as | os = My sisters are intelligent.
+match: Match the opposites.
+  alto = bajo
+  joven = mayor
+  serio = divertido
+  grande = pequeño
+  difícil = fácil
+sort: Which forms fit “Carmen”?
+  Carmen es ...: alta ; inteligente ; joven
+  Not Carmen: altos ; guapo
+build: Put the words in order.
+  Es una chica muy divertida. | She is a very funny girl.
+  El español no es difícil. | Spanish is not difficult.
+? Where does the adjective usually stand? | after the noun: un coche rojo | before the noun: un rojo coche | far from the noun | at the start | A few, such as bueno and grande, may go before.
+
+= Colors | Color the world.
+voc: Colors
+  blanco | white
+  negro | black
+  azul | blue
+  verde | green
+  amarillo | yellow
+  gris | gray
+  marrón | brown
+  color | color
+voc: Shirt and sea
+  camisa | shirt
+  mar | sea
+  ojos | eyes
+gap: Choose the ending.
+  una casa blanc[a] | o | as = a white house
+  los ojos azul[es] | s | os = the blue eyes
+  dos gatos negr[os] | as | o = two black cats
+  una camisa verd[e] | a | o = a green shirt
+match: Match the thing and its color.
+  la leche = blanca
+  el sol = amarillo
+  el mar = azul
+  la noche = negra
+  los árboles = verdes
+build: Put the words in order.
+  ¿De qué color es tu coche? | What color is your car?
+  Tengo una camisa roja. | I have a red shirt.
+sort: One form or two?
+  Two forms, -o and -a: rojo ; blanco ; negro
+  One form for both: azul ; verde ; gris
+? “naranja” is a fruit and a color. How do you say “two orange shirts”? | dos camisas naranjas or naranja | dos camisas naranjos | dos naranja camisas | dos camisa naranjas | Both forms are used.
+
+= Nationality | Say what country people belong to.
+Words of nationality take a small letter and agree: un chico mexican**o**, una chica mexican**a**; español, español**a**; inglés, ingles**a**.
+voc: Nationalities
+  español | Spanish, a man
+  española | Spanish, a woman
+  mexicano | Mexican
+  argentino | Argentinian
+  inglesa | English, a woman
+  estadounidense | from the United States
+  alemán | German
+  italiano | Italian
+  canadiense | Canadian
+  francesa | French, a woman
+match: Match the country and the person.
+  España = española
+  México = mexicana
+  Alemania = alemana
+  Italia = italiana
+  Francia = francesa
+gap: Choose the form.
+  Sofía es [colombiana]. | colombiano | Colombia = Sofía is Colombian.
+  John es [estadounidense]. | estadounidenso | estadounidensa = John is from the United States.
+  Las chicas son [inglesas]. | inglés | ingleses = The girls are English.
+build: Put the words in order.
+  Mi profesora es argentina. | My teacher is Argentinian.
+  ¿Es usted alemán? | Are you German?
+? alemán has a mark and alemanes has none. Why? | the stress stays on -ma- and the rule now covers it | It is a mistake | Plurals never take marks | The meaning changes | a-le-MA-nes ends in s: stress on the last but one.
+sort: Same for man and woman?
+  Same: estadounidense ; canadiense
+  Different: español ; inglés ; mexicano
+
+= Ser in a page | Read about a band. | read
+voc: The band
+  grupo | group, band
+  cantante | singer
+  batería | drums
+  voz | voice
+  famoso | famous
+  hermano | brother
+  hermana | sister
+  feliz | happy
+voc: From the band
+  dulce | sweet
+  de verdad | real, really
+  toca | he, she plays (an instrument); touches
+read: Los Vecinos
+  Los Vecinos son un grupo de música de Sevilla. | “The Neighbors” are a music group from Seville.
+  Lucía es la cantante. Es alta y seria, pero su voz es muy dulce. | Lucía is the singer. She is tall and serious, but her voice is very sweet.
+  Diego y Pablo son hermanos. Diego es el guitarrista. | Diego and Pablo are brothers. Diego is the guitarist.
+  Pablo toca la batería en casa. Los vecinos de verdad no son felices. | Pablo plays the drums at home. The real neighbors are not happy.
+  No son famosos, pero son muy buenos amigos. | They are not famous, but they are very good friends.
+match: Match the person and the part.
+  Lucía = la cantante
+  Diego = el guitarrista
+  Pablo = la batería
+  los vecinos de verdad = no son felices
+gap: Choose the form.
+  Diego y Pablo [son] hermanos. | es | somos = Diego and Pablo are brothers.
+  Lucía es alta y [seria]. | serio | serias = Lucía is tall and serious.
+build: Put the words in order.
+  Su voz es muy dulce. | Her voice is very sweet.
+  No somos famosos. | We are not famous.
+? Why are the real neighbors unhappy? | because of the drums | because of the guitar | because they are not in the group | because Lucía is serious | en casa!
+
+= I am here: estar | Say where things are.
+Spanish has a second “to be”: **estar**, for place and state.
+|Person|estar|Person|estar
+|yo|estoy|nosotros|estamos
+|tú|estás|vosotros|estáis
+|él, ella, usted|está|ellos, ustedes|están
+voc: Places
+  en casa | at home
+  en el trabajo | at work
+  cerca | near
+  lejos | far
+  baño | bathroom
+  oficina | office
+  hospital | hospital
+  dónde | where
+  allí | there
+gap: Choose the form.
+  ¿Dónde [está] el baño? | es | están = Where is the bathroom?
+  Yo [estoy] en casa. | soy | está = I am at home.
+  Las llaves [están] en la mesa. | son | está = The keys are on the table.
+  ¿Tú [estás] en el trabajo? | eres | está = Are you at work?
+build: Put the words in order.
+  El hotel está cerca de la plaza. | The hotel is near the square.
+  Estamos en la calle. | We are in the street.
+sort: ser or estar?
+  ser: Ana ... médica ; El libro ... rojo
+  estar: Ana ... en Madrid ; El libro ... en la mesa
+? “Madrid ... en España.” Cities do not move. Which verb? | está | es | hay | son | Place always takes estar, even forever.
+
+= On, under, between | Place things.
+voc: Place words
+  encima de | on top of
+  debajo de | under
+  delante de | in front of
+  detrás de | behind
+  al lado de | beside
+  entre | between
+  dentro de | inside
+  a la derecha | on the right
+  a la izquierda | on the left
+voc: Outside
+  fuera | outside
+  silla | chair
+  ventana | window
+gap: Choose the word that fits.
+  El gato está [debajo] de la mesa. | entre | izquierda = The cat is under the table.
+  El banco está [entre] el café y la farmacia. | dentro | encima = The bank is between the café and the pharmacy.
+  La tienda está a la [derecha]. | lado | delante = The shop is on the right.
+match: Match the opposites.
+  encima = debajo
+  delante = detrás
+  derecha = izquierda
+  cerca = lejos
+  dentro = fuera
+build: Put the words in order.
+  El perro está detrás de la puerta. | The dog is behind the door.
+  La farmacia está al lado del banco. | The pharmacy is beside the bank.
+> de + el becomes **del**, a + el becomes **al**: al lado **del** banco.
+? “en” can mean in, on and at. “El libro está en la mesa” says ... | on the table | under the table | beside the table | far from the table | To stress “on top” say encima de.
+
+= How do you feel? | Use estar for states.
+States of body and mood take **estar** and agree: Ana está cansad**a**; Luis está cansad**o**.
+voc: States
+  cansado | tired
+  contento | happy, pleased
+  triste | sad
+  enfermo | ill
+  enfadado | angry
+  nervioso | nervous
+  ocupado | busy
+  listo | ready
+voc: Boss and exam
+  jefa | boss, a woman
+  jefe | boss, a man
+  examen | exam
+  fiesta | party
+gap: Choose the ending.
+  Ana está cansad[a]. | o | as = Ana is tired.
+  Estamos content[os]. | o | a = We are happy.
+  ¿Estás enferm[o], Luis? | a | os = Are you ill, Luis?
+match: Match the reason and the state.
+  un examen = nervioso
+  una fiesta = contento
+  mucho trabajo = ocupado
+  fiebre, fever = enfermo
+build: Put the words in order.
+  ¿Por qué estás triste? | Why are you sad?
+  Mi jefa está muy ocupada. | My boss is very busy.
+? “Es nerviosa” and “Está nerviosa”. What does the second say? | she is nervous now | she is a nervous person | she was nervous | she is not nervous | ser for character, estar for the moment.
+sort: Character or moment?
+  Character, ser: Es alegre. ; Es seria.
+  Moment, estar: Está triste. ; Está cansada.
+
+= Ser or estar? | Choose the right “to be”.
+|ser|estar
+|who, what: Soy Ana.|where: Estoy aquí.
+|origin: Es de Cuba.|state: Está enfermo.
+|time, day: Es lunes.|result: La puerta está abierta.
+|character: Es buena.|taste now: La sopa está buena.
+voc: Open and closed
+  abierto | open
+  cerrado | closed
+  sucio | dirty
+  limpio | clean
+  frío | cold
+  caliente | hot, to the touch
+  sopa | soup
+voc: Bored
+  aburrido | bored; boring
+  hoy | today
+  lunes | Monday
+sort: ser or estar?
+  ser: de Cuba ; médico ; las tres, three o’clock
+  estar: en casa ; abierto ; enfermo
+gap: Choose the form.
+  La tienda [está] cerrada. | es | son = The shop is closed.
+  Hoy [es] lunes. | está | son = Today is Monday.
+  La sopa [está] fría. | es | son = The soup is cold.
+  Mis padres [son] de Granada. | están | es = My parents are from Granada.
+match: Match the pair and the meaning.
+  ser listo = to be clever
+  estar listo = to be ready
+  ser aburrido = to be boring
+  estar aburrido = to be bored
+build: Put the words in order.
+  La puerta está abierta. | The door is open.
+  El café está muy caliente. | The coffee is very hot.
+? “Eres muy guapo” and “Estás muy guapo”. When do you say the second? | tonight, in a new suit | about his face in general | about a photo of a stranger | never | You look good today.
+
+= Where is the cat? | Read a small search. | read
+voc: The room
+  habitación | room
+  cama | bed
+  armario | wardrobe, cupboard
+  sofá | sofa
+  suelo | floor
+  cocina | kitchen
+  caja | box
+  vacío | empty
+voc: From the search
+  maleta | suitcase
+  ni | nor, or, after a negative
+  abre | he, she opens
+read: Ten minutes before the train
+  Son las ocho. Marta está lista. La caja del gato está abierta ... y vacía. | It is eight. Marta is ready. The cat’s box is open ... and empty.
+  Limón no está en la cama. No está debajo del sofá. | Limón is not on the bed. He is not under the sofa.
+  No está dentro del armario ni detrás de la puerta. | He is not in the wardrobe or behind the door.
+  Marta está muy nerviosa. El taxi está en la calle. | Marta is very nervous. The taxi is in the street.
+  Abre la maleta. Limón está encima de las camisas blancas. Limón es negro. | She opens the suitcase. Limón is on top of the white shirts. Limón is black.
+order: Put the search in order.
+  la cama
+  el sofá
+  el armario
+  la puerta
+  la maleta
+gap: Choose the form.
+  Limón [es] negro. | está | hay = Limón is black.
+  Limón [está] en la maleta. | es | son = Limón is in the suitcase.
+build: Put the words in order.
+  El gato no está en la caja. | The cat is not in the box.
+  La maleta está abierta. | The suitcase is open.
+? Why does the last line matter? | black hairs on white shirts | the cat is ill | the taxi is black | the train is late | Es negro, and he was on the white shirts.
+sort: ser or estar in the story?
+  ser: las ocho ; negro
+  estar: lista ; vacía ; en la calle
+
+= My family | Name relatives and say whose.
+|My|Your, to a friend|His, her, your, their|Our
+|mi, mis|tu, tus|su, sus|nuestro, nuestra, nuestros, nuestras
+mi, tu, su add only -s; **nuestro** agrees fully: nuestr**a** casa.
+voc: The family
+  hijo | son
+  hija | daughter
+  abuelo | grandfather
+  abuela | grandmother
+  tío | uncle
+  tía | aunt
+  primo | cousin, a man
+  marido | husband
+  mujer | wife; woman
+  nieto | grandson
+  hijos | children, sons and daughters
+gap: Choose the word.
+  [Mi] madre es enfermera. | Mis | Yo = My mother is a nurse.
+  [Mis] abuelos son de Granada. | Mi | Nuestro = My grandparents are from Granada.
+  [Nuestra] casa es pequeña. | Nuestro | Nuestras = Our house is small.
+match: Match the relative and the explanation.
+  tío = hermano de mi padre
+  prima = hija de mi tía
+  abuela = madre de mi madre
+  nieto = hijo de mi hija
+build: Put the words in order.
+  Mi hermana está en Chile. | My sister is in Chile.
+  ¿Cómo se llama tu hijo? | What is your son’s name?
+? “su casa” may be his, her, their or your house. How do you make it clear? | la casa de Ana | sus casa | la su casa | su Ana casa | Say de and the name.
+
+= I have: tener | Say what you have, and your age.
+|Person|tener|Person|tener
+|yo|tengo|nosotros|tenemos
+|tú|tienes|vosotros|tenéis
+|él, usted|tiene|ellos, ustedes|tienen
+Age is had: **Tengo** veinte **años**, I am twenty.
+voc: To have
+  tener | to have
+  año | year
+  cuántos años tienes | how old are you, to a friend
+  bebé | baby
+  gemelo | twin
+  tiempo | time; weather
+  dinero | money
+voc: Big numbers
+  treinta | thirty
+  cuarenta | forty
+  cien | a hundred
+gap: Choose the form.
+  Yo [tengo] dos hermanos. | tiene | tienes = I have two brothers.
+  Ana [tiene] treinta años. | es | tengo = Ana is thirty.
+  Nosotros no [tenemos] coche. | tienen | tengo = We do not have a car.
+  ¿[Tienes] tiempo? | Tiene tú | Tener = Do you have time?
+build: Put the words in order.
+  ¿Cuántos años tienes? | How old are you?
+  Mis tíos tienen tres hijos. | My uncle and aunt have three children.
+|20|30|40|50|60|70|80|90|100
+|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien
+match: Match the figure and the word.
+  34 = treinta y cuatro
+  45 = cuarenta y cinco
+  52 = cincuenta y dos
+  78 = setenta y ocho
+  100 = cien
+? “I am twenty” is ... | Tengo veinte años | Soy veinte | Estoy veinte años | Tengo veinte anos | Careful: without ñ the last one is about the body!
+
+= I am hungry, I am cold | Use tener where English says “be”.
+voc: tener + noun
+  tener hambre | to be hungry
+  tener sed | to be thirsty
+  tener frío | to be cold
+  tener calor | to be hot
+  tener sueño | to be sleepy
+  tener miedo | to be afraid
+  tener prisa | to be in a hurry
+  tener razón | to be right
+  camino | path, way
+  bocadillo | sandwich in a roll, in Spain
+match: Match the need and the sentence.
+  agua = Tengo sed.
+  un abrigo, a coat = Tengo frío.
+  una cama = Tengo sueño.
+  un bocadillo = Tengo hambre.
+  un taxi = Tengo prisa.
+gap: Choose the word that fits.
+  Tengo [hambre]. ¿Hay pan? | sueño | razón = I am hungry. Is there bread?
+  Tienes [razón], es tarde. | prisa mi | sed = You are right, it is late.
+  Tengo mucho [calor]. | caliente | cálido = I am very hot.
+build: Put the words in order.
+  Los niños tienen mucho sueño. | The children are very sleepy.
+  ¿Tienes miedo de los perros? | Are you afraid of dogs?
+talk: On the mountain
+  Diego: Tengo hambre. | I am hungry.
+  Marta: Tenemos dos manzanas. | We have two apples.
+  Diego: Y tengo frío. | And I am cold.
+  Marta: Y yo tengo miedo: ¿dónde está el camino? | And I am afraid: where is the path?
+  Diego: Tienes razón. ¿Dónde está? | You are right. Where is it?
+? “very hungry” is mucha hambre, not muy hambre. Why? | hambre is a noun | hambre is an adjective | muy is only for men | it is slang | mucho goes with nouns, muy with adjectives.
+
+= A family photo | Describe your family. | talk
+voc: Family facts
+  casado | married
+  soltero | single
+  divorciado | divorced
+  pelo | hair
+  largo | long
+  corto | short
+  gafas | glasses
+  barba | beard
+voc: This and who
+  quién | who
+  este | this, masculine
+  esta | this, feminine
+  bonito | pretty
+talk: Who is this?
+  Tom: ¿Quién es este señor con barba? | Who is this man with a beard?
+  Sofía: Es mi tío Juan. Es músico y está casado con mi tía Rosa. | He is my uncle Juan. He is a musician and is married to my aunt Rosa.
+  Tom: ¿Y la chica de pelo largo? | And the girl with long hair?
+  Sofía: ¡Es mi hermano! | It is my brother!
+  Tom: Perdón ... ¡Tiene un pelo muy bonito! | Sorry ... He has very pretty hair!
+gap: Choose the word that fits.
+  Mi tío tiene [barba]. | casado | es barba = My uncle has a beard.
+  Ella lleva [gafas]. | pelo corta | barbas = She wears glasses.
+  Mis padres están [divorciados]. | divorciado | divorciadas = My parents are divorced.
+build: Put the words in order.
+  ¿Quién es esta mujer? | Who is this woman?
+  Mi abuela tiene el pelo blanco. | My grandmother has white hair.
+match: Match the person and the description.
+  Papá Noel = barba blanca
+  un bebé = poco pelo
+  un profesor en un cómic = gafas
+  una sirena, mermaid = pelo muy largo
+? este, esta: which one goes with “foto”? | esta foto | este foto | estos foto | esto foto | la foto is feminine.
+
+= Three generations | Read about a house full of people. | read
+voc: The house
+  piso | flat; floor
+  juntos | together
+  hablar por teléfono | to talk on the phone
+  perro viejo | old dog
+  viejo | old
+  ruido | noise
+  silencio | silence
+voc: From the flat
+  paciencia | patience
+  nadie | nobody
+  domingo | Sunday
+read: Number 14, third floor
+  En nuestro piso vivimos siete: mis abuelos, mis padres, mis dos hermanas y yo. | Seven of us live in our flat: my grandparents, my parents, my two sisters and I.
+  Mi abuelo tiene ochenta y dos años y siempre tiene razón. | My grandfather is eighty-two and is always right.
+  Mis hermanas son gemelas: una es muy seria; la otra, no. | My sisters are twins: one is very serious; the other is not.
+  Hay un solo baño. Por la mañana tenemos mucha prisa y poca paciencia. | There is only one bathroom. In the morning we have a lot of hurry and little patience.
+  El domingo mis tíos vienen a comer. Entonces somos doce, y nadie tiene frío. | On Sunday my uncle and aunt come to eat. Then we are twelve, and nobody is cold.
+match: Match the person and the fact.
+  el abuelo = siempre tiene razón
+  las hermanas = gemelas
+  los tíos = vienen el domingo
+  el baño = solo hay uno
+gap: Choose the form.
+  Mi abuelo [tiene] ochenta y dos años. | es | está = My grandfather is eighty-two.
+  [Nuestro] piso es pequeño. | Nuestra | Mis = Our flat is small.
+  El domingo [somos] doce. | estamos | son = On Sunday we are twelve.
+build: Put the words in order.
+  En casa somos siete. | At home we are seven.
+  Mis hermanas son gemelas. | My sisters are twins.
+? What does “nadie tiene frío” tell besides the temperature? | so many people warm the flat | it is summer | they have coats | the window is closed | A small joke of love.
+sort: How many of each?
+  One: baño ; abuelo
+  Two: hermanas
+  Twelve: people on Sunday
+
+= Good, better, and before the noun | Move adjectives.
+Some short adjectives often stand before the noun and lose letters: bueno → un **buen** libro; malo → un **mal** día; grande → una **gran** ciudad, a great city.
+|After|Before
+|una ciudad grande, a big city|una gran ciudad, a great city
+|un amigo viejo, an old man, my friend|un viejo amigo, a friend for many years
+voc: Judging
+  buen | good, before a masculine noun
+  mal | bad, before a masculine noun; badly
+  gran | great, before a noun
+  mejor | better, best
+  peor | worse, worst
+  malo | bad
+  interesante | interesting
+  pobre | poor
+  rico | rich; tasty
+gap: Choose the form.
+  Es un [buen] amigo. | bueno | buena = He is a good friend.
+  Hoy es un [mal] día. | malo | mala = Today is a bad day.
+  Madrid es una [gran] ciudad. | grande de | gran de = Madrid is a great city.
+match: Match the phrase and its meaning.
+  un viejo amigo = a friend for many years
+  un amigo viejo = a friend of ninety
+  la pobre mujer = the unlucky woman
+  la mujer pobre = the woman without money
+build: Put the words in order.
+  Es un libro muy interesante. | It is a very interesting book.
+  Este café es peor. | This coffee is worse.
+? What happens to “bueno” before “día”? | Buen día | Buena día | Bueno día | Buenas día | In much of America “Buen día” is a morning greeting.
+sort: Good or bad?
+  Good: mejor ; interesante ; gran
+  Bad: peor ; malo ; aburrido
+
+= This, that, that over there | Point at things.
+|Near me|Near you|Far from both
+|este, esta|ese, esa|aquel, aquella
+|estos, estas|esos, esas|aquellos, aquellas
+Without a noun, for something unnamed: **esto, eso, aquello**.
+voc: Pointing
+  ese | that, masculine
+  esa | that, feminine
+  aquel | that over there, masculine
+  aquella | that over there, feminine
+  montaña | mountain
+  barco | ship, boat
+  isla | island
+  de quién | whose
+  eso es | that is right
+gap: Choose the word.
+  [Esta] mesa es nueva. | Este | Estos = This table is new.
+  [Esos] zapatos son caros. | Ese | Esas = Those shoes are expensive.
+  [Aquella] montaña está lejos. | Aquel | Este = That mountain over there is far.
+match: Match the hand and the word.
+  you hold it = este
+  your friend holds it = ese
+  on the horizon = aquel
+  you do not know what it is = ¿Qué es esto?
+build: Put the words in order.
+  ¿De quién es ese coche? | Whose is that car?
+  Aquel barco es de mi tío. | That ship over there is my uncle’s.
+? “Eso es” in a talk means ... | that is right | that ship | whose is it | this one | A nod in words.
+sort: Near or far?
+  Near: este ; aquí
+  Far: aquel ; allí
+
+= More than, as ... as | Compare.
+|Turn|Example
+|más ... que|Ana es **más** alta **que** Luis.
+|menos ... que|Es **menos** caro **que** el tren.
+|tan ... como|Soy **tan** alto **como** tú.
+|el más ... de|Es **la** calle **más** larga **de** la ciudad.
+voc: Comparing
+  más | more
+  menos | less
+  tan | so, as
+  como | as, like
+  mayor que | older than
+  menor que | younger than
+  tren | train
+  avión | airplane
+  barrio | neighborhood, quarter
+gap: Choose the word that fits.
+  El avión es más rápido [que] el tren. | como | de = The plane is faster than the train.
+  Soy tan alta [como] mi madre. | que | más = I am as tall as my mother.
+  Es la plaza más bonita [de] España. | que | como = It is the prettiest square in Spain.
+build: Put the words in order.
+  Mi hermano es mayor que yo. | My brother is older than I.
+  Este hotel es menos caro. | This hotel is less expensive.
+match: Match the form and its special “more”.
+  bueno = mejor
+  malo = peor
+  grande, in age = mayor
+  pequeño, in age = menor
+? “más bueno” for a cake? Usually one says ... | mejor | más bien | gran | muy más | bueno, mejor; malo, peor.
+order: From smallest to largest.
+  una casa
+  una calle
+  un barrio
+  una ciudad
+  un país
+
+= The flat for rent | Read three advertisements. | read
+voc: Adverts
+  alquilar | to rent
+  luminoso | full of light
+  ascensor | elevator
+  terraza | terrace
+  céntrico | central
+  tranquilo | quiet, calm
+  mueble | piece of furniture
+  mes | month
+  sin | without
+  con | with
+read: Three flats, one pocket
+  A. Piso céntrico, 40 metros, muy luminoso, sexto piso sin ascensor. 700 euros al mes. | A. Central flat, 40 meters, very light, sixth floor without elevator. 700 euros a month.
+  B. Piso grande y tranquilo, tres habitaciones, terraza. A 30 kilómetros de la ciudad. 650 euros. | B. Large and quiet flat, three rooms, terrace. 30 kilometers from the city. 650 euros.
+  C. Habitación en casa de señora mayor. Hay piano, gato y sopa. 250 euros. | C. Room in the house of an elderly lady. There are a piano, a cat and soup. 250 euros.
+match: Match the person and the flat.
+  una familia con coche = B
+  un deportista, an athlete = A
+  una estudiante sin dinero = C
+  un pianista pobre = C, for the piano
+gap: Choose the word that fits.
+  El piso A es [más] pequeño que el B. | tan | muy = Flat A is smaller than B.
+  La habitación C es la [más] barata. | menos mejor | tan = Room C is the cheapest.
+sort: Which flat?
+  A: céntrico ; sin ascensor ; luminoso
+  B: terraza ; lejos ; tres habitaciones
+  C: piano ; sopa ; gato
+build: Put the words in order.
+  El piso es pequeño, pero luminoso. | The flat is small but full of light.
+  ¿Cuánto es al mes? | How much is it a month?
+? What does flat A not say loudly? | six floors on foot | that it is central | the price | the size | sin ascensor hides in the middle.
+
+= Look back: guess who | Describe so that others guess. | talk
+voc: The game
+  adivinar | to guess
+  adivinanza | riddle
+  persona | person
+  cosa | thing
+  animal | animal
+  correcto | correct
+  pista | clue
+voc: Gold and silver
+  oro | gold
+  plata | silver
+  plátano | banana
+talk: Guess!
+  Lucía: Es una persona. Es alta, tiene barba y siempre está cansada. | It is a person. He is tall, has a beard and is always tired.
+  Diego: ¿Es mi padre? | Is it my father?
+  Lucía: No. Está en esta clase. | No. He is in this class.
+  Diego: ¿Es más joven que yo? | Is he younger than I?
+  Lucía: Es ... ¡tú! | He is ... you!
+  Diego: ¡Yo no estoy cansado! Tengo sueño. | I am not tired! I am sleepy.
+gap: Use what this category taught.
+  Mi hermana [es] enfermera. | está | tiene = My sister is a nurse.
+  Las llaves [están] detrás de la puerta. | son | hay = The keys are behind the door.
+  [Tenemos] mucha hambre. | Somos | Estamos = We are very hungry.
+  Este vino es [mejor] que ese. | más bueno de | bien = This wine is better than that one.
+spot: Find the wrong lines.
+  Ana está cansada.
+  * Soy en casa. :: place takes estar: Estoy en casa.
+  Tengo treinta años.
+  * Mis padre son altos. :: mis goes with the plural: mis padres
+  * Es una casa blanco. :: casa is feminine: blanca
+build: Put the words in order.
+  ¿Es más joven que yo? | Is he younger than I?
+  Mi gato es negro y está debajo de la cama. | My cat is black and is under the bed.
+? Riddle: “Oro parece, plata no es.” It seems gold, it is not silver. Listen: plata-no-es. What is it? | a banana, plátano es | a coin | a ring | the sun | An old Spanish riddle that hides the word in its sound.
+match: Match the question and the answer.
+  ¿Quién es? = Mi tía Rosa.
+  ¿Cómo es? = Alta y divertida.
+  ¿Cómo está? = Un poco cansada.
+  ¿Dónde está? = En la cocina.
+  ¿De quién es? = De mi abuelo.

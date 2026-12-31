@@ -84,10 +84,10 @@ voc: Poem
   şair | poet
   şarkı sözü | song lyrics
 match: Match the line and its count.
-  Se-ve-lim, se-vi-le-lim = 7
-  Dün-ya kim-se-ye kal-maz = 7 again
-  Üç el-ma = 3
-  Ki-ta-bı-mı bul-dum = 6
+  Se-ve-lim, se-vi-le-lim = seven, all of it in “let us”
+  Dün-ya kim-se-ye kal-maz = seven, a statement
+  Üç el-ma = three
+  Ki-ta-bı-mı bul-dum = six
 gap: Choose the word that fits.
   Bu [dörtlükte] dört dize var. | hecede | uyakta = There are four lines in this stanza.
   “kalmaz” ile “olmaz” [uyaklı]. | duraklı mı | ölçü = “kalmaz” and “olmaz” rhyme.

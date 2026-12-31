@@ -1,0 +1,703 @@
+= Five clear vowels | Say a, e, i, o, u the Spanish way.
+Spanish vowels are short, pure and always the same. Say them without letting them slide.
+|Letter|Sound|Word
+|a|ah, as in father|casa, house
+|e|eh, as in met|mesa, table
+|i|ee, as in machine|sí, yes
+|o|oh, short|no, no
+|u|oo, as in rule|uno, one
+> Never say “noh-oo” for **no**. Stop the sound at once.
+voc: First words
+  casa | house, home
+  mesa | table
+  agua | water
+  libro | book
+  uno | one
+  amigo | friend, a man or boy
+  amiga | friend, a woman or girl
+voc: Three more
+  luna | moon
+  mapa | map
+  perro | dog
+spell: Spell the word.
+  casa | house, home
+  mesa | table
+  libro | book
+sort: Which vowel comes first?
+  a: casa ; mapa ; agua
+  e: mesa ; perro
+  o: no ; hola
+  u: uno ; luna
+? How many sounds does the Spanish letter a have? | one | two | five | it depends on the word | Each vowel has one sound, in every word.
+gap: Choose the vowel.
+  cas[a] | e | o = house
+  libr[o] | e | u = book
+  m[e]sa | a | i = table
+
+= Hola and the silent h | Read h, ll, ñ and j.
+|Letters|Sound|Word
+|h|silent, always|**h**ola, hello
+|ll|like y in yes|**ll**ave, key
+|ñ|ny in canyon|ni**ñ**o, boy
+|j|a strong h, from the throat|**j**amón, ham
+|ch|as in church|**ch**ocolate
+voc: Words to say
+  hola | hello
+  hotel | hotel
+  llave | key
+  calle | street
+  niño | boy, child
+  niña | girl
+  jamón | ham
+  mañana | tomorrow; morning
+match: Match the letters and the sound.
+  h = no sound at all
+  ll = y in yes
+  ñ = ny in canyon
+  j = a strong h
+  ch = ch in church
+spell: Spell the word.
+  hola | hello
+  llave | key
+  niño | boy, child
+gap: Choose the letters.
+  ma[ñ]ana | n | ll = tomorrow
+  ca[ll]e | l | ñ = street
+  [h]otel | j | ch = hotel
+? How does “hola” begin when you say it? | with o | with h | with j | with y | The h is written, never spoken.
+sort: Which letter is silent, which is strong?
+  Silent: hola ; hotel ; hora, hour
+  Strong h: jamón ; José ; rojo, red
+
+= C, z and g | Know when a letter changes its sound.
+|Before e, i|Before a, o, u
+|**c**: th in Spain, s in Latin America: cena, cine|**c**: k: casa, comida
+|**g**: the strong h of j: gente|**g**: hard g: gato, amigo
+To keep the hard sound before e and i, Spanish writes **qu** and **gu**: queso, guitarra. The letter **z** sounds like c in cena.
+voc: Words with c, z, g and qu
+  cena | dinner
+  cine | cinema
+  gente | people
+  gato | cat
+  queso | cheese
+  guitarra | guitar
+  zapato | shoe
+  comida | food, meal
+sort: Which sound does the letter have?
+  k: casa ; queso ; comida
+  s or th: cena ; zapato ; cine
+  strong h: gente ; jamón
+  hard g: gato ; guitarra
+match: Match the word and the reason for its spelling.
+  queso = qu keeps k before e
+  guitarra = gu keeps g before i
+  cena = c before e is soft
+  casa = c before a is k
+gap: Choose the letters.
+  [qu]eso | c | z = cheese
+  [gu]itarra | g | j = guitar
+  [c]ena | qu | k = dinner
+? How would most people in Mexico say the z of zapato? | s | th | z in zoo | k | Latin America says s; most of Spain says th.
+spell: Spell the word.
+  queso | cheese
+  gente | people
+  zapato | shoe
+
+= R and rr, b and v | Roll one r and tap the other.
+One **r** between vowels is a quick tap, like the tt in American “better”: pero, but. A double **rr**, and r at the start of a word, rolls: pe**rr**o, dog; **r**ojo, red. **b** and **v** share one sound: vaca and baca are said alike.
+voc: Tap and roll
+  pero | but
+  rojo | red
+  caro | expensive
+  carro | car, in Latin America
+  tres | three
+  vino | wine
+  vaca | cow
+  beber | to drink
+voc: Around the dog
+  es | is
+  grande | big
+  bueno | good
+sort: Tap or roll?
+  Tap: pero ; caro ; tres
+  Roll: perro ; carro ; rojo
+gap: Choose the letters.
+  El pe[rr]o es grande. | r | l = The dog is big.
+  Es bueno, pe[r]o caro. | rr | d = It is good, but expensive.
+match: Match the pair and what the r changes.
+  pero = but
+  perro = dog
+  caro = expensive
+  carro = car
+? Which two letters sound alike in Spanish? | b and v | r and rr | n and ñ | l and ll | Spaniards even ask: “b or v?”, con b o con v.
+spell: Spell the word.
+  perro | dog
+  rojo | red
+  vino | wine
+
+= Where the stress falls | Read any word aloud with the right stress.
+Two rules and one sign:
+|The word ends in|Stress|Example
+|a vowel, n or s|the last but one|**ca**sa, **ha**blan, a**mi**gos
+|another consonant|the last|ho**tel**, ciu**dad**, co**mer**
+|has an accent mark|where the mark is|ca**fé**, a**llí**, **mú**sica
+The mark also tells twins apart: **tú**, you; **tu**, your. **él**, he; **el**, the.
+voc: Words with a mark
+  café | coffee; café
+  música | music
+  teléfono | telephone
+  día | day
+  aquí | here
+  ciudad | city
+  hablar | to speak
+sort: Which syllable is strong?
+  The last: hotel ; café ; ciudad ; hablar
+  The last but one: casa ; amigo ; guitarra
+  Two before the last: música ; teléfono
+gap: Choose the vowel.
+  caf[é] | e | i = coffee
+  m[ú]sica | u | o = music
+  d[í]a | i | e = day
+match: Match the twin and the meaning.
+  tú = you
+  tu = your
+  él = he
+  el = the
+  sí = yes
+  si = if
+? A new word: “reloj”, clock. Where is the stress? | on the last syllable | on the first | on both | you cannot know | It ends in j, has no mark: re-LOJ.
+spell: Spell the word.
+  música | music
+  ciudad | city
+  aquí | here
+
+= Good morning, good night | Greet at every hour.
+voc: Greetings
+  buenos días | good morning
+  buenas tardes | good afternoon
+  buenas noches | good evening, good night
+  adiós | goodbye
+  hasta luego | see you later
+  hasta mañana | see you tomorrow
+  gracias | thank you
+  de nada | you are welcome
+  mucho | much, a lot
+  muchas gracias | many thanks
+match: Match the hour and the greeting.
+  8:00 in the morning = Buenos días
+  16:00 = Buenas tardes
+  22:00 = Buenas noches
+  leaving = Hasta luego
+build: Put the words in order.
+  ¡Hola, buenos días! | Hello, good morning!
+  Adiós, hasta mañana. | Goodbye, see you tomorrow.
+  Muchas gracias, Ana. | Thank you very much, Ana.
+gap: Choose the word that fits.
+  Buenos [días], Pablo. | tardes | noches = Good morning, Pablo.
+  Buenas [noches], hasta mañana. | días | nada = Good night, see you tomorrow.
+  —Gracias. —De [nada]. | luego | día = “Thank you.” “You are welcome.”
+? Spanish questions and exclamations carry two signs. Which is right? | ¡Hola! | Hola!! | !Hola¡ | ¿Hola! | The first sign stands on its head and warns the reader.
+sort: Coming or going?
+  Coming: hola ; buenos días
+  Going: adiós ; hasta luego ; hasta mañana
+
+= How are you? | Ask and answer, close or polite.
+Spanish has two words for one “you”: **tú**, for friends, family and young people, and **usted**, for strangers and respect. The verb changes: ¿Cómo est**ás**? to a friend, ¿Cómo est**á** usted? politely.
+voc: How are you?
+  cómo estás | how are you, to a friend
+  cómo está usted | how are you, polite
+  qué tal | how is it going
+  bien | well
+  muy bien | very well
+  mal | badly
+  regular | so-so
+  y tú | and you, to a friend
+voc: Address
+  señor | sir, Mr.
+  señora | madam, Mrs.
+  estoy | I am, of state or place
+talk: At the door
+  Ana: ¡Hola, Luis! ¿Qué tal? | Hello, Luis! How is it going?
+  Luis: Muy bien, gracias. ¿Y tú? | Very well, thank you. And you?
+  Ana: Bien, bien. Hasta luego. | Fine, fine. See you later.
+  Luis: ¡Adiós! | Goodbye!
+gap: Choose the form.
+  ¿Cómo [estás], Ana? | está usted | estar = How are you, Ana? (to a friend)
+  ¿Cómo [está] usted, señora? | estás | tú = How are you, madam?
+  Muy bien, ¿y [tú]? | usted tú | mal = Very well, and you? (to a friend)
+build: Put the words in order.
+  ¿Cómo está usted? | How are you? (polite)
+  Estoy muy bien, gracias. | I am very well, thank you.
+sort: tú or usted?
+  tú: a friend ; a child ; your brother
+  usted: an old neighbor you just met ; a judge
+? In most of Latin America, what do you say to several friends? | ustedes | vosotros | tú | usted | Spain says vosotros to several friends; Latin America says ustedes to all.
+
+= What is your name? | Say your name and ask for another.
+Spanish says “How do you call yourself?”: ¿Cómo **te llamas**? Answer: **Me llamo** Ana.
+|To a friend|Polite
+|¿Cómo te llamas?|¿Cómo se llama usted?
+|¿Y tú?|¿Y usted?
+voc: Names
+  me llamo | my name is, “I call myself”
+  te llamas | your name is, to a friend
+  se llama | his, her or your name is
+  nombre | first name
+  apellido | surname
+  mucho gusto | pleased to meet you
+  encantado | delighted, said by a man
+  encantada | delighted, said by a woman
+voc: Persons
+  yo | I
+  él | he
+  ella | she
+talk: First day
+  Marta: Hola, me llamo Marta. ¿Cómo te llamas? | Hello, my name is Marta. What is your name?
+  Pablo: Me llamo Pablo. Mucho gusto. | My name is Pablo. Pleased to meet you.
+  Marta: Encantada. ¿Y él? | Delighted. And he?
+  Pablo: Él se llama Diego. | His name is Diego.
+gap: Choose the word.
+  Yo [me] llamo Rosa. | te | se = My name is Rosa.
+  ¿Cómo [te] llamas? | me | se = What is your name? (to a friend)
+  Ella [se] llama Carmen. | me | te = Her name is Carmen.
+build: Put the words in order.
+  ¿Cómo se llama usted? | What is your name? (polite)
+  Él se llama Diego. | His name is Diego.
+? Many people have two surnames: Lucía Pérez Gómez. Where do they come from? | the first from the father, the second from the mother, by custom | both from the father | from the husband | from the city | Today parents in many countries may choose the order.
+match: Match the person and the little word.
+  yo = me llamo
+  tú = te llamas
+  ella = se llama
+  usted = se llama usted
+
+= Yes, no, please | Handle small moments.
+voc: Small words
+  sí | yes
+  no | no; not
+  por favor | please
+  perdón | excuse me, sorry
+  lo siento | I am sorry
+  claro | of course
+  vale | all right, in Spain
+  salud | cheers; bless you; health
+voc: I do not speak
+  hablo | I speak
+  inglés | English
+  español | Spanish
+match: Match the moment and the word.
+  you step on a foot = Perdón
+  someone asks for help = Claro
+  you order coffee = Un café, por favor
+  someone sneezes = ¡Salud!
+  bad news = Lo siento
+talk: In the café
+  Waiter: Buenas tardes. ¿Un café? | Good afternoon. A coffee?
+  Carmen: Sí, por favor. Y agua. | Yes, please. And water.
+  Waiter: Claro. | Of course.
+  Carmen: Gracias. | Thank you.
+build: Put the words in order.
+  Un café, por favor. | A coffee, please.
+  No, gracias, estoy bien. | No, thank you, I am fine.
+gap: Choose the word that fits.
+  Dos cafés, por [favor]. | nada | perdón = Two coffees, please.
+  [Lo siento], no hablo inglés. | Claro | Salud = I am sorry, I do not speak English.
+? You want to pass through a crowd. What do you say? | Perdón | Salud | Adiós | De nada | con permiso is also heard.
+
+= First reading: names on doors | Read a tiny scene. | read
+voc: On the stairs
+  vecino | neighbor, a man
+  vecina | neighbor, a woman
+  puerta | door
+  nuevo | new
+  segundo | second
+  escalera | stairs
+  pequeño | small
+  soy | I am, of who and what
+read: The new neighbor
+  Buenos días. Me llamo José. | Good morning. My name is José.
+  ¡Hola, José! Yo soy Carmen, la vecina. | Hello, José! I am Carmen, the neighbor.
+  Mucho gusto, señora. ¿Y el perro? | Pleased to meet you, madam. And the dog?
+  El perro se llama Señor. | The dog is called Señor.
+  ¡Buenos días, Señor! | Good morning, Señor!
+match: Match the speaker and the line.
+  José = Me llamo José.
+  Carmen = Yo soy la vecina.
+  the dog = nothing yet
+  José, to the dog = ¡Buenos días, Señor!
+order: Put the talk in order.
+  Buenos días, me llamo José.
+  Yo soy Carmen.
+  Mucho gusto.
+  El perro se llama Señor.
+gap: Choose the word that fits.
+  Yo [soy] Carmen, la vecina. | es | llamo = I am Carmen, the neighbor.
+  El perro se [llama] Señor. | llamo | soy = The dog is called Señor.
+build: Put the words in order.
+  Yo soy la vecina. | I am the neighbor.
+  El vecino es nuevo. | The neighbor is new.
+? Why is it funny to greet the dog? | Its name is the word for “sir” | It is small | It speaks | It is new | Señor!
+
+= El and la | Tell masculine from feminine.
+Every noun is masculine or feminine. **el** is “the” for masculine, **la** for feminine. Most words in **-o** are masculine, most in **-a** feminine.
+|Masculine|Feminine
+|el libro, the book|la mesa, the table
+|el gato, the cat|la casa, the house
+|el hotel|la ciudad, the city
+voc: Learn each noun with its article
+  el libro | the book
+  la mesa | the table
+  el coche | the car, in Spain
+  la noche | the night
+  el pan | the bread
+  la leche | the milk
+  el sol | the sun
+  la flor | the flower
+voc: The rule breakers
+  el día | the day
+  la mano | the hand
+  el problema | the problem
+  la foto | the photo
+sort: el or la?
+  el: libro ; pan ; sol ; gato
+  la: mesa ; casa ; flor ; leche
+gap: Choose the article.
+  [el] sol | la | una = the sun
+  [la] noche | el | un = the night
+  [la] ciudad | el | un = the city
+? A few common words break the rule. Which is right? | el día | la día | el mano | la problema | Learn them: el día, el mapa, el problema, la mano, la foto.
+match: Match the ending and the usual gender.
+  -o = masculine
+  -a = feminine
+  -ción, as in canción = feminine too: la canción
+  -aje, as in viaje = masculine too: el viaje
+
+= Un and una | Say a book, a table.
+**un** and **una** are “a”: un libro, una mesa. The same word is “one”.
+voc: Things in a bag
+  un bolígrafo | a pen
+  una botella | a bottle
+  un teléfono | a telephone
+  una llave | a key
+  un billete | a ticket, a bank note
+  una manzana | an apple
+  un paraguas | an umbrella
+voc: Small questions
+  qué es esto | what is this
+  tengo | I have
+  otro | another
+  llueve | it is raining, it rains
+sort: un or una?
+  un: libro ; teléfono ; paraguas
+  una: botella ; llave ; manzana
+gap: Choose the article.
+  Tengo [una] manzana. | un | el = I have an apple.
+  Es [un] perro. | una | la = It is a dog.
+  ¿Tienes [un] bolígrafo? | una | la = Do you have a pen?
+build: Put the words in order.
+  Tengo un teléfono nuevo. | I have a new telephone.
+  Es una casa pequeña. | It is a small house.
+talk: What is it?
+  Lucía: ¿Qué es esto? | What is this?
+  Diego: Es un paraguas. | It is an umbrella.
+  Lucía: ¿Y esto? | And this?
+  Diego: Es ... otro paraguas. | It is ... another umbrella.
+  Lucía: ¡No llueve! | It is not raining!
+? What does “un libro y una mesa” show? | Each noun needs its own article | Articles are free | The first article is enough | mesa is masculine | One says both.
+
+= Two books, three cities | Make plurals.
+Add **-s** after a vowel: libro**s**. Add **-es** after a consonant: ciudad**es**. The article becomes **los** or **las**.
+|One|More
+|el libro|los libros
+|la mesa|las mesas
+|la ciudad|las ciudades
+|el pez, fish|los peces (z becomes c)
+voc: More than one
+  los niños | the children, the boys
+  las flores | the flowers
+  los amigos | the friends
+  las calles | the streets
+  los hoteles | the hotels
+  las luces | the lights
+  los zapatos | the shoes
+voc: They are, they have
+  son | they are
+  para | for
+  tienen | they have
+  dos | two
+match: Match one and many.
+  flor = flores
+  gato = gatos
+  luz = luces
+  hotel = hoteles
+  noche = noches
+gap: Choose the article.
+  [las] manzanas | los | la = the apples
+  [los] perros | las | el = the dogs
+  [los] problemas | las | la = the problems
+sort: -s or -es?
+  -s: casa ; amigo ; calle
+  -es: flor ; hotel ; ciudad
+build: Put the words in order.
+  Las flores son para Ana. | The flowers are for Ana.
+  Los niños tienen dos gatos. | The children have two cats.
+? “los niños” may mean the boys, and also ... | the boys and girls together | only girls | one boy | the babies only | A mixed group takes the masculine.
+
+= One to twenty | Count.
+voc: Zero to six
+  cero | zero
+  dos | two
+  tres | three
+  cuatro | four
+  cinco | five
+  seis | six
+  número | number
+  mi | my
+voc: Seven to twelve
+  siete | seven
+  ocho | eight
+  nueve | nine
+  diez | ten
+  once | eleven
+  doce | twelve
+|13|14|15|16|17|18|19|20
+|trece|catorce|quince|dieciséis|diecisiete|dieciocho|diecinueve|veinte
+order: Count up.
+  uno
+  tres
+  cinco
+  siete
+  nueve
+  once
+  trece
+match: Match the figure and the word.
+  14 = catorce
+  15 = quince
+  16 = dieciséis
+  18 = dieciocho
+  20 = veinte
+gap: Choose the number.
+  Dos y tres son [cinco]. | seis | cuatro = Two and three are five.
+  Diez y cinco son [quince]. | cinco | catorce = Ten and five are fifteen.
+  Tengo [un] gato y dos perros. | uno | una = I have one cat and two dogs.
+? uno loses its -o before a masculine noun. Which is right? | un gato | uno gato | una gato | unos gato | un gato, but “tengo uno”, I have one.
+build: Put the words in order.
+  Tres cafés, por favor. | Three coffees, please.
+  Mi número es el siete. | My number is seven.
+
+= There is, there are: hay | Say what a place has.
+**hay** (said like “I”) is there is and there are. It never changes: hay un gato, hay tres gatos.
+voc: In the street
+  hay | there is, there are
+  una tienda | a shop
+  un banco | a bank; a bench
+  una farmacia | a pharmacy
+  un parque | a park
+  un árbol | a tree
+  una plaza | a square
+  mucha gente | many people
+voc: Where
+  en | in, on, at
+  calle | street
+  tarde | afternoon; late
+read: Our street
+  En mi calle hay una farmacia y dos cafés. | In my street there are a pharmacy and two cafés.
+  No hay banco, pero hay un parque pequeño. | There is no bank, but there is a small park.
+  En el parque hay un árbol grande y cinco gatos. | In the park there are a big tree and five cats.
+  Hay mucha gente por la tarde. | There are many people in the afternoon.
+gap: Choose the word that fits.
+  En la plaza [hay] un árbol. | es | son = In the square there is a tree.
+  [No] hay leche. | Un | Es = There is no milk.
+build: Put the words in order.
+  ¿Hay una farmacia aquí? | Is there a pharmacy here?
+  En el parque hay cinco gatos. | There are five cats in the park.
+sort: What does the text say?
+  True: There is a small park. ; There are five cats.
+  False: There is a bank. ; There are five cafés.
+? “Hay” with many things becomes ... | hay, no change | hayn | son hay | hays | One form for all.
+
+= Where are you from? | Say your country and city. | talk
+**ser de**: Soy **de** México. ¿**De dónde** eres? Where are you from?
+voc: Countries and origin
+  de dónde eres | where are you from, to a friend
+  soy de | I am from
+  país | country
+  España | Spain
+  Estados Unidos | the United States
+  Inglaterra | England
+  Alemania | Germany
+  Brasil | Brazil
+voc: From here
+  de | of, from
+  aquí | here
+  también | also, too
+talk: In the language class
+  Sofía: ¿De dónde eres, Tom? | Where are you from, Tom?
+  Tom: Soy de Inglaterra. ¿Y tú? | I am from England. And you?
+  Sofía: Soy de Colombia, de Bogotá. | I am from Colombia, from Bogotá.
+  Tom: ¿Bogotá es grande? | Is Bogotá big?
+  Sofía: ¡Muy grande! | Very big!
+gap: Choose the word that fits.
+  Soy [de] Perú. | en | el = I am from Peru.
+  ¿De [dónde] es usted? | qué | cómo = Where are you from? (polite)
+build: Put the words in order.
+  ¿De dónde eres? | Where are you from? (to a friend)
+  No soy de aquí. | I am not from here.
+match: Match the country and its capital.
+  España = Madrid
+  Perú = Lima
+  Colombia = Bogotá
+  Chile = Santiago
+  Cuba = La Habana
+? In which of these is Spanish the main language? | Argentina | Brasil | Italia | Haití | Brazil speaks Portuguese.
+
+= I speak a little Spanish | Say which languages you speak. | talk
+voc: Languages
+  hablo | I speak
+  hablas | you speak, to a friend
+  habla | he, she speaks; you speak, polite
+  un poco | a little
+  idioma | language
+  francés | French
+  entiendo | I understand
+  despacio | slowly
+voc: All and neither
+  todo | everything, all
+  tampoco | neither, not either
+  rápido | fast
+  palabra | word
+talk: On the train
+  Señora: ¿Habla usted español? | Do you speak Spanish?
+  John: Un poco. Hablo despacio. | A little. I speak slowly.
+  Señora: ¡Habla muy bien! | You speak very well!
+  John: Gracias. No entiendo todo. | Thank you. I do not understand everything.
+  Señora: Yo tampoco. ¡Mi nieto habla muy rápido! | Neither do I. My grandson speaks very fast!
+gap: Choose the form.
+  Yo [hablo] inglés. | hablas | habla = I speak English.
+  ¿[Hablas] francés, Ana? | Hablo | Hablar = Do you speak French, Ana?
+  Usted [habla] muy bien. | hablo | hablas = You speak very well.
+build: Put the words in order.
+  Hablo un poco de español. | I speak a little Spanish.
+  Más despacio, por favor. | More slowly, please.
+  No entiendo la palabra. | I do not understand the word.
+match: Match the need and the sentence.
+  too fast = Más despacio, por favor.
+  you lost it = No entiendo.
+  once more = ¿Puede repetir?
+  a word is missing = ¿Cómo se dice “bridge”?
+? Names of languages are written ... | with a small letter: español | with a capital: Español | in quotes | with an article always | inglés, español, francés.
+
+= At the market stall | Buy three things. | talk
+voc: Buying
+  quiero | I want
+  quería | I would like, polite
+  cuánto es | how much is it
+  euro | euro
+  barato | cheap
+  tomate | tomato
+  naranja | orange
+  algo más | anything else
+voc: At the end
+  eso es todo | that is all
+  aquí tiene | here you are, polite
+  kilo | kilogram
+talk: Fruit and vegetables
+  Vendedor: ¡Buenos días! ¿Qué quería? | Good morning! What would you like?
+  Lucía: Quería cuatro naranjas, por favor. | I would like four oranges, please.
+  Vendedor: Muy bien. ¿Algo más? | Very well. Anything else?
+  Lucía: Tres tomates. ¿Cuánto es? | Three tomatoes. How much is it?
+  Vendedor: Cinco euros. | Five euros.
+  Lucía: Aquí tiene. Gracias. | Here you are. Thank you.
+order: Put the purchase in order.
+  ¡Buenos días!
+  Quería cuatro naranjas.
+  ¿Algo más?
+  ¿Cuánto es?
+  Aquí tiene.
+gap: Choose the word that fits.
+  ¿[Cuánto] es? | Cómo | Qué tal = How much is it?
+  [Quería] dos tomates, por favor. | Es | Hay = I would like two tomatoes, please.
+build: Put the words in order.
+  ¿Cuánto es todo? | How much is it all together?
+  Quería un kilo de naranjas. | I would like a kilo of oranges.
+match: Match the seller’s line and yours.
+  ¿Qué quería? = Quería pan.
+  ¿Algo más? = No, eso es todo.
+  Son cinco euros. = Aquí tiene.
+  ¡Hasta mañana! = Adiós, gracias.
+? “Quiero” or “quería”? Which is softer in a shop? | quería | quiero | both are rude | neither is used | A past form makes the wish gentle.
+
+= The map of the class | Read about six people. | read
+voc: The class
+  clase | class, lesson
+  profesor | teacher, a man
+  profesora | teacher, a woman
+  estudiante | student
+  simpático | nice, likable
+  siempre | always
+  tarde | late; afternoon
+voc: Arriving
+  llega | he, she arrives
+  poco | little, few
+  Japón | Japan
+read: Tuesday, seven o’clock
+  En la clase hay seis estudiantes y una profesora. | In the class there are six students and one teacher.
+  La profesora se llama Rosa y es de Chile. | The teacher is called Rosa and is from Chile.
+  Tom es de Inglaterra y habla tres idiomas. | Tom is from England and speaks three languages.
+  Yuki es de Japón. Habla poco, pero entiende todo. | Yuki is from Japan. She speaks little but understands everything.
+  Paul siempre llega tarde. ¡Hola, Paul! | Paul always arrives late. Hello, Paul!
+  Y tú, ¿de dónde eres? | And you, where are you from?
+match: Match the person and the fact.
+  Rosa = es la profesora
+  Tom = habla tres idiomas
+  Yuki = entiende todo
+  Paul = llega tarde
+gap: Choose the word that fits.
+  La profesora es [de] Chile. | en | un = The teacher is from Chile.
+  En la clase [hay] seis estudiantes. | es | tiene en = In the class there are six students.
+sort: True or false?
+  True: There are six students. ; Paul is late.
+  False: Rosa is from Spain. ; Yuki talks a lot.
+build: Put the words in order.
+  La profesora es muy simpática. | The teacher is very nice.
+  Tom habla tres idiomas. | Tom speaks three languages.
+? “Un estudiante, una estudiante”: what changes? | only the article | the ending | nothing | the stress | Words in -ante serve both.
+
+= Look back: a first conversation | Use the whole category. | talk
+voc: Farewell words
+  nos vemos | see you
+  buen viaje | have a good trip
+  hasta pronto | see you soon
+  igualmente | likewise, same to you
+  buen fin de semana | have a good weekend
+voc: Why
+  por qué | why
+  porque | because
+  para ti | for you, to a friend
+talk: On the bench
+  Pedro: Buenas tardes. ¿Hay un café aquí? | Good afternoon. Is there a café here?
+  Marta: Sí, en la plaza. ¿No es usted de aquí? | Yes, in the square. Are you not from here?
+  Pedro: No, soy de Perú. Me llamo Pedro. | No, I am from Peru. My name is Pedro.
+  Marta: Marta, encantada. El café de la plaza es muy bueno. | Marta, delighted. The café in the square is very good.
+  Pedro: ¿Un café, Marta? | A coffee, Marta?
+  Marta: Claro, ¿por qué no? | Of course, why not?
+order: Put the talk in order.
+  He greets and asks
+  She points the way
+  He says where he is from
+  She praises the café
+  He invites her
+gap: Use what this category taught.
+  Me [llamo] Pedro. | soy | llama = My name is Pedro.
+  Soy [de] Lima. | en | a = I am from Lima.
+  [Las] flores son para ti. | Los | La = The flowers are for you.
+  ¿Cómo está [usted]? | tú | él yo = How are you? (polite)
+spot: Find the wrong lines.
+  Buenos días, señora.
+  * La problema es grande. :: el problema is masculine
+  Hay tres cafés.
+  * Yo me llama Ana. :: with yo it is me llamo
+  * Tengo dos gato. :: two take the plural: gatos
+build: Put the words in order.
+  El café de la plaza es muy bueno. | The café in the square is very good.
+  ¿Por qué no? | Why not?
+? You leave a new acquaintance on Friday. What fits best? | ¡Buen fin de semana! | ¡Salud! | ¡Perdón! | ¿Algo más? | The answer: ¡Igualmente!

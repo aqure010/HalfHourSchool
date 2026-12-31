@@ -1,0 +1,725 @@
+= Head to toe | Name the body. | words
+voc: The body
+  cabeza | head
+  cuello | neck
+  brazo | arm
+  pierna | leg
+  pie | foot
+  dedo | finger, toe
+  corazón | heart
+  boca | mouth
+  oreja | ear
+  latir | to beat, of the heart
+  rodilla | knee
+order: From top to bottom.
+  cabeza
+  cuello
+  pecho, chest
+  rodilla, knee
+  pie
+match: Match the part and what it does.
+  ojos = ven
+  oídos = oyen
+  nariz = huele
+  boca = habla y come
+  corazón = late
+gap: Choose the article.
+  [la] mano | el | los = the hand
+  [los] ojos | las | la = the eyes
+  Me lavo [las] manos. | mis | los = I wash my hands.
+build: Put the words in order.
+  Me duele la cabeza. | My head hurts.
+  Tiene los ojos verdes. | She has green eyes.
+? With the body Spanish prefers the article: “I wash my hands” is ... | Me lavo las manos | Lavo mis manos | Me lavo mis las manos | Lavo a manos | me already says whose.
+sort: One or two?
+  One: nariz ; boca ; corazón
+  Two: brazos ; piernas ; orejas
+
+= It hurts: me duele | Say what hurts.
+**doler** works like gustar: Me **duele** la cabeza; me **duelen** los pies.
+voc: Pain
+  me duele | it hurts me, one thing
+  me duelen | they hurt me
+  dolor | pain
+  fiebre | fever
+  tos | cough
+  resfriado | a cold
+  mareado | dizzy, sick
+  cansancio | tiredness
+voc: Throat and molar
+  garganta | throat
+  muela | molar tooth
+  fuerte | strong, loud
+gap: Choose the form.
+  Me [duelen] los pies. | duele | duelo = My feet hurt.
+  A Luis le [duele] la espalda. | duelen | dole = Luis’s back hurts.
+  ¿Qué [te] duele? | tú | se = What hurts you?
+build: Put the words in order.
+  Me duele mucho la garganta. | My throat hurts a lot.
+  Tengo tos y un poco de fiebre. | I have a cough and a little fever.
+match: Match the cause and the pain.
+  un concierto muy fuerte = me duelen los oídos
+  diez kilómetros a pie = me duelen los pies
+  un helado muy rápido = me duele la cabeza
+  una muela mala = me duele la boca
+? “Estoy constipado” means in Spain ... | I have a cold | I am constipated | I am tired | I am drunk | A famous false friend. Constipated is estreñido.
+sort: duele or duelen?
+  duele: la garganta ; la espalda
+  duelen: las piernas ; los dientes
+
+= At the doctor’s | Explain and understand. | talk
+voc: The visit
+  cita | appointment; date
+  receta | prescription; recipe
+  pastilla | pill
+  jarabe | syrup
+  respirar | to breathe
+  alergia | allergy
+  análisis | test, analysis
+  reposo | rest
+  estómago | stomach
+  hondo | deep, deeply
+talk: Three days
+  Médica: ¿Qué le pasa? | What is the matter?
+  Pablo: Me duele la garganta y tengo fiebre. | My throat hurts and I have a fever.
+  Médica: ¿Desde cuándo? | Since when?
+  Pablo: Desde hace tres días. | For three days.
+  Médica: Respire hondo ... ¿Tiene alergia a algún medicamento? | Breathe deeply ... Are you allergic to any medicine?
+  Pablo: No, solo a los lunes. | No, only to Mondays.
+> This lesson teaches words, not medicine. If you are ill, see a doctor.
+order: Put the visit in order.
+  Pido cita.
+  Explico qué me pasa.
+  La médica me examina.
+  Me da una receta.
+  Voy a la farmacia.
+gap: Choose the word that fits.
+  Tengo [alergia] a la penicilina. | receta | cita a = I am allergic to penicillin.
+  Tome una [pastilla] cada ocho horas. | cita | garganta = Take one pill every eight hours.
+build: Put the words in order.
+  ¿Desde cuándo tiene fiebre? | Since when have you had a fever?
+  Necesito una cita con la médica. | I need an appointment with the doctor.
+? “receta” is given by a doctor and also by ... | a cook | a judge | a driver | a teacher | Prescription and recipe.
+match: Match the question and the answer.
+  ¿Qué le pasa? = Me duele el estómago.
+  ¿Desde cuándo? = Desde ayer.
+  ¿Toma algún medicamento? = Sí, uno para dormir.
+  ¿Tiene fiebre? = Un poco, treinta y ocho.
+
+= Healthy living | Talk about habits. | talk
+voc: Habits
+  salud | health
+  sano | healthy
+  hacer ejercicio | to exercise
+  dieta | diet
+  estrés | stress
+  dejar de fumar | to stop smoking
+  caminar | to walk
+  relajarse | to relax
+voc: Gym and hours
+  gimnasio | gym
+  horario | timetable, opening hours
+  curar | to cure
+sort: Good or bad for you?
+  Good: caminar ; dormir bien ; comer fruta
+  Bad: fumar ; el estrés ; dormir poco
+gap: Choose the form.
+  Deberías [dormir] ocho horas. | duermes | dormiendo = You should sleep eight hours.
+  Llevo un mes sin [fumar]. | fumo | fumando de = I have not smoked for a month.
+build: Put the words in order.
+  Camino una hora cada día. | I walk an hour each day.
+  Quiero dejar de fumar. | I want to stop smoking.
+talk: The gym
+  Ana: ¿Vas al gimnasio? | Do you go to the gym?
+  Luis: Sí, pago todos los meses. | Yes, I pay every month.
+  Ana: Pero ¿vas? | But do you go?
+  Luis: Una vez fui a preguntar el horario. | Once I went to ask about the opening hours.
+match: Match the saying and the sense.
+  Más vale prevenir que curar. = prevention is better than cure
+  Mente sana en cuerpo sano. = a sound mind in a sound body
+  Una manzana al día ... = one keeps the doctor away
+  Las penas con pan son menos. = sorrows are smaller with bread
+? “Llevo dos años viviendo aquí” says ... | I have lived here for two years | I carry two years | I lived here once | I will live here | llevar + time + -ando.
+
+= The waiting room | Read a scene. | read
+voc: The waiting room
+  sala de espera | waiting room
+  turno | turn
+  paciente | patient
+  revista | magazine
+  toser | to cough
+  suspirar | to sigh
+  enfermera | nurse
+  curarse | to get well
+  siguiente | next, following
+  cadera | hip
+read: Six chairs
+  En la sala de espera hay seis sillas y siete personas. | In the waiting room there are six chairs and seven people.
+  Un hombre tose. Todos se mueven un poco hacia la izquierda. | A man coughs. Everyone moves a little to the left.
+  Una señora explica sus dolores: empieza por el pie. | A lady explains her pains: she begins with the foot.
+  A las once llega a la rodilla. El señor de la revista suspira. | At eleven she reaches the knee. The gentleman with the magazine sighs.
+  La enfermera abre la puerta: “¿El siguiente?” | The nurse opens the door: “Next?”
+  Nadie se levanta. Todos quieren saber qué pasa con la cadera. | Nobody gets up. Everyone wants to know what happens with the hip.
+order: Follow the lady’s pains.
+  el pie
+  la rodilla
+  la cadera
+  what comes next, we do not know
+gap: Choose the form.
+  Un hombre [tose]. | tosa ayer | tosió mañana = A man coughs.
+  Todos [quieren] saber más. | queren | quiere = Everyone wants to know more.
+build: Put the words in order.
+  ¿Quién es el último? | Who is the last one?
+  La señora explica sus dolores. | The lady explains her pains.
+? In Spain one asks “¿Quién es el último?” when entering. Why? | to know after whom one goes | to be polite only | to find the doctor | to count chairs | A queue without a line.
+sort: Bored or curious?
+  Bored: suspira ; mira el reloj
+  Curious: nadie se levanta ; escuchan
+
+= The house, room by room | Name rooms and things. | words
+voc: The house
+  salón | living room
+  dormitorio | bedroom
+  comedor | dining room
+  pasillo | corridor
+  lavadora | washing machine
+  fregadero | kitchen sink
+  estantería | shelves
+  alfombra | carpet, rug
+  espejo | mirror
+  estropeado | out of order, spoiled
+  tercero | third
+match: Match the thing and the room.
+  fregadero = la cocina
+  cama = el dormitorio
+  sofá = el salón
+  ducha = el baño
+  mesa grande = el comedor
+sort: Furniture or appliance?
+  Furniture: estantería ; armario ; silla
+  Appliance: lavadora ; nevera ; horno
+gap: Choose the word that fits.
+  Los libros están en la [estantería]. | lavadora | alfombra de = The books are on the shelves.
+  Me miro en el [espejo]. | pasillo | fregadero = I look at myself in the mirror.
+build: Put the words in order.
+  El dormitorio da a un patio. | The bedroom looks onto a courtyard.
+  La lavadora está estropeada. | The washing machine is out of order.
+? “piso” has two senses in Spain. Which? | flat, and floor of a building | flat and roof | kitchen and bath | garden and street | Vivo en un piso, en el tercer piso.
+
+= Housework | Share the work. | talk
+voc: Housework
+  barrer | to sweep
+  planchar | to iron
+  poner la lavadora | to run the washing machine
+  hacer la cama | to make the bed
+  poner la mesa | to set the table
+  quitar el polvo | to dust
+  desordenado | untidy
+  ordenado | tidy
+  me toca | it is my turn
+  odiar | to hate
+match: Match the verb and the thing.
+  planchar = camisas
+  barrer = el suelo
+  hacer = la cama
+  sacar = la basura
+  regar = las plantas
+talk: Whose turn is it?
+  Rosa: ¿A quién le toca fregar? | Whose turn is it to wash up?
+  Pablo: A mí no. Yo hice la cama. | Not mine. I made the bed.
+  Rosa: Tu cama. | Your bed.
+  Pablo: ¡Y puse la mesa! | And I set the table!
+  Rosa: Pusiste dos vasos, Pablo. | You put out two glasses, Pablo.
+  Pablo: Vale, me toca a mí. | All right, it is my turn.
+gap: Choose the word that fits.
+  ¿A quién le [toca]? | toque a | tocan a = Whose turn is it?
+  Hoy [me] toca cocinar a mí. | mi | yo = Today it is my turn to cook.
+build: Put the words in order.
+  Te toca sacar la basura. | It is your turn to take out the garbage.
+  Odio planchar camisas. | I hate ironing shirts.
+sort: Daily or weekly?
+  Daily: hacer la cama ; fregar los platos
+  Weekly: planchar ; limpiar el baño
+? “Me toca a mí” uses tocar, to touch. What does it say here? | It is my turn | It touches me | I play | I touch it | In games and in kitchens.
+
+= Renting a flat | Ask and agree. | talk
+voc: Renting
+  alquiler | rent
+  se alquila | for rent
+  dueña | landlady, owner
+  contrato | contract
+  fianza | deposit
+  gastos | expenses, costs
+  amueblado | furnished
+  vecindario | neighborhood
+voc: Pets and heat
+  mascota | pet
+  calefacción | heating
+  anuncio | advertisement
+talk: On the third floor
+  Tom: ¿El alquiler incluye los gastos? | Does the rent include the costs?
+  Dueña: El agua sí, la luz no. | Water yes, electricity no.
+  Tom: ¿Hay calefacción? | Is there heating?
+  Dueña: Hay un gato. Duerme en los pies. | There is a cat. It sleeps on your feet.
+  Tom: ¿Y admite mascotas? | And do you allow pets?
+  Dueña: Solo si el gato está de acuerdo. | Only if the cat agrees.
+order: Put the way to a flat in order.
+  leer el anuncio
+  llamar
+  visitar el piso
+  firmar el contrato
+  pagar la fianza
+gap: Choose the word that fits.
+  El piso está [amueblado]. | alquiler | contrato = The flat is furnished.
+  Hay que pagar un mes de [fianza]. | luz de | gato = One must pay a month’s deposit.
+build: Put the words in order.
+  ¿Cuándo puedo ver el piso? | When can I see the flat?
+  ¿El alquiler incluye la calefacción? | Does the rent include heating?
+match: Match the advert and what it may hide.
+  “coqueto”, charming = very small
+  “para reformar” = everything is broken
+  “bien comunicado” = beside the motorway
+  “con encanto” = no elevator, old pipes
+? “la luz” in “pagar la luz” is ... | the electricity bill | the sun | the lamp | the window | One pays the light.
+
+= Neighbors | Solve a small conflict. | talk
+voc: Conflict
+  molestar | to bother
+  queja | complaint
+  volumen | volume
+  pared | wall
+  disculparse | to apologize
+  llevarse bien | to get along well
+  llevarse mal | not to get along
+  pelea | fight, quarrel
+  uy | oh, oops
+  golpear | to hit, to knock
+talk: Through the wall
+  Marta: Perdona, la música está un poco alta. | Excuse me, the music is a little loud.
+  Diego: ¡Uy, lo siento! ¿Te molesta mucho? | Oh, sorry! Does it bother you much?
+  Marta: No es la música. Es que siempre es la misma canción. | It is not the music. It is that it is always the same song.
+  Diego: Es que estoy aprendiendo a tocarla. | It is that I am learning to play it.
+  Marta: Entonces te faltan dos notas en la segunda parte. | Then you are missing two notes in the second part.
+gap: Choose the form.
+  Me [molesta] el ruido. | molesto a | molestan = The noise bothers me.
+  Mi vecina y yo nos [llevamos] bien. | llevan | llevo = My neighbor and I get along well.
+build: Put the words in order.
+  ¿Puedes bajar el volumen? | Can you turn down the volume?
+  No me llevo bien con mi vecino. | I do not get along with my neighbor.
+order: From soft to hard.
+  Perdona, ¿puedes bajar la música?
+  Ya te lo pedí ayer.
+  Voy a escribir a la dueña.
+  ¡Llamo a la policía!
+? Why does Spanish say “Es que ...” so often? | it opens an excuse or explanation | it asks | it denies | it ends a talk | “The thing is that ...”
+sort: Which helps?
+  Helps: disculparse ; escuchar ; proponer una hora
+  Does not help: golpear la pared ; gritar
+
+= The key under the pot | Read a story about a house. | read
+voc: The story
+  maceta | flowerpot
+  mudanza | move, moving house
+  buzón | mailbox
+  nota | note; grade
+  confiar en | to trust
+  herencia | inheritance
+  costumbre | habit, custom
+  cerradura | lock
+  pareja | couple; partner
+  dejar una nota | to leave a note
+read: Number nine
+  En nuestra calle todos sabían dónde estaba la llave del número nueve: debajo de la maceta. | In our street everyone knew where the key of number nine was: under the flowerpot.
+  Doña Carmen ya no oía el timbre. Si alguien necesitaba sal, entraba y dejaba una nota. | Doña Carmen no longer heard the bell. If someone needed salt, they went in and left a note.
+  Cuando ella murió, la casa se vendió a una pareja de la ciudad. | When she died the house was sold to a couple from the city.
+  El primer día cambiaron la cerradura. El segundo, encontraron en el buzón una nota: “Hemos regado las plantas. ¿Dónde está la llave?” | On the first day they changed the lock. On the second they found a note in the mailbox: “We have watered the plants. Where is the key?”
+  Lo pensaron una semana. | They thought about it for a week.
+  Ahora está debajo de la maceta. | Now it is under the flowerpot.
+order: Put the story in order.
+  La llave estaba debajo de la maceta.
+  Doña Carmen murió.
+  Vendieron la casa.
+  Cambiaron la cerradura.
+  Llegó una nota.
+  La llave volvió a la maceta.
+gap: Choose the form.
+  Todos [sabían] dónde estaba la llave. | supieron siempre | saben ayer = Everyone knew where the key was.
+  La casa se [vendió]. | vendía ayer | vendieron = The house was sold.
+build: Put the words in order.
+  ¿Dónde está la llave? | Where is the key?
+  Hemos regado las plantas. | We have watered the plants.
+? What did the couple really buy? | a place in the street’s trust | a flowerpot | a new lock | salt | It took them a week to see it.
+sort: Before or after?
+  Doña Carmen’s time: la gente entraba y dejaba notas
+  The first day: cerradura nueva
+  In the end: llave debajo de la maceta
+
+= School and university | Talk about studies. | words
+voc: Studies
+  colegio | school
+  instituto | secondary school, in Spain
+  universidad | university
+  carrera | degree course; career; race
+  asignatura | school subject
+  beca | scholarship
+  título | degree; title
+  deberes | homework
+  sacar buena nota | to get a good grade
+  copiar | to copy, to cheat
+match: Match the subject and the English.
+  historia = history
+  derecho = law
+  ciencias = science
+  letras = the humanities
+  informática = computer science
+gap: Choose the word that fits.
+  Estudio la [carrera] de Derecho. | asignatura | beca de = I am studying for a law degree.
+  Mi [asignatura] favorita es la historia. | título | carrera de = My favorite subject is history.
+order: Put the years in order.
+  guardería, nursery
+  colegio
+  instituto
+  universidad
+  máster
+build: Put the words in order.
+  ¿Qué estudias en la universidad? | What do you study at university?
+  Me han dado una beca. | They have given me a scholarship.
+? “suspender” in Spain and “reprobar” in Mexico say the same. What? | to fail an exam | to pass | to postpone | to hang | And to pass is aprobar everywhere.
+sort: Good news or bad?
+  Good: aprobar ; sacar buena nota ; una beca
+  Bad: suspender ; copiar, to cheat
+
+= Looking for work | Read an advert and prepare. | talk
+voc: Work
+  oferta de trabajo | job offer
+  currículum | résumé
+  entrevista | interview
+  sueldo | salary
+  puesto | post, position
+  empresa | company
+  experiencia | experience
+  jornada completa | full time
+  media jornada | part time
+  débil | weak
+  enfrente | opposite
+talk: The interview
+  Jefa: ¿Por qué quiere trabajar con nosotros? | Why do you want to work with us?
+  Luis: Me gusta su empresa y vivo enfrente. | I like your company and I live opposite.
+  Jefa: ¿Cuáles son sus puntos débiles? | What are your weak points?
+  Luis: Soy demasiado sincero. | I am too sincere.
+  Jefa: No creo que eso sea un problema. | I do not think that is a problem.
+  Luis: Su silla es muy fea. | Your chair is very ugly.
+order: Put the way to a job in order.
+  leer la oferta
+  enviar el currículum
+  ir a la entrevista
+  negociar el sueldo
+  firmar el contrato
+gap: Choose the word that fits.
+  Tengo tres años de [experiencia]. | empresa | sueldo = I have three years of experience.
+  Busco un trabajo de media [jornada]. | puesto | carrera = I am looking for part-time work.
+build: Put the words in order.
+  Me interesa mucho este puesto. | This post interests me very much.
+  ¿Cuándo podría empezar? | When could you begin?
+match: Match the question and a good answer.
+  ¿Qué sabe hacer? = Hablo tres idiomas y sé programar.
+  ¿Por qué dejó su trabajo? = Buscaba algo nuevo.
+  ¿Tiene preguntas? = ¿Cómo es el equipo?
+  ¿Cuándo podría empezar? = El lunes.
+? “sincero” is a good quality. “sin cero” would be ... | without zero | very sincere | a zero | sincerely | A play on words, and an old joke.
+
+= At the office | Handle messages and meetings. | talk
+voc: The office
+  reunión | meeting
+  correo electrónico | e-mail
+  adjunto | attached; attachment
+  informe | report
+  plazo | deadline, period
+  impresora | printer
+  compañera | colleague, a woman
+  equipo | team
+  reenviar | to send again, to forward
+  charlar | to chat
+talk: Friday, five to three
+  Marta: ¿Has enviado el informe? | Have you sent the report?
+  Pablo: Sí, hace una hora. | Yes, an hour ago.
+  Marta: No llevaba nada adjunto. | There was nothing attached.
+  Pablo: ¡Otra vez! Te lo reenvío. | Again! I will send it again.
+  Marta: Este es ... una foto de tu perro. | This is ... a photo of your dog.
+  Pablo: ¿A que es guapo? | Isn’t he handsome?
+gap: Choose the word that fits.
+  Le envío el informe [adjunto]. | plazo | reunión = I am sending you the report attached.
+  El [plazo] termina el viernes. | equipo | correo = The deadline is Friday.
+build: Put the words in order.
+  La reunión empieza a las nueve. | The meeting begins at nine.
+  Se ha roto la impresora. | The printer has broken.
+sort: Work or break?
+  Work: informe ; reunión ; plazo
+  Break: café ; charla, chat
+match: Match the problem and the action.
+  falta el adjunto = reenviar el correo
+  nadie habla en la reunión = hacer una pregunta
+  el plazo es hoy = quedarse hasta tarde
+  la impresora no va = llamar a informática
+? “¿A que es guapo?” expects ... | yes | no | a name | a price | ¿A que ...?: isn’t it so?
+
+= The formal letter | Write to an office. | texts
+voc: Formal words
+  estimado | dear, formal
+  me dirijo a usted | I am writing to you
+  solicitar | to apply for, to request
+  agradecer | to thank for
+  atentamente | yours sincerely
+  a la espera de | awaiting
+  respuesta | answer
+  cordialmente | cordially
+  lamentar | to regret
+  quisiera | I would like, very polite
+read: An application
+  Estimada señora Ruiz: | Dear Ms. Ruiz,
+  Me dirijo a usted para solicitar el puesto de camarero. | I am writing to you to apply for the post of waiter.
+  He trabajado dos años en un hotel y hablo inglés y español. | I have worked in a hotel for two years and speak English and Spanish.
+  Le envío mi currículum adjunto. | I am sending you my résumé attached.
+  A la espera de su respuesta, le saluda atentamente, | Awaiting your answer, yours sincerely,
+  Tom Baker | Tom Baker
+order: Build the letter.
+  Estimada señora Ruiz:
+  why you write
+  what you have done
+  what you enclose
+  Atentamente,
+sort: Formal or friendly?
+  Formal: Estimado señor ; Atentamente
+  Friendly: ¡Hola, guapa! ; Un beso ; Hasta luego
+gap: Choose the word that fits.
+  Me [dirijo] a usted para solicitar información. | dirige | digo = I am writing to you to request information.
+  Le [agradezco] su ayuda. | agradeco | agradece yo = I thank you for your help.
+build: Put the words in order.
+  Le envío mi currículum adjunto. | I am sending you my résumé attached.
+  Le agradezco su respuesta. | I thank you for your answer.
+match: Match the need and the line.
+  to ask = Me gustaría saber si ...
+  to thank = Le agradezco su ayuda.
+  to apologize = Lamento las molestias.
+  to complain = Quisiera presentar una queja.
+? Which word for “you” runs through the letter? | usted, with le, su | tú | vosotros | vos | Keep to one until the end.
+
+= The apprentice baker | Read a memory of work. | read
+voc: The memory
+  aprendiz | apprentice
+  jefe | boss
+  harina | flour
+  pesar | to weigh
+  quemar | to burn
+  probar | to taste, to try
+  regalar | to give as a present
+  aprender | to learn
+  a propósito | on purpose
+  partir | to break, to split; to leave
+read: What I learned with flour
+  A los dieciséis años empecé a trabajar en una panadería. El jefe se llamaba Anselmo y no hablaba. | At sixteen I began to work in a bakery. The boss was called Anselmo and did not talk.
+  La primera semana solo barrí. La segunda, pesé harina. | In the first week I only swept. In the second I weighed flour.
+  La tercera quemé cuarenta panes. Esperé un grito. | In the third I burned forty loaves. I waited for a shout.
+  Anselmo cogió uno, lo partió, lo probó. “Por dentro está bien”, dijo. | Anselmo took one, broke it, tasted it. “Inside it is good,” he said.
+  Aquel día los regalamos en la puerta. Vino gente que nunca había podido comprar. | That day we gave them away at the door. People came who had never been able to buy.
+  Desde entonces, un día al año, Anselmo quemaba el pan a propósito. | From then on, one day a year, Anselmo burned the bread on purpose.
+order: Put the memory in order.
+  barrió
+  pesó harina
+  quemó cuarenta panes
+  Anselmo probó uno
+  regalaron el pan
+gap: Choose the form.
+  La tercera semana [quemé] cuarenta panes. | quemaba siempre | quemó yo = In the third week I burned forty loaves.
+  Desde entonces lo [quemaba] a propósito. | quemó cada año | quema ayer = From then on he used to burn it on purpose.
+build: Put the words in order.
+  Por dentro está bien. | Inside it is good.
+  Lo hizo a propósito. | He did it on purpose.
+? Why burn bread on purpose? | to be able to give it without shame to anyone | he forgot | it tastes better | to teach the boy | A quiet man’s kindness.
+match: Match the word and its partner.
+  aprendiz = maestro
+  harina = pan
+  leche = queso
+  uva, grape = vino
+
+= Feasts of the year | Name customs. | words
+voc: Feasts
+  Navidad | Christmas
+  Nochevieja | New Year’s Eve
+  Semana Santa | Holy Week
+  Día de Muertos | Day of the Dead
+  Reyes | Epiphany, 6 January
+  fuegos artificiales | fireworks
+  uva | grape
+  disfraz | costume
+  altar | altar
+  toro | bull
+match: Match the feast and the custom.
+  Nochevieja en España = doce uvas a medianoche
+  Día de Muertos en México = altares con flores y fotos
+  Reyes = regalos en los zapatos
+  San Fermín = correr delante de los toros
+  Carnaval = disfraces
+gap: Choose the word that fits.
+  En [Nochevieja] comemos doce uvas. | Reyes de | Carnaval mi = On New Year’s Eve we eat twelve grapes.
+  Los niños dejan los [zapatos] en la ventana. | toros | uvas = The children leave their shoes at the window.
+build: Put the words in order.
+  ¡Feliz Navidad a todos! | Merry Christmas to all!
+  ¡Feliz año nuevo! | Happy New Year!
+order: Put the feasts in the order of the year.
+  Reyes
+  Carnaval
+  Semana Santa
+  Día de Muertos
+  Navidad
+? The Day of the Dead in Mexico is mostly ... | a warm visit of the dead, with food and music | a day of fear | a kind of Halloween with candy only | a school exam | Altars, marigolds, bread and jokes.
+sort: Spain or Mexico?
+  Spain: doce uvas ; San Fermín
+  Mexico: altares ; piñatas en las posadas
+
+= Invitations | Invite, accept, bring a gift. | talk
+voc: Visiting
+  invitar | to invite
+  traer | to bring
+  bienvenido | welcome, to a man
+  estás en tu casa | make yourself at home
+  qué detalle | how thoughtful
+  no hacía falta | you need not have
+  brindis | toast
+  invitación | invitation
+  postre | dessert
+  más | more
+talk: At the door
+  Sofía: ¡Bienvenidos! Pasad, pasad. | Welcome! Come in, come in.
+  Tom: Hemos traído un postre. | We have brought a dessert.
+  Sofía: ¡Qué detalle! No hacía falta. | How thoughtful! You need not have.
+  Ana: Huele muy bien. ¿Qué es? | It smells very good. What is it?
+  Sofía: Paella. Bueno ... es arroz con cosas. | Paella. Well ... it is rice with things.
+match: Match the moment and the words.
+  a friend arrives = ¡Estás en tu casa!
+  a present = ¡No hacía falta!
+  glasses up = ¡Salud!
+  you leave = Lo hemos pasado muy bien.
+gap: Choose the word that fits.
+  ¡Qué [detalle]! Muchas gracias. | brindis | casa de = How thoughtful! Many thanks.
+  Estás en [tu] casa. | mi | su de = Make yourself at home.
+build: Put the words in order.
+  Lo hemos pasado muy bien. | We have had a very good time.
+  ¿Te apetece venir a cenar? | Would you like to come to dinner?
+sort: Host or guest?
+  Host: pasad ; ¿queréis más? ; estáis en vuestra casa
+  Guest: huele muy bien ; hemos traído vino
+? A Valencian hears “arroz con cosas”. He ... | smiles in pain: that is what he calls false paella | is hungry | leaves | sings | Paella is a serious matter there.
+
+= Friendship and love | Speak of people close to you. | words
+voc: Close people
+  amistad | friendship
+  mejor amigo | best friend
+  enamorarse | to fall in love, with de
+  salir con | to go out with
+  pelearse | to quarrel
+  hacer las paces | to make up
+  confianza | trust
+  cariño | affection; darling
+  te quiero | I love you
+  risa | laughter
+order: Put a love story in order.
+  Se conocieron en un tren.
+  Se enamoraron.
+  Salieron dos años.
+  Se pelearon por un gato.
+  Hicieron las paces.
+  Se casaron.
+gap: Choose the word that fits.
+  Me enamoré [de] ella en un tren. | con | a = I fell in love with her on a train.
+  Salgo [con] Pablo desde mayo. | de | a = I have been going out with Pablo since May.
+build: Put the words in order.
+  Te quiero mucho. | I love you very much.
+  Siempre puedo confiar en ella. | I can always trust her.
+match: Match the verb and its little word.
+  enamorarse = de
+  casarse = con
+  confiar = en
+  parecerse = a
+? “Te quiero” and “Te amo”. Which one do friends and family say too? | Te quiero | Te amo | both never | neither | Te amo is for lovers and songs; use differs by country.
+sort: Makes or breaks friendship?
+  Makes: confianza ; tiempo ; risa
+  Breaks: mentiras ; envidia, envy
+
+= Congratulations and condolences | Find the right words. | talk
+voc: Right words
+  felicidades | congratulations; happy birthday
+  enhorabuena | congratulations, on a success
+  te acompaño en el sentimiento | my condolences
+  ánimo | cheer up, courage
+  que te mejores | get well soon
+  buena suerte | good luck
+  buen provecho | enjoy your meal
+  que descanses | sleep well
+  gripe | flu
+  vaya | oh dear, well well
+match: Match the moment and the words.
+  cumpleaños = ¡Felicidades!
+  un nuevo trabajo = ¡Enhorabuena!
+  un funeral = Te acompaño en el sentimiento.
+  una gripe, flu = Que te mejores.
+  antes de un examen = ¡Suerte!
+talk: Three calls
+  Ana: ¡Enhorabuena, me han dicho que has aprobado! | Congratulations, I heard that you passed!
+  Diego: Gracias. Ahora tengo gripe. | Thank you. Now I have the flu.
+  Ana: Vaya, que te mejores. | Oh dear, get well soon.
+  Diego: Y mañana me caso. | And tomorrow I am getting married.
+  Ana: ... ¿Ánimo? | ... Courage?
+gap: Choose the word that fits.
+  ¡[Que] te mejores! | Si | De = Get well soon!
+  ¡Mucha [suerte] mañana! | salud de | descanso = Good luck tomorrow!
+build: Put the words in order.
+  ¡Que tengas un buen viaje! | Have a good trip!
+  Siento mucho lo de tu abuelo. | I am very sorry about your grandfather.
+sort: Joy or sorrow?
+  Joy: ¡Felicidades! ; ¡Enhorabuena!
+  Sorrow: Lo siento mucho. ; Te acompaño en el sentimiento.
+? “Que descanses”, “que te mejores”: what are the forms after que? | wishes, the subjunctive you will learn next | past forms | questions | nouns | You have used it all along.
+
+= Look back: the long table | Read a longer text. | read
+voc: The feast
+  sobremesa | the talk at table after a meal
+  mantel | tablecloth
+  discutir | to argue
+  recoger | to clear, to pick up
+  siesta | nap
+  tapa | lid; small dish
+  sitio | place
+  ausente | absent
+voc: In case
+  por si | in case
+  vendedor | seller
+  ninguna | none, feminine
+read: Sunday, eleven chairs
+  Los domingos comíamos en casa de la abuela Pilar. Éramos diez, pero ella siempre ponía once sillas. | On Sundays we ate at grandmother Pilar’s. We were ten, but she always set eleven chairs.
+  “Por si viene alguien”, decía. | “In case someone comes,” she would say.
+  Después de comer nadie se levantaba. Hablábamos, discutíamos, el tío Paco dormía sentado. En español eso tiene nombre: sobremesa. | After eating nobody got up. We talked, argued, uncle Paco slept in his chair. In Spanish that has a name: sobremesa.
+  Un domingo llamó a la puerta un chico que vendía enciclopedias. | One Sunday a young man who sold encyclopedias rang the bell.
+  La abuela no compró ninguna. Le sirvió sopa. | Grandmother bought none. She served him soup.
+  Hoy es mi padre. | Today he is my father.
+order: Put the story in order.
+  La abuela pone once sillas.
+  Llama un vendedor.
+  La abuela le sirve sopa.
+  El vendedor se casa con una hija.
+  Nace quien cuenta la historia.
+gap: One from each category of Stage 2.
+  Un domingo [llamó] un chico. | llamaba siempre | llame = One Sunday a young man rang.
+  La abuela siempre [ponía] once sillas. | puso ayer | pondrá antes = Grandmother always set eleven chairs.
+  Yo que tú [comería] más. | comeré ayer | comía mañana = If I were you I would eat more.
+  Me [duele] la espalda de tanto reír. | duelen | duelo = My back hurts from so much laughing.
+spot: Find the wrong lines.
+  Me enamoré de él.
+  * Ayer he comprado pan en 2010. :: a closed time: compré
+  Me duelen las piernas.
+  * Cuando era niño, tuve siempre un perro. :: a lasting state: tenía
+  * No come tan rápido, hijo. :: the “don’t” form: no comas
+build: Put the words in order.
+  Siempre hay sitio para uno más. | There is always room for one more.
+  Después de comer nadie se levantaba. | After eating nobody got up.
+? Where does the story turn into family history? | in the last four words | at the soup | at the eleven chairs | at the nap | Hoy es mi padre.

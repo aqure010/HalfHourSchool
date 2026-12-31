@@ -1,0 +1,723 @@
+= Excuse me, where is ...? | Ask the way. | talk
+voc: On the way
+  disculpe | excuse me, polite
+  estación | station
+  museo | museum
+  parada | stop, of a bus
+  todo recto | straight on
+  girar | to turn
+  cruzar | to cross
+  esquina | corner
+  amable | kind
+  siga | go on, follow, polite
+talk: The museum
+  John: Disculpe, ¿dónde está el museo? | Excuse me, where is the museum?
+  Señora: Siga todo recto y gire a la derecha. | Go straight on and turn right.
+  John: ¿Está lejos? | Is it far?
+  Señora: No, a cinco minutos a pie. | No, five minutes on foot.
+  John: Muchas gracias, muy amable. | Many thanks, very kind of you.
+  Señora: De nada. ¡Es lunes, está cerrado! | You are welcome. It is Monday, it is closed!
+gap: Choose the word that fits.
+  Gire a la [izquierda]. | recto | esquina = Turn left.
+  El museo está [a] diez minutos. | en | de = The museum is ten minutes away.
+  ¿Hay una parada [cerca] de aquí? | lejos no | todo = Is there a stop near here?
+build: Put the words in order.
+  Siga todo recto. | Go straight on. (polite)
+  La estación está en la esquina. | The station is on the corner.
+match: Match the hand and the words.
+  pointing right = a la derecha
+  pointing left = a la izquierda
+  pointing ahead = todo recto
+  open palm = pare, stop
+? “¿Dónde está el museo?” or “¿Dónde hay un museo?” You know there is one, by name. Which? | está el | hay un | both | neither | está for the known thing, hay for any.
+
+= The city | Name buildings and what one does there.
+voc: Places in the city
+  ayuntamiento | town hall
+  biblioteca | library
+  iglesia | church
+  correos | post office
+  puente | bridge
+  puerto | harbor
+  edificio | building
+  centro | center
+voc: Sending
+  mandar | to send; to order
+  librería | bookshop
+  hay que | one has to
+match: Match the place and the action.
+  biblioteca = leer
+  correos = mandar una carta
+  estación = tomar el tren
+  mercado = comprar fruta
+  cine = ver una película
+gap: Choose the word that fits.
+  Hay que cruzar el [puente]. | correos | edificio mi = One has to cross the bridge.
+  Los barcos están en el [puerto]. | centro | ayuntamiento = The ships are in the harbor.
+build: Put the words in order.
+  El ayuntamiento está en el centro. | The town hall is in the center.
+  La biblioteca cierra a las ocho. | The library closes at eight.
+sort: Inside or outside?
+  Inside: cine ; biblioteca ; museo
+  Outside: puente ; plaza ; parque
+? “librería” looks like “library”. What is it? | a bookshop | a library | a bookshelf in church | a liberal | The library is la biblioteca.
+
+= By bus, by subway | Use public transport. | talk
+voc: Transport
+  línea | line
+  bajar | to get off, to go down
+  subir | to get on, to go up
+  cambiar | to change
+  billete sencillo | single ticket
+  próximo | next
+  dirección | direction; address
+  andén | platform
+voc: Out and back
+  ida y vuelta | round trip
+  salida | exit; departure
+  entrada | entrance; admission ticket
+talk: Which line?
+  Sofía: Perdone, ¿este autobús va al centro? | Excuse me, does this bus go to the center?
+  Conductor: No, tiene que tomar el doce. | No, you have to take the twelve.
+  Sofía: ¿Y dónde tengo que bajar? | And where do I have to get off?
+  Conductor: En la plaza Mayor, son cuatro paradas. | At the main square, it is four stops.
+  Sofía: ¿El doce pasa a menudo? | Does the twelve come often?
+  Conductor: Cuando quiere. | When it feels like it.
+gap: Choose the word that fits.
+  Tengo [que] cambiar de línea. | de | a = I have to change lines.
+  Bajo en la [próxima] parada. | próximo | andén = I get off at the next stop.
+build: Put the words in order.
+  ¿Dónde tengo que bajar? | Where do I have to get off?
+  El metro es más rápido. | The subway is faster.
+match: Match the opposites.
+  subir = bajar
+  ida = vuelta
+  salida = llegada
+  entrada = salida, on a door
+? In Spain “coger el autobús” is normal. Why say “tomar” in Mexico and Argentina? | coger is vulgar there | tomar is cheaper | coger means to drive | No reason | tomar is safe everywhere.
+order: Put the ride in order.
+  Compro un billete.
+  Subo al autobús.
+  Cuento cuatro paradas.
+  Bajo en la plaza.
+
+= Lost | Say what went wrong. | talk
+voc: Lost
+  perdido | lost
+  mapa | map
+  estoy perdido | I am lost, said by a man
+  estoy perdida | I am lost, said by a woman
+  otra calle | another street
+  preguntar | to ask
+  ayudar | to help
+  me puede ayudar | can you help me
+voc: From the square
+  fuente | fountain, source
+  caballo | horse
+  enseñar | to show; to teach
+  llamar | to call
+talk: On the phone
+  Ana: ¿Dónde estás? | Where are you?
+  Luis: No sé. Estoy delante de una farmacia. | I do not know. I am in front of a pharmacy.
+  Ana: Hay cien farmacias. ¿Qué más ves? | There are a hundred pharmacies. What else do you see?
+  Luis: Una fuente con un caballo ... y una chica con un paraguas rojo. | A fountain with a horse ... and a girl with a red umbrella.
+  Ana: ¡Soy yo! Mira a la izquierda. | That is me! Look to the left.
+gap: Choose the word that fits.
+  ¿Me puede [ayudar]? | ayuda usted | perdido = Can you help me?
+  Estoy [perdida], dice Marta. | perdido | perdidas = “I am lost,” says Marta.
+build: Put the words in order.
+  Estamos perdidos. | We are lost.
+  ¿Puede enseñarme el mapa? | Can you show me the map?
+sort: Helps or not?
+  Helps: preguntar ; mirar el mapa ; llamar
+  Does not help: correr ; llorar, to cry
+? A mixed pair, Ana and Luis, are lost. They say: | Estamos perdidos | Estamos perdidas | Estoy perdidos | Somos perdidos | Mixed groups take -os.
+
+= A walk through the old town | Follow a guide. | read
+voc: The walk
+  visita | visit
+  catedral | cathedral
+  torre | tower
+  vista | view
+  estrecho | narrow
+  antiguo | old, ancient
+  gratis | free of charge
+  merece la pena | it is worth it
+voc: Up and down
+  arriba | up, at the top
+  abajo | down, below
+  río | river
+  mirador | viewpoint
+read: Granada in one afternoon
+  Empiece en la plaza Nueva, al lado del río. | Begin at the Plaza Nueva, beside the river.
+  Suba despacio por las calles estrechas del Albaicín. Hay muchas escaleras, pero merece la pena. | Go slowly up the narrow streets of the Albaicín. There are many stairs, but it is worth it.
+  Arriba está el mirador de San Nicolás. Desde allí se ve la Alhambra. | At the top is the viewpoint of San Nicolás. From there one sees the Alhambra.
+  Siempre hay alguien con una guitarra. | There is always someone with a guitar.
+  Baje cuando el sol cae. En muchos bares la tapa es gratis con la bebida. | Come down when the sun sets. In many bars the tapa is free with the drink.
+order: Put the walk in order.
+  la plaza Nueva
+  las calles del Albaicín
+  el mirador
+  la puesta de sol
+  un bar con tapas
+gap: Choose the word that fits.
+  Desde el mirador se [ve] la Alhambra. | veo | mira a = From the viewpoint one sees the Alhambra.
+  Suba [por] las calles estrechas. | para | en de = Go up through the narrow streets.
+build: Put the words in order.
+  La vista merece la pena. | The view is worth it.
+  Las calles son muy estrechas. | The streets are very narrow.
+? Empiece, suba, baje: to whom does the guide speak? | to a stranger, politely | to a child | to himself | to several friends | These are usted commands. You learn to build them in Stage 2.
+
+= In the clothes shop | Try something on. | talk
+voc: Clothes
+  ropa | clothes
+  pantalón | trousers
+  vestido | dress
+  falda | skirt
+  abrigo | coat
+  talla | size
+  probarse | to try on
+  probador | fitting room
+voc: In the shop
+  al fondo | at the back
+  bolsillo | pocket
+  dependiente | shop assistant
+talk: One size bigger
+  Lucía: ¿Me puedo probar este vestido? | Can I try on this dress?
+  Dependiente: Claro, el probador está al fondo. ¿Qué talla tiene? | Of course, the fitting room is at the back. What size are you?
+  Lucía: La treinta y ocho. ¿Lo tiene en verde? | Thirty-eight. Do you have it in green?
+  Dependiente: En verde solo hay la cuarenta. | In green there is only forty.
+  Lucía: Me queda grande ... ¡pero tiene bolsillos! | It is big on me ... but it has pockets!
+gap: Choose the form.
+  Estos zapatos me [quedan] pequeños. | queda | quedo = These shoes are too small for me.
+  Me [queda] bien la falda. | quedan | quedas = The skirt fits me well.
+build: Put the words in order.
+  ¿Lo tiene en otro color? | Do you have it in another color?
+  Me queda un poco grande. | It is a little big on me.
+match: Match the weather and the clothes.
+  frío = abrigo
+  lluvia = paraguas
+  sol = gafas de sol
+  nieve, snow = botas
+? “Me queda bien” works like which verb? | gustar | ser | llamarse | ir | It fits me: the clothes are the subject.
+sort: Singular in Spanish or plural?
+  Often singular: el pantalón ; la ropa
+  Plural: las gafas ; los zapatos
+
+= How much does it cost? | Use prices and big numbers. | talk
+voc: Prices
+  precio | price
+  cuánto cuesta | how much does it cost
+  rebajas | sales
+  descuento | discount
+  tarjeta | card
+  efectivo | cash
+  cambio | change
+  recibo | receipt
+voc: Too much
+  demasiado | too, too much
+  siglo | century
+  funcionar | to work, of a machine
+  pagar | to pay
+|100|200|300|500|700|900|1000
+|cien|doscientos|trescientos|quinientos|setecientos|novecientos|mil
+gap: Choose the word that fits.
+  ¿Cuánto [cuestan] los zapatos? | cuesta | costar = How much do the shoes cost?
+  ¿Puedo pagar con [tarjeta]? | cambio | precio = Can I pay by card?
+  Ciento [veinte] euros | y veinte | vente = a hundred and twenty euros
+match: Match the figure and the words.
+  150 = ciento cincuenta
+  500 = quinientos
+  1000 = mil
+  2026 = dos mil veintiséis
+  700 = setecientos
+build: Put the words in order.
+  ¿Cuánto cuesta esta camisa? | How much does this shirt cost?
+  Es demasiado caro. | It is too expensive.
+talk: At the flea market
+  Tom: ¿Cuánto cuesta la lámpara? | How much is the lamp?
+  Vendedor: Para usted, cuarenta euros. | For you, forty euros.
+  Tom: Es mucho. ¿Veinte? | That is a lot. Twenty?
+  Vendedor: ¡Es del siglo pasado! Treinta. | It is from the last century! Thirty.
+  Tom: ¿Funciona? | Does it work?
+  Vendedor: Veinte. | Twenty.
+? The lamp drops to twenty. Why? | It does not work | Tom is nice | It is old | It is Sunday | “¿Funciona?” was the best offer.
+sort: Dear or cheap?
+  Dear: cuesta un ojo de la cara ; demasiado caro
+  Cheap: rebajas ; está regalado
+
+= The colors of money | Compare and choose. | talk
+voc: Choosing
+  elegir | to choose
+  preferir | to prefer
+  calidad | quality
+  parecer | to seem
+  me parece | it seems to me
+  marca | brand
+  usado | used
+  algodón | cotton
+voc: Mine and yours
+  mío | mine
+  tuyo | yours, to a friend
+  suyo | his, hers, yours
+  doble | double
+gap: Choose the form.
+  [Prefiero] el azul. | Prefero | Prefiere yo = I prefer the blue one.
+  ¿Cuál te [parece] mejor? | pareces | parezco = Which seems better to you?
+  Este es de mejor [calidad]. | marca de | algodón = This one is of better quality.
+talk: Two bags
+  Marta: ¿Cuál prefieres, la roja o la negra? | Which do you prefer, the red one or the black one?
+  Ana: La roja es más bonita, pero la negra es más grande. | The red one is prettier, but the black one is bigger.
+  Marta: La negra cuesta el doble. | The black one costs double.
+  Ana: Entonces la roja es perfecta. | Then the red one is perfect.
+build: Put the words in order.
+  Me parece muy caro. | It seems very expensive to me.
+  Prefiero la roja. | I prefer the red one.
+match: Match the noun left out.
+  la roja = the red one, a bag
+  el azul = the blue one, a car
+  los míos = mine, shoes
+  la de Ana = Ana’s, a house
+? “la roja”: where is the bag? | left out, the article stands for it | in the shop | it is a mistake | after roja | Spanish needs no “one”.
+sort: Reason of price or of taste?
+  Price: cuesta el doble ; está de rebajas
+  Taste: es más bonita ; me encanta el color
+
+= Something is wrong | Return and complain, politely. | talk
+voc: Problems
+  roto | broken, torn
+  devolver | to give back, to return a thing
+  cambiar | to change, to exchange
+  mancha | stain
+  falta | is missing
+  garantía | guarantee
+  reclamación | complaint
+  dinero | money
+voc: The clock
+  reloj | clock, watch
+  aguja | needle; hand of a clock
+  diseño | design
+talk: The clock with no hands
+  Señora: Buenas. Quiero devolver este reloj. | Hello. I want to return this clock.
+  Vendedor: ¿Qué le pasa? | What is wrong with it?
+  Señora: Le falta una cosa: las agujas. | One thing is missing: the hands.
+  Vendedor: Es un diseño moderno, señora. | It is a modern design, madam.
+  Señora: Y yo soy una clienta antigua. Mi dinero, por favor. | And I am an old-fashioned customer. My money, please.
+gap: Choose the word that fits.
+  La camisa tiene una [mancha]. | garantía | roto = The shirt has a stain.
+  Al reloj le [faltan] las agujas. | falta | faltas = The clock is missing its hands.
+build: Put the words in order.
+  Quiero cambiar esta camisa. | I want to exchange this shirt.
+  La lámpara está rota. | The lamp is broken.
+order: Put the complaint in order.
+  Saludar
+  Decir qué quiere
+  Explicar el problema
+  Enseñar el recibo
+  Dar las gracias
+? “devolver” and “volver”: you go home. Which? | vuelvo a casa | devuelvo a casa | devuelvo la casa | vuelvo la casa | devolver needs a thing to give back.
+match: Match the thing and what is missing.
+  la mesa = una pata, leg
+  la camisa = un botón
+  el libro = una página
+  la bici = una rueda, wheel
+
+= The shopping list | Read a list with comments. | read
+voc: The list
+  lista | list
+  nevera | fridge
+  yogur | yogurt
+  papel higiénico | toilet paper
+  aceitunas | olives
+  galletas | cookies
+  suficiente | enough
+  además | besides
+voc: Ripe
+  maduro | ripe, mature
+  urgente | urgent
+  paquete | packet, parcel
+read: Stuck on the fridge
+  Leche (dos botellas, no una como siempre). | Milk (two bottles, not one as always).
+  Tomates, maduros. Tócalos antes de comprarlos. | Tomatoes, ripe. Touch them before buying them.
+  Papel higiénico. ¡Es urgente! | Toilet paper. It is urgent!
+  Galletas no. Bueno, un paquete. | No cookies. Well, one packet.
+  Aceitunas para Ana, que viene a cenar. | Olives for Ana, who is coming to dinner.
+  Además: llama a tu madre. No está en el supermercado, pero está en la lista. | Besides: call your mother. She is not in the supermarket, but she is on the list.
+sort: Buy it or not?
+  Buy: leche ; aceitunas ; un paquete de galletas
+  Do, do not buy: llamar a su madre
+match: Match the thing and the comment.
+  leche = dos botellas
+  tomates = maduros
+  papel higiénico = urgente
+  aceitunas = para Ana
+gap: Choose the word that fits.
+  No hay leche [en] la nevera. | a | de = There is no milk in the fridge.
+  Ana viene a [cenar]. | cena | cenas = Ana is coming to dinner.
+build: Put the words in order.
+  No tenemos suficiente leche. | We do not have enough milk.
+  Hay que comprar tomates maduros. | One has to buy ripe tomatoes.
+? “Galletas no. Bueno, un paquete.” What happened between the two? | The writer gave in | Ana called | The shop closed | The price fell | Bueno here is “oh well”.
+
+= It and them: lo, la, los, las | Replace the thing.
+|Thing|Word|Example
+|el libro|**lo**|**Lo** leo. I read it.
+|la carta|**la**|**La** escribo. I write it.
+|los zapatos|**los**|**Los** compro.
+|las llaves|**las**|No **las** veo. I do not see them.
+The little word stands **before** the verb, or is glued to an infinitive: quiero leer**lo**.
+voc: Things to replace
+  lo | it, him, masculine
+  la veo | I see it, I see her
+  los tengo | I have them, masculine
+  las busco | I look for them, feminine
+  lo sé | I know it
+  llevar | to take, to carry; to wear
+  usar | to use
+  encontrar | to find
+  encuentro | I find
+gap: Choose the word.
+  ¿El café? [Lo] tomo sin azúcar. | La | Los = Coffee? I take it without sugar.
+  ¿Las llaves? No [las] encuentro. | la | los = The keys? I cannot find them.
+  ¿La película? Voy a ver[la] hoy. | lo | las = The film? I am going to see it today.
+  ¿Los tomates? [Los] compro yo. | Las | Lo = The tomatoes? I will buy them.
+build: Put the words in order.
+  No lo entiendo. | I do not understand it.
+  Quiero comprarlos hoy. | I want to buy them today.
+match: Match the question and the answer.
+  ¿Lees el periódico? = Sí, lo leo.
+  ¿Ves la torre? = Sí, la veo.
+  ¿Tienes los billetes? = Sí, los tengo.
+  ¿Conoces a mis hermanas? = No, no las conozco.
+? “Voy a comprarlo” may also be said ... | Lo voy a comprar | Voy lo a comprar | Voy a lo comprar | Comprarlo voy lo | Before the first verb or glued to the last.
+sort: Which word replaces it?
+  lo: el pan ; el dinero
+  la: la leche ; la cuenta
+  los: los huevos
+  las: las manzanas
+
+= To me, to you: me, te, le | Say who gets it.
+|Person|Word|Example
+|to me|me|¿**Me** das agua?
+|to you|te|**Te** escribo mañana.
+|to him, her, you (polite)|le|**Le** doy el libro a Ana.
+|to us|nos|
+|to them, to you all|les|**Les** compro un regalo.
+Spanish likes to say it twice: **Le** doy el libro **a Ana**.
+voc: Giving and telling
+  regalo | present, gift
+  regalar | to give as a present
+  prestar | to lend
+  contar | to tell; to count
+  enviar | to send
+  mensaje | message
+  secreto | secret
+  cuento | tale, story
+  canción | song
+gap: Choose the word.
+  [Le] regalo flores a mi madre. | Lo | Se = I give my mother flowers.
+  ¿[Me] prestas tu coche? | Te | Mi = Will you lend me your car?
+  [Les] cuento un cuento a los niños. | Le ellos | Los = I tell the children a story.
+build: Put the words in order.
+  Te envío un mensaje. | I will send you a message.
+  Le doy las llaves a Pablo. | I give the keys to Pablo.
+sort: What or to whom?
+  What: lo compro ; las veo
+  To whom: le escribo ; les doy ; te regalo
+? “Le digo a Luis la verdad”. Whom does le mean? | Luis | the truth | me | nobody | It announces a Luis.
+match: Match the person and a good gift.
+  a mi abuelo = le regalo tiempo
+  a mis hijos = les regalo libros
+  a ti = te regalo una canción
+  a mí = me regalan calcetines, socks
+
+= I give it to you | Put two little words together.
+Order: first the person, then the thing: **Me lo** das, you give it to me. **le** and **les** turn into **se** before lo, la, los, las: **Se lo** doy a Ana, I give it to Ana.
+|Sentence|Short
+|Te doy el libro.|**Te lo** doy.
+|Me das las llaves.|**Me las** das.
+|Le doy la carta a Ana.|**Se la** doy.
+voc: Short answers
+  te lo doy | I give it to you
+  me lo das | you give it to me
+  se lo digo | I tell it to him or her
+  te la presto | I will lend it to you (la bici)
+  devolver | to give back
+  prometer | to promise
+  sobre | envelope; about; on
+voc: Three
+  míos | mine, plural
+  eso | that, unnamed
+  siempre | always
+gap: Choose the words.
+  ¿El libro? [Te lo] doy mañana. | Lo te | Te la = The book? I will give it to you tomorrow.
+  ¿La carta a Ana? [Se la] envío hoy. | Le la | La le = The letter to Ana? I will send it to her today.
+  ¿Las fotos? ¿[Me las] enseñas? | Las me | Me los = The photos? Will you show them to me?
+build: Put the words in order.
+  Te lo prometo. | I promise you.
+  Se lo digo mañana. | I will tell him tomorrow.
+talk: The umbrella
+  Pablo: ¿Me prestas el paraguas? | Will you lend me the umbrella?
+  Rosa: Te lo presto, pero me lo devuelves. | I will lend it to you, but you give it back to me.
+  Pablo: Claro, te lo devuelvo mañana. | Of course, I will give it back to you tomorrow.
+  Rosa: Eso me lo dices siempre. Tienes tres paraguas míos. | You always tell me that. You have three umbrellas of mine.
+? Why se and not le in “se lo doy”? | le lo is hard to say and became se lo | se means himself | It is polite | It is plural | A habit of sound, five hundred years old.
+match: Match the long and the short.
+  Doy el pan a Luis. = Se lo doy.
+  Doy la sal a ti. = Te la doy.
+  Das los libros a mí. = Me los das.
+  Doy las flores a mis tías. = Se las doy.
+
+= At the post office and the bank | Do errands with little words. | talk
+voc: Errands
+  sello | stamp
+  certificado | registered; certificate
+  firmar | to sign
+  cajero automático | cash machine
+  cuenta | account; bill
+  cola | queue; tail
+  rellenar | to fill in
+  formulario | form
+  empleada | clerk, employee, a woman
+  llegarle | to reach him or her
+talk: A parcel for grandmother
+  Diego: Quiero enviarle este paquete a mi abuela. | I want to send this parcel to my grandmother.
+  Empleada: ¿Lo quiere certificado? | Do you want it registered?
+  Diego: Sí. ¿Cuándo le llega? | Yes. When will it reach her?
+  Empleada: En tres días. ¿Qué hay dentro? | In three days. What is inside?
+  Diego: Un queso. | A cheese.
+  Empleada: Entonces se lo enviamos urgente. | Then we will send it to her express.
+order: Put the errand in order.
+  Hago cola.
+  Relleno el formulario.
+  Compro los sellos.
+  Firmo aquí.
+  Me dan el recibo.
+gap: Choose the word that fits.
+  ¿Dónde tengo que [firmar]? | firma | sello = Where do I have to sign?
+  Hay mucha [cola] en el banco. | cuenta | formulario = There is a long queue at the bank.
+build: Put the words in order.
+  Le envío un paquete a mi abuela. | I am sending my grandmother a parcel.
+  ¿Hay un cajero cerca? | Is there a cash machine nearby?
+? Which “lo” is in “¿Lo quiere certificado?” | the parcel | grandmother | Diego | the cheese shop | el paquete.
+sort: Post office or bank?
+  Post office: sello ; paquete ; sobre
+  Bank: cuenta ; efectivo ; cajero
+
+= The gift that travels | Read a story of little words. | read
+voc: The gift
+  jarrón | vase
+  feo | ugly
+  envolver | to wrap
+  boda | wedding
+  guardar | to keep, to put away
+  Navidad | Christmas
+  agradecer | to thank for
+  de nuevo | again
+voc: The couple
+  novios | bride and groom; couple
+  novio | boyfriend, groom
+  novia | girlfriend, bride
+read: The green vase
+  Mi tía Carmen me regala un jarrón verde. Es muy feo. Se lo agradezco. | My aunt Carmen gives me a green vase. It is very ugly. I thank her for it.
+  Lo guardo en el armario. En Navidad se lo regalo a mi vecina. | I keep it in the wardrobe. At Christmas I give it to my neighbor.
+  Mi vecina lo envuelve de nuevo y se lo da a su jefe. | My neighbor wraps it again and gives it to her boss.
+  El jefe se lo lleva a una boda. Los novios sonríen y lo guardan. | The boss takes it to a wedding. The couple smile and put it away.
+  Los novios son primos míos. En mi cumpleaños me traen un paquete grande. | The couple are cousins of mine. On my birthday they bring me a big parcel.
+  Lo abro. Es verde. | I open it. It is green.
+order: Put the journey of the vase in order.
+  la tía Carmen
+  yo
+  la vecina
+  el jefe
+  los novios
+  yo, otra vez
+gap: Choose the word.
+  Mi tía [me] regala un jarrón. | se | lo = My aunt gives me a vase.
+  Yo [se] lo doy a mi vecina. | le | la = I give it to my neighbor.
+  Los novios [lo] guardan. | le | se = The couple keep it.
+build: Put the words in order.
+  Se lo regalo a mi vecina. | I give it to my neighbor.
+  El jarrón es muy feo. | The vase is very ugly.
+? How do we know the ending without the word “jarrón”? | Es verde | the parcel is big | cousins are kind | it is a birthday | One color is enough.
+sort: Who gives, who gets?
+  Gives and gets: la vecina ; el jefe
+  Only gives, at first: la tía Carmen
+
+= At the hotel | Check in and ask for things. | talk
+voc: The hotel
+  reserva | reservation
+  habitación doble | double room
+  habitación individual | single room
+  llave | key
+  toalla | towel
+  manta | blanket
+  aire acondicionado | air conditioning
+  desayuno | breakfast
+voc: Free and included
+  libre | free, available
+  incluido | included
+  recepción | reception
+talk: Room 13
+  Marta: Buenas noches, tengo una reserva a nombre de Ruiz. | Good evening, I have a reservation in the name of Ruiz.
+  Recepcionista: Sí, habitación doble, dos noches. Es la trece. | Yes, a double room, two nights. It is thirteen.
+  Marta: ¿No hay otra? | Is there no other?
+  Recepcionista: ¿Es usted supersticiosa? | Are you superstitious?
+  Marta: No, pero mi marido sí. | No, but my husband is.
+  Recepcionista: Entonces le doy la doce bis. | Then I will give you twelve-B.
+gap: Choose the word that fits.
+  Tengo una [reserva] a nombre de Ruiz. | toalla | llave de = I have a reservation in the name of Ruiz.
+  ¿El [desayuno] está incluido? | manta | reserva = Is breakfast included?
+build: Put the words in order.
+  ¿Tienen habitaciones libres? | Do you have free rooms?
+  El aire acondicionado no funciona. | The air conditioning does not work.
+match: Match the problem and the request.
+  hace frío = ¿Me da otra manta?
+  hay ruido = ¿Puedo cambiar de habitación?
+  me voy temprano = ¿Me puede despertar a las seis?
+  no hay toallas = ¿Me trae dos toallas?
+? What is “twelve-B” really? | room thirteen with another name | the twelfth room | a suite | the cellar | A polite trick.
+
+= The weather | Say what it is like outside. | talk
+Weather uses **hace**: hace calor, hace frío, hace sol, hace viento. But: **llueve**, it rains; **nieva**, it snows; **está nublado**, it is cloudy.
+voc: Weather
+  hace calor | it is hot
+  hace frío | it is cold, of weather
+  hace sol | it is sunny
+  hace viento | it is windy
+  está nublado | it is cloudy
+  nieva | it snows
+  tormenta | storm
+  temperatura | temperature
+voc: North and south
+  norte | north
+  sur | south
+  este | east; this
+  oeste | west
+gap: Choose the word that fits.
+  Hoy [hace] mucho frío. | es | está = It is very cold today.
+  [Está] nublado. | Hace | Hay = It is cloudy.
+  En invierno [nieva] en la montaña. | nieve | hace nieva = In winter it snows in the mountains.
+build: Put the words in order.
+  ¿Qué tiempo hace hoy? | What is the weather like today?
+  En Sevilla hace mucho calor. | It is very hot in Seville.
+sort: Which verb?
+  hace: sol ; viento ; buen tiempo
+  está: nublado ; despejado, clear
+  no helper: llueve ; nieva
+talk: A call from Chile
+  Ana: ¿Qué tiempo hace en Chile? | What is the weather like in Chile?
+  Pedro: En el norte hace calor, en el sur llueve y en la montaña nieva. | In the north it is hot, in the south it rains, and in the mountains it snows.
+  Ana: ¿Qué ropa llevo? | What clothes do I take?
+  Pedro: Toda. | All of them.
+? “Tengo frío”, “Hace frío”, “Está frío”. Which is about the coffee? | Está frío | Hace frío | Tengo frío | none | A person tiene, the weather hace, a thing está.
+
+= I am doing it now | Use estar + -ando, -iendo.
+For this very moment: **estoy** habl**ando**, com**iendo**, viv**iendo**. Leer: le**yendo**. Dormir: d**u**rmiendo.
+> Do not use it for plans: “I am leaving tomorrow” is Salgo mañana or Voy a salir mañana.
+voc: Right now
+  ahora | now
+  ahora mismo | right now
+  estoy comiendo | I am eating
+  estoy leyendo | I am reading
+  está lloviendo | it is raining
+  está durmiendo | he or she is sleeping
+  todavía | still
+voc: Snoring and flying
+  roncar | to snore
+  volar | to fly
+  ducha | shower
+gap: Choose the form.
+  El bebé está [durmiendo]. | dormiendo | dormir = The baby is sleeping.
+  Estamos [esperando] el autobús. | esperiendo | esperar = We are waiting for the bus.
+  ¿Qué estás [haciendo]? | haciento | hacer = What are you doing?
+build: Put the words in order.
+  Estoy hablando por teléfono. | I am talking on the phone.
+  Todavía está lloviendo. | It is still raining.
+match: Match the noise and the action.
+  agua en el baño = se está duchando
+  ronquidos, snoring = está durmiendo
+  cebolla y aceite = está cocinando
+  “La, la, la” = está cantando
+? “Tomorrow I am flying to Lima” is ... | Mañana vuelo a Lima | Mañana estoy volando a Lima | Mañana estoy a Lima | Mañana volando Lima | -ando is for now only.
+sort: Now or in general?
+  Now: Estoy leyendo. ; Está lloviendo.
+  In general: Leo mucho. ; Aquí llueve en abril.
+
+= Make a plan | Invite, accept, refuse. | talk
+voc: Plans
+  quedar | to arrange to meet
+  te apetece | do you feel like
+  de acuerdo | agreed, all right
+  no puedo | I cannot
+  otro día | another day
+  qué pena | what a pity
+  juntos | together
+  concierto | concert
+  helado | ice cream
+  depende | it depends
+talk: Friday?
+  Luis: ¿Te apetece ir al cine el viernes? | Do you feel like going to the cinema on Friday?
+  Marta: El viernes no puedo, trabajo. ¿Y el sábado? | On Friday I cannot, I work. What about Saturday?
+  Luis: De acuerdo. ¿A qué hora quedamos? | All right. At what time shall we meet?
+  Marta: A las siete, en la puerta del cine. | At seven, at the door of the cinema.
+  Luis: ¿Qué película quieres ver? | Which film do you want to see?
+  Marta: Una corta. Tengo hambre después. | A short one. I get hungry afterward.
+order: Put the talk in order.
+  ¿Te apetece ir al cine?
+  El viernes no puedo.
+  ¿Y el sábado?
+  ¿A qué hora quedamos?
+  A las siete, en la puerta.
+gap: Choose the word that fits.
+  ¿A qué hora [quedamos]? | apetece | pena = At what time shall we meet?
+  ¿Te [apetece] un helado? | apeteces | apetezco = Do you feel like an ice cream?
+build: Put the words in order.
+  Lo siento, el viernes no puedo. | I am sorry, on Friday I cannot.
+  ¿Por qué no vamos juntos? | Why don’t we go together?
+sort: Yes, no or maybe?
+  Yes: de acuerdo ; ¡claro! ; vale
+  No: lo siento, no puedo ; qué pena
+  Maybe: ya veremos ; depende
+? “Ya veremos” literally says “we will see”. As an answer to a child it usually means ... | no | yes | tomorrow | hurry | Every child knows.
+
+= Four days in Mexico City | Read a diary and look back at Stage 1. | read
+voc: The trip
+  vuelo | flight
+  mercado | market
+  picante | hot, spicy
+  pirámide | pyramid
+  llorar | to cry
+  llover | to rain
+  músico callejero | street musician
+  despedirse | to say goodbye
+voc: Coins
+  moneda | coin; currency
+  enorme | enormous
+  lluvia | rain
+read: Four days, four lines
+  Jueves. El vuelo llega a las cinco. Tom tiene hambre, yo tengo sueño. Gana Tom: comemos tacos en la calle. | Thursday. The flight arrives at five. Tom is hungry, I am sleepy. Tom wins: we eat tacos in the street.
+  Viernes. El mercado es enorme. “¿Es picante?”, pregunto. “No, señorita”, dice la vendedora. Ahora estoy llorando. | Friday. The market is enormous. “Is it hot?” I ask. “No, miss,” says the seller. Now I am crying.
+  Sábado. Subimos a la pirámide del Sol ... bueno, la miramos desde abajo. Ya no se puede subir. | Saturday. We climb the Pyramid of the Sun ... well, we look at it from below. One can no longer climb it.
+  Domingo. Está lloviendo. Un músico callejero canta bajo un paraguas. Le damos unas monedas y él nos da una canción. | Sunday. It is raining. A street musician is singing under an umbrella. We give him some coins and he gives us a song.
+  Volvemos mañana. No quiero despedirme. | We go back tomorrow. I do not want to say goodbye.
+match: Match the day and the event.
+  jueves = tacos en la calle
+  viernes = algo muy picante
+  sábado = la pirámide, desde abajo
+  domingo = una canción bajo la lluvia
+gap: One from each category. Choose.
+  Me [llamo] Ana y soy de Cádiz. | llama | soy = My name is Ana and I am from Cádiz.
+  El hotel [está] cerca del mercado. | es | hay = The hotel is near the market.
+  No [puedo] comer esto, es muy picante. | podo | puede = I cannot eat this, it is very hot.
+  Le [damos] unas monedas. | dimos a | da = We give him some coins.
+spot: Find the wrong lines.
+  Ahora estoy llorando.
+  * Lo doy el libro a Ana. :: to whom is le: Le doy
+  Me gustan los tacos.
+  * Hace mucho calor yo. :: a person says Tengo mucho calor
+  * Mañana estoy volviendo a casa. :: a plan: vuelvo or voy a volver
+build: Put the words in order.
+  No quiero despedirme. | I do not want to say goodbye.
+  Le damos unas monedas al músico. | We give the musician some coins.
+? “No, señorita.” Did the seller lie? | For her it was not hot | Yes, cruelly | She did not understand | It was sugar | Picante is a matter of childhood.
