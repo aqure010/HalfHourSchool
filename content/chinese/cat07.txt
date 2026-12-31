@@ -111,7 +111,7 @@ voc: In use
   动物园 | dòngwùyuán | zoo
 build: Put the pieces in order.
   动物园 里 有 老虎 和 狮子。 | Dòngwùyuán lǐ yǒu lǎohǔ hé shīzi | There are tigers and lions in the zoo.
-  树 上 有 两 只 鸟。 | Shù shàng yǒu liǎng zhǐ niǎo | There are two birds in the tree.
+  树 上 有 两 只 鸟。 | Shù shàng yǒu liǎng zhī niǎo | There are two birds in the tree.
 sort: Which sign?
   犭: 猫 ; 狗 ; 猪
   鸟: 鸡 ; 鸭
@@ -136,7 +136,7 @@ voc: The walk
 read: After the rain
   雨 停 了。 树 上 的 水 还 在 滴。 | Yǔ tíng le. Shù shàng de shuǐ hái zài dī | The rain has stopped. Water is still dripping from the trees.
   草地 很 香， 路 上 都 是 泥。 | Cǎodì hěn xiāng, lù shàng dōu shì ní | The grass smells sweet; the path is all mud.
-  湖 边 有 一 只 青蛙， 一 动 也 不 动。 | Hú biān yǒu yī zhǐ qīngwā, yī dòng yě bù dòng | By the lake sits a frog, not moving at all.
+  湖 边 有 一 只 青蛙， 一 动 也 不 动。 | Hú biān yǒu yī zhī qīngwā, yī dòng yě bù dòng | By the lake sits a frog, not moving at all.
   天 上 有 彩虹。 我 看 彩虹， 青蛙 看 虫子。 | Tiān shàng yǒu cǎihóng. Wǒ kàn cǎihóng, qīngwā kàn chóngzi | There is a rainbow in the sky. I look at the rainbow; the frog looks at a fly.
 sort: Which family?
   Water: 滴 ; 泥 ; 湖

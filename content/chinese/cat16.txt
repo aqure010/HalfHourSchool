@@ -1,0 +1,672 @@
+= Sense before words | Translate what is meant. | texts
+A word-for-word version of 哪里哪里 is “where, where”. The sense is “oh, not at all”. First ask: what does the speaker **do** with the words?
+voc: Translation
+  翻译 | fānyì | to translate; translator
+  原文 | yuánwén | original text
+  译文 | yìwén | translated text
+  直译 | zhíyì | literal translation
+  意译 | yìyì | free translation, by sense
+  准确 | zhǔnquè | accurate
+  自然 | zìrán | natural
+match: Match the words and what is meant.
+  慢走 = goodbye, take care
+  吃了吗？ = hello
+  哪里哪里 = you are too kind
+  没什么 = never mind
+gap: Choose the word.
+  这 句 [译文] 很 自然。 | 原文 说 | 直译 过 = This translated sentence reads naturally.
+  请 把 这 封 信 [翻译] 成 英文。 | 准确 | 自然 = Please translate this letter into English.
+? 加油！ is shouted at a runner. What goes into English? | Come on! | Add oil! | Fill it up, please! | More fuel for the runner over there! | The oil stays in Chinese.
+sort: Literal enough, or by sense?
+  Literal works: 我喜欢茶 ; 他住在北京
+  By sense: 马马虎虎 ; 开夜车 ; 加油
+order: Translate a sentence.
+  read it to the end
+  ask what it does
+  say it freely
+  compare with the original
+build: Put the pieces in order.
+  翻译 不 只 是 换 词。 | Fānyì bù zhǐ shì huàn cí | Translating is not only exchanging words.
+  译文 要 准确， 也 要 自然。 | Yìwén yào zhǔnquè, yě yào zìrán | A translation should be accurate and also natural.
+
+= What Chinese leaves out | Add subject, number and time. | texts
+雨停了，出去走走吧。 No “the”, no “it”, no “us”. English must add them, and to add is to **decide**.
+voc: Leaving out
+  主语 | zhǔyǔ | subject
+  时态 | shítài | tense
+  单数 | dānshù | singular
+  复数 | fùshù | plural
+  上下文 | shàngxiàwén | context
+  决定 | juédìng | to decide
+  补上 | bǔ shàng | to supply, to fill in
+match: Match the gap and what English must choose.
+  花开了 = flower or flowers?
+  他来 = he comes, or will come?
+  去吗？ = who goes?
+  看书 = a book, the book, books?
+gap: Choose the word.
+  中文 常常 没有 [主语]。 | 决定 过 | 复数 的 吗 = Chinese often has no subject.
+  看 [上下文] 才 知道 是 谁。 | 单数 | 时态 = Only the context tells who it is.
+? 春眠不觉晓 has no “I”. What does a translator lose by writing “I sleep”? | the openness: anyone in spring | the word for spring | the season of the year and its weather | the rhyme of the first line | The poem is wider than one person.
+sort: What must be added in English?
+  Must: subject ; article ; tense
+  Need not: tone marks ; measure word
+order: Turn 下雨了，没带伞 into English.
+  it began to rain
+  who had no umbrella?
+  I
+  It’s raining, and I have no umbrella.
+build: Put the pieces in order.
+  句子 里 没有 主语。 | Jùzi lǐ méiyǒu zhǔyǔ | There is no subject in the sentence.
+  我 要 补 上 “我”。 | Wǒ yào bǔ shàng “wǒ” | I must supply “I”.
+
+= What English must drop | Go the other way. | texts
+From English into Chinese learners write too many 我, 的, 是, 们 and 一个. **When I got home, I took off my coat and I washed my hands**: 回到家，我脱了大衣，洗了手。 One 我, no “my”.
+voc: Cutting
+  删 | shān | to delete
+  多余 | duōyú | superfluous
+  重复 | chóngfù | repetition
+  连词 | liáncí | conjunction
+  脱 | tuō | to take off
+  省 | shěng | to save, to leave out
+  通顺 | tōngshùn | smooth
+match: Match the English piece and its fate in Chinese.
+  my (coat) = dropped, it is clear
+  the = no such word
+  when ... = 的时候, or only a comma
+  it (rains) = dropped
+gap: Choose the shorter good version.
+  我 洗 [手] | 我 的 两 只 手 | 我 的 手 们 = I wash my hands
+  下雨 了， [带] 伞 | 它 带 | 是 带 = It is raining, take an umbrella
+? 他是一个很好的一个医生。 Repair it. | 他是个好医生。 | 他很是一个好的医生们。 | 他一个医生是很好。 | 他是好的的医生一个。 | One 个 is enough.
+sort: Keep or cut?
+  Cut: “my” with hands and family ; “it” of the weather
+  Keep: 了 for a new situation ; the measure word
+order: Cut a sentence.
+  我回到我的家的时候，我洗我的手
+  回到我家的时候，我洗手
+  回到家，我洗了手
+  回家，洗手
+build: Put the pieces in order.
+  回到 家， 我 洗 了 手。 | Huídào jiā, wǒ xǐ le shǒu | When I got home I washed my hands.
+  多余 的 字 要 删 掉。 | Duōyú de zì yào shān diào | Superfluous words must be deleted.
+
+= Turning the order round | Move time, place and clauses. | texts
+English: *the man who sold me the ticket at the station yesterday*. Chinese: **昨天在车站卖给我票的那个人**. All that describes comes **before**.
+voc: Order
+  顺序 | shùnxù | order, sequence
+  前面 | qiánmiàn | before, in front
+  修饰 | xiūshì | to modify
+  定语 | dìngyǔ | attribute (before a noun)
+  拆开 | chāi kāi | to take apart
+  长句 | chángjù | long sentence
+  短句 | duǎnjù | short sentence
+build: Put the Chinese in order.
+  昨天 在 车站 卖 给 我 票 的 人 | Zuótiān zài chēzhàn mài gěi wǒ piào de rén | the man who sold me the ticket at the station yesterday
+  我 妈妈 做 的 鱼 | Wǒ māma zuò de yú | the fish that my mother makes
+  我 每天 八 点 在 家 吃 早饭。 | Wǒ měitiān bā diǎn zài jiā chī zǎofàn | I have breakfast at home at eight every day.
+match: Match the English place and the Chinese one.
+  “at eight” at the end = before the verb
+  “who sold ...” after the noun = before the noun
+  “because” in the middle = often at the front
+  “to Beijing by train” = 坐火车去北京
+gap: Choose the word.
+  太 长 的 句子 可以 [拆 开]。 | 修饰 | 顺序 = Sentences that are too long can be taken apart.
+  时间 在 动词 [前面]。 | 后面 | 里面 = The time stands before the verb.
+? An English sentence has three “which” clauses. What is best in Chinese? | three or four short sentences | one noun with three long 的 before it | the same order as in English, with 哪 | leaving out two of the three clauses | Long chains of 的 tire the reader.
+order: Translate “I met a friend at the library who told me about you.”
+  我在图书馆
+  遇到了一个朋友
+  他
+  跟我说起了你
+sort: Before or after the noun in Chinese?
+  Before: color ; owner ; whole clauses
+  After: nothing that describes
+
+= Look back: the menu | Read a story of translation. | read
+voc: The menu
+  菜名 | càimíng | name of a dish
+  机器 | jīqì | machine
+  翻译机 | fānyìjī | translation machine
+  外国客人 | wàiguó kèren | foreign guest
+  夫妻肺片 | fūqī fèipiàn | a cold Sichuan beef dish: “man-and-wife lung slices”
+read: Four happiness
+  老板 用 机器 翻译 菜单。 “四 喜 丸子” 成 了 “Four Happy Meatballs”。 | Lǎobǎn yòng jīqì fānyì càidān. “Sì xǐ wánzi” chéng le “Four Happy Meatballs” | The owner had the menu translated by machine. “Sì xǐ wánzi” became “Four Happy Meatballs”.
+  “夫妻肺片” 成 了 “Sliced Lungs of Husband and Wife”。 外国 客人 看 了 看 老板 和 他 太太， 不 敢 点。 | “Fūqīfèipiàn” chéng le “Sliced Lungs of Husband and Wife”. Wàiguó kèren kàn le kàn lǎobǎn hé tā tàitài, bù gǎn diǎn | “Fūqī fèipiàn” became “Sliced Lungs of Husband and Wife”. The foreign guests looked at the owner and his wife and did not dare to order.
+  他 女儿 改 了 菜单： “Beef in Chili Sauce， from a couple’s old recipe”。 大家 都 点。 | Tā nǚ’ér gǎi le càidān: “Beef in Chili Sauce, from a couple’s old recipe”. Dàjiā dōu diǎn | His daughter changed the menu: “Beef in Chili Sauce, from a couple’s old recipe”. Everybody ordered it.
+  可是 “Four Happy Meatballs” 她 没 改。 “我 尝 过。” 她 说， “很 准确。” | Kěshì “Four Happy Meatballs” tā méi gǎi. “Wǒ cháng guo.” Tā shuō, “hěn zhǔnquè.” | But “Four Happy Meatballs” she did not change. “I have tasted them,” she said. “It is accurate.”
+order: Put the story in order.
+  机器翻译菜单
+  客人不敢点菜
+  女儿改菜单
+  大家都点牛肉
+gap: Choose the word.
+  外国 客人 不 [敢] 点。 | 会 说 | 改 = The foreign guests did not dare to order.
+  机器 的 翻译 不 一定 [准确]。 | 机器 | 菜名 = A machine’s translation is not necessarily accurate.
+? Why does the daughter keep one of the machine’s lines? | by luck it says something true | it would cost too much to change it | the guests had already learned it by heart | she did not know the English for meatball | Four, happy, and round.
+match: Match the dish and what the guest needs to know.
+  a name with a story = tell what it is, then the story
+  a name with a town = keep the town
+  a dish with peanuts = say so clearly
+  a very hot dish = put a sign
+build: Put the pieces in order.
+  菜单 是 机器 翻译 的。 | Càidān shì jīqì fānyì de | The menu was translated by a machine.
+  女儿 把 菜单 改 了。 | Nǚ’ér bǎ càidān gǎi le | The daughter changed the menu.
+
+= Tone: who is speaking? | Keep the voice. | texts
+|Line|Voice
+|您慢用。|a waiter: enjoy your meal
+|吃吧吃吧！|a grandmother
+|请用餐。|a loudspeaker
+|开吃！|a hungry friend
+voc: Voice
+  语气 | yǔqì | tone of voice
+  客气 | kèqi | polite
+  亲切 | qīnqiè | warm, familiar
+  正式 | zhèngshì | formal
+  随便 | suíbiàn | casual
+  讽刺 | fěngcì | ironic; irony
+  听起来 | tīngqǐlai | it sounds
+match: Match the line and the English of the same tone.
+  您慢用 = Enjoy your meal, sir.
+  吃吧吃吧！ = Go on, eat, eat!
+  请用餐 = Dinner is served.
+  开吃！ = Let’s dig in!
+gap: Choose the word.
+  奶奶 的 [语气] 很 亲切。 | 正式 地 | 讽刺 = Grandma’s tone is warm.
+  这 封 信 写 得 太 [随便] 了。 | 听起来 | 亲切 吗 = This letter is written too casually.
+sort: Formal or casual?
+  Formal: 敬请光临 ; 请勿吸烟 ; 您
+  Casual: 来玩儿啊 ; 别抽了 ; 咱们 (zánmen)
+? 你可真早啊！ is said to someone an hour late. How do you translate it? | You’re early, aren’t you! | You really are very early today. | Good morning to you as well! | You have come at the right time. | Irony wants irony.
+order: From cool to warm.
+  请坐。
+  您请坐。
+  坐，坐！
+  快坐，累了吧？
+build: Put the pieces in order.
+  他 的 话 听起来 很 客气。 | Tā de huà tīngqǐlai hěn kèqi | His words sound polite.
+  翻译 的 时候 要 注意 语气。 | Fānyì de shíhou yào zhùyì yǔqì | When translating one must mind the tone.
+
+= Small words, big feelings: 啊 呢 吧 嘛 | Translate particles. | texts
+|Particle|Color
+|啊|warmth, surprise
+|呢|and? still; look
+|吧|I suppose; let’s
+|嘛|obviously, you know
+|啦|了 + 啊: done, and glad
+voc: Particles in use
+  好啊 | hǎo a | sure, gladly
+  好吧 | hǎo ba | all right then
+  好呢 | hǎo ne | (softly) all right
+  对嘛 | duì ma | well, exactly
+  走啦 | zǒu la | off we go!
+  语气词 | yǔqìcí | particle of mood
+  感情 | gǎnqíng | feeling
+match: Match the particle and its English shape.
+  吧 = I suppose
+  嘛 = you know, after all
+  呢 = and ...?
+  啊 = an exclamation mark
+gap: Choose the particle.
+  他 是 孩子 [嘛]！ | 吗 | 呢 = He is a child, after all!
+  我 喝 茶， 你 [呢]？ | 嘛 | 吧 = I’ll have tea, and you?
+  你 是 汤姆 [吧]？ | 呢 | 嘛 = You are Tom, I suppose?
+? How does one put 吧 into a printed English story? | with a word or with the whole phrasing | with a question mark every time | by writing “ba” in brackets after it | it can only be left out in every case | “You must be Tom.”
+sort: Glad or half-hearted?
+  Glad: 好啊！ ; 走啦！
+  Half-hearted: 好吧 ; 行吧
+build: Put the pieces in order.
+  我们 走 吧！ | Wǒmen zǒu ba! | Let’s go!
+  今天 是 星期天 嘛。 | Jīntiān shì xīngqītiān ma | It is Sunday, after all.
+order: Rising warmth of a yes.
+  嗯
+  好吧
+  好
+  好啊好啊！
+
+= Culture words | Explain, replace or keep. | texts
+饺子, 春联, 气, 江湖, 功夫: words without a partner.
+|Way|Example
+|keep|kung fu, tofu, feng shui
+|explain|春联: couplets on red paper beside the door
+|replace|龙 as “dragon”, though it brings rain and luck
+|leave as a picture|江湖: “rivers and lakes”, the world of wanderers
+voc: Culture words
+  功夫 | gōngfu | kung fu; skill, time spent
+  春联 | chūnlián | New Year couplets
+  江湖 | jiānghú | the world of wanderers: “rivers and lakes”
+  风水 | fēngshuǐ | feng shui: “wind and water”
+  气 | qì | breath, energy, air
+  解释 | jiěshì | to explain
+  文化 | wénhuà | culture
+match: Match the word and the best way.
+  豆腐 = keep: tofu
+  春联 = explain briefly
+  你好 = replace: hello
+  月饼 = moon cake, a new word made from two
+gap: Choose the word.
+  这 是 中国 [文化] 的 一 部分。 | 功夫 | 解释 = This is a part of Chinese culture.
+  我 来 [解释] 一下 这 个 词。 | 江湖 | 气 的 = Let me explain this word.
+? 龙 becomes “dragon”. What must the reader be told? | that it is a friend, not a monster | that it lives only in the north | that no one has ever seen one | that the word has two syllables in Chinese | It brings rain, power and good fortune.
+sort: Known in English already?
+  Known: tofu ; kung fu ; feng shui
+  Needs help: 春联 ; 江湖
+order: Introduce a foreign word in a text.
+  use it once in its own form
+  add three or four words of explanation
+  use it again without them
+  trust the reader
+build: Put the pieces in order.
+  龙 在 中国 是 吉利 的。 | Lóng zài Zhōngguó shì jílì de | In China the dragon is lucky.
+  这 个 词 很 难 翻译。 | Zhè ge cí hěn nán fānyì | This word is hard to translate.
+
+= Carry a poem across | Compare versions. | texts
+> 床前明月光，疑是地上霜。
+|Version|What it keeps
+|Bed before bright moon light, suspect is ground on frost|the order of the words
+|So bright a gleam at the foot of my bed: could there have been a frost already?|the wonder
+|Moonlight by my bed. Frost, I thought.|the brevity
+voc: Poem across
+  诗意 | shīyì | poetic quality
+  形式 | xíngshì | form
+  意象 | yìxiàng | image
+  韵 | yùn | rhyme
+  取舍 | qǔshě | to choose what to keep and what to give up
+  版本 | bǎnběn | version
+  味道 | wèidào | flavor
+match: Match the choice and the loss.
+  keep the rhyme = words are forced
+  keep the five beats = sense is cut
+  keep every image = it grows long
+  keep it short = the music goes
+gap: Choose the word.
+  两 个 [版本] 都 不错。 | 韵 味 的 | 取舍 = Both versions are not bad.
+  翻译 诗 要 有 [取舍]。 | 版本 | 味道 = In translating poems one must choose what to give up.
+? Which loss is worst for 静夜思? | the glance up and down | the word “bed” in the first line | the number of syllables in each line | the rhyme of the second and the fourth line | Up to the moon, down to home.
+order: Translate a quatrain.
+  read it aloud
+  list its images
+  decide what must stay
+  write three versions
+  sleep, and choose
+build: Put the pieces in order.
+  译文 里 没有 韵。 | Yìwén lǐ méiyǒu yùn | There is no rhyme in the translation.
+  意象 比 韵 重要。 | Yìxiàng bǐ yùn zhòngyào | The image is more important than the rhyme.
+sort: Can be carried, or stays behind?
+  Can be carried: image ; movement ; thought
+  Stays behind: tones ; the look of the characters
+
+= Look back: the interpreter | Read a scene at a table for two languages. | read
+voc: The interpreter
+  口译 | kǒuyì | interpreter; interpreting
+  谈判 | tánpàn | negotiation
+  笑话 | xiàohuà | joke
+  翻不出来 | fān bù chūlai | cannot be translated
+  鼓掌 | gǔzhǎng | to clap
+read: The joke
+  谈判 很 紧张。 英国 老板 突然 讲 了 一 个 很 长 的 笑话。 | Tánpàn hěn jǐnzhāng. Yīngguó lǎobǎn tūrán jiǎng le yī ge hěn cháng de xiàohuà | The talks were tense. Suddenly the British boss told a very long joke.
+  口译 小 林 知道： 这 个 笑话 翻 不 出来。 | Kǒuyì xiǎo Lín zhīdao: zhè ge xiàohuà fān bù chūlai | The interpreter, Xiao Lin, knew: this joke cannot be translated.
+  她 用 中文 说： “他 讲 了 一 个 笑话， 我 翻 不 出来。 请 大家 笑 一 笑。” | Tā yòng Zhōngwén shuō: “tā jiǎng le yī ge xiàohuà, wǒ fān bù chūlai. Qǐng dàjiā xiào yī xiào.” | She said in Chinese, “He has told a joke and I can’t translate it. Please laugh.”
+  大家 真 的 笑 了， 笑 了 很 久。 英国 老板 很 高兴： “你们 翻译 得 真 快！” | Dàjiā zhēn de xiào le, xiào le hěn jiǔ. Yīngguó lǎobǎn hěn gāoxìng: “nǐmen fānyì de zhēn kuài!” | They really laughed, for a long time. The British boss was delighted: “How fast you translate!”
+  合同 签 了。 晚上 他 问 她 怎么 做到 的。 她 说： “我 只 翻译 了 你 的 意思。” | Hétóng qiān le. Wǎnshang tā wèn tā zěnme zuòdào de. Tā shuō: “wǒ zhǐ fānyì le nǐ de yìsi.” | The contract was signed. In the evening he asked how she had done it. She said, “I only translated what you meant.”
+order: Put the scene in order.
+  谈判很紧张
+  老板讲笑话
+  小林说翻不出来
+  大家笑了
+  合同签了
+match: Match the person and what he wanted.
+  英国老板 = a lighter mood
+  中国客人 = to know what was said
+  小林 = to join both
+  everybody = to sign and go to dinner
+gap: Choose the word.
+  这 个 笑话 [翻] 不 出来。 | 鼓掌 | 谈判 = This joke cannot be translated.
+  谈判 很 [紧张]。 | 口译 | 鼓掌 了 吗 = The talks were tense.
+? Was that a translation? | yes, of what the joke was for | no, since not one word was the same | no, she had not understood the joke | yes, for she gave each word its partner | 意思 is meaning and also intention.
+build: Put the pieces in order.
+  大家 笑 了 很 久。 | Dàjiā xiào le hěn jiǔ | Everybody laughed for a long time.
+  我 只 翻译 了 你 的 意思。 | Wǒ zhǐ fānyì le nǐ de yìsi | I only translated what you meant.
+
+= Your work: choose | Plan a piece of your own. | texts
+Two weeks remain. You will write one page in Chinese: a portrait, a memory, a letter, a small story. Choose something you can **see**.
+voc: Planning
+  计划 | jìhuà | plan
+  题材 | tícái | subject matter
+  人物 | rénwù | person, character
+  地点 | dìdiǎn | place
+  回忆 | huíyì | memory
+  开始 | kāishǐ | to begin; beginning
+  草稿 | cǎogǎo | draft
+match: Match the kind and a first line.
+  portrait = 奶奶的手很小
+  memory = 那年冬天特别冷
+  letter = 亲爱的李老师
+  story = 门口有一把红伞
+sort: Small enough for one page?
+  Fits: 奶奶的厨房 ; 我丢了钥匙的那天 ; 一封没寄的信
+  Too big: 中国历史 ; 我的一生 ; 人生的意义 (yìyì)
+gap: Choose the word.
+  先 写 一 个 [草稿]。 | 地点 上 | 回忆 过 = First write a draft.
+  我 的 [题材] 是 奶奶 的 厨房。 | 计划 | 人物 = My subject is Grandma’s kitchen.
+order: Plan the page.
+  choose one place
+  put one person in it
+  let one thing happen
+  find the last sentence
+? Why begin with a thing, a key or an umbrella? | it leads to people by itself | it is easier to spell than a name | things have no feelings to describe | every Chinese story must have one in it | Whose umbrella? Why red?
+build: Put the pieces in order.
+  我 想 写 我 的 奶奶。 | Wǒ xiǎng xiě wǒ de nǎinai | I would like to write about my grandmother.
+  故事 从 一 把 钥匙 开始。 | Gùshi cóng yī bǎ yàoshi kāishǐ | The story begins with a key.
+
+= First sentence | Open the door. | texts
+voc: Opening
+  开头 | kāitóu | opening
+  吸引 | xīyǐn | to attract
+  读者 | dúzhě | reader
+  悬念 | xuánniàn | suspense
+  平淡 | píngdàn | flat, plain
+  直接 | zhíjiē | directly
+  画面 | huàmiàn | picture, image before the eyes
+match: Match the opening and its way.
+  奶奶不会写字，可是她有一本日记 (rìjì)。 = a contradiction
+  “别开那个门！” = a voice
+  1998年，我家买了第一台 (tái) 电话。 = a date and a thing
+  下雨了，他还站在那儿。 = a picture
+gap: Choose the word.
+  好 的 开头 [吸引] 读者。 | 平淡 过 | 悬念 = A good opening attracts the reader.
+  这 个 开头 太 [平淡]。 | 画面 | 读者 = This opening is too flat.
+sort: Opens or delays?
+  Opens: 门口有一把红伞。 ; “你迟到了三十年。”
+  Delays: 今天我要写一个故事。 ; 每个人都有奶奶。
+? 奶奶不会写字，可是她有一本日记. What does the reader want at once? | to see what is in the diary | to know how old the grandmother is | to learn how one keeps a diary | to buy a diary of the same color | Drawings, perhaps?
+order: Improve an opening.
+  我的奶奶是一个很好的人。
+  我奶奶不会写字。
+  我奶奶不会写字，可是她每天都写日记。
+  奶奶的日记里没有一个字。
+build: Put the pieces in order.
+  奶奶 的 日记 里 没有 一 个 字。 | Nǎinai de rìjì lǐ méiyǒu yī ge zì | There is not one character in Grandma’s diary.
+  门口 有 一 把 红 伞。 | Ménkǒu yǒu yī bǎ hóng sǎn | At the door there is a red umbrella.
+
+= The middle: detail and turn | Let something happen. | texts
+voc: The middle
+  细节 | xìjié | detail
+  转折 | zhuǎnzhé | turn, twist
+  动作 | dòngzuò | movement
+  对话 | duìhuà | dialogue
+  冲突 | chōngtū | conflict
+  意外 | yìwài | unexpected; accident
+  发生 | fāshēng | to happen
+match: Match the plain and the shown.
+  他很紧张 = 他把杯子拿起来，又放下
+  她很穷 = 她把茶叶泡了三次
+  天气很冷 = 说话的时候有白气 (báiqì)
+  他们很熟 = 他没敲门就进来了
+gap: Choose the word.
+  后来 [发生] 了 一 件 意外 的 事。 | 细节 | 转折 上 = Then something unexpected happened.
+  [对话] 要 短。 | 冲突 过 | 意外 = Dialogue should be short.
+order: Build the middle.
+  奶奶每天画日记
+  我以为她在画菜
+  有一天我看见一架飞机 (fēijī)
+  那天是我出国 (chūguó) 的日子
+? What turns the story of the diary? | the aeroplane among the vegetables | the many pictures of cabbage and fish | the fact that she draws every day | the color of the old lady’s pen | It is his own departure, drawn by her.
+sort: Say it or show it?
+  Say in one word: how much time passed ; the place
+  Show: love ; fear ; pride
+build: Put the pieces in order.
+  有 一 页 画 着 一 架 飞机。 | Yǒu yī yè huà zhe yī jià fēijī | On one page an aeroplane is drawn.
+  那 是 我 出国 的 日子。 | Nà shì wǒ chūguó de rìzi | That was the day I went abroad.
+
+= The last sentence | Close softly. | texts
+voc: Endings
+  结尾 | jiéwěi | ending
+  余味 | yúwèi | aftertaste
+  道理 | dàolǐ | moral, lesson
+  解释 | jiěshì | explanation
+  回到 | huídào | to return to
+  停 | tíng | to stop
+  安静 | ānjìng | quiet
+match: Match the ending and its way.
+  the umbrella again, now dry = back to the first thing
+  “下次早点儿来。” = a voice
+  灯一直亮着。 = a picture
+  所以我们要爱奶奶。 = a moral, too loud
+gap: Choose the word.
+  好 的 [结尾] 有 余味。 | 道理 说 | 停 = A good ending has an aftertaste.
+  不要 [解释] 你 的 故事。 | 回到 | 安静 = Don’t explain your story.
+sort: Soft or loud?
+  Soft: 今天的日记是空的。 ; 她把飞机画得很小。
+  Loud: 从此我明白了人生。 ; 这个故事告诉我们 ...
+? The diary story ends: 最后一页，飞机又画了一次，这次很大。 What do we understand? | he has come home, or she hopes so | she has learned to draw much better | she wants to become a pilot | the paper of the last page was larger | Small going, large coming.
+order: Look for the end.
+  write your ending
+  cut the last sentence
+  read again
+  perhaps cut one more
+build: Put the pieces in order.
+  最后 一 页 的 飞机 很 大。 | Zuìhòu yī yè de fēijī hěn dà | The aeroplane on the last page is big.
+  灯 一直 亮 着。 | Dēng yìzhí liàng zhe | The lamp stayed lit.
+
+= Look back: a finished page | Read a model from start to end. | read
+voc: The page
+  日记 | rìjì | diary
+  页 | yè | page
+  白菜 | báicài | Chinese cabbage
+  画圈 | huà quān | to draw a circle
+  出国 | chūguó | to go abroad
+  机场 | jīchǎng | airport
+read: Grandma’s diary, made for this lesson
+  奶奶 不会 写 字， 可是 她 有 一 本 日记。 | Nǎinai búhuì xiě zì, kěshì tā yǒu yī běn rìjì | Grandma cannot write, but she has a diary.
+  每 页 都 是 画： 一 棵 白菜， 两 条 鱼， 一 个 太阳。 我 以为 是 买 菜 的 单子。 | Měi yè dōu shì huà: yī kē báicài, liǎng tiáo yú, yī ge tàiyáng. Wǒ yǐwéi shì mǎi cài de dānzi | Every page is a drawing: a cabbage, two fish, a sun. I thought they were shopping lists.
+  三月 五 号 那 页 画 着 一 架 很 小 的 飞机， 旁边 什么 都 没有。 | Sānyuè wǔ hào nà yè huà zhe yī jià hěn xiǎo de fēijī, pángbiān shénme dōu méiyǒu | On the page of the fifth of March there is a very small aeroplane, and beside it nothing.
+  那 是 我 出国 的 日子。 以后 每 天 一 个 圈， 一百 个， 两百 个 ... | Nà shì wǒ chūguó de rìzi. Yǐhòu měi tiān yī ge quān, yìbǎi gè, liǎngbǎi ge | That was the day I went abroad. After that, each day a circle, a hundred, two hundred ...
+  “奶奶， 这些 圈 是 什么？” 她 正在 洗 碗， 没 回头： “盘子。 你 没 回来 吃 饭 的 盘子。” | “Nǎinai, zhèxiē quān shì shénme?” Tā zhèngzài xǐ wǎn, méi huítóu: “pánzi. Nǐ méi huílai chī fàn de pánzi.” | “Grandma, what are these circles?” She was washing up and did not turn round. “Plates. The plates of the meals you didn’t come home for.”
+  今天 我 偷偷 看 了 最后 一 页： 一 架 飞机， 很 大， 旁边 有 两 条 鱼。 | Jīntiān wǒ tōutōu kàn le zuìhòu yī yè: yī jià fēijī, hěn dà, pángbiān yǒu liǎng tiáo yú | Today I secretly looked at the last page: an aeroplane, very big, and beside it two fish.
+order: Put the pages in order.
+  白菜和鱼
+  很小的飞机
+  很多圈
+  很大的飞机和两条鱼
+match: Match the drawing and its meaning.
+  小飞机 = he leaves
+  圈 = an empty plate
+  大飞机 = he is home
+  两条鱼 = dinner tonight
+gap: Choose the word.
+  我 [以为] 是 买 菜 的 单子。 | 认为 对 | 解释 = I thought they were shopping lists.
+  每 [页] 都 是 画。 | 圈 | 条 = Every page is a drawing.
+? Where does the story say “she missed me”? | nowhere, and on every page | in the line about the shopping list | in the title that was given to it | in the answer about the cabbage | The plates say it.
+sort: What does each part do?
+  Opening: 不会写字，可是有日记
+  Turn: 小飞机
+  Ending: 大飞机，两条鱼
+build: Put the pieces in order.
+  奶奶 有 一 本 日记。 | Nǎinai yǒu yī běn rìjì | Grandma has a diary.
+  那些 圈 是 盘子。 | Nàxiē quān shì pánzi | Those circles are plates.
+
+= Revise your draft | Work in four rounds. | texts
+|Round|Question
+|1|Is the order right: when, where, who, what?
+|2|了, 的, 着, 过, measure words?
+|3|Which words can go?
+|4|How does it sound aloud?
+voc: Revising
+  修改 | xiūgǎi | to revise
+  检查 | jiǎnchá | to check
+  标点 | biāodiǎn | punctuation
+  量词 | liàngcí | measure word
+  语感 | yǔgǎn | feeling for the language
+  请教 | qǐngjiào | to ask someone for instruction
+  反复 | fǎnfù | again and again
+spot: Find the lines that need repair.
+  奶奶有一本日记。
+  * 奶奶有一个日记。 :: 一本
+  我以为是单子。
+  * 我三月五号出国了在。 :: No 在 at the end
+  * 她是很安静。 :: 她很安静
+  飞机画得很小。
+gap: Repair the line.
+  两 [条] 鱼 | 个 只 | 张 = two fish
+  飞机 画 [得] 很 小。 | 的 | 地 = The aeroplane is drawn very small.
+match: Match the round and an example.
+  order = 我在家吃饭
+  small words = 看了三遍
+  cutting = 回到家，洗了手
+  sound = read it to a friend
+? A native friend says “it is correct, but we wouldn’t say it so”. What do you ask? | “How would you say it?” | “Which rule of grammar is it?” | “Are you sure that you know Chinese well?” | “Shall I use a longer word?” | 请教: collect whole sentences, not rules.
+order: Revise.
+  leave it for a day
+  read it aloud
+  repair it
+  show it to someone
+build: Put the pieces in order.
+  文章 要 反复 修改。 | Wénzhāng yào fǎnfù xiūgǎi | A text must be revised again and again.
+  这 句 话 你 会 怎么 说？ | Zhè jù huà nǐ huì zěnme shuō? | How would you say this sentence?
+
+= Read it aloud | Give your text a voice. | talk
+voc: Reading aloud
+  朗读 | lǎngdú | to read aloud
+  停顿 | tíngdùn | pause
+  声调 | shēngdiào | tone
+  重音 | zhòngyīn | stress
+  语速 | yǔsù | speed of speech
+  录音 | lùyīn | recording; to record
+  观众 | guānzhòng | audience
+match: Match the mark and what the voice does.
+  ， = a short rest
+  。 = the voice comes down
+  ？ = the line stays up
+  …… = the voice hangs in the air
+gap: Choose the word.
+  这儿 要 [停顿] 一下。 | 录音 过 | 观众 = There must be a pause here.
+  你 的 [语速] 太 快 了。 | 重音 的 | 朗读 = Your speech is too fast.
+order: Practice.
+  mark the pauses
+  read slowly
+  record yourself
+  listen, and mark three words
+  read once more
+? 三十 四十 and 十四 四十: which part of the voice keeps them apart? | tone and the first sound | speed and loudness | the length of the last vowel | the pause after each of the words | sì falls, shí rises.
+sort: Helps the listener or not?
+  Helps: 停顿 ; 看着观众 ; 慢一点儿
+  Does not: 一直看着纸 ; 越读越快
+build: Put the pieces in order.
+  请 大声 朗读 一 遍。 | Qǐng dàshēng lǎngdú yī biàn | Please read it aloud once.
+  我 听 了 自己 的 录音。 | Wǒ tīng le zìjǐ de lùyīn | I listened to my own recording.
+talk: The first reading
+  Tom: 我 读 得 怎么样？ | Wǒ dú de zěnmeyàng? | How did I read?
+  Li Na: 声调 很 好。 不过 你 读 得 太 快。 | Shēngdiào hěn hǎo. Búguò nǐ dú de tài kuài | The tones are good. But you read too fast.
+  Tom: 我 紧张。 | Wǒ jǐnzhāng | I am nervous.
+  Li Na: 那 你 在 “盘子” 前面 停 一下。 | Nà nǐ zài “pánzi” qiánmiàn tíng yíxià | Then pause before “plates”.
+
+= Talk about your work | Present and answer questions. | talk
+voc: Presenting
+  介绍 | jièshào | to introduce
+  作品 | zuòpǐn | work
+  灵感 | línggǎn | inspiration
+  提问 | tíwèn | to ask questions
+  回答 | huídá | to answer
+  感想 | gǎnxiǎng | impressions, thoughts
+  主题 | zhǔtí | theme
+build: Put the pieces in order.
+  大家 好， 我 来 介绍 我 的 作品。 | Dàjiā hǎo, wǒ lái jièshào wǒ de zuòpǐn | Hello everybody, let me introduce my work.
+  我 的 灵感 来自 奶奶 的 厨房。 | Wǒ de línggǎn láizì nǎinai de chúfáng | My inspiration came from Grandma’s kitchen.
+  谁 有 问题？ | Shéi yǒu wèntí? | Who has a question?
+talk: After the reading
+  Listener: 这 是 真 的 故事 吗？ | Zhè shì zhēn de gùshi ma? | Is this a true story?
+  Tom: 盘子 是 真 的。 | Pánzi shì zhēn de | The plates are true.
+  Listener: 你 奶奶 看 过 吗？ | Nǐ nǎinai kàn guo ma? | Has your grandmother read it?
+  Tom: 她 不会 看 字。 我 给 她 画 了 一 遍。 | Tā búhuì kàn zì. Wǒ gěi tā huà le yī biàn | She cannot read. I drew it for her.
+order: Present in one minute.
+  大家好，我叫 ...
+  我写的是 ...
+  灵感来自 ...
+  谢谢大家
+match: Match the question and a good answer.
+  是真的吗？ = 一半是
+  为什么用中文写？ = 奶奶只懂中文
+  写了多久？ = 两个星期
+  下次写什么？ = 还没想好
+gap: Choose the word.
+  我 来 [介绍] 一下。 | 提问 过 | 灵感 = Let me introduce it.
+  请 说说 你 的 [感想]。 | 回答 了 | 作品 上 = Please tell us your impressions.
+? You don’t understand a question from the audience. What do you say? | 不好意思，您能再说一遍吗？ | 您的问题没有意思。 | 我的作品已经很清楚了。 | 我不回答观众的任何问题。 | Calm, and polite.
+sort: Opening, middle or end of the talk?
+  Opening: 大家好
+  Middle: 灵感来自 ... ; 我写的是 ...
+  End: 谢谢大家 ; 欢迎提问
+
+= How to go on | Make a plan for the years ahead. | words
+voc: Going on
+  坚持 | jiānchí | to keep at it
+  目标 | mùbiāo | goal
+  字幕 | zìmù | subtitles
+  广播 | guǎngbō | radio broadcast
+  交流 | jiāoliú | to exchange, to communicate
+  水平考试 | shuǐpíng kǎoshì | proficiency exam (HSK)
+  乐趣 | lèqù | joy, fun
+match: Match the time you have and a habit.
+  five minutes = one poem line by heart
+  half an hour = a page of an essay
+  an evening = a film with Chinese subtitles
+  a year = one novel
+sort: Input or output?
+  Input: 看书 ; 听广播 ; 看电影
+  Output: 写日记 ; 聊天 ; 朗读
+gap: Choose the word.
+  每天 半 个 小时， 要 [坚持]。 | 目标 | 乐趣 = Half an hour a day; one must keep at it.
+  看 电影 的 时候 开 着 中文 [字幕]。 | 广播 | 交流 = Watch films with Chinese subtitles on.
+build: Put the pieces in order.
+  我 的 目标 是 看 懂 一 本 小说。 | Wǒ de mùbiāo shì kàn dǒng yī běn xiǎoshuō | My goal is to be able to read a novel.
+  学习 的 路 很 长， 也 很 有意思。 | Xuéxí de lù hěn cháng, yě hěn yǒuyìsi | The road of learning is long, and interesting too.
+? How many characters does one need for a newspaper, roughly? | about three thousand | about three hundred | about thirty thousand | about a hundred and fifty | Three thousand cover more than 98 percent of a common text.
+order: Read a text above your level.
+  read once without a dictionary
+  mark what blocks the sense
+  look up only that
+  read it again
+  tell it to someone
+> 学如逆水行舟，不进则退 (xué rú nì shuǐ xíng zhōu, bú jìn zé tuì). Learning is like rowing against the stream: who does not advance is carried back.
+
+= Look back: the last page of the course | Read and use everything. | read
+voc: The last page
+  页 | yè | page
+  旅程 | lǚchéng | journey
+  记得 | jìde | to remember
+  种子 | zhǒngzi | seed
+  继续 | jìxù | to continue
+read: A letter to you
+  亲爱 的 同学： 你 好！ | Qīn’ài de tóngxué: nǐ hǎo! | Dear fellow student, hello!
+  第一 课 你 学 了 “妈” 和 “马”。 有 人 笑， 你 也 笑 了。 | Dìyī kè nǐ xué le “mā” hé “mǎ”. Yǒu rén xiào, nǐ yě xiào le | In the first lesson you learned “mother” and “horse”. People laughed, and so did you.
+  后来 你 找到 了 钥匙， 等 过 火车， 听 过 半夜 的 钟声， 看 过 奶奶 的 日记。 | Hòulái nǐ zhǎodào le yàoshi, děng guo huǒchē, tīng guo bànyè de zhōngshēng, kàn guo nǎinai de rìjì | Later you found a key, waited for a train, heard a bell at midnight, and read a grandmother’s diary.
+  千 里 之 行， 始 于 足 下。 你 已经 走 了 很 远。 | Qiān lǐ zhī xíng, shǐ yú zú xià. Nǐ yǐjīng zǒu le hěn yuǎn | A journey of a thousand miles begins beneath one’s feet. You have come a long way.
+  书 合 上 了， 门 开 着。 请 继续 走， 慢慢 走！ | Shū hé shàng le, mén kāi zhe. Qǐng jìxù zǒu, mànmàn zǒu! | The book is closed, the door is open. Go on, and take care on the way!
+order: Put the course in order.
+  妈和马
+  我有两个苹果
+  我去过长城
+  把门关上
+  千里之行，始于足下
+gap: Use all you know.
+  我 [把] 书 看 完 了。 | 被 | 让 给 = I have finished the book.
+  我 学 [了] 两 年 了。 | 着 | 过 吗 = I have been studying for two years.
+  只要 坚持， [就] 能 学 好。 | 才 | 却 = As long as you keep at it you can learn it well.
+  今天 [比] 昨天 好。 | 跟 | 离 = Today is better than yesterday.
+spot: Find the wrong lines.
+  我八点起床 is right.
+  * 我见面朋友 is right. :: 我跟朋友见面
+  加油 cheers one on.
+  * 他很是高 is the usual word order. :: 他很高
+  * 三个月 is March. :: Three months
+match: Match the line and where you met it.
+  地上本没有路 = Lu Xun
+  更上一层楼 = the tower
+  己所不欲，勿施于人 = Confucius
+  我买几个橘子去 = a father at the station
+build: Put the pieces in order.
+  门 开 着， 请 继续 走。 | Mén kāi zhe, qǐng jìxù zǒu | The door is open, please go on.
+  慢慢 走， 不 着急。 | Mànmàn zǒu, bù zháojí | Take your time, no hurry.
+? 慢走 was one of the first farewells you met. What does it wish? | a safe way, without haste | a very slow and tiring journey | that the guest should come back at once | that the guest should not leave at all | 慢慢走！

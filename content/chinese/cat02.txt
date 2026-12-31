@@ -287,7 +287,7 @@ voc: Colors
   漂亮 | piàoliang | beautiful, pretty
 build: Put the pieces in order.
   你 的 车 是 什么 颜色 的？ | Nǐ de chē shì shénme yánsè de? | What color is your car?
-  我 有 一 只 黑 猫。 | Wǒ yǒu yī zhǐ hēi māo | I have a black cat.
+  我 有 一 只 黑 猫。 | Wǒ yǒu yī zhī hēi māo | I have a black cat.
   这 是 很 漂亮 的 照片。 | Zhè shì hěn piàoliang de zhàopiān | This is a very beautiful photograph.
 gap: Choose the word.
   天 是 [蓝] 的。 | 黑 色 | 绿 = The sky is blue.
@@ -401,7 +401,7 @@ voc: The flat
 read: From Li Na to Anna
   安娜， 你 好！ 我 叫 李娜。 我 有 一 个 房间。 | Ānnà, nǐ hǎo! Wǒ jiào Lǐ Nà. Wǒ yǒu yī ge fángjiān | Hello Anna! My name is Li Na. I have a room.
   房间 不 太 大， 非常 安静。 厨房 很 新。 | Fángjiān bù tài dà, fēicháng ānjìng. Chúfáng hěn xīn | The room is not very big, extremely quiet. The kitchen is new.
-  我 是 护士， 晚上 工作。 我 有 一 只 老 猫， 它 很 好。 | Wǒ shì hùshi, wǎnshang gōngzuò. Wǒ yǒu yī zhǐ lǎo māo, tā hěn hǎo | I am a nurse and work at night. I have an old cat; it is nice.
+  我 是 护士， 晚上 工作。 我 有 一 只 老 猫， 它 很 好。 | Wǒ shì hùshi, wǎnshang gōngzuò. Wǒ yǒu yī zhī lǎo māo, tā hěn hǎo | I am a nurse and work at night. I have an old cat; it is nice.
   一 个 月 两千 元。 不 贵！ | Yī ge yuè liǎngqiān yuán. Bù guì! | Two thousand yuan a month. Not expensive!
   你 有 猫 吗？ 有 几 只？ | Nǐ yǒu māo ma? Yǒu jǐ zhǐ? | Do you have a cat? How many?
 gap: Choose the word.

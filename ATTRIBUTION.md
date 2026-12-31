@@ -19,3 +19,7 @@ The same folder holds unchanged packages from the same Pyodide release: NumPy, p
 ## Choice of literature
 
 By the site owner's rule, no course quotes, retells or describes literature about sexuality, romantic love or affairs. Where a poet is known for such verse, only lines on other subjects are used: faith, wisdom, nature, homeland, family, work, exile and the passing of time.
+
+## Chinese texts
+
+Quoted Chinese works are in the public domain: the Analects, the Laozi, the Zhuangzi and old fables, Tao Yuanming, Liu Yuxi, Tang and Song poems, and short passages first published before 1929 by Shen Yinmo, Hu Shi, Lu Xun and Zhu Ziqing. Later writers are only described. Stories marked "made for this lesson" and all translations were written for this course.

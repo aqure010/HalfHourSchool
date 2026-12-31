@@ -1,0 +1,652 @@
+= Reading a headline | Find the short words. | read
+Headlines are written in the brief style of the old language: no 的, no 了, one syllable where speech takes two.
+|Headline word|Speech
+|将|要, 会
+|于|在
+|并|和, 而且
+|逾|超过
+|获|得到
+|称|说
+voc: The news
+  新闻 | xīnwén | news
+  报纸 | bàozhǐ | newspaper
+  标题 | biāotí | headline
+  记者 | jìzhě | journalist
+  报道 | bàodào | report; to report
+  将 | jiāng | will, in writing
+  获 | huò | to obtain, in writing
+match: Match the headline word and speech.
+  将 = 要
+  于 = 在
+  获 = 得到
+  称 = 说
+gap: Choose the word.
+  新 图书馆 [将] 于 五 月 开放。 | 了 | 过 = The new library will open in May.
+  她 [获] 一等奖。 | 将 | 于 = She wins first prize.
+build: Put the pieces in order.
+  记者 报道 了 这 件 事。 | Jìzhě bàodào le zhè jiàn shì | The journalist reported the matter.
+  你 看 今天 的 新闻 了 吗？ | Nǐ kàn jīntiān de xīnwén le ma? | Have you seen today’s news?
+? 地铁新线将于明年通车. What is said about the line? | it will open next year | it was opened last year | it is closed until next year | it will be sold to a new owner next year | 将: still to come.
+sort: Headline or speech?
+  Headline: 将 ; 于 ; 获
+  Speech: 要 ; 在 ; 得到
+
+= Weather and warnings | Read a forecast. | read
+voc: The forecast
+  预报 | yùbào | forecast
+  气温 | qìwēn | air temperature
+  最高 | zuì gāo | highest
+  降 | jiàng | to fall, to drop
+  台风 | táifēng | typhoon
+  多云 | duōyún | cloudy
+  转 | zhuǎn | to turn
+read: Tonight and tomorrow
+  今天 夜里 多云 转 小雨。 | Jīntiān yèli duōyún zhuǎn xiǎoyǔ | Tonight cloudy, turning to light rain.
+  明天 白天 中雨， 最高 气温 十八 度， 比 今天 低 五 度。 | Míngtiān báitiān zhōngyǔ, zuìgāo qìwēn shíbā dù, bǐ jīntiān dī wǔ dù | Tomorrow moderate rain; highest temperature 18, five degrees lower than today.
+  后天 台风 将 到达 南方。 请 大家 不要 去 海边。 | Hòutiān táifēng jiāng dàodá nánfāng. Qǐng dàjiā búyào qù hǎibiān | The day after tomorrow the typhoon will reach the south. Please do not go to the seaside.
+match: Match the sign and the words.
+  a cloud, then drops = 多云转小雨
+  a falling line = 气温下降
+  a spinning wind = 台风
+  a sun = 晴
+gap: Choose the word.
+  明天 气温 要 [降] 五 度。 | 转 | 多云 = Tomorrow the temperature will fall by five degrees.
+  天气 [预报] 说 会 下雪。 | 气温 | 台风 = The forecast says that it will snow.
+order: From dry to very wet.
+  晴
+  多云
+  小雨
+  大雨
+  台风
+? 多云转晴 is ... | clouds first, then sun | sun first, then clouds | sun and clouds in turn all day long | more clouds than there were yesterday | A 转 B: from A to B.
+build: Put the pieces in order.
+  明天 比 今天 低 五 度。 | Míngtiān bǐ jīntiān dī wǔ dù | Tomorrow will be five degrees lower than today.
+  台风 明天 到达 南方。 | Táifēng míngtiān dàodá nánfāng | The typhoon reaches the south tomorrow.
+
+= Numbers in the news | Read shares and growth. | read
+|Chinese|English
+|百分之二十|twenty percent, “of a hundred parts twenty”
+|三分之一|one third
+|两倍|twice as much
+|增长了 / 下降了|has grown / has fallen
+voc: Figures
+  百分之 | bǎifēnzhī | percent, before the number
+  分之 | fēnzhī | parts of, in fractions
+  倍 | bèi | times as much
+  增加 | zēngjiā | to increase
+  减少 | jiǎnshǎo | to decrease
+  超过 | chāoguò | to exceed
+  平均 | píngjūn | average
+build: Put the pieces in order.
+  百分之八十 的 学生 有 手机。 | Bǎifēnzhībāshí de xuésheng yǒu shǒujī | Eighty percent of the students have a phone.
+  今年 的 游客 是 去年 的 两 倍。 | Jīnnián de yóukè shì qùnián de liǎng bèi | This year’s visitors are twice last year’s.
+  人口 超过 了 一千万。 | Rénkǒu chāoguò le yìqiānwàn | The population has exceeded ten million.
+match: Match the figure.
+  百分之五十 = one half
+  三分之二 = two thirds
+  两倍 = double
+  百分之百 = all of it
+gap: Choose the word.
+  价格 [增加] 了 百分之五。 | 减少 | 平均 = The price increased by five percent.
+  他们 [平均] 每天 睡 七 个 小时。 | 超过 了 | 倍 = They sleep seven hours a day on average.
+? From 100 to 300: 增加了两倍 or 增加到三倍? | both are right | only the first is right | only the second is right | neither of the two, it must be 四倍 | Added two times as much, reached three times as much.
+sort: Up or down?
+  Up: 增加 ; 增长 ; 上升 (shàngshēng)
+  Down: 减少 ; 下降 (xiàjiàng) ; 降低
+
+= Who says so? | Weigh sources. | read
+voc: Sources
+  据说 | jùshuō | it is said
+  根据 | gēnjù | according to
+  专家 | zhuānjiā | expert
+  可靠 | kěkào | reliable
+  谣言 | yáoyán | rumor
+  来源 | láiyuán | source
+  证实 | zhèngshí | to confirm
+match: Match the phrase and its weight.
+  据说 = nobody is named
+  专家说 = a name would help
+  根据国家统计局 (tǒngjìjú) = an office that can be checked
+  我听邻居说 = a rumor, perhaps
+build: Put the pieces in order.
+  这 个 消息 可靠 吗？ | Zhè ge xiāoxi kěkào ma? | Is this news reliable?
+  据说 他 会 说 八 种 语言。 | Jùshuō tā huì shuō bā zhǒng yǔyán | It is said that he speaks eight languages.
+  消息 还 没有 证实。 | Xiāoxi hái méiyǒu zhèngshí | The news has not been confirmed yet.
+order: From weak to strong.
+  据说
+  有人看见了
+  有照片
+  有照片，也有两个不同的来源
+gap: Choose the word.
+  别 相信 [谣言]。 | 来源 | 证实 = Don’t believe rumors.
+  这 条 消息 的 [来源] 是 哪儿？ | 专家 | 可靠 = What is the source of this news?
+? A message ends with 转发给十个朋友！ Send this to ten friends! What does that suggest? | care: it wants to spread, not to inform | it is certainly true and important | it comes from an official office | it has been written by one of your friends | True news does not beg.
+sort: Trust it or check it?
+  Trust more: 有两个来源 ; 有日期和名字
+  Check first: 据说 ; “你一定不知道！”
+
+= Look back: the panda and the snow | Read a short report. | read
+voc: The report
+  熊猫 | xióngmāo | panda
+  滑 | huá | to slide; slippery
+  游客 | yóukè | visitor, tourist
+  工作人员 | gōngzuòrényuán | staff
+  视频 | shìpín | video
+read: A report
+  北京 动物园 昨天 下 了 今年 第一 场 雪。 | Běijīng dòngwùyuán zuótiān xià le jīnnián dìyī chǎng xuě | At Beijing Zoo the first snow of the year fell yesterday.
+  据 工作人员 说， 熊猫 “小 雪” 早上 六 点 就 开始 在 雪 里 滑。 | Jù gōngzuòrényuán shuō, xióngmāo “xiǎo xuě” zǎoshang liù diǎn jiù kāishǐ zài xuě lǐ huá | According to staff the panda “Little Snow” began sliding in the snow as early as six.
+  它 从 小 山 上 滑 下来， 再 爬 上去， 一共 十七 次。 | Tā cóng xiǎo shān shàng huá xiàlai, zài pá shàngqu, yígòng shíqī cì | It slid down a little hill and climbed up again, seventeen times in all.
+  视频 已经 有 超过 两百万 人 看 过。 | Shìpín yǐjīng yǒu chāoguò liǎngbǎiwàn rén kàn guo | More than two million people have seen the video.
+  记者 问 工作人员 熊猫 为什么 这样。 他 说： “如果 你 能， 你 不 滑 吗？” | Jìzhě wèn gōngzuòrényuán xióngmāo wèishénme zhèyàng. Tā shuō: “rúguǒ nǐ néng, nǐ bù huá ma?” | The reporter asked why the panda does this. He said, “If you could, wouldn’t you?”
+match: Match the question and the line.
+  在哪儿？ = 北京动物园
+  什么时候？ = 昨天早上
+  几次？ = 十七次
+  谁说的？ = 工作人员
+order: Put the report in order.
+  the place and the day
+  the source
+  the event
+  the figure
+  the last word
+gap: Choose the word.
+  [超过] 两百万 人 看 了 视频。 | 减少 | 平均 是 = More than two million people have seen the video.
+  熊猫 从 山 上 滑 [下来]。 | 起来 | 出去 = The panda slid down the hill.
+? What makes the end of the report good? | a question instead of an expert’s theory | a number that nobody could check | a warning about slippery roads | an advertisement for the zoo in winter | It answers by asking.
+build: Put the pieces in order.
+  视频 有 两百万 人 看 过。 | Shìpín yǒu liǎngbǎiwàn rén kàn guo | Two million people have seen the video.
+  昨天 下 了 今年 第一 场 雪。 | Zuótiān xià le jīnnián dìyī chǎng xuě | Yesterday the first snow of the year fell.
+
+= Society: words of public life | Read about city and country. | words
+voc: Public life
+  社会 | shèhuì | society
+  政府 | zhèngfǔ | government
+  法律 | fǎlǜ | law
+  教育 | jiàoyù | education
+  交通 | jiāotōng | traffic
+  环境 | huánjìng | environment
+  发展 | fāzhǎn | to develop; development
+  影响 | yǐngxiǎng | influence; to influence
+build: Put the pieces in order.
+  城市 发展 得 很 快。 | Chéngshì fāzhǎn de hěn kuài | The city is developing fast.
+  天气 影响 交通。 | Tiānqì yǐngxiǎng jiāotōng | The weather affects the traffic.
+  教育 对 社会 很 重要。 | Jiàoyù duì shèhuì hěn zhòngyào | Education is important for society.
+match: Match the word and an example.
+  法律 = driving on the right
+  教育 = schools
+  交通 = buses and roads
+  环境 = air and rivers
+gap: Choose the word.
+  我们 要 保护 [环境]。 | 交通 | 影响 = We must protect the environment.
+  [政府] 决定 修 一 条 新 路。 | 法律 | 社会 = The government decided to build a new road.
+? Many such words came to China from Japan around 1900: 社会, 经济, 哲学. How were they made? | from Chinese characters, for Western ideas | from Japanese sounds, written in Latin letters | from old names of towns and rivers | from the speech of Chinese farmers in the north | They came home with new meanings.
+sort: What is it about?
+  Money: 经济 ; 价格
+  Nature: 环境 ; 空气
+  Rules: 法律 ; 规定
+
+= Nature and environment | Read a report on a river. | read
+voc: Environment
+  污染 | wūrǎn | pollution; to pollute
+  保护 | bǎohù | to protect
+  塑料 | sùliào | plastic
+  浪费 | làngfèi | to waste
+  节约 | jiéyuē | to save, to economize
+  工厂 | gōngchǎng | factory
+  恢复 | huīfù | to recover
+read: The fish came back
+  二十 年 以前， 这 条 河 被 工厂 污染 了， 水 是 黑 的。 | Èrshí nián yǐqián, zhè tiáo hé bèi gōngchǎng wūrǎn le, shuǐ shì hēi de | Twenty years ago this river was polluted by factories; the water was black.
+  后来 工厂 搬 走 了， 学生 们 每个 星期 来 捡 塑料 袋。 | Hòulái gōngchǎng bān zǒu le, xuésheng men měigè xīngqī lái jiǎn sùliào dài | Later the factories moved away, and students came every week to pick up plastic bags.
+  河 恢复 得 很 慢： 第三 年 有 草， 第八 年 有 鱼， 今年 春天 来 了 第一 只 白鹭。 | Hé huīfù de hěn màn: dìsān nián yǒu cǎo, dìbā nián yǒu yú, jīnnián chūntiān lái le dìyī zhī báilù | The river recovered slowly: in the third year there was grass, in the eighth fish, and this spring the first egret came.
+order: Put the recovery in order.
+  工厂搬走
+  捡塑料袋
+  有草
+  有鱼
+  有白鹭
+gap: Choose the word.
+  别 [浪费] 水！ | 节约 | 恢复 = Don’t waste water!
+  河 被 工厂 [污染] 了。 | 保护 | 节约 = The river was polluted by factories.
+match: Match the word and its opposite.
+  浪费 = 节约
+  污染 = 保护
+  增加 = 减少
+  搬走 = 搬来
+? What does the row “third year, eighth year, this spring” show? | how long nature needs | how quickly money helps | that the students gave up | that the factories came back again | Time is the main figure.
+build: Put the pieces in order.
+  保护 环境， 从 自己 开始。 | Bǎohù huánjìng, cóng zìjǐ kāishǐ | Protecting the environment begins with oneself.
+  请 不要 浪费 水。 | Qǐng búyào làngfèi shuǐ | Please do not waste water.
+sort: Harms or helps the river?
+  Harms: 塑料袋 ; 污染
+  Helps: 捡垃圾 ; 种树
+
+= Technology | Read about machines and nets. | words
+voc: Technology
+  科技 | kējì | science and technology
+  网络 | wǎngluò | network, internet
+  人工智能 | réngōngzhìnéng | artificial intelligence
+  机器人 | jīqìrén | robot
+  数据 | shùjù | data
+  发明 | fāmíng | to invent; invention
+  隐私 | yǐnsī | privacy
+build: Put the pieces in order.
+  机器人 会 不 会 代替 老师？ | Jīqìrén huì bù huì dàitì lǎoshī? | Will robots replace teachers?
+  纸 是 中国 人 发明 的。 | Zhǐ shì Zhōngguó rén fāmíng de | Paper was invented by the Chinese.
+  网 上 要 保护 自己 的 隐私。 | Wǎng shàng yào bǎohù zìjǐ de yǐnsī | Online one must protect one’s privacy.
+match: Match the word and its literal parts.
+  电脑 = electric + brain
+  机器人 = machine + person
+  人工智能 = man-made + intelligence
+  网络 = net + mesh
+gap: Choose the word.
+  这 个 公司 收集 了 很 多 [数据]。 | 隐私 上 | 发明 = This company has collected a lot of data.
+  谁 [发明] 了 电话？ | 发现 过 | 数据 = Who invented the telephone?
+talk: The robot cook
+  Li Na: 这 个 机器人 会 做 两百 个 菜。 | Zhè ge jīqìrén huì zuò liǎngbǎi ge cài | This robot can cook two hundred dishes.
+  Grandma: 它 知道 我 今天 牙 疼 吗？ | Tā zhīdao wǒ jīntiān yá téng ma? | Does it know that my tooth hurts today?
+  Li Na: ... 不 知道。 | ... Bù zhīdao | ... No.
+  Grandma: 那 我 自己 做 粥。 | Nà wǒ zìjǐ zuò zhōu | Then I’ll make porridge myself.
+? What does Grandma’s question test? | whether it cares for the one who eats | whether it can cook soft food | how many dishes it really knows | whether it is cheaper than a cook | Two hundred dishes, and no eye for a face.
+sort: 发明 or 发现: made, or found?
+  发明: 电话 ; 纸 ; 自行车
+  发现: a new star ; a new river
+
+= Pro and con | Follow a debate. | read
+voc: Debate
+  优点 | yōudiǎn | advantage, strong point
+  缺点 | quēdiǎn | disadvantage
+  支持 | zhīchí | to support
+  反对 | fǎnduì | to oppose
+  理由 | lǐyóu | reason, ground
+  观点 | guāndiǎn | point of view
+  双方 | shuāngfāng | both sides
+read: No phones in class?
+  学校 要 不 要 禁止 手机？ 双方 都 有 理由。 | Xuéxiào yào bù yào jìnzhǐ shǒujī? Shuāngfāng dōu yǒu lǐyóu | Should schools ban phones? Both sides have reasons.
+  支持 的 人 认为： 没有 手机， 学生 更 认真， 下课 也 会 一起 玩儿。 | Zhīchí de rén rènwéi: méiyǒu shǒujī, xuésheng gèng rènzhēn, xiàkè yě huì yìqǐ wánr | Supporters think: without phones students are more attentive and play together in the breaks.
+  反对 的 人 认为： 手机 可以 查 资料， 有 事 也 能 找到 家长。 | Fǎnduì de rén rènwéi: shǒujī kěyǐ chá zīliào, yǒu shì yě néng zhǎodào jiāzhǎng | Opponents think: a phone helps to look things up and to reach parents in need.
+  有 一 所 学校 的 办法 是： 早上 收 手机， 下午 还 手机。 学生 说： “第一 个 星期 很 难， 第二 个 星期 我 学 会 了 下棋。” | Yǒu yī suǒ xuéxiào de bànfǎ shì: zǎoshang shōu shǒujī, xiàwǔ huán shǒujī. Xuésheng shuō: “dìyī ge xīngqī hěn nán, dì’èr ge xīngqī wǒ xué huì le xiàqí.” | One school’s way is to collect phones in the morning and return them in the afternoon. A student said, “The first week was hard; in the second I learned chess.”
+sort: For the ban or against it?
+  For: 更认真 ; 一起玩儿
+  Against: 查资料 ; 能找到家长
+match: Match the word and its use.
+  优点 = what speaks for it
+  缺点 = what speaks against it
+  理由 = why one thinks so
+  观点 = what one thinks
+gap: Choose the word.
+  我 [反对] 这 个 计划， 因为 太 贵。 | 支持 | 优点 = I am against this plan because it is too expensive.
+  这 个 办法 的 [缺点] 是 慢。 | 双方 | 支持 = The disadvantage of this method is that it is slow.
+? How does the text treat the two sides? | it gives each its best reason | it laughs at the opponents of the ban | it proves that the ban is wrong | it lets only the students speak | Then it adds a case, not a verdict.
+build: Put the pieces in order.
+  双方 都 有 自己 的 理由。 | Shuāngfāng dōu yǒu zìjǐ de lǐyóu | Both sides have their reasons.
+  这 个 办法 有 优点， 也 有 缺点。 | Zhè ge bànfǎ yǒu yōudiǎn, yě yǒu quēdiǎn | This method has advantages and disadvantages.
+order: Put a fair report in order.
+  the question
+  one side with its reason
+  the other side with its reason
+  an example
+
+= Look back: a letter to the editor | Read an opinion. | read
+voc: The letter
+  编辑 | biānjí | editor
+  长椅 | chángyǐ | bench
+  拆 | chāi | to pull down, to remove
+  座 | zuò | measure word for buildings, bridges
+  读者 | dúzhě | reader
+read: The bench
+  编辑 先生： 上 个 月， 政府 把 公园 门口 的 长椅 拆 了， 说 是 为了 交通。 | Biānjí xiānsheng: shàng ge yuè, zhèngfǔ bǎ gōngyuán ménkǒu de chángyǐ chāi le, shuō shì wèile jiāotōng | Dear Editor: Last month the city removed the bench at the park gate, for the sake of the traffic, it was said.
+  我 住 在 对面 三十 年 了。 根据 我 的 数据， 每天 下午 平均 有 十二 个 老人 坐 在 那儿。 | Wǒ zhù zài duìmiàn sānshí nián le. Gēnjù wǒ de shùjù, měitiān xiàwǔ píngjūn yǒu shí’èr ge lǎorén zuò zài nàr | I have lived opposite for thirty years. According to my data twelve old people on average sat there every afternoon.
+  现在 他们 站 着。 站 着 的 老人 也 影响 交通。 | Xiànzài tāmen zhàn zhe. Zhàn zhe de lǎorén yě yǐngxiǎng jiāotōng | Now they stand. Old people standing affect the traffic too.
+  我 建议 把 长椅 还 给 大家。 | Wǒ jiànyì bǎ chángyǐ huán gěi dàjiā | I suggest giving everybody the bench back.
+  一 位 坐 过 的 读者 | Yī wèi zuò guo de dúzhě | A reader who used to sit
+order: Put the letter in order.
+  what happened
+  who I am and what I counted
+  the result
+  what I propose
+match: Match the sentence and its device.
+  说是为了交通 = the other side’s reason
+  根据我的数据 = a figure
+  站着的老人也影响交通 = their reason, turned around
+  把长椅还给大家 = the proposal
+gap: Choose the word.
+  他们 [把] 长椅 拆 了。 | 被 | 让 = They removed the bench.
+  我 [建议] 修 一 把 新 的。 | 拆 | 平均 = I suggest building a new one.
+? What is the strongest sentence of the letter? | that people standing block the way too | that he has lived there for thirty years | that the editor is a gentleman | that the bench was made of old wood | It beats the argument with itself.
+build: Put the pieces in order.
+  平均 每天 有 十二 个 老人。 | Píngjūn měitiān yǒu shí’èr ge lǎorén | There are twelve old people a day on average.
+  请 把 长椅 还 给 大家。 | Qǐng bǎ chángyǐ huán gěi dàjiā | Please give everybody the bench back.
+
+= In my view | State an opinion. | talk
+|Strength|Words
+|soft|我觉得 ; 我想
+|firmer|我认为 ; 在我看来
+|open|依我看 ; 说不定
+|certain|我相信 ; 毫无疑问
+voc: Opinion
+  认为 | rènwéi | to hold the view
+  在我看来 | zài wǒ kànlái | in my view
+  以为 | yǐwéi | to think wrongly
+  说不定 | shuōbùdìng | perhaps, who knows
+  怀疑 | huáiyí | to doubt, to suspect
+  肯定 | kěndìng | certain; surely
+  看法 | kànfǎ | view, opinion
+build: Put the pieces in order.
+  在 我 看来， 这 不 是 最 重要 的。 | Zài wǒ kànlái, zhè bù shì zuì zhòngyào de | In my view this is not the most important thing.
+  我 认为 他 说 得 对。 | Wǒ rènwéi tā shuō de duì | I think that he is right.
+  你 的 看法 呢？ | Nǐ de kànfǎ ne? | What is your view?
+gap: 认为 or 以为?
+  我 [以为] 今天 是 星期天， 其实 是 星期一。 | 认为 | 肯定 = I thought it was Sunday, but it is Monday.
+  专家 [认为] 这 样 更 安全。 | 以为 | 怀疑 吗 = Experts hold that this is safer.
+? 我以为你是老师。 What do we learn at once? | you are not a teacher | you are surely a teacher | I would like you to be a teacher | I have asked a teacher about you before | 以为 belongs to errors.
+order: From doubt to certainty.
+  我怀疑
+  说不定
+  我觉得
+  我肯定
+match: Match the opener and the place.
+  我觉得 = among friends
+  我认为 = in a discussion
+  在我看来 = in an essay
+  毫无疑问 = in a speech
+sort: Right or wrong in the end?
+  It was an error: 我以为没人在家
+  It may be right: 我认为他会来 ; 我觉得不错
+
+= Yes, but | Agree in part, object politely. | talk
+voc: Objecting
+  有道理 | yǒu dàolǐ | makes sense
+  没错 | méicuò | that is right
+  问题是 | wèntí shì | the problem is that
+  未必 | wèibì | not necessarily
+  恰恰相反 | qiàqià xiāngfǎn | just the opposite
+  换句话说 | huàn jù huà shuō | in other words
+  举例子 | jǔ lìzi | to give an example
+build: Put the pieces in order.
+  你 说 得 有 道理， 不过 ... | Nǐ shuō de yǒu dàolǐ, búguò | What you say makes sense, but ...
+  贵 的 未必 好。 | Guì de wèibì hǎo | What is expensive is not necessarily good.
+  你 能 举 一 个 例子 吗？ | Nǐ néng jǔ yī ge lìzi ma? | Can you give an example?
+talk: Early birds
+  Tom: 早 起 的 鸟儿 有 虫 吃。 | Zǎo qǐ de niǎor yǒu chóng chī | The early bird catches the worm.
+  Li Na: 没错。 问题 是， 早 起 的 虫 被 鸟 吃 了。 | Méicuò. Wèntí shì, zǎo qǐ de chóng bèi niǎo chī le | Right. The trouble is, the early worm is eaten by the bird.
+  Tom: 有 道理。 换 句 话 说 ... | Yǒu dàolǐ. Huàn jù huà shuō | That makes sense. In other words ...
+  Li Na: 我们 先 要 知道 自己 是 鸟 还是 虫。 | Wǒmen xiān yào zhīdao zìjǐ shì niǎo háishi chóng | We must first know whether we are the bird or the worm.
+order: Object politely.
+  你说得有道理
+  不过问题是
+  举个例子
+  你觉得呢？
+gap: Choose the word.
+  便宜 的 [未必] 不好。 | 没错 | 道理 = What is cheap is not necessarily bad.
+  我 给 你 举 个 [例子]。 | 相反 | 问题 = Let me give you an example.
+? What does Li Na do to the proverb? | she takes the other animal’s side | she shows that it is badly translated | she proves that birds sleep late | she adds a second proverb that says the same | A proverb has always a second animal.
+match: Match the move and the phrase.
+  agreeing = 没错
+  limiting = 未必
+  explaining again = 换句话说
+  turning it round = 恰恰相反
+sort: Opens or shuts the talk?
+  Opens: 你觉得呢？ ; 有道理，不过
+  Shuts: 你不懂！ ; 肯定不对！
+
+= Proverbs in argument | Use them with care. | texts
+voc: In four or more characters
+  俗话说 | súhuà shuō | as the saying goes
+  百闻不如一见 | bǎiwén bùrú yíjiàn | seeing once beats hearing a hundred times
+  慢工出细活 | màngōng chū xìhuó | slow work makes fine work
+  人多力量大 | rén duō lìliàng dà | many hands are strong
+  三思而后行 | sānsī ér hòu xíng | think three times, then act
+  活到老，学到老 | huó dào lǎo, xué dào lǎo | live and learn till you are old
+match: Match the saying and the case.
+  百闻不如一见 = go there and look
+  慢工出细活 = do not hurry the carpenter
+  人多力量大 = let us move the piano together
+  活到老，学到老 = a student of eighty
+gap: Choose the word.
+  俗话 [说]， 慢工 出 细活。 | 看 | 听 过 = As the saying goes, slow work makes fine work.
+  三思 而 后 [行] | 说 | 听 = think three times, then act
+? 人多力量大 meets another saying: 三个和尚没水喝, three monks have no water to drink. What follows? | sayings illustrate, they do not prove | the older one of the two must be right | monks should not carry water | many people are always stronger than one | For every proverb there is a counter-proverb.
+sort: Go or wait?
+  Wait: 三思而后行 ; 慢工出细活
+  Go: 百闻不如一见 ; 说干就干 (shuō gàn jiù gàn)
+build: Put the pieces in order.
+  俗话 说， 百闻 不如 一见。 | Súhuà shuō, bǎiwén bùrú yíjiàn | As the saying goes, seeing once beats hearing a hundred times.
+  人 多 力量 大。 | Rén duō lìliàng dà | Many hands are strong.
+order: Use a saying in an argument.
+  state your point
+  give a real example
+  add the saying
+  stop
+
+= Tables and trends | Describe a chart. | read
+voc: Charts
+  图表 | túbiǎo | chart
+  上升 | shàngshēng | to rise
+  下降 | xiàjiàng | to decline
+  稳定 | wěndìng | stable
+  比例 | bǐlì | proportion
+  变化 | biànhuà | change
+  趋势 | qūshì | trend
+read: What people read, in a small town (invented figures)
+  从 图表 可以 看 出， 十 年 来 看 报纸 的 人 下降 了 一半。 | Cóng túbiǎo kěyǐ kàn chū, shí nián lái kàn bàozhǐ de rén xiàjiàng le yíbàn | From the chart one can see that in ten years newspaper readers have fallen by half.
+  看 手机 新闻 的 比例 从 百分之二十 上升 到 百分之七十。 | Kàn shǒujī xīnwén de bǐlì cóng bǎifēnzhī’èrshí shàngshēng dào bǎifēnzhīqīshí | The share of those who read news on the phone rose from 20 to 70 percent.
+  去 图书馆 的 人数 很 稳定。 图书馆 旁边 有 一 家 好 面馆。 | Qù túshūguǎn de rénshù hěn wěndìng. Túshūguǎn pángbiān yǒu yī jiā hǎo miànguǎn | The number of library visitors is stable. Next to the library is a good noodle shop.
+match: Match the line in the chart.
+  going up = 上升
+  going down = 下降
+  flat = 稳定
+  the direction of it all = 趋势
+gap: Choose the word.
+  人数 从 一百 [上升] 到 三百。 | 下降 | 稳定 = The number rose from one hundred to three hundred.
+  从 图表 可以 [看 出] ... | 听 出 | 看 过 去 = From the chart one can see ...
+? The writer sets the noodle shop beside the library. What is this? | a hint at a cause, not a proof | a proof that readers are hungry | an error in the figures of the chart | an advertisement paid by the library itself | Two things side by side: that is not yet because.
+order: Describe a chart.
+  say what it shows
+  name the main change
+  give two figures
+  offer a careful reason
+build: Put the pieces in order.
+  比例 上升 到 百分之七十。 | Bǐlì shàngshēng dào bǎifēnzhīqīshí | The share rose to seventy percent.
+  人数 没有 变化。 | Rénshù méiyǒu biànhuà | The number has not changed.
+sort: Big change or small?
+  Big: 下降了一半 ; 增加了三倍
+  Small: 很稳定 ; 稍微上升
+
+= Look back: the debate about the clock | Read a small debate. | read
+voc: The clock
+  钟楼 | zhōnglóu | clock tower
+  敲钟 | qiāo zhōng | to strike the bell
+  居民 | jūmín | resident
+  投票 | tóupiào | to vote
+  安静 | ānjìng | quiet
+read: Every hour
+  城 里 的 钟楼 每 个 小时 敲 钟， 晚上 也 敲。 新 搬 来 的 居民 反对： “睡 不 着！” | Chéng lǐ de zhōnglóu měi ge xiǎoshí qiāo zhōng, wǎnshang yě qiāo. Xīn bān lái de jūmín fǎnduì: “shuì bù zhe!” | The town’s clock tower strikes every hour, at night too. New residents objected: “We can’t sleep!”
+  老 居民 支持： “没有 钟声， 我们 才 睡 不 着。” | Lǎo jūmín zhīchí: “méiyǒu zhōngshēng, wǒmen cái shuì bù zhe.” | Old residents were for it: “Without the bell it is we who can’t sleep.”
+  双方 都 有 道理。 市长 建议 投票。 结果： 五百 票 对 五百 票。 | Shuāngfāng dōu yǒu dàolǐ. Shìzhǎng jiànyì tóupiào. Jiéguǒ: wǔbǎi piào duì wǔbǎi piào | Both sides had a point. The mayor proposed a vote. The result: five hundred to five hundred.
+  最后 敲 钟 的 老人 说： “晚上 我 轻轻 地 敲。” 从此 大家 都 睡 得 很 好。 | Zuìhòu qiāo zhōng de lǎorén shuō: “wǎnshang wǒ qīngqīng de qiāo.” Cóngcǐ dàjiā dōu shuì de hěn hǎo | In the end the old bell-ringer said, “At night I will strike softly.” From then on everybody slept well.
+order: Put the debate in order.
+  新居民反对
+  老居民支持
+  投票
+  老人想出办法
+match: Match the person and the word.
+  新居民 = 反对
+  老居民 = 支持
+  市长 = 建议投票
+  老人 = 轻轻地敲
+gap: Choose the word.
+  双方 都 有 [道理]。 | 投票 | 钟楼 = Both sides have a point.
+  [从此] 大家 都 睡 得 很 好。 | 虽然 | 不但 = From then on everybody slept well.
+? Why did the vote not help? | it counts sides and finds no third way | the residents had voted only once | the old people could not come to vote | the mayor had counted the votes wrongly | The answer lay between yes and no.
+build: Put the pieces in order.
+  没有 钟声， 我们 睡 不 着。 | Méiyǒu zhōngshēng, wǒmen shuì bù zhe | Without the bell we can’t sleep.
+  老人 轻轻 地 敲 钟。 | Lǎorén qīngqīng de qiāo zhōng | The old man strikes the bell softly.
+
+= The topic comes first | Build a clear sentence. | grammar
+Chinese likes to name the topic, then speak about it: **这本书，我看过。** This book, I have read. It makes writing clear and saves passive forms.
+voc: Building
+  主题 | zhǔtí | topic, theme
+  句型 | jùxíng | sentence pattern
+  重复 | chóngfù | to repeat
+  省略 | shěnglüè | to leave out
+  简洁 | jiǎnjié | concise
+  啰唆 | luōsuo | wordy
+  修改 | xiūgǎi | to revise
+build: Topic first.
+  这 本 书， 我 看 过 两 遍。 | Zhè běn shū, wǒ kàn guo liǎng biàn | This book I have read twice.
+  饭 做 好 了， 菜 还 没 洗。 | Fàn zuò hǎo le, cài hái méi xǐ | The rice is done; the vegetables are not washed yet.
+  昨天 的 事， 别 再 说 了。 | Zuótiān de shì, bié zài shuō le | Yesterday’s matter, don’t speak of it any more.
+match: Match the topic and what is said of it.
+  作业， = 写完了
+  北京， = 我去过三次
+  钱， = 不是问题
+  那个人， = 我不认识
+gap: Choose the word.
+  这 句 话 太 长， 要 [修改]。 | 省略 过 的 | 主题 = This sentence is too long and must be revised.
+  好 的 句子 很 [简洁]。 | 啰唆 | 重复 = Good sentences are concise.
+? 我吃过了, 他也吃过了. The second 吃过了 ... | is needed: verbs are repeated, not dropped | should be replaced by 做了 | is an error of style | can be replaced by “did”, as in English | “So has he” is 他也吃过了 or 他也是.
+sort: Concise or wordy?
+  Concise: 我不同意。
+  Wordy: 我个人自己觉得我可能不太同意。 ; 因为下雨的原因所以没去
+order: Revise a sentence.
+  find the topic
+  put it first
+  cut what is said twice
+  read it aloud
+
+= A paragraph | Write one thought well. | texts
+voc: Paragraph
+  段 | duàn | paragraph; section
+  开头 | kāitóu | beginning
+  细节 | xìjié | detail
+  具体 | jùtǐ | concrete
+  抽象 | chōuxiàng | abstract
+  连接 | liánjiē | to connect
+  读出声 | dú chū shēng | to read aloud
+order: Put the paragraph in order.
+  我家旁边的面馆很特别。
+  老板只卖一种面。
+  他说：“种类 (zhǒnglèi) 多了，我就记不住了。”
+  所以他的面三十年来都是一个味道。
+match: Match the sentence and its task.
+  我家旁边的面馆很特别 = the claim
+  老板只卖一种面 = the detail
+  他说 ... = the voice
+  所以 ... = the end
+sort: Concrete or abstract?
+  Concrete: 一碗牛肉面 ; 三把椅子 ; 红色的门
+  Abstract: 幸福 (xìngfú) ; 文化 (wénhuà)
+gap: Choose the word.
+  请 写 得 [具体] 一点儿。 | 抽象 | 开头 = Please write more concretely.
+  这 些 [细节] 很 有意思。 | 段 上 | 连接 = These details are interesting.
+? “The place is special” becomes strong through ... | the one thing on the menu | the word 非常 before it | a second adjective beside the first | a comparison with every other restaurant in the town | Show the bowl.
+build: Put the pieces in order.
+  老板 只 卖 一 种 面。 | Lǎobǎn zhǐ mài yī zhǒng miàn | The owner sells only one kind of noodles.
+  好 文章 有 具体 的 细节。 | Hǎo wénzhāng yǒu jùtǐ de xìjié | Good writing has concrete details.
+
+= An essay in four steps | Know 起承转合. | texts
+Old Chinese composition moves in four steps: **起** open, **承** carry on, **转** turn, **合** close. Poems, speeches and comic strips still use it.
+voc: Four steps
+  起 | qǐ | to open, to rise
+  承 | chéng | to carry on
+  转 | zhuǎn | to turn
+  合 | hé | to close, to join
+  文章 | wénzhāng | essay, article
+  结论 | jiélùn | conclusion
+  题目 | tímù | title, topic
+order: Put the four steps in order: “My bicycle”.
+  我有一辆 (liàng) 旧自行车。
+  我每天骑它上班，它很慢，也很吵。
+  可是有一天下大雪，汽车都停了。
+  只有它把我送回了家。
+match: Match the step and its task.
+  起 = names the thing
+  承 = tells more of it
+  转 = brings what we did not expect
+  合 = shows what it all meant
+gap: Choose the word.
+  文章 的 [题目] 是 《我 的 自行车》。 | 结论 | 承 = The title of the essay is “My Bicycle”.
+  第三 步 是 [转]。 | 合 | 起 = The third step is the turn.
+? Which word most often opens the third step? | 可是 | 首先 | 所以 | 总之 | The turn needs a “but”.
+sort: Fits the opening or the close?
+  Opening: 我有一辆旧自行车 ; 小时候
+  Close: 从此 ; 原来如此 (yuánlái rúcǐ)
+build: Put the pieces in order.
+  文章 的 结尾 很 重要。 | Wénzhāng de jiéwěi hěn zhòngyào | The ending of an essay is important.
+  只有 它 把 我 送 回 了 家。 | Zhǐyǒu tā bǎ wǒ sòng huí le jiā | Only it brought me home.
+
+= Correct it yourself | Find the usual errors. | texts
+voc: Correcting
+  错误 | cuòwù | mistake
+  语序 | yǔxù | word order
+  多余 | duōyú | superfluous
+  缺少 | quēshǎo | to lack
+  检查 | jiǎnchá | to check
+  改正 | gǎizhèng | to correct
+  通顺 | tōngshùn | smooth, reading well
+spot: Find the wrong sentences.
+  我昨天买了三本书。
+  * 我学习在图书馆。 :: 我在图书馆学习
+  他比我高一点儿。
+  * 我见面他。 :: 我跟他见面
+  * 他是很聪明。 :: 他很聪明
+  * 我没有去了。 :: 我没有去
+match: Match the error and its name.
+  我学习在家 = 语序
+  三学生 = 缺少量词 (liàngcí)
+  他是很高 = 多余的是
+  我没吃了 = 多余的了
+order: Check a text.
+  read for the sense
+  check the order: when, where, what
+  check 了, 的 and the measure words
+  read it aloud
+gap: Repair the sentence.
+  我 [跟] 他 见面。 | 见 了 | 是 = I meet him.
+  两 [本] 书 | 的 | 了 = two books
+? Which is the most common trace of English in learners’ Chinese? | 是 before an adjective | too many four-character idioms | too few pronouns in the text | the use of topic first in each of the sentences | 他是很高: “he is very tall”.
+build: Put the pieces in order.
+  写 完 以后 要 检查 一 遍。 | Xiě wán yǐhòu yào jiǎnchá yī biàn | After writing one must check once.
+  这 句 话 不太 通顺。 | Zhè jù huà bú tài tōngshùn | This sentence does not read smoothly.
+sort: Small slip or loss of sense?
+  Small slip: 三本纸
+  Loss of sense: 我被狗咬 for 我咬狗 ; 买 for 卖
+
+= Look back: the newspaper of one street | Read and use the whole category. | read
+voc: The street paper
+  出版 | chūbǎn | to publish
+  期 | qī | issue (of a paper)
+  头条 | tóutiáo | top story
+  订 | dìng | to subscribe
+  更正 | gēngzhèng | correction
+read: Number one hundred
+  小 雨 九 岁， 她 出版 一 份 报纸， 叫 《我们 街》。 每 期 一 张 纸， 十二 份。 | Xiǎo yǔ jiǔ suì, tā chūbǎn yī fèn bàozhǐ, jiào “wǒmen jiē”. Měi qī yī zhāng zhǐ, shí’èr fèn | Xiao Yu is nine. She publishes a newspaper called “Our Street”: one sheet, twelve copies.
+  头条 一般 是： “面馆 今天 有 鱼。” “三 号 的 猫 回来 了。” | Tóutiáo yìbān shì: “miànguǎn jīntiān yǒu yú.” “Sān hào de māo huílai le.” | The top story is usually: “Noodle shop has fish today.” “Cat of number three is back.”
+  第一百 期 的 头条 很 短： “奶奶 病 了， 本 报 休息 一 天。” | Dìyìbǎi qī de tóutiáo hěn duǎn: “nǎinai bìng le, běn bào xiūxi yī tiān.” | The top story of number one hundred was short: “Grandma is ill; this paper takes a day off.”
+  第二 天， 门口 有 十二 封 信， 还有 一 碗 鱼 汤。 | Dì’èr tiān, ménkǒu yǒu shí’èr fēng xìn, háiyǒu yī wǎn yú tāng | The next day there were twelve letters at the door, and a bowl of fish soup.
+  第一百零一 期： “更正： 本 报 有 十二 个 读者。 其实 是 十二 个 朋友。” | Dìyìbǎilíngyī qī: “gēngzhèng: běn bào yǒu shí’èr ge dúzhě. Qíshí shì shí’èr ge péngyou.” | Number 101: “Correction: this paper has twelve readers. In fact, twelve friends.”
+order: Put the story in order.
+  小雨出版报纸
+  奶奶病了
+  报纸休息一天
+  十二封信来了
+  报纸更正
+gap: Use what this category taught.
+  [据说] 三 号 的 猫 会 开 门。 | 将 于 | 平均 = It is said that the cat of number three can open doors.
+  读者 [超过] 十 个。 | 下降 | 百分之 = There are more than ten readers.
+  我 [以为] 他们 是 读者， 其实 是 朋友。 | 认为 | 同意 = I thought they were readers; in fact they are friends.
+spot: Find the wrong lines.
+  将 in a headline looks ahead.
+  * 百分之二十 is twenty times as much. :: Twenty percent
+  未必 means not necessarily.
+  * 我以为 introduces a proven fact. :: A mistaken belief
+  * 多云转晴 brings rain. :: Clouds, then sun
+build: Put the pieces in order.
+  这 份 报纸 有 十二 个 读者。 | Zhè fèn bàozhǐ yǒu shí’èr ge dúzhě | This paper has twelve readers.
+  门口 有 一 碗 鱼 汤。 | Ménkǒu yǒu yī wǎn yú tāng | There is a bowl of fish soup at the door.
+? What makes the correction the best line of the paper? | it corrects a word, not a figure | it admits that nobody reads it | it doubles the number of its readers | it apologizes for the day without news | 读者 becomes 朋友.
+match: Match the part of a newspaper and the example.
+  头条 = 猫回来了
+  期 = 第一百期
+  更正 = 其实是十二个朋友
+  读者 = 十二家人
