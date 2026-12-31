@@ -27,3 +27,7 @@ Quoted Chinese works are in the public domain: the Analects, the Laozi, the Zhua
 ## Korean texts
 
 Quoted Korean works are in the public domain: the preface of the Hunminjeongeum (1446, in modern wording), sijo of the 14th to 17th centuries, the first number of the Independent (1896), the declaration of 1919, and short passages first published before 1929 by Choe Nam-seon, Hyun Jin-geon, Bang Jeong-hwan, Choe Seo-hae, Kim Sowol and Yi Sang-hwa. Later writers are only described. Folk tales are retold, and stories marked "made for this lesson" and all translations were written for this course.
+
+## French texts
+
+Quoted French works are in the public domain, all first published before 1929: Charles d'Orléans, Villon, Du Bellay, La Fontaine, Perrault, Voltaire, Hugo, Baudelaire, Daudet, Verlaine, Rimbaud, Maupassant, Jules Renard, Nelligan, Apollinaire and Proust. Later writers are only described. Scenes marked "retold", stories marked "made for this lesson" and all translations were written for this course.

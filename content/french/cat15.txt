@@ -1,0 +1,726 @@
+= Counting syllables | How a French line is built. | texts
+French verse counts **syllables**, not beats. The great line has twelve: the **alexandrin**, with a rest after the sixth. In verse a final e before a consonant is said: *un-e*, *tant-e*.
+> Ma/rie/ ap/porte/ un/ pain : before a vowel the e is swallowed.
+voc: The form
+  un vers | a line of verse
+  une syllabe | a syllable
+  une rime | a rhyme
+  une strophe | a stanza
+  un alexandrin | a line of twelve syllables
+  un sonnet | a sonnet: 4 + 4 + 3 + 3 lines
+  compter | to count
+match: Match the length and the name.
+  douze = alexandrin
+  dix = décasyllabe
+  huit = octosyllabe
+  quatorze lignes = sonnet
+gap: Choose the rhyme.
+  Quand il neige sur le toit, / je pense encore à [toi]. | vous | lui = When it snows on the roof I still think of you.
+sort: Do they rhyme?
+  Yes: neige, manège ; toit, froid
+  No: soleil, jardin ; table, porte
+order: Read a line of twelve.
+  count on your fingers
+  find the rest in the middle
+  say the silent e before a consonant
+  let the rhyme ring
+build: Put the words in order.
+  Un alexandrin compte douze syllabes. | An alexandrine counts twelve syllables.
+? Where does the voice rest in “Je partirai demain / quand blanchira la plaine”? | after demain, the sixth syllable | after je, at the very beginning | after the last word only | before blanchira | Six and six.
+talk: In class
+  Teacher: Faites-moi un alexandrin. | Make me an alexandrine.
+  Paul: Madame, est-ce que je peux aller aux toilettes ? | Ma’am, may I go to the restroom?
+  Teacher: Un, deux, trois ... douze ! Bravo. Allez-y. | One, two, three ... twelve! Bravo. Go.
+
+= The world puts on new clothes | Charles d’Orléans, about 1450. | read
+A prince, twenty-five years a prisoner in England, wrote this song on the end of winter. It is a **rondeau**: the first lines come back.
+voc: Spring
+  un manteau | a coat
+  la froidure | the cold (old word)
+  se vêtir | to dress (elevated)
+  la broderie | embroidery
+  luisant | shining
+  un oiseau | a bird
+read: The opening (today’s spelling)
+  Le temps a laissé son manteau | The season has laid aside its coat
+  De vent, de froidure et de pluie, | of wind, of cold and of rain,
+  Et s’est vêtu de broderie, | and has dressed in embroidery,
+  De soleil luisant, clair et beau. | of shining sun, clear and fair.
+match: Match the old clothes and the new.
+  un manteau = l’hiver
+  la broderie = le printemps
+  la pluie = a gray cloth
+  le soleil luisant = gold thread
+gap: Choose the word.
+  Le temps a laissé son [manteau] | oiseau | soleil = The season has laid aside its coat
+  Et s’est [vêtu] de broderie | laissé | plu = and has dressed in embroidery
+sort: Winter’s cloth or spring’s?
+  Winter: vent ; froidure ; pluie
+  Spring: broderie ; soleil
+order: Put the lines in order.
+  Le temps a laissé son manteau
+  De vent, de froidure et de pluie
+  Et s’est vêtu de broderie
+  De soleil luisant, clair et beau
+? “Le temps” may mean both | weather and time | coat and rain | wind and sun | prince and prison | A prisoner knows about both.
+build: Put the words in order.
+  Le printemps s’est vêtu de soleil. | Spring has dressed in sunshine.
+
+= Where are the snows of yesteryear? | Villon, about 1461. | read
+François Villon, poet, student and thief, asks where the famous of old have gone. His refrain gave French a word it still uses: **antan**.
+voc: Time gone
+  antan | yesteryear, long ago
+  la neige | snow
+  un refrain | a refrain
+  jadis | long ago
+  frère | brother
+  endurci | hardened
+read: The refrain
+  Mais où sont les neiges d’antan ? | But where are the snows of yesteryear?
+read: From another poem, spoken by the hanged
+  Frères humains qui après nous vivez, | Brother men who live after us,
+  N’ayez les cœurs contre nous endurcis. | do not have your hearts hardened against us.
+match: Match the picture and the thought.
+  la neige = nothing stays
+  la question = no answer comes
+  « frères humains » = we are the same
+  le refrain = the thought returns
+gap: Choose the word.
+  Mais où sont les [neiges] d’antan ? | frères | refrains = But where are the snows of yesteryear?
+  N’ayez les cœurs contre nous [endurcis] | vivez | jadis = do not have your hearts hardened against us
+sort: Question or request?
+  Question: où sont les neiges ?
+  Request: n’ayez les cœurs endurcis
+order: How the refrain works.
+  a name
+  another name
+  a question
+  the snow
+? Why snow, and not flowers or gold? | it was here, and leaves no trace at all | it is white like the hair of the old | it falls each year on the very same day | it was rare in Paris at that time | And next year’s snow is another.
+build: Put the words in order.
+  Où sont les neiges d’antan ? | Where are the snows of yesteryear?
+  Rien ne reste de la neige. | Nothing remains of the snow.
+
+= A shape on the page | How poems look and sound. | texts
+voc: Sound and look
+  une allitération | repeated consonants
+  une assonance | repeated vowels
+  un enjambement | a sentence that runs over the line’s end
+  un silence | a silence
+  un blanc | a white space
+  une image | an image, picture
+match: Match the line and the device.
+  « Pour qui sont ces serpents qui sifflent sur vos têtes ? » = s, s, s: allitération
+  « Il pleut, il pleut, il pleut » = repetition
+  la lune comme un i = an image
+  a sentence cut by the line’s end = enjambement
+sort: Sound or picture?
+  Sound: une rime ; une assonance
+  Picture: une comparaison ; une métaphore
+gap: Choose the word.
+  Racine fait [siffler] les serpents avec des s. | sifflent | sifflé = Racine makes the snakes hiss with s’s.
+  La lune est comme un [point] sur un i. | vers | strophe = The moon is like a dot on an i.
+read: The cat, made for this lesson
+  Le chat | The cat
+  s’étire, | stretches,
+  s’étire encore, | stretches again,
+  et sort du poème. | and leaves the poem.
+order: Read a poem.
+  listen, without a dictionary
+  look at its shape
+  look up three words
+  listen again
+? In “Le chat”, what do the growing lines show? | the cat growing longer as it stretches | that the poet had too much paper | the age of the cat | a rhyme that comes back again | And then it is gone.
+build: Put the words in order.
+  Le chat s’étire et sort du poème. | The cat stretches and leaves the poem.
+
+= Look back: read aloud | Four short voices. | read
+voc: Aloud
+  lire à voix haute | to read aloud
+  respirer | to breathe
+  une pause | a pause
+  ralentir | to slow down
+  par cœur | by heart
+  un vers | a line of verse
+match: Match the poet and the line.
+  Charles d’Orléans = le temps a laissé son manteau
+  Villon = où sont les neiges d’antan
+  La Fontaine = maître Corbeau sur un arbre perché
+  Racine = les serpents qui sifflent
+order: Learn a poem by heart.
+  one line tonight
+  the same and one more tomorrow
+  the whole stanza on Sunday
+  say it while walking
+gap: Choose the word.
+  Je connais ce poème par [cœur]. | tête | voix = I know this poem by heart.
+  Fais une [pause] après la virgule. | rime | strophe = Make a pause after the comma.
+sort: Good reading or bad?
+  Good: respirer ; ralentir à la fin
+  Bad: chanter chaque rime ; courir
+talk: The recital
+  Paul: « Mais où sont les neiges d’antan ? » | “But where are the snows of yesteryear?”
+  Grandfather: Dans mon genou. Il les sent venir. | In my knee. It feels them coming.
+  Paul: Papi ! C’est un poème triste ! | Grandpa! It’s a sad poem!
+  Grandfather: Mon genou aussi. | So is my knee.
+? English says “by heart”, too. The word comes, very likely, from | French par cœur | a doctor’s book | the shape of old pages | the time when books were rare | It came with the Normans’ language.
+build: Put the words in order.
+  Lis ce poème à voix haute. | Read this poem aloud.
+  Respire avant le dernier vers. | Breathe before the last line.
+
+= Happy who, like Ulysses | Du Bellay, homesick in Rome, 1558. | read
+Joachim du Bellay had dreamed of Rome. Once there, he counted a cardinal’s money and longed for his village on the Loire.
+voc: The journey home
+  heureux | happy
+  un voyage | a journey
+  plein d’usage et raison | full of experience and wisdom (old)
+  un parent | a relative; a parent
+  la toison | the (Golden) Fleece
+  le reste | the rest
+read: The first four lines
+  Heureux qui, comme Ulysse, a fait un beau voyage, | Happy he who, like Ulysses, has made a fine journey,
+  Ou comme cestuy-là qui conquit la toison, | or like the one who won the Fleece,
+  Et puis est retourné, plein d’usage et raison, | and then has returned, full of experience and wisdom,
+  Vivre entre ses parents le reste de son âge ! | to live among his kin the rest of his days!
+match: Match the old word and today’s.
+  cestuy-là = celui-là
+  usage = expérience
+  l’âge = la vie
+  entre ses parents = parmi les siens
+gap: Choose the word.
+  Heureux qui, comme Ulysse, a fait un beau [voyage] | toison | âge = Happy he who, like Ulysses, has made a fine journey
+  Et puis est [retourné] | retourner | retourna-t = and then has returned
+order: The order of a happy life, says the poem.
+  partir
+  voir le monde
+  apprendre
+  revenir
+sort: Away or at home?
+  Away: Ulysse ; la toison ; Rome
+  Home: les parents ; la Loire
+? Is the poem against traveling? | no, the joy is in going and coming back | yes, one should never leave the house at all | yes, for the sea is dangerous | no, it says nothing of home | Beau voyage, and then “retourné”.
+build: Put the words in order.
+  Heureux qui a fait un beau voyage. | Happy he who has made a fine journey.
+  Il est revenu vivre près des siens. | He came back to live near his own.
+
+= The smoke of my village | The same sonnet, on. | read
+voc: The village
+  hélas | alas
+  fumer | to smoke
+  la cheminée | the chimney
+  les aïeux | the forefathers
+  un palais | a palace
+  audacieux | bold
+  le séjour | the dwelling (old); the stay
+read: From the same poem
+  Quand reverrai-je, hélas, de mon petit village | When shall I see again, alas, of my little village
+  Fumer la cheminée ... | the chimney smoking ...
+read: And farther on
+  Plus me plaît le séjour qu’ont bâti mes aïeux, | I like better the dwelling that my forefathers built
+  Que des palais Romains le front audacieux. | than the bold front of the Roman palaces.
+match: Match Rome and the village.
+  des palais romains = le séjour de mes aïeux
+  le marbre dur = l’ardoise fine
+  le Tibre = la Loire
+  le mont Palatin = mon petit Liré
+gap: Choose the word.
+  Quand [reverrai]-je mon petit village ? | reverrais si | revu = When shall I see my little village again?
+  Plus me [plaît] le séjour de mes aïeux | plais | plaire = I like better the dwelling of my forefathers
+sort: Rome or home?
+  Rome: palais ; marbre ; audacieux
+  Home: cheminée ; petit ; aïeux
+order: From far to near.
+  Rome
+  la Loire
+  mon village
+  la cheminée de ma maison
+? Of the whole village he sees one thing first. Why smoke? | somebody is at home, and cooking | the house is burning | it tells which way the wind blows | the roofs were hidden by trees | Smoke is a sign of life seen from afar.
+build: Put the words in order.
+  Quand reverrai-je mon petit village ? | When shall I see my little village again?
+talk: On the phone
+  Karim: Qu’est-ce qui te manque le plus ? | What do you miss most?
+  Anna: Le bruit de la porte du garage. | The sound of the garage door.
+  Karim: C’est poétique ! | That’s poetic!
+  Anna: Du Bellay avait sa cheminée. | Du Bellay had his chimney.
+
+= Snow at the window | Nelligan, Montreal, 1899. | read
+Émile Nelligan (1879–1941) wrote all his poems before he was twenty. Every pupil in Québec knows this one: **Soir d’hiver**, “Winter Evening”.
+voc: The winter evening
+  une vitre | a window pane
+  le givre | frost (on a window)
+  neiger | to snow
+  un soir | an evening
+  un étang | a pond
+  gelé | frozen
+read: The opening
+  Ah ! comme la neige a neigé ! | Ah! how the snow has snowed!
+  Ma vitre est un jardin de givre. | My window is a garden of frost.
+match: Match the word and the picture.
+  la vitre = between me and the night
+  le givre = white leaves on glass
+  un jardin = where nothing grows
+  comme = how!
+gap: Choose the word.
+  Ma vitre est un [jardin] de givre. | étang de l’ | soir = My window is a garden of frost.
+  Ah ! [comme] la neige a neigé ! | combien de | quoi = Ah! how the snow has snowed!
+sort: Inside or outside?
+  Outside: la neige ; l’étang gelé
+  Between: la vitre ; le givre
+? “La neige a neigé” seems too simple. What does it do? | it lets one hear flake upon flake | it corrects a mistake of grammar | it tells the date | it says that the snow is over | A child’s word, sung.
+order: How the eye moves.
+  la neige dehors
+  la vitre
+  le givre sur la vitre
+  un jardin
+build: Put the words in order.
+  La neige a neigé toute la nuit. | The snow has snowed all night.
+  Le givre dessine des fleurs. | Frost draws flowers.
+talk: At the window
+  Child: Papa, il y a des fougères sur la vitre ! | Dad, there are ferns on the window!
+  Dad: C’est du givre. | It’s frost.
+  Child: Qui les arrose ? | Who waters them?
+
+= The house I want | Apollinaire’s cat, 1911. | read
+Guillaume Apollinaire (1880–1918) wrote a small book of animals, four or five lines each.
+voc: The house
+  souhaiter | to wish
+  la raison | reason, good sense
+  parmi | among
+  en toute saison | in every season
+  sans lesquels | without whom
+  un livre | a book
+read: The Cat
+  Je souhaite dans ma maison : | I wish to have in my house:
+  Une femme ayant sa raison, | a wife who has good sense,
+  Un chat passant parmi les livres, | a cat passing among the books,
+  Des amis en toute saison | friends in every season
+  Sans lesquels je ne peux pas vivre. | without whom I cannot live.
+match: Match the wish and its form.
+  une femme = ayant sa raison
+  un chat = passant parmi les livres
+  des amis = en toute saison
+  vivre = pas sans eux
+gap: Choose the word.
+  Un chat [passant] parmi les livres | passé | passer = a cat passing among the books
+  Sans [lesquels] je ne peux pas vivre | lesquelles | qui les = without whom I cannot live
+order: Put the wishes in order.
+  une femme
+  un chat
+  des livres
+  des amis
+sort: To have or to share?
+  Things: des livres
+  Company: un chat ; des amis
+? The poem is called “The Cat”. How long is the cat in it? | one line, and then it walks on | from the first word to the last | it never appears | only in the title | As cats do.
+build: Put the words in order.
+  Je ne peux pas vivre sans mes amis. | I cannot live without my friends.
+read: A reply, made for this lesson
+  Je souhaite dans ma cuisine : | I wish to have in my kitchen:
+  Une fenêtre et ma voisine, | a window and my neighbor,
+  Du pain, du sel, un peu de temps, | bread, salt, a little time,
+  Et quelqu’un que j’attends. | and someone I am waiting for.
+
+= Look back: home in four poems | Compare. | texts
+voc: Comparing
+  un thème | a theme
+  le mal du pays | homesickness
+  un foyer | a home, hearth
+  comparer | to compare
+  simple | simple
+  un détail | a detail
+match: Match the poet and the detail of home.
+  du Bellay = la cheminée qui fume
+  Nelligan = la vitre de givre
+  Apollinaire = un chat et des livres
+  Charles d’Orléans = no home: he is a prisoner looking at spring
+sort: How does it feel?
+  Longing: du Bellay
+  Wish: Apollinaire
+  Joy: Charles d’Orléans
+order: Put the poets in order of time.
+  Charles d’Orléans (1450)
+  du Bellay (1558)
+  Nelligan (1899)
+  Apollinaire (1911)
+gap: Choose the word.
+  Le [mal] du pays n’a pas de remède, sauf le train. | mauvais | thème = Homesickness has no remedy but the train.
+  Un petit [détail] dit plus qu’un grand mot. | foyer | simple = A small detail says more than a big word.
+? What do all four do instead of saying “I feel”? | they show one thing one can see | they give their address | they ask a question of the reader | they count their friends | Smoke, frost, a cat, a coat.
+order: Write four lines on home.
+  choisir une chose
+  dire où elle est
+  dire ce qu’elle fait
+  s’arrêter là
+build: Put the words in order.
+  Un détail dit plus qu’un grand mot. | A detail says more than a big word.
+  Ce poème parle du mal du pays. | This poem speaks of homesickness.
+
+= Tomorrow, at dawn | Hugo walks to his daughter, 1847. | read
+Victor Hugo’s daughter Léopoldine drowned in the Seine at nineteen. Four years later her father writes to her as if she were waiting.
+voc: The walk
+  dès l’aube | from dawn on
+  blanchir | to turn white
+  la campagne | the countryside
+  demeurer | to remain
+  une tombe | a grave
+  le houx | holly
+  la bruyère | heather
+read: The first stanza
+  Demain, dès l’aube, à l’heure où blanchit la campagne, | Tomorrow, at dawn, at the hour when the countryside turns white,
+  Je partirai. Vois-tu, je sais que tu m’attends. | I shall set out. You see, I know that you are waiting for me.
+  J’irai par la forêt, j’irai par la montagne. | I shall go through the forest, I shall go over the mountain.
+  Je ne puis demeurer loin de toi plus longtemps. | I can no longer stay far away from you.
+read: The last two lines
+  Et quand j’arriverai, je mettrai sur ta tombe | And when I arrive I shall lay upon your grave
+  Un bouquet de houx vert et de bruyère en fleur. | a bunch of green holly and of heather in bloom.
+order: Put the walk in order.
+  l’aube
+  la forêt et la montagne
+  il marche sans rien voir
+  le soir tombe
+  un bouquet sur la tombe
+match: Match the word and what we understand only at the end.
+  tu m’attends = she cannot
+  loin de toi = how far
+  un bouquet = not for a table
+  demain = again, as every year
+gap: Choose the form.
+  J’[irai] par la forêt, j’irai par la montagne | allais | irais si = I shall go through the forest, I shall go over the mountain
+  Et quand j’[arriverai], je mettrai sur ta tombe | arrive | arrivais = And when I arrive I shall lay upon your grave
+sort: Before the last lines we think of
+  A visit: je partirai ; tu m’attends
+  And learn of a loss: ta tombe
+? Which single word, near the end, changes every line before it? | tombe | bouquet | vert | quand | Read it again from the start.
+build: Put the words in order.
+  Je partirai demain, dès l’aube. | I shall set out tomorrow, at dawn.
+
+= The sower at evening | Hugo looks at an old man’s work, 1865. | read
+**Saison des semailles. Le soir**: “The season of sowing. Evening”.
+voc: The field
+  semer | to sow
+  un semeur | a sower
+  le crépuscule | dusk
+  un portail | a gateway
+  un geste | a gesture
+  auguste | noble, august
+  la moisson | the harvest
+read: The first stanza
+  C’est le moment crépusculaire. | It is the hour of dusk.
+  J’admire, assis sous un portail, | I admire, sitting under a gateway,
+  Ce reste de jour dont s’éclaire | this remnant of day that lights up
+  La dernière heure du travail. | the last hour of work.
+match: Match the seen and the thought.
+  un vieil homme en haillons = a king of the furrows
+  il jette le grain = he believes in next year
+  l’ombre grandit = and he with it, up to the stars
+  la dernière heure = not yet over
+gap: Choose the word.
+  Ce reste de jour [dont] s’éclaire la dernière heure du travail | que | qui le = this remnant of day by which the last hour of work is lit
+  J’admire, [assis] sous un portail | assois | asseoir = I admire, sitting under a gateway
+order: From light to dark.
+  le reste de jour
+  l’ombre monte
+  les étoiles
+  la nuit
+sort: Who does what?
+  Le poète: il est assis ; il admire
+  Le semeur: il marche ; il lance la graine
+? The poem ends on “le geste auguste du semeur”. What makes a farmer’s gesture noble? | it is made for a harvest others may eat | he wears a crown in the evening light | he has been paid well for it | a king once did the very same thing | Sowing is trust.
+build: Put the words in order.
+  Le vieil homme sème jusqu’à la nuit. | The old man sows until nightfall.
+  L’ombre grandit dans les champs. | The shadow grows in the fields.
+
+= The albatross | Baudelaire, 1859. | read
+Charles Baudelaire (1821–1867) saw sailors at their cruel game as a young man, on a long voyage.
+voc: At sea
+  un albatros | an albatross
+  l’équipage | the crew
+  un navire | a ship
+  un gouffre | an abyss
+  une aile | a wing
+  boiter | to limp
+  les nuées | the clouds (poetic)
+read: The first stanza
+  Souvent, pour s’amuser, les hommes d’équipage | Often, to amuse themselves, the men of the crew
+  Prennent des albatros, vastes oiseaux des mers, | catch albatrosses, vast birds of the seas,
+  Qui suivent, indolents compagnons de voyage, | who follow, easygoing companions of the voyage,
+  Le navire glissant sur les gouffres amers. | the ship that glides over the bitter depths.
+read: The last line
+  Ses ailes de géant l’empêchent de marcher. | His giant’s wings prevent him from walking.
+order: Put the poem in order.
+  l’oiseau suit le navire
+  les marins l’attrapent
+  sur les planches il est maladroit
+  on se moque de lui
+  « le poète est semblable »
+match: Match the place and the bird.
+  dans le ciel = roi de l’azur
+  sur le pont = gauche et honteux
+  ses ailes en l’air = they carry him
+  ses ailes au sol = they drag like oars
+gap: Choose the word.
+  Ses [ailes] de géant l’empêchent de marcher. | navires | nuées = His giant’s wings prevent him from walking.
+  Le navire [glissant] sur les gouffres amers | glissé | glisser = the ship that glides over the bitter depths
+sort: Sky or deck?
+  Sky: roi ; vaste ; libre
+  Deck: gauche ; faible ; laid
+? The bird stands for the poet. It could also stand for | any child whose gift does not fit the room | the sailor who catches it | a ship without a captain | the sea in winter, when no ship dares to sail | What lifts one there trips one here.
+build: Put the words in order.
+  Ses ailes l’empêchent de marcher. | His wings prevent him from walking.
+  Les marins se moquent de l’oiseau. | The sailors make fun of the bird.
+
+= Free man and the sea | One line, and a mirror. | texts
+Baudelaire opens another poem, “Man and the Sea”, with a line that stands on many French walls by the shore.
+voc: The sea
+  libre | free
+  chérir | to cherish
+  un miroir | a mirror
+  une vague | a wave
+  profond | deep
+  un secret | a secret
+read: The first line (1857)
+  Homme libre, toujours tu chériras la mer ! | Free man, you will always cherish the sea!
+match: Match the sea and the man, as the poem pairs them.
+  les gouffres de la mer = the depths of his mind
+  le bruit des vagues = the noise of his heart
+  les richesses au fond = what he tells nobody
+  la lutte = both love the fight
+gap: Choose the word.
+  Homme [libre], toujours tu chériras la mer ! | profond | secret = Free man, you will always cherish the sea!
+  La mer est ton [miroir]. | vague | libre = The sea is your mirror.
+sort: What the sea and man share, says the poem
+  Shared: des profondeurs ; des secrets
+  Not said: le sel ; les poissons
+order: Look into a mirror of water.
+  on voit le ciel
+  on voit son visage
+  on voit plus profond
+  on ne voit plus rien
+? “tu chériras” is a future. What does it say here? | a law of his nature, not a plan | an order from the captain | a date in summer | a doubt | You always will, being free.
+read: In the same key, made for this lesson
+  La mer ne répond pas. Elle recommence. | The sea does not answer. It begins again.
+  C’est peut-être sa réponse. | Perhaps that is its answer.
+build: Put the words in order.
+  La mer garde ses secrets. | The sea keeps its secrets.
+  L’homme libre aime la mer. | The free man loves the sea.
+
+= Look back: father, sower, bird, sea | Four poems, one question. | texts
+voc: The question
+  une métaphore | a metaphor
+  un symbole | a symbol
+  évoquer | to evoke, call up
+  une chute | an ending that surprises; a fall
+  la perte | loss
+  la dignité | dignity
+match: Match the poem and its last picture.
+  Demain, dès l’aube = un bouquet
+  Le semeur = un geste jusqu’aux étoiles
+  L’Albatros = des ailes trop grandes
+  L’Homme et la mer = two brothers who fight
+sort: What does it speak of?
+  Loss: Demain, dès l’aube
+  Work: Le semeur
+  Being different: L’Albatros
+gap: Choose the word.
+  L’oiseau est un [symbole] du poète. | dignité | perte = The bird is a symbol of the poet.
+  Ce mot [évoque] l’enfance. | évoquent | évoquer = This word calls up childhood.
+order: Speak about a poem.
+  dire ce qu’on voit
+  dire ce qu’on entend
+  dire où ça tourne
+  dire ce que ça vous fait
+? Where does the meaning of “Demain, dès l’aube” turn? | near the very end | in the title of the book | in the first line | at the word forêt | Some poems must be read twice.
+talk: After class
+  Teacher: Alors, cet albatros ? | Well, this albatross?
+  Hugo: Je le comprends. J’ai de grands pieds. | I understand him. I have big feet.
+  Teacher: Continuez. | Go on.
+  Hugo: Dans l’eau, je suis très élégant. | In the water I am very elegant.
+build: Put the words in order.
+  Ce poème se lit deux fois. | One reads this poem twice.
+  La fin éclaire le début. | The end throws light on the beginning.
+
+= The sky above the roof | Verlaine from a prison window, 1873. | read
+Paul Verlaine (1844–1896) could see from his cell a piece of sky and the top of a tree.
+voc: The window
+  par-dessus | above, over
+  un toit | a roof
+  bercer | to rock (a cradle)
+  une palme | a palm branch; here: a branch
+  calme | calm
+  une rumeur | a murmur; a rumor
+read: The first stanza
+  Le ciel est, par-dessus le toit, | The sky is, above the roof,
+  Si bleu, si calme ! | so blue, so calm!
+  Un arbre, par-dessus le toit, | A tree, above the roof,
+  Berce sa palme. | rocks its branch.
+match: Match the line and the length.
+  « Le ciel est, par-dessus le toit » = eight syllables
+  « Si bleu, si calme » = four syllables
+  long, short, long, short = like breathing
+  « par-dessus le toit », twice = there is nothing more to see
+gap: Choose the word.
+  Un arbre, par-dessus le toit, [berce] sa palme | berceau | bercent = A tree, above the roof, rocks its branch
+  Si bleu, si [calme] | toit | rumeur = so blue, so calm
+sort: What is in the poem, what only around it?
+  In it: le ciel ; un arbre ; une cloche
+  Around it: la prison ; la faute
+order: What he sees and hears, one after the other.
+  le ciel
+  un arbre
+  une cloche
+  un oiseau
+  la rumeur de la ville
+? The word prison does not stand in the poem. How do we feel it? | he sees only what is above the roof | he says that he is hungry | the tree has no leaves at all on that day | he counts the bars aloud | A narrow frame.
+build: Put the words in order.
+  Le ciel est si bleu par-dessus le toit. | The sky is so blue above the roof.
+talk: The view
+  Tom: Ma chambre donne sur un mur. | My room looks onto a wall.
+  Nadia: Et par-dessus le mur ? | And above the wall?
+  Tom: ... Tiens. Un arbre. | ... Look at that. A tree.
+
+= Autumn violins | Verlaine: music before everything, 1866. | read
+voc: Autumn
+  un sanglot | a sob
+  un violon | a violin
+  blesser | to wound
+  une langueur | a languor, weariness
+  monotone | monotonous
+  une feuille morte | a dead leaf
+read: Song of Autumn, the first stanza
+  Les sanglots longs | The long sobs
+  Des violons | of the violins
+  De l’automne | of autumn
+  Blessent mon cœur | wound my heart
+  D’une langueur | with a languor
+  Monotone. | that never changes.
+match: Match the sound and the word.
+  on, on = longs, violons
+  o, o = automne, monotone
+  eur, eur = cœur, langueur
+  l, l = les, longs, langueur
+gap: Choose the word.
+  Les sanglots longs des [violons] | feuilles | cœurs = The long sobs of the violins
+  D’une langueur [monotone] | automne | morte = with a languor that never changes
+sort: Heard or seen?
+  Heard: les sanglots ; les violons
+  Seen: une feuille morte
+order: Put the lines in order.
+  Les sanglots longs
+  Des violons
+  De l’automne
+  Blessent mon cœur
+? In June 1944 these lines were read on the radio from London. For the Resistance they meant | the landing is near | go home, all is lost | the winter will be long | bring your violins | A song turned into a signal.
+build: Put the words in order.
+  Le vent emporte la feuille morte. | The wind carries off the dead leaf.
+  Cette musique me rend triste. | This music makes me sad.
+
+= The sleeper in the valley | Rimbaud, sixteen years old, 1870. | read
+Arthur Rimbaud (1854–1891) wrote this sonnet in the autumn of a war. Read slowly: the poem hides its truth until the last line.
+voc: The valley
+  un trou | a hole
+  la verdure | greenery
+  un val | a small valley
+  un soldat | a soldier
+  pâle | pale
+  la poitrine | the chest
+  tranquille | quiet
+read: The first line
+  C’est un trou de verdure où chante une rivière | It is a green hollow where a river sings
+read: The last line
+  Tranquille. Il a deux trous rouges au côté droit. | Quiet. He has two red holes in his right side.
+order: Put the signs in order.
+  un jeune soldat dort dans l’herbe
+  il est pâle
+  il sourit comme un enfant malade
+  les parfums ne le font pas respirer
+  deux trous rouges
+match: Match the soft word and its shadow.
+  il dort = he will not wake
+  il est pâle = no blood
+  il a froid = and the sun is shining
+  un trou de verdure = two red holes
+gap: Choose the word.
+  un trou de verdure où [chante] une rivière | chantent | chanté = a green hollow where a river sings
+  Il a deux trous [rouges] au côté droit. | rouge | tranquilles = He has two red holes in his right side.
+sort: On first reading, on the second
+  First: un beau jour ; un homme se repose
+  Second: la guerre
+? The poem never says “war” nor “dead”. Why is it so strong against war? | we liked the sleeper before we knew | it gives the number of the fallen | it names the general who was guilty | it ends with a prayer | One man, in the grass.
+build: Put the words in order.
+  Un jeune soldat dort dans l’herbe. | A young soldier is asleep in the grass.
+  La rivière chante dans le val. | The river sings in the valley.
+
+= Verse set free | From Rimbaud to today. | texts
+After 1880 poets drop the count, then the rhyme, then the commas. Apollinaire took out all punctuation from his book of 1913. Later poets, **Prévert, Éluard, Senghor, Césaire**, are only described here, since their words are still protected; look for them in a library.
+voc: Free verse
+  le vers libre | free verse
+  la ponctuation | punctuation
+  la négritude | the movement of Black pride led by Senghor and Césaire
+  un inventaire | an inventory, list
+  quotidien | everyday
+  la liberté | freedom
+match: Match the poet and the note.
+  Prévert = lists, birds, schoolboys, a cup of coffee
+  Éluard = a poem that writes the name of freedom everywhere, 1942
+  Senghor = Senegal’s poet and first president
+  Césaire = Martinique, a return to the native land
+sort: Counted or free?
+  Counted: Hugo ; Verlaine ; du Bellay
+  Free: Prévert ; Césaire
+order: What verse has taken off, one after another.
+  le compte des syllabes
+  la rime
+  la ponctuation
+  sometimes the page itself
+gap: Choose the word.
+  Un poème peut être une simple [liste]. | rime de | libre = A poem may be a simple list.
+  Il a supprimé toute la [ponctuation]. | liberté des | quotidien = He took out all punctuation.
+read: Inventory, made for this lesson
+  une chaise deux verres | a chair two glasses
+  trois miettes | three crumbs
+  une lettre pas finie | a letter not finished
+  une fenêtre ouverte | an open window
+  et personne | and nobody
+? In “Inventory”, which item tells the story? | une lettre pas finie | trois miettes | une chaise | deux verres | Somebody has just left. Or was called away.
+build: Put the words in order.
+  Il y avait une lettre sur la table. | There was a letter on the table.
+
+= Look back: your own poem | Write eight lines. | texts
+voc: The workshop
+  un brouillon | a draft
+  barrer | to cross out
+  un mot juste | the right word
+  une ligne | a line
+  recopier | to copy out
+  un titre | a title
+order: Write a poem.
+  regarder une chose cinq minutes
+  écrire ce qu’on voit
+  barrer les adjectifs sauf un
+  finir sur la chose
+  lire à voix haute
+match: Match the advice and the poet who shows it.
+  end with one word that changes all = Hugo
+  let the sound carry the sense = Verlaine
+  hide the worst until the last line = Rimbaud
+  look above the roof = Verlaine, in prison
+read: The red umbrella, made for this lesson
+  À l’arrêt, | At the stop,
+  un parapluie rouge. | a red umbrella.
+  Il ne pleut plus. | It has stopped raining.
+  Il attend quand même. | It waits all the same.
+gap: Choose the word.
+  Il ne pleut [plus]. | pas de | rien = It has stopped raining.
+  Il attend [quand même]. | malgré | bien que = It waits all the same.
+sort: Keep or cross out?
+  Keep: un parapluie rouge ; il attend
+  Cross out: vraiment très magnifique ; c’est la vie
+? Who is waiting in this poem? | the umbrella, and perhaps someone’s hope | the driver of the bus | the poet’s brother | the rain | Quand même.
+build: Put the words in order.
+  Un parapluie rouge attend le bus. | A red umbrella is waiting for the bus.
+  Barre tous les mots inutiles. | Cross out all useless words.
+talk: The editor
+  Tom: J’ai écrit un poème de quarante vers. | I have written a poem of forty lines.
+  Claire: Lequel est le meilleur ? | Which one is the best?
+  Tom: Le trente-huitième. | The thirty-eighth.
+  Claire: Alors, tu as écrit un poème d’un vers. | Then you have written a poem of one line.
