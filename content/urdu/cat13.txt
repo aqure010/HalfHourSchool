@@ -1,0 +1,602 @@
+= Izafat: the joining e | Read and build phrases like وزیرِ اعظم.
+Persian joins two nouns with a short e, written as {زیر} or not at all. The order is the reverse of {کا}: {دردِ دل} dard-e dil is {دل کا درد}, the pain of the heart. This link is called **izafat**.
+|Izafat|Sound|With {کا}
+|{حکومتِ پاکستان}|hukūmat-e pākistān|{پاکستان کی حکومت}
+|{طالبِ علم}|tālib-e ilm|{علم کا طالب}
+|{دردِ دل}|dard-e dil|{دل کا درد}
+voc: Common pairs
+  وزیر اعظم | vazīr-e āzam | prime minister
+  اہل زبان | ahl-e zabān | native speakers
+  صبح آزادی | subh-e āzādī | dawn of freedom
+  راہ حق | rāh-e haq | path of truth
+  شہر قائد | shahr-e qāid | city of the leader, Karachi
+  نظام تعلیم | nizām-e tālīm | education system
+match: Turn the izafat into a phrase with {کا} or {کی}.
+  {دردِ دل} = {دل کا درد}
+  {راہِ حق} = {حق کی راہ}
+  {نظامِ تعلیم} = {تعلیم کا نظام}
+  {صبحِ آزادی} = {آزادی کی صبح}
+gap: Choose the izafat.
+  وہ [اہل زبان] ہیں۔ | زبان اہل | زبان کا اہل = They are native speakers.
+  ہمارا [نظام تعلیم] پرانا ہے۔ | تعلیم نظام | نظام کا تعلیم = Our education system is old.
+? In {شبِ غم}, {شب} is night and {غم} is grief. What is it? | A night of grief | Grief at noon | The end of grief | A grief that sleeps | The first noun is the main one.
+? How do you say {کتابِ تاریخ}? | kitāb-e tārīḵh | kitāb tārīḵh | kitāb-o tārīḵh | tārīḵh-e kitāb | Add a short e to the first noun.
+
+= Adjectives with izafat | Put the adjective after its noun.
+With izafat the adjective follows: {زبانِ شیریں} “sweet tongue”, {شبِ تاریک} “dark night”. After ā or ū the link is written {ئے}: {دنیائے ادب}. After a silent {ہ} it is a small {ٔ}: {جذبۂ حب}.
+voc: Noun and quality
+  عید سعید | īd-e saīd | happy Eid
+  دنیائے ادب | dunyā-e adab | the world of literature
+  قوم عظیم | qaum-e azīm | great nation
+  جذبہ | jazba | feeling, passion
+  شیریں | shīrīñ | sweet
+  تاریک | tārīk | dark
+  عظیم | azīm | great
+sort: Is the second word a noun or an adjective?
+  Noun: {دردِ دل} ; {شہرِ قائد} ; {دنیائے ادب}
+  Adjective: {شبِ تاریک} ; {زبانِ شیریں} ; {عیدِ سعید}
+match: Match the Urdu order with the izafat.
+  {تاریک شب} = {شبِ تاریک}
+  {شیریں زبان} = {زبانِ شیریں}
+  {عظیم قوم} = {قومِ عظیم}
+  {سعید عید} = {عیدِ سعید}
+build: Put the words in order.
+  سب کو عید سعید مبارک۔ | sab ko īd-e saīd mubārak. | A blessed Eid to all.
+  وہ دنیائے ادب کا بڑا نام ہے۔ | voh dunyā-e adab kā baṛā nām hai. | He is a great name in the world of literature.
+? Where does the adjective stand in an izafat? | After the noun | Before the noun | At the end of the sentence | Between two verbs | The reverse of everyday Urdu.
+? Which words may be joined by izafat? | Words of Persian or Arabic origin | Any two Urdu words | Only names | Only verbs | {سڑکِ بڑی} is impossible, both are native words.
+
+= The o that means “and” | Link pairs with و.
+Persian {و}, said o, joins two words into one idea: {آب و ہوا} āb-o havā “water and air”, that is, climate.
+voc: Fixed pairs
+  آب و ہوا | āb-o havā | climate
+  شب و روز | shab-o roz | night and day
+  امن و امان | amn-o amān | law and order, peace
+  نظم و ضبط | nazm-o zabt | discipline
+  گفت و شنید | guft-o shunīd | negotiation, talk
+  جان و مال | jān-o māl | life and property
+  شعر و شاعری | sher-o shāirī | poetry
+match: Match the pair with its parts.
+  {آب و ہوا} = water and air
+  {شب و روز} = night and day
+  {جان و مال} = life and property
+  {نظم و ضبط} = order and restraint
+build: Put the words in order.
+  یہاں کی آب و ہوا اچھی ہے۔ | yahāñ kī āb-o havā achchhī hai. | The climate here is good.
+  وہ شب و روز محنت کرتا ہے۔ | voh shab-o roz mehnat kartā hai. | He works night and day.
+gap: Choose the word that fits.
+  اسکول میں [نظم و ضبط] ہے۔ | گفت و شنید | آب و ہوا = There is discipline in the school.
+  مسئلہ [گفت و شنید] سے حل ہو گا۔ | جان و مال | شب و روز = The problem will be solved by negotiation.
+? {آب و ہوا بدلنا} is old advice for the ill. What does it say? | Go to another climate | Drink more water | Open the window | Change the doctor | “Change of water and air.”
+sort: Which word joins them?
+  {و}: {امن ... امان} ; {شعر ... شاعری}
+  {اور}: {چائے ... روٹی} ; {بھائی ... بہن}
+
+= Three words and more | Untangle chains of izafat.
+Read a chain from its first word: {وزیرِ تعلیمِ پاکستان} is “the minister of education of Pakistan”. Begin with the first noun, then add each “of”.
+voc: Longer names
+  تاریخ ادب اردو | tārīḵh-e adab-e urdū | history of Urdu literature
+  صدر مملکت | sadr-e mamlikat | president of the state
+  حقوق انسانی | huqūq-e insānī | human rights
+  ادارہ برائے | idāra barāe | institute for
+  برائے فروخت | barāe faroḵht | for sale
+  حسب معمول | hasb-e māmūl | as usual
+  قابل ذکر | qābil-e zikr | worth mentioning
+build: Put the words in order.
+  حسب معمول وہ دیر سے آیا۔ | hasb-e māmūl voh der se āyā. | As usual he came late.
+  یہ مکان برائے فروخت ہے۔ | ye makān barāe faroḵht hai. | This house is for sale.
+  کوئی قابل ذکر بات نہیں ہوئی۔ | koī qābil-e zikr bāt nahīñ huī. | Nothing worth mentioning happened.
+order: Read {تاریخِ ادبِ اردو} from the main word on.
+  {تاریخ}
+  of
+  {ادب}
+  in the language called
+  {اردو}
+match: Match the first part and what it means.
+  {قابلِ} = worthy of
+  {حسبِ} = according to
+  {برائے} = for
+  {اہلِ} = people of
+gap: Choose the word that fits.
+  [قابل] دید شہر ہے۔ | حسب | برائے = It is a city worth seeing.
+  [حسب] وعدہ وہ آ گئی۔ | قابل | اہل = She came as promised.
+? {قابلِ برداشت}: what is it? | Bearable | Unbearable | A brave man | A heavy load | “Worthy of bearing.”
+
+= A sign, a card, a cover | Recognize izafat in public texts. | read
+voc: In public
+  محکمہ صحت | mahkma-e sehat | health department
+  مجلس عمل | majlis-e amal | action committee
+  دفتر خارجہ | daftar-e ḵhārja | foreign office
+  یوم آزادی | yaum-e āzādī | independence day
+  باب | bāb | chapter; gate
+  زیر تعمیر | zer-e tāmīr | under construction
+  زیر غور | zer-e ġaur | under consideration
+voc: August and Punjab
+  اگست | agast | August
+  پنجاب | panjāb | Punjab, land of five waters
+  زیر زمین | zer-e zamīn | underground
+read: Seen in the city
+  محکمہ صحت، حکومت پنجاب | mahkma-e sehat, hukūmat-e panjāb | Health department, government of Punjab
+  احتیاط! پل زیر تعمیر ہے۔ | ehtiyāt! pul zer-e tāmīr hai. | Caution! The bridge is under construction.
+  یوم آزادی کی تقریب صبح نو بجے ہو گی۔ | yaum-e āzādī kī taqrīb subh nau baje hogī. | The Independence Day ceremony will be at nine in the morning.
+  آپ کی درخواست زیر غور ہے۔ | āp kī darḵhāst zer-e ġaur hai. | Your application is under consideration.
+match: Match {زیرِ} with its meaning.
+  {زیرِ تعمیر} = being built
+  {زیرِ غور} = being considered
+  {زیرِ علاج} = being treated
+  {زیرِ زمین} = under the ground
+build: Put the words in order.
+  مریض زیر علاج ہے۔ | marīz zer-e ilāj hai. | The patient is under treatment.
+  سڑک زیر تعمیر ہے۔ | saṛak zer-e tāmīr hai. | The road is under construction.
+gap: Choose the word that fits.
+  چودہ اگست [یوم آزادی] ہے۔ | دفتر خارجہ | زیر غور = The fourteenth of August is Independence Day.
+  یہ منصوبہ [زیر غور] ہے۔ | محکمہ | یوم = This plan is under consideration.
+? {زیر} is also the name of a vowel mark. Why? | It stands under the letter | It is silent | It is very old | It joins two verbs | {زیر} means under, {زبر} above.
+
+= Without, with, un- | Build words with prefixes بے, با, نا, لا.
+|Prefix|Sense|Example
+|{بے}|without|{بے کار} useless
+|{با}|with|{با ادب} well-mannered
+|{نا}|not|{ناممکن} impossible
+|{لا}|no|{لاعلم} unaware
+|{غیر}|non-|{غیر ملکی} foreign
+voc: With a prefix
+  بے کار | be kār | useless, unemployed
+  با اثر | bā asar | influential
+  نامعلوم | nāmālūm | unknown
+  لاعلاج | lāilāj | incurable
+  غیر ملکی | ġair mulkī | foreign, foreigner
+  بے خبر | be ḵhabar | unaware
+  ناپسند | nāpasand | disliked
+sort: Does the prefix add or take away?
+  Adds “with”: {با ادب} ; {با اثر}
+  Takes away: {بے ادب} ; {لاعلم} ; {ناممکن}
+match: Match the opposites.
+  {ممکن} = {ناممکن}
+  {ادب والا} = {بے ادب}
+  {ملکی} = {غیر ملکی}
+  {معلوم} = {نامعلوم}
+build: Put the words in order.
+  یہ بیماری لاعلاج نہیں ہے۔ | ye bīmārī lāilāj nahīñ hai. | This disease is not incurable.
+  وہ خطرے سے بے خبر تھا۔ | voh ḵhatre se be ḵhabar thā. | He was unaware of the danger.
+gap: Choose the word that fits.
+  شہر میں بہت [غیر ملکی] ہیں۔ | لاعلاج | ناپسند کو = There are many foreigners in the city.
+  وہ ایک [با اثر] آدمی ہے۔ | بے کار نہ | لاعلم سے = He is an influential man.
+? {بے گھر} is made of {بے} and {گھر}. Who is he? | A homeless man | A rich man | A guest | A neighbor | Without a home.
+
+= More prefixes | Read ہم, خوش, بد, کم, نیم, پر.
+voc: Prefixes at work
+  ہم وطن | ham vatan | fellow countryman
+  ہم خیال | ham ḵhayāl | like-minded
+  خوش قسمت | ḵhush qismat | lucky
+  بد قسمت | bad qismat | unlucky
+  بد نام | bad nām | notorious
+  کم عمر | kam umr | young, of tender age
+  پر امید | pur ummīd | hopeful
+  نیم حکیم | nīm hakīm | half a doctor, quack
+voc: Character
+  قسمت | qismat | fate, luck
+  اخلاق | aḵhlāq | manners, morals
+  وطن | vatan | homeland
+> The proverb says {نیم حکیم خطرۂ جان}, a half-doctor is a danger to life.
+match: Match the prefix and its sense.
+  {ہم} = same, fellow
+  {خوش} = good, happy
+  {بد} = bad
+  {کم} = little
+  {نیم} = half
+  {پُر} = full of
+sort: Good or bad?
+  Good: {خوش قسمت} ; {پُر امید} ; {خوش اخلاق}
+  Bad: {بد نام} ; {بد قسمت} ; {بد اخلاق}
+build: Put the words in order.
+  ہم بہت خوش قسمت ہیں۔ | ham bahut ḵhush qismat haiñ. | We are very lucky.
+  وہ میرا ہم جماعت تھا۔ | voh merā ham jamāat thā. | He was my classmate.
+gap: Choose the word that fits.
+  وہ اب بھی [پر امید] ہے۔ | بد نام | نیم = He is still hopeful.
+  ہم دونوں [ہم خیال] ہیں۔ | کم عمر سے | بد نام = We two are like-minded.
+? {ہم سفر} joins {ہم} and {سفر}. Who is it? | A traveling companion | A travel agent | Someone who stays home | A long journey | Same journey.
+
+= Not, against, over | Decode formal words by their front part.
+voc: Longer builds
+  نا اہل | nā ahl | incompetent, disqualified
+  نا انصافی | nā insāfī | injustice
+  بین الاقوامی | bain-ul-aqvāmī | international
+  ماورا | māvarā | beyond
+  بالغ | bāliġ | adult
+  نابالغ | nābāliġ | minor
+  بلا وجہ | bilā vajah | without reason
+  فی الحال | filhāl | for the time being
+match: Match the word and its sense.
+  {بلا وجہ} = without a reason
+  {فی الحال} = for now
+  {بین الاقوامی} = between nations
+  {نابالغ} = not yet grown up
+build: Put the words in order.
+  وہ بلا وجہ ناراض ہے۔ | voh bilā vajah nārāz hai. | He is cross for no reason.
+  فی الحال میں مصروف ہوں۔ | filhāl maiñ masrūf hūñ. | I am busy for the time being.
+  یہ نا انصافی ہے۔ | ye nā insāfī hai. | This is an injustice.
+gap: Choose the word that fits.
+  لاہور کا [بین الاقوامی] ہوائی اڈا | نابالغ | بلا وجہ = Lahore’s international airport
+  عدالت نے اسے [نا اہل] قرار دیا۔ | فی الحال | ماورا سے = The court declared him disqualified.
+sort: Does it say “not” or “without”?
+  Not: {نابالغ} ; {نا اہل}
+  Without: {بلا وجہ} ; {بلا تکلف}
+? {انصاف} is justice. Which prefix makes its opposite? | {نا} | {با} | {ہم} | {پُر} | {نا انصافی}, with {ی} for the noun.
+
+= Guess the meaning | Work out unknown words from their parts. | read
+voc: The parts you need
+  روزی | rozī | daily bread, livelihood
+  زبان | zabān | tongue, language
+  مزہ | maza | taste, fun
+  رحم | rahm | mercy
+  حد | had | limit
+  دل | dil | heart
+voc: Abroad and kind
+  پردیس | pardes | foreign land
+  ہم درد | ham dard | sympathizer, sharing pain
+  خوش مزاج | ḵhush mizāj | good-humored
+match: Work it out from the parts.
+  {بے روزگار} = without work
+  {ہم زبان} = speaking the same language
+  {بد مزہ} = with a bad taste
+  {بے رحم} = merciless
+  {بے حد} = extremely, without limit
+  {بد دل} = disheartened
+read: Try these sentences
+  وہ دو سال سے بے روزگار ہے مگر بد دل نہیں۔ | voh do sāl se be rozgār hai magar bad dil nahīñ. | He has been without work for two years but is not disheartened.
+  مجھے آپ سے مل کر بے حد خوشی ہوئی۔ | mujhe āp se mil kar be had ḵhushī huī. | I was extremely glad to meet you.
+  پردیس میں ہم زبان مل جائے تو دل خوش ہو جاتا ہے۔ | pardes meñ ham zabān mil jāe to dil ḵhush ho jātā hai. | When one meets a speaker of one’s own language abroad, the heart is glad.
+sort: Would you like to be called this?
+  Yes: {ہم درد} ; {خوش مزاج}
+  No: {بے رحم} ; {بد مزاج}
+gap: Choose the word that fits.
+  یہ کھانا [بد مزہ] ہے۔ | بے رحم | ہم زبان = This food tastes bad.
+  میں [بے حد] مصروف ہوں۔ | بد دل نہ | بے روزگار = I am extremely busy.
+build: Put the words in order.
+  آپ کی بے حد مہربانی۔ | āp kī be had mahrbānī. | You are extremely kind.
+  پردیس میں تنہائی ہوتی ہے۔ | pardes meñ tanhāī hotī hai. | There is loneliness abroad.
+? {ہمدردی} is made from {ہم درد}. What is it? | Sympathy | Sickness | Friendship at work | A shared house | Sharing the same pain.
+
+= A speech full of prefixes | Read a formal paragraph. | read
+voc: For the speech
+  ناگزیر | nāguzīr | inevitable, essential
+  بے مثال | be misāl | matchless
+  پر خلوص | pur ḵhulūs | sincere
+  کم زوری | kamzorī | weakness
+  غیر معمولی | ġair māmūlī | extraordinary
+  ہم آہنگی | ham āhangī | harmony
+  سامعین | sāmeīn | listeners, audience
+voc: From the speech
+  معزز | muazzaz | honored
+  ناکامی | nākāmī | failure
+  مبارک باد | mubārak bād | congratulations
+read: To the graduates
+  معزز سامعین، آج کا دن غیر معمولی ہے۔ | muazzaz sāmeīn, āj kā din ġair māmūlī hai. | Honored listeners, today is an extraordinary day.
+  ان نوجوانوں نے بے مثال محنت کی ہے۔ | in naujavānoñ ne be misāl mehnat kī hai. | These young people have worked matchlessly hard.
+  زندگی میں ناکامی ناگزیر ہے، مگر نا امیدی نہیں۔ | zindagī meñ nākāmī nāguzīr hai, magar nā ummīdī nahīñ. | In life failure is inevitable, but despair is not.
+  ہمیں مختلف خیالات میں ہم آہنگی پیدا کرنی ہے۔ | hameñ muḵhtalif ḵhayālāt meñ ham āhangī paidā karnī hai. | We have to create harmony among different ideas.
+  آپ سب کو میری پر خلوص مبارک باد۔ | āp sab ko merī pur ḵhulūs mubārak bād. | My sincere congratulations to you all.
+match: Match the word and its parts.
+  {نا امیدی} = no + hope
+  {غیر معمولی} = not + ordinary
+  {بے مثال} = without + example
+  {پُر خلوص} = full of + sincerity
+gap: Choose the word that fits.
+  یہ کتاب [غیر معمولی] ہے۔ | ہم آہنگی | سامعین = This book is extraordinary.
+  تبدیلی [ناگزیر] ہے۔ | معزز | پر خلوص سے = Change is inevitable.
+build: Put the words in order.
+  میری طرف سے مبارک باد قبول کریں۔ | merī taraf se mubārak bād qabūl kareñ. | Please accept my congratulations.
+  نا امیدی اچھی نہیں۔ | nā ummīdī achchhī nahīñ. | Despair is not good.
+? The speaker accepts failure but not despair. How does he show it? | With two words that begin alike | With a long story | With a question | With a figure | {ناکامی} and {نا امیدی} are set side by side.
+
+= Place and vessel | Use the endings خانہ, گاہ, ستان, دان.
+|Ending|Makes|Example
+|{خانہ}|a house for|{کتب خانہ} library
+|{گاہ}|a place of|{درس گاہ} place of learning
+|{ستان}|a land of|{گلستان} rose garden
+|{دان}|a holder; or a knower|{نمک دان}, {سائنس دان}
+voc: Places and holders
+  کارخانہ | kārḵhāna | factory
+  عبادت گاہ | ibādat gāh | place of worship
+  درس گاہ | dars gāh | school, place of learning
+  گلستان | gulistān | rose garden
+  قبرستان | qabristān | graveyard
+  نمک دان | namak dān | salt cellar
+  گل دان | gul dān | vase
+voc: More of them
+  سیاست دان | siyāsat dān | politician
+  بندرگاہ | bandargāh | harbor
+  ریگستان | registān | desert
+match: Match the ending to a word.
+  {چائے} = {چائے خانہ}
+  {گل} = {گل دان}
+  {قبر} = {قبرستان}
+  {بندر} = {بندرگاہ}
+sort: Is {دان} a holder or a knower?
+  Holder: {نمک دان} ; {گل دان} ; {قلم دان}
+  Knower: {سائنس دان} ; {سیاست دان} ; {ریاضی دان}
+build: Put the words in order.
+  وہ ایک کارخانے میں کام کرتا ہے۔ | voh ek kārḵhāne meñ kām kartā hai. | He works in a factory.
+  پھول گل دان میں رکھو۔ | phūl gul dān meñ rakho. | Put the flowers in the vase. (to a friend)
+gap: Choose the word that fits.
+  مسجد ایک [عبادت گاہ] ہے۔ | قبرستان | گل دان = A mosque is a place of worship.
+  وہ بڑا [سیاست دان] ہے۔ | نمک دان | درس گاہ = He is a great politician.
+? {ریگستان} is from {ریگ}, sand. What is it? | A desert | A beach hotel | A sand pit for children | A glass factory | Land of sand.
+
+= Doers | Name people with گار, دار, باز, کار, چی.
+voc: People by ending
+  خدمت گار | ḵhidmat gār | servant, attendant
+  گناہ گار | gunāhgār | sinner
+  زمین دار | zamīndār | landowner
+  دکان دار | dukāndār | shopkeeper
+  جلد باز | jald bāz | hasty person
+  دھوکے باز | dhoke bāz | cheat
+  فن کار | fan kār | artist
+  باورچی | bāvarchī | cook
+voc: Deeds
+  گناہ | gunāh | sin
+  دھوکا | dhokā | deception
+  ذمہ دار | zimme dār | responsible
+sort: Which ending makes the doer?
+  {دار}, one who has: {دکان دار} ; {زمین دار} ; {ایمان دار}
+  {باز}, one given to: {جلد باز} ; {دھوکے باز}
+  {کار}, one who does: {فن کار} ; {اداکار}
+match: Match the person and the deed.
+  {دکان دار} = keeps a shop
+  {باورچی} = cooks
+  {دھوکے باز} = cheats
+  {فن کار} = makes art
+build: Put the words in order.
+  دکان دار نے کم پیسے لیے۔ | dukāndār ne kam paise liye. | The shopkeeper took less money.
+  جلد باز نہ بنو۔ | jald bāz na bano. | Do not be hasty. (to a friend)
+gap: Choose the word that fits.
+  وہ [ذمہ دار] افسر ہے۔ | جلد بازی | گناہ = He is a responsible officer.
+  اس [دھوکے باز] سے بچو۔ | خدمت | فن = Beware of that cheat.
+? {کرایہ دار} is a tenant. What does {دار} say about him? | He has the rent to pay | He owns the house | He collects rent | He builds houses | One who holds the rent.
+
+= Qualities | Make adjectives with ناک, مند, آمیز, انگیز, گین, ور.
+voc: Full of something
+  خطرناک | ḵhatarnāk | dangerous
+  شرمناک | sharmnāk | shameful
+  صحت مند | sehat mand | healthy
+  دولت مند | daulat mand | wealthy
+  حیرت انگیز | hairat angez | astonishing
+  غم گین | ġamgīn | sorrowful
+  طاقتور | tāqatvar | powerful
+  توہین آمیز | tauhīn āmez | insulting
+voc: Amazement
+  حیرت | hairat | astonishment
+  توہین | tauhīn | insult
+  عقل | aql | reason, sense
+match: Match the noun and its adjective.
+  {خطرہ} = {خطرناک}
+  {صحت} = {صحت مند}
+  {حیرت} = {حیرت انگیز}
+  {غم} = {غمگین}
+  {طاقت} = {طاقتور}
+sort: Pleasant or unpleasant?
+  Pleasant: {صحت مند} ; {دولت مند} ; {عقل مند}
+  Unpleasant: {شرمناک} ; {خطرناک} ; {توہین آمیز}
+build: Put the words in order.
+  یہ راستہ خطرناک ہے۔ | ye rāsta ḵhatarnāk hai. | This road is dangerous.
+  وہ دیکھنے میں طاقتور لگتا ہے۔ | voh dekhne meñ tāqatvar lagtā hai. | He looks powerful.
+gap: Choose the word that fits.
+  بچہ [صحت مند] ہے۔ | توہین آمیز | شرمناک = The child is healthy.
+  یہ [حیرت انگیز] خبر ہے! | دولت مند | طاقتور = This is astonishing news!
+? {افسوسناک} is made from {افسوس}. When would you use it? | Of sad news | Of a rich man | Of good food | Of a strong horse | Full of regret.
+
+= Abstract nouns | Turn adjectives into ideas with ی and گی.
+Add {ی} and an adjective becomes a noun: {دوست}, {دوستی}. After a silent {ہ} it is {گی}: {زندہ}, {زندگی}.
+voc: Ideas
+  زندہ | zinda | alive
+  بندگی | bandagī | servitude, worship
+  سادگی | sādagī | simplicity
+  تازگی | tāzagī | freshness
+  موجودگی | maujūdagī | presence
+  غیر حاضری | ġair hāzirī | absence
+  خوبصورتی | ḵhūbsūratī | beauty
+voc: Free and roaming
+  آزاد | āzād | free
+  آزادی | āzādī | freedom
+  آوارہ | āvāra | vagabond, stray
+match: Match the adjective and the idea.
+  {سادہ} = {سادگی}
+  {تازہ} = {تازگی}
+  {دوست} = {دوستی}
+  {خاموش} = {خاموشی}
+  {آوارہ} = {آوارگی}
+sort: Which ending does it take?
+  {ی}: {خوبصورت} ; {بیمار} ; {آزاد}
+  {گی}: {زندہ} ; {سادہ} ; {پختہ}
+build: Put the words in order.
+  مجھے اس کی سادگی پسند ہے۔ | mujhe us kī sādagī pasand hai. | I like his simplicity.
+  استاد کی موجودگی میں سب خاموش تھے۔ | ustād kī maujūdagī meñ sab ḵhāmosh the. | In the teacher’s presence all were silent.
+gap: Choose the word that fits.
+  شہر کی [خوبصورتی] مشہور ہے۔ | خوبصورت | سادہ = The beauty of the city is famous.
+  [زندگی] مختصر ہے۔ | زندہ | بندہ = Life is short.
+? How do you make a noun from {شرمندہ}? | {شرمندگی} | {شرمندی} | {شرمندائی} | {شرمندنا} | It ends in a silent he.
+
+= Small, dear, like | Use چہ, یچہ, ک, نما, سا.
+voc: Shades
+  باغیچہ | bāġīcha | small garden
+  کتابچہ | kitābcha | booklet
+  صندوقچہ | sandūqcha | small box, casket
+  خوش نما | ḵhush numā | good-looking, pretty
+  قطب نما | qutb numā | compass
+  رہ نما | rahnumā | guide, leader
+  پری سی | parī sī | fairy-like
+voc: Nation and pole
+  قوم | qaum | nation, people
+  قطب | qutb | pole, axis
+  پری | parī | fairy
+match: Match the thing and its small form.
+  {باغ} = {باغیچہ}
+  {کتاب} = {کتابچہ}
+  {صندوق} = {صندوقچہ}
+  {دیگ} = {دیگچہ}
+sort: What does the ending do?
+  Makes small: {باغیچہ} ; {کتابچہ}
+  Shows or points: {قطب نما} ; {رہ نما}
+build: Put the words in order.
+  گھر کے پیچھے ایک باغیچہ ہے۔ | ghar ke pīchhe ek bāġīcha hai. | Behind the house there is a small garden.
+  وہ قوم کے رہ نما تھے۔ | voh qaum ke rahnumā the. | He was a leader of the nation.
+gap: Choose the word that fits.
+  یہ [کتابچہ] مفت ہے۔ | قطب نما | رہ نما = This booklet is free.
+  کیا [خوش نما] منظر ہے! | صندوقچہ | باغیچہ = What a pretty view!
+? {نما} is from a verb “to show”. What does a {قطب نما} show? | The pole, north | The time | The price | The weather | {قطب} is the pole.
+
+= Two nouns in one | Read compounds without any link.
+Persian also sets two nouns together with nothing between: {کتب خانہ}, {شاہراہ}, {سرگزشت}. The first describes the second.
+voc: Fused words
+  شاہراہ | shāhrāh | highway, royal road
+  سرگزشت | sarguzasht | account of one’s life
+  دستخط | dastḵhat | signature, hand-line
+  خود کار | ḵhud kār | automatic
+  روزنامہ | roznāma | daily newspaper
+  سفرنامہ | safarnāma | travel book
+  گفتگو | guftugū | conversation
+voc: Lives and wills
+  سوانح عمری | savāneh umrī | biography
+  وصیت | vasiyat | will, last wish
+  نامہ | nāma | letter, document
+match: Match the compound and its parts.
+  {شاہراہ} = king + road
+  {روزنامہ} = day + letter
+  {دستخط} = hand + line
+  {سفرنامہ} = journey + letter
+build: Put the words in order.
+  میں یہ سفرنامہ پڑھ رہا ہوں۔ | maiñ ye safarnāma paṛh rahā hūñ. | I am reading this travel book. (a man)
+  گفتگو دیر تک جاری رہی۔ | guftugū der tak jārī rahī. | The conversation went on for a long time.
+gap: Choose the word that fits.
+  یہ [خود کار] دروازہ ہے۔ | روزنامہ | گفتگو = This is an automatic door.
+  [شاہراہ] پر رش ہے۔ | دستخط | سرگزشت = There is a lot of traffic on the highway.
+sort: What kind of text is it?
+  Every day: {روزنامہ}
+  A journey: {سفرنامہ}
+  A life: {سرگزشت} ; {سوانح عمری}
+? {نامہ} is a letter or book. What is a {وصیت نامہ}? | A written will | A recipe | A school report | A love song | {وصیت} is a last wish.
+
+= Compounds with a verb inside | Spot the Persian verb at the end.
+|Ending|From “to ...”|Example
+|{نویس}|write|{خوش نویس} calligrapher
+|{گو}|say|{قصہ گو} storyteller
+|{خواں}|read, sing|{نعت خواں} reciter
+|{فروش}|sell|{کتب فروش} bookseller
+|{نشیں}|sit|{دل نشیں} settling in the heart
+|{کش}|draw, pull|{محنت کش} worker
+|{ساز}|make|{گھڑی ساز} watchmaker
+voc: One who does it
+  خوش نویس | ḵhush navīs | calligrapher
+  قصہ گو | qissa go | storyteller
+  کتب فروش | kutub farosh | bookseller
+  گھڑی ساز | ghaṛī sāz | watchmaker
+  محنت کش | mehnat kash | worker, laborer
+  دل نشیں | dil nashīñ | winning, settling in the heart
+  دل کش | dil kash | attractive
+match: Match the person and the act.
+  {خوش نویس} = writes
+  {قصہ گو} = tells
+  {کتب فروش} = sells
+  {گھڑی ساز} = makes and mends
+build: Put the words in order.
+  اس کی آواز دل کش ہے۔ | us kī āvāz dil kash hai. | Her voice is attractive.
+  قصہ گو نے کہانی شروع کی۔ | qissa go ne kahānī shurū kī. | The storyteller began the tale.
+gap: Choose the word that fits.
+  گھڑی [گھڑی ساز] کو دے دو۔ | کتب فروش | قصہ گو = Give the watch to the watchmaker.
+  نستعلیق [خوش نویس] لکھتے تھے۔ | محنت کش | دل نشیں = Calligraphers used to write Nastaliq.
+sort: Person or quality?
+  Person: {قصہ گو} ; {محنت کش}
+  Quality: {دل کش} ; {دل نشیں}
+? {پھل فروش} joins {پھل} and {فروش}. Who is it? | A fruit seller | A fruit eater | A gardener | A cook | {فروش}, seller.
+
+= Words for time and place | Read Persian adverbs in formal Urdu.
+voc: When and how
+  ہمہ وقت | hama vaqt | at all times
+  گاہے گاہے | gāhe gāhe | now and then
+  رفتہ رفتہ | rafta rafta | gradually
+  بار بار | bār bār | again and again
+  دست بدست | dast ba dast | hand in hand, from hand to hand
+  روز بروز | roz ba roz | day by day
+  ازسرنو | az sar-e nau | afresh, all over again
+  بہ مشکل | ba mushkil | hardly, with difficulty
+match: Match the formal and the plain word.
+  {گاہے گاہے} = {کبھی کبھی}
+  {رفتہ رفتہ} = {آہستہ آہستہ}
+  {ہمہ وقت} = {ہر وقت}
+  {ازسرنو} = {پھر سے}
+build: Put the words in order.
+  وہ روز بروز بہتر ہو رہی ہے۔ | voh roz ba roz behtar ho rahī hai. | She is getting better day by day.
+  رفتہ رفتہ سب سمجھ آ گیا۔ | rafta rafta sab samajh ā gayā. | Gradually it all became clear.
+gap: Choose the word that fits.
+  کام [ازسرنو] شروع کرو۔ | روز بروز سے | گاہے = Start the work all over again.
+  وہ [بار بار] یہی کہتا ہے۔ | بہ مشکل سے | دست = He says the same thing again and again.
+sort: How often?
+  Often: {بار بار} ; {ہمہ وقت}
+  Rarely: {گاہے گاہے}
+? What does {بہ} do in {بہ مشکل}? | It means “with” | It means “not” | It asks a question | It joins two verbs | The Persian “with, by, to”.
+
+= Persian numbers and titles | Read formal numbering and ranks. | words
+voc: In formal order
+  اول | avval | first
+  دوم | dom | second
+  سوم | som | third
+  چہارم | chahārum | fourth
+  پنجم | panjum | fifth
+  نہم | nahum | ninth
+  دہم | dahum | tenth
+  ہزار سالہ | hazār sāla | a thousand years old
+voc: Volumes and Mughals
+  جلد | jild | volume, binding; skin
+  مغل | muġal | Mughal
+  صدی | sadī | century
+order: Put the volumes in order.
+  {جلد اول}
+  {جلد دوم}
+  {جلد سوم}
+  {جلد چہارم}
+  {جلد پنجم}
+match: Match the everyday and the formal form.
+  {پہلا} = {اول}
+  {دوسرا} = {دوم}
+  {تیسرا} = {سوم}
+  {چوتھا} = {چہارم}
+  {دسواں} = {دہم}
+build: Put the words in order.
+  وہ جماعت میں اول آئی۔ | voh jamāat meñ avval āī. | She came first in the class.
+  یہ جلد سوم کا باب ہے۔ | ye jild-e som kā bāb hai. | This is a chapter of volume three.
+gap: Choose the word that fits.
+  شاہ جہاں، [پنجم] مغل بادشاہ | پانچ | پنجہ = Shah Jahan, fifth Mughal emperor
+  وہ جماعت [نہم] میں ہے۔ | نو | نوے = He is in class nine.
+? {یک طرفہ} is one-sided. Which number is {یک}? | One | Two | Half | Ten | {یک} is the Persian {ایک}.
+
+= A page of high Urdu | Read a paragraph rich in Persian builds. | read
+voc: For the page
+  عہد | ahd | era; pledge
+  گہوارہ | gahvāra | cradle
+  تہذیب | tahzīb | culture, refinement
+  فنون لطیفہ | funūn-e latīfa | the fine arts
+  سرپرستی | sarparastī | patronage
+  یادگار | yādgār | memorial, memorable
+  زوال | zavāl | decline
+voc: From the page
+  قدردان | qadrdān | one who appreciates
+  سلطنت | saltanat | empire, kingdom
+  اشعار | ashār | verses
+read: The city of refinement
+  عہد مغلیہ میں دہلی علم و ادب کا گہوارہ تھی۔ | ahd-e muġliya meñ dehlī ilm-o adab kā gahvāra thī. | In the Mughal era Delhi was the cradle of learning and literature.
+  بادشاہ خود فنون لطیفہ کے قدردان تھے اور فن کاروں کی سرپرستی کرتے تھے۔ | bādshāh ḵhud funūn-e latīfa ke qadrdān the aur fan kāroñ kī sarparastī karte the. | The emperors themselves valued the fine arts and gave artists their patronage.
+  رفتہ رفتہ سلطنت پر زوال آیا، مگر زبان پھلتی پھولتی رہی۔ | rafta rafta saltanat par zavāl āyā, magar zabān phaltī phūltī rahī. | Gradually the empire declined, but the language went on flourishing.
+  اس دور کی عمارتیں اور اشعار آج بھی یادگار ہیں۔ | is daur kī imārateñ aur ashār āj bhī yādgār haiñ. | The buildings and verses of that age are memorable even today.
+match: Match the build and its type.
+  {عہدِ مغلیہ} = an izafat with an adjective
+  {علم و ادب} = a pair with {و}
+  {قدردان} = a noun with the ending {دان}
+  {رفتہ رفتہ} = a doubled adverb
+gap: Choose the word that fits.
+  لکھنؤ کی [تہذیب] مشہور ہے۔ | زوال | سلطنت = The culture of Lucknow is famous.
+  یہ عمارت مغلوں کی [یادگار] ہے۔ | سرپرستی | گہوارے = This building is a memorial of the Mughals.
+build: Put the words in order.
+  ہر عروج کو زوال ہے۔ | har urūj ko zavāl hai. | Every rise has its decline.
+  وہ شاعری کے قدردان ہیں۔ | voh shāirī ke qadrdān haiñ. | He appreciates poetry.
+? What survived the empire? | The language and its verses | The army | The treasury | The emperor’s family | The third sentence sets the two side by side.

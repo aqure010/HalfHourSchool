@@ -1,0 +1,641 @@
+= How headlines work | Read the clipped grammar of a headline.
+Urdu headlines drop {ہے} and {گیا}, put the main word first and use formal nouns: {سیلاب، دس ہلاک} for “Ten people were killed in a flood.”
+voc: Headline words
+  سرخی | surḵhī | headline, redness
+  ہلاک | halāk | killed
+  شدید | shadīd | severe, intense
+  متاثر | mutaassir | affected, impressed
+  متوقع | mutavaqqe | expected
+  جاری | jārī | continuing, issued
+  طلب | talab | demand, summoned
+voc: More from the front page
+  دورہ | daura | visit, tour
+  ملزم | mulzim | accused person
+  سینکڑوں | saiñkṛoñ | hundreds
+match: Match the headline with the full sentence.
+  {بارش، سڑکیں بند} = The roads are closed because of rain.
+  {وزیر کا دورہ ملتوی} = The minister’s visit has been postponed.
+  {چار ملزم گرفتار} = Four accused men have been arrested.
+  {آج بارش متوقع} = Rain is expected today.
+build: Put the words in order.
+  شدید گرمی جاری | shadīd garmī jārī | Severe heat continues (headline)
+  سینکڑوں لوگ متاثر ہوئے۔ | saiñkṛoñ log mutaassir hue. | Hundreds of people were affected.
+gap: Choose the word that fits.
+  ملک بھر میں بارش [متوقع]۔ | ہلاک | سرخی = Rain expected across the country. (headline)
+  وزیر نے اجلاس [طلب] کر لیا۔ | متاثر | شدید = The minister has called a meeting.
+? What is missing in {دس ہلاک}? | The verb “were” | The number | The victims’ count | The main word | Headlines leave out {ہوئے} and {گئے}.
+
+= Politics on page one | Learn the words of government.
+voc: The state
+  پارلیمنٹ | pārlīmanṭ | parliament
+  رکن | rukn | member
+  جماعت | jamāat | party, class, group
+  قانون | qānūn | law
+  عوام | avām | the people, the public
+  حزب اختلاف | hizb-e iḵhtilāf | the opposition
+  استعفیٰ | istīfā | resignation
+  ووٹ | voṭ | vote
+voc: Elections
+  انتخابات | intiḵhābāt | elections
+  منظور | manzūr | approved, accepted
+  امیدوار | ummīdvār | candidate
+> {عوام} is masculine plural in careful Urdu: {عوام چاہتے ہیں}.
+sort: Government or opposition?
+  Government: {وزیر اعظم} ; {وزیر}
+  Opposition: {حزب اختلاف کا رکن}
+build: Put the words in order.
+  پارلیمنٹ نے نیا قانون منظور کیا۔ | pārlīmanṭ ne nayā qānūn manzūr kiyā. | Parliament passed a new law.
+  وزیر نے استعفیٰ دے دیا۔ | vazīr ne istīfā de diyā. | The minister has resigned.
+  عوام انتخابات چاہتے ہیں۔ | avām intiḵhābāt chāhte haiñ. | The people want elections.
+gap: Choose the word that fits.
+  وہ پارلیمنٹ کی [رکن] ہیں۔ | عوام | قانون = She is a member of parliament.
+  کس کو [ووٹ] دیا؟ | استعفیٰ نہ | رکن = Who did you vote for?
+? {انتخاب} is choice. What is the plural {انتخابات} in the news? | Elections | Laws | Parties | Speeches | The ending {ات} makes many Arabic plurals.
+
+= Money matters | Read business news.
+voc: The economy
+  معیشت | maīshat | economy
+  مہنگائی | mahngāī | rising prices, inflation
+  اضافہ | izāfa | increase
+  کمی | kamī | decrease, lack
+  فیصد | fīsad | percent
+  برآمدات | barāmadāt | exports
+  درآمدات | darāmadāt | imports
+  بجٹ | bajaṭ | budget
+voc: To present
+  پیش کرنا | pesh karnā | to present, to offer
+  منڈی | manḍī | wholesale market
+  سرمایہ | sarmāya | capital
+match: Match the opposites.
+  {اضافہ} = {کمی}
+  {برآمدات} = {درآمدات}
+  {مہنگا} = {سستا}
+  {فائدہ} = {نقصان}
+build: Put the words in order.
+  تیل کی قیمت میں پانچ فیصد اضافہ ہوا۔ | tel kī qīmat meñ pāñch fīsad izāfa huā. | The price of oil rose by five percent.
+  مہنگائی سے غریب متاثر ہوتے ہیں۔ | mahngāī se ġarīb mutaassir hote haiñ. | The poor are affected by inflation.
+  برآمدات میں کمی آئی ہے۔ | barāmadāt meñ kamī āī hai. | Exports have fallen.
+gap: Choose the word that fits.
+  آٹے کی قیمت میں [اضافہ] ہو گیا۔ | معیشت | بجٹ = The price of flour has gone up.
+  حکومت نے نیا [بجٹ] پیش کیا۔ | فیصد | کمی = The government presented a new budget.
+? {دس فیصد کمی}: what happened to the price? | It fell by a tenth | It rose by a tenth | It fell to ten rupees | It stayed at ten | {کمی} is a decrease.
+
+= Weather, sport and accidents | Scan short news items. | texts
+voc: Short items
+  مقابلہ | muqābla | contest, match
+  شکست | shikast | defeat
+  فتح | fatah | victory
+  زلزلہ | zalzala | earthquake
+  جانی نقصان | jānī nuqsān | loss of life
+  محفوظ | mahfūz | safe
+  ٹیم | ṭīm | team
+voc: From the items
+  مخالف | muḵhālif | opponent, opposing
+  شمالی | shumālī | northern
+  محکمہ | mahkma | department
+  کے مطابق | ke mutābiq | according to
+voc: And more
+  مسافر | musāfir | traveler, passenger
+  تمام | tamām | all, whole
+  فرار | farār | escape, on the run
+read: Three short items
+  پاکستان نے دلچسپ مقابلے میں مخالف ٹیم کو شکست دے دی۔ | pākistān ne dilchasp muqāble meñ muḵhālif ṭīm ko shikast de dī. | Pakistan defeated the opposing team in an interesting match.
+  شمالی علاقوں میں زلزلہ آیا، تاہم کوئی جانی نقصان نہیں ہوا۔ | shumālī ilāqoñ meñ zalzala āyā, tāham koī jānī nuqsān nahīñ huā. | There was an earthquake in the northern areas, but no lives were lost.
+  محکمہ موسمیات کے مطابق ہفتے کو بارش متوقع ہے۔ | mahkma-e mausamiyāt ke mutābiq hafte ko bārish mutavaqqe hai. | According to the weather office, rain is expected on Saturday.
+sort: What does each item say?
+  Good news: Pakistan won ; nobody died
+  Warning: rain on Saturday
+> {شمال} north, {جنوب} south, {مشرق} east, {مغرب} west.
+build: Put the words in order.
+  تمام مسافر محفوظ ہیں۔ | tamām musāfir mahfūz haiñ. | All passengers are safe.
+  ہماری ٹیم کو شکست ہوئی۔ | hamārī ṭīm ko shikast huī. | Our team was defeated.
+gap: Choose the word that fits.
+  پولیس [کے مطابق] ملزم فرار ہے۔ | کے بغیر | کے لیے = According to the police, the accused is on the run.
+  رات کو ہلکا [زلزلہ] آیا۔ | فتح | مقابلہ = There was a light earthquake at night.
+? {شکست دینا} and {شکست کھانا}: what is the difference? | To defeat, and to be defeated | To be defeated, and to defeat | To play, and to stop | To win, and to draw | You “give” defeat or “eat” it.
+
+= A front page | Practice skimming for the main point. | read
+voc: The page
+  صفحہ | safha | page
+  کالم | kālam | column
+  اشتہار | ishtihār | advertisement
+  خلاصہ | ḵhulāsa | summary
+  تفصیل | tafsīl | detail
+  نامہ نگار | nāma nigār | correspondent
+voc: From the headlines
+  افراد | afrād | persons
+  قومی | qaumī | national
+  فائنل | fāinal | final
+read: Five headlines
+  ملک بھر میں شدید سردی، اسکول بند | mulk bhar meñ shadīd sardī, iskūl band | Severe cold across the country, schools closed
+  مہنگائی میں کمی، عوام خوش | mahngāī meñ kamī, avām ḵhush | Inflation falls, public pleased
+  کراچی: عمارت گرنے سے تین افراد زخمی | karāchī: imārat girne se tīn afrād zaḵhmī | Karachi: three people injured in building collapse
+  نئے ہسپتال کا افتتاح کل | nae haspatāl kā iftitāh kal | New hospital opens tomorrow
+  قومی ٹیم فائنل میں پہنچ گئی | qaumī ṭīm fāinal meñ pahuñch gaī | National team reaches final
+sort: On which page does it belong?
+  Weather: severe cold
+  Business: inflation falls
+  Sport: the final
+  City news: building collapse ; new hospital
+build: Turn it into a full sentence.
+  عمارت گرنے سے تین افراد زخمی ہو گئے۔ | imārat girne se tīn afrād zaḵhmī ho gae. | Three people were injured when a building collapsed.
+  نئے ہسپتال کا افتتاح کل ہو گا۔ | nae haspatāl kā iftitāh kal hogā. | The new hospital will be opened tomorrow.
+gap: Choose the word that fits.
+  خبر کی [تفصیل] صفحہ تین پر ہے۔ | خلاصہ نہیں | اشتہار = The details of the story are on page three.
+  نوکری کا [اشتہار] دیکھا؟ | کالم | صفحہ = Did you see the job advertisement?
+? You have one minute for a page. What should you read? | The headlines and first lines | Every advertisement | The last page only | One column from end to end | The main facts stand at the top.
+
+= Who, what, when, where | Read the opening of a report. | texts
+A news report opens with the essentials in one long sentence. Look for the verb at the end first, then ask who did it.
+voc: In the first sentence
+  گزشتہ روز | guzashta roz | the previous day, yesterday
+  واقع | vāqe | situated
+  ذرائع | zarāe | sources, means
+  عینی شاہد | ainī shāhid | eyewitness
+  پیش آیا | pesh āyā | occurred
+  تفتیش | taftīsh | investigation
+voc: More for the text below
+  وسط | vast | center, middle
+  آگ لگنا | āg lagnā | to catch fire
+  شاہدین | shāhidīn | witnesses
+read: The first sentence
+  گزشتہ روز شہر کے وسط میں واقع ایک بازار میں آگ لگ گئی۔ | guzashta roz shahr ke vast meñ vāqe ek bāzār meñ āg lag gaī. | Yesterday a fire broke out in a market situated in the center of the city.
+  عینی شاہدین کے مطابق آگ رات دو بجے لگی۔ | ainī shāhidīn ke mutābiq āg rāt do baje lagī. | According to eyewitnesses, the fire started at two at night.
+  پولیس نے واقعے کی تفتیش شروع کر دی ہے۔ | polīs ne vāqie kī taftīsh shurū kar dī hai. | The police have begun an investigation of the incident.
+match: Match the question and the answer from the text.
+  What? = {آگ لگ گئی}
+  Where? = {ایک بازار میں}
+  When? = {رات دو بجے}
+  Who says so? = {عینی شاہدین}
+build: Put the words in order.
+  ہمارا دفتر شہر کے وسط میں واقع ہے۔ | hamārā daftar shahr ke vast meñ vāqe hai. | Our office is situated in the city center.
+  یہ حادثہ رات کو پیش آیا۔ | ye hādsa rāt ko pesh āyā. | This accident occurred at night.
+gap: Choose the word that fits.
+  [ذرائع] کے مطابق وزیر بیمار ہیں۔ | تفتیش | وسط = According to sources, the minister is ill.
+  پولیس [تفتیش] کر رہی ہے۔ | واقع | گزشتہ = The police are investigating.
+? {ذرائع کے مطابق} in a report should make you careful. Why? | The source is not named | The report is old | The police wrote it | It is always false | “According to sources” hides who said it.
+
+= Numbers, dates and quotes | Follow facts through a report.
+voc: Exact facts
+  تعداد | tādād | number, quantity
+  کم از کم | kam az kam | at least
+  زیادہ سے زیادہ | zyāda se zyāda | at most
+  اعداد و شمار | ādād o shumār | statistics
+  اضافی | izāfī | additional
+  ارب | arab | billion
+  نصف | nisf | half
+voc: People counted
+  طلبا | talabā | students
+  آبادی | ābādī | population
+  کہنا | kahnā | to say, saying
+> {انہوں نے کہا کہ} opens a quotation. {ان کا کہنا تھا کہ}, “their saying was that”, is the newspaper’s way of varying it.
+match: Match the figure and the words.
+  1,000,000,000 = {ایک ارب}
+  10,000,000 = {ایک کروڑ}
+  100,000 = {ایک لاکھ}
+  1/2 = {نصف}
+build: Put the words in order.
+  کم از کم بیس افراد زخمی ہوئے۔ | kam az kam bīs afrād zaḵhmī hue. | At least twenty people were injured.
+  ان کا کہنا تھا کہ کام جاری ہے۔ | un kā kahnā thā ke kām jārī hai. | He said that the work was going on.
+  طلبا کی تعداد بڑھ رہی ہے۔ | talabā kī tādād baṛh rahī hai. | The number of students is growing.
+gap: Choose the word that fits.
+  ہال میں [زیادہ سے زیادہ] سو لوگ آ سکتے ہیں۔ | تعداد | اضافی = At most a hundred people fit in the hall.
+  منصوبے پر دو [ارب] روپے خرچ ہوں گے۔ | نصف | شمار = Two billion rupees will be spent on the project.
+sort: More than, or less than?
+  Fifty or more: {کم از کم پچاس}
+  Fifty or fewer: {زیادہ سے زیادہ پچاس}
+? How would a paper write “half the population”? | {نصف آبادی} | {آدھی رات} | {کم آبادی} | {دو آبادی} | {نصف} is the formal word for {آدھا}.
+
+= A report on water | Read a full report. | read
+voc: For the report
+  قلت | qillat | shortage
+  ذخیرہ | zaḵhīra | reserve, stock
+  بند | band | dam; closed
+  کاشت | kāsht | cultivation
+  ماہرین | māhirīn | experts
+  خبردار | ḵhabardār | warned, beware
+  مؤثر | muassir | effective
+voc: From the report
+  رپورٹ | riporṭ | report
+  زمین | zamīn | land, earth, ground
+  ریت | ret | sand
+read: Every drop
+  ماہرین نے خبردار کیا ہے کہ ملک میں پانی کی قلت بڑھ رہی ہے۔ | māhirīn ne ḵhabardār kiyā hai ke mulk meñ pānī kī qillat baṛh rahī hai. | Experts have warned that the country’s water shortage is growing.
+  ان کے مطابق آبادی میں اضافہ اس کی بڑی وجہ ہے۔ | un ke mutābiq ābādī meñ izāfa is kī baṛī vajah hai. | According to them, population growth is a major cause.
+  نوے فیصد پانی کاشت میں استعمال ہوتا ہے۔ | navve fīsad pānī kāsht meñ istimāl hotā hai. | Ninety percent of the water is used in farming.
+  رپورٹ میں تجویز دی گئی ہے کہ پانی کے نئے ذخیرے بنائے جائیں۔ | riporṭ meñ tajvīz dī gaī hai ke pānī ke nae zaḵhīre banāe jāeñ. | The report suggests that new water reserves be built.
+  ایک کسان کا کہنا تھا، پانی کے بغیر زمین ماں نہیں، ریت ہے۔ | ek kisān kā kahnā thā, pānī ke baġair zamīn māñ nahīñ, ret hai. | A farmer said, without water the land is no mother, it is sand.
+> This report was written for practice. Check real figures in a real source.
+order: How is the report built?
+  The warning
+  The cause
+  A figure
+  A proposal
+  A human voice
+gap: Choose the word that fits.
+  ادویات کی [قلت] ہے۔ | ذخیرہ گاہ | کاشت = There is a shortage of medicines.
+  [خبردار]! آگے راستہ خراب ہے۔ | ماہرین | مؤثر = Beware! The road ahead is bad.
+build: Put the words in order.
+  پانی ضائع نہ کریں۔ | pānī zāe na kareñ. | Do not waste water.
+  یہ طریقہ زیادہ مؤثر ہے۔ | ye tarīqa zyāda muassir hai. | This method is more effective.
+? Why does the report end with the farmer? | To let the reader feel the facts | To correct the experts | To give a new figure | To blame him | Numbers inform, a voice moves.
+
+= The court case | Read legal news. | texts
+voc: In court
+  عدالت | adālat | court
+  مقدمہ | muqaddama | case, lawsuit
+  جج | jaj | judge
+  گواہ | gavāh | witness
+  سزا | sazā | punishment, sentence
+  بری | barī | acquitted, free
+  جرم | jurm | crime
+  اپیل | apīl | appeal
+voc: Around the case
+  مجرم | mujrim | criminal, guilty person
+  بیان | bayān | statement
+  گرفتاری | giriftārī | arrest
+order: Put the steps of a case in order.
+  {گرفتاری}
+  {مقدمہ}
+  {گواہوں کے بیان}
+  {فیصلہ}
+  {اپیل}
+build: Put the words in order.
+  عدالت نے ملزم کو بری کر دیا۔ | adālat ne mulzim ko barī kar diyā. | The court acquitted the accused.
+  جج نے پانچ سال کی سزا سنائی۔ | jaj ne pāñch sāl kī sazā sunāī. | The judge gave a sentence of five years.
+  گواہ نے سچ بولا۔ | gavāh ne sach bolā. | The witness told the truth.
+gap: Choose the word that fits.
+  [مقدمہ] عدالت میں ہے۔ | گواہ نے | سزا دی = The case is in court.
+  وکیل نے [اپیل] کی ہے۔ | جرم گاہ | بری = The lawyer has filed an appeal.
+sort: Before or after the verdict?
+  Before: {گواہ کا بیان} ; {گرفتاری}
+  After: {سزا} ; {اپیل}
+? {ملزم} is accused. {مجرم} is a different word. What does it add? | He has been found guilty | He is a witness | He is the judge | He was set free | {مجرم} comes from {جرم}, crime.
+
+= Compare two reports | See how word choice changes the picture. | read
+voc: Loaded words
+  احتجاج | ehtijāj | protest
+  ہنگامہ | hangāma | commotion, riot
+  مظاہرین | muzāhirīn | demonstrators
+  پرامن | puramn | peaceful
+  منتشر | muntashir | dispersed
+  جانبدار | jānibdār | biased
+  غیر جانبدار | ġair jānibdār | impartial
+voc: From the reports
+  حالات | hālāt | conditions, situation
+  قابو | qābū | control
+  تبدیلی | tabdīlī | change
+  انقلاب | inqilāb | revolution
+read: The same evening, twice
+  اخبار الف: سینکڑوں شہریوں کا پرامن احتجاج، پولیس نے لوگوں کو منتشر کر دیا۔ | aḵhbār alif: saiñkṛoñ shahriyoñ kā puramn ehtijāj, polīs ne logoñ ko muntashir kar diyā. | Paper A: Peaceful protest by hundreds of citizens, police dispersed the people.
+  اخبار ب: سڑک پر ہنگامہ، پولیس نے حالات پر قابو پا لیا۔ | aḵhbār be: saṛak par hangāma, polīs ne hālāt par qābū pā liyā. | Paper B: Commotion on the road, police brought the situation under control.
+sort: Which paper uses it?
+  Paper A: {پرامن احتجاج} ; {شہری}
+  Paper B: {ہنگامہ} ; {حالات پر قابو}
+match: Match the neutral word with a loaded one.
+  {احتجاج} = {ہنگامہ}
+  {اضافہ} = {طوفان}
+  {کہا} = {دعویٰ کیا}
+  {تبدیلی} = {انقلاب}
+gap: Choose the word that fits.
+  جج کو [غیر جانبدار] ہونا چاہیے۔ | جانبدار | منتشر = A judge should be impartial.
+  اپنے غصے پر [قابو] رکھو۔ | حالات | ہنگامہ = Keep your anger under control.
+build: Put the words in order.
+  احتجاج پرامن تھا۔ | ehtijāj puramn thā. | The protest was peaceful.
+  حالات بدل رہے ہیں۔ | hālāt badal rahe haiñ. | Conditions are changing.
+? What do both papers agree on? | Police and people were on the street | The protest was peaceful | There was a riot | Citizens were angry at the paper | Facts stay when the coloring is removed.
+
+= On the radio | Listen for structure in a bulletin. | talk
+voc: On the air
+  سامعین | sāmeīn | listeners
+  ناظرین | nāzirīn | viewers
+  خبرنامہ | ḵhabarnāma | news bulletin
+  اہم خبریں | aham ḵhabreñ | main news
+  پیش خدمت | pesh-e ḵhidmat | presented to you
+  نشریات | nashriyāt | broadcasts
+  براہ راست | barāh-e rāst | live, direct
+voc: How things stand
+  حال | hāl | condition, present time
+  خبروں | ḵhabroñ | news items, before a small word
+  جاننے | jānne | knowing, before a small word
+read: The opening of a bulletin
+  السلام علیکم سامعین، خبرنامے کے ساتھ سارہ حاضر ہے۔ | assalāmu alaikum sāmeīn, ḵhabarnāme ke sāth sāra hāzir hai. | Hello listeners, this is Sara with the news.
+  پہلے اہم خبروں کا خلاصہ۔ | pahle aham ḵhabroñ kā ḵhulāsa. | First a summary of the main news.
+  اب خبریں تفصیل سے۔ | ab ḵhabreñ tafsīl se. | Now the news in detail.
+  موسم کا حال جاننے کے لیے ہمارے ساتھ رہیے۔ | mausam kā hāl jānne ke liye hamāre sāth rahiye. | Stay with us for the weather.
+order: Put the bulletin in order.
+  Greeting
+  Summary
+  Details
+  Weather
+  Goodbye
+sort: Radio or television?
+  Radio: {سامعین}
+  Television: {ناظرین}
+build: Put the words in order.
+  ہمارے ساتھ رہیے۔ | hamāre sāth rahiye. | Stay with us.
+  میچ براہ راست دکھایا جائے گا۔ | maich barāh-e rāst dikhāyā jāegā. | The match will be shown live.
+gap: Choose the word that fits.
+  [ناظرین]، اب کھیلوں کی خبریں۔ | نشریات | خلاصہ = Viewers, now the sports news.
+  اب خبریں [تفصیل] سے۔ | حال | خدمت = Now the news in detail.
+? {سمع} is hearing in Arabic, {نظر} is sight. Who are {سامعین}? | People who hear | People who see | People who write | People who travel | Listeners.
+
+= An interview | Follow questions and answers. | talk
+voc: The interview
+  خوش آمدید | ḵhush āmdīd | welcome
+  شخصیت | shaḵhsiyat | personality, notable person
+  آغاز | āġāz | beginning
+  متاثر کن | mutaassir kun | impressive
+  تنقید | tanqīd | criticism
+  پیغام | paiġām | message
+  شہرت | shuhrat | fame
+voc: More for the talk below
+  کے بارے میں | ke bāre meñ | about, concerning
+  تعریف | tārīf | praise, definition
+  سمجھتی | samajhtī | understands, considers, a woman
+talk: With an author
+  Host: پروگرام میں خوش آمدید۔ آپ نے لکھنے کا آغاز کب کیا؟ | progrām meñ ḵhush āmdīd. āp ne likhne kā āġāz kab kiyā? | Welcome to the program. When did you start writing?
+  Author: بارہ سال کی عمر میں۔ میری پہلی کہانی میری بلی کے بارے میں تھی۔ | bāra sāl kī umr meñ. merī pahlī kahānī merī billī ke bāre meñ thī. | At the age of twelve. My first story was about my cat.
+  Host: لوگ کہتے ہیں کہ آپ کی کہانیاں اداس ہوتی ہیں۔ | log kahte haiñ ke āp kī kahāniyāñ udās hotī haiñ. | People say that your stories are sad.
+  Author: میں اسے تنقید نہیں، تعریف سمجھتی ہوں۔ | maiñ ise tanqīd nahīñ, tārīf samajhtī hūñ. | I take that not as criticism but as praise.
+  Host: نئے لکھنے والوں کے لیے کوئی پیغام؟ | nae likhne vāloñ ke liye koī paiġām? | Any message for new writers?
+  Author: زیادہ پڑھیں، کم لکھیں، اور سچ لکھیں۔ | zyāda paṛheñ, kam likheñ, aur sach likheñ. | Read more, write less, and write the truth.
+sort: Opinion or fact about her?
+  Fact: she began at twelve ; the first story was about a cat
+  Opinion: her stories are sad ; sad stories are praise
+gap: Choose the word that fits.
+  یہ کتاب تاریخ [کے بارے میں] ہے۔ | کے بغیر | کی طرف سے = This book is about history.
+  اس کا کام [متاثر کن] ہے۔ | پیغام | شہرت = Her work is impressive.
+build: Put the words in order.
+  سب نے اس کی تعریف کی۔ | sab ne us kī tārīf kī. | Everyone praised her.
+  پروگرام کا آغاز نو بجے ہو گا۔ | progrām kā āġāz nau baje hogā. | The program will begin at nine.
+? She says {تنقید نہیں، تعریف}. What does she do with the remark? | She turns it into praise | She gets angry | She denies it is true | She asks who said it | “Not criticism, praise.”
+
+= A talk show | Follow several speakers who interrupt. | talk
+voc: On the panel
+  میزبان | mezbān | host
+  ماہر | māhir | expert
+  قطع کلامی معاف | qata kalāmī māf | excuse the interruption
+  بات مکمل کرنے دیں | bāt mukammal karne deñ | let me finish
+  اصل | asl | real, original
+  نکتہ | nukta | point, subtle point
+  وقفہ | vaqfa | break, pause
+talk: Homework, yes or no?
+  Host: آج کا موضوع ہے: کیا ہوم ورک ختم ہونا چاہیے؟ | āj kā mauzū hai: kyā hom vark ḵhatm honā chāhiye? | Today’s topic is: should homework be abolished?
+  Teacher: ہوم ورک سے بچے ذمہ داری سیکھتے ہیں، اور... | hom vark se bachche zimme dārī sīkhte haiñ, aur... | Children learn responsibility from homework, and...
+  Parent: قطع کلامی معاف، مگر سارا کام تو والدین کرتے ہیں! | qata kalāmī māf, magar sārā kām to vālidain karte haiñ! | Excuse the interruption, but the parents do all the work!
+  Teacher: براہ کرم مجھے بات مکمل کرنے دیں۔ | barāh-e karam mujhe bāt mukammal karne deñ. | Please let me finish.
+  Expert: اصل نکتہ یہ ہے کہ کام کم ہو مگر مفید ہو۔ | asl nukta ye hai ke kām kam ho magar mufīd ho. | The real point is that the work should be little but useful.
+  Host: یہاں ایک چھوٹا سا وقفہ۔ | yahāñ ek chhoṭā sā vaqfa. | A short break here.
+match: Match the speaker and the point.
+  {استاد} = it teaches responsibility
+  {والدین} = we end up doing it
+  {ماہر} = less, but useful
+  {میزبان} = time for a break
+gap: Choose the word that fits.
+  آپ کا [نکتہ] اچھا ہے۔ | میزبان | وقفہ = Your point is good.
+  [اصل] مسئلہ کچھ اور ہے۔ | ماہر | مکمل نہ = The real problem is something else.
+build: Put the words in order.
+  مجھے بات مکمل کرنے دیں۔ | mujhe bāt mukammal karne deñ. | Let me finish what I am saying.
+  وقفے کے بعد پھر ملتے ہیں۔ | vaqfe ke bād phir milte haiñ. | We meet again after the break.
+? {قطع کلامی} is “cutting speech”. When do you say {قطع کلامی معاف}? | As you interrupt | When you leave | When you agree | When you are late | It asks pardon for breaking in.
+
+= Songs, films and dramas | Talk about entertainment. | words
+voc: On the screen
+  ڈرامہ | ḍrāma | drama, TV serial
+  قسط | qist | episode, installment
+  کردار | kirdār | character, role
+  اداکار | adākār | actor
+  ہدایت کار | hidāyat kār | director
+  انجام | anjām | ending, outcome
+  موسیقی | mūsīqī | music
+  گانا | gānā | song, to sing
+voc: Wonderful
+  کمال | kamāl | perfection, marvel
+  اداکارہ | adākāra | actress
+  مرکزی | markazī | central, main
+talk: Last night’s episode
+  Maryam: کل کی قسط دیکھی؟ | kal kī qist dekhī? | Did you see last night’s episode?
+  Sara: انجام مت بتانا! میں نے ابھی نہیں دیکھی۔ | anjām mat batānā! maiñ ne abhī nahīñ dekhī. | Do not tell me the ending! I have not seen it yet.
+  Maryam: بس اتنا کہوں گی کہ ساس کا کردار بدل گیا۔ | bas itnā kahūñgī ke sās kā kirdār badal gayā. | I will only say that the mother-in-law’s character has changed.
+  Sara: اداکارہ کمال کی ہے۔ | adākāra kamāl kī hai. | The actress is marvelous.
+sort: In front of the camera or behind it?
+  In front: {اداکار} ; {گلوکار}
+  Behind: {ہدایت کار} ; {مصنف}
+build: Put the words in order.
+  اس ڈرامے کی بیس قسطیں ہیں۔ | is ḍrāme kī bīs qisteñ haiñ. | This serial has twenty episodes.
+  فلم کا انجام اداس تھا۔ | film kā anjām udās thā. | The film’s ending was sad.
+gap: Choose the word that fits.
+  کہانی کا مرکزی [کردار] کون ہے؟ | قسط | انجام = Who is the main character of the story?
+  مجھے پرانی [موسیقی] پسند ہے۔ | ہدایت کار | اداکار = I like old music.
+? {قسط} is also paid every month on a loan. What do both have in common? | One part of a whole, at intervals | A sad ending | A famous actor | A high price | Installment.
+
+= Social media | Read posts and comments. | read
+voc: Online
+  پوسٹ | posṭ | post
+  تبصرہ | tabsira | comment, review
+  صارف | sārif | user, consumer
+  وائرل | vāiral | viral
+  جعلی | jālī | fake
+  حقیقت | haqīqat | reality, truth
+  پھیلانا | phailānā | to spread
+voc: From the comments
+  ذریعہ | zariya | source, means
+  ویڈیو | viḍiyo | video
+  پھیلنا | phailnā | to spread, by itself
+read: A post and three comments
+  پوسٹ: کل سے تمام بینک ایک ہفتہ بند رہیں گے۔ سب کو بتائیں! | posṭ: kal se tamām baink ek hafta band raheñge. sab ko batāeñ! | Post: From tomorrow all banks will be closed for a week. Tell everyone!
+  صارف ایک: یا اللہ! اب کیا ہو گا؟ | sārif ek: yā allāh! ab kyā hogā? | User one: Oh God! What will happen now?
+  صارف دو: اس خبر کا ذریعہ کیا ہے؟ | sārif do: is ḵhabar kā zariya kyā hai? | User two: What is the source of this news?
+  صارف تین: یہ جعلی خبر ہے۔ بینک کی ویب سائٹ پر ایسی کوئی بات نہیں۔ | sārif tīn: ye jālī ḵhabar hai. baink kī veb sāiṭ par aisī koī bāt nahīñ. | User three: This is fake news. There is nothing like that on the bank’s website.
+match: Match the user and the reaction.
+  {صارف ایک} = believes it and panics
+  {صارف دو} = asks for the source
+  {صارف تین} = checks and corrects
+  {پوسٹ} = urges people to spread it
+spot: Which lines should make you doubt a post?
+  * {سب کو فوراً بتائیں!} :: It pushes you to act before you think.
+  {ذریعہ: محکمہ موسمیات}
+  * {ایک دوست نے بتایا کہ} :: No source that can be checked.
+  {تفصیل اس لنک پر دیکھیں}
+gap: Choose the word that fits.
+  یہ تصویر [جعلی] ہے۔ | صارف | تبصرہ = This picture is fake.
+  افواہ نہ [پھیلائیں]۔ | پھیلیں | وائرل = Do not spread rumors.
+build: Put the words in order.
+  اس کی ویڈیو وائرل ہو گئی۔ | us kī viḍiyo vāiral ho gaī. | Her video went viral.
+  حقیقت کچھ اور ہے۔ | haqīqat kuchh aur hai. | The reality is different.
+? Which comment is the most useful for other readers? | The third, it checked the facts | The first, it shows feeling | The post, it is short | None can help them | It names where it looked.
+
+= Opinion columns | Find the writer’s claim. | texts
+voc: In a column
+  کالم نگار | kālam nigār | columnist
+  موقف | mauqif | stance, position
+  استدلال | istidlāl | reasoning
+  بنیادی | bunyādī | basic, fundamental
+  محض | mahz | merely
+  دور | daur | age, era
+  المیہ | almiya | tragedy
+voc: From the column
+  تیزی | tezī | speed, sharpness
+  گہرائی | gahrāī | depth
+  کاغذ | kāġaz | paper
+voc: Rights
+  حق | haq | right, truth
+  حقوق | huqūq | rights
+  فرض | farz | duty
+read: The lost art of letters
+  ہمارے دور کا المیہ یہ ہے کہ ہم لکھتے بہت ہیں مگر کہتے کچھ نہیں۔ | hamāre daur kā almiya ye hai ke ham likhte bahut haiñ magar kahte kuchh nahīñ. | The tragedy of our age is that we write a lot but say nothing.
+  خط محض کاغذ نہیں تھا، وہ انتظار بھی تھا اور خوشبو بھی۔ | ḵhat mahz kāġaz nahīñ thā, voh intizār bhī thā aur ḵhushbū bhī. | A letter was not merely paper, it was waiting too, and fragrance.
+  کہا جا سکتا ہے کہ نیا ذریعہ تیز ہے، اور یہ درست ہے۔ | kahā jā saktā hai ke nayā zariya tez hai, aur ye durust hai. | One can say that the new medium is fast, and that is right.
+  لیکن تیزی اور گہرائی ایک چیز نہیں۔ | lekin tezī aur gahrāī ek chīz nahīñ. | But speed and depth are not the same thing.
+order: Follow the writer’s steps.
+  States a claim
+  Paints what was lost
+  Grants the other side a point
+  Answers it
+sort: What does the writer hold?
+  He holds: depth matters more than speed ; letters had feeling
+  He grants: new media are fast
+gap: Choose the word that fits.
+  یہ [محض] اتفاق نہیں۔ | دور | موقف = This is not mere coincidence.
+  اس کا [موقف] واضح ہے۔ | المیہ | گہرائی = His stance is clear.
+build: Put the words in order.
+  تعلیم ہر بچے کا بنیادی حق ہے۔ | tālīm har bachche kā bunyādī haq hai. | Education is every child’s basic right.
+  یہ ہمارے دور کا مسئلہ ہے۔ | ye hamāre daur kā maslā hai. | This is a problem of our age.
+? Why does he write {یہ درست ہے} about the other side? | Granting a point makes his case stronger | He has changed his mind | He did not understand it | The editor asked for it | Then {لیکن} turns back.
+
+= Irony in the paper | Notice when a writer means the opposite. | texts
+voc: Ironic praise
+  واہ واہ | vāh vāh | bravo
+  سبحان اللہ | subhān allāh | glory to God, how wonderful
+  قابل تعریف | qābil-e tārīf | praiseworthy
+  کارنامہ | kārnāma | great deed, feat
+  گڑھا | gaṛhā | pit, pothole
+  مہربانی | mahrbānī | kindness
+voc: More for the text below
+  منظر | manzar | scene, view
+  تیر | tair | swim, stem
+  اتنے | itne | so many
+read: Our beautiful road
+  ہماری سڑک کی کیا تعریف کی جائے! | hamārī saṛak kī kyā tārīf kī jāe! | How can one praise our road enough!
+  اس میں اتنے گڑھے ہیں کہ بارش کے بعد جھیلوں کا منظر ہوتا ہے۔ | is meñ itne gaṛhe haiñ ke bārish ke bād jhīloñ kā manzar hotā hai. | It has so many potholes that after rain it is a landscape of lakes.
+  حکومت کی مہربانی سے اب ہم گھر بیٹھے تیر سکتے ہیں۔ | hukūmat kī mahrbānī se ab ham ghar baiṭhe tair sakte haiñ. | Thanks to the government’s kindness we can now swim without leaving home.
+  اس کارنامے پر انعام تو بنتا ہے۔ | is kārnāme par inām to bantā hai. | Such a feat surely deserves a prize.
+sort: Meant or ironic?
+  Ironic: {حکومت کی مہربانی سے} ; {اس کارنامے پر انعام}
+  Meant: {اس میں گڑھے ہیں} ; {بارش کے بعد پانی}
+build: Put the words in order.
+  کیا خوبصورت منظر ہے! | kyā ḵhūbsūrat manzar hai! | What a beautiful view!
+  اس کا کام قابل تعریف ہے۔ | us kā kām qābil-e tārīf hai. | His work is praiseworthy.
+gap: Choose the word that fits.
+  گاڑی [گڑھے] میں گر گئی۔ | منظر | کارنامہ = The car fell into a pothole.
+  سردی [اتنی] ہے کہ پانی جم گیا۔ | اتنے | جتنا = It is so cold that the water froze.
+? What is the writer really asking for? | Repair of the road | A swimming pool | A prize for himself | More rain | Praise that cannot be true points to the complaint.
+
+= Fact, claim and guess | Grade what you read by certainty. | read
+voc: Shades of certainty
+  مبینہ طور پر | mubayyana taur par | allegedly
+  امکان | imkān | possibility
+  خدشہ | ḵhadsha | fear, apprehension
+  تردید | tardīd | denial
+  باضابطہ | bāzābta | official, formal
+  غیر مصدقہ | ġair musaddaqa | unconfirmed
+  دعوے | dāve | claims
+voc: To steal
+  چرائی | churāī | stole, a feminine thing
+  چوری | chorī | theft
+  پل | pul | bridge
+order: From most certain to least.
+  {باضابطہ تصدیق}
+  {عینی شاہد کا بیان}
+  {ذرائع کے مطابق}
+  {افواہ}
+match: Match the phrase and its strength.
+  {تصدیق ہو گئی} = it is confirmed
+  {مبینہ طور پر} = it is alleged
+  {امکان ہے} = it may happen
+  {تردید کر دی} = someone says it is untrue
+build: Put the words in order.
+  وزیر نے خبر کی تردید کر دی۔ | vazīr ne ḵhabar kī tardīd kar dī. | The minister denied the report.
+  بارش کا امکان ہے۔ | bārish kā imkān hai. | There is a chance of rain.
+  یہ خبر غیر مصدقہ ہے۔ | ye ḵhabar ġair musaddaqa hai. | This news is unconfirmed.
+gap: Choose the word that fits.
+  ملزم نے [مبینہ طور پر] گاڑی چرائی۔ | باضابطہ | امکان ہے = The accused allegedly stole a car.
+  سیلاب کا [خدشہ] ہے۔ | تردید | دعوے = There is a fear of floods.
+sort: What does the writer know?
+  He knows: {عدالت نے سزا سنائی} ; {پل بند ہے}
+  He reports what others say: {ذرائع کے مطابق} ; {پولیس کا دعویٰ ہے}
+? Why do papers write {ملزم} and {مبینہ} before a verdict? | Guilt has not been proved | The person is famous | It sounds more polite | The police asked for it | Only a court makes a {مجرم}.
+
+= Your own report | Write a short report in order. | read
+voc: For writing
+  عنوان | unvān | title
+  حقائق | haqāiq | facts
+  اقتباس | iqtibās | quotation
+  مختصر | muḵhtasar | brief
+  ترتیب | tartīb | order, arrangement
+  اختتام | iḵhtitām | conclusion
+voc: From the model
+  میلہ | mela | fair, festival
+  منعقد | munaqid | held, of an event
+  شرکت | shirkat | participation
+  فروخت | faroḵht | sale
+order: Plan the report.
+  {عنوان}
+  {اہم حقائق}
+  {تفصیل}
+  {اقتباس}
+  {اختتام}
+read: A model
+  اسکول میں کتاب میلہ | iskūl meñ kitāb mela | Book fair at school
+  گزشتہ روز شہر کے ایک اسکول میں کتاب میلہ منعقد ہوا جس میں پانچ سو طلبا نے شرکت کی۔ | guzashta roz shahr ke ek iskūl meñ kitāb mela munaqid huā jis meñ pāñch sau talabā ne shirkat kī. | Yesterday a book fair was held at a school in the city, in which five hundred students took part.
+  میلے میں بچوں کی کتابیں نصف قیمت پر فروخت کی گئیں۔ | mele meñ bachchoñ kī kitābeñ nisf qīmat par faroḵht kī gaīñ. | Children’s books were sold at half price at the fair.
+  ایک طالبہ کا کہنا تھا کہ اس نے پہلی بار اپنی کتاب خریدی ہے۔ | ek tālibā kā kahnā thā ke us ne pahlī bār apnī kitāb ḵharīdī hai. | One girl student said that she had bought a book of her own for the first time.
+gap: Write your own. Choose the word.
+  اجلاس کل [منعقد] ہو گا۔ | فروخت | عنوان = The meeting will be held tomorrow.
+  سو افراد نے [شرکت] کی۔ | ترتیب | اقتباس = A hundred people took part.
+  گھر [فروخت] ہو گیا۔ | شرکت | مختصر = The house has been sold.
+build: Put the words in order.
+  آپ کی شرکت کا شکریہ۔ | āp kī shirkat kā shukriya. | Thank you for taking part.
+  مضمون مختصر ہونا چاہیے۔ | mazmūn muḵhtasar honā chāhiye. | The essay should be brief.
+? Where does the quotation belong? | After the facts, to bring them to life | Before the title | In place of the facts | At the very start, always | Facts first, then a voice.
+sort: Everyday word or report word?
+  Everyday: {بیچنا} ; {کل} ; {آدھا}
+  Report: {فروخت کرنا} ; {گزشتہ روز} ; {نصف}
+
+= A week of news | Read a digest and check what you understood. | read
+voc: For the digest
+  ہفتہ وار | hafta vār | weekly
+  معاہدہ | muāhida | agreement, treaty
+  ہڑتال | haṛtāl | strike
+  مطالبہ | mutālba | demand
+  وفد | vafd | delegation
+  خلا | ḵhalā | space, void
+  پیش رفت | pesh raft | progress
+voc: From the digest
+  اساتذہ | asātiza | teachers
+  بات چیت | bāt chīt | talks, conversation
+  غور | ġaur | consideration, deep thought
+  مثبت | musbat | positive
+  قرار دینا | qarār denā | to declare, to call
+read: Seven days
+  پیر: دونوں ملکوں کے وفود کے درمیان پانی کے معاہدے پر بات چیت شروع ہوئی۔ | pīr: donoñ mulkoñ ke vufūd ke darmiyān pānī ke muāhide par bāt chīt shurū huī. | Monday: Talks on a water treaty began between the delegations of the two countries.
+  بدھ: اساتذہ نے تنخواہوں میں اضافے کے مطالبے پر ہڑتال کی۔ | budh: asātiza ne tanḵhvāhoñ meñ izāfe ke mutālbe par haṛtāl kī. | Wednesday: Teachers went on strike, demanding higher pay.
+  جمعرات: حکومت نے مطالبات پر غور کا وعدہ کیا، جس کے بعد ہڑتال ختم کر دی گئی۔ | jumerāt: hukūmat ne mutālbāt par ġaur kā vāda kiyā, jis ke bād haṛtāl ḵhatm kar dī gaī. | Thursday: The government promised to consider the demands, after which the strike was called off.
+  ہفتہ: پانی کے معاہدے پر دستخط نہ ہو سکے، تاہم وزیر نے پیش رفت کو مثبت قرار دیا۔ | hafta: pānī ke muāhide par dastḵhat na ho sake, tāham vazīr ne pesh raft ko musbat qarār diyā. | Saturday: The water treaty could not be signed, though the minister called the progress positive.
+> These items were made up for practice.
+sort: Settled or still open by Saturday?
+  Settled: the strike
+  Open: the water treaty ; the pay rise
+order: Put the teachers’ story in order.
+  They demand more pay
+  They go on strike
+  The government makes a promise
+  The strike ends
+gap: Choose the word that fits.
+  اس بات پر [غور] کریں۔ | وفد | خلا = Consider this point.
+  عدالت نے اسے بے قصور [قرار] دیا۔ | غور | مطالبہ = The court declared him innocent.
+build: Put the words in order.
+  بات چیت جاری ہے۔ | bāt chīt jārī hai. | The talks are continuing.
+  ان کا مطالبہ درست ہے۔ | un kā mutālba durust hai. | Their demand is right.
+? The minister calls the progress positive. What did the talks bring? | No signature | A signed treaty | An end of all talks | A new strike | {دستخط نہ ہو سکے}.

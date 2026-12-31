@@ -1,0 +1,537 @@
+= The one who | Describe a noun with a whole sentence.
+English adds “who” or “which” after the noun. Urdu uses a pair: {جو} opens the description, and {وہ} picks the noun up again.
+|Urdu|{جو لڑکی گا رہی ہے، وہ میری بہن ہے۔}
+|Word for word|which girl is singing, she my sister is
+|English|The girl who is singing is my sister.
+voc: The pair and some new nouns
+  جو | jo | who, which, that
+  کھلاڑی | khilāṛī | player
+  مصنف | musannif | author
+  گلوکار | gulūkār | singer
+  پسند آیا | pasand āyā | was liked, pleased
+  رہائش | rihāish | residence, place to live
+build: Open with {جو}, answer with {وہ}.
+  جو آدمی وہاں کھڑا ہے، وہ مصنف ہے۔ | jo ādmī vahāñ khaṛā hai, voh musannif hai. | The man who is standing there is an author.
+  جو کتاب میز پر ہے، وہ میری ہے۔ | jo kitāb mez par hai, voh merī hai. | The book that is on the table is mine.
+  جو محنت کرتا ہے، وہ کامیاب ہوتا ہے۔ | jo mehnat kartā hai, voh kāmyāb hotā hai. | He who works hard succeeds.
+gap: Choose the word that fits.
+  [جو] گاڑی باہر ہے، وہ کس کی ہے؟ | کون | کہ = Whose is the car that is outside?
+  جو لوگ وہاں ہیں، [وہ] مہمان ہیں۔ | جو | کیا = The people who are there are guests.
+? Which word asks a question, {جو} or {کون}? | {کون} | {جو} | Both of them | Neither of them | {جو} only joins, {کون} asks.
+
+= The noun first | Put the description after the noun or at the end.
+The noun may also come first: {وہ لڑکی جو گا رہی ہے، میری بہن ہے۔} Or the description comes last: {وہ لڑکی میری بہن ہے جو گا رہی ہے۔} All three orders are good Urdu.
+voc: People in a crowd
+  ہجوم | hujūm | crowd
+  قطار | qatār | row, line
+  تقریر | taqrīr | speech
+  تماشائی | tamāshāī | spectator
+  چشمہ | chashma | glasses, spring of water
+  جھنڈا | jhanḍā | flag
+build: Put the words in order.
+  وہ آدمی جو تقریر کر رہا ہے، وزیر ہے۔ | voh ādmī jo taqrīr kar rahā hai, vazīr hai. | The man who is giving a speech is a minister.
+  یہ وہی فلم ہے جو ہم نے کل دیکھی تھی۔ | ye vahī film hai jo ham ne kal dekhī thī. | This is the same film that we saw yesterday.
+  مجھے وہ دن یاد ہے جب ہم ملے تھے۔ | mujhe voh din yād hai jab ham mile the. | I remember the day when we met.
+gap: Choose the word that fits.
+  یہ وہ جگہ ہے [جہاں] میں پیدا ہوا۔ | کہاں | یہاں = This is the place where I was born.
+  وہ دن یاد ہے [جب] برف پڑی تھی؟ | کب | تب = Do you remember the day when it snowed?
+match: Match the question word and its joining partner.
+  {کون} = {جو}
+  {کہاں} = {جہاں}
+  {کب} = {جب}
+  {کیسا} = {جیسا}
+  {کتنا} = {جتنا}
+? What do the joining words have in common? | They begin with j | They end in a vowel | They stand last | They take {نے} | {ک} asks and {ج} joins.
+
+= To whom, whose | Use جس and جن before a small word.
+Before {نے}, {کو}, {کا} and the rest, {جو} becomes {جس} for one and {جن} for several or for respect.
+|Alone|One|Several
+|{جو}|{جس نے} who did|{جنہوں نے} who did
+|{جو}|{جس کا} whose|{جن کا} whose
+|{جو}|{جسے}, {جس کو} whom|{جنہیں}, {جن کو} whom
+voc: Forms of {جو}
+  جس | jis | whom, which, for one, before a small word
+  جن | jin | whom, which, for several, before a small word
+  جسے | jise | whom, for one
+  جنہوں | jinhoñ | who, several, before {نے}
+  دریافت | daryāft | discovery
+  ایجاد | ījād | invention
+voc: For these sentences
+  شاعر | shāir | poet
+  بجلی کا بلب | bijlī kā balb | light bulb
+  سائنس دان | sāins dān | scientist
+build: Put the words in order.
+  جس نے یہ لکھا، وہ شاعر ہے۔ | jis ne ye likhā, voh shāir hai. | The one who wrote this is a poet.
+  وہ لڑکا جس کا بھائی ڈاکٹر ہے، یہاں ہے۔ | voh laṛkā jis kā bhāī ḍākṭar hai, yahāñ hai. | The boy whose brother is a doctor is here.
+  جن کے پاس ٹکٹ ہے، وہ اندر آئیں۔ | jin ke pās ṭikaṭ hai, voh andar āeñ. | Those who have a ticket, please come in.
+gap: Choose the form.
+  وہ عورت [جس] نے فون کیا، میری خالہ ہے۔ | جو | جن = The woman who called is my aunt.
+  وہ لوگ [جن] کا گھر گر گیا، کہاں ہیں؟ | جس | جو = Where are the people whose house fell down?
+? {جس لڑکی سے تم بات کر رہے تھے}: who is meant? | The girl you were talking to | The girl who called you | The girl’s friend | A girl you do not know | {جس} because {سے} follows.
+
+= Such as, as much as | Compare with جیسا, جتنا and جدھر.
+voc: Pairs that measure
+  جیسا | jaisā | as, of the kind that
+  ویسا | vaisā | like that, so
+  جتنا | jitnā | as much as
+  اتنا ہی | itnā hī | just as much
+  جہاں | jahāñ | where, in the place that
+  مرضی | marzī | wish, will
+  کھانے والا | khāne vālā | eater, the one eating
+voc: Proverb words
+  کانٹے | kāñṭe | thorns, forks
+  بھرو | bharo | fill, pay for, to a friend
+  کھاؤ | khāo | eat, to a friend
+build: The first half opens, the second answers.
+  جیسا کرو گے، ویسا بھرو گے۔ | jaisā karoge, vaisā bharoge. | As you do, so you will pay.
+  جتنا کام ہے، اتنا وقت نہیں۔ | jitnā kām hai, itnā vaqt nahīñ. | There is not as much time as there is work.
+  جہاں پھول ہیں، وہاں کانٹے بھی ہیں۔ | jahāñ phūl haiñ, vahāñ kāñṭe bhī haiñ. | Where there are flowers, there are thorns too.
+match: Match the opening word with its answer.
+  {جو} = {وہ}
+  {جیسا} = {ویسا}
+  {جتنا} = {اتنا}
+  {جہاں} = {وہاں}
+  {جب} = {تب}
+gap: Choose the word that fits.
+  [جتنا] چاہو، کھاؤ۔ | جہاں | کتنا = Eat as much as you want.
+  جیسی آپ کی [مرضی]۔ | رہائش | قطار = As you wish.
+? A friend says {جیسی تمہاری مرضی}. What does he leave to you? | The decision | The bill | The blame | The answer to a riddle | “As your wish is.”
+
+= The village teacher | Read a portrait built from joined sentences. | read
+voc: For the portrait
+  شاگرد | shāgird | pupil
+  عزت | izzat | respect, honor
+  فخر | faḵhr | pride
+  بوجھ | bojh | burden, load
+  مقصد | maqsad | aim, purpose
+  دور دراز | dūr darāz | far-off
+  قربانی | qurbānī | sacrifice
+voc: From the portrait
+  علم | ilm | knowledge
+  چرا | churā | steal, stem
+  پڑھاتے | paṛhāte | teach, several or with respect
+read: Master Karim
+  ماسٹر کریم وہ استاد تھے جنہوں نے ہمارے گاؤں کا اسکول بنایا۔ | māsṭar karīm voh ustād the jinhoñ ne hamāre gāoñ kā iskūl banāyā. | Master Karim was the teacher who built our village school.
+  جو بچے فیس نہیں دے سکتے تھے، انہیں وہ مفت پڑھاتے تھے۔ | jo bachche fīs nahīñ de sakte the, unheñ voh muft paṛhāte the. | The children who could not pay the fee, he taught free of charge.
+  وہ کہتے تھے کہ علم وہ دولت ہے جسے کوئی چرا نہیں سکتا۔ | voh kahte the ke ilm voh daulat hai jise koī churā nahīñ saktā. | He used to say that knowledge is a wealth no one can steal.
+  آج ان کے کئی شاگرد ڈاکٹر اور انجینئر ہیں۔ | āj un ke kaī shāgird ḍākṭar aur injiniyar haiñ. | Today several of his pupils are doctors and engineers.
+  جس نے بھی ان سے پڑھا، وہ ان کی عزت کرتا ہے۔ | jis ne bhī un se paṛhā, voh un kī izzat kartā hai. | Whoever studied with him respects him.
+sort: What does the text say?
+  True: He built the school. ; Poor children paid nothing. ; Some pupils became doctors.
+  False: He taught in a city. ; He said that wealth is knowledge anyone can steal.
+gap: Choose the word that fits.
+  وہ استاد [جنہوں] نے ہمیں پڑھایا، چلے گئے۔ | جس | جو = The teacher who taught us has gone.
+  مجھے اپنے ملک پر [فخر] ہے۔ | بوجھ | مقصد = I am proud of my country.
+build: Put the words in order.
+  علم وہ دولت ہے جو کم نہیں ہوتی۔ | ilm voh daulat hai jo kam nahīñ hotī. | Knowledge is a wealth that does not shrink.
+  ہم ان کی عزت کرتے ہیں۔ | ham un kī izzat karte haiñ. | We respect him.
+? {جس نے بھی} adds {بھی} to “who”. What does it make? | Whoever, no matter who | Who else | Who also came | Nobody | {جو بھی}, {جب بھی}, {جہاں بھی} work the same way.
+
+= Because, therefore | Give causes and results.
+|Cause first|Result first
+|{چونکہ بارش تھی، اس لیے ہم نہیں گئے۔}|{ہم نہیں گئے کیونکہ بارش تھی۔}
+{چونکہ} “since” opens the sentence and is answered by {اس لیے}. {کیونکہ} “because” comes in the middle.
+voc: Cause and effect
+  چونکہ | chūñke | since, as
+  لہٰذا | lihāzā | hence, therefore, formal
+  کی وجہ سے | kī vajah se | because of
+  نتیجے میں | natīje meñ | as a result
+  سیلاب | sailāb | flood
+  تاخیر | tāḵhīr | delay, formal
+build: Put the words in order.
+  چونکہ آج چھٹی ہے، اس لیے دفتر بند ہے۔ | chūñke āj chhuṭṭī hai, is liye daftar band hai. | Since today is a holiday, the office is closed.
+  دھند کی وجہ سے فلائٹ لیٹ ہے۔ | dhund kī vajah se flāiṭ leṭ hai. | The flight is late because of fog.
+  میں نہیں آیا کیونکہ میں بیمار تھا۔ | maiñ nahīñ āyā kyoñke maiñ bīmār thā. | I did not come because I was ill. (a man)
+gap: Choose the word that fits.
+  سیلاب [کی وجہ سے] سڑک بند ہے۔ | کیونکہ | چونکہ = The road is closed because of the flood.
+  وہ بیمار ہے، [لہٰذا] نہیں آئے گا۔ | کیونکہ | تاکہ = He is ill, hence he will not come.
+sort: What follows the word?
+  A noun comes before it: {کی وجہ سے} ; {کے نتیجے میں}
+  A whole sentence follows: {کیونکہ} ; {چونکہ}
+? Which word would you find in a formal letter? | {لہٰذا} | {تو} | {پھر} | {بس} | It closes an argument: hence.
+
+= Although, still | Set one fact against another.
+{اگرچہ} “although” opens, and {پھر بھی}, {تاہم} or {لیکن} answers: “although it was cold, still he went out”.
+voc: Against expectation
+  اگرچہ | agarche | although
+  حالانکہ | hālāñke | even though
+  پھر بھی | phir bhī | still, even so
+  تاہم | tāham | however, formal
+  کے باوجود | ke bāvajūd | in spite of
+  بلکہ | balke | but rather
+build: Put the words in order.
+  اگرچہ وہ غریب ہے، پھر بھی خوش ہے۔ | agarche voh ġarīb hai, phir bhī ḵhush hai. | Although he is poor, he is still happy.
+  بارش کے باوجود میچ ہوا۔ | bārish ke bāvajūd maich huā. | The match took place in spite of the rain.
+  وہ سست نہیں بلکہ بیمار ہے۔ | voh sust nahīñ balke bīmār hai. | He is not lazy but ill.
+gap: Choose the word that fits.
+  وہ نہیں آیا [حالانکہ] اس نے وعدہ کیا تھا۔ | کیونکہ | تاکہ = He did not come even though he had promised.
+  یہ لال نہیں [بلکہ] سرخ ہے۔ | لہٰذا | چونکہ = This is not lāl but surḵh.
+match: Match the word and its job.
+  {بلکہ} = corrects a “not”
+  {کے باوجود} = follows a noun
+  {اگرچہ} = opens a concession
+  {پھر بھی} = answers a concession
+? {محنت کے باوجود وہ فیل ہو گیا}. What is surprising? | He failed after hard work | He passed without work | He did not try | He worked too late | In spite of his effort.
+
+= Either, neither, both | Balance two choices.
+|Meaning|Pattern|Example
+|either ... or|{یا تو ... یا}|{یا تو چائے پیو یا پانی}
+|neither ... nor|{نہ ... نہ}|{نہ چائے ہے نہ پانی}
+|both ... and|{... بھی ... بھی}|{چائے بھی ہے، پانی بھی}
+|not only ... but also|{نہ صرف ... بلکہ ... بھی}|{وہ نہ صرف شاعر بلکہ استاد بھی ہے}
+> With {نہ ... نہ} there is no {نہیں}.
+voc: In balance
+  یا تو | yā to | either
+  نہ صرف | na sirf | not only
+  چاہے | chāhe | whether, no matter
+  دونوں | donoñ | both
+  فیصلہ | faisla | decision
+  انتخاب | intiḵhāb | choice, election
+build: Put the words in order.
+  نہ وہ آیا نہ اس کا فون۔ | na voh āyā na us kā fon. | Neither he came nor his call.
+  یا تو آج آؤ یا کل۔ | yā to āj āo yā kal. | Come either today or tomorrow.
+  چاہے بارش ہو، ہم جائیں گے۔ | chāhe bārish ho, ham jāeñge. | Even if it rains, we will go.
+gap: Choose the word that fits.
+  وہ [نہ صرف] ڈاکٹر بلکہ مصنف بھی ہے۔ | یا تو | چاہے = He is not only a doctor but also an author.
+  میرے پاس نہ وقت ہے [نہ] پیسے۔ | یا | بھی = I have neither time nor money.
+spot: Which lines have a mistake?
+  {نہ گرمی ہے نہ سردی۔}
+  * {نہ وہ نہیں آیا نہ فون کیا۔} :: {نہ ... نہ} already denies. Drop {نہیں}.
+  {چائے بھی لاؤ، پانی بھی۔}
+? {نہ گھر کا نہ گھاٹ کا} is said of someone who belongs nowhere. Which pattern is it? | Neither, nor | Either, or | Not only, but also | Both, and | “Neither of the house nor of the washing place.”
+
+= While and since | Set events side by side.
+Double the {تے} form for something done along the way: {چلتے چلتے} “while walking”. Add {ہوئے} for the state someone is in: {ہنستے ہوئے} “laughing”.
+voc: At the same time
+  جبکہ | jabke | whereas, while
+  چلتے چلتے | chalte chalte | while walking
+  ہنستے ہوئے | hañste hue | laughing, with a laugh
+  کے دوران | ke daurān | during
+  جب سے | jab se | ever since
+  اس کے برعکس | us ke baraks | on the contrary
+  مسلسل | musalsal | continuous
+build: Put the words in order.
+  اس نے ہنستے ہوئے جواب دیا۔ | us ne hañste hue javāb diyā. | He answered with a laugh.
+  چلتے چلتے ہم دریا تک پہنچ گئے۔ | chalte chalte ham daryā tak pahuñch gae. | Walking along, we came to the river.
+  جب سے وہ گئی ہے، گھر خاموش ہے۔ | jab se voh gaī hai, ghar ḵhāmosh hai. | Ever since she left, the house is silent.
+gap: Choose the word that fits.
+  لاہور گرم ہے [جبکہ] مری ٹھنڈا ہے۔ | جب سے | کے دوران = Lahore is hot whereas Murree is cold.
+  میں نے اسے روتے [ہوئے] دیکھا۔ | رہے | گئے = I saw him crying.
+sort: Contrast or time?
+  Contrast: {جبکہ} ; {اس کے برعکس}
+  Time: {جب سے} ; {کے دوران}
+? {کھاتے کھاتے بولو مت}. What is the advice? | Do not talk while eating | Do not eat while standing | Eat before you speak | Say when you are full | The doubled form is “while”.
+
+= A letter to the editor | Read an argument and trace its links. | read
+voc: For the letter
+  مدیر | mudīr | editor
+  توجہ | tavajjo | attention
+  آلودگی | ālūdgī | pollution
+  درپیش | darpesh | facing, at hand
+  شہری | shahrī | citizen
+  حکومت | hukūmat | government
+  اقدامات | iqdāmāt | measures, steps
+voc: From the letter
+  اہم | aham | important
+  درخواست | darḵhāst | request, application
+  بڑھ | baṛh | grow, increase, stem
+read: Our air
+  جناب مدیر، میں آپ کی توجہ ایک اہم مسئلے کی طرف دلانا چاہتی ہوں۔ | janāb mudīr, maiñ āp kī tavajjo ek aham masle kī taraf dilānā chāhtī hūñ. | Dear editor, I would like to draw your attention to an important problem.
+  چونکہ گاڑیاں ہر سال بڑھ رہی ہیں، اس لیے شہر کی ہوا خراب ہو رہی ہے۔ | chūñke gāṛiyāñ har sāl baṛh rahī haiñ, is liye shahr kī havā ḵharāb ho rahī hai. | Since the number of cars grows every year, the city’s air is getting worse.
+  اگرچہ حکومت نے کچھ اقدامات کیے ہیں، تاہم وہ کافی نہیں۔ | agarche hukūmat ne kuchh iqdāmāt kie haiñ, tāham voh kāfī nahīñ. | Although the government has taken some measures, they are not enough.
+  نہ صرف بچے بلکہ بوڑھے بھی بیمار ہو رہے ہیں۔ | na sirf bachche balke būṛhe bhī bīmār ho rahe haiñ. | Not only children but also the old are falling ill.
+  لہٰذا میری درخواست ہے کہ بسیں بڑھائی جائیں۔ | lihāzā merī darḵhāst hai ke baseñ baṛhāī jāeñ. | Hence my request is that the number of buses be increased.
+order: Put the argument in order.
+  Ask for attention
+  Give the cause
+  Admit what has been done
+  Show who suffers
+  Make a request
+match: What does the word do in the letter?
+  {چونکہ} = gives the cause
+  {اگرچہ} = admits a point
+  {نہ صرف} = widens the problem
+  {لہٰذا} = draws the conclusion
+gap: Choose the word that fits.
+  میری ایک [درخواست] ہے۔ | آلودگی | حکومت = I have a request.
+  یہ بہت [اہم] سوال ہے۔ | مدیر | درپیش = This is a very important question.
+? What does the writer ask for? | More buses | Fewer children on the street | A new hospital | Higher prices for cars | The last sentence holds the request.
+
+= Real conditions | Say what follows if something is true.
+|Kind|After {اگر}|After {تو}
+|general truth|{اگر پانی گرم کرو}|{تو بھاپ بنتی ہے}
+|open future|{اگر وہ آیا} or {اگر وہ آئے}|{تو میں بتاؤں گا}
+|sure future|{اگر وہ آئے گا}|{تو میں بتاؤں گا}
+voc: On condition
+  شرط | shart | condition, bet
+  بشرطیکہ | basharteke | provided that
+  صورت | sūrat | case, form, face
+  بھاپ | bhāp | steam
+  ضمانت | zamānat | guarantee, bail
+  منظوری | manzūrī | approval
+build: Put the words in order.
+  اگر وہ آئے تو مجھے بتانا۔ | agar voh āe to mujhe batānā. | If he comes, let me know.
+  میں آؤں گا بشرطیکہ بارش نہ ہو۔ | maiñ āūñgā basharteke bārish na ho. | I will come, provided it does not rain. (a man)
+  اس صورت میں ہم کل جائیں گے۔ | is sūrat meñ ham kal jāeñge. | In that case we will go tomorrow.
+gap: Choose the word that fits.
+  میری ایک [شرط] ہے۔ | بھاپ | منظوری = I have one condition.
+  اگر تم چاہو [تو] ہم چلیں۔ | کہ | ورنہ = If you like, let us go.
+? In an “if” sentence, how do you deny in the first half? | With {نہ} | With {نہیں} only | With {مت} | With {بلکہ} | {اگر وہ نہ آئے}. In speech {نہیں} is heard too.
+order: Build “If it does not rain, I will come”.
+  {اگر}
+  {بارش}
+  {نہ ہو}
+  {تو}
+  {میں آؤں گا}
+
+= If I were | Imagine what is not so.
+For something unreal, use the {تا} form in both halves without {ہے}: {اگر میں امیر ہوتا تو گھر خریدتا} “If I were rich, I would buy a house.”
+voc: In another world
+  ہوتا | hotā | were, would be, a man
+  ہوتی | hotī | were, would be, a woman
+  خریدتا | ḵharīdtā | would buy, buys, a man
+  پرندہ | parinda | bird
+  جادو | jādū | magic
+  طاقت | tāqat | strength
+  صدر | sadr | president
+build: Put the words in order.
+  اگر میں پرندہ ہوتا تو اڑ جاتا۔ | agar maiñ parinda hotā to uṛ jātā. | If I were a bird, I would fly away. (a man)
+  اگر وقت ہوتا تو ہم رکتے۔ | agar vaqt hotā to ham rukte. | If there were time, we would stay.
+  کاش میں صدر ہوتی! | kāsh maiñ sadr hotī! | If only I were president! (a woman)
+sort: Possible or unreal?
+  Possible: {اگر وہ آئے تو} ; {اگر بارش ہوئی تو}
+  Unreal: {اگر میں بادشاہ ہوتا تو} ; {اگر وہ یہاں ہوتی تو}
+gap: Choose the form.
+  اگر میرے پاس پیسے [ہوتے] تو میں گاڑی خریدتا۔ | ہوں گے | ہیں = If I had money, I would buy a car.
+  اگر تم میری جگہ ہوتے تو کیا [کرتے]؟ | کرو گے | کیا = What would you do if you were in my place?
+? {اگر وہ یہاں ہوتا}. Where is he? | Not here | Here | On his way | Nobody asks | The {تا} form tells you it is unreal.
+
+= If I had known | Speak of a past that did not happen.
+Add {ہوتا} to the past form: {اگر تم نے بتایا ہوتا تو میں آ جاتا} “If you had told me, I would have come.” In everyday speech the plain {تا} form often serves for this as well.
+voc: Too late
+  بتایا ہوتا | batāyā hotā | had told
+  پچھتانا | pachhtānā | to regret
+  پچھتاوا | pachhtāvā | remorse
+  بروقت | barvaqt | in time
+  بچ جاتا | bach jātā | would have been saved, a man
+  چھوٹ گئی | chhūṭ gaī | was missed, slipped away, feminine
+  افسوس ہے | afsos hai | it is a pity
+build: Put the words in order.
+  اگر تم نے بتایا ہوتا تو میں آ جاتا۔ | agar tum ne batāyā hotā to maiñ ā jātā. | If you had told me, I would have come. (a man)
+  گاڑی چھوٹ گئی۔ | gāṛī chhūṭ gaī. | The train was missed.
+  ڈاکٹر بروقت آتا تو وہ بچ جاتا۔ | ḍākṭar barvaqt ātā to voh bach jātā. | Had the doctor come in time, he would have been saved.
+gap: Choose the word that fits.
+  اگر ہم جلدی نکلتے تو گاڑی نہ [چھوٹتی]۔ | چھوٹے گی | چھوٹی ہے = If we had left early, we would not have missed the train.
+  مجھے [افسوس] ہے کہ میں نہیں آ سکا۔ | شرط | جادو = I am sorry that I could not come.
+sort: What really happened?
+  He came: {اگر وہ نہ آیا ہوتا}
+  He did not come: {اگر وہ آیا ہوتا} ; {کاش وہ آتا}
+? {اگر تم نے پڑھا ہوتا تو پاس ہو جاتے}. What happened? | You did not study and did not pass | You studied and passed | You studied but failed | The exam is tomorrow | Both halves are the reverse of the facts.
+
+= Unless, in case, even if | Handle the harder conditions.
+|Meaning|Pattern
+|unless|{جب تک ... نہ} or {اگر ... نہ ... تو}
+|even if|{چاہے}, {خواہ}, or {اگر ... بھی}
+|in case|{کہیں ایسا نہ ہو کہ} lest it happen that
+|otherwise|{ورنہ}, {نہیں تو}
+voc: Harder links
+  خواہ | ḵhvāh | whether, even if, formal
+  نہیں تو | nahīñ to | otherwise, everyday
+  ایسا | aisā | such, like this
+  کہیں ایسا نہ ہو | kahīñ aisā na ho | lest it happen
+  مبادا | mabādā | lest, literary
+  ہرگز | hargiz | ever, at all, with a negative
+build: Put the words in order.
+  جلدی کرو، نہیں تو دیر ہو جائے گی۔ | jaldī karo, nahīñ to der ho jāegī. | Hurry, otherwise it will get late.
+  کہیں ایسا نہ ہو کہ وہ بھول جائے۔ | kahīñ aisā na ho ke voh bhūl jāe. | Let us hope he does not forget.
+  میں ہرگز نہیں مانوں گا۔ | maiñ hargiz nahīñ mānūñgā. | I will never agree. (a man)
+gap: Choose the word that fits.
+  [چاہے] کچھ بھی ہو، میں آؤں گی۔ | نہیں تو | مبادا = Whatever happens, I will come. (a woman)
+  چھتری لے جاؤ، [کہیں] ایسا نہ ہو کہ بارش ہو جائے۔ | ہرگز | خواہ = Take an umbrella, in case it rains.
+sort: Everyday or formal?
+  Everyday: {نہیں تو} ; {چاہے}
+  Formal: {خواہ} ; {مبادا} ; {بشرطیکہ}
+? {جب تک تم معافی نہ مانگو، میں بات نہیں کروں گی}. What is needed? | An apology | A gift | More time | A phone call | “Unless you apologize, I will not talk.”
+
+= The wish and the fish | Read a tale full of conditions. | texts
+voc: For the tale
+  مچھیرا | machherā | fisherman
+  جال | jāl | net
+  سنہری | sunahrī | golden
+  خواہش | ḵhvāhish | wish
+  جھونپڑی | jhoñpṛī | hut
+  لالچ | lālach | greed
+  لہر | lahr | wave
+voc: From the tale
+  پوری کرنا | pūrī karnā | to fulfil
+  مانگا | māñgā | asked for
+  کہا ماننا | kahā mānnā | to obey
+read: The golden fish
+  ایک مچھیرے کے جال میں سنہری مچھلی آ گئی۔ | ek machhere ke jāl meñ sunahrī machhlī ā gaī. | A golden fish came into a fisherman’s net.
+  مچھلی بولی، اگر تم مجھے چھوڑ دو تو میں تمہاری ہر خواہش پوری کروں گی۔ | machhlī bolī, agar tum mujhe chhoṛ do to maiñ tumhārī har ḵhvāhish pūrī karūñgī. | The fish said, if you let me go, I will fulfil your every wish.
+  اس کی بیوی نے نیا گھر مانگا، پھر محل مانگا۔ | us kī bīvī ne nayā ghar māñgā, phir mahal māñgā. | His wife asked for a new house, then for a palace.
+  آخر اس نے کہا، میں چاہتی ہوں کہ سورج بھی میرا کہا مانے۔ | āḵhir us ne kahā, maiñ chāhtī hūñ ke sūraj bhī merā kahā māne. | In the end she said, I want even the sun to obey me.
+  ایک بڑی لہر آئی اور سب کچھ لے گئی۔ | ek baṛī lahr āī aur sab kuchh le gaī. | A great wave came and took everything away.
+  مچھیرا پھر اپنی پرانی جھونپڑی میں بیٹھا تھا۔ | machherā phir apnī purānī jhoñpṛī meñ baiṭhā thā. | The fisherman was sitting in his old hut again.
+  اگر وہ لالچ نہ کرتی تو آج بھی محل میں ہوتی۔ | agar voh lālach na kartī to āj bhī mahal meñ hotī. | Had she not been greedy, she would still be in the palace.
+order: Put her wishes and their end in order.
+  A new house
+  A palace
+  Power over the sun
+  The old hut again
+gap: Choose the word that fits.
+  لالچ [بری] بلا ہے۔ | سنہری | پوری = Greed is an evil thing.
+  میری ایک [خواہش] ہے۔ | لہر | جال = I have one wish.
+build: Put the words in order.
+  اس کی ہر خواہش پوری ہوئی۔ | us kī har ḵhvāhish pūrī huī. | Her every wish was fulfilled.
+  اگر میں لالچ نہ کرتا تو خوش ہوتا۔ | agar maiñ lālach na kartā to ḵhush hotā. | Had I not been greedy, I would be happy. (a man)
+? Which sentence of the tale is unreal? | The last one | The first one | The one about the wave | The one about the net | She was greedy, and she is not in the palace.
+
+= He said that | Report speech in more than one way.
+Urdu keeps the speaker’s own words after {کہ}. Written Urdu can also report indirectly: {اس نے بتایا کہ وہ بیمار ہے}. Both are found. When it is not clear who {وہ} is, keep the exact words.
+voc: Verbs of saying
+  عرض کیا | arz kiyā | said humbly
+  فرمایا | farmāyā | said, of a respected person
+  دعویٰ | dāvā | claim
+  اعتراف | etirāf | admission, confession
+  تصدیق | tasdīq | confirmation
+  وضاحت | vazāhat | explanation, clarification
+voc: One adjective
+  قیمتی | qīmtī | precious
+  سچا | sachchā | truthful, true
+  واضح | vāzeh | clear
+> Of yourself to an elder, say {میں نے عرض کیا}. Of the elder, say {انہوں نے فرمایا}. Never the other way round.
+build: Put the words in order.
+  دادا نے فرمایا کہ وقت قیمتی ہے۔ | dādā ne farmāyā ke vaqt qīmtī hai. | Grandfather said that time is precious.
+  اس نے اعتراف کیا کہ غلطی اس کی تھی۔ | us ne etirāf kiyā ke ġaltī us kī thī. | He admitted that the mistake was his.
+  پولیس نے خبر کی تصدیق کی۔ | polīs ne ḵhabar kī tasdīq kī. | The police confirmed the news.
+gap: Choose the word that fits.
+  استاد نے [فرمایا] کہ بیٹھ جاؤ۔ | عرض کیا | دعویٰ = The teacher said, sit down. (respect)
+  اس کا [دعویٰ] ہے کہ وہ سچا ہے۔ | فرمایا | تصدیق = He claims that he is truthful.
+sort: Who can use it of whom?
+  Of yourself: {عرض کرنا}
+  Of an elder: {فرمانا} ; {تشریف لانا}
+? {وزیر نے وضاحت کی}. What did the minister do? | He explained | He denied it | He resigned | He asked a question | {وضاحت} makes a thing clear.
+
+= He asked whether | Report questions and requests.
+A yes or no question is reported with {کیا} or {آیا}: {اس نے پوچھا کہ کیا میں ٹھیک ہوں}. A request uses {کہ} and the form without {گا}: {اس نے کہا کہ میں بیٹھ جاؤں}, or {سے کہا کہ}.
+voc: Asking and ordering
+  آیا | āyā | whether, formal; came
+  حکم | hukm | order
+  منع کیا | manā kiyā | forbade
+  اصرار | isrār | insistence
+  گزارش | guzārish | humble request
+  منت | minnat | pleading
+build: Put the words in order.
+  اس نے پوچھا کہ کیا ہم تیار ہیں۔ | us ne pūchhā ke kyā ham tayyār haiñ. | He asked whether we were ready.
+  ڈاکٹر نے کہا کہ میں آرام کروں۔ | ḍākṭar ne kahā ke maiñ ārām karūñ. | The doctor told me to rest.
+  امی نے باہر جانے سے منع کیا۔ | ammī ne bāhar jāne se manā kiyā. | Mom forbade going out.
+match: Match the verb and what is reported.
+  {پوچھا} = a question
+  {حکم دیا} = an order
+  {منع کیا} = a “do not”
+  {وعدہ کیا} = something he will do
+gap: Choose the word that fits.
+  اس نے مجھے جانے [سے] منع کیا۔ | کو | پر = He forbade me to go.
+  مہمان نے [اصرار] کیا کہ ہم بیٹھیں۔ | آیا | منت سے کم = The guest insisted that we sit.
+? Which small word follows the thing asked for in {میری گزارش ہے}? | {کہ} | {تو} | {تاکہ} | {جو} | {میری گزارش ہے کہ آپ آئیں}.
+
+= I think, I hope, I doubt | Express thoughts with the right verb form.
+After certainty use a plain form, after doubt or wish the form without {گا}.
+|Certain|{مجھے یقین ہے کہ وہ آئے گا}|I am sure he will come
+|Doubt|{مجھے شک ہے کہ وہ آئے}|I doubt he will come
+|Fear|{مجھے ڈر ہے کہ وہ نہ آئے}|I fear he may not come
+voc: States of mind
+  شک | shak | doubt
+  ڈر | ḍar | fear
+  اندازہ | andāza | estimate, guess
+  لگتا ہے | lagtā hai | it seems
+  میرے خیال میں | mere ḵhayāl meñ | in my opinion
+  ظاہر ہے | zāhir hai | it is obvious
+voc: To win
+  جیتو | jīto | win, to a friend
+  جیت | jīt | victory; win, stem
+  ہار | hār | defeat; necklace
+build: Put the words in order.
+  مجھے ڈر ہے کہ دیر نہ ہو جائے۔ | mujhe ḍar hai ke der na ho jāe. | I fear it may get late.
+  میرے خیال میں وہ سچ کہتا ہے۔ | mere ḵhayāl meñ voh sach kahtā hai. | In my opinion he tells the truth.
+  لگتا ہے کہ آج بارش ہو گی۔ | lagtā hai ke āj bārish hogī. | It seems that it will rain today.
+sort: How sure is the speaker?
+  Sure: {ظاہر ہے} ; {مجھے یقین ہے}
+  Unsure: {مجھے شک ہے} ; {میرا اندازہ ہے} ; {لگتا ہے}
+gap: Choose the word that fits.
+  مجھے [یقین] ہے کہ تم جیتو گے۔ | شک | ڈر = I am sure that you will win.
+  [ظاہر] ہے، وہ ناراض ہے۔ | اندازہ | خیال = Obviously he is cross.
+? After {مجھے ڈر ہے کہ}, why is there often a {نہ}? | The feared thing is wished away | The speaker is not afraid | It makes a question | {ڈر} is a negative word | {دیر نہ ہو جائے}: may it not get late.
+
+= News from a friend | Retell a conversation. | talk
+voc: Gossip
+  افواہ | afvāh | rumor
+  سنا ہے | sunā hai | I hear that
+  راز | rāz | secret
+  بقول | baqaul | according to
+  طلاق | talāq | divorce
+  ترقی | taraqqī | promotion, progress
+  تبادلہ | tabādla | transfer, exchange
+voc: Right here
+  یہیں | yahīñ | right here
+  وہیں | vahīñ | right there
+  تبھی | tabhī | just then, that is why
+talk: Have you heard?
+  Sara: سنا ہے کہ علی کی ترقی ہو گئی ہے۔ | sunā hai ke alī kī taraqqī ho gaī hai. | I hear that Ali has been promoted.
+  Umar: ہاں، بقول اس کے افسر کے، وہ سب سے محنتی ہے۔ | hāñ, baqaul us ke afsar ke, voh sab se mehnatī hai. | Yes, according to his boss, he is the most hard-working.
+  Sara: لیکن اس نے کہا تھا کہ اس کا تبادلہ کراچی ہو رہا ہے۔ | lekin us ne kahā thā ke us kā tabādla karāchī ho rahā hai. | But he said that he was being transferred to Karachi.
+  Umar: یہ صرف افواہ تھی۔ اس نے خود مجھ سے کہا کہ وہ یہیں رہے گا۔ | ye sirf afvāh thī. us ne ḵhud mujh se kahā ke voh yahīñ rahegā. | That was only a rumor. He told me himself that he would stay right here.
+  Sara: یہ راز تو نہیں؟ | ye rāz to nahīñ? | This is not a secret, is it?
+  Umar: نہیں، سب کو معلوم ہے۔ | nahīñ, sab ko mālūm hai. | No, everybody knows.
+sort: Fact or rumor?
+  Fact: the promotion ; he stays in the city
+  Rumor: the transfer to Karachi
+build: Put the words in order.
+  سنا ہے کہ وہ واپس آ گئے ہیں۔ | sunā hai ke voh vāpas ā gae haiñ. | I hear that they have come back.
+  یہ ہمارا راز ہے۔ | ye hamārā rāz hai. | This is our secret.
+gap: Choose the word that fits.
+  یہ سچ نہیں، [افواہ] ہے۔ | ترقی | تبادلہ = This is not true, it is a rumor.
+  [بقول] امی، خالہ کل آئیں گی۔ | طلاق | راز = According to Mom, my aunt will come tomorrow.
+? What does {یہ راز تو نہیں؟} expect? | The answer no | The answer yes | A long story | The name of a person | {تو} with a negative looks for reassurance.
+
+= The four friends | Read a longer fable with every kind of link. | texts
+voc: For the fable
+  ہرن | hiran | deer
+  کچھوا | kachhvā | turtle
+  چوہا | chūhā | mouse, rat
+  شکاری | shikārī | hunter
+  پھنس | phañs | get caught, stem
+  رسی | rassī | rope
+  اتحاد | ittihād | unity
+  قید | qaid | captivity
+voc: From the fable
+  گہرے | gahre | deep, close, several
+  اکیلا | akelā | alone, a man
+  کٹی | kaṭī | was cut, feminine
+read: The deer in the net
+  ایک جنگل میں ایک کوا، ایک چوہا، ایک کچھوا اور ایک ہرن رہتے تھے جو گہرے دوست تھے۔ | ek jangal meñ ek kavvā, ek chūhā, ek kachhvā aur ek hiran rahte the jo gahre dost the. | In a forest lived a crow, a mouse, a turtle and a deer who were close friends.
+  ایک دن ہرن شام تک واپس نہ آیا، حالانکہ وہ ہمیشہ وقت پر آتا تھا۔ | ek din hiran shām tak vāpas na āyā, hālāñke voh hamesha vaqt par ātā thā. | One day the deer did not come back by evening, although he always came on time.
+  کوے نے اڑ کر دیکھا کہ وہ شکاری کے جال میں پھنس گیا ہے۔ | kavve ne uṛ kar dekhā ke voh shikārī ke jāl meñ phañs gayā hai. | The crow flew up and saw that he was caught in a hunter’s net.
+  چونکہ چوہے کے دانت تیز تھے، اس لیے کوا اسے اٹھا کر لے گیا۔ | chūñke chūhe ke dāñt tez the, is liye kavvā use uṭhā kar le gayā. | Since the mouse had sharp teeth, the crow picked him up and carried him there.
+  جیسے ہی رسی کٹی، ہرن بھاگ گیا۔ | jaise hī rassī kaṭī, hiran bhāg gayā. | As soon as the rope was cut, the deer ran away.
+  اگر وہ اکیلا ہوتا تو قید سے نہ نکلتا۔ | agar voh akelā hotā to qaid se na nikaltā. | Had he been alone, he would not have escaped.
+order: Put the fable in order.
+  The deer does not come home.
+  The crow finds him in the net.
+  The crow brings the mouse.
+  The mouse cuts the rope.
+  The deer runs free.
+match: Which link is it?
+  {جو گہرے دوست تھے} = describes the noun
+  {حالانکہ} = against expectation
+  {چونکہ ... اس لیے} = cause and result
+  {جیسے ہی} = at that very moment
+  {اگر وہ اکیلا ہوتا} = an unreal condition
+gap: Choose the word that fits.
+  وہ [اکیلا] رہتا ہے۔ | گہرے | قید = He lives alone.
+  [اتحاد] میں طاقت ہے۔ | رسی | شکاری = In unity there is strength.
+build: Put the words in order.
+  ہرن جال میں پھنس گیا۔ | hiran jāl meñ phañs gayā. | The deer got caught in the net.
+  چوہے نے رسی کاٹ دی۔ | chūhe ne rassī kāṭ dī. | The mouse cut the rope.
+? What does the fable teach? | Friends save each other | Hunters are kind | Mice should stay at home | Speed is everything | {اتحاد میں طاقت ہے}.

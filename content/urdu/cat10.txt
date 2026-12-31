@@ -1,0 +1,633 @@
+= I have a complaint | Complain clearly and stay polite. | talk
+voc: At the counter
+  شکایت | shikāyat | complaint
+  رقم | raqam | sum of money
+  رسید | rasīd | receipt
+  تبدیل | tabdīl | changed, exchanged
+  خرابی | ḵharābī | defect, fault
+  فوری | faurī | immediate
+  انتظامیہ | intizāmiya | management
+voc: More for the counter
+  کیتلی | ketlī | kettle
+  مشین | mashīn | machine
+  یہ رہی | ye rahī | here it is, feminine
+talk: The broken kettle
+  Sara: معاف کیجیے گا، مجھے ایک شکایت ہے۔ | māf kījiyegā, mujhe ek shikāyat hai. | Excuse me, I have a complaint.
+  Clerk: جی فرمائیے۔ | jī farmāiye. | Yes, please tell me.
+  Sara: یہ کیتلی میں نے پرسوں خریدی تھی، لیکن کام نہیں کرتی۔ | ye ketlī maiñ ne parsoñ ḵharīdī thī, lekin kām nahīñ kartī. | I bought this kettle the day before yesterday, but it does not work.
+  Clerk: کیا آپ کے پاس رسید ہے؟ | kyā āp ke pās rasīd hai? | Do you have the receipt?
+  Sara: جی، یہ رہی۔ میں چاہتی ہوں کہ یا تو اسے تبدیل کر دیں یا رقم واپس کر دیں۔ | jī, ye rahī. maiñ chāhtī hūñ ke yā to ise tabdīl kar deñ yā raqam vāpas kar deñ. | Yes, here it is. I would like you either to exchange it or to refund the money.
+  Clerk: تکلیف کے لیے معذرت۔ ہم ابھی تبدیل کر دیتے ہیں۔ | taklīf ke liye māzirat. ham abhī tabdīl kar dete haiñ. | We apologize for the trouble. We will exchange it right away.
+> {معاف کیجیے گا} is softer than {معاف کیجیے}. The ending {گا} moves a request gently into the future.
+order: Build a good complaint.
+  Excuse yourself
+  Say that there is a problem
+  Give the facts and the date
+  Show the receipt
+  Say what you want
+gap: Choose the word that fits.
+  مجھے آپ سے ایک [شکایت] ہے۔ | رسید | رقم = I have a complaint to you.
+  یہ قمیض [تبدیل] کر دیں۔ | خرابی | فوری = Please exchange this shirt.
+build: Put the words in order.
+  اس مشین میں خرابی ہے۔ | is mashīn meñ ḵharābī hai. | There is a fault in this machine.
+  رقم کب واپس ملے گی؟ | raqam kab vāpas milegī? | When will I get the money back?
+? What does {جی فرمائیے} tell you? | Go ahead, I am listening | Go away please | Wait your turn | Sign here | “Please say”, with great respect.
+
+= It is not my fault | Defend yourself and shift no blame. | talk
+voc: Fault and blame
+  قصور | qasūr | fault
+  الزام | ilzām | accusation, blame
+  غلط فہمی | ġalat fahmī | misunderstanding
+  جان بوجھ کر | jān būjh kar | on purpose
+  ثبوت | subūt | proof
+  بے قصور | be qasūr | innocent
+  یقین دلانا | yaqīn dilānā | to assure
+voc: Without
+  بغیر | baġair | without
+  کے بغیر | ke baġair | without, after a noun
+  الزام لگانا | ilzām lagānā | to accuse
+talk: The scratched car
+  Neighbor: آپ نے میری گاڑی کو ٹکر ماری ہے! | āp ne merī gāṛī ko ṭakkar mārī hai! | You have hit my car!
+  Umar: مجھے افسوس ہے، لیکن میں نے ایسا نہیں کیا۔ | mujhe afsos hai, lekin maiñ ne aisā nahīñ kiyā. | I am sorry, but I did not do that.
+  Neighbor: تو پھر کس نے کیا؟ | to phir kis ne kiyā? | Then who did?
+  Umar: شاید کوئی غلط فہمی ہے۔ میری گاڑی دو دن سے مکینک کے پاس ہے۔ | shāyad koī ġalat fahmī hai. merī gāṛī do din se mikainik ke pās hai. | Perhaps there is a misunderstanding. My car has been at the mechanic’s for two days.
+  Neighbor: اوہ، معاف کیجیے۔ میں نے بغیر سوچے الزام لگا دیا۔ | oh, māf kījiye. maiñ ne baġair soche ilzām lagā diyā. | Oh, forgive me. I accused you without thinking.
+  Umar: کوئی بات نہیں، آئیے مل کر پوچھتے ہیں۔ | koī bāt nahīñ, āiye mil kar pūchhte haiñ. | Never mind, come, let us ask around together.
+sort: Does it calm or heat a quarrel?
+  Calms: {شاید غلط فہمی ہے} ; {آئیے مل کر دیکھتے ہیں}
+  Heats: {یہ آپ کا قصور ہے} ; {آپ جھوٹ بول رہے ہیں}
+build: Put the words in order.
+  اس میں میرا کوئی قصور نہیں۔ | is meñ merā koī qasūr nahīñ. | It is not my fault at all.
+  میں نے جان بوجھ کر نہیں کیا۔ | maiñ ne jān būjh kar nahīñ kiyā. | I did not do it on purpose.
+gap: Choose the word that fits.
+  آپ کے پاس کیا [ثبوت] ہے؟ | الزام | قصور = What proof do you have?
+  یہ صرف ایک [غلط فہمی] تھی۔ | ثبوت | رسید = It was only a misunderstanding.
+? {بغیر سوچے}: which form follows {بغیر}? | The past form in e | The bare stem | The {نا} form | The future | “Without having thought.”
+
+= At the bank and the office | Get through paperwork. | talk
+voc: Paperwork
+  کھاتہ | khāta | account
+  دستاویز | dastāvez | document
+  نقل | naql | copy
+  کوائف | kavāif | personal particulars
+  پُر کرنا | pur karnā | to fill in
+  مہر | mohr | stamp, seal
+  کھڑکی نمبر | khiṛkī nambar | window number
+voc: From the counter
+  مثلاً | masalan | for example
+  تقریباً | taqrīban | about, nearly
+  لگیں گے | lageñge | will take, of time, several
+talk: Opening an account
+  Ali: مجھے کھاتہ کھلوانا ہے۔ | mujhe khāta khulvānā hai. | I would like to open an account.
+  Clerk: یہ فارم پُر کیجیے اور شناختی کارڈ کی نقل لگائیے۔ | ye fārm pur kījiye aur shināḵhtī kārḍ kī naql lagāiye. | Please fill in this form and attach a copy of your identity card.
+  Ali: کیا کوئی اور دستاویز چاہیے؟ | kyā koī aur dastāvez chāhiye? | Is any other document needed?
+  Clerk: جی، گھر کے پتے کا ثبوت، مثلاً بجلی کا بل۔ | jī, ghar ke pate kā subūt, masalan bijlī kā bil. | Yes, proof of your home address, for example an electricity bill.
+  Ali: اس میں کتنے دن لگیں گے؟ | is meñ kitne din lageñge? | How many days will it take?
+  Clerk: تقریباً ایک ہفتہ۔ | taqrīban ek hafta. | About a week.
+match: Match the document and its use.
+  {شناختی کارڈ} = shows who you are
+  {بجلی کا بل} = shows where you live
+  {رسید} = shows that you paid
+  {نقل} = stays with the bank
+build: Put the words in order.
+  اس میں دو گھنٹے لگتے ہیں۔ | is meñ do ghanṭe lagte haiñ. | It takes two hours.
+  فارم پر مہر لگوائیے۔ | fārm par mohr lagvāiye. | Please get the form stamped.
+gap: Choose the word that fits.
+  یہ فارم [پُر] کریں۔ | مہر | نقل = Please fill in this form.
+  کام میں [تقریباً] تین دن لگیں گے۔ | مثلاً | یا تو = The work will take about three days.
+? How does Urdu say that something “takes” time? | Time attaches, {لگنا} | Time is eaten, {کھانا} | Time is taken, {لینا} only | Time goes up, {چڑھنا} | {دو دن لگے}: it took two days.
+
+= Lost at the airport | Solve a travel problem step by step. | talk
+voc: Travel trouble
+  سامان گم | sāmān gum | lost luggage
+  پاسپورٹ | pāsporṭ | passport
+  متعلقہ | mutaalliqa | concerned, relevant
+  عملہ | amla | staff
+  حلیہ | huliya | description, looks
+  رابطہ | rābta | contact
+  متبادل | mutabādil | alternative
+  زمرہ | zumra | category
+voc: To describe a thing
+  بیگ | baig | bag
+  سائز | sāiz | size
+  درمیانے | darmiyāne | middle, medium, before a small word
+talk: One bag is missing
+  Maryam: میرا ایک بیگ نہیں ملا۔ | merā ek baig nahīñ milā. | One of my bags has not come.
+  Officer: بیگ کا حلیہ بتائیے۔ | baig kā huliya batāiye. | Please describe the bag.
+  Maryam: کالے رنگ کا ہے، درمیانے سائز کا، اور اس پر لال ربن ہے۔ | kāle rang kā hai, darmiyāne sāiz kā, aur us par lāl riban hai. | It is black, medium-sized, and has a red ribbon on it.
+  Officer: یہ فارم پُر کر کے متعلقہ دفتر میں دے دیں۔ | ye fārm pur kar ke mutaalliqa daftar meñ de deñ. | Fill in this form and hand it in at the office concerned.
+  Maryam: آپ مجھ سے رابطہ کیسے کریں گے؟ | āp mujh se rābta kaise kareñge? | How will you contact me?
+  Officer: جیسے ہی بیگ ملے گا، ہم فون کریں گے۔ | jaise hī baig milegā, ham fon kareñge. | As soon as the bag is found, we will call.
+gap: Choose the word that fits.
+  آپ سے [رابطہ] کیسے ہو سکتا ہے؟ | عملہ | حلیہ = How can one contact you?
+  کوئی [متبادل] فلائٹ ہے؟ | متعلقہ | پاسپورٹ = Is there an alternative flight?
+build: Put the words in order.
+  میرا پاسپورٹ چوری ہو گیا ہے۔ | merā pāsporṭ chorī ho gayā hai. | My passport has been stolen.
+  عملہ بہت مددگار تھا۔ | amla bahut madadgār thā. | The staff was very helpful.
+order: Report a lost bag.
+  Go to the counter
+  Describe the bag
+  Fill in the form
+  Leave your number
+  Wait for the call
+? {نیلے رنگ کا بیگ}: how is the color said here? | “A bag of blue color” | “A bag that turned blue” | “The bag of Mr. Blue” | “A bag for blue things” | {کس رنگ کا؟} asks for it.
+
+= The landlord’s promise | Read a chain of messages about a repair. | read
+voc: For the messages
+  یاد دہانی | yād dihānī | reminder
+  مستری | mistrī | craftsman, repairman
+  ٹال مٹول | ṭāl maṭol | putting off, stalling
+  مجبوراً | majbūran | having no choice
+  قانونی | qānūnī | legal
+  بالآخر | bilāḵhir | at long last
+  تعاون | taāvun | cooperation
+voc: Polite formulas
+  محترم | mohtaram | respected, dear Sir
+  براہ کرم | barāh-e karam | kindly, please
+  کاٹ | kāṭ | cut, deduct, stem
+read: Four messages
+  محترم، چھت دو ہفتے سے ٹپک رہی ہے۔ براہ کرم مستری بھیج دیں۔ | mohtaram, chhat do hafte se ṭapak rahī hai. barāh-e karam mistrī bhej deñ. | Dear Sir, the roof has been dripping for two weeks. Kindly send a repairman.
+  آپ نے فرمایا تھا کہ مستری پیر کو آئے گا، لیکن کوئی نہیں آیا۔ | āp ne farmāyā thā ke mistrī pīr ko āegā, lekin koī nahīñ āyā. | You said that the repairman would come on Monday, but nobody came.
+  یہ تیسری یاد دہانی ہے۔ اگر کام اس ہفتے نہ ہوا تو مجبوراً میں خود کروا کر رقم کرائے سے کاٹ لوں گی۔ | ye tīsrī yād dihānī hai. agar kām is hafte na huā to majbūran maiñ ḵhud karvā kar raqam kirāe se kāṭ lūñgī. | This is the third reminder. If the work is not done this week, I will be forced to have it done myself and deduct the sum from the rent.
+  بالآخر کام ہو گیا۔ آپ کے تعاون کا شکریہ۔ | bilāḵhir kām ho gayā. āp ke taāvun kā shukriya. | The work has at last been done. Thank you for your cooperation.
+order: How does the tone change?
+  A polite request
+  A reminder of the promise
+  A deadline with consequences
+  Thanks
+sort: Friendly or firm?
+  Friendly: {براہ کرم} ; {آپ کے تعاون کا شکریہ}
+  Firm: {یہ تیسری یاد دہانی ہے} ; {ورنہ قانونی راستہ لیں گے}
+gap: Choose the word that fits.
+  [براہ کرم] دروازہ بند رکھیں۔ | بالآخر | مجبوراً = Kindly keep the door closed.
+  وہ ہر بار [ٹال مٹول] کرتا ہے۔ | یاد دہانی | مستری = He puts it off every time.
+build: Put the words in order.
+  آپ کے تعاون کا شکریہ۔ | āp ke taāvun kā shukriya. | Thank you for your cooperation.
+  بالآخر مستری آ گیا۔ | bilāḵhir mistrī ā gayā. | At long last the repairman came.
+? Why does she write {مجبوراً}? | She has no other choice | She is glad to do it | She was ordered to | She has done it before | The landlord’s delay forces her.
+
+= In my opinion | Give and ask for opinions. | talk
+voc: Opinions
+  نقطہ نظر | nuqta-e nazar | point of view
+  میری نظر میں | merī nazar meñ | in my eyes
+  اتفاق | ittifāq | agreement, coincidence
+  اختلاف | iḵhtilāf | disagreement
+  فائدہ | fāida | benefit
+  نقصان | nuqsān | loss, harm
+  دلیل | dalīl | argument, reason
+voc: More for the talk below
+  درست | durust | correct, right
+  مگر | magar | but
+  بات | bāt | thing said, point
+talk: City or village?
+  Ali: میری نظر میں گاؤں کی زندگی بہتر ہے۔ | merī nazar meñ gāoñ kī zindagī behtar hai. | In my eyes village life is better.
+  Sara: مجھے آپ سے اختلاف ہے۔ شہر میں زیادہ موقعے ہیں۔ | mujhe āp se iḵhtilāf hai. shahr meñ zyāda mauqe haiñ. | I disagree with you. There are more opportunities in the city.
+  Ali: یہ درست ہے، مگر سکون کا کیا؟ | ye durust hai, magar sukūn kā kyā? | That is right, but what about peace and quiet?
+  Sara: اس بات سے میں اتفاق کرتی ہوں۔ | is bāt se maiñ ittifāq kartī hūñ. | On that point I agree.
+  Umar: دونوں کے اپنے فائدے اور نقصان ہیں۔ | donoñ ke apne fāide aur nuqsān haiñ. | Both have their own advantages and drawbacks.
+sort: Agree or disagree?
+  Agree: {آپ درست فرماتے ہیں} ; {میں متفق ہوں}
+  Disagree: {مجھے اختلاف ہے} ; {ایسا نہیں ہے}
+build: Put the words in order.
+  میں آپ سے اتفاق کرتا ہوں۔ | maiñ āp se ittifāq kartā hūñ. | I agree with you. (a man)
+  اس کا کیا فائدہ ہے؟ | is kā kyā fāida hai? | What is the use of it?
+gap: Choose the word that fits.
+  آپ کی [دلیل] کمزور ہے۔ | نقصان | اتفاق سے = Your argument is weak.
+  میں آپ [سے] متفق ہوں۔ | کو | پر = I agree with you.
+? {اتفاق} is agreement. What does {اتفاق سے} mean? | By chance | By force | By agreement of all | By mistake only | {اتفاق سے ہم ملے}: we met by chance.
+
+= On the other hand | Weigh both sides. | talk
+voc: Weighing
+  ایک طرف | ek taraf | on the one hand
+  دوسری طرف | dūsrī taraf | on the other hand
+  بلا شبہ | bilā shuba | without doubt
+  البتہ | albatta | though, however
+  مجموعی طور پر | majmūī taur par | on the whole
+  نسبتاً | nisbatan | relatively
+  پہلو | pahlū | side, aspect
+voc: Set times
+  مقرر | muqarrar | fixed, appointed
+  ماں باپ | māñ bāp | parents
+  والدین | vālidain | parents, formal
+read: Should children have phones?
+  ایک طرف فون سے بچے بہت کچھ سیکھتے ہیں۔ | ek taraf fon se bachche bahut kuchh sīkhte haiñ. | On the one hand children learn a lot from the phone.
+  دوسری طرف وہ باہر کھیلنا چھوڑ دیتے ہیں۔ | dūsrī taraf voh bāhar khelnā chhoṛ dete haiñ. | On the other hand they stop playing outside.
+  بلا شبہ فون مفید ہے، البتہ وقت مقرر ہونا چاہیے۔ | bilā shuba fon mufīd hai, albatta vaqt muqarrar honā chāhiye. | Without doubt the phone is useful, though there should be a fixed time.
+  مجموعی طور پر فیصلہ ماں باپ کا ہے۔ | majmūī taur par faisla māñ bāp kā hai. | On the whole the decision is the parents’.
+sort: For or against the phone?
+  For: children learn from it
+  Against: they stop playing outside
+gap: Choose the word that fits.
+  مسئلے کا ہر [پہلو] دیکھنا چاہیے۔ | نسبتاً | البتہ = One should look at every side of the problem.
+  یہ گھر [نسبتاً] سستا ہے۔ | پہلو | ایک طرف = This house is relatively cheap.
+build: Put the words in order.
+  مجموعی طور پر فلم اچھی تھی۔ | majmūī taur par film achchhī thī. | On the whole the film was good.
+  البتہ ایک مسئلہ باقی ہے۔ | albatta ek maslā bāqī hai. | One problem remains, though.
+? {البتہ} usually comes after praise or agreement. What does it bring? | A limit or a “but” | More praise | A question | A new topic | It takes a little back.
+
+= Let me persuade you | Convince without pushing. | talk
+voc: To persuade
+  قائل | qāil | convinced
+  آزما | āzmā | try, test, stem
+  دراصل | darasl | in fact, actually
+  سوچیے | sochiye | please think
+  یقین کیجیے | yaqīn kījiye | please believe me
+  ہرج | harj | harm, in “no harm in it”
+  موقع دینا | mauqā denā | to give a chance
+voc: On the mountain
+  پہاڑ | pahāṛ | mountain
+  جھیل | jhīl | lake
+  نظر آنا | nazar ānā | to be visible
+talk: Come hiking
+  Umar: ہمارے ساتھ پہاڑ پر چلو! | hamāre sāth pahāṛ par chalo! | Come up the mountain with us!
+  Ali: مجھے پیدل چلنا پسند نہیں۔ | mujhe paidal chalnā pasand nahīñ. | I do not like walking.
+  Umar: دراصل راستہ بہت آسان ہے، اور اوپر سے جھیل نظر آتی ہے۔ | darasl rāsta bahut āsān hai, aur ūpar se jhīl nazar ātī hai. | Actually the path is very easy, and from the top you can see a lake.
+  Ali: اگر میں تھک گیا تو؟ | agar maiñ thak gayā to? | And if I get tired?
+  Umar: تو ہم رک جائیں گے۔ ایک بار آزما کر تو دیکھو! | to ham ruk jāeñge. ek bār āzmā kar to dekho! | Then we will stop. Just try it once!
+  Ali: چلو، تم نے مجھے قائل کر لیا۔ | chalo, tum ne mujhe qāil kar liyā. | All right, you have convinced me.
+order: How does Umar win him over?
+  He invites.
+  He makes it sound easy.
+  He names a reward.
+  He answers the worry.
+  He asks for just one try.
+build: Put the words in order.
+  آزمانے میں کیا ہرج ہے؟ | āzmāne meñ kyā harj hai? | What harm is there in trying?
+  یہاں سے پہاڑ نظر آتے ہیں۔ | yahāñ se pahāṛ nazar āte haiñ. | The mountains can be seen from here.
+gap: Choose the word that fits.
+  میں آپ کی بات سے [قائل] ہوں۔ | ہرج | جھیل = I am convinced by what you say.
+  [دراصل] میں تھکا ہوا ہوں۔ | یقین کیجیے کہ نہ | آزما = Actually I am tired.
+? What does {تو} add in {آزما کر تو دیکھو}? | “At least”, a friendly push | A strict order | A condition | A refusal | {تو} singles out the word before it.
+
+= You are right, but | Disagree and keep the friendship. | talk
+Direct contradiction, {آپ غلط ہیں}, is harsh. Open with agreement, then turn with {لیکن} or {مگر}, or doubt gently.
+voc: Gentle turns
+  گستاخی معاف | gustāḵhī māf | forgive my boldness
+  بجا | bajā | right, proper
+  شاید یوں نہ ہو | shāyad yūñ na ho | perhaps it is not so
+  میری ناقص رائے | merī nāqis rāe | my humble opinion
+  برا نہ مانیں | burā na māneñ | please do not mind
+  بحث | bahs | debate, argument
+voc: More for the talk below
+  نوجوان | naujavān | young person
+  آج کل | āj kal | nowadays
+  چپ | chup | silent
+match: Match the harsh line and its gentle form.
+  {آپ غلط ہیں} = {شاید یوں نہ ہو}
+  {چپ رہیں} = {ذرا میری بات سن لیں}
+  {یہ جھوٹ ہے} = {میں نے کچھ اور سنا ہے}
+  {میں نہیں مانتا} = {مجھے تھوڑا اختلاف ہے}
+talk: With an elder
+  Uncle: آج کل کے نوجوان محنت نہیں کرتے۔ | āj kal ke naujavān mehnat nahīñ karte. | Young people nowadays do not work hard.
+  Sara: آپ کی بات بجا ہے، مگر گستاخی معاف، سب ایسے نہیں۔ | āp kī bāt bajā hai, magar gustāḵhī māf, sab aise nahīñ. | You are right, but forgive my boldness, not all are like that.
+  Uncle: اچھا؟ مثلاً؟ | achchhā? masalan? | Really? For example?
+  Sara: میرا بھائی دن میں کام کرتا ہے اور رات کو پڑھتا ہے۔ | merā bhāī din meñ kām kartā hai aur rāt ko paṛhtā hai. | My brother works by day and studies at night.
+  Uncle: شاباش! ایسے بچوں کو دیکھ کر خوشی ہوتی ہے۔ | shābāsh! aise bachchoñ ko dekh kar ḵhushī hotī hai. | Well done! It is a joy to see such children.
+build: Put the words in order.
+  آپ برا نہ مانیں تو ایک بات کہوں؟ | āp burā na māneñ to ek bāt kahūñ? | May I say something, if you do not mind?
+  آپ کی بات بجا ہے۔ | āp kī bāt bajā hai. | What you say is right.
+gap: Choose the word that fits.
+  میری بات کا [برا] نہ مانیں۔ | بجا | چپ = Do not take my words badly.
+  اس [بحث] کا کوئی فائدہ نہیں۔ | نوجوان | گستاخی معاف = This argument is of no use.
+? Why does Sara begin with {آپ کی بات بجا ہے}? | To honor the elder before she differs | She fully agrees with him | She did not hear him | She wants to end the talk | Respect first, then the other view.
+
+= A family council | Read a discussion and find each view. | read
+voc: For the council
+  مشورہ لینا | mashvara lenā | to consult
+  شعبہ | shoba | field, department
+  فن | fan | art
+  روزگار | rozgār | livelihood, employment
+  ضد | zid | stubbornness
+  سمجھوتا | samjhautā | compromise
+  شوق | shauq | passion, keen interest
+voc: To propose
+  تجویز | tajvīz | suggestion, proposal
+  مشکل سے | mushkil se | with difficulty, hardly
+  مل کر | mil kar | together
+read: Maryam wants to study art
+  مریم فن پڑھنا چاہتی ہے، مگر ابو چاہتے ہیں کہ وہ ڈاکٹر بنے۔ | maryam fan paṛhnā chāhtī hai, magar abbū chāhte haiñ ke voh ḍākṭar bane. | Maryam wants to study art, but Dad wants her to become a doctor.
+  ابو کی دلیل یہ ہے کہ فن میں روزگار مشکل سے ملتا ہے۔ | abbū kī dalīl ye hai ke fan meñ rozgār mushkil se miltā hai. | Dad’s argument is that it is hard to make a living in art.
+  امی کہتی ہیں کہ جس کام کا شوق نہ ہو، وہ اچھا نہیں ہوتا۔ | ammī kahtī haiñ ke jis kām kā shauq na ho, voh achchhā nahīñ hotā. | Mom says that work done without passion does not turn out well.
+  دادا نے دونوں کی بات سن کر سمجھوتا تجویز کیا۔ | dādā ne donoñ kī bāt sun kar samjhautā tajvīz kiyā. | Grandfather heard them both and suggested a compromise.
+  مریم پہلے ایک سال فن پڑھے گی، پھر سب مل کر فیصلہ کریں گے۔ | maryam pahle ek sāl fan paṛhegī, phir sab mil kar faisla kareñge. | Maryam will first study art for a year, then they will all decide together.
+match: Match the person and the view.
+  {ابو} = art brings no income
+  {امی} = passion makes good work
+  {دادا} = try it for a year
+  {مریم} = I want to study art
+gap: Choose the word that fits.
+  اسے تصویریں بنانے کا [شوق] ہے۔ | روزگار | ضد = She has a passion for painting.
+  آخر دونوں نے [سمجھوتا] کر لیا۔ | شعبہ | فن = In the end both made a compromise.
+build: Put the words in order.
+  میری ایک تجویز ہے۔ | merī ek tajvīz hai. | I have a suggestion.
+  ہم مل کر فیصلہ کریں گے۔ | ham mil kar faisla kareñge. | We will decide together.
+? What is grandfather’s role? | He finds a middle way | He sides with the father | He refuses to speak | He pays the fees | {سمجھوتا} is a compromise.
+
+= How do you feel? | Name feelings with the right pattern. | words
+|Pattern|Example
+|{مجھے} + noun + {ہے}|{مجھے خوشی ہے}, {مجھے ڈر ہے}
+|{مجھے} + noun + {آنا}|{مجھے غصہ آتا ہے}, {مجھے رونا آتا ہے}
+|{میں} + adjective + {ہوں}|{میں اداس ہوں}, {میں حیران ہوں}
+voc: Feelings
+  اداس | udās | sad
+  مایوس | māyūs | disappointed, hopeless
+  پرسکون | pursukūn | calm
+  بے چین | be chain | restless
+  حسد | hasad | envy
+  نفرت | nafrat | hatred
+  محبت | muhabbat | love
+  شرم | sharm | shame, shyness
+voc: Pity
+  ترس | tars | pity
+  غم | ġam | grief
+  خوف | ḵhauf | fear, dread
+sort: Which pattern does it take?
+  {میں ... ہوں}: {اداس} ; {مایوس} ; {حیران}
+  {مجھے ... آتا ہے}: {غصہ} ; {ترس} ; {رونا}
+build: Put the words in order.
+  مجھے اس پر غصہ آتا ہے۔ | mujhe us par ġussa ātā hai. | I get angry with him.
+  وہ آج بہت اداس ہے۔ | voh āj bahut udās hai. | She is very sad today.
+  مجھے تم سے محبت ہے۔ | mujhe tum se muhabbat hai. | I love you.
+gap: Choose the word that fits.
+  نتیجہ دیکھ کر وہ [مایوس] ہو گیا۔ | حسد | شرم = He was disappointed on seeing the result.
+  مجھے جھوٹ سے [نفرت] ہے۔ | اداس | بے چین = I hate lies.
+? Which small word marks the person you are angry with? | {پر} | {سے} | {کو} | {کا} | {مجھے تم پر غصہ ہے}. Love takes {سے}.
+
+= I am so sorry | Comfort someone who has lost a person. | talk
+At a death people visit the family for {تعزیت}, condolence. Muslims often say the Arabic words {انا للہ وانا الیہ راجعون}, “we belong to God and to Him we return”. Speak little, and softly.
+voc: Condolence
+  تعزیت | tāziyat | condolence
+  صدمہ | sadma | shock, grief
+  مغفرت | maġfirat | God’s forgiveness
+  جنت | jannat | paradise
+  ہمت | himmat | courage
+  حوصلہ | hausla | spirit, courage
+  شریک | sharīk | sharing, partner
+talk: At the house of mourning
+  Sara: خالہ، ہمیں بہت افسوس ہوا۔ | ḵhāla, hameñ bahut afsos huā. | Aunt, we were very sorry to hear it.
+  Aunt: بس بیٹی، اللہ کی مرضی۔ | bas beṭī, allāh kī marzī. | It is God’s will, daughter.
+  Sara: اللہ انہیں جنت میں جگہ دے۔ | allāh unheñ jannat meñ jagah de. | May God give him a place in paradise.
+  Aunt: آمین۔ | āmīn. | Amen.
+  Sara: ہم آپ کے غم میں شریک ہیں۔ کسی چیز کی ضرورت ہو تو بتائیے گا۔ | ham āp ke ġam meñ sharīk haiñ. kisī chīz kī zarūrat ho to batāiyegā. | We share your grief. If you need anything, please tell us.
+sort: Right for a condolence visit?
+  Right: {ہمیں بہت افسوس ہوا} ; {ہم آپ کے غم میں شریک ہیں}
+  Wrong: {مبارک ہو} ; {بہت خوب}
+build: Put the words in order.
+  اللہ ان کی مغفرت کرے۔ | allāh un kī maġfirat kare. | May God forgive him.
+  ہمت رکھو۔ | himmat rakho. | Keep your courage up. (to a friend)
+gap: Choose the word that fits.
+  اسے گہرا [صدمہ] پہنچا۔ | حوصلہ | تعزیت = He suffered a deep shock.
+  ہم آپ کے غم میں [شریک] ہیں۔ | جنت | صدمہ = We share your grief.
+? {اللہ کی مرضی} is said by the aunt. What does it express? | Acceptance | Anger | Surprise | An invitation | “It is God’s will.”
+
+= Good news! | Share joy and congratulate. | talk
+voc: Congratulations
+  خوش خبری | ḵhush ḵhabrī | good news
+  مٹھائی | miṭhāī | sweets
+  سالگرہ | sālgirah | birthday, anniversary
+  کامیابی | kāmyābī | success
+  منانا | manānā | to celebrate; to win back a cross friend
+  ولادت | vilādat | birth, formal
+  نیک تمنائیں | nek tamannāeñ | good wishes
+voc: More for the talk below
+  ارے واہ | are vāh | oh wow
+  نصیب | nasīb | fate, fortune
+  عید | īd | Eid, feast day
+match: What do you say?
+  a birthday = {سالگرہ مبارک}
+  an exam passed = {کامیابی مبارک ہو}
+  a feast day = {عید مبارک}
+  a new house = {نیا گھر مبارک ہو}
+> The answer to {عید مبارک} is {خیر مبارک}. To good wishes in general you can say {آپ کو بھی}, “to you too”.
+talk: A son!
+  Umar: خوش خبری ہے! میں باپ بن گیا ہوں! | ḵhush ḵhabrī hai! maiñ bāp ban gayā hūñ! | Good news! I have become a father!
+  Ali: ارے واہ! بہت بہت مبارک ہو! بیٹا ہے یا بیٹی؟ | are vāh! bahut bahut mubārak ho! beṭā hai yā beṭī? | Oh wow! Many congratulations! Is it a son or a daughter?
+  Umar: بیٹی۔ دونوں خیریت سے ہیں۔ | beṭī. donoñ ḵhairiyat se haiñ. | A daughter. Both are well.
+  Ali: اللہ نصیب اچھے کرے۔ مٹھائی کب کھلاؤ گے؟ | allāh nasīb achchhe kare. miṭhāī kab khilāoge? | May God give her good fortune. When will you treat us to sweets?
+build: Put the words in order.
+  آپ کو سالگرہ مبارک ہو۔ | āp ko sālgirah mubārak ho. | Happy birthday to you.
+  ہم عید گاؤں میں مناتے ہیں۔ | ham īd gāoñ meñ manāte haiñ. | We celebrate Eid in the village.
+gap: Choose the word that fits.
+  یہ بڑی [خوش خبری] ہے۔ | ولادت | مٹھائی = This is great news.
+  ہم اس کی [کامیابی] پر خوش ہیں۔ | نصیب | عید = We are happy about his success.
+? A friend brings {مٹھائی} without warning. What do you ask? | What the good news is | Who has died | What it costs | Why he is late | Sweets are shared with good news.
+
+= Just joking | Understand teasing and light humor. | talk
+voc: Fun
+  مذاق | mazāq | joke, fun
+  لطیفہ | latīfa | joke, funny story
+  چھیڑنا | chheṛnā | to tease
+  سنجیدہ | sanjīda | serious
+  طنز | tanz | sarcasm, irony
+  قہقہہ | qahqaha | loud laugh
+  کنجوس | kanjūs | miser
+voc: To make fun
+  مذاق اڑانا | mazāq uṛānā | to make fun of
+  اڑاؤ | uṛāo | make fly, to a friend
+  ہنسی | hañsī | laughter, smile
+read: The miser’s tea
+  ایک کنجوس کے گھر مہمان آیا۔ | ek kanjūs ke ghar mehmān āyā. | A guest came to a miser’s house.
+  کنجوس نے پوچھا، چائے پی کر آئے ہیں یا جا کر پئیں گے؟ | kanjūs ne pūchhā, chāe pī kar āe haiñ yā jā kar pieñge? | The miser asked, have you come after having tea, or will you have it when you get back?
+  مہمان نے کہا، چائے کے بعد بھی چائے پی جا سکتی ہے۔ | mehmān ne kahā, chāe ke bād bhī chāe pī jā saktī hai. | The guest said, tea can be drunk after tea as well.
+  کنجوس بولا، بہت خوب! تو پہلے گھر جا کر پی آئیے۔ | kanjūs bolā, bahut ḵhūb! to pahle ghar jā kar pī āiye. | The miser said, excellent! Then go home, drink one and come back.
+sort: Serious or in fun?
+  In fun: {مذاق کر رہا ہوں} ; {لطیفہ سنو}
+  Serious: {میں سنجیدہ ہوں} ; {یہ مذاق نہیں}
+build: Put the words in order.
+  میں تو مذاق کر رہا تھا۔ | maiñ to mazāq kar rahā thā. | I was only joking. (a man)
+  کسی کا مذاق نہ اڑاؤ۔ | kisī kā mazāq na uṛāo. | Do not make fun of anyone. (to a friend)
+gap: Choose the word that fits.
+  سب نے [قہقہہ] لگایا۔ | کنجوس | طنز = Everyone burst out laughing.
+  بھائی مجھے روز [چھیڑتا] ہے۔ | لطیفہ | سنجیدہ = My brother teases me every day.
+? In {پی کر آئے ہیں یا جا کر پئیں گے}, what does the miser avoid? | Offering tea himself | Telling the truth | Opening the door | Asking the guest’s name | Both choices are tea at the guest’s own house.
+
+= The apology | Read how two friends make peace. | read
+voc: For the story
+  رنجش | ranjish | bad feeling between friends
+  انا | anā | ego, pride
+  دستک دی | dastak dī | knocked
+  گلے لگایا | gale lagāyā | hugged
+  رویہ | ravaiya | behavior, attitude
+  دل دکھانا | dil dukhānā | to hurt someone’s feelings
+  صلح | sulah | peace, reconciliation
+voc: Kind of
+  سا | sā | sort of, -ish, rather
+  سی | sī | sort of, feminine
+  معاف کرنا | māf karnā | to forgive
+read: Two months of silence
+  ایک چھوٹی سی بات پر علی اور عمر میں رنجش ہو گئی۔ | ek chhoṭī sī bāt par alī aur umar meñ ranjish ho gaī. | Over a small matter, bad feeling came between Ali and Umar.
+  دو مہینے تک دونوں نے بات نہ کی، حالانکہ دونوں اداس تھے۔ | do mahīne tak donoñ ne bāt na kī, hālāñke donoñ udās the. | For two months neither spoke, although both were sad.
+  ہر ایک سوچتا تھا کہ پہلے وہ فون کرے۔ | har ek sochtā thā ke pahle voh fon kare. | Each thought that the other should call first.
+  آخر علی نے اپنی انا چھوڑی اور عمر کے دروازے پر دستک دی۔ | āḵhir alī ne apnī anā chhoṛī aur umar ke darvāze par dastak dī. | At last Ali let go of his pride and knocked at Umar’s door.
+  اس نے کہا، میں نے تمہارا دل دکھایا، مجھے معاف کر دو۔ | us ne kahā, maiñ ne tumhārā dil dukhāyā, mujhe māf kar do. | He said, I hurt your feelings, forgive me.
+  عمر نے کچھ کہے بغیر اسے گلے لگا لیا۔ | umar ne kuchh kahe baġair use gale lagā liyā. | Without saying anything, Umar hugged him.
+order: Put the story in order.
+  A small quarrel
+  Two months of silence
+  Ali drops his pride
+  He knocks and apologizes
+  Umar hugs him
+> {سا} softens an adjective: {چھوٹی سی بات}, “a small little thing”.
+gap: Choose the word that fits.
+  کسی کا [دل] مت دکھاؤ۔ | رویہ | صلح = Do not hurt anyone’s feelings.
+  اس کا [رویہ] بدل گیا ہے۔ | انا سے | دستک = His attitude has changed.
+build: Put the words in order.
+  دونوں میں صلح ہو گئی۔ | donoñ meñ sulah ho gaī. | The two made peace.
+  مجھے معاف کر دو۔ | mujhe māf kar do. | Forgive me. (to a friend)
+? What kept them apart for so long? | Pride on both sides | The distance | A letter that got lost | Work in another city | Each waited for the other.
+
+= Respect in every verb | Match verbs and pronouns to rank. | talk
+|Plain|Of a respected person|Of yourself, humbly
+|{آنا}|{تشریف لانا}|{حاضر ہونا}
+|{کہنا}|{فرمانا}|{عرض کرنا}
+|{کھانا}, {پینا}|{نوش فرمانا}|{کھانا}
+|{گھر}|{دولت خانہ}|{غریب خانہ}
+voc: High and humble
+  حاضر ہونا | hāzir honā | to be present, to come humbly
+  عرض کرنا | arz karnā | to say humbly
+  فرمانا | farmānā | to say, of a respected person
+  نوش فرمائیے | nosh farmāiye | please eat or drink
+  غریب خانہ | ġarīb ḵhāna | my humble home
+  دولت خانہ | daulat ḵhāna | your home, with respect
+  نام مبارک | nām mubārak | your good name
+sort: About the other person or about yourself?
+  The other: {فرمانا} ; {تشریف لانا} ; {دولت خانہ}
+  Yourself: {عرض کرنا} ; {حاضر ہونا} ; {غریب خانہ}
+build: Put the words in order.
+  میں کل حاضر ہوں گا۔ | maiñ kal hāzir hūñgā. | I will come tomorrow. (a man, humbly)
+  چائے نوش فرمائیے۔ | chāe nosh farmāiye. | Please have some tea.
+  آپ نے بجا فرمایا۔ | āp ne bajā farmāyā. | You have spoken rightly.
+gap: Choose the word that fits.
+  کبھی ہمارے [غریب خانے] پر تشریف لائیے۔ | دولت خانے | فرمان = Do visit our humble home some time.
+  میں کچھ [عرض] کرنا چاہتا ہوں۔ | فرما | نوش = I would like to say something.
+? Why is {میں نے فرمایا} funny? | You honor yourself with it | It is a feminine form | It means “I ate” | It is only for children | {فرمانا} is for others only.
+
+= Bargaining with grace | Refuse and accept in the polite back and forth. | talk
+{تکلف} is polite formality. Offers and refusals go around more than once. Learn when a “no” is only manners.
+voc: Polite back and forth
+  تکلف | takalluf | formality
+  بے تکلف | be takalluf | informal, at ease
+  زبردستی | zabardastī | by force, insistently
+  پیٹ بھر گیا | peṭ bhar gayā | I am full
+  اگلی بار | aglī bār | next time
+  مہمان نوازی | mehmān navāzī | hospitality
+voc: More for the talk below
+  کباب | kabāb | kebab
+  نا | nā | right? you see, seeks agreement
+  کھایا ہی نہیں | khāyā hī nahīñ | did not eat at all
+talk: Second helping
+  Aunt: آپ نے تو کچھ کھایا ہی نہیں! اور لیجیے۔ | āp ne to kuchh khāyā hī nahīñ! aur lījiye. | You have eaten nothing at all! Take more.
+  Ali: جی بس، پیٹ بھر گیا۔ | jī bas, peṭ bhar gayā. | That is enough, I am full.
+  Aunt: یہ تکلف ہے۔ ایک کباب تو لیں۔ | ye takalluf hai. ek kabāb to leñ. | That is only formality. Take at least one kebab.
+  Ali: آپ اتنا اصرار کر رہی ہیں تو ایک لے لیتا ہوں۔ | āp itnā isrār kar rahī haiñ to ek le letā hūñ. | Since you insist so much, I will take one.
+  Aunt: یہ ہوئی نا بات! | ye huī nā bāt! | That is more like it!
+order: Follow the custom.
+  The host offers
+  The guest says no
+  The host insists
+  The guest takes a little
+  Both are content
+build: Put the words in order.
+  تکلف نہ کیجیے۔ | takalluf na kījiye. | Please do not stand on ceremony.
+  آپ کی مہمان نوازی کا شکریہ۔ | āp kī mehmān navāzī kā shukriya. | Thank you for your hospitality.
+gap: Choose the word that fits.
+  ہم دوست ہیں، [بے تکلف] بیٹھو۔ | زبردستی | تکلف سے = We are friends, sit at your ease.
+  شکریہ، میرا [پیٹ] بھر گیا۔ | تکلف | کباب = Thank you, I am full.
+? {یہ ہوئی نا بات!} What does the speaker feel? | Satisfaction | Anger | Boredom | Sorrow | “Now that is how it should be.”
+
+= Taboo and tact | Know what to ask and what to avoid. | talk
+Questions about family, health and even salary are common and often friendly. If you do not want to answer, turn the question aside with a smile.
+voc: Tactful words
+  ذاتی | zātī | personal
+  نجی | nijī | private
+  ٹالنا | ṭālnā | to put off, to dodge
+  مناسب | munāsib | suitable, proper
+  ادب | adab | manners, literature
+  بے ادب | be adab | rude, ill-mannered
+  گزارا | guzārā | getting by, making ends meet
+voc: Matter and elders
+  معاملہ | muāmla | matter, affair
+  بڑوں | baṛoñ | elders, big ones, before a small word
+  چھوٹوں | chhoṭoñ | the young ones, before a small word
+talk: A direct question
+  Man: آپ کی تنخواہ کتنی ہے؟ | āp kī tanḵhvāh kitnī hai? | How much is your salary?
+  Umar: بس اللہ کا شکر ہے، گزارا ہو جاتا ہے۔ | bas allāh kā shukr hai, guzārā ho jātā hai. | Thank God, one gets by.
+  Man: شادی کب کر رہے ہیں؟ | shādī kab kar rahe haiñ? | When are you getting married?
+  Umar: جب نصیب میں ہو گی! آپ دعا کیجیے۔ | jab nasīb meñ hogī! āp duā kījiye. | When it is in my fate! Please pray for me.
+sort: Does the answer give information?
+  It does: {پچاس ہزار} ; {اگلے سال}
+  It dodges: {گزارا ہو جاتا ہے} ; {جب نصیب میں ہو گی}
+build: Put the words in order.
+  یہ میرا ذاتی معاملہ ہے۔ | ye merā zātī muāmla hai. | This is my personal matter.
+  یہ وقت مناسب نہیں ہے۔ | ye vaqt munāsib nahīñ hai. | This is not a suitable time.
+gap: Choose the word that fits.
+  بڑوں کا [ادب] کرو۔ | نجی | گزارا = Respect your elders.
+  اس نے میرا سوال [ٹال] دیا۔ | ادب | ذاتی = He dodged my question.
+? {ادب} means manners. What else does it mean? | Literature | Salary | Private life | Prayer | {اردو ادب} is Urdu literature.
+
+= Body language and silence | Read signs that go with words. | read
+voc: Signs
+  اشارہ | ishāra | sign, gesture
+  سر ہلانا | sar hilānā | to nod, to shake the head
+  نظریں جھکانا | nazreñ jhukānā | to lower one’s eyes
+  مصافحہ | musāfaha | handshake
+  سینے پر ہاتھ | sīne par hāth | hand on the chest
+  فاصلہ | fāsla | distance
+  احترام | ehtirām | respect
+voc: More for the text below
+  رواج | rivāj | custom
+  علاقہ | ilāqa | region
+  علامت | alāmat | sign, symptom, symbol
+  مختلف | muḵhtalif | different
+read: Greeting without words
+  بہت سی جگہوں پر مرد اور عورت مصافحہ نہیں کرتے۔ | bahut sī jaghoñ par mard aur aurat musāfaha nahīñ karte. | In many places men and women do not shake hands.
+  ایسے میں سینے پر ہاتھ رکھ کر سلام کرنا کافی ہے۔ | aise meñ sīne par hāth rakh kar salām karnā kāfī hai. | In such a case it is enough to greet with a hand on the chest.
+  بڑوں کے سامنے نظریں جھکانا احترام کی علامت ہے۔ | baṛoñ ke sāmne nazreñ jhukānā ehtirām kī alāmat hai. | Lowering one’s eyes before elders is a sign of respect.
+  کھانا اور تحفہ دائیں ہاتھ سے دیا جاتا ہے۔ | khānā aur tohfa dāeñ hāth se diyā jātā hai. | Food and gifts are given with the right hand.
+  رواج ہر علاقے میں مختلف ہو سکتے ہیں۔ | rivāj har ilāqe meñ muḵhtalif ho sakte haiñ. | Customs can differ in every region.
+sort: What does the text say?
+  True: The right hand gives. ; Customs differ.
+  False: Everyone shakes hands. ; Lowered eyes are an insult.
+build: Put the words in order.
+  اس نے سر ہلا کر ہاں کہا۔ | us ne sar hilā kar hāñ kahā. | He nodded yes.
+  یہاں کا رواج مختلف ہے۔ | yahāñ kā rivāj muḵhtalif hai. | The custom here is different.
+gap: Choose the word that fits.
+  اس نے ہاتھ سے [اشارہ] کیا۔ | فاصلہ | علاقہ = He made a sign with his hand.
+  بخار بیماری کی [علامت] ہے۔ | رواج | احترام = Fever is a sign of illness.
+? You meet someone and are not sure about a handshake. What is safe? | Wait, or put your hand on your chest | Shake hands firmly at once | Turn away | Bow to the ground | Let the other person begin.
+
+= An evening among friends | Read a long lively talk and review the category. | read
+voc: For the evening
+  محفل | mahfil | gathering
+  گپ شپ | gap shap | chat, small talk
+  دلچسپ | dilchasp | interesting
+  موضوع | mauzū | topic
+  کٹر | kaṭṭar | die-hard, staunch
+  مزہ | maza | fun, taste
+  رخصت | ruḵhsat | leave, farewell
+voc: More for the talk below
+  یار | yār | friend, buddy
+  ظلم | zulm | cruelty, injustice
+  کھیل | khel | game; play, stem
+  کرکٹ | krikeṭ | cricket
+talk: Cricket or tea?
+  Ali: سچ بتاؤ، کرکٹ سے زیادہ دلچسپ کوئی کھیل ہے؟ | sach batāo, krikeṭ se zyāda dilchasp koī khel hai? | Tell the truth, is there any game more interesting than cricket?
+  Maryam: برا نہ ماننا، مگر مجھے تو کرکٹ دیکھ کر نیند آتی ہے۔ | burā na mānnā, magar mujhe to krikeṭ dekh kar nīnd ātī hai. | Do not mind, but watching cricket makes me sleepy.
+  Ali: یہ تو ظلم ہے! | ye to zulm hai! | But that is cruel!
+  Umar: چھوڑو یار، موضوع بدلو۔ چائے کون پیے گا؟ | chhoṛo yār, mauzū badlo. chāe kaun piegā? | Let it go, my friend, change the topic. Who will have tea?
+  Maryam: اس بات پر تو ہم سب متفق ہیں! | is bāt par to ham sab muttafiq haiñ! | On that point we all agree!
+  Ali: اب رات بہت ہو گئی، ہمیں اجازت دیجیے۔ | ab rāt bahut ho gaī, hameñ ijāzat dījiye. | It has got late now, please give us leave to go.
+  Umar: اتنی جلدی؟ پھر کب آئیں گے؟ | itnī jaldī? phir kab āeñge? | So soon? When will you come again?
+match: Match the line and its job.
+  {برا نہ ماننا} = softens a disagreement
+  {موضوع بدلو} = ends a debate
+  {ہمیں اجازت دیجیے} = takes leave
+  {یہ تو ظلم ہے} = protests in fun
+  {اتنی جلدی؟} = asks the guest to stay
+gap: Choose the word that fits.
+  آج بہت [مزہ] آیا۔ | محفل | رخصت = It was great fun today.
+  کوئی اور [موضوع] چنو۔ | کٹر | مزہ = Choose another topic.
+build: Put the words in order.
+  اب ہمیں اجازت دیجیے۔ | ab hameñ ijāzat dījiye. | Now please allow us to leave.
+  فلم بہت دلچسپ تھی۔ | film bahut dilchasp thī. | The film was very interesting.
+? How do guests say that they want to go? | They ask permission | They thank and run | They close the door | They call a taxi first | {اجازت دیجیے} is the usual closing.

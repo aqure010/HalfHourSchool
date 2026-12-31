@@ -1,0 +1,626 @@
+= Three letters, many words | Find the root inside an Arabic word.
+Most Arabic words grow from a root of three consonants. {کتاب}, {کاتب}, {مکتوب} and {مکتب} share {ک ت ب}, the idea of writing. Learn a root and you get a family of words.
+voc: The family of writing
+  کاتب | kātib | scribe
+  مکتوب | maktūb | letter, thing written
+  مکتب | maktab | school, traditional
+  کتابت | kitābat | calligraphy, writing out
+  کتب | kutub | books
+  کتبہ | katba | inscription
+match: Find the root of each word.
+  {معلوم} = {ع ل م}
+  {مکتوب} = {ک ت ب}
+  {منظر} = {ن ظ ر}
+  {مسجد} = {س ج د}
+  {مشرک} = {ش ر ک}
+sort: Which root is it from?
+  {ع ل م}: {علم} ; {تعلیم} ; {عالم}
+  {ک ت ب}: {کتاب} ; {کاتب}
+  {ن ظ ر}: {نظر} ; {منظر} ; {ناظرین}
+build: Put the words in order.
+  کاتب نے مکتوب لکھا۔ | kātib ne maktūb likhā. | The scribe wrote a letter.
+  دیوار پر ایک پرانا کتبہ ہے۔ | dīvār par ek purānā katba hai. | There is an old inscription on the wall.
+? You know {سفر}, travel. What is {مسافر} likely to mean? | Traveler | Ticket | Suitcase | Station | Same root, {س ف ر}.
+? Which letters belong to the root of {تعلیم}? | {ع ل م} | {ت ع ل} | {ل ی م} | {ت ل م} | The {ت} and {ی} belong to the pattern.
+
+= The one who does | Read the pattern فاعل.
+Put ā after the first root letter and i after the second: {ظلم} gives {ظالم}, {علم} gives {عالم}. The grammarians call it by its model word, {فاعل}.
+voc: Doers
+  حاکم | hākim | ruler
+  شاعر | shāir | poet
+  قاتل | qātil | killer
+  خالق | ḵhāliq | creator
+  حافظ | hāfiz | guardian; one who knows the Quran by heart
+  فاتح | fātih | conqueror
+  طالب | tālib | seeker
+voc: Killing and guarding
+  قتل | qatl | murder
+  حفاظت | hifāzat | protection
+  غالب | ġālib | dominant; the pen name of a poet
+match: Match the noun and its doer.
+  {حکم} = {حاکم}
+  {شعر} = {شاعر}
+  {قتل} = {قاتل}
+  {فتح} = {فاتح}
+  {حفاظت} = {حافظ}
+build: Put the words in order.
+  غالب ایک بڑے شاعر تھے۔ | ġālib ek baṛe shāir the. | Ghalib was a great poet.
+  قاتل گرفتار ہو گیا۔ | qātil giriftār ho gayā. | The killer was arrested.
+gap: Choose the word that fits.
+  اللہ ہر چیز کا [خالق] ہے۔ | مخلوق | خلق سے = God is the creator of everything.
+  وہ شہر کا [حاکم] تھا۔ | محکوم | حکم = He was the ruler of the city.
+? From {نصر}, help, what does {ناصر} mean? | Helper | Helped | Help | Without help | The {فاعل} pattern names the doer.
+
+= The thing done | Read the pattern مفعول.
+Add {م} in front and ū before the last root letter: {ظلم} gives {مظلوم}, one who suffers wrong. The model word is {مفعول}.
+voc: Things done
+  مشہور | mashhūr | famous, made known
+  محبوب | mahbūb | beloved
+  مقتول | maqtūl | the murdered person
+  محکوم | mahkūm | ruled, subject
+  مخلوق | maḵhlūq | creature, creation
+  محروم | mahrūm | deprived
+  مجبور | majbūr | forced
+voc: Humankind
+  انسان | insān | human being
+  انسانیت | insāniyat | humanity
+  بندہ | banda | servant of God, person
+match: Match the doer and the one it is done to.
+  {ظالم} = {مظلوم}
+  {قاتل} = {مقتول}
+  {حاکم} = {محکوم}
+  {خالق} = {مخلوق}
+  {طالب} = {مطلوب}
+sort: Doer or done to?
+  Doer: {حافظ} ; {کاتب} ; {شاعر}
+  Done to: {محفوظ} ; {مکتوب} ; {محبوب}
+build: Put the words in order.
+  بہت سے بچے تعلیم سے محروم ہیں۔ | bahut se bachche tālīm se mahrūm haiñ. | Many children are deprived of education.
+  انسان اللہ کی مخلوق ہے۔ | insān allāh kī maḵhlūq hai. | Man is God’s creature.
+gap: Choose the word that fits.
+  میں یہ کرنے پر [مجبور] ہوں۔ | جابر | جبر = I am forced to do this.
+  عدالت نے [مظلوم] کی بات سنی۔ | ظالم نے | ظلم = The court heard the oppressed man.
+? {محفوظ} is from the root of {حافظ}. What does it mean? | Kept safe | A keeper | To keep | A safe place | The thing guarded.
+
+= Places and tools | Read مفعل, مفعلہ and مفعال.
+voc: Where and with what
+  مرکز | markaz | center
+  منزل | manzil | floor, destination
+  مقام | maqām | place, rank
+  مجلس | majlis | assembly, sitting
+  مدرسہ | madrasa | religious school
+  میزان | mīzān | balance, scales
+  مزار | mazār | shrine, tomb
+voc: Pilgrims and teachers
+  زائر | zāir | pilgrim, visitor
+  مدرس | mudarris | teacher
+  درس | dars | lesson
+match: Match the act and its place.
+  sitting = {مجلس}
+  praying, bowing down = {مسجد}
+  lessons = {مدرسہ}
+  getting down after a journey = {منزل}
+  writing, for children = {مکتب}
+build: Put the words in order.
+  لاہور ادب کا مرکز ہے۔ | lāhaur adab kā markaz hai. | Lahore is a center of literature.
+  لوگ مزار پر دعا کرتے ہیں۔ | log mazār par duā karte haiñ. | People pray at the shrine.
+gap: Choose the word that fits.
+  یہ بہت خوبصورت [مقام] ہے۔ | میزان | مجلس نے = This is a very beautiful place.
+  وہ [مدرسے] میں پڑھتا ہے۔ | مدرس | درس = He studies at a madrasa.
+sort: Place or person?
+  Place: {مکتب} ; {مرکز} ; {مزار}
+  Person: {کاتب} ; {مدرس} ; {زائر}
+? The root {ش ر ق} is the rising of the sun. What is {مشرق}? | The east | The west | The morning | A lamp | The place of rising. {مغرب} is the place of setting.
+
+= Family trees | Sort words into roots and guess new ones. | read
+voc: New relatives
+  شہادت | shahādat | testimony; martyrdom
+  شاہد | shāhid | witness
+  مشاہدہ | mushāhida | observation
+  صدق | sidq | truth
+  صادق | sādiq | truthful
+  تصدیق | tasdīq | confirmation
+voc: More of the text
+  مزید | mazīd | more, further
+  حکیم | hakīm | wise man, traditional doctor
+  مقیم | muqīm | resident
+sort: Which family?
+  {ش ہ د}: {شاہد} ; {شہادت} ; {مشاہدہ}
+  {ص د ق}: {صادق} ; {تصدیق} ; {صدقہ}
+  {ح ک م}: {حکومت} ; {حکیم} ; {محکمہ}
+match: Guess from the family.
+  {قیام} = staying, standing
+  {مقیم} = resident
+  {قائم} = established, standing
+  {قیامت} = the day of rising, doomsday
+read: A sentence and its roots
+  شاہد نے عدالت میں سچی شہادت دی۔ | shāhid ne adālat meñ sachchī shahādat dī. | The witness gave true testimony in court.
+  جج نے اس کی تصدیق کے لیے مزید مشاہدے کا حکم دیا۔ | jaj ne us kī tasdīq ke liye mazīd mushāhide kā hukm diyā. | The judge ordered further observation to confirm it.
+gap: Choose the word that fits.
+  وہ کراچی میں [مقیم] ہے۔ | قیامت | قیام = He is resident in Karachi.
+  اس کی [شہادت] سچی ہے۔ | شاہد نے | مشاہدہ = His testimony is true.
+build: Put the words in order.
+  اس خبر کی تصدیق نہیں ہوئی۔ | is ḵhabar kī tasdīq nahīñ huī. | This news has not been confirmed.
+  مزید سوالات ہیں؟ | mazīd savālāt haiñ? | Are there more questions?
+? {ق ی م} runs through {قیام}, {قائم}, {مقیم}. What is the shared idea? | Standing, staying | Eating, drinking | Buying, selling | Speaking, asking | Doomsday is the great standing up.
+
+= To make so: تفعیل | Read verbal nouns like تعلیم.
+The pattern {تفعیل} often means to make something so, or to do it with force: {علم} knowledge, {تعلیم} making know, teaching.
+voc: On the pattern of {تعلیم}
+  تصویر | tasvīr | picture, giving form
+  تحریر | tahrīr | writing
+  تقسیم | taqsīm | division, partition
+  تبدیل | tabdīl | change
+  تشکیل | tashkīl | formation
+  ترتیب | tartīb | arrangement
+  تخلیق | taḵhlīq | creation
+voc: Doers and parts
+  معلم | muallim | teacher
+  مصور | musavvir | painter
+  حصہ | hissa | part, share
+match: Match the root word and the {تفعیل}.
+  {شکل} = {تشکیل}
+  {قسمت} = {تقسیم}
+  {خالق} = {تخلیق}
+  {صورت} = {تصویر}
+build: Put the words in order.
+  ایک نئی جماعت تشکیل دی گئی۔ | ek naī jamāat tashkīl dī gaī. | A new party was formed.
+  کتابیں ترتیب سے رکھو۔ | kitābeñ tartīb se rakho. | Put the books in order. (to a friend)
+  کیک کو چار حصوں میں تقسیم کریں۔ | kek ko chār hissoñ meñ taqsīm kareñ. | Divide the cake into four parts.
+gap: Choose the word that fits.
+  اس کی [تحریر] صاف ہے۔ | تقسیم | ترتیب دو = His writing is clear.
+  [تقسیم] ہند ۱۹۴۷ میں ہوئی۔ | تصویر | تبدیل = The partition of India took place in 1947.
+? {معلم} and {مصور} go with {تعلیم} and {تصویر}. Who are they? | Teacher and painter | Student and picture | Painter and teacher | School and frame | {مُفَعِّل} is the doer of this pattern.
+
+= To and fro: مفاعلہ and تفاعل | Read words of mutual action.
+{مقابلہ}, {معاہدہ}, {مکالمہ} show two sides acting on each other. So do {تعاون}, {تعارف}, {تبادلہ}.
+voc: Between two sides
+  مکالمہ | mukālma | dialogue
+  مشاعرہ | mushāira | gathering where poets recite
+  مطالعہ | mutāla | study, reading
+  معاملہ | muāmla | affair, dealing
+  تعاون | taāvun | cooperation
+  تصادم | tasādum | collision, clash
+  توازن | tavāzun | balance
+match: Match the word and the two sides.
+  {مقابلہ} = rivals
+  {مشاعرہ} = poets
+  {مکالمہ} = speakers
+  {معاہدہ} = states
+  {تعاون} = helpers
+build: Put the words in order.
+  کل رات مشاعرہ ہوا۔ | kal rāt mushāira huā. | There was a poetry gathering last night.
+  مجھے مطالعے کا شوق ہے۔ | mujhe mutāle kā shauq hai. | I am fond of reading.
+gap: Choose the word that fits.
+  دو گاڑیوں میں [تصادم] ہوا۔ | توازن | مطالعہ = Two cars collided.
+  فلم کے [مکالمے] اچھے تھے۔ | معاملہ | تعاون = The film’s dialogues were good.
+sort: Friendly or hostile?
+  Friendly: {تعاون} ; {تعارف}
+  Hostile: {تصادم} ; {مقابلہ}
+? {مطالعہ} is on this pattern but needs one person. What does it mean? | Reading and study | A debate | A joint walk | A treaty | Reader and book are the two sides, one may say.
+
+= Taking on, asking for | Read افتعال, انفعال and استفعال.
+|Pattern|Common sense|Examples
+|{افتعال}|taking on, for oneself|{انتخاب}, {احترام}, {اختلاف}
+|{انفعال}|being made so|{انقلاب}, {انکسار}
+|{استفعال}|seeking, considering|{استعمال}, {استقبال}, {استغفار}
+voc: Longer patterns
+  انتظام | intizām | arrangement
+  اجتماع | ijtimā | gathering
+  انحصار | inhisār | dependence
+  انکسار | inkisār | humility
+  استفادہ | istifāda | benefiting from
+  استفسار | istifsār | inquiry
+  استقلال | istiqlāl | steadfastness; independence
+sort: Which pattern?
+  {افتعال}: {انتظام} ; {اجتماع} ; {انتظار}
+  {انفعال}: {انقلاب} ; {انحصار}
+  {استفعال}: {استعمال} ; {استفادہ} ; {استقبال}
+build: Put the words in order.
+  کھانے کا انتظام ہو چکا ہے۔ | khāne kā intizām ho chukā hai. | The food has been arranged.
+  سب کچھ موسم پر انحصار کرتا ہے۔ | sab kuchh mausam par inhisār kartā hai. | Everything depends on the weather.
+gap: Choose the word that fits.
+  اس کتاب سے [استفادہ] کریں۔ | انکسار | اجتماع = Please benefit from this book.
+  ہال میں بڑا [اجتماع] تھا۔ | استفسار | استقلال = There was a large gathering in the hall.
+match: Match the word and its family.
+  {انتظام} = {نظم}
+  {اجتماع} = {جماعت}
+  {استقبال} = {قبول}
+  {استعمال} = {عمل}
+? {غ ف ر} is forgiving. What does {استغفار} mean? | Asking for forgiveness | Giving a pardon | One who is forgiven | A place of pardon | {است} seeks the thing.
+
+= Making it happen: افعال | Read اعلان, اسلام, امداد.
+voc: On the pattern {افعال}
+  اعلان | elān | announcement
+  انکار | inkār | refusal, denial
+  اخراج | iḵhrāj | expulsion, discharge
+  ارسال | irsāl | sending
+  اظہار | izhār | expression
+  امداد | imdād | aid
+  انصاف | insāf | justice
+voc: The doers
+  مخلص | muḵhlis | sincere
+  منصف | munsif | judge, just person
+  متاثرین | mutaassirīn | those affected
+match: Match the plain and the {افعال} word.
+  {ظاہر} = {اظہار}
+  {مدد} = {امداد}
+  {خارج} = {اخراج}
+  {علانیہ} = {اعلان}
+build: Put the words in order.
+  اس نے خوشی کا اظہار کیا۔ | us ne ḵhushī kā izhār kiyā. | He expressed his joy.
+  متاثرین کو امداد دی گئی۔ | mutaassirīn ko imdād dī gaī. | Aid was given to those affected.
+  درخواست ارسال کر دی ہے۔ | darḵhāst irsāl kar dī hai. | The application has been sent.
+gap: Choose the word that fits.
+  ہمیں [انصاف] چاہیے۔ | اخراج | انکار سے = We want justice.
+  گیس کا [اخراج] ہو رہا ہے۔ | امداد | اظہار نہ = Gas is leaking.
+sort: Good news or bad?
+  Good: {امداد} ; {انصاف}
+  Bad: {گیس کا اخراج} ; {انکار}
+? The doer of this pattern begins with mu: {مسلم}, {مخلص}. From {انصاف}, who is {منصف}? | A judge, one who is just | The accused | A lawyer’s fee | An unjust man | One who does justice.
+
+= Verbs from Arabic nouns | Use verbal nouns with کرنا, ہونا, دینا. | read
+Arabic verbal nouns become Urdu verbs through a helper. The meaning turns with it: {قتل کرنا} to murder, {قتل ہونا} to be murdered.
+|With {کرنا}|With {ہونا}|With {دینا}
+|{شروع کرنا} begin it|{شروع ہونا} begin|
+|{ختم کرنا} end it|{ختم ہونا} end|
+| |{اجازت ہونا}|{اجازت دینا} permit
+voc: Ready for a helper
+  ترجمہ | tarjuma | translation
+  تلاوت | tilāvat | recitation of the Quran
+  ذکر | zikr | mention
+  فیصلہ | faisla | decision
+  تجزیہ | tajziya | analysis
+  حاصل | hāsil | obtained
+  جواب | javāb | answer
+voc: From the paragraph
+  اخراجات | iḵhrājāt | expenses
+  نظم | nazm | poem; order
+  ترجمہ کرنا | tarjuma karnā | to translate
+gap: Choose the helper.
+  اس نے کتاب کا ترجمہ [کیا]۔ | دیا | ہوا = He translated the book.
+  مجھے کامیابی حاصل [ہوئی]۔ | کی | دی = I achieved success.
+  استاد نے مشورہ [دیا]۔ | ہوا | کی = The teacher gave advice.
+read: One root, one paragraph
+  ہم نے رپورٹ کا تجزیہ کیا۔ | ham ne riporṭ kā tajziya kiyā. | We analyzed the report.
+  تجزیے سے معلوم ہوا کہ اخراجات زیادہ ہیں۔ | tajzie se mālūm huā ke iḵhrājāt zyāda haiñ. | The analysis showed that expenses are high.
+  اس پر فیصلہ ہوا کہ غیر ضروری خرچ ختم کیا جائے۔ | is par faisla huā ke ġair zarūrī ḵharch ḵhatm kiyā jāe. | It was then decided that unnecessary spending be stopped.
+match: Match the pair and the sense.
+  {فیصلہ کرنا} = someone decides
+  {فیصلہ ہونا} = it gets decided
+  {ذکر کرنا} = someone mentions
+  {ذکر ہونا} = it gets mentioned
+build: Put the words in order.
+  اس نظم کا ترجمہ مشکل ہے۔ | is nazm kā tarjuma mushkil hai. | The translation of this poem is difficult.
+  میں نے آپ کا ذکر کیا تھا۔ | maiñ ne āp kā zikr kiyā thā. | I had mentioned you.
+? Why do reports like {فیصلہ ہوا}? | Nobody is named as the one who decided | It is shorter than one word | It shows anger | It is about the future | The {ہونا} form hides the doer.
+
+= Regular plurals | Recognize ات, ین, ون.
+|Ending|For|Examples
+|{ات}|things and ideas|{سوالات}, {حالات}, {معلومات}
+|{ین}|people|{ماہرین}, {حاضرین}, {مسافرین}
+|{یات}|fields of study|{معاشیات}, {لسانیات}
+voc: Plurals in ات and ین
+  معلومات | mālūmāt | information
+  واقعات | vāqiāt | events
+  احساسات | ehsāsāt | feelings
+  حاضرین | hāzirīn | those present
+  متعلقین | mutaalliqīn | those concerned, dependents
+  لسانیات | lisāniyāt | linguistics
+  معاشیات | maāshiyāt | economics
+voc: Applause
+  تالی | tālī | a clap
+  تالیاں | tāliyāñ | claps, applause
+  احساس | ehsās | feeling, realization
+match: Match one and many.
+  {سوال} = {سوالات}
+  {حال} = {حالات}
+  {ماہر} = {ماہرین}
+  {واقعہ} = {واقعات}
+  {ناظر} = {ناظرین}
+sort: People, things or a subject?
+  People: {حاضرین} ; {سامعین}
+  Things: {مکانات} ; {واقعات}
+  Subject: {معاشیات} ; {لسانیات}
+build: Put the words in order.
+  مزید معلومات کے لیے فون کریں۔ | mazīd mālūmāt ke liye fon kareñ. | Call for more information.
+  حاضرین نے تالیاں بجائیں۔ | hāzirīn ne tāliyāñ bajāīñ. | Those present clapped.
+gap: Choose the word that fits.
+  ایسے [واقعات] روز ہوتے ہیں۔ | واقعہ | حاضرین = Such events happen every day.
+  وہ [معاشیات] پڑھاتی ہے۔ | احساسات | متعلقین = She teaches economics.
+? {معلومات} is plural in form. Which verb does it take? | A plural, {معلومات ملیں} | A singular masculine | No verb at all | Only {ہے} | Careful Urdu says {یہ معلومات درست ہیں}.
+
+= Broken plurals, first patterns | Learn plurals that change inside.
+Arabic often makes a plural by breaking the word and pouring it into a new mold. Two very common molds are {افعال} and {فعول}.
+voc: On {افعال} and {فعول}
+  افکار | afkār | thoughts
+  اسباب | asbāb | causes, means
+  اشعار | ashār | verses
+  اوقات | auqāt | times
+  علوم | ulūm | sciences
+  حقوق | huqūq | rights
+  حدود | hudūd | limits
+  فنون | funūn | arts
+voc: Singulars
+  سبب | sabab | cause
+  نجوم | nujūm | stars; astrology
+  لفظ | lafz | word
+match: Match one and many.
+  {فکر} = {افکار}
+  {سبب} = {اسباب}
+  {علم} = {علوم}
+  {حق} = {حقوق}
+  {وقت} = {اوقات}
+sort: Which mold?
+  {افعال}: {اخبار} ; {الفاظ} ; {اوقات}
+  {فعول}: {علوم} ; {فنون} ; {نجوم}
+build: Put the words in order.
+  اپنی حدود میں رہو۔ | apnī hudūd meñ raho. | Stay within your limits. (to a friend)
+  دفتر کے اوقات نو سے پانچ ہیں۔ | daftar ke auqāt nau se pāñch haiñ. | Office hours are nine to five.
+gap: Choose the word that fits.
+  ناکامی کے [اسباب] کیا ہیں؟ | سبب | مسبب = What are the causes of the failure?
+  انسانی [حقوق] سب کے لیے ہیں۔ | حق | حقیقت = Human rights are for everyone.
+? {اخبار} means newspaper. What was it in Arabic? | The plural of {خبر}, news | A place for news | One who brings news | The verb “to print” | Urdu made it a singular.
+
+= More molds | Read فعلا, افعلا, مفاعل, فعائل.
+|Mold|Often for|Examples
+|{فُعَلا}|people|{شاعر}, {شعرا}; {عالم}, {علما}
+|{اَفعِلا}|people|{نبی}, {انبیا}; {ولی}, {اولیا}
+|{مفاعل}|words with {م}|{مسجد}, {مساجد}; {مقصد}, {مقاصد}
+|{فعائل}, {فواعل}|others|{رسالہ}, {رسائل}; {فائدہ}, {فوائد}
+voc: Many of them
+  شعرا | shoarā | poets
+  علما | ulamā | scholars
+  اولیا | auliyā | saints
+  مساجد | masājid | mosques
+  مقاصد | maqāsid | aims
+  رسائل | rasāil | journals; means
+  فوائد | favāid | benefits
+  قواعد | qavāid | rules, grammar
+voc: Singulars to know
+  قاعدہ | qāida | rule
+  ولی | valī | saint, guardian
+  نبی | nabī | prophet
+match: Match one and many.
+  {شاعر} = {شعرا}
+  {مسجد} = {مساجد}
+  {فائدہ} = {فوائد}
+  {قاعدہ} = {قواعد}
+  {ولی} = {اولیا}
+sort: People or things?
+  People: {علما} ; {شعرا} ; {انبیا}
+  Things: {مساجد} ; {فوائد} ; {مناظر}
+build: Put the words in order.
+  ورزش کے بہت فوائد ہیں۔ | varzish ke bahut favāid haiñ. | Exercise has many benefits.
+  اردو کے قواعد آسان نہیں۔ | urdū ke qavāid āsān nahīñ. | Urdu grammar is not easy.
+gap: Choose the word that fits.
+  مشاعرے میں دس [شعرا] تھے۔ | شاعر نے | اشعار = There were ten poets at the gathering.
+  ہمارے [مقاصد] واضح ہیں۔ | مقصد | قصد = Our aims are clear.
+? You read {مدارس}. It is on the mold of {مساجد}. What is its singular? | {مدرسہ} | {درس} | {مدرس گاہ} | {دارس} | {مدرسہ}, {مدارس}.
+
+= Plurals that surprise | Meet plurals with a life of their own.
+voc: Not what you expect
+  اولاد | aulād | children, offspring
+  احوال | ahvāl | circumstances
+  خواتین | ḵhavātīn | ladies
+  حضرات | hazrāt | gentlemen
+  اشیا | ashyā | things, goods
+  افواج | afvāj | armed forces
+  ارکان | arkān | members, pillars
+  مواقع | mavāqe | occasions, chances
+voc: Singulars again
+  خاتون | ḵhātūn | lady
+  فوج | fauj | army
+  شے | shai | thing
+match: Match one and many.
+  {خاتون} = {خواتین}
+  {شے} = {اشیا}
+  {فوج} = {افواج}
+  {رکن} = {ارکان}
+  {موقع} = {مواقع}
+build: Put the words in order.
+  خواتین و حضرات، خوش آمدید! | ḵhavātīn-o hazrāt, ḵhush āmdīd! | Ladies and gentlemen, welcome!
+  کھانے کی اشیا مہنگی ہیں۔ | khāne kī ashyā mahngī haiñ. | Foodstuffs are expensive.
+  ان کی کوئی اولاد نہیں۔ | un kī koī aulād nahīñ. | They have no children.
+gap: Choose the word that fits.
+  کمیٹی کے پانچ [ارکان] ہیں۔ | رکن | افواج = The committee has five members.
+  یہ حصہ [خواتین] کے لیے ہے۔ | خاتون | حضرات = This section is for ladies.
+sort: Used as one or as many?
+  As one: {اولاد} ; {اخبار}
+  As many: {خواتین} ; {اشیا} ; {ارکان}
+? {ارکانِ اسلام} are five. What does {ارکان} mean here? | Pillars | Members | Soldiers | Children | The pillars of Islam.
+
+= Plural or not? | Use Arabic plurals in good Urdu. | read
+Everyday Urdu often prefers its own plural: {کتابیں}, {مسجدیں}, {سوال}. The Arabic form belongs to formal style. Do not add an Urdu ending to an Arabic plural: {الفاظوں} is a mistake for {الفاظ}.
+voc: Style and register
+  عوامی | avāmī | popular, of the people
+  علمی | ilmī | scholarly
+  روزمرہ | rozmarra | everyday speech
+  محاورہ | muhāvara | idiom
+  فصیح | fasīh | eloquent, correct
+  عام | ām | common, general
+voc: Formal plurals
+  خطوط | ḵhutūt | letters; lines
+  مشکلات | mushkilāt | difficulties
+  جذبات | jazbāt | feelings
+match: Match the everyday and the formal plural.
+  {کتابیں} = {کتب}
+  {مسجدیں} = {مساجد}
+  {خط} = {خطوط}
+  {مشکلیں} = {مشکلات}
+  {فائدے} = {فوائد}
+spot: Find the wrong plurals.
+  {ان الفاظ کو یاد کریں۔}
+  * {ان الفاظوں کو یاد کریں۔} :: {الفاظ} is already plural.
+  {جذبات کو سمجھو۔}
+  * {جذباتوں کو سمجھو۔} :: {جذبات} is already plural.
+  * {یہ اس کی وجوہاتیں ہیں۔} :: {وجوہ} or {وجوہات} is enough.
+build: Put the words in order.
+  عوامی کتب خانہ یہاں ہے۔ | avāmī kutub ḵhāna yahāñ hai. | The public library is here.
+  ان کی زبان فصیح ہے۔ | un kī zabān fasīh hai. | Their language is eloquent.
+gap: Choose the word that fits.
+  غالب کے [خطوط] مشہور ہیں۔ | خطوطیں | خطوں نے = Ghalib’s letters are famous.
+  راستے میں بہت [مشکلات] آئیں۔ | مشکلاتیں | مشکل نے = Many difficulties came on the way.
+? A child asks for books. Which plural sounds right? | {کتابیں} | {کتب} | {کتابات} | {کتابین} | Everyday speech uses the Urdu plural.
+
+= Little Arabic phrases | Understand whole Arabic phrases used in Urdu.
+voc: Ready-made phrases
+  بالآخر | bilāḵhir | at last
+  بالکل | bilkul | completely
+  فی الوقت | filvaqt | at the moment
+  علی الصبح | alassubh | at daybreak
+  حتی الامکان | hattal imkān | as far as possible
+  بالفرض | bilfarz | supposing
+  دار الحکومت | dārul hukūmat | capital city
+  الغرض | alġaraz | in short
+voc: Early
+  سویرے | savere | early in the morning
+  فرض کریں | farz kareñ | suppose
+  اسلام آباد | islāmābād | Islamabad
+> The {ال} is “the”. Its l is often silent: {علی الصبح} is said alassubh.
+match: Match the phrase and the plain words.
+  {بالآخر} = {آخر کار}
+  {علی الصبح} = {صبح سویرے}
+  {بالفرض} = {فرض کریں}
+  {فی الوقت} = {ابھی}
+build: Put the words in order.
+  ہم علی الصبح روانہ ہوئے۔ | ham alassubh ravāna hue. | We set off at daybreak.
+  اسلام آباد پاکستان کا دار الحکومت ہے۔ | islāmābād pākistān kā dārul hukūmat hai. | Islamabad is the capital of Pakistan.
+gap: Choose the word that fits.
+  میں [حتی الامکان] مدد کروں گا۔ | علی الصبح | الغرض = I will help as far as possible. (a man)
+  [بالفرض] وہ نہ آئے تو؟ | بالکل | بالآخر = Supposing he does not come?
+sort: Does it speak of time?
+  Time: {علی الصبح} ; {فی الوقت} ; {بالآخر}
+  Not time: {بالکل} ; {حتی الامکان}
+? In {بالکل}, what do you not say? | The alif | The b | The l at the end | The k | Written {بالکل}, said bilkul.
+
+= Adverbs in اً | Read and use words like فوراً.
+The double stroke {ً} on alif is read “an”: {فوراً} fauran.
+voc: Said with -an
+  عموماً | umūman | generally
+  خصوصاً | ḵhusūsan | especially
+  اتفاقاً | ittifāqan | by chance
+  قطعاً | qatan | absolutely, by no means
+  نسلاً | naslan | by descent
+  اصولاً | usūlan | on principle
+  مسلسل | musalsal | continuously
+  طبعاً | taban | by nature
+voc: Principle
+  اصول | usūl | principle, principles
+  طبیعت | tabīat | nature, state of health
+  فطرت | fitrat | nature, inborn character
+match: Match the noun and the adverb.
+  {اتفاق} = {اتفاقاً}
+  {اصول} = {اصولاً}
+  {یقین} = {یقیناً}
+  {مجبور} = {مجبوراً}
+  {فور} = {فوراً}
+build: Put the words in order.
+  میں عموماً پیدل جاتا ہوں۔ | maiñ umūman paidal jātā hūñ. | I generally go on foot. (a man)
+  اتفاقاً وہ بھی وہیں تھی۔ | ittifāqan voh bhī vahīñ thī. | By chance she was there too.
+gap: Choose the word that fits.
+  مجھے پھل پسند ہیں، [خصوصاً] آم۔ | قطعاً | نسلاً = I like fruit, especially mangoes.
+  یہ [قطعاً] درست نہیں۔ | اتفاقاً | عموماً سے = This is absolutely not right.
+sort: Which matches the sense?
+  Always or nearly: {عموماً} ; {مسلسل}
+  Without plan: {اتفاقاً}
+? Do you add {سے} to {فوراً}? | No, it is an adverb already | Yes, always | Only in questions | Only after a noun | {فوراً آؤ}.
+
+= Pairs that confuse | Tell apart words that look or sound alike.
+voc: Look twice
+  عام | ām | common
+  آم | ām | mango
+  نظر | nazar | sight, glance
+  نذر | nazar | offering, vow, said nazr
+  علم | alam | flag, banner; ilm is knowledge
+  کثرت | kasrat | abundance
+  کسرت | kasrat | physical exercise
+  عرض | arz | request; width
+voc: World and grief
+  عالم | ālam | world; ālim is scholar
+  الم | alam | grief, pain
+  نثر | nasr | prose
+match: Match the word and its sense.
+  {عام} = common
+  {آم} = mango
+  {کثرت} = abundance
+  {کسرت} = exercise
+  {ارض} = earth
+gap: Choose by the sense.
+  یہ ایک [عام] بات ہے۔ | آم | امام = This is a common thing.
+  بارش کی [کثرت] سے سیلاب آیا۔ | کسرت | قدرت سے کم = A flood came from the abundance of rain.
+  میری [نظر] کمزور ہے۔ | نذر | نثر = My eyesight is weak.
+sort: How is {ا ل م} spelled here?
+  {عالم}, with ain: scholar ; world
+  {الم}, with alif: grief
+build: Put the words in order.
+  کام کی کثرت ہے۔ | kām kī kasrat hai. | There is an abundance of work.
+  نظر اپنی اپنی۔ | nazar apnī apnī. | To each his own view.
+? {عَالَم} and {عَالِم} differ in one short vowel. What do they mean? | World and scholar | Scholar and world | Flag and knowledge | Grief and joy | ālam, ālim.
+
+= Borrowed words that changed | Notice how Urdu gave Arabic words new senses.
+Do not trust the Arabic meaning blindly. {غریب} is “strange” in Arabic and “poor” in Urdu. {جلوس} is “sitting” in Arabic and “procession” in Urdu.
+voc: New lives
+  جلوس | julūs | procession
+  تکرار | takrār | quarrel; repetition
+  خفا | ḵhafā | annoyed; hidden, in Arabic
+  مشکور | mashkūr | grateful, in common Urdu
+  رقیب | raqīb | rival in love; watcher, in Arabic
+  تماشا | tamāshā | show, spectacle; walking, in Arabic
+  غریب | ġarīb | poor; strange, in Arabic
+voc: The safe word
+  شکر گزار | shukr guzār | grateful
+  عجیب و غریب | ajīb-o ġarīb | very strange, bizarre
+  رائج | rāij | current, in general use
+match: Match the word and its Urdu sense.
+  {غریب} = poor
+  {جلوس} = procession
+  {رقیب} = rival
+  {تماشا} = spectacle
+  {خفا} = annoyed
+build: Put the words in order.
+  وہ مجھ سے خفا ہے۔ | voh mujh se ḵhafā hai. | She is annoyed with me.
+  سڑک پر جلوس نکلا۔ | saṛak par julūs niklā. | A procession came out on the road.
+gap: Choose the word that fits.
+  دونوں بھائیوں میں [تکرار] ہو گئی۔ | تماشا | رقیب = The two brothers got into a quarrel.
+  میں آپ کا [مشکور] ہوں۔ | خفا نہ | غریب نے = I am grateful to you.
+sort: In {عجیب و غریب}, which sense lives on?
+  The Arabic sense, strange: {عجیب و غریب چیز}
+  The Urdu sense, poor: {غریب آدمی} ; {غریب خانہ}
+? A learned critic objects to {مشکور} for “grateful”. What is his ground? | By its pattern it means “one who is thanked” | It is a feminine word | It is not found in any book | It is too short | It is on {مفعول}. He would say {شکر گزار}.
+
+= A scholarly page | Read a paragraph full of Arabic patterns. | read
+voc: For the page
+  ارتقا | irtiqā | evolution, development
+  اثرات | asarāt | influences, effects
+  محققین | muhaqqiqīn | researchers
+  نظریات | nazariyāt | theories
+  امتزاج | imtizāj | blend, mixture
+  لغت | luġat | dictionary; vocabulary
+  ذخیرۂ الفاظ | zaḵhīra-e alfāz | vocabulary
+voc: From the page
+  بنیاد | bunyād | foundation
+  فارسی | fārsī | Persian
+  مقامی | maqāmī | local, native
+read: Where Urdu comes from
+  اردو کے ارتقا کے بارے میں محققین کے مختلف نظریات ہیں۔ | urdū ke irtiqā ke bāre meñ muhaqqiqīn ke muḵhtalif nazariyāt haiñ. | Researchers hold different theories about the development of Urdu.
+  اس بات پر اکثر متفق ہیں کہ اس کی بنیاد کھڑی بولی پر ہے جو دہلی کے گرد بولی جاتی تھی۔ | is bāt par aksar muttafiq haiñ ke is kī bunyād khaṛī bolī par hai jo dehlī ke gird bolī jātī thī. | Most agree that its foundation is Khari Boli, which was spoken around Delhi.
+  فارسی اور عربی کے اثرات نے اس کے ذخیرۂ الفاظ کو وسعت دی۔ | fārsī aur arabī ke asarāt ne is ke zaḵhīra-e alfāz ko vusat dī. | The influence of Persian and Arabic widened its vocabulary.
+  مگر اس کے افعال اور ضمائر آج بھی مقامی ہیں۔ | magar is ke afāl aur zamāir āj bhī maqāmī haiñ. | But its verbs and pronouns are native even today.
+match: Match the plural and its singular.
+  {نظریات} = {نظریہ}
+  {اثرات} = {اثر}
+  {افعال} = {فعل}
+  {ضمائر} = {ضمیر}
+  {محققین} = {محقق}
+sort: Where does it come from?
+  Native: {آنا} ; {میں} ; {گھر}
+  Persian: {دوست} ; {سبز} ; {آسمان}
+  Arabic: {کتاب} ; {علم} ; {سوال}
+gap: Choose the word that fits.
+  یہ مشرق اور مغرب کا [امتزاج] ہے۔ | لغت | محققین = This is a blend of East and West.
+  مشکل لفظ [لغت] میں دیکھو۔ | ارتقا | امتزاج = Look up the difficult word in the dictionary.
+build: Put the words in order.
+  اس عمارت کی بنیاد مضبوط ہے۔ | is imārat kī bunyād mazbūt hai. | The foundation of this building is strong.
+  ماحول کا اثر بچوں پر ہوتا ہے۔ | māhaul kā asar bachchoñ par hotā hai. | The environment has an effect on children.
+? Why do linguists call Urdu an Indo-Aryan language, with all its Arabic words? | Its verbs and grammar are native | It is written from the right | It has more Persian words | It was the court language | A language is classed by its core, not by its loans.
