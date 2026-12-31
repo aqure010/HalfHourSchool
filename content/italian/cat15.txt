@@ -1,0 +1,793 @@
+= Eleven beats | Count an Italian line.
+Italian verse counts **syllables**. The great line is the **endecasillabo**, eleven; its last stress falls on the tenth. When a word ends in a vowel and the next begins with one, the two melt into one beat: **sinalefe**.
+Nel | mez | zo | del | cam | min | di | no | stra | vi | ta = 11
+|Line|Name
+|7|settenario
+|8|ottonario
+|11|endecasillabo
+voc: Verse
+  verso | line of verse
+  sillaba | syllable
+  endecasillabo | line of eleven
+  strofa | stanza
+  rima | rhyme
+  accento | stress, accent
+  poeta | poet
+  fondersi | melt together
+match: Match the words and their beats.
+  vita = 2
+  cammino = 3
+  selva oscura = 4, with one melting
+  diritta via = 5
+order: Count a line.
+  Divide the words into syllables.
+  Look where vowel meets vowel.
+  Melt them into one beat.
+  Find the last stress.
+  Count one more: that is the length.
+sort: Do the two words melt?
+  Yes: selva oscura ; dolce amore ; bella Italia
+  No: bel giorno ; mio cane ; sol levante
+gap: Choose the word.
+  Un verso di undici sillabe è un [endecasillabo]. | ottonario | dizionario = A line of eleven syllables is an endecasillabo.
+  Due versi che finiscono uguale fanno [rima]. | riga | strofa = Two lines that end alike make a rhyme.
+build: Put the words in order.
+  Dante usa versi di undici sillabe. | Dante uses lines of eleven syllables.
+  In italiano le vocali si fondono spesso. | In Italian the vowels often melt together.
+? Why does Italian rhyme so easily? | most words end in a few vowels | poets were paid by the rhyme | the words are all of one length | rhyme is required by its grammar | -are, -ore, -ino: whole families wait.
+talk: On the fingers
+  Maestra: “Vado a comprare il pane col mio gatto.” Quante sillabe? | “I go to buy bread with my cat.” How many syllables?
+  Luca: Undici! È un endecasillabo! | Eleven! It is an endecasillabo!
+  Maestra: Hai appena scritto come Dante. | You have just written like Dante.
+  Luca: Con il pane. | With bread.
+
+= Rhymes that walk | Know terza rima, sonnet and song. | words
+|Form|Shape
+|terza rima|ABA BCB CDC: each middle rhyme opens the next three
+|sonetto|14 lines: 4 + 4 + 3 + 3
+|canzone|long stanzas of 11 and 7
+|ottava|8 lines: ABABABCC, for tales of knights
+voc: Forms
+  terzina | group of three lines
+  quartina | group of four lines
+  sonetto | sonnet
+  canzone | song; long lyric poem
+  canto | canto; singing
+  incatenare | chain
+match: Match the form and the poet.
+  terza rima = Dante, Commedia
+  sonetto = Petrarca, Canzoniere
+  ottava = Ariosto, Orlando furioso
+  versi liberi = Leopardi, late songs
+order: Build the start of a terza rima by its rhymes.
+  A
+  B
+  A, and the first three are closed
+  B, C, B: the middle rhyme returns
+gap: Choose the word.
+  Un sonetto ha [quattordici] versi. | quaranta | dodici = A sonnet has fourteen lines.
+  La Commedia è divisa in cento [canti]. | canti di Natale | sonetti = The Comedy is divided into a hundred cantos.
+sort: Three lines or four?
+  Three: terzina
+  Four: quartina ; the first part of a sonnet
+build: Put the words in order.
+  La seconda rima apre la terzina seguente. | The second rhyme opens the following three lines.
+  Il sonetto è nato in Sicilia. | The sonnet was born in Sicily.
+? What does the chain ABA BCB do to the reader? | pulls him on: one rhyme is always open | puts him to sleep at every fourth line | shows him the end of the canto | lets him skip the middle line | Each step leans on the next.
+talk: Fourteen lines
+  Marco: Ho scritto un sonetto per Giulia. | I have written a sonnet for Giulia.
+  Paolo: Quanti versi? | How many lines?
+  Marco: Tredici. | Thirteen.
+  Paolo: E l’ultimo? | And the last?
+  Marco: Lo deve scrivere lei. | She has to write it.
+
+= Words of the poets | Read the old vocabulary. | words
+|Poetic|Today
+|core|cuore
+|foco|fuoco
+|alma|anima
+|speme|speranza
+|beltà|bellezza
+|augello|uccello
+|fia|sarà
+|onde|da cui, per cui
+|cor, amor, cammin|cuore, amore, cammino: endings fall
+voc: Poetic words
+  selva | wood, forest
+  smarrito | lost
+  dolente | full of pain
+  colle | hill
+  speme | hope, poetic
+  beltà | beauty, poetic
+  rimembrare | remember, poetic
+match: Match the old and the modern word.
+  alma = anima
+  rimembrare = ricordare
+  foco = fuoco
+  selva = bosco
+  colle = collina
+gap: Choose the modern word.
+  “cor” = [cuore] | corpo | corno = heart
+  “cammin” = [cammino] | camino | cammello = path, journey
+sort: Poem or kitchen?
+  Poem: speme ; beltà ; alma
+  Kitchen: speranza ; bellezza ; anima
+build: Put the words in order.
+  I poeti tagliano spesso l’ultima vocale. | Poets often cut the last vowel.
+  Molte parole antiche si capiscono ancora. | Many old words are still understood.
+? Why can an Italian teenager read Dante and an English one hardly Chaucer? | the standard was modeled on his language | English schools have fewer hours | Dante wrote for children only | the text is always modernized in the schools | Italian was built out of these books.
+talk: In the kitchen
+  Paolo: O dolce mio amor, la speme non è morta! | O my sweet love, hope is not dead!
+  Marta: Che cosa vuoi? | What do you want?
+  Paolo: C’è ancora del tiramisù? | Is there any tiramisù left?
+
+= Brother Sun and the world on fire | Read two early voices. | read
+Francis of Assisi, about 1224: **Laudato si’, mi’ Signore, cum tucte le tue creature, spetialmente messor lo frate sole.** Praised be you, my Lord, with all your creatures, above all Sir Brother Sun.
+Cecco Angiolieri of Siena, about 1300: **S’i’ fosse foco, arderei ’l mondo; / s’i’ fosse vento, lo tempesterei.** If I were fire I would burn the world; if I were wind I would storm it.
+voc: Two voices
+  lodare | praise
+  frate | brother, friar
+  creatura | creature
+  ardere | burn
+  tempestare | storm
+  fuoco | fire
+  bucato | laundry
+  soffiare | blow
+match: Match the old and the modern form.
+  tucte = tutte
+  messor lo frate sole = il signor fratello sole
+  s’i’ fosse = se io fossi
+  arderei ’l mondo = brucerei il mondo
+sort: Francesco or Cecco?
+  Francesco: frate sole ; sora luna ; lodare
+  Cecco: bruciare il mondo ; rabbia ; ridere di tutto
+gap: Choose the form.
+  Se io [fossi] vento, soffierei. | sarei | sono = If I were wind I would blow.
+  Se io fossi fuoco, [brucerei] il mondo. | bruciassi | bruciavo se = If I were fire I would burn the world.
+order: Put Cecco’s series in order, then your own.
+  Se fossi foco, arderei il mondo.
+  Se fossi vento, lo tempesterei.
+  Se fossi lunedì, arriverei di mercoledì.
+  Se fossi un gatto, non leggerei poesie.
+build: Put the words in order.
+  Francesco chiama fratello il sole. | Francis calls the sun brother.
+  Cecco vorrebbe bruciare il mondo. | Cecco would like to burn the world.
+? Both poems were written long before the Decameron. What do they share? | everyday speech lifted into verse | the same deep love of mankind | a king who paid for both of them | an audience of scholars only | One prays, one swears, both in the language of the street.
+talk: If I were
+  Bimba: Se fossi fuoco, scalderei la nonna. | If I were fire I would warm Grandma.
+  Nonna: E se fossi vento? | And if you were wind?
+  Bimba: Asciugherei il bucato. | I would dry the laundry.
+  Nonna: Altro che Cecco. | Better than Cecco.
+
+= The poem on the crane | Read a story about a line of verse. | read
+voc: The crane
+  gru | crane
+  gruista | crane operator
+  gesso | chalk
+  verso | line of verse; toward
+  cantiere | building site
+  ruggine | rust
+  sollevare | lift
+  lastra | slab, sheet
+  tubo | pipe
+read: Forty meters up, made for this lesson
+  Il gruista scriveva un verso al giorno con il gesso, sulle lastre di cemento, prima di sollevarle. | The crane operator wrote one line a day in chalk on the concrete slabs before lifting them.
+  Nessuno lo sapeva. I versi salivano, si voltavano e sparivano nel muro. | Nobody knew. The lines rose, turned and vanished into the wall.
+  Quando il palazzo fu finito, aveva trecentosei versi dentro. | When the building was finished it had three hundred and six lines inside.
+  Vent’anni dopo aprirono una parete per far passare un tubo. L’operaio lesse: “E tu che abiti qui, dormi: ti tengo.” | Twenty years later they opened a wall to lay a pipe. The worker read: “And you who live here, sleep: I am holding you.”
+  Spostò il tubo di mezzo metro e richiuse. | He moved the pipe by half a meter and closed the wall again.
+order: Put the story in order.
+  Il gruista scrive un verso al giorno.
+  Le lastre salgono.
+  Il palazzo è finito.
+  Un operaio apre la parete.
+  Sposta il tubo e richiude.
+match: Match the number and the thing.
+  uno = verso al giorno
+  trecentosei = versi nel palazzo
+  venti = anni dopo
+  mezzo metro = the respect of a plumber
+gap: Choose the form.
+  I versi salivano e [sparivano] nel muro. | sparì | sparirono sempre ieri = The lines rose and vanished into the wall.
+  E tu che [abiti] qui, dormi. | abita | abitare = And you who live here, sleep.
+sort: Seen or hidden?
+  Seen: la gru ; il palazzo
+  Hidden: i versi ; il gesso nel cemento
+build: Put the words in order.
+  Nel muro ci sono trecentosei versi. | There are three hundred and six lines in the wall.
+  L’operaio ha spostato il tubo. | The worker moved the pipe.
+? For whom were the lines written? | for sleepers who would never know | for the owner of the firm | for a prize in the newspaper | for the worker who would lay the pipe | “Ti tengo”: the wall speaks.
+
+= In the middle of the road | Read Dante’s first three lines. | read
+**Nel mezzo del cammin di nostra vita / mi ritrovai per una selva oscura, / ché la diritta via era smarrita.**
+In the middle of the journey of our life I found myself in a dark wood, for the straight way was lost. (*Inferno* I, begun about 1307)
+|Old|Today
+|cammin|cammino
+|mi ritrovai|mi accorsi di essere
+|ché|perché
+|diritta via|strada giusta
+voc: The dark wood
+  cammino | path, journey
+  selva oscura | dark wood
+  ritrovarsi | find oneself
+  diritto | straight; right
+  smarrire | lose, mislay
+  guida | guide
+  corsia | aisle, lane
+  tonno | tuna
+match: Match the word and its second sense.
+  selva oscura = confusion, sin
+  diritta via = a right life
+  cammino = a human life
+  mezzo = thirty-five, half of seventy
+order: Put the three lines in order.
+  Nel mezzo del cammin di nostra vita
+  mi ritrovai per una selva oscura,
+  ché la diritta via era smarrita.
+  (e poi arriva Virgilio)
+gap: Complete the line.
+  Nel mezzo del [cammin] di nostra vita | camin | giardin = In the middle of the journey of our life
+  mi ritrovai per una [selva] oscura | sedia | salva = I found myself in a dark wood
+sort: “Our” or “I”?
+  Our: nostra vita
+  I: mi ritrovai
+build: Put the words in order.
+  Mi ritrovai in un bosco buio. | I found myself in a dark wood.
+  La strada giusta era perduta. | The right way was lost.
+? “Nostra vita”, but “mi ritrovai”. What does Dante do with the two persons? | makes his own journey everybody’s | mistakes the plural for the singular | speaks of himself and of Virgil | addresses his wife and children | One lost man, and all of us with him.
+talk: In the supermarket
+  Tom: Nel mezzo del cammin tra pasta e riso ... | In the middle of the way from pasta to rice ...
+  Giulia: ... mi ritrovai per una corsia oscura. | ... I found myself in a dark aisle.
+  Commesso: La luce è rotta. Il tonno è a destra. | The light is broken. The tuna is on the right.
+
+= The gate that speaks | Read the words above hell. | read
+*Inferno* III: **Per me si va ne la città dolente, / per me si va ne l’etterno dolore, / per me si va tra la perduta gente.** ... **Lasciate ogne speranza, voi ch’intrate.**
+Through me one goes into the city of pain, through me one goes into eternal sorrow, through me one goes among the lost people ... Abandon all hope, you who enter.
+voc: The gate
+  porta | gate, door
+  eterno | eternal
+  dolore | pain, sorrow
+  perduto | lost
+  lasciare | leave, abandon
+  scritta | inscription
+  preside | headmaster, headmistress
+match: Match the old and the modern words.
+  si va ne la città dolente = si entra nella città del dolore
+  etterno = eterno
+  ogne = ogni
+  voi ch’intrate = voi che entrate
+order: Put the gate’s words in order.
+  Per me si va ne la città dolente,
+  per me si va ne l’etterno dolore,
+  per me si va tra la perduta gente.
+  Lasciate ogne speranza, voi ch’intrate.
+gap: Complete the line.
+  Lasciate ogne [speranza], voi ch’intrate. | partenza | stanza = Abandon all hope, you who enter.
+  Per me si [va] tra la perduta gente. | è | fa = Through me one goes among the lost people.
+sort: Who is “me”?
+  The gate: per me si va ; dinanzi a me
+  Dante: “il senso lor m’è duro”, their sense is hard for me
+build: Put the words in order.
+  La porta parla in prima persona. | The gate speaks in the first person.
+  Chi entra deve lasciare ogni speranza. | Whoever enters must leave all hope.
+? Three times “per me si va”. What does the repetition do? | tolls like a bell, step by step | helps Dante to fill out his lines | corrects a mistake in line one | gives three different speakers | One cannot stop; the door is already speaking.
+talk: The sign at school
+  Luca: Ho scritto “Lasciate ogni speranza” sulla porta dell’aula. | I wrote “Abandon all hope” on the classroom door.
+  Preside: E il professore di matematica che cosa ha detto? | And what did the mathematics teacher say?
+  Luca: Ha corretto “ogne”. | He corrected “ogne”.
+
+= The book that kissed | Read Paolo and Francesca. | read
+*Inferno* V: Francesca tells how she and Paolo read about Lancelot: **quel giorno più non vi leggemmo avante.** That day we read no further in it. And of love: **Amor, ch’a nullo amato amar perdona**: Love, which excuses no one who is loved from loving.
+voc: The two
+  vento | wind
+  bacio | kiss
+  amante | lover
+  complice | accomplice
+  avanti | on, further
+  colpa | guilt
+  pietà | pity
+  trucco | trick; makeup
+match: Match the old and the modern words.
+  più non vi leggemmo avante = non continuammo a leggere
+  a nullo amato = a nessuno che sia amato
+  perdona = risparmia, lets off
+  Galeotto = the go-between in the tale of Lancelot
+order: Put their story in order.
+  Leggono insieme un libro d’amore.
+  I loro occhi si incontrano.
+  Lancillotto bacia Ginevra, nel libro.
+  Paolo bacia Francesca.
+  Il libro resta aperto a quella pagina.
+gap: Choose the word.
+  Quel giorno non leggemmo più [avanti]. | davanti | avendo = That day we read no further.
+  Un [vento] nero li porta via. | vino | ventre = A black wind carries them away.
+sort: Said or passed over?
+  Said: leggevamo ; mi baciò
+  Passed over: what followed ; her husband’s sword
+build: Put the words in order.
+  Francesca parla e Paolo piange. | Francesca speaks and Paolo weeps.
+  Leggevamo un giorno per divertimento. | We were reading one day for pleasure.
+? “That day we read no further.” Why is this line so famous? | it tells everything by stopping | it is the only joke in hell | it gives the title of the book | it blames Paolo alone for the first kiss | The page is left, and we know.
+talk: In the library
+  Marco: Leggiamo insieme? | Shall we read together?
+  Giulia: Che cosa? | What?
+  Marco: Lancillotto. | Lancelot.
+  Giulia: Conosco il trucco. | I know the trick.
+  Marco: ... Il codice della strada? | ... The highway code?
+
+= Not made to live like beasts | Read the speech of Ulysses. | read
+*Inferno* XXVI. Dante’s Ulysses does not go home. Old, with a few old friends, he sails past the edge of the known world and says: **fatti non foste a viver come bruti, / ma per seguir virtute e canoscenza.** You were not made to live like beasts, but to follow virtue and knowledge.
+voc: The last voyage
+  bruto | beast, brute
+  seguire | follow
+  virtù | virtue
+  conoscenza | knowledge
+  compagno | companion
+  folle volo | mad flight
+  naufragio | shipwreck
+  affondare | sink
+match: Match the old and the modern words.
+  fatti non foste = non siete stati creati
+  a viver = per vivere
+  virtute = virtù
+  canoscenza = conoscenza
+order: Put the voyage in order.
+  Ulisse non torna a casa.
+  Passa le colonne d’Ercole.
+  Parla ai compagni vecchi e lenti.
+  Vedono una montagna altissima.
+  Un vento affonda la nave.
+gap: Complete the line.
+  fatti non foste a viver come [bruti] | brutti | frutti = you were not made to live like beasts
+  ma per [seguir] virtute e canoscenza | seguo | sentir = but to follow virtue and knowledge
+sort: For Ulysses or against him?
+  For: la sete di conoscere ; il coraggio
+  Against: lascia il figlio e la moglie ; inganna i compagni con belle parole
+build: Put the words in order.
+  Ulisse vuole conoscere tutto il mondo. | Ulysses wants to know the whole world.
+  I compagni erano vecchi e lenti. | His companions were old and slow.
+? Dante puts the speaker of these fine lines in hell, among false counselors. So the lines are ... | true and dangerous at once | meant as a mere joke | wrong from start to end | spoken by Dante himself, as a pilgrim | In the camp at Auschwitz Primo Levi tried to remember them for a friend; so he tells.
+talk: Monday, eight o’clock
+  Papà: Fatti non foste a viver come bruti! | You were not made to live like beasts!
+  Luca: Altri cinque minuti. | Five more minutes.
+  Papà: Ulisse non dormiva. | Ulysses did not sleep.
+  Luca: Ulisse è affondato. | Ulysses sank.
+
+= Three times the stars | Read how the three parts end. | read
+Each part of the Comedy ends with the same word.
+|Part|Last line
+|Inferno|**E quindi uscimmo a riveder le stelle.** And from there we came out to see the stars again.
+|Purgatorio|**puro e disposto a salire a le stelle.** pure and ready to rise to the stars.
+|Paradiso|**l’amor che move il sole e l’altre stelle.** the love that moves the sun and the other stars.
+voc: The stars
+  stella | star
+  quindi | from there, old; so, today
+  rivedere | see again
+  puro | pure
+  disposto a | ready to
+  muovere | move
+order: Put the endings in order.
+  uscimmo a riveder le stelle
+  puro e disposto a salire a le stelle
+  l’amor che move il sole e l’altre stelle
+  and the reader looks up
+match: Match the part and the guide.
+  Inferno = Virgilio
+  Purgatorio = Virgilio, then Beatrice
+  Paradiso = Beatrice, then San Bernardo
+  the reader = Dante
+gap: Complete the line.
+  E quindi uscimmo a riveder le [stelle]. | sorelle | stalle = And from there we came out to see the stars again.
+  l’amor che [move] il sole e l’altre stelle | muore | nuove = the love that moves the sun and the other stars
+sort: Which part?
+  Inferno: riveder ; la porta ; Francesca
+  Paradiso: l’amor che move ; luce ; Beatrice
+build: Put the words in order.
+  Le tre parti finiscono con la stessa parola. | The three parts end with the same word.
+  Uscirono e videro di nuovo le stelle. | They came out and saw the stars again.
+? Why “quindi” may mislead today’s reader: here it means ... | from there | therefore | later on | perhaps | From that place, not “so”.
+talk: After the exam
+  Studentessa: Finito! E quindi uscimmo a riveder le stelle! | Done! And from there we came out to see the stars again!
+  Studente: Sono le tre del pomeriggio. | It is three in the afternoon.
+  Studentessa: L’amor che move il sole, allora. | “The love that moves the sun”, then.
+  Studente: E l’altre pizze. | “And the other pizzas.”
+
+= So gentle and so modest | Read the sweet new style. | read
+Dante, *Vita nuova* (about 1294): **Tanto gentile e tanto onesta pare / la donna mia quand’ella altrui saluta, / ch’ogne lingua deven tremando muta.** So gentle and so modest seems my lady when she greets another that every tongue, trembling, falls silent.
+Three words have changed since: **gentile** noble, **onesta** full of grace, **pare** shows itself clearly.
+voc: The greeting
+  salutare | greet
+  gentile | noble, in Dante; kind, today
+  onesto | honest; of noble bearing, old
+  muto | mute
+  tremare | tremble
+  sospirare | sigh
+  osare | dare
+match: Match Dante’s word and today’s sense.
+  gentile = then noble, now kind
+  onesta = then graceful, now honest
+  pare = then appears clearly, now seems
+  donna = then lady, now woman
+gap: Choose the word.
+  Ogni lingua diventa [muta]. | matta | mutande = Every tongue falls silent.
+  Quando lei [saluta], tutti tacciono. | salata | salta = When she greets, all fall silent.
+order: Follow the greeting.
+  Lei passa.
+  Saluta.
+  Le lingue tremano.
+  Gli occhi non osano guardare.
+  Ognuno sospira.
+sort: What do we learn about her?
+  Learned: she greets ; she passes ; others tremble
+  Not learned: her hair ; her words ; her age
+build: Put the words in order.
+  La donna passa e saluta la gente. | The lady passes and greets the people.
+  Nessuno osa guardarla negli occhi. | Nobody dares look into her eyes.
+? How does Dante show a beauty he never describes? | by what happens to those who see her | by comparing her with the sun and moon | by naming the color of her dress | by quoting her own words | We see the trembling, not the face.
+talk: The greeting
+  Dino: Mi ha salutato! | She greeted me!
+  Aldo: E tu? | And you?
+  Dino: “Ogne lingua deven tremando muta.” | “Every tongue, trembling, falls silent.”
+  Aldo: Cioè? | Meaning?
+  Dino: Ho detto “bu”. | I said “bu”.
+
+= Hair of gold in the breeze | Read Petrarch’s Laura. | read
+Francesco Petrarca (1304-1374): **Erano i capei d’oro a l’aura sparsi / che ’n mille dolci nodi gli avolgea.** Her golden hair was loose in the breeze, which wound it in a thousand sweet knots.
+**L’aura**, the breeze, sounds like **Laura**.
+voc: The breeze
+  capelli d’oro | golden hair
+  aura | breeze, poetic
+  sparso | loose, scattered
+  nodo | knot
+  avvolgere | wind, wrap
+  Canzoniere | Petrarch’s book of poems
+voc: Bow, slacken, brown
+  arco | bow; arch
+  allentarsi | slacken
+  castano | brown, of hair
+match: Match the old and the modern words.
+  capei = capelli
+  a l’aura sparsi = sciolti al vento
+  ’n mille dolci nodi = in mille dolci nodi
+  avolgea = avvolgeva
+order: Put the thought of the sonnet in order.
+  Allora i capelli erano d’oro.
+  Gli occhi brillavano, ora meno.
+  Camminava come un angelo.
+  Anche se oggi non fosse più così:
+  una ferita non guarisce perché l’arco si allenta.
+gap: Choose the word.
+  Il vento le muove i [capelli]. | cappelli | cavalli = The wind moves her hair.
+  Mille dolci [nodi] | modi | nidi = a thousand sweet knots
+sort: Then or now, for Laura?
+  Then: i capelli d’oro ; gli occhi che ardevano
+  Now: gli occhi più scarsi di luce
+build: Put the words in order.
+  Il vento avvolgeva i capelli in mille nodi. | The wind wound her hair in a thousand knots.
+  La ferita resta anche se l’arco è lento. | The wound remains even if the bow is slack.
+? “Erano” is an imperfect. What does this first word tell? | all this is past, and still wounds | the wind has just begun to blow | she had several kinds of hair | the poet is speaking of tomorrow | They were: memory, not sight.
+talk: The wind
+  Marco: “Erano i capei d’oro a l’aura sparsi ...” | “Her golden hair was loose in the breeze ...”
+  Giulia: Ho i capelli castani. E sono in motorino. | My hair is brown. And I’m on a scooter.
+  Marco: L’aura c’è. | There is the breeze.
+
+= Alone and thoughtful | Read a walk with Petrarch. | read
+**Solo et pensoso i più deserti campi / vo mesurando a passi tardi et lenti.** Alone and thoughtful I go measuring the most deserted fields with slow and heavy steps. He flees people so that nobody may read his love in his face; but no path is so wild that Love does not come along, talking with him, and he with him.
+voc: The walk
+  pensoso | thoughtful
+  deserto | deserted; desert
+  campo | field
+  passo | step
+  misurare | measure
+  fuggire | flee
+  sentiero | path
+  traccia | trace
+match: Match the old and the modern words.
+  vo mesurando = vado misurando
+  passi tardi et lenti = passi lenti e pesanti
+  i più deserti campi = i campi più vuoti
+  et = e
+order: Put the walk in order.
+  Cammina solo per i campi.
+  Evita le tracce degli uomini.
+  Teme che si legga il suo amore.
+  Ma l’Amore viene sempre con lui.
+gap: Choose the word.
+  Cammina a passi tardi e [lenti]. | lenti da vista | lontani da = He walks with slow and heavy steps.
+  Non c’è [sentiero] senza Amore. | sentimento | santino = There is no path without Love.
+sort: Slow or quick sounds in the line?
+  Slow: solo ; pensoso ; passi tardi
+  Quick: none in the first two lines
+build: Put the words in order.
+  Cammina solo per non incontrare nessuno. | He walks alone so as not to meet anybody.
+  L’Amore gli parla lungo la strada. | Love talks to him along the way.
+? The line itself seems to walk. How? | pairs of heavy words, joined by “et” | many short verbs without a pause | words that rhyme in every line | commas and pauses after every single syllable | Solo et pensoso; tardi et lenti.
+talk: The walk
+  Marta: Dove vai? | Where are you going?
+  Paolo: A camminare, solo e pensoso. | To walk, alone and thoughtful.
+  Marta: Porta il cane. | Take the dog.
+  Paolo: ... Solo, pensoso e col cane. | ... Alone, thoughtful and with the dog.
+
+= How fair is youth | Read Lorenzo’s carnival song. | read
+Lorenzo de’ Medici, about 1490: **Quant’è bella giovinezza, / che si fugge tuttavia! / Chi vuol esser lieto, sia: / di doman non c’è certezza.** How beautiful is youth, which is fleeing all the while! Let him who wants to be glad be so: of tomorrow there is no certainty. Two years later he was dead, at forty-three.
+voc: The song
+  giovinezza | youth
+  tuttavia | all the while, old; however, today
+  lieto | glad
+  certezza | certainty
+  carnevale | carnival
+  ritornello | refrain
+match: Match the line and its sense.
+  si fugge tuttavia = scappa continuamente
+  chi vuol esser lieto, sia = se vuoi essere felice, siilo adesso
+  di doman non c’è certezza = nessuno conosce il domani
+  quant’è bella = com’è bella
+order: Put the song in order.
+  Quant’è bella giovinezza,
+  che si fugge tuttavia!
+  Chi vuol esser lieto, sia:
+  di doman non c’è certezza.
+gap: Complete the line.
+  Quant’è bella [giovinezza] | giornata | grandezza = How beautiful is youth
+  di doman non c’è [certezza] | bellezza | carezza = of tomorrow there is no certainty
+sort: Light or dark in the song?
+  Light: bella ; lieto ; carnevale
+  Dark: si fugge ; non c’è certezza
+build: Put the words in order.
+  Nessuno sa che cosa porterà domani. | Nobody knows what tomorrow will bring.
+  Chi vuole essere felice, lo sia oggi. | Whoever wants to be happy, let him be so today.
+? “Sia” is a subjunctive you know. Here it ... | gives leave: let him be | asks a question of youth | reports what others say | refers to the past | Chi vuol esser lieto, sia.
+talk: Certainty
+  Nonno: Di doman non c’è certezza. | Of tomorrow there is no certainty.
+  Nonna: Domani c’è il dentista. | Tomorrow there is the dentist.
+  Nonno: Ecco, appunto. | There you are.
+
+= Words made to be sung | Read lines from the opera. | read
+|Line|From
+|**La donna è mobile / qual piuma al vento**|Verdi, *Rigoletto*, 1851, words by Piave: Woman is fickle as a feather in the wind
+|**Va, pensiero, sull’ali dorate**|Verdi, *Nabucco*, 1842, words by Solera: Go, thought, on golden wings
+|**Libiamo, libiamo ne’ lieti calici**|Verdi, *La traviata*, 1853, words by Piave: Let us drink from the glad cups
+voc: Opera
+  opera lirica | opera
+  aria | air; aria
+  coro | chorus, choir
+  piuma | feather
+  ala | wing
+  dorato | golden
+  libretto | booklet; words of an opera
+  patria | homeland
+  a memoria | by heart
+match: Match the line and the singer.
+  La donna è mobile = a duke who is fickle himself
+  Va, pensiero = slaves far from home
+  Libiamo = guests at a feast
+  Vincerò! = a prince who waits for dawn
+gap: Choose the word.
+  Va, pensiero, sull’[ali] dorate. | olio | altri = Go, thought, on golden wings.
+  La donna è mobile qual [piuma] al vento. | prugna | pioggia = Woman is fickle as a feather in the wind.
+sort: Stage word or everyday word?
+  Stage: calici ; qual ; pensiero with a “go!”
+  Everyday: bicchieri ; come ; idea
+order: How words become an aria.
+  The poet writes short lines with firm stress.
+  The composer asks for fewer words.
+  The singer repeats them.
+  The street whistles them the next day.
+build: Put the words in order.
+  Il coro canta la patria perduta. | The chorus sings of the lost homeland.
+  Tutti conoscono questa aria a memoria. | Everybody knows this aria by heart.
+? The duke sings that women are fickle. Why is the joke on him? | he is the most fickle of all | he sings it far too low | his wife is standing behind him | he has forgotten the words | The song returns when it hurts most: it proves he is alive, and somebody else is dead.
+talk: In the shower
+  Marta: Chi canta? | Who is singing?
+  Paolo: Io! “Vincerò!” | Me! “I will win!”
+  Marta: Contro chi? | Against whom?
+  Paolo: Contro l’acqua fredda. | Against the cold water.
+
+= Shipwreck in the infinite | Read Leopardi’s hill. | read
+Giacomo Leopardi, 1819: **Sempre caro mi fu quest’ermo colle, / e questa siepe, che da tanta parte / dell’ultimo orizzonte il guardo esclude.** Always dear to me was this lonely hill, and this hedge, which shuts out so large a part of the far horizon from my gaze. Last line: **e il naufragar m’è dolce in questo mare.** And to be shipwrecked is sweet to me in this sea.
+voc: The hill
+  ermo | lonely, poetic
+  siepe | hedge
+  orizzonte | horizon
+  escludere | shut out, exclude
+  infinito | infinite
+  naufragare | be shipwrecked
+  silenzio | silence
+match: Match the old and the modern words.
+  ermo colle = collina solitaria
+  il guardo esclude = impedisce di vedere
+  naufragar = fare naufragio
+  m’è dolce = mi piace, dolcemente
+order: Follow the mind.
+  Siede sulla collina.
+  La siepe chiude la vista.
+  Immagina spazi senza fine.
+  Sente il vento tra le foglie.
+  Si perde, e gli è dolce.
+gap: Complete the line.
+  Sempre [caro] mi fu quest’ermo colle | cura | carro = Always dear to me was this lonely hill
+  e il naufragar m’è [dolce] in questo mare | doccia | duole = and to be shipwrecked is sweet to me in this sea
+sort: Near or infinite?
+  Near: questa siepe ; queste piante ; quest’ermo colle
+  Infinite: quello ; interminati spazi ; sovrumani silenzi
+build: Put the words in order.
+  La siepe gli impedisce di vedere lontano. | The hedge keeps him from seeing far.
+  Perdersi in quel silenzio gli è dolce. | To lose himself in that silence is sweet to him.
+? What opens the infinite to him? | the hedge that blocks his view | the height of a famous mountain | a telescope his father gave him | the sight of the open sea | What one cannot see, one must imagine.
+talk: On the hill
+  Turista: Che cosa si vede da qui? | What does one see from here?
+  Guida: Una siepe. | A hedge.
+  Turista: E dietro? | And behind it?
+  Guida: Una poesia. | A poem.
+> Leopardi was twenty-one.
+
+= Silvia, do you remember? | Read a voice to the dead. | read
+Leopardi, 1828: **Silvia, rimembri ancora / quel tempo della tua vita mortale, / quando beltà splendea / negli occhi tuoi ridenti e fuggitivi?** Silvia, do you still remember that time of your mortal life when beauty shone in your laughing and fleeting eyes? The girl next door sang at her loom; he listened from his father’s library. She died before her life began.
+voc: Silvia
+  splendere | shine
+  ridente | laughing
+  fuggitivo | fleeting; shy
+  telaio | loom
+  soglia | threshold
+  mortale | mortal
+  fiorire | blossom
+match: Match the old and the modern words.
+  rimembri = ti ricordi
+  beltà splendea = la bellezza splendeva
+  occhi fuggitivi = occhi timidi, che scappano
+  salivi il limitare di gioventù = stavi per diventare adulta
+order: Put the poem’s time in order.
+  Silvia canta al telaio.
+  Il poeta lascia i libri e ascolta.
+  Lei si ammala.
+  Muore prima dell’inverno.
+  Lui le parla ancora.
+gap: Choose the word.
+  Silvia, ti [ricordi] ancora? | ricami | riposi = Silvia, do you still remember?
+  La bellezza [splendeva] nei tuoi occhi. | spendeva | spegneva = Beauty shone in your eyes.
+sort: Her work or his?
+  Hers: il canto ; il telaio
+  His: i libri ; ascoltare dal balcone
+build: Put the words in order.
+  Lasciava i libri per ascoltare la sua voce. | He would leave his books to hear her voice.
+  Silvia morì prima di fiorire. | Silvia died before she blossomed.
+? The letters of “salivi”, at the end of the stanza, hide a name. Which? | Silvia | Livia | Alvise | Vasili | Silvia → salivi: she is climbing in her own name.
+talk: From the window
+  Tom: La vicina canta di nuovo. | The neighbor is singing again.
+  Giulia: Ti dà fastidio? | Does it bother you?
+  Tom: No. Ho chiuso il libro. | No. I have closed my book.
+  Giulia: E la finestra? | And the window?
+  Tom: L’ho aperta. | I have opened it.
+
+= Fog, sea and falling stars | Read Carducci and Pascoli. | read
+Giosuè Carducci, *San Martino*, 1883: **La nebbia a gl’irti colli / piovigginando sale, / e sotto il maestrale / urla e biancheggia il mar.** The fog, drizzling, climbs the rugged hills, and under the northwest wind the sea howls and whitens.
+Giovanni Pascoli, *X Agosto*, 1896: **San Lorenzo, io lo so perché tanto / di stelle per l’aria tranquilla / arde e cade.** Saint Lawrence, I know why so many stars burn and fall through the quiet air. On that day in 1867 his father had been shot on the way home.
+voc: Weather and stars
+  nebbia | fog
+  irto | rugged, bristling
+  piovigginare | drizzle
+  maestrale | northwest wind
+  urlare | howl
+  stella cadente | falling star
+  pianto | weeping
+  spiedo | spit for roasting
+  stormo | flock of birds
+match: Match the sound or sight and the poem.
+  urla il mare = San Martino, outside the village
+  l’odore dei vini = San Martino, inside the village
+  stelle che cadono = X Agosto, the sky
+  un nido senza cibo = X Agosto, the swallow shot on her way
+order: Follow the fog of San Martino.
+  La nebbia sale sui colli.
+  Il mare urla.
+  Nel borgo si sente odore di vino.
+  Lo spiedo gira sul fuoco.
+  Uno stormo di uccelli va verso sera.
+gap: Complete the line.
+  La [nebbia] a gl’irti colli | sabbia | rabbia = The fog on the rugged hills
+  io lo so perché tanto di [stelle] arde e cade | sorelle | stalle = I know why so many stars burn and fall
+sort: Heard, smelled or seen?
+  Heard: urla il mar ; lo spiedo scoppietta
+  Smelled: l’aspro odor de i vini
+  Seen: biancheggia ; le stelle cadono
+build: Put the words in order.
+  Il mare urla sotto il vento freddo. | The sea howls under the cold wind.
+  Le stelle cadenti sono il pianto del cielo. | The falling stars are the weeping of the sky.
+? Pascoli says “io lo so perché”. What does he know? | the sky weeps for his father | the laws of falling bodies | which saint made the stars | how one should make a wish properly | Others make wishes that night.
+talk: 10 August
+  Bimba: Una stella! Esprimi un desiderio! | A star! Make a wish!
+  Nonno: L’ho già avuto. | I have had mine already.
+  Bimba: Che cos’era? | What was it?
+  Nonno: Che qualcuno mi dicesse: “Una stella!” | That somebody would say to me, “A star!”
+
+= Few words, much white | Understand the modern turn and write a poem. | words
+In the trenches of 1916 Giuseppe Ungaretti wrote poems of two, four or nine words, without commas, each word alone in the white. Eugenio Montale later looked at a dry wall, a stone, a broken bottle, and let them speak of life. No great words: **things**.
+A model made for this lesson:
+> Fermata / ore sei // un guanto / sul sedile // caldo
+order: Put the model in order.
+  Fermata
+  ore sei
+  un guanto
+  sul sedile
+  caldo
+match: Match the word of the model and its work.
+  fermata, ore sei = place and time, like a sign
+  un guanto = one thing
+  sul sedile = exactly where
+  caldo = somebody has just left
+voc: The white
+  trincea | trench
+  bianco | white; blank space
+  essenziale | essential
+  verso libero | free verse
+  guanto | glove
+  togliere | take away
+  reggere | hold, carry
+sort: Keep or strike?
+  Keep: guanto ; caldo ; sedile
+  Strike: triste ; solitudine infinita ; come un sogno
+gap: Choose the leaner word.
+  [caldo] | che era ancora un po’ caldo | caldissimo di solitudine = warm (last line)
+  Togliere è più difficile che [aggiungere]. | raggiungere | tagliare = Taking away is harder than adding.
+order: Write such a poem.
+  Guarda una cosa per un minuto.
+  Scrivi dieci parole.
+  Togline cinque.
+  Metti ogni parola al suo posto nel bianco.
+  Leggi ad alta voce, con le pause.
+build: Put the words in order.
+  Una cosa piccola può reggere una poesia. | A small thing can carry a poem.
+  Il bianco intorno alle parole è silenzio. | The white around the words is silence.
+? Why does “caldo” come last and alone? | it turns a lost thing into a person | it rhymes with the word sedile | it tells the weather of the day | it was left over at the end of the page | Now somebody is missing.
+talk: Too long
+  Allieva: La mia poesia ha tre parole. | My poem has three words.
+  Maestro: Ne basterebbero due. | Two would do.
+  Allieva: Quali? | Which?
+  Maestro: Quelle che non hai spiegato. | The ones you did not explain.
+
+= Look back: the night train to the stars | Use the whole month. | read
+voc: The train
+  scompartimento | train compartment
+  sconosciuto | stranger
+  recitare | recite
+  capotreno | chief conductor
+  galleria | tunnel; gallery
+  buio | dark
+  alba | dawn
+  suora | nun
+  arrossire | blush
+read: Coach seven, made for this lesson
+  Il treno si fermò in galleria. Andò via la luce. Eravamo in sei, sconosciuti. | The train stopped in a tunnel. The light went out. We were six, strangers.
+  Dopo dieci minuti una voce di vecchio disse: “Nel mezzo del cammin di nostra vita ...” | After ten minutes an old man’s voice said, “Nel mezzo del cammin di nostra vita ...”
+  “... mi ritrovai per una selva oscura”, rispose una ragazza. Il soldato sapeva la porta dell’Inferno. La suora sapeva Francesca, e arrossì, credo. | “... mi ritrovai per una selva oscura,” answered a girl. The soldier knew the gate of Hell. The nun knew Francesca, and blushed, I think.
+  Quando nessuno ricordava più niente, qualcuno saltò alla fine. La disse piano. In quel momento il treno si mosse e uscimmo dalla galleria. | When nobody remembered any more, somebody jumped to the end. He said it softly. At that moment the train moved and we came out of the tunnel.
+  Era vero. C’erano. | It was true. There they were.
+order: Put the night in order.
+  Il treno si ferma in galleria.
+  Una voce comincia la Commedia.
+  Ognuno aggiunge un pezzo.
+  Qualcuno dice l’ultimo verso.
+  Il treno esce, e ci sono le stelle.
+gap: Use what this category taught.
+  Nel mezzo del cammin di nostra [vita] | vite | vista = In the middle of the journey of our life
+  E quindi uscimmo a riveder le [stelle]. | strade | sorelle = And from there we came out to see the stars again.
+  Un sonetto ha quattordici [versi]. | canti | libri = A sonnet has fourteen lines.
+spot: Find the wrong lines.
+  Dante’s line has eleven syllables.
+  * Laura is the guide of Dante in Paradise. :: Beatrice; Laura is Petrarch’s
+  Leopardi’s hedge shuts out the horizon.
+  * “Gentile” in Dante means a polite shop assistant. :: Noble
+  * Lorenzo’s song promises that youth will last. :: It flees all the while
+build: Put the words in order.
+  Ognuno ricordava un pezzo della Commedia. | Each remembered a piece of the Comedy.
+  Il treno uscì lentamente dalla galleria. | The train came slowly out of the tunnel.
+? “C’erano.” What were there? | the stars of the last line | the lights of the next station | the other five passengers | the police with their lamps | The text does not name them: the reader does.
+match: Match the voice and the piece.
+  il vecchio = the dark wood
+  il soldato = the gate
+  la suora = Paolo and Francesca
+  qualcuno = the last line
+sort: Dante, Petrarca or Leopardi?
+  Dante: selva oscura ; Francesca
+  Petrarca: capei d’oro ; solo et pensoso
+  Leopardi: ermo colle ; Silvia
