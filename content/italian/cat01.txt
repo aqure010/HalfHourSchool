@@ -1,0 +1,780 @@
+= Five vowels, seven sounds | Say a, e, i, o, u the Italian way.
+Italian is read as it is written. Vowels are full and clear, also at the end of a word.
+|Letter|Sound|Word
+|a|ah|casa, house
+|e|eh, open or closed|mela, apple
+|i|ee|vino, wine
+|o|oh, open or closed|sole, sun
+|u|oo|luna, moon
+> Never swallow the last vowel: ca-s**a**, so-l**e**. It often carries the grammar.
+voc: First words
+  casa | house, home
+  mela | apple
+  vino | wine
+  sole | sun
+  luna | moon
+  mano | hand
+  uno | one
+voc: Three more
+  pane | bread
+  mare | sea
+  nome | name
+spell: Spell the word.
+  casa | house, home
+  luna | moon
+  pane | bread
+sort: Which vowel ends the word?
+  a: casa ; mela ; luna
+  e: sole ; pane ; mare
+  o: vino ; mano ; uno
+gap: Choose the vowel.
+  mel[a] | o | u = apple
+  v[i]no | e | a = wine
+  s[o]le | u | a = sun
+? What happens to the last vowel of “sole”? | it is said clearly | it is silent | it becomes a | it is whispered at best | Italian endings are always heard.
+
+= Hard and soft c and g | Know what h does.
+|Before a, o, u: hard|Before e, i: soft|With h: hard again
+|**ca**sa, **co**me|**ce**na, **ci**ao: ch in church|**chi**, an**che**: k
+|**ga**tto, **go**nna|**ge**lato, **gi**ro: j in jam|spa**ghe**tti: hard g
+voc: Hard and soft
+  ciao | hello; bye
+  cena | dinner
+  gatto | cat
+  gelato | ice cream
+  chi | who
+  anche | also
+  amico | friend, a man or boy
+  amica | friend, a woman or girl
+  spaghetti | spaghetti
+sort: Hard or soft?
+  Hard: casa ; gatto ; chi ; anche
+  Soft: ciao ; cena ; gelato
+match: Match the letters and the sound.
+  ci = chee
+  chi = kee
+  ge = jeh
+  ghe = hard g and eh
+  ga = hard g and ah
+spell: Spell the word.
+  ciao | hello; bye
+  chi | who
+  gelato | ice cream
+gap: Choose the letters.
+  spa[ghe]tti | ge | gue = spaghetti
+  [ce]na | che | se = dinner
+  an[che] | ce | ke = also
+? In “ciao” the i is ... | only a sign that c is soft | said long and loud | the center of the word | a mistake of printers | Say chow, not chee-ow.
+
+= Gn, gli, sc | Read the three famous pairs.
+|Letters|Sound|Word
+|gn|ny in canyon|ba**gn**o, bathroom
+|gli|like lli in million|fi**gli**o, son
+|sce, sci|sh|pe**sce**, fish
+|sche, schi, sca|sk|**sca**rpa, shoe
+|z|ts or dz|pi**zz**a
+voc: The famous pairs
+  bagno | bathroom
+  figlio | son
+  figlia | daughter
+  famiglia | family
+  pesce | fish
+  scarpa | shoe
+  scuola | school
+  pizza | pizza
+match: Match the letters and the sound.
+  gn = ny in canyon
+  gli = lli in million
+  sci = shee
+  schi = skee
+sort: sh or sk?
+  sh: pesce ; uscita, exit ; sciarpa, scarf
+  sk: scuola ; scarpa ; maschera, mask
+spell: Spell the word.
+  bagno | bathroom
+  figlio | son
+  scuola | school
+gap: Choose the letters.
+  fami[gli]a | gn | ll = family
+  ba[gn]o | gl | ny = bathroom
+  pe[sc]e | sch | ss = fish
+? Which word begins with the sound “sk”? | schema | scena | sci | scienza | sch is always hard.
+
+= Double letters | Hear the pause that changes the word.
+A double consonant is held a little longer. It can change the sense.
+|One|Two
+|nono, ninth|no**nn**o, grandfather
+|pala, shovel|pa**ll**a, ball
+|sete, thirst|se**tt**e, seven
+|caro, dear|ca**rr**o, cart
+voc: Doubles
+  nonno | grandfather
+  nonna | grandmother
+  sette | seven
+  otto | eight
+  palla | ball
+  mamma | mom
+  acqua | water
+  latte | milk
+  notte | night
+sort: One consonant or two?
+  One: casa ; pane ; amico
+  Two: notte ; latte ; nonna
+gap: One letter or two?
+  no[nn]a | n | m = grandmother
+  la[tt]e | t | d = milk
+  pa[n]e | nn | m = bread
+match: Match the near twins.
+  sete = thirst
+  sette = seven
+  pala = shovel
+  palla = ball
+spell: Spell the word.
+  acqua | water
+  notte | night
+  mamma | mom
+? How do you say the tt in “notte”? | stop a moment, then let go | say t twice with a vowel between | as d | as one very soft t | not-te: a tiny silence.
+
+= Where the voice falls | Find the stress and read accents.
+Most words are stressed on the **last but one** syllable: a-**mi**-co. An accent at the end means: stress here: cit**tà**, caf**fè**, perch**é**. A few are stressed earlier and give no sign: **ta**volo, te**le**fono.
+voc: Listen to the stress
+  città | city
+  caffè | coffee; café
+  perché | why; because
+  tavolo | table
+  telefono | telephone
+  così | so, like this
+  musica | music
+  università | university
+voc: Little words
+  e | and
+  è | is
+  sì | yes
+  no | no
+sort: Where is the stress?
+  Last: città ; caffè ; perché
+  Last but one: amico ; gelato ; famiglia
+  Earlier: tavolo ; telefono ; musica
+gap: Choose the right spelling.
+  una bella [città] | citta | cittá = a beautiful city
+  un [caffè], grazie | caffe | cafè = a coffee, please
+match: Match the pair that only the accent tells apart.
+  e = and
+  è = is
+  si = oneself
+  sì = yes
+  da = from
+spell: Spell the word.
+  città | city
+  perché | why; because
+  tavolo | table
+? What does the accent on “università” tell you? | stress the last vowel | it is a question | it is a plural | the a is silent | And the word never changes in the plural.
+
+= Hello and goodbye | Greet by the hour and the person.
+|To friends|To everybody
+|ciao, hello and bye|buongiorno, good day
+|ciao, a presto|buonasera, from late afternoon
+|a domani, till tomorrow|arrivederci, goodbye
+**Buonanotte** is only said before sleep.
+voc: Greetings
+  buongiorno | good morning, good day
+  buonasera | good evening
+  buonanotte | good night
+  arrivederci | goodbye
+  salve | hello, neutral
+  a presto | see you soon
+  a domani | see you tomorrow
+  signora | Mrs., madam
+  signore | Mr., sir
+match: Match the moment and the greeting.
+  9 in the morning, in a shop = buongiorno
+  7 in the evening, to a neighbor = buonasera
+  11 at night, off to bed = buonanotte
+  to a friend at any hour = ciao
+sort: Coming or going?
+  Coming: buongiorno ; salve
+  Going: arrivederci ; a domani ; a presto
+talk: Two greetings
+  Tom: Ciao! | Hi!
+  Signora: Buongiorno. | Good day.
+  Tom: Buongiorno, signora. | Good day, madam.
+  Signora: Ciao, Tom. | Hi, Tom.
+build: Put the words in order.
+  Buongiorno, signora Rossi. | Good morning, Mrs. Rossi.
+  Arrivederci, a domani! | Goodbye, see you tomorrow!
+? You enter a pharmacy at 10. What do you say? | buongiorno | ciao | buonanotte | arrivederci | Ciao is for people you know.
+gap: Choose the word.
+  A [domani]! | notte | sera = See you tomorrow!
+  [Buonasera], signor Bianchi. | Ciao | Notte = Good evening, Mr. Bianchi.
+
+= What is your name? | Give your name and ask for another’s.
+|To a friend|Politely
+|Come ti chiami?|Come si chiama?
+|Mi chiamo Tom.|Mi chiamo Tom.
+|E tu?|E Lei?
+voc: Names
+  come | how
+  mi chiamo | my name is
+  ti chiami | your name is, to a friend
+  si chiama | his, her name is; your name is, polite
+  tu | you, to a friend
+  Lei | you, polite
+  io | I
+  piacere | pleased to meet you
+build: Put the words in order.
+  Come ti chiami? | What is your name? (to a friend)
+  Mi chiamo Sofia. | My name is Sofia.
+  Come si chiama Lei? | What is your name? (polite)
+gap: Choose the word.
+  Ciao, [mi] chiamo Marco. | ti | si = Hi, my name is Marco.
+  E [tu], come ti chiami? | Lei | io = And you, what is your name? (to a friend)
+talk: Two Annas
+  Anna: Ciao, mi chiamo Anna. E tu? | Hi, my name is Anna. And you?
+  Anna due: Anna. | Anna.
+  Anna: Sì. E tu? | Yes. And you?
+  Anna due: Anna. Piacere, Anna! | Anna. Pleased to meet you, Anna!
+sort: To a friend or politely?
+  Friend: Come ti chiami? ; E tu?
+  Polite: Come si chiama? ; E Lei?
+match: Match the question and the answer.
+  Come ti chiami? = Mi chiamo Luca.
+  Piacere! = Piacere mio!
+  E Lei, signora? = Rossi, Maria Rossi.
+  Ciao, come stai? = Bene, grazie.
+? Lei with a capital L is ... | the polite “you” | a woman’s name | “they” | a greeting | The same word as “she”, used to honor a man or a woman.
+
+= How are you? | Ask, answer and ask back.
+|To a friend|Politely
+|Come stai?|Come sta?
+Answers: **Bene, grazie.** Così così. Non c’è male. Benissimo!
+voc: How are you
+  come stai | how are you, to a friend
+  come sta | how are you, polite
+  bene | well
+  benissimo | very well
+  male | badly
+  grazie | thank you
+  prego | you’re welcome; please, go ahead
+  così così | so-so
+  scale | stairs
+  sto bene | I am well
+order: From worst to best.
+  male
+  così così
+  bene
+  benissimo
+gap: Choose the word.
+  Buongiorno signora, come [sta]? | stai | tu = Good morning, madam, how are you?
+  Bene, [grazie], e tu? | prego | male = Fine, thank you, and you?
+talk: On the stairs
+  Signor Bianchi: Buongiorno, signora. Come sta? | Good morning, madam. How are you?
+  Signora Rossi: Benissimo, grazie. E Lei? | Very well, thank you. And you?
+  Signor Bianchi: Così così. | So-so.
+  Signora Rossi: Il caffè? | The coffee?
+  Signor Bianchi: No. Le scale. | No. The stairs.
+build: Put the words in order.
+  Sto bene, grazie. E tu? | I am fine, thank you. And you?
+  Ciao Giulia, come stai? | Hi Giulia, how are you?
+match: Match what is said and the answer.
+  Grazie! = Prego!
+  Come stai? = Bene, e tu?
+  Buonanotte! = Buonanotte, a domani!
+  Piacere! = Piacere mio!
+? Someone holds the door and says “Prego”. It means ... | after you | thank you | I am sorry | goodbye | Prego: you’re welcome, please, here you are.
+sort: Which can you say to your boss?
+  Yes: Come sta? ; Buongiorno
+  Better not: Come stai? ; Ciao
+
+= Where are you from? | Say your country and languages.
+**Sono di** Roma, I am from Rome (city). **Sono italiano / italiana**: -o for a man, -a for a woman; words in -e serve both: ingles**e**, frances**e**.
+voc: Where from
+  sono | I am; they are
+  sei | you are, to a friend
+  di dove sei | where are you from
+  italiano | Italian
+  inglese | English
+  francese | French
+  americano | American
+  tedesco | German
+  spagnolo | Spanish
+gap: Choose the form.
+  Maria è [italiana]. | italiano | italiani = Maria is Italian.
+  Tom è [inglese]. | inglesa | ingleso = Tom is English.
+  Sono [di] Napoli. | da | in = I am from Naples.
+match: Match the person and the word.
+  Anna, Roma = italiana
+  Luca, Milano = italiano
+  Tom, Londra = inglese
+  Mary, Boston = americana
+build: Put the words in order.
+  Di dove sei, Marco? | Where are you from, Marco?
+  Sono italiana, di Torino. | I am Italian, from Turin.
+talk: From Rome
+  Luca: Di dove sei? | Where are you from?
+  Tom: Sono inglese. E tu? | I am English. And you?
+  Luca: Sono di Roma. Di Roma Roma! | I am from Rome. From Rome-Rome!
+  Tom: Io sono di Londra. Di Londra ... così così. | I am from London. From London ... so-so.
+sort: For a man, a woman or both?
+  Man: italiano ; tedesco ; americano
+  Woman: italiana ; spagnola
+  Both: inglese ; francese
+? A woman from Berlin says: | Sono tedesca | Sono tedesco | Sono tedesce | Sono Berlino | Tedesco, tedesca; the c stays hard.
+
+= A first small text | Read about four people at a table. | read
+voc: At the table
+  giornalista | journalist
+  studente | student
+  parla | speaks
+  poco | little, not much
+  molto | much, very
+  ma | but
+  insieme | together
+voc: Hands and voice
+  con | with
+  mano destra | right hand
+  mano sinistra | left hand
+  voce | voice
+  mangia | eats
+  non | not
+read: Four at one table
+  Buonasera! Mi chiamo Giulia, sono giornalista e sono di Firenze. | Good evening! My name is Giulia, I am a journalist and I am from Florence.
+  Tom è inglese. È studente. Parla poco italiano, ma parla molto. | Tom is English. He is a student. He speaks little Italian, but he speaks a lot.
+  Paolo è di Napoli. Parla con la mano destra, con la mano sinistra, e poco con la voce. | Paolo is from Naples. He speaks with his right hand, with his left hand, and little with his voice.
+  La nonna non parla. Mangia. Alla fine dice: “Bene.” | Grandmother does not speak. She eats. At the end she says, “Good.”
+match: Match the person and the sentence.
+  Giulia = è di Firenze
+  Tom = parla poco italiano
+  Paolo = parla con le mani
+  la nonna = mangia
+sort: True or false?
+  True: Giulia è giornalista. ; Paolo è di Napoli.
+  False: Tom è italiano. ; La nonna parla molto.
+gap: Choose the word.
+  Tom [è] inglese. | e | sei = Tom is English.
+  Parla poco italiano, [ma] parla molto. | di | con = He speaks little Italian, but he speaks a lot.
+build: Put the words in order.
+  Mi chiamo Giulia e sono di Firenze. | My name is Giulia and I am from Florence.
+  La nonna non parla, mangia. | Grandmother does not speak, she eats.
+? How does Paolo speak? | with his hands | very slowly | in English | with nobody | Con la mano destra, con la mano sinistra.
+order: Put the introduction in order.
+  Buonasera!
+  Mi chiamo Giulia.
+  Sono giornalista.
+  Sono di Firenze.
+
+= Il and la | Give each noun its article.
+Every noun is masculine or feminine. Most in **-o** are masculine: **il** libro. Most in **-a** are feminine: **la** casa. Those in **-e** must be learned: **il** pane, **la** notte.
+|Masculine|Feminine
+|**il** libro|**la** casa
+|**un** libro|**una** casa
+voc: Things
+  libro | book
+  penna | pen
+  porta | door
+  finestra | window
+  letto | bed
+  chiave | key
+  giorno | day
+  sedia | chair
+voc: Here and there
+  qui | here
+  lì | there
+  un | a, masculine
+  una | a, feminine
+sort: il or la?
+  il: libro ; letto ; giorno ; pane
+  la: penna ; porta ; chiave ; notte
+gap: Choose the article.
+  [il] gatto | la | una = the cat
+  [la] finestra | il | un = the window
+  [una] mela | un | il = an apple
+build: Put the words in order.
+  Il libro è qui. | The book is here.
+  La porta e la finestra | the door and the window
+match: Match the word and its article.
+  sole = il (the sun)
+  luna = la (the moon)
+  mare = il (the sea)
+  mano = la (the hand)
+? “La mano” is strange because ... | it ends in -o and is feminine | it ends in -a | it has no plural | it means “man” in some regions | One of very few.
+
+= Lo, l’, uno | Choose the article by the next sound.
+|Before|Masculine|Feminine
+|most sounds|**il**, un|**la**, una
+|a vowel|**l’**amico, un amico|**l’**amica, un’amica
+|s + consonant, z, gn, ps|**lo** studente, **uno** zio|la, una
+voc: New nouns
+  zio | uncle
+  zia | aunt
+  specchio | mirror
+  albergo | hotel
+  aereo | airplane
+  isola | island
+  ora | hour; now
+  zucchero | sugar
+sort: il, lo or l’?
+  il: libro ; signore ; sole
+  lo: zio ; specchio ; studente
+  l’: amico ; albergo ; aereo
+gap: Choose the article.
+  [lo] zucchero | il | l’ = the sugar
+  [l’]isola | lo | il = the island
+  [uno] studente | un | una = a student
+match: Match the phrase and the English.
+  un’amica = a friend, a woman
+  un amico = a friend, a man
+  lo zio = the uncle
+  la zia = the aunt
+build: Put the words in order.
+  Lo specchio è in bagno. | The mirror is in the bathroom.
+  L’albergo è qui, signora. | The hotel is here, madam.
+? Why “lo studente” but “il signore”? | s plus consonant takes lo | a student is young | studente ends in -e | signore is polite | il studente would stumble.
+talk: At the door
+  Tom: È qui il ... la ... lo albergo? | Is the (il, la, lo) hotel here?
+  Signora: L’albergo! Sì, è qui. | L’albergo! Yes, it is here.
+  Tom: Grazie. E il zucchero? | Thank you. And the (il) sugar?
+  Signora: Lo zucchero è al bar. E la grammatica è lì. | The sugar is in the café. And the grammar is over there.
+
+= More than one | Make plurals.
+|One|Many
+|-o: libro|-i: libr**i**
+|-a: casa|-e: cas**e**
+|-e: notte|-i: nott**i**
+|accent or consonant: città, bar|no change: città, bar
+Italian adds no s: due pizze.
+voc: Numbers one to ten
+  due | two
+  tre | three
+  quattro | four
+  cinque | five
+  sei | six
+  nove | nine
+  dieci | ten
+voc: For, later, waiter at the bar
+  per | for
+  dopo | after, later
+  barista | person who makes coffee
+gap: Choose the plural.
+  due [libri] | libro | libre = two books
+  tre [mele] | meli | melas = three apples
+  quattro [chiavi] | chiave | chiava = four keys
+  due [caffè] | caffi | caffès = two coffees
+sort: One, many or both?
+  One: libro ; notte
+  Many: libri ; case ; notti
+  Both: città ; bar ; caffè
+match: Match one and many.
+  gatto = gatti
+  casa = case
+  pesce = pesci
+  università = università
+build: Put the words in order.
+  Due pizze e tre gelati, grazie. | Two pizzas and three ice creams, please.
+  Cinque libri e una penna | five books and a pen
+? What is the plural of “amico”? | amici | amichi | amicos | amice | Here the c turns soft; but tedesco gives tedeschi.
+talk: At the bar
+  Tom: Un caffè. | One coffee.
+  Barista: Uno? | One?
+  Tom: Due. Uno per me e uno per dopo. | Two. One for me and one for later.
+
+= I, gli, le | Put the articles in the plural.
+|One|Many
+|il libro|**i** libri
+|lo studente, l’amico|**gli** studenti, **gli** amici
+|la casa, l’amica|**le** case, **le** amiche
+> amica → ami**che**: the h keeps the c hard.
+voc: Pairs of things
+  scarpe | shoes
+  occhi | eyes
+  occhiali | glasses
+  bambini | children
+  bambino | child, little boy
+  fiore | flower
+  albero | tree
+  dove | where
+  naso | nose
+gap: Choose the article.
+  [gli] occhiali | i | le = the glasses
+  [i] bambini | gli | le = the children
+  [le] scarpe | i | gli = the shoes
+sort: i, gli or le?
+  i: libri ; gatti ; fiori
+  gli: amici ; alberi ; studenti
+  le: case ; mele ; chiavi
+match: Match one and many.
+  l’albero = gli alberi
+  il fiore = i fiori
+  l’amica = le amiche
+  lo zio = gli zii
+build: Put the words in order.
+  Gli occhiali sono qui. | The glasses are here.
+  I bambini e le bambine | the boys and the girls
+? “Le chiavi” is ... | the keys | a key | the key | some boys | la chiave, le chiavi.
+talk: The glasses
+  Nonno: Dove sono gli occhiali? | Where are my glasses?
+  Nonna: Sono lì. | They are there.
+  Nonno: Lì dove? | There where?
+  Nonna: Sul naso. | On your nose.
+
+= The bag | Read a list and find the odd thing. | read
+voc: In the bag
+  borsa | bag, handbag
+  c’è | there is
+  ci sono | there are
+  niente | nothing
+  biglietto | ticket
+  foto | photograph
+  vecchio | old
+voc: Boy, girl, train
+  ragazzo | boy, young man
+  ragazza | girl, young woman
+  treno | train
+read: What is in the bag?
+  Nella borsa di nonna c’è una mela. Ci sono tre chiavi e due penne. | In grandmother’s bag there is an apple. There are three keys and two pens.
+  Ci sono gli occhiali. Ci sono anche gli occhiali di nonno. | There are her glasses. There are grandfather’s glasses too.
+  C’è un biglietto del treno. Roma-Venezia. È vecchio: 1968. | There is a train ticket. Rome-Venice. It is old: 1968.
+  E c’è una foto. Un ragazzo, una ragazza, il mare. Niente nomi. | And there is a photograph. A boy, a girl, the sea. No names.
+  “Chi sono?” “Due bambini”, dice la nonna. | “Who are they?” “Two children,” says grandmother.
+match: Match the number and the thing.
+  una = mela
+  tre = chiavi
+  due = penne
+  1968 = il biglietto
+gap: c’è or ci sono?
+  [C’è] una foto. | Ci sono | Sei = There is a photograph.
+  [Ci sono] tre chiavi. | C’è | È = There are three keys.
+sort: Useful today or kept?
+  Useful: chiavi ; penne ; occhiali
+  Kept: il biglietto del 1968 ; la foto
+build: Put the words in order.
+  Nella borsa c’è una mela. | There is an apple in the bag.
+  Ci sono anche due penne. | There are also two pens.
+? Who are the two in the photograph, most likely? | grandmother and grandfather, young | two strangers on a train | Tom and Giulia | nobody in the family can say it | The ticket, the sea, his glasses in her bag.
+order: Put the things in the order of the text.
+  la mela
+  le chiavi
+  gli occhiali
+  il biglietto
+  la foto
+
+= At the café | Order politely. | talk
+|Say|Sense
+|Un caffè, per favore.|A coffee, please.
+|Vorrei un cornetto.|I would like a croissant.
+|Quant’è?|How much is it?
+|Ecco!|Here you are!
+voc: Ordering
+  per favore | please
+  vorrei | I would like
+  cornetto | croissant
+  panino | sandwich, roll
+  tè | tea
+  birra | beer
+  quant’è | how much is it
+  ecco | here you are; here is
+  adesso | now
+  euro | euro
+order: Put the order in order.
+  Buongiorno!
+  Un caffè e un cornetto, per favore.
+  Quant’è?
+  Ecco due euro.
+  Grazie, arrivederci!
+talk: A cappuccino at three
+  Tom: Buongiorno! Un cappuccino, per favore. | Good day! A cappuccino, please.
+  Barista: Adesso? Sono le tre. | Now? It is three o’clock.
+  Tom: Sì. Perché? | Yes. Why?
+  Barista: Niente, niente. Un cappuccino per il signore inglese! | Nothing, nothing. One cappuccino for the English gentleman!
+gap: Choose the word.
+  Un tè, per [favore]. | piacere mio | grazie = A tea, please.
+  [Vorrei] un panino. | Voce | Sono = I would like a sandwich.
+build: Put the words in order.
+  Vorrei un caffè e un’acqua, per favore. | I would like a coffee and a water, please.
+  Quant’è, per favore? | How much is it, please?
+match: Match what is said and by whom.
+  Prego, signora? = the waiter asks
+  Vorrei un tè. = the guest orders
+  Ecco il tè. = the waiter brings it
+  Quant’è? = the guest wants to pay
+? “Un caffè” in Italy is ... | an espresso | a large filter coffee | a coffee with milk | the café itself | Small, strong, gone in two sips.
+sort: To eat or to drink?
+  Eat: cornetto ; panino ; gelato
+  Drink: tè ; birra ; acqua
+
+= What is this? | Point and ask. | talk
+|Near|Far
+|**questo** libro, **questa** penna|**quello**, **quella**
+**Che cos’è?** What is it? **Come si dice ... in italiano?** How does one say ... in Italian?
+voc: Pointing
+  che cos’è | what is it
+  questo | this, masculine
+  questa | this, feminine
+  quello | that, masculine
+  quella | that, feminine
+  come si dice | how does one say
+  non lo so | I don’t know
+  non capisco | I don’t understand
+voc: At table, slowly
+  cucchiaio | spoon
+  forchetta | fork
+  piano | slowly; softly
+  scusi | excuse me, polite
+gap: Choose the word.
+  [Questa] penna è di Marta. | Questo | Questi = This pen is Marta’s.
+  Che [cos’è]? | chi è | come = What is it?
+build: Put the words in order.
+  Come si dice “window” in italiano? | How does one say “window” in Italian?
+  Questo è un libro italiano. | This is an Italian book.
+talk: The word
+  Tom: Che cos’è questo? | What is this?
+  Giulia: È un cucchiaio. | It is a spoon.
+  Tom: E questo? | And this?
+  Giulia: Una forchetta. | A fork.
+  Tom: Non capisco. Come si dice “eat”? | I don’t understand. How does one say “eat”?
+  Giulia: “Mangia, Tom!” | “Eat, Tom!”
+match: Match the trouble and the sentence.
+  too fast = Piano, per favore!
+  not heard = Come, scusi?
+  not known = Non lo so.
+  not understood = Non capisco.
+sort: Near or far?
+  Near: questo ; questa
+  Far: quello ; quella
+? To a stranger in the street one begins with ... | Scusi! | Ciao bello! | Ehi tu! | Niente! | Scusa to a friend, scusi politely.
+
+= Numbers and telephone | Count to a hundred and give your number.
+|11-19|Tens|Joined
+|undici, dodici, tredici|venti, trenta, quaranta|ventuno, ventidue
+|quattordici, quindici, sedici|cinquanta, sessanta|trentotto
+|diciassette, diciotto, diciannove|settanta, ottanta, novanta, cento|quarantatré
+voc: Bigger numbers
+  undici | eleven
+  dodici | twelve
+  quindici | fifteen
+  venti | twenty
+  trenta | thirty
+  cinquanta | fifty
+  cento | one hundred
+  numero | number
+  zero | zero
+voc: Which, enough
+  qual è | what is, which is
+  poi | then
+  basta | enough, that’s all
+  ho | I have
+  anni | years
+match: Match the number and the word.
+  17 = diciassette
+  21 = ventuno
+  40 = quaranta
+  88 = ottantotto
+  100 = cento
+order: From small to large.
+  dodici
+  quindici
+  ventuno
+  trentotto
+  novanta
+gap: Choose the word.
+  dieci + cinque = [quindici] | cinquanta | quattordici = 15
+  venti + uno = [ventuno] | ventiuno | undici = 21
+build: Put the words in order.
+  Qual è il tuo numero? | What is your number?
+  Ho venti anni. | I am twenty years old.
+? In Italian you “have” years: “Ho trent’anni.” What does it say? | I am thirty | I have thirty rings | it is three o’clock | thirty years ago | Avere, not essere, for age.
+talk: The number
+  Marco: Qual è il tuo numero? | What is your number?
+  Giulia: Tre, tre, tre ... | Three, three, three ...
+  Marco: Tre, tre, tre ... e poi? | Three, three, three ... and then?
+  Giulia: E poi, basta. Buonanotte, Marco! | And then, that’s all. Good night, Marco!
+sort: Below or above fifty?
+  Below: trentadue ; quarantanove
+  Above: sessantuno ; settanta ; novantanove
+
+= Yes, no, not | Say no in Italian.
+**Non** stands before the verb: **Non** sono italiano. Double no is right: **Non** c’è **niente**, there is nothing.
+voc: Small words
+  sì sì | yes, of course
+  forse | perhaps
+  va bene | all right, OK
+  certo | certainly
+  nessuno | nobody
+  mai | never
+  ancora | still; again
+gap: Choose the word.
+  [Non] sono di Roma. | No | Niente = I am not from Rome.
+  Non c’è [nessuno]. | mai | certo = There is nobody.
+build: Put the words in order.
+  Non sono italiano, sono inglese. | I am not Italian, I am English.
+  Nella borsa non c’è niente. | There is nothing in the bag.
+talk: No sugar
+  Barista: Zucchero? | Sugar?
+  Tom: No, grazie. | No, thank you.
+  Barista: Latte? | Milk?
+  Tom: No, grazie. | No, thank you.
+  Barista: Caffè? | Coffee?
+  Tom: ... Forse. | ... Perhaps.
+match: Match the question and a fitting answer.
+  Sei italiano? = No, sono francese.
+  Un gelato? = Certo, grazie!
+  Chi c’è? = Non c’è nessuno.
+  Domani alle otto? = Va bene.
+sort: Yes, no or open?
+  Yes: certo ; va bene
+  No: mai ; niente
+  Open: forse ; non lo so
+? “Non capisco niente” means ... | I understand nothing | I do not understand nothing, so all | nobody understands | nothing is hard | Two noes make one strong no.
+order: From no to yes.
+  mai
+  forse
+  va bene
+  certo
+
+= Look back: the lost key | Use everything from this month. | read
+voc: The key
+  signorina | Miss, young lady
+  aiuto | help
+  trova | finds
+  sotto | under
+  su | on; up
+  tappeto | carpet, mat
+voc: Closed, note, noise
+  chiusa | closed, feminine
+  rumore | noise
+  pasta | pasta
+read: Number twelve
+  Tom è in Italia, a Bologna. È notte. La porta è chiusa. La chiave non c’è. | Tom is in Italy, in Bologna. It is night. The door is closed. The key is not there.
+  “Buonasera, signora! Aiuto! Sono Tom, del numero dodici!” | “Good evening, madam! Help! I am Tom, from number twelve!”
+  “Buonanotte”, dice una voce. “Questo è il numero ventuno.” | “Good night,” says a voice. “This is number twenty-one.”
+  Tom trova il numero dodici. Sotto il tappeto c’è una chiave. C’è anche un biglietto: | Tom finds number twelve. Under the mat there is a key. There is also a note:
+  “Ciao Tom. La pasta è sul tavolo. Non fare rumore. La nonna.” | “Hi Tom. The pasta is on the table. Don’t make any noise. Grandma.”
+order: Put the night in order.
+  La porta è chiusa.
+  Tom chiama aiuto.
+  Una voce dice: “Buonanotte.”
+  Tom trova il numero dodici.
+  La pasta è sul tavolo.
+gap: Use what this category taught.
+  Come [ti] chiami? | mi | si = What is your name?
+  [Gli] studenti sono qui. | I | Le = The students are here.
+  due [chiavi] | chiave | chiavis = two keys
+  Maria è [italiana]. | italiano | italiane = Maria is Italian.
+spot: Find the wrong lines.
+  Sono di Firenze.
+  * il zucchero :: Before z: lo zucchero
+  un’amica italiana
+  * due pizza :: Plural: due pizze
+  * Non c’è niente means there is something. :: It means there is nothing
+build: Put the words in order.
+  Sotto il tappeto c’è una chiave. | Under the mat there is a key.
+  La pasta è sul tavolo. | The pasta is on the table.
+? Twelve and twenty-one: which two words did Tom mix up? | dodici and ventuno | due and dieci | dodici and dodici | venti and trenta | He saw 12 in 21.
+match: Match the moment and the words.
+  wrong house = Questo è il numero ventuno.
+  at the mat = C’è una chiave.
+  in the kitchen = La pasta è sul tavolo.
+  before sleep = Buonanotte!
+sort: il, lo or la?
+  il: tappeto ; tavolo ; numero
+  lo: zio ; studente
+  la: chiave ; porta ; pasta

@@ -1,0 +1,31 @@
+const S = n => `Stage ${n} of this course`;
+export default {
+  tongue: { lang: 'it', latin: true, names: ['Anna', 'Luca', 'Marta', 'Paolo', 'Giulia', 'Marco', 'Sofia', 'Pietro', 'Rosa', 'Carla', 'Dino', 'Maria', 'Tom', 'Roma', 'Milano', 'Napoli', 'Firenze', 'Venezia', 'Torino', 'Bologna', 'Genova', 'Palermo', 'Siena', 'Italia', 'Sicilia', 'Sardegna', 'Toscana', 'Francia', 'Europa', 'Dante', 'Beatrice', 'Virgilio', 'Pinocchio', 'Geppetto', 'Lucia', 'Renzo', 'Leopardi', 'Verga', 'Pirandello', 'Natale', 'Pasqua', 'Rossi', 'Bianchi'] },
+  headline: 'Speak, read and love Italian, from ciao to Dante',
+  intro: 'Italian is written almost exactly as it sounds, and its literature is still read in words seven hundred years old. Learn it in small steps, use every step at once in sentences and short talks, and grow into news, stories and poems. Tap any Italian text to hear it, if your device has an Italian voice.',
+  skills: { read: 'Reading and spelling', words: 'Words', grammar: 'Grammar', talk: 'Conversation', texts: 'Texts and literature' },
+  stages: [
+    { n: 1, title: 'First steps', about: 'Sounds, people, daily life and getting around.' },
+    { n: 2, title: 'Telling about your life', about: 'The past, the future, health, work, and all the small pronouns.', needs: S(1) },
+    { n: 3, title: 'On your own in Italian', about: 'The subjunctive, unreal conditions, news, opinion and good writing.', needs: S(2) },
+    { n: 4, title: 'Mastery', about: 'Regions and registers, idiom, prose, Dante and the poets, translation and a work of your own.', needs: S(3) },
+  ],
+  categories: [
+    { stage: 1, skill: 'read', title: 'Sounds and first words', about: 'Say every letter, greet people, and name things with the right article.', weeks: ['Letters and sounds', 'Greetings and names', 'One and many', 'First talk'] },
+    { stage: 1, skill: 'grammar', title: 'People and things', about: 'Being and having, family, and describing.', weeks: ['Essere: who and where', 'Avere: what one has', 'Family and mine', 'Describing'] },
+    { stage: 1, skill: 'grammar', title: 'Daily life', about: 'The present tense, the clock, food and likes.', weeks: ['Regular verbs', 'Verbs that go their own way', 'Time and routine', 'Food and likes'] },
+    { stage: 1, skill: 'talk', title: 'Getting around', about: 'Directions, shopping, travel and plans.', weeks: ['To, in, from, on', 'Shopping', 'It, them, to me', 'Travel and plans'] },
+    { stage: 2, skill: 'grammar', title: 'What happened', about: 'Say what you did, with have or with be.', weeks: ['I have spoken', 'I have gone', 'It, them and the past', 'Telling a day'] },
+    { stage: 2, skill: 'grammar', title: 'How it used to be', about: 'The imperfect, and how the two pasts work together.', weeks: ['I used to', 'Scene and event', 'Memories', 'Telling a story'] },
+    { stage: 2, skill: 'grammar', title: 'Tomorrow and perhaps', about: 'Future, conditional, commands, and the little words ci and ne.', weeks: ['The future', 'Would', 'Commands', 'Ci and ne'] },
+    { stage: 2, skill: 'words', title: 'Health, home and work', about: 'The words of the body, the house, school and the office.', weeks: ['Body and health', 'Home', 'Study and work', 'Feasts and friends'] },
+    { stage: 3, skill: 'grammar', title: 'I think that it may be: the subjunctive', about: 'Opinions, wishes, feelings and doubt.', weeks: ['The forms', 'Opinions and doubt', 'Wishes and feelings', 'Words that call for it'] },
+    { stage: 3, skill: 'grammar', title: 'If it were so', about: 'Past subjunctives, conditions, and wishes that cannot be.', weeks: ['Were and had', 'If I were', 'If I had known', 'Time and order'] },
+    { stage: 3, skill: 'grammar', title: 'Fine tools', about: 'Combined pronouns, the passive, relative clauses, reported speech.', weeks: ['Me lo, te ne', 'The passive and si', 'Who, which, whose', 'He said that'] },
+    { stage: 3, skill: 'texts', title: 'News, opinion and writing', about: 'Read reports, argue politely, and write letters and essays.', weeks: ['Headlines', 'Reports', 'Opinions', 'Writing'] },
+    { stage: 4, skill: 'words', title: 'One language, many bell towers', about: 'Regions, word building, formal Italian, idioms and proverbs.', weeks: ['Voices of Italy', 'Building words', 'Formal Italian', 'Idioms and proverbs'] },
+    { stage: 4, skill: 'texts', title: 'Prose', about: 'The far past tense, Boccaccio, Pinocchio, Manzoni, Verga and Pirandello.', weeks: ['The far past', 'Old tales and Pinocchio', 'Manzoni', 'Verga and Pirandello'] },
+    { stage: 4, skill: 'texts', title: 'Poetry', about: 'Dante, Petrarch, Leopardi and the turn to the modern.', weeks: ['How verse works', 'Dante', 'Petrarch and the song', 'Leopardi and after'] },
+    { stage: 4, skill: 'texts', title: 'Translation and your own work', about: 'Carry sense and tone, then write and present a work of your own.', weeks: ['Sense', 'Tone', 'Your work', 'Presenting'] },
+  ],
+};

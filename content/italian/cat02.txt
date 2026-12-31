@@ -1,0 +1,828 @@
+= Essere: to be | Learn the six forms.
+|One|Many
+|io **sono**, I am|noi **siamo**, we are
+|tu **sei**, you are|voi **siete**, you all are
+|lui, lei **è**, he, she is; Lei **è**, you (polite)|loro **sono**, they are
+The ending shows who, so io, tu, lui are mostly left out.
+voc: Persons
+  lui | he
+  lei | she
+  noi | we
+  voi | you all
+  loro | they
+  siamo | we are
+  siete | you are, to several
+gap: Choose the form.
+  Noi [siamo] di Milano. | sono | siete = We are from Milan.
+  Voi [siete] studenti? | sei | siamo = Are you students?
+  Marta e Luca [sono] qui. | è | sei = Marta and Luca are here.
+match: Match the person and the form.
+  io = sono
+  tu = sei
+  Giulia = è
+  Giulia e io = siamo
+  tu e Marco = siete
+build: Put the words in order.
+  Siamo in Italia, a Roma. | We are in Italy, in Rome.
+  Loro sono di Napoli. | They are from Naples.
+sort: One person or several?
+  One: sei ; è
+  Several: siamo ; siete
+? “Sono qui” can mean ... | I am here, or they are here | only I am here | you are here | he is here, and she is there with him | The scene decides.
+talk: Who is it?
+  Voce: Chi è? | Who is it?
+  Tom: Sono io! | It’s me!
+  Voce: Io chi? | Me who?
+  Tom: Io ... Tom! E siamo in tre. | Me ... Tom! And there are three of us.
+
+= A person and a job | Say what people do.
+**Sono medico.** No article with jobs. Some have two forms, some one.
+|Man|Woman
+|cuoco|cuoca
+|attore|attrice
+|insegnante|insegnante
+|dentista|dentista
+voc: Jobs
+  medico | doctor
+  insegnante | teacher
+  cuoco | cook, a man
+  cuoca | cook, a woman
+  attore | actor
+  attrice | actress
+  impiegato | office worker, clerk
+  operaio | factory worker
+  avvocato | lawyer
+voc: Workplaces
+  ospedale | hospital
+  ristorante | restaurant
+  teatro | theater
+  ufficio | office
+  lavoro | work, job
+match: Match the person and the place.
+  medico = ospedale
+  insegnante = scuola
+  cuoco = ristorante
+  attrice = teatro
+  impiegato = ufficio
+gap: Choose the form.
+  Marta è [attrice]. | attore | attora = Marta is an actress.
+  Paolo è [medico]. | un il medico | medica lui = Paolo is a doctor.
+build: Put the words in order.
+  Mia madre è insegnante. | My mother is a teacher.
+  Che lavoro fa, signora? | What work do you do, madam?
+talk: At the party
+  Marco: Che lavoro fai? | What do you do?
+  Giulia: Sono dentista. | I am a dentist.
+  Marco: ... | ...
+  Giulia: Perché non parli più? | Why don’t you talk any more?
+  Marco: Mmm. | Mmm.
+sort: One form or two?
+  One for both: insegnante ; dentista
+  Two forms: cuoco ; attore ; impiegato
+? “Che lavoro fai?” word for word is ... | what work do you make | where do you work | when do you work | why do you work | Fare, to do or make, is a word for everything.
+
+= Where is it? | Say where things are.
+|Word|Sense
+|**in**, **a**|in, at: in cucina, a casa
+|**su**|on
+|**sotto**|under
+|**dentro / fuori**|inside / outside
+|**vicino a / lontano da**|near / far from
+|**davanti a / dietro**|in front of / behind
+voc: Places
+  dentro | inside
+  fuori | outside
+  vicino a | near
+  lontano da | far from
+  davanti a | in front of
+  dietro | behind
+  tra | between
+  a destra | on the right
+  a sinistra | on the left
+voc: Kitchen
+  cucina | kitchen
+  banca | bank
+  dov’è | where is
+match: Match the opposites.
+  dentro = fuori
+  sopra, above = sotto
+  davanti = dietro
+  vicino = lontano
+  destra = sinistra
+gap: Choose the word.
+  Il gatto è [sotto] la sedia. | vicino | lontano = The cat is under the chair.
+  La banca è [vicino a] casa. | tra di | lontano = The bank is near home.
+build: Put the words in order.
+  Il bagno è a destra. | The bathroom is on the right.
+  Il gatto è dietro la porta. | The cat is behind the door.
+talk: The cat
+  Nonna: Dov’è il gatto? | Where is the cat?
+  Tom: Non è fuori. | It is not outside.
+  Nonna: È sotto il letto? | Is it under the bed?
+  Tom: No. È sul tavolo, davanti al pesce. | No. It is on the table, in front of the fish.
+  Nonna: Era un pesce. | It WAS a fish.
+sort: Place or question?
+  Place: qui ; lì ; fuori
+  Question: dove ; chi ; che cosa
+? “Dov’è?” is short for ... | dove è | dove e | do ve | dov il è | Before a vowel dove loses its e.
+
+= Feeling and being: essere and stare | Choose the right “to be”.
+|**stare**|health: come **stai**? sto bene
+|**essere**|almost everything else: sono stanco, sono a casa
+Stare: sto, stai, sta, stiamo, state, stanno.
+voc: Moods
+  stanco | tired
+  contento | glad, content
+  triste | sad
+  arrabbiato | angry
+  malato | ill
+  felice | happy
+  nervoso | nervous
+  tranquillo | calm
+  oggi | today
+  allora | then, so
+gap: Choose the verb.
+  Come [stai]? | sei | è = How are you?
+  Oggi [sono] stanca. | sto | stai = Today I am tired. (a woman)
+  [Stiamo] bene, grazie. | Siamo | Siete = We are well, thank you.
+match: Match the face and the word.
+  smiling = contento
+  in tears = triste
+  red, shouting = arrabbiato
+  yawning = stanco
+build: Put the words in order.
+  Perché sei triste, Anna? | Why are you sad, Anna?
+  I bambini sono stanchi. | The children are tired.
+sort: Man, woman, or either?
+  Man: stanco ; malato
+  Woman: contenta ; nervosa
+  Either: triste ; felice
+? A group of ten women and one man is tired. Italian says: | sono stanchi | sono stanche | è stanco | sono stanca | One man is enough for the masculine plural.
+talk: Fine
+  Marco: Sei arrabbiata? | Are you angry?
+  Giulia: No. | No.
+  Marco: Sei triste? | Are you sad?
+  Giulia: No. Sto bene. | No. I am fine.
+  Marco: Allora sei arrabbiata. | Then you are angry.
+
+= The house on the hill | Read a description. | read
+voc: The house
+  collina | hill
+  stanza | room
+  tetto | roof
+  grande | big
+  piccolo | small
+  bianco | white
+  sempre | always
+voc: Open, people
+  aperta | open, feminine
+  la gente | people
+  dice | says
+read: Here lives nobody
+  La casa è piccola e bianca. È sulla collina, lontano dalla città. | The house is small and white. It is on the hill, far from the city.
+  Dentro ci sono due stanze, un tavolo e quattro sedie. Fuori c’è un albero grande. | Inside there are two rooms, a table and four chairs. Outside there is a big tree.
+  La porta è sempre aperta. Non c’è nessuno. | The door is always open. There is nobody.
+  Sul tavolo c’è sempre il pane. Per chi? | On the table there is always bread. For whom?
+  “Per chi è stanco”, dice la gente. | “For whoever is tired,” people say.
+match: Match the question and the answer.
+  Com’è la casa? = piccola e bianca
+  Dov’è? = sulla collina
+  Chi c’è? = nessuno
+  Che cosa c’è sul tavolo? = il pane
+gap: Choose the word.
+  Dentro [ci sono] due stanze. | c’è | sono qui = Inside there are two rooms.
+  La porta è sempre [aperta]. | aperto | aperti = The door is always open.
+sort: Inside or outside?
+  Inside: il tavolo ; le sedie ; il pane
+  Outside: l’albero ; la collina
+build: Put the words in order.
+  Fuori c’è un albero grande. | Outside there is a big tree.
+  Il pane è per chi è stanco. | The bread is for whoever is tired.
+? Who puts the bread there? | the text does not say | the tired traveler | the owner of a bank | a woman called Rosa, from the city | The question stays open, like the door.
+order: Walk with the text.
+  la collina
+  la porta aperta
+  le due stanze
+  il tavolo
+  il pane
+
+= Avere: to have | Learn the six forms and the silent h.
+|One|Many
+|io **ho**|noi **abbiamo**
+|tu **hai**|voi **avete**
+|lui, lei **ha**|loro **hanno**
+The h is silent; it only keeps **ho** apart from **o** (or), **ha** from **a** (to).
+voc: Having
+  hai | you have
+  ha | he, she has
+  abbiamo | we have
+  avete | you all have
+  hanno | they have
+  macchina | car; machine
+  cane | dog
+  soldi | money
+  rosso | red
+gap: Choose the form.
+  Noi [abbiamo] un cane. | avete | hanno = We have a dog.
+  Marta [ha] una macchina rossa. | a | hai = Marta has a red car.
+  I bambini non [hanno] soldi. | anno | avete = The children have no money.
+match: Match the person and the form.
+  io = ho
+  tu = hai
+  Marta = ha
+  tu e Luca = avete
+  loro = hanno
+build: Put the words in order.
+  Hai una penna, per favore? | Do you have a pen, please?
+  Non abbiamo la chiave. | We do not have the key.
+sort: Which word is a verb?
+  Verb: ho ; hanno ; ha
+  Not a verb: o ; anno, year ; a
+? What is the h in “hanno” for? | the eye: it marks the verb | the ear: a breath | nothing, it is optional | the plural, as in English “has” | Anno, year, sounds the same.
+talk: A dog
+  Luca: Avete un cane? | Do you have a dog?
+  Sofia: No, abbiamo un gatto. | No, we have a cat.
+  Luca: Che cosa fa? | What does it do?
+  Sofia: Ha noi. | It has us.
+
+= Hungry, thirsty, cold | Use avere for what one feels.
+Italian **has** hunger: **ho fame**. No article.
+|Phrase|Sense
+|ho fame, ho sete|I am hungry, thirsty
+|ho caldo, ho freddo|I am hot, cold
+|ho sonno, ho fretta|I am sleepy, in a hurry
+|ho ragione, ho torto|I am right, wrong
+|ho paura (di)|I am afraid (of)
+|ho bisogno di|I need
+voc: I have ...
+  fame | hunger
+  sete | thirst
+  caldo | heat; hot
+  freddo | cold
+  sonno | sleepiness
+  fretta | hurry
+  paura | fear
+  ragione | reason; being right
+voc: Glass, dark, jacket
+  bicchiere | drinking glass
+  buio | dark, darkness
+  giacca | jacket
+match: Match the state and what one wants.
+  ho fame = un panino
+  ho sete = l’acqua
+  ho freddo = una giacca, a jacket
+  ho sonno = il letto
+  ho fretta = un taxi
+gap: Choose the word.
+  Ho [sete]. Un bicchiere d’acqua, per favore. | sonno | fretta = I am thirsty. A glass of water, please.
+  Hai [ragione], sono le otto. | paura | caldo = You are right, it is eight o’clock.
+  Il bambino [ha] paura del buio. | è | sta = The child is afraid of the dark.
+build: Put the words in order.
+  Ho bisogno di un caffè. | I need a coffee.
+  Non ho fretta, grazie. | I am not in a hurry, thank you.
+sort: ho or sono?
+  ho: fame ; freddo ; sonno
+  sono: stanco ; felice ; italiano
+? “Sono caldo” said by a person sounds like ... | a warm plate, or a flirt | a good way to say “I am hot” | “I have a fever” | “it is summer” | People have heat: ho caldo.
+talk: Always right
+  Nonna: Hai freddo. | You are cold.
+  Tom: No, nonna, non ho freddo. | No, Grandma, I am not cold.
+  Nonna: Ho freddo io. Metti la giacca. | I am cold. Put on your jacket.
+
+= How old, how many | Ask with quanto.
+|One|Many
+|quant**o** pane, how much|quant**i** libri, how many
+|quant**a** acqua|quant**e** mele
+**Quanti anni hai?** How old are you? **Ho trent’anni.**
+voc: How many
+  quanto | how much
+  quanti | how many, masculine
+  quante | how many, feminine
+  troppo | too much
+  abbastanza | enough, fairly
+  tanto | so much, a lot
+  pochi | few
+  compleanno | birthday
+  fratelli | brothers; brothers and sisters
+  candele | candles
+gap: Choose the form.
+  [Quanti] anni hai? | Quanto | Quante = How old are you?
+  [Quante] mele ci sono? | Quanti | Quanta = How many apples are there?
+  [Quanta] acqua c’è? | Quanto | Quanti = How much water is there?
+match: Match the question and the answer.
+  Quanti anni ha la nonna? = Ottantadue.
+  Quanti gatti avete? = Tre. E un cane.
+  Quanto zucchero? = Poco, grazie.
+  Quant’è? = Cinque euro.
+build: Put the words in order.
+  Quanti fratelli hai, Luca? | How many brothers and sisters have you, Luca?
+  Mia nonna ha ottantadue anni. | My grandmother is eighty-two.
+order: From little to much.
+  niente
+  poco
+  abbastanza
+  tanto
+  troppo
+? Which word agrees with “birra” in “___ birra”? | quanta | quanto | quanti | quante | Birra is one, and feminine.
+talk: The cake
+  Marta: Quanti anni hai oggi? | How old are you today?
+  Nonno: Quante candele ci sono? | How many candles are there?
+  Marta: Trenta. | Thirty.
+  Nonno: Ho trent’anni. | I am thirty.
+
+= Have you got ...? | Ask for things and answer. | talk
+|Ask|Answer
+|Avete stanze libere?|Sì, ne abbiamo una.
+|Ha un documento?|Ecco il passaporto.
+|C’è il wifi?|Sì, la password è ...
+voc: At the hotel
+  libero | free
+  prenotazione | booking
+  passaporto | passport
+  camera | bedroom, hotel room
+  colazione | breakfast
+  ascensore | lift, elevator
+  piano terra | ground floor
+voc: Towel, works, view
+  asciugamano | towel
+  funziona | works, functions
+  vista | view
+order: Put the arrival in order.
+  Buonasera, ho una prenotazione.
+  A che nome?
+  Rossi, Tom Rossi.
+  Ha un documento?
+  Ecco la chiave, camera dodici.
+talk: Room twelve
+  Tom: Avete una camera con vista mare? | Do you have a room with a view of the sea?
+  Receptionist: Sì. La dodici. | Yes. Number twelve.
+  Tom: Dov’è il mare? | Where is the sea?
+  Receptionist: Vede quella foto? | Do you see that photograph?
+gap: Choose the word.
+  Ho una [prenotazione] per due notti. | colazione | ascensore = I have a booking for two nights.
+  La [colazione] è alle otto. | camera | chiave = Breakfast is at eight.
+build: Put the words in order.
+  Avete una camera libera? | Do you have a free room?
+  L’ascensore non funziona. | The lift does not work.
+match: Match the need and the question.
+  internet = C’è il wifi?
+  a second towel = Ha un altro asciugamano?
+  morning meal = A che ora è la colazione?
+  heavy bags = C’è l’ascensore?
+sort: Guest or hotel?
+  Guest: Ho una prenotazione. ; C’è il wifi?
+  Hotel: A che nome? ; Ecco la chiave.
+? “A che nome?” at the desk asks ... | under what name you booked | what the hotel is called | for your first pet | who has the key to room twelve | Then say Rossi, not “Tom”.
+
+= The boy with the big pockets | Read about having. | read
+voc: Pockets
+  tasca | pocket
+  sasso | stone, pebble
+  spago | string
+  conchiglia | shell
+  regalo | present
+  ricco | rich
+  povero | poor
+voc: Ear, puts, listens
+  orecchio | ear
+  mette | puts
+  ascolta | listens to
+read: What Pietro has
+  Pietro ha otto anni e ha due tasche grandi. | Pietro is eight years old and has two big pockets.
+  Nella tasca destra ha un sasso, uno spago e tre euro. Nella tasca sinistra ha una conchiglia. | In his right pocket he has a stone, a string and three euros. In the left he has a shell.
+  Una signora ha freddo e ha fame. È davanti al bar. | A lady is cold and hungry. She is in front of the café.
+  Pietro ha tre euro. Adesso ha un sasso, uno spago e una conchiglia. | Pietro has three euros. Now he has a stone, a string and a shell.
+  “Ho ancora il mare”, dice, e mette la conchiglia all’orecchio. | “I still have the sea,” he says, and puts the shell to his ear.
+match: Match the thing and the pocket.
+  sasso = destra
+  conchiglia = sinistra
+  tre euro = destra, then the lady’s
+  il mare = nella conchiglia
+gap: Choose the form.
+  La signora [ha] fame. | è | sta = The lady is hungry.
+  Pietro [ha] otto anni. | è di | sta = Pietro is eight years old.
+order: Put the story in order.
+  Pietro ha tre euro.
+  Una signora ha freddo.
+  Pietro non ha più i soldi.
+  Pietro ascolta il mare.
+build: Put the words in order.
+  Nella tasca ha un sasso e uno spago. | In his pocket he has a stone and a string.
+  La signora è davanti al bar. | The lady is in front of the café.
+? How does the text tell us of the gift? | by what is missing from the pocket | with the word “regalo” | the lady says thank you | Pietro tells his mother in the evening | Three euros, then none.
+sort: He has it before, or still at the end?
+  Before only: tre euro
+  Still: il sasso ; lo spago ; il mare
+
+= The family | Name your people. | words
+voc: Parents and children
+  madre | mother
+  padre | father
+  fratello | brother
+  sorella | sister
+  marito | husband
+  moglie | wife
+  genitori | parents
+  nipote | grandchild; nephew, niece
+  pranzo | lunch
+  solo | only
+voc: Round the table
+  cugino | cousin, a man
+  cugina | cousin, a woman
+  suocera | mother-in-law
+  parenti | relatives
+  figli | children, sons and daughters
+sort: Man, woman or either?
+  Man: padre ; fratello ; marito
+  Woman: madre ; sorella ; moglie
+  Either: nipote
+match: Match the explanation and the word.
+  il padre del padre = il nonno
+  la sorella della madre = la zia
+  il figlio dello zio = il cugino
+  la madre del marito = la suocera
+gap: Choose the word.
+  Mio padre e mia madre sono i miei [genitori]. | parenti | figli = My father and my mother are my parents.
+  La [moglie] di Paolo è medico. | marito | padre = Paolo’s wife is a doctor.
+build: Put the words in order.
+  Ho un fratello e due sorelle. | I have a brother and two sisters.
+  Il marito di Anna è cuoco. | Anna’s husband is a cook.
+? “Parenti” are ... | relatives | parents | paragraphs | twins | Parents are genitori. A true false friend.
+talk: Sunday
+  Tom: Quanti siete a pranzo? | How many are you at lunch?
+  Giulia: Pochi. Solo la famiglia. | Few. Only the family.
+  Tom: Quanti? | How many?
+  Giulia: Ventisei. | Twenty-six.
+
+= My, your, his | Say whose it is.
+The possessive agrees with the **thing**, and takes the article.
+|Owner|il libro|la casa|i libri|le case
+|my|il **mio**|la **mia**|i **miei**|le **mie**
+|your|il **tuo**|la **tua**|i **tuoi**|le **tue**
+|his, her|il **suo**|la **sua**|i **suoi**|le **sue**
+|our|il **nostro**|la **nostra**|i **nostri**|le **nostre**
+|their|il **loro**|la **loro**|i **loro**|le **loro**
+voc: Whose
+  mio | my, mine
+  tuo | your, yours
+  suo | his, her
+  nostro | our
+  vostro | your, of several
+  di chi è | whose is it
+  buono | good
+  non più | no longer, no more
+gap: Choose the form.
+  la [mia] borsa | mio | miei = my bag
+  i [tuoi] occhiali | tue | tuo = your glasses
+  le [nostre] scarpe | nostri | nostra = our shoes
+match: Match the owner and the phrase.
+  Marco, one car = la sua macchina
+  Anna, one car = la sua macchina, too
+  Marco e Anna = la loro macchina
+  io = la mia macchina
+sort: One thing or several?
+  One: il mio ; la tua
+  Several: i miei ; le sue ; i vostri
+build: Put the words in order.
+  Di chi è questa penna? | Whose is this pen?
+  La nostra casa è piccola. | Our house is small.
+? “Il suo cane” may be ... | his dog or her dog | only his dog | only her dog | their dogs | Suo agrees with the dog, not with the owner.
+talk: Mine
+  Sofia: Il tuo gelato è buono? | Is your ice cream good?
+  Luca: Sì. E il tuo? | Yes. And yours?
+  Sofia: Il mio non c’è più. Il tuo è buono. | Mine is gone. Yours is good.
+
+= Mia madre, without article | Use the family rule.
+One relative: **no article**: mia madre, tuo fratello. With several, or a pet name, the article returns: **i miei** fratelli, **la mia** mamma, **il mio** fratellino. **Loro** always keeps it: **il loro** padre.
+voc: Close and closer
+  fratellino | little brother
+  sorellina | little sister
+  papà | dad
+  babbo | dad, in Tuscany
+  fidanzato | boyfriend, fiancé
+  fidanzata | girlfriend, fiancée
+  gemelli | twins
+  regola | rule
+sort: With article or without?
+  Without: mia sorella ; tuo zio ; suo marito
+  With: i miei cugini ; il mio papà ; la loro madre
+gap: Choose the form.
+  [Mia] madre è insegnante. | La mia | Le mie = My mother is a teacher.
+  [I miei] fratelli sono a Torino. | Miei | Mio = My brothers are in Turin.
+  [La loro] figlia ha tre anni. | Loro | Sua la = Their daughter is three.
+match: Match one and several.
+  mio zio = i miei zii
+  mia cugina = le mie cugine
+  tuo figlio = i tuoi figli
+  sua sorella = le sue sorelle
+build: Put the words in order.
+  Mio fratello e la mia sorellina sono qui. | My brother and my little sister are here.
+  I miei genitori sono di Palermo. | My parents are from Palermo.
+? Which phrase is right? | il mio cane | la mia madre | il mio padre | i mie zii | A dog is family, but not for grammar.
+talk: Two mothers
+  Tom: Come sta la tua madre? | How is (the) your mother?
+  Giulia: Mia madre sta bene. La mia mamma, benissimo. | My mother is well. My mom, very well.
+  Tom: Hai due madri? | Do you have two mothers?
+  Giulia: No. Una madre e due regole. | No. One mother and two rules.
+
+= A family photograph | Describe who stands where. | talk
+voc: In the picture
+  al centro | in the middle
+  accanto a | next to
+  in piedi | standing
+  seduto | sitting
+  sorride | smiles
+  assomiglia a | looks like
+  giovane | young
+voc: True, which, camera
+  vero | true; isn’t it?
+  quale | which
+  macchina fotografica | camera
+talk: Who is that?
+  Tom: Chi è questa signora al centro? | Who is this lady in the middle?
+  Giulia: È la mia bisnonna. Ha cent’anni. | It is my great-grandmother. She is a hundred.
+  Tom: E questo accanto a lei? | And this one next to her?
+  Giulia: Mio zio Dino. Assomiglia al cane, vero? | My uncle Dino. He looks like the dog, doesn’t he?
+  Tom: Quale dei due è il cane? | Which of the two is the dog?
+match: Match the person and the place.
+  la bisnonna = al centro, seduta
+  zio Dino = accanto a lei
+  i bambini = davanti
+  mio padre = dietro, in piedi
+gap: Choose the word.
+  Mia sorella è [accanto a] me. | in piedi | al centro = My sister is next to me.
+  Sofia [assomiglia] a sua madre. | sorride | seduta = Sofia looks like her mother.
+build: Put the words in order.
+  La signora al centro è mia nonna. | The lady in the middle is my grandmother.
+  Dietro ci sono i miei cugini. | Behind there are my cousins.
+sort: Position or person?
+  Position: davanti ; in piedi ; al centro
+  Person: bisnonna ; zio ; cugini
+? “Vero?” at the end of a sentence means ... | isn’t it so? | truly green | never | at once | It asks for agreement.
+order: Describe a photograph.
+  Questa è la mia famiglia.
+  Al centro c’è mia nonna.
+  Accanto a lei c’è mio zio.
+  Dietro ci sono i cugini.
+  E io? Io ho la macchina fotografica.
+
+= Three generations, one name | Read a family text. | read
+voc: The name
+  si chiamano | are called
+  stesso | same
+  chiama | calls
+  rispondono | answer, they
+  tutti | everybody, all
+  soprannome | nickname
+  nessun | no, not any
+voc: Long, fair, Sunday
+  lungo | long; tall
+  biondo | fair-haired
+  domenica | Sunday
+read: Three Marios
+  Mio nonno si chiama Mario. Mio padre si chiama Luca, ma mio fratello si chiama Mario, come il nonno. | My grandfather’s name is Mario. My father’s is Luca, but my brother’s is Mario, like grandfather.
+  Anche nostro cugino si chiama Mario. Anche il cane del cugino. | Our cousin’s name is Mario too. So is the cousin’s dog’s.
+  La domenica la nonna chiama: “Mario!” Rispondono in quattro. | On Sundays grandmother calls, “Mario!” Four answer.
+  Per questo abbiamo i soprannomi: il Vecchio, il Lungo, il Biondo e il Cane. | That is why we have nicknames: the Old One, the Tall One, the Fair One and the Dog.
+  Il Cane è il cugino. Il cane si chiama “signor Mario”. | The Dog is the cousin. The dog is called “Mr. Mario”.
+match: Match the nickname and the person.
+  il Vecchio = il nonno
+  il Lungo = mio fratello
+  il Cane = il cugino
+  signor Mario = il cane
+gap: Choose the form.
+  Mio fratello si [chiama] Mario. | chiamano | chiamo = My brother’s name is Mario.
+  Loro si [chiamano] Mario. | chiama | chiamate = They are called Mario.
+sort: Named Mario or not?
+  Mario: il nonno ; il cugino ; il fratello
+  Not: il padre ; la nonna
+build: Put the words in order.
+  Mio nonno e mio cugino hanno lo stesso nome. | My grandfather and my cousin have the same name.
+  Tutti hanno un soprannome. | Everybody has a nickname.
+? Why do so many bear one name? | the grandson takes the grandfather’s name | the family likes the dog | the priest knows one name only | it is an old law of the Italian state | An old custom in many regions.
+order: From oldest to youngest.
+  il nonno Mario
+  il padre Luca
+  il fratello Mario
+  il cane, signor Mario
+
+= Adjectives that agree | Match endings.
+|Ending|One|Many
+|-o / -a|ross**o**, ross**a**|ross**i**, ross**e**
+|-e (both)|verd**e**|verd**i**
+Most stand **after** the noun: una macchina rossa.
+voc: Colors
+  nero | black
+  verde | green
+  giallo | yellow
+  azzurro | sky blue
+  blu | dark blue
+  marrone | brown
+  grigio | gray
+  arancione | orange
+voc: Sky, light, before
+  cielo | sky
+  semaforo | traffic light
+  prima | before, first
+gap: Choose the form.
+  una giacca [nera] | nero | neri = a black jacket
+  due occhi [verdi] | verde | verda = two green eyes
+  le scarpe [rosse] | rossi | rossa = the red shoes
+sort: One, many or fixed?
+  One: giallo ; bianca
+  Many: neri ; grigie
+  Fixed form: blu ; rosa, pink
+match: Match the thing and its usual color.
+  il cielo = azzurro
+  l’erba, grass = verde
+  il limone = giallo
+  la notte = nera
+  il latte = bianco
+build: Put the words in order.
+  Mia sorella ha una macchina rossa. | My sister has a red car.
+  Le finestre verdi sono belle. | The green windows are beautiful.
+? “Bianco” in the feminine plural is ... | bianche | biance | bianci | bianchi | The h keeps the c hard.
+talk: Red
+  Vigile: Il semaforo è rosso, signore. | The traffic light is red, sir.
+  Tom: Sì, molto bello. | Yes, very beautiful.
+  Vigile: Rosso, signore. | Red, sir.
+  Tom: E prima è verde, vero? | And before it is green, isn’t it?
+
+= Beautiful things | Use bello, buono and their short forms.
+Before the noun **bello** behaves like the article, **buono** like un.
+|Article|bello|buono
+|il libro|un **bel** libro|un **buon** libro
+|lo specchio|un **bello** specchio|un buono studente
+|l’albero|un **bell’**albero|un buon amico
+|i libri|dei **bei** libri|buoni
+|gli occhi|**begli** occhi|buoni
+voc: Good and bad
+  bello | beautiful
+  brutto | ugly
+  cattivo | bad; nasty
+  nuovo | new
+  simpatico | nice, likeable
+  antipatico | unpleasant, of a person
+  interessante | interesting
+  noioso | boring
+voc: Trip, painting, day
+  viaggio | trip, journey
+  quadro | painting
+  giornata | day, its whole length
+match: Match the opposites.
+  bello = brutto
+  buono = cattivo
+  nuovo = vecchio
+  simpatico = antipatico
+  interessante = noioso
+gap: Choose the form.
+  Che [bel] gatto! | bello | bell’ = What a beautiful cat!
+  Hai dei [begli] occhi. | belli | bei = You have beautiful eyes.
+  [Buon] viaggio! | Buono | Buona = Have a good trip!
+build: Put the words in order.
+  È un film interessante ma lungo. | It is an interesting but long film.
+  Che bella giornata! | What a beautiful day!
+sort: Of a person or of a book?
+  Person: simpatico ; antipatico
+  Book: interessante ; noioso
+? “Una buona cena” and “una cena bella”: which praises the food? | buona | bella | both equally | neither | Taste is buono; looks are bello.
+talk: The painting
+  Marta: Che bel quadro! | What a beautiful painting!
+  Pietro: È una finestra. | It is a window.
+  Marta: Che bella finestra! | What a beautiful window!
+
+= What is he like? | Describe people. | words
+|Ask|Sense
+|Com’è?|What is he, she, it like?
+|È alta, ha i capelli neri.|She is tall, she has black hair.
+voc: Looks
+  alto | tall, high
+  basso | short, low
+  magro | thin
+  grasso | fat
+  capelli | hair
+  barba | beard
+  corti | short, plural
+  forte | strong
+  gentile | kind, polite
+  uomo | man
+  polizia | police
+match: Match the opposites.
+  alto = basso
+  magro = grasso
+  lunghi = corti
+  gentile = maleducato, rude
+sort: Outside or inside?
+  Outside: alto ; magro ; biondo
+  Inside: gentile ; simpatico ; nervoso
+gap: Choose the form.
+  Anna ha i capelli [corti]. | corto | corta = Anna has short hair.
+  Com’[è] il tuo insegnante? | sei | ha = What is your teacher like?
+build: Put the words in order.
+  Mio nonno è basso e ha la barba bianca. | My grandfather is short and has a white beard.
+  La signora Bianchi è molto gentile. | Mrs. Bianchi is very kind.
+talk: The man
+  Polizia: Com’è quest’uomo? | What is this man like?
+  Tom: Alto, magro, con la barba. | Tall, thin, with a beard.
+  Polizia: E gli occhi? | And his eyes?
+  Tom: Due. | Two.
+? “Capelli” in Italian is ... | plural: one counts the hairs | singular, like English hair | feminine | only for women | Ha i capelli neri.
+order: Describe a person.
+  Si chiama Rosa.
+  Ha quarant’anni.
+  È alta e ha i capelli grigi.
+  È gentile, ma parla poco.
+
+= Very, more, the most | Compare.
+|Form|Example
+|**molto** + adjective|molto alto, very tall
+|**-issimo**|altissimo, very very tall
+|**più ... di**|Marta è **più** alta **di** Luca
+|**meno ... di**|less ... than
+|**il più** alto|the tallest
+|come|alto **come** te
+> better = **migliore** (thing), **meglio** (how).
+voc: Comparing
+  più | more
+  meno | less
+  come te | like you
+  migliore | better, best, of a thing
+  meglio | better, of how
+  veloce | fast
+  lento | slow
+  difficile | difficult
+  facile | easy
+  vieni | you come; come!
+gap: Choose the word.
+  Milano è [più] grande di Siena. | molto | migliore = Milan is bigger than Siena.
+  Il treno è più veloce [della] macchina. | che | come = The train is faster than the car.
+  Questo gelato è [buonissimo]. | molto buonissimo | più buoni = This ice cream is extremely good.
+match: Match the phrase and the English.
+  più lento = slower
+  lentissimo = very, very slow
+  il più lento = the slowest
+  meno lento = less slow
+order: From smallest to largest.
+  piccolissimo
+  piccolo
+  grande
+  grandissimo
+build: Put the words in order.
+  Mia sorella è più alta di me. | My sister is taller than I am.
+  È il ristorante migliore della città. | It is the best restaurant in the city.
+sort: Good news or bad news?
+  Good: facilissimo ; il migliore
+  Bad: difficilissimo ; troppo lento
+? “Molto” in “molto belle” does not change because it means ... | very | many | much of | more | Before an adjective molto is an adverb.
+talk: The best
+  Luca: Mia nonna è la cuoca migliore d’Italia. | My grandmother is the best cook in Italy.
+  Sofia: No, la mia. | No, mine is.
+  Tom: Io non ho una nonna qui. | I have no grandmother here.
+  Luca e Sofia: Domenica vieni a pranzo! | On Sunday come to lunch!
+
+= Look back: the door across the hall | Use the whole month. | read
+voc: The neighbors
+  vicina | neighbor, a woman
+  straniero | foreign, foreigner
+  silenzio | silence
+  sente | hears
+  bussa | knocks
+  pentola | cooking pot
+  entra | enters; come in
+voc: Women, cries, dear
+  donne | women
+  piange | cries, weeps
+  cara | dear, to a woman
+read: Apartment five
+  Al numero cinque c’è una nuova vicina. È giovane, è straniera, è sempre sola. | At number five there is a new neighbor. She is young, foreign and always alone.
+  La signora Rosa ha settant’anni, tre figli lontani e una pentola troppo grande. | Mrs. Rosa is seventy; she has three children far away and a pot that is too big.
+  Una sera sente la nuova vicina. Non parla, non canta. Piange piano. | One evening she hears the new neighbor. She does not speak, she does not sing. She is crying softly.
+  Rosa bussa. “Buonasera! Ha una pentola piccola?” | Rosa knocks. “Good evening! Do you have a small pot?”
+  “Sì ... piccolissima.” “Io ho una pentola grande. Entra, cara. La tua è troppo piccola per piangere.” | “Yes ... a very small one.” “I have a big one. Come in, my dear. Yours is too small to cry in.”
+order: Put the evening in order.
+  Rosa sente la vicina.
+  Rosa bussa.
+  Le due donne parlano di pentole.
+  La vicina entra da Rosa.
+gap: Use what this category taught.
+  Rosa [ha] settant’anni. | è | sta = Rosa is seventy.
+  [I suoi] figli sono lontani. | Suoi | Il suo = Her children are far away.
+  La vicina è giovane e [sola]. | solo | sole = The neighbor is young and alone.
+spot: Find the wrong lines.
+  Mia madre è insegnante.
+  * Sono fame. :: One has hunger: ho fame
+  Ho un fratello e una sorella.
+  * La mia sorella è alta. :: One relative, no article: mia sorella
+  * due macchine rossi :: Feminine plural: rosse
+build: Put the words in order.
+  Rosa ha una pentola troppo grande. | Rosa has a pot that is too big.
+  La nuova vicina è sempre sola. | The new neighbor is always alone.
+? What did Rosa really ask for? | company at dinner | a smaller pot | sugar and salt | silence at night | The pot is only the key to the door.
+match: Match the person and the words.
+  Rosa = settant’anni, tre figli lontani
+  la vicina = giovane, straniera, sola
+  la pentola di Rosa = troppo grande
+  la pentola della vicina = piccolissima
+sort: She has it or she is it?
+  ha: tre figli ; settant’anni ; una pentola
+  è: gentile ; sola ; nonna

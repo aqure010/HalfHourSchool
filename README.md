@@ -82,11 +82,19 @@ Learners write real pages and see them in a sandboxed frame (`public/frame.html`
 |---|---|
 | All 4 stages (categories 1-17), from hiragana and first kanji to honorific speech, classic prose, haiku, translation and a work of your own: 340 lessons | Ready |
 
+### Italian
+
+| Part | Status |
+|---|---|
+| Stage 1 (categories 1-4): sounds, people, daily life, getting around: 80 lessons | Ready |
+| Stage 2 (categories 5-8): the pasts, future and would, commands, ci and ne, health, home and work: 80 lessons | Ready |
+| Stages 3-4 (categories 9-16) | Being written |
+
 Language lessons use `voc`, `glyphs`, `build`, `spell`, `gap`, `talk`, `read` and `letters` blocks (see `scripts/courses.mjs`). `WORDS=1 npm run build:courses` lists words that are used before a lesson teaches them. Speech comes from a voice on the learner's device.
 
 ### Next, in this order
 
-Italian, Chinese, Korean, French, Russian, German. Java is on hold until there is a way to run it on the page. The list with prerequisites is in `content/catalog.mjs`.
+Italian (under way), Chinese, Korean, French, Russian, German. Java is on hold until there is a way to run it on the page. The list with prerequisites is in `content/catalog.mjs`.
 
 ### Writing a course
 
