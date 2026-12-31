@@ -1,0 +1,685 @@
+= Of the brother, of the sister | The genitive. | grammar
+**Of**: the owner stands behind, in the **genitive**. he, it: **-а, -я**; she: **-ы, -и**.
+|Base|Genitive
+|брат|дом брата
+|Олег|машина Олега
+|окно|цвет окна'
+|сестра|дом сестры'
+|Маша|книга Маши
+|Россия|столица России
+voc: Of
+  дом брата | dom bráta | (my) brother's house
+  книга сестры | kníga sistrý | (my) sister's book
+  центр города | tsentr górada | the city center
+  столица России | stalítsa Rassíi | the capital of Russia
+  стакан воды | stakán vadý | a glass of water
+  чашка чая | cháshka cháya | a cup of tea
+  конец фильма | kanyéts fíl’ma | the end of the film
+gap: Choose the form.
+  Это машина [Ивана]. | Иван | Ивану = This is Ivan's car.
+  Дайте стакан [воды]. | вода | воду = Give me a glass of water.
+  Вот фото моей [сестры]. | сестра | сестру = Here is a photo of my sister.
+match: Match base and genitive.
+  город = города
+  Анна = Анны
+  учитель = учителя
+  письмо = письма
+sort: Who owns whom?
+  Person as owner: дом дедушки ; сумка Нины
+  Measure: килограмм рыбы ; стакан сока
+build: Put the words in order.
+  Москва — столица России. | Maskvá — stalítsa Rassíi | Moscow is the capital of Russia.
+  Это дом моего брата. | Éta dom mayivó bráta | This is my brother's house.
+? “Anna's brother” is | брат Анны | Анна брат | Анны брат, as a rule | брата Анна | The owner comes second.
+talk: Whose umbrella?
+  Lena: Чей это зонт? | Chey éta zont? | Whose umbrella is this?
+  Sasha: Это зонт Бориса. | Éta zont Barísa | It is Boris's umbrella.
+  Lena: А где Борис? | A gdye Barís? | And where is Boris?
+  Sasha: Под дождём. | Pad dazhdyóm | In the rain.
+
+= Without, from, for, after | Words with the genitive. | grammar
+**без** without, **для** for, **до** until, **после** after, **из** out of, **от** from (a person), **у** at, **около** near.
+voc: Small words
+  без | byes | without
+  для | dlya | for
+  после | póslye | after
+  из | is | from, out of
+  от | ot | from (a person)
+  около | ókala | near, about
+  кроме | krómye | except
+  до обеда | da abyéda | before lunch
+gap: Choose the form.
+  Чай без [сахара], пожалуйста. | сахар | сахару = Tea without sugar, please.
+  Это подарок для [мамы]. | мама | маму = This is a present for Mom.
+  После [работы] я иду домой. | работа | работе = After work I go home.
+  Письмо от [брата]. | брат | брату = A letter from my brother.
+match: Match question and answer.
+  Откуда ты? = Из Канады.
+  От кого письмо? = От бабушки.
+  Для кого торт? = Для Нины.
+  Когда мы пойдём? = После обеда.
+sort: из or от?
+  из: города ; школы ; Москвы
+  от: врача ; мамы ; друга
+build: Put the words in order.
+  Это подарок для мамы. | Éta padárak dlya mámy | This is a present for Mom.
+talk: The cake
+  Dima: Для кого этот торт? | Dlya kavó état tort? | Who is this cake for?
+  Nina: Для гостей. | Dlya gastyéy | For the guests.
+  Dima: А когда придут гости? | A kagdá pridút gósti? | And when will the guests come?
+  Nina: Они уже были. Для тебя, Дима. | Aní uzhé býli. Dlya tibyá, Díma | They have been already. It's for you, Dima.
+? “from the doctor's” is | от врача' | из врача' | с врачом | до врача' | A person: от. A place: из or с.
+
+= Nothing there | Нет, не было, не будет. | grammar
+What is missing stands in the genitive in all times: **нет**, **не было**, **не будет**. *Меня не было дома*: I was not at home.
+|Time|Example
+|now|У нас нет хлеба.
+|then|У нас не было хлеба.
+|later|У нас не будет хлеба.
+voc: Missing
+  не было | ni býla | there was not
+  не будет | ni búdit | there will not be
+  никого | nikavó | nobody (there)
+  ничего | nichivó | nothing
+  свет | svyet | light; electricity
+  ни одного | ni adnavó | not a single
+gap: Choose the word.
+  Вчера не [было] света. | был | будет = Yesterday there was no light.
+  Завтра не [будет] урока. | было | быть = Tomorrow there will be no lesson.
+  [Анны] нет дома. | Анна | Анну = Anna is not at home.
+match: Match yes and no.
+  Был дождь. = Не было дождя.
+  Есть вода. = Нет воды.
+  Будет урок. = Не будет урока.
+  Он дома. = Его нет дома.
+sort: Time?
+  Past: не было
+  Now: нет
+  Future: не будет
+build: Put the words in order.
+  Вчера меня не было дома. | Fchirá minyá ni býla dóma | Yesterday I was not at home.
+talk: Lights out
+  Olga: Вчера у нас не было света. | Fchirá u nas ni býla svyéta | Yesterday we had no electricity.
+  Ivan: Что вы делали? | Shto vy dyélali? | What did you do?
+  Olga: Разговаривали. Оказывается, у меня интересный муж! | Razgavárivali. Akázyvayitsa, u minyá intiryésnyy mush! | We talked. It turns out I have an interesting husband!
+? “There was no time.” | Не было времени. | Не был время. | Нет было время. | Время не была. | It-form, and genitive.
+
+= I want tea: not all of it | Some bread, some water. | grammar
+**Some** of a thing: genitive after *дайте, купить, хочу*: *Купи хлеба!* buy some bread. After **не** with an object often genitive, too: *Я не вижу дома.*
+voc: Quantity
+  немного сахара | nimnóga sákhara | a little sugar
+  много воды | mnóga vadý | much water
+  мало времени | mála vryémini | little time
+  кусок хлеба | kusók khlyéba | a piece of bread
+  бутылка молока | butýlka malaká | a bottle of milk
+  пачка чая | páchka cháya | a packet of tea
+  половина | palavína | half
+gap: Choose the form.
+  Дайте кусок [хлеба]. | хлеб | хлебу = Give me a piece of bread.
+  У нас мало [времени]. | время | временем = We have little time.
+  Купи бутылку [молока]! | молоко | молоку = Buy a bottle of milk!
+match: Match the food and its measure.
+  молоко = бутылка
+  чай = пачка
+  торт = кусок
+  мясо = килограмм
+sort: Much or little?
+  Much: много снега ; тонна картошки
+  Little: мало денег ; капля воды
+talk: Soup
+  Boris: В суп надо немного соли. | F sup náda nimnóga sóli | The soup needs a little salt.
+  Katya: Немного — это сколько? | Nimnóga — éta skól’ka? | A little, how much is that?
+  Boris: Не много. | Ni mnóga | Not much.
+build: Put the words in order.
+  Купи, пожалуйста, пачку чая. | Kupí, pazhálsta, páchku cháya | Buy a packet of tea, please.
+? «Хочешь чаю?» uses the form -ю because it asks for | some tea | the tea | tea with milk | no tea at all | An old special genitive: чаю, сахару. Чая is right, too.
+
+= Look back: the empty refrigerator | The genitive in a scene. | read
+voc: In the scene
+  холодильник | khaladíl’nik | refrigerator
+  пустой | pustóy | empty
+  сосиска | sasíska | sausage
+  записка | zapíska | note
+  голодный | galódnyy | hungry
+read: A note on the door
+  В холодильнике нет ни масла, ни сыра, ни молока. | F khaladíl’nikye nyet ni másla, ni sýra, ni malaká | In the refrigerator there is no butter, no cheese and no milk.
+  Там только половина лимона и записка от мамы. | Tam tól’ka palavína limóna i zapíska at mámy | There is only half a lemon and a note from Mom.
+  «Дорогой Саша! Я у бабушки до субботы. | “Daragóy Sásha! Ya u bábushki da subbóty | “Dear Sasha! I am at Grandma's until Saturday.
+  Деньги в банке из-под чая. Без меня не скучай!» | Dyén’gi v bánkye is-pat cháya. Biz minyá ni skucháy!” | The money is in the tea tin. Don't be sad without me!”
+  Саша открыл банку. Там была ещё одна записка: «Сначала вымой посуду». | Sásha atkrýl bánku. Tam bylá yishchó adná zapíska: “Snachála výmay pasúdu” | Sasha opened the tin. In it there was another note: “First wash the dishes.”
+gap: Choose the form.
+  В холодильнике нет [сыра]. | сыр | сыру = There is no cheese in the refrigerator.
+  Записка от [мамы]. | мама | маме = A note from Mom.
+match: Match the word and what follows.
+  половина = лимона
+  записка = от мамы
+  банка = из-под чая
+  до = субботы
+order: Put the story in order.
+  Саша голодный.
+  Он открывает холодильник.
+  Он читает записку.
+  Он открывает банку.
+  Он моет посуду.
+sort: Is it there?
+  Yes: половина лимона ; записка
+  No: масло ; молоко
+? What must Sasha do before he gets money? | wash the dishes | call Grandma | buy cheese | drink tea | «Сначала вымой посуду».
+build: Put the words in order.
+  Я у бабушки до субботы. | Ya u bábushki da subbóty | I am at Grandma's until Saturday.
+
+= Many of them | Много книг, пять столов. | grammar
+The genitive of **many** comes after 5 and more, *много, мало, сколько, нет*.
+|Ends in|Many|Example
+|consonant|-ов|стол, столов
+|ь; ж, ш, ч, щ|-ей|врач, врачей; день, дней
+|а, о|nothing|книга, книг; окно, окон
+|ия, ие|-ий|станция, станций
+voc: Many of
+  много книг | mnóga knik | many books
+  пять столов | pyat’ stalóf | five tables
+  много людей | mnóga lyudyéy | many people
+  сколько дней? | skól’ka dnyey? | how many days?
+  нет друзей | nyet druzyéy | no friends
+  мало денег | mála dyénik | little money
+  несколько минут | nyéskal’ka minút | a few minutes
+  много детей | mnóga dityéy | many children
+gap: Choose the form.
+  В классе десять [столов]. | стола | столы = There are ten tables in the classroom.
+  Сколько у вас [детей]? | дети | детям = How many children do you have?
+  На полке много [книг]. | книги | книгов = There are many books on the shelf.
+match: Match one and many of.
+  студент = много студентов
+  сестра = пять сестёр
+  окно = шесть окон
+  врач = семь врачей
+sort: Which ending?
+  -ов: стол ; город ; студент
+  -ей: врач ; день ; ключ
+  nothing: книга ; комната ; окно
+build: Put the words in order.
+  Сколько у вас детей? | Skól’ka u vas dityéy? | How many children do you have?
+  На улице много людей. | Na úlitse mnóga lyudyéy | There are many people in the street.
+? пять человек, but много | людей | человеков | люди | человек, always | After numbers человек, else людей.
+talk: The wedding
+  Tom: Сколько будет гостей? | Skól’ka búdit gastyéy? | How many guests will there be?
+  Viktor: Немного. Человек двести. | Nimnóga. Chilavyék dvyésti | Not many. About two hundred people.
+
+= How old are you? | Мне двадцать лет. | grammar
+Age is **to me**: *Мне двадцать лет.* **год** after 1, **года** after 2 to 4, **лет** after 5 and more.
+voc: Age
+  год | got | year
+  два года | dva góda | two years
+  пять лет | pyat’ lyet | five years
+  мне тридцать лет | mnye tríttsat’ lyet | I am thirty
+  сколько вам лет? | skól’ka vam lyet? | how old are you? (polite)
+  возраст | vózrast | age
+  старше | stárshe | older
+  младше | mlátshe | younger
+gap: Choose the word.
+  Мне двадцать один [год]. | года | лет = I am twenty-one.
+  Ей три [года]. | год | лет = She is three.
+  [Ему] сорок лет. | Он | Его = He is forty.
+match: Match the number and the word.
+  31 = год
+  42 = года
+  15 = лет
+  103 = also года
+sort: год, года or лет?
+  год: 1 ; 61
+  года: 2 ; 24
+  лет: 11 ; 30 ; 57
+talk: The birthday
+  Dima: Бабушка, сколько тебе лет? | Bábushka, skól’ka tibyé lyet? | Grandma, how old are you?
+  Babushka: Семьдесят. А завтра будет семьдесят один. | Syém’disit. A záftra búdit syém’disit adín | Seventy. And tomorrow it will be seventy-one.
+  Dima: А когда ты начала? | A kagdá ty nachalá? | And when did you begin?
+build: Put the words in order.
+  Сколько вам лет? | Skól’ka vam lyet? | How old are you?
+  Моему брату двадцать два года. | Mayimú brátu dváttsat’ dva góda | My brother is twenty-two.
+? “I am thirty.” | Мне тридцать лет. | Я тридцать лет. | Я есть тридцать. | Меня тридцать годов. | Thirty years are to me.
+
+= Dates | Первое мая, в 1990 году. | words
+Which day? *первое мая*, the first (day) of May. **On** the first: genitive: *пе'рвого мая*. **In** a year: *в … году'*.
+voc: Dates
+  первое | pyérvaye | the first (day)
+  второе | ftaróye | the second
+  третье | tryét’ye | the third
+  двадцатое | dvattsátaye | the twentieth
+  какое сегодня число? | kakóye sivódnya chisló? | what is the date today?
+  первого мая | pyérvava máya | on the first of May
+  в каком году? | f kakóm gadú? | in which year?
+  век | vyek | century
+gap: Choose the form.
+  Сегодня [третье] июня. | три | третий бы = Today is the third of June.
+  Я родился [пятого] марта. | пять | пятое = I was born on the fifth of March.
+  Это было в прошлом [году]. | год | года = That was last year.
+match: Match the day and the date.
+  Новый год = первое января
+  Женский день = восьмое марта
+  День Победы = девятое мая
+  День России = двенадцатое июня
+order: Through the year.
+  первое января
+  восьмое марта
+  девятое мая
+  первое сентября
+sort: What day, or on what day?
+  What: первое мая ; десятое июня
+  On what: первого мая ; десятого июня
+build: Put the words in order.
+  Какое сегодня число? | Kakóye sivódnya chisló? | What is the date today?
+? Children in Russia go to school for the first time on | September 1 | January 1 | May 9 | March 8 | Первое сентября, День знаний: with flowers.
+talk: A date
+  Katya: Когда у тебя день рождения? | Kagdá u tibyá dyen’ razhdyéniya? | When is your birthday?
+  Boris: Двадцать девятого февраля. | Dváttsat’ divyátava fivralyá | On the twenty-ninth of February.
+  Katya: Как экономно! | Kak ekanómna! | How thrifty!
+
+= Bigger than the brother | Genitive in comparing. | grammar
+**старше брата** or **старше, чем брат**: older than the brother. The short way takes the genitive.
+voc: More
+  больше | ból’she | bigger; more
+  меньше | myén’she | smaller; less
+  лучше | lúchshe | better
+  хуже | khúzhe | worse
+  дороже | darózhe | more expensive
+  дешевле | dishévlye | cheaper
+  чем | chem | than
+gap: Choose the form.
+  Анна старше [брата]. | брат | брату = Anna is older than her brother.
+  Москва больше [Казани]. | Казань | Казанью = Moscow is bigger than Kazan.
+  Чай дешевле, чем [кофе]. | кофея | кофю = Tea is cheaper than coffee.
+match: Match base and more.
+  большой = больше
+  хороший = лучше
+  плохой = хуже
+  дорогой = дороже
+sort: Up or down?
+  Up: больше ; дороже ; старше
+  Down: меньше ; дешевле ; младше
+talk: Brothers
+  Sasha: Мой брат сильнее твоего! | Moy brat sil’nyéye tvayivó! | My brother is stronger than yours!
+  Dima: А мой умнее твоего. | A moy umnyéye tvayivó | And mine is cleverer than yours.
+  Sasha: Почему? | Pachimú? | Why?
+  Dima: Он не дерётся. | On ni diryótsa | He does not fight.
+build: Put the words in order.
+  Моя сестра старше меня. | Mayá sistrá stárshe minyá | My sister is older than I.
+? A proverb: Better late than never. | Лучше поздно, чем никогда. | Лучше никогда, чем поздно. | Хуже поздно, чем всегда. | Поздно лучше никогда. | Лучше…, чем….
+
+= Look back: at the market again | Numbers, measures, many. | talk
+voc: At the stall
+  помидор | pamidór | tomato
+  огурец | aguryéts | cucumber
+  полкило | palkiló | half a kilo
+  десяток | disyátak | ten (eggs)
+  скидка | skítka | discount
+talk: Eggs
+  Nina: Дайте, пожалуйста, килограмм помидоров и десяток яиц. | Dáytye, pazhálsta, kilagrámm pamidóraf i disyátak yiíts | Give me a kilo of tomatoes and ten eggs, please.
+  Boris: Помидоры сладкие, как сахар! | Pamidóry slátkiye, kak sákhar! | The tomatoes are as sweet as sugar!
+  Nina: А огурцы? | A agurtsý? | And the cucumbers?
+  Boris: Огурцы тоже сладкие. | Agurtsý tózhe slátkiye | The cucumbers are sweet, too.
+  Nina: Тогда без огурцов. | Tagdá biz agurtsóf | Then without cucumbers.
+gap: Choose the form.
+  Килограмм [помидоров]. | помидоры | помидора = A kilo of tomatoes.
+  Десяток [яиц]. | яйца | яйцо = Ten eggs.
+match: Match the measure and the food.
+  десяток = яиц
+  литр = молока
+  пачка = масла
+  килограмм = яблок
+sort: Which form after the number?
+  рубля: 3 ; 42
+  рублей: 7 ; 90 ; 12
+order: From small to large.
+  сто граммов
+  полкило
+  килограмм
+  десять килограммов
+? Why no cucumbers? | a cucumber should not be sweet | they are too dear | there are none | Boris forgot them | The seller praised too much.
+build: Put the words in order.
+  Дайте, пожалуйста, килограмм яблок. | Dáytye, pazhálsta, kilagrámm yáblak | Give me a kilo of apples, please.
+
+= To the brother, to the sister | The dative. | grammar
+**To whom**: he, it: **-у, -ю**; she: **-е**, words in -ия: **-ии**.
+|Base|Dative
+|брат|брату
+|Иван|Ивану
+|учитель|учителю
+|сестра|сестре'
+|Анна|Анне
+|Мария|Марии
+voc: Giving
+  дать | dat’ | to give
+  подарить | padarít’ | to give (as a present)
+  показать | pakazát’ | to show
+  помогать | pamagát’ | to help
+  звонить | zvanít’ | to call (phone)
+  писать брату | pisát’ brátu | to write to (my) brother
+  кому? | kamú? | to whom?
+gap: Choose the form.
+  Я звоню [маме]. | маму | мама = I am calling Mom.
+  Он помогает [брату]. | брата | брат = He is helping his brother.
+  Мы подарили [Анне] книгу. | Анну | Анны = We gave Anna a book.
+match: Match base and dative.
+  друг = другу
+  бабушка = бабушке
+  Борис = Борису
+  врач = врачу
+sort: To him or to her?
+  him: другу ; дедушке ; Саше (Александру)
+  her: сестре ; Нине ; учительнице
+build: Put the words in order.
+  Я пишу брату письмо. | Ya pishú brátu pis’mó | I am writing my brother a letter.
+? Кому ты звонишь? wants an answer in | the dative | the genitive | the base form | the past | маме, другу, врачу.
+talk: Letters
+  Olga: Кому ты пишешь? | Kamú ty píshysh? | To whom are you writing?
+  Dima: Себе. | Sibyé | To myself.
+  Olga: И что в письме? | I shto f pis’myé? | And what is in the letter?
+  Dima: Не знаю. Я ещё не получил. | Ni znáyu. Ya yishchó ni paluchíl | I don't know. I haven't got it yet.
+
+= To me, to you | Мне, тебе, ему. | grammar
+|Base|Dative
+|я|мне
+|ты|тебе
+|он, оно|ему
+|она|ей
+|мы|нам
+|вы|вам
+|они|им
+voc: To persons
+  тебе | tibyé | to you (one friend)
+  ему | yimú | to him
+  ей | yey | to her
+  нам | nam | to us
+  вам | vam | to you (polite, or many)
+  им | im | to them
+  помогите мне | pamagítye mnye | help me (polite)
+gap: Choose the word.
+  Дайте [мне] соль, пожалуйста. | я | меня = Give me the salt, please.
+  Вот Анна. Скажи [ей] «привет»! | её | она = There is Anna. Say hi to her!
+  Чем [вам] помочь? | вас | вы = How can I help you?
+match: Match the persons.
+  я = мне
+  они = им
+  мы = нам
+  она = ей
+sort: Object or dative?
+  Object: меня ; его ; нас
+  Dative: мне ; ему ; нам
+build: Put the words in order.
+  Помогите мне, пожалуйста! | Pamagítye mnye, pazhálsta! | Help me, please!
+  Я позвоню тебе завтра. | Ya pazvanyú tibyé záftra | I will call you tomorrow.
+talk: In the shop
+  Lena: Вам помочь? | Vam pamóch’? | May I help you?
+  Tom: Да, мне нужен подарок. | Da, mnye núzhyn padárak | Yes, I need a present.
+  Lena: Кому? | Kamú? | For whom?
+  Tom: Ей. Она стоит за вами. | Yey. Aná staít za vámi | For her. She is standing behind you.
+? «Что вы ему сказали?» asks | What did you tell him? | What did he tell you? | What did you say about him? | Who told you? | ему: to him.
+
+= I feel, I need | Мне грустно, мне нужен. | grammar
+Feelings come to a person: **мне** + **-о** word. Need: **мне нужен, нужна', нужно, нужны'** agrees with the thing.
+|Thing|need
+|врач|мне нужен врач
+|помощь|мне нужна' помощь
+|время|мне нужно время
+|деньги|мне нужны' деньги
+voc: To me it is
+  мне грустно | mnye grúsna | I am sad
+  мне весело | mnye vyésila | I am having fun
+  мне трудно | mnye trúdna | it is hard for me
+  мне легко | mnye likhkó | it is easy for me
+  мне нужен | mnye núzhyn | I need (he-word)
+  мне нужна | mnye nuzhná | I need (she-word)
+  мне пора | mnye pará | it is time for me (to go)
+gap: Choose the form.
+  Мне [нужен] ключ. | нужна | нужно = I need a key.
+  Мне [нужна] ваша помощь. | нужен | нужны = I need your help.
+  [Ему] скучно. | Он | Его = He is bored.
+match: Match the moment and the feeling.
+  Друг уехал. = Мне грустно.
+  Мы танцуем. = Мне весело.
+  Уже полночь. = Мне пора.
+  Тест на двух страницах. = Мне трудно.
+sort: Glad or not?
+  Glad: весело ; интересно ; легко
+  Not: грустно ; скучно ; больно
+build: Put the words in order.
+  Мне нужна ваша помощь. | Mnye nuzhná vásha pómashch’ | I need your help.
+  Нам пора домой. | Nam pará damóy | It is time for us to go home.
+talk: Late
+  Katya: Мне пора. | Mnye pará | I must go.
+  Ivan: Уже? Нам так весело! | Uzhé? Nam tak vyésila! | Already? We are having such fun!
+  Katya: Поэтому и пора. | Paétamu i pará | That is just why.
+? “I need money.” | Мне нужны деньги. | Мне нужен деньги. | Я нужны деньги. | Меня нужно деньги. | деньги is plural.
+
+= Along, toward | По, к. | grammar
+**к** to, toward (a person): *к врачу'*. **по** along, by, on: *по улице, по телефону, по понедельникам*.
+voc: к and по
+  к врачу | k vrachú | to the doctor
+  к бабушке | g bábushkye | to Grandma's
+  по улице | pa úlitse | along the street
+  по телефону | pa tilifónu | by phone
+  по телевизору | pa tilivízaru | on TV
+  по субботам | pa subbótam | on Saturdays
+  по-моему | pa-móyimu | in my opinion
+gap: Choose the word.
+  Завтра я иду [к] врачу. | в | на = Tomorrow I am going to the doctor.
+  Мы гуляем [по] парку. | к | из = We are strolling through the park.
+  Он говорит [по] телефону. | к | у = He is talking on the phone.
+match: Match where to, where, where from.
+  к врачу = to the doctor
+  у врача = at the doctor's
+  от врача = from the doctor's
+  по городу = around the city
+sort: к or по?
+  к: другу ; морю ; маме
+  по: вечерам ; радио ; реке
+talk: Saturday
+  Masha: Что ты делаешь по субботам? | Shto ty dyélayish pa subbótam? | What do you do on Saturdays?
+  Dima: Езжу к бабушке. | Yézzhu g bábushkye | I go to Grandma's.
+  Masha: Каждую субботу? | Kázhduyu subbótu? | Every Saturday?
+  Dima: У неё блины. | U niyó bliný | She has pancakes.
+build: Put the words in order.
+  По субботам мы ездим к бабушке. | Pa subbótam my yézdim g bábushkye | On Saturdays we go to Grandma's.
+? The three small words of a person: to, at, from: | к, у, от | в, в, из | на, на, с | по, до, без | к другу, у друга, от друга.
+
+= Look back: presents | Dative in a story. | read
+voc: In the story
+  Дед Мороз | Dyet Marós | Grandfather Frost
+  ёлка | yólka | (New Year) tree
+  игрушка | igrúshka | toy
+  коробка | karópka | box
+  каждому | kázhdamu | to each
+read: Under the tree
+  Под ёлкой лежат коробки. | Pad yólkay lizhát karópki | Under the tree lie boxes.
+  Маме Дед Мороз подарил шарф, папе — тоже шарф. | Mámye Dyet Marós padaríl sharf, pápye — tózhe sharf | Grandfather Frost gave Mom a scarf, and Dad a scarf, too.
+  Бабушке он принёс очки, а дедушке — телефон с большими кнопками. | Bábushkye on prinyós achkí, a dyédushkye — tilifón z bal’shými knópkami | To Grandma he brought glasses, and to Grandpa a telephone with large buttons.
+  «А мне?» — спросил Дима. Для него была записка: «Посмотри в окно». | “A mnye?” — sprasíl Díma. Dlya nivó bylá zapíska: “Pasmatrí v aknó” | “And for me?” asked Dima. For him there was a note: “Look out of the window.”
+  На улице стоял велосипед. А на нём уже сидел дедушка. | Na úlitse stayál vilasipyét. A na nyom uzhé sidyél dyédushka | Outside stood a bicycle. And Grandpa was already sitting on it.
+match: Match the person and the present.
+  маме = шарф
+  бабушке = очки
+  дедушке = телефон
+  Диме = велосипед
+gap: Choose the form.
+  [Бабушке] он принёс очки. | Бабушка | Бабушку = To Grandma he brought glasses.
+  А [мне]? | я | меня бы = And for me?
+order: Put the evening in order.
+  Все сидят у ёлки.
+  Мама открывает коробку.
+  Дима читает записку.
+  Дима смотрит в окно.
+sort: Who got something to wear?
+  To wear: мама ; папа ; бабушка
+  Not: дедушка ; Дима
+? Who was first on the bike? | Grandpa | Dima | Dad | Grandfather Frost | А на нём уже сидел дедушка.
+build: Put the words in order.
+  На улице стоял велосипед. | Na úlitse stayál vilasipyét | Outside stood a bicycle.
+
+= I like it | Мне нравится, я люблю. | grammar
+**нравиться**: the thing pleases me. One: **нравится**; many: **нравятся**; past: **понравился, -лась, -лось, -лись**.
+voc: Liking
+  мне нравится | mnye nrávitsa | I like (one thing)
+  мне нравятся | mnye nrávitsa | I like (many things)
+  мне понравился | mnye panrávilsya | I liked (he-word)
+  мне понравилась | mnye panrávilas’ | I liked (she-word)
+  любимый | lyubímyy | favorite
+  совсем не | safsyém ni | not at all
+  больше всего | ból’she fsivó | most of all
+gap: Choose the form.
+  Мне [нравится] эта песня. | нравятся | нравлюсь = I like this song.
+  Мне [нравятся] эти песни. | нравится | нравилась = I like these songs.
+  Вам [понравился] фильм? | понравилась | понравились = Did you like the film?
+match: Match the noun and the past form.
+  фильм = понравился
+  книга = понравилась
+  море = понравилось
+  блины = понравились
+sort: First look or long habit?
+  First look: Мне понравился этот город. ; Вам нравится суп?
+  Habit: Я люблю Москву. ; Я люблю чай.
+talk: The soup
+  Babushka: Тебе понравился суп? | Tibyé panrávilsya sup? | Did you like the soup?
+  Tom: Очень! | Óchin’! | Very much!
+  Babushka: А почему тарелка полная? | A pachimú taryélka pólnaya? | And why is the plate full?
+  Tom: Я люблю на него смотреть. | Ya lyublyú na nivó smatryét’ | I love looking at it.
+build: Put the words in order.
+  Мне очень понравился этот фильм. | Mnye óchin’ panrávilsya état fil’m | I liked this film very much.
+? “Do you like Moscow?” | Вам нравится Москва? | Вы нравится Москва? | Вас нравится Москву? | Вам нравитесь Москву? | Moscow is the subject.
+
+= One must, one should | Надо, нужно, должен. | grammar
+**мне надо** + verb: I have to. **должен, должна', должны'** agree with the person: a duty. Past: *надо было, должен был*.
+voc: Duty
+  должен | dólzhyn | must, obliged (he)
+  должна | dalzhná | must, obliged (she)
+  должны | dalzhný | must, obliged (many)
+  надо было | náda býla | one should have; it was necessary
+  нельзя было | nil’zyá býla | it was not allowed
+  придётся | pridyótsa | one will have to
+  стоит | stóit | it is worth; it costs
+gap: Choose the form.
+  Анна [должна] работать. | должен | должны = Anna must work.
+  Мне [надо] идти. | должен | могу = I have to go.
+  Нам [придётся] подождать. | должны | надо было бы = We will have to wait.
+match: Match the sentence and its force.
+  Надо поспать. = I need it
+  Ты должен помочь. = it is your duty
+  Можно войти. = it is allowed
+  Нельзя кричать. = it is forbidden
+sort: мне or я?
+  мне: надо ; нужно ; придётся
+  я: должен ; могу ; хочу
+talk: Exam
+  Viktor: Надо было учить! | Náda býla uchít’! | You should have studied!
+  Sasha: Я учил. | Ya uchíl | I did study.
+  Viktor: Когда? | Kagdá? | When?
+  Sasha: Сегодня, в лифте. | Sivódnya, v líftye | Today, in the elevator.
+build: Put the words in order.
+  Мне надо купить хлеб. | Mnye náda kupít’ khlyep | I have to buy bread.
+  Она должна помочь сестре. | Aná dalzhná pamóch’ sistryé | She must help her sister.
+? «Нельзя войти» with a perfective verb says | one cannot get in | one must not go in | one should go in | one may go in | нельзя войти: the door is locked; нельзя входить: forbidden.
+
+= At the post office and the bank | To whom, how many, without. | talk
+voc: At the counter
+  посылка | pasýlka | parcel
+  конверт | kanvyért | envelope
+  марка | márka | stamp
+  отправить | atprávit’ | to send
+  получить | paluchít’ | to receive
+  подпись | pótpis’ | signature
+  очередь | óchirit’ | line, queue
+talk: The parcel
+  Anna: Я хочу отправить посылку сестре в Казань. | Ya khachú atprávit’ pasýlku sistryé f Kazán’ | I want to send a parcel to my sister in Kazan.
+  Viktor: Что внутри? | Shto vnutrí? | What is inside?
+  Anna: Варенье. Пять банок. | Varyén’ye. Pyat’ bának | Jam. Five jars.
+  Viktor: А если банка разобьётся? | A yésli bánka razab’yótsa? | And if a jar breaks?
+  Anna: Тогда вы узнаете, какое оно вкусное. | Tagdá vy uznáyitye, kakóye anó fkúsnaye | Then you will find out how good it is.
+match: Match the act and the thing.
+  отправить = посылку
+  купить = марку и конверт
+  поставить = подпись
+  стоять = в очереди
+gap: Choose the form.
+  Письмо [бабушке]. | бабушка | бабушку = A letter to Grandma.
+  У меня нет [паспорта]. | паспорт | паспорту = I have no passport.
+  Пять [марок], пожалуйста. | марки | марка = Five stamps, please.
+order: At the post office.
+  Я стою в очереди.
+  Я пишу адрес.
+  Я плачу.
+  Посылка едет в Казань.
+sort: Genitive or dative?
+  Genitive: без адреса ; пять банок
+  Dative: сестре ; к окну
+build: Put the words in order.
+  Я хочу отправить письмо брату. | Ya khachú atprávit’ pis’mó brátu | I want to send a letter to my brother.
+? In a Russian line one asks on arrival: | Кто последний? | Кто первый? | Где конец мира? | Сколько вам лет? | Who is last? Then you are behind that person, wherever you stand.
+
+= Polite requests | Скажите, не могли бы вы. | talk
+Russian politeness: a **не** and a **бы**: *Вы **не** скажете, где …? **Не** могли **бы** вы помочь?*
+voc: Requests
+  скажите, пожалуйста | skazhýtye, pazhálsta | tell me, please
+  вы не скажете? | vy ni skázhytye? | could you tell me?
+  не могли бы вы? | ni maglí by vy? | could you please?
+  если можно | yésli mózhna | if possible
+  будьте добры | bút’tye dabrý | be so kind
+  не за что | ni za shto | don't mention it
+  разрешите | razrishýtye | allow me
+order: From blunt to very polite.
+  Соль!
+  Дай соль!
+  Дайте, пожалуйста, соль.
+  Не могли бы вы передать мне соль?
+gap: Choose the word.
+  Вы не [скажете], где метро? | сказали бы вы | говорить = Could you tell me where the metro is?
+  Не [могли] бы вы мне помочь? | можете | мочь = Could you help me, please?
+match: Match the moment and the words.
+  You want to pass. = Разрешите пройти!
+  You call the waiter. = Будьте добры!
+  Someone thanks you. = Не за что!
+  You are lost. = Вы не скажете, где вокзал?
+sort: Polite or rude?
+  Polite: Будьте добры, счёт! ; Если можно, без лука.
+  Rude: Эй, ты! ; Быстро!
+talk: On the bus
+  Nina: Вы не могли бы открыть окно? | Vy ni maglí by atkrýt’ aknó? | Could you open the window, please?
+  Boris: Конечно. | Kanyéshna | Of course.
+  Lena: Вы не могли бы закрыть окно? | Vy ni maglí by zakrýt’ aknó? | Could you close the window, please?
+  Boris: ... Моя остановка! | ... Mayá astanófka! | ... My stop!
+build: Put the words in order.
+  Не могли бы вы открыть окно? | Ni maglí by vy atkrýt’ aknó? | Could you open the window, please?
+? The не in «Вы не скажете…?» means | nothing: it only softens | that one refuses | that the answer is no | that one has asked before | A door left open for a no.
+
+= Look back: the doctor's advice | Genitive and dative together. | read
+voc: In the scene
+  совет | savyét | advice
+  здоровье | zdaróv’ye | health
+  сладкое | slátkaye | sweets
+  гулять | gulyát’ | to go for a walk
+  вес | vyes | weight
+talk: Without this, without that
+  Doktor: Вам нельзя есть сладкое. Чай — без сахара. | Vam nil’zyá yest’ slátkaye. Chay — bis sákhara | You may not eat sweets. Tea, without sugar.
+  Boris: Хорошо. | Kharashó | All right.
+  Doktor: Хлеба — меньше. Масла — совсем не надо. | Khlyéba — myén’she. Másla — safsyém ni náda | Less bread. Butter, not at all.
+  Boris: А что мне можно? | A shto mnye mózhna? | And what may I have?
+  Doktor: Гулять по парку два часа каждый день. | Gulyát’ pa párku dva chasá kázhdyy dyen’ | Walk in the park for two hours every day.
+  Boris: До обеда или вместо обеда? | Da abyéda íli vmyésta abyéda? | Before lunch or instead of lunch?
+sort: May he or not?
+  May: гулять ; пить чай
+  May not: есть торт ; есть масло
+gap: Choose the form.
+  [Вам] нельзя есть сладкое. | Вы | Вас = You may not eat sweets.
+  Чай без [сахара]. | сахар | сахаром = Tea without sugar.
+  Гуляйте по [парку]! | парке | парка = Walk in the park!
+match: Match the small word and the case.
+  без = genitive
+  к = dative
+  после = also genitive
+  по = also dative
+order: The new day of Boris.
+  встать в семь часов
+  выпить чай без сахара
+  гулять по парку
+  думать о торте
+? вместо means | instead of | together with | before | because of | вместо обеда: genitive.
+build: Put the words in order.
+  Доктор дал Борису хороший совет. | Dóktar dal Barísu kharóshyy savyét | The doctor gave Boris good advice.

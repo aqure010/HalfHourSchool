@@ -1,0 +1,666 @@
+= I have | У меня есть. | grammar
+Russian says “at me there is”: **у меня есть** брат. The thing owned is the subject.
+|Person|have
+|я|у меня есть
+|ты|у тебя есть
+|он|у него есть
+|она|у неё есть
+|мы|у нас есть
+|вы|у вас есть
+|они|у них есть
+voc: To have
+  у меня есть | u minyá yest’ | I have
+  у тебя есть | u tibyá yest’ | you have (friend)
+  у него есть | u nivó yest’ | he has
+  у неё есть | u niyó yest’ | she has
+  у нас есть | u nas yest’ | we have
+  у вас есть | u vas yest’ | you have (polite)
+  время | vryémya | time
+  деньги | dyén’gi | money
+gap: Choose the word.
+  У [меня] есть брат. | я | мне = I have a brother.
+  У [неё] есть машина. | она | её = She has a car.
+  У вас [есть] время? | это | имеет = Do you have time?
+match: Match the persons.
+  он = у него
+  они = у них
+  мы = у нас
+  ты = у тебя
+sort: Things or people?
+  Things: машина ; деньги ; билет
+  People: брат ; друг ; дети
+talk: Pets
+  Dima: У тебя есть собака? | U tibyá yest’ sabáka? | Do you have a dog?
+  Katya: Нет, но у меня есть кот. | Nyet, no u minyá yest’ kot | No, but I have a cat.
+build: Put the words in order.
+  У меня есть брат и сестра. | U minyá yest’ brat i sistrá | I have a brother and a sister.
+  У вас есть вопросы? | U vas yest’ vaprósy? | Do you have questions?
+? When do you leave out есть? | when you describe: У неё синие глаза | when the thing is expensive | in questions | with she-words | That she has eyes is no news; that they are blue is.
+
+= I have no... | У меня нет времени. | grammar
+After **нет** the missing thing stands in the **genitive**: he and it: **-а (-я)**; she: **-ы (-и)**.
+|Base|Is missing
+|брат|нет брата
+|билет|нет билета
+|сестра|нет сестры'
+|машина|нет машины
+|время|нет времени
+voc: Missing
+  у меня нет | u minyá nyet | I do not have
+  нет времени | nyet vryémini | there is no time
+  нет билета | nyet bilyéta | there is no ticket
+  нет воды | nyet vadý | there is no water
+  к сожалению | k sazhalyéniyu | unfortunately
+  проблема | prablyéma | problem
+gap: Choose the form.
+  У меня нет [брата]. | брат | брату = I have no brother.
+  Здесь нет [воды]. | вода | воду = There is no water here.
+  У нас нет [времени]. | время | время есть = We have no time.
+match: Match base and genitive.
+  хлеб = нет хлеба
+  рыба = нет рыбы
+  молоко = нет молока
+  дочь = нет дочери
+sort: Which form?
+  Base: сахар ; лампа ; окно
+  Genitive: сахара ; лампы ; окна
+talk: At the ticket office
+  Tom: У вас есть билеты? | U vas yest’ bilyéty? | Do you have tickets?
+  Olga: К сожалению, билетов нет. | K sazhalyéniyu, bilyétaf nyet | Unfortunately, there are no tickets.
+build: Put the words in order.
+  У меня нет машины. | U minyá nyet mashýny | I have no car.
+? “No problem!” | Нет проблемы! or Нет проблем! | Нет проблема! | Не проблему! | У проблемы нет! | Genitive after нет.
+
+= Good and bad days | Мне холодно. | talk
+How one feels: **мне** (to me) + a word in **-о**. More on this in Stage 2.
+voc: Feelings
+  мне холодно | mnye khóladna | I am cold
+  мне жарко | mnye zhárka | I am hot
+  мне скучно | mnye skúshna | I am bored
+  мне интересно | mnye intiryésna | I find it interesting
+  я устал | ya ustál | I am tired (man)
+  я устала | ya ustála | I am tired (woman)
+  голова болит | galavá balít | (my) head aches
+match: Match the place and the feeling.
+  зимой без шапки = Мне холодно.
+  в июле на юге = Мне жарко.
+  дождь, книги нет = Мне скучно.
+  хороший музей = Мне интересно.
+gap: Choose the word.
+  [Мне] холодно. | Я | Меня = I am cold.
+  Анна говорит: я [устала]. | устал | устало = Anna says: I am tired.
+sort: Man or woman speaking?
+  Man: я устал ; я болен
+  Woman: я устала ; я больна
+talk: On a walk
+  Ivan: Тебе холодно? | Tibyé khóladna? | Are you cold?
+  Masha: Нет, мне жарко! | Nyet, mnye zhárka! | No, I am hot!
+  Ivan: Жарко? Это же Сибирь! | Zhárka? Éta zhe Sibír’! | Hot? This is Siberia!
+build: Put the words in order.
+  Мне очень скучно. | Mnye óchin’ skúshna | I am very bored.
+? “I am cold” is мне холодно, because the cold comes | to me | from me | with me | without me | мне: to me.
+
+= Numbers with things | Два стола, пять столов. | grammar
+|Number|Form|Example
+|1, 21|base|один рубль
+|2, 3, 4|genitive, one|два рубля'
+|5 to 20|genitive, many|пять рублей
+voc: Money
+  рубль | rubl’ | ruble
+  два рубля | dva rublyá | two rubles
+  пять рублей | pyat’ rublyéy | five rubles
+  тысяча | týsicha | thousand
+  сдача | zdácha | change (money)
+  цена | tsyná | price
+  сто рублей | sto rublyéy | a hundred rubles
+gap: Choose the form.
+  Это стоит три [рубля]. | рублей | рубль = This costs three rubles.
+  Это стоит десять [рублей]. | рубля | рубль = This costs ten rubles.
+  У меня два [брата]. | братов | брат = I have two brothers.
+sort: Which form follows?
+  рубль: 1 ; 21 ; 101
+  рубля: 2 ; 34 ; 3
+  рублей: 5 ; 11 ; 100
+match: Match the sum.
+  двести рублей = 200
+  триста рублей = 300
+  пятьсот рублей = 500
+  тысяча рублей = 1000
+build: Put the words in order.
+  Это стоит сто рублей. | Éta stóit sto rublyéy | This costs a hundred rubles.
+? 11 is followed by | рублей | рубль | рубля | рубли | 11 to 14 go with 5: одиннадцать рублей.
+talk: A coffee
+  Tom: Сколько стоит кофе? | Skól’ka stóit kófye? | How much is a coffee?
+  Lena: Двести рублей. | Dvyésti rublyéy | Two hundred rubles.
+  Tom: Вот пятьсот. | Vot pit’sót | Here is five hundred.
+  Lena: Ваша сдача, триста. | Vásha zdácha, trísta | Your change, three hundred.
+
+= Look back: packing | Have and have not. | talk
+voc: In the suitcase
+  чемодан | chimadán | suitcase
+  паспорт | páspart | passport
+  рубашка | rubáshka | shirt
+  тёплый | tyóplyy | warm
+  зарядка | zaryátka | charger; morning exercise
+talk: An hour before the train
+  Lena: Паспорт у тебя есть? | Páspart u tibyá yest’? | Do you have the passport?
+  Viktor: Есть. | Yest’ | Yes.
+  Lena: Билеты? | Bilyéty? | The tickets?
+  Viktor: Есть. И шапка есть, и две рубашки. | Yest’. I shápka yest’, i dvye rubáshki | Yes. And the hat, and two shirts.
+  Lena: А чемодан? | A chimadán? | And the suitcase?
+  Viktor: Чемодана нет... Он в шкафу! | Chimadána nyet... On f shkafú! | No suitcase... It is in the cupboard!
+sort: Has he got it?
+  есть: паспорт ; билеты ; шапка
+  нет: чемодан
+gap: Choose the form.
+  У меня нет [чемодана]. | чемодан | чемодану = I have no suitcase.
+  У него две [рубашки]. | рубашка | рубашек = He has two shirts.
+match: Match the thing and its use.
+  паспорт = кто ты
+  билет = куда ты едешь
+  шапка = зимой на голове
+  чемодан = для вещей
+? Where is the suitcase? | in the cupboard | on the train | at the station | under the bed | Он в шкафу!
+build: Put the words in order.
+  У тебя есть паспорт? | U tibyá yest’ páspart? | Do you have a passport?
+order: Before the train.
+  Я беру паспорт.
+  Я беру чемодан.
+  Я еду на вокзал.
+  Я сижу в поезде.
+
+= How much is it? | Сколько стоит? Сколько стоят? | talk
+One thing: **стоит**. Many: **стоят**.
+voc: Shopping
+  сколько стоит? | skól’ka stóit? | how much is? (one thing)
+  сколько стоят? | skól’ka stóyat? | how much are? (many things)
+  покажите, пожалуйста | pakazhýtye, pazhálsta | show me, please
+  размер | razmyér | size
+  карта | kárta | card; map
+  наличные | nalíchnyye | cash
+  скидка | skítka | discount
+gap: Choose the word.
+  Сколько [стоит] сумка? | стоят | стою = How much is the bag?
+  Сколько [стоят] яблоки? | стоит | стоишь = How much are the apples?
+  Можно платить [картой]? | карта | карте = May I pay by card?
+talk: A hat
+  Tom: Покажите, пожалуйста, эту шапку. | Pakazhýtye, pazhálsta, étu shápku | Show me this hat, please.
+  Nina: Вот, пожалуйста. Очень тёплая! | Vot, pazhálsta. Óchin’ tyóplaya! | Here you are. Very warm!
+  Tom: Сколько она стоит? | Skól’ka aná stóit? | How much is it?
+  Nina: Две тысячи рублей. | Dvye týsichi rublyéy | Two thousand rubles.
+  Tom: А скидка есть? | A skítka yest’? | And is there a discount?
+  Nina: Летом есть. | Lyétam yest’ | In summer there is.
+match: Match the question and the answer.
+  Сколько стоит? = Сто рублей.
+  Какой размер? = Большой.
+  Картой или наличными? = Картой.
+  Скидка есть? = Да, десять процентов.
+sort: Who says it?
+  Buyer: Покажите, пожалуйста! ; Сколько стоит?
+  Seller: Ваша сдача. ; Что вы хотите?
+build: Put the words in order.
+  Сколько стоит эта шапка? | Skól’ka stóit éta shápka? | How much is this hat?
+? Why is the hat cheaper in summer? | nobody needs it then | it is smaller | the seller is on holiday | it is a different hat | Buy the sled in summer, says a proverb.
+
+= May I? | Можно, нельзя, нужно. | grammar
+**можно** one may; **нельзя** one may not; **нужно, надо** one must. The verb follows as it stands in the dictionary.
+voc: May and must
+  можно | mózhna | one may, it is possible
+  нельзя | nil’zyá | one may not
+  нужно | núzhna | it is necessary
+  надо | náda | one must
+  курить | kurít’ | to smoke
+  войти | vaytí | to come in
+  сесть | syest’ | to sit down
+gap: Choose the word.
+  Здесь [нельзя] курить. | можно | нужно = One may not smoke here.
+  [Можно] войти? | Нельзя | Надо = May I come in?
+  Мне [надо] работать. | можно нет | есть = I have to work.
+sort: Yes, no or must?
+  Yes: можно ; пожалуйста
+  No: нельзя ; нет
+  Must: надо ; нужно
+match: Match the place and the rule.
+  в театре = нельзя говорить
+  в библиотеке = нужно сидеть тихо
+  в парке = можно играть
+  на работе = надо работать
+talk: At the door
+  Dima: Можно войти? | Mózhna vaytí? | May I come in?
+  Olga: Да, конечно. Садитесь! | Da, kanyéshna. Sadítis’! | Yes, of course. Sit down!
+  Dima: А кот? Ему тоже можно? | A kot? Yimú tózhe mózhna? | And the cat? May he, too?
+  Olga: Ему всё можно. | Yimú fsyo mózhna | He may do everything.
+build: Put the words in order.
+  Здесь нельзя курить. | Zdyes’ nil’zyá kurít’ | One may not smoke here.
+? “Можно?” all alone, at a free chair, means | May I sit here? | Is it cheap? | Are you alone? | Can you stand up? | One word, and a look.
+
+= Clothes | На нём шапка. | words
+voc: Clothes
+  одежда | adyézhda | clothes
+  пальто | pal’tó | coat
+  куртка | kúrtka | jacket
+  брюки | bryúki | trousers
+  платье | plát’ye | dress
+  юбка | yúpka | skirt
+  обувь | óbuf’ | shoes, footwear
+  сапоги | sapagí | boots
+  шарф | sharf | scarf
+sort: One or always many?
+  One: пальто ; юбка ; куртка
+  Many: брюки ; сапоги ; очки
+match: Match the weather and the clothes.
+  снег = сапоги
+  дождь = зонт
+  мороз = шапка и шарф
+  жара = лёгкое платье
+gap: Choose the word.
+  Это [тёплое] пальто. | тёплый | тёплая = This is a warm coat.
+  Мои брюки [новые]. | новый | новая = My trousers are new.
+talk: Twenty below zero
+  Babushka: Где твоя шапка? | Gdye tvayá shápka? | Where is your hat?
+  Sasha: Мне не холодно! | Mnye ni khóladna! | I am not cold!
+  Babushka: А мне холодно. Надень шапку! | A mnye khóladna. Nadyén’ shápku! | But I am. Put on your hat!
+build: Put the words in order.
+  Где твоя тёплая шапка? | Gdye tvayá tyóplaya shápka? | Where is your warm hat?
+? пальто, метро, кино, кофе have in common that they | never change | are plural | are she-words | are very old Russian words | моё пальто, в пальто, без пальто.
+
+= This one, please | Choosing. | talk
+voc: Choosing
+  выбирать | vybirát’ | to choose
+  другой | drugóy | another, different
+  такой | takóy | such, like this
+  слишком | slíshkam | too (much)
+  подходит | patkhódit | it fits, it suits
+  беру | birú | I'll take (it)
+  красиво | krasíva | (it looks) beautiful
+talk: Boots
+  Masha: Эти сапоги слишком большие. | Éti sapagí slíshkam bal’shýye | These boots are too big.
+  Boris: Вот другой размер. | Vot drugóy razmyér | Here is another size.
+  Masha: О, подходят! Беру. | A, patkhódit! Birú | Oh, they fit! I'll take them.
+gap: Choose the word.
+  Это [слишком] дорого. | другой | такой = That is too expensive.
+  У вас есть [другой] цвет? | другая | другое = Do you have another color?
+match: Match the problem and the wish.
+  слишком большой = есть маленький?
+  слишком дорогой = есть дешёвый?
+  не тот цвет = есть синий?
+  сломан = есть новый?
+sort: Buy or not?
+  Buy: Беру! ; Подходит.
+  Not: Слишком дорого. ; Спасибо, нет.
+build: Put the words in order.
+  У вас есть другой размер? | U vas yest’ drugóy razmyér? | Do you have another size?
+? “Я беру это” in a shop means | I'll take this one | I steal this | I bring this back | I have this already | брать: to take.
+order: In the shop.
+  Покажите, пожалуйста, эту куртку.
+  Сколько она стоит?
+  Хорошо, беру.
+  Вот деньги.
+
+= Look back: the flea market | Prices, wishes, may I. | talk
+voc: At the stall
+  самовар | samavár | samovar (tea urn)
+  часы | chasý | clock, watch
+  работать | rabótat’ | to work
+  старинный | starínnyy | antique, very old
+  правда | právda | truth; really
+talk: An antique clock
+  Tom: Сколько стоят эти часы? | Skól’ka stóyat éti chasý? | How much is this clock?
+  Nikolay: Три тысячи. Старинные! | Tri týsichi. Starínnyye! | Three thousand. Antique!
+  Tom: А они работают? | A aní rabótayut? | And does it work?
+  Nikolay: Конечно! Два раза в день они показывают правду. | Kanyéshna! Dva ráza v dyen’ aní pakázyvayut právdu | Of course! Twice a day it shows the truth.
+  Tom: Это слишком дорого. | Éta slíshkam dóraga | That is too expensive.
+  Nikolay: Хорошо, две тысячи — и чай! | Kharashó, dvye týsichi — i chay! | All right, two thousand, and a tea!
+match: Match the thing and the word.
+  часы = старинные
+  самовар = для чая
+  чай = горячий
+  цена = высокая
+gap: Choose the word.
+  Сколько [стоят] эти часы? | стоит | стою = How much is this clock?
+  Это слишком [дорого]. | дорогой | дорогая = That is too expensive.
+sort: True or false?
+  True: Часы старинные. ; Том думает: дорого.
+  False: Часы стоят сто рублей. ; Николай не хочет чай.
+? A clock that shows the truth twice a day | stands still | is very exact | has two faces | rings at noon | Every stopped clock is right twice a day.
+build: Put the words in order.
+  Эти часы работают? | Éti chasý rabótayut? | Does this clock work?
+order: The price falls.
+  три тысячи
+  две тысячи пятьсот
+  две тысячи
+  тысяча девятьсот
+
+= In the café | Можно меню? | talk
+Ordering: **Мне, пожалуйста, …** or **Я буду …** + object form.
+voc: In the café
+  меню | minyú | menu
+  мне, пожалуйста | mnye, pazhálsta | for me, please
+  я буду | ya búdu | I'll have; I will be
+  салат | salát | salad
+  пирог | pirók | pie
+  блины | bliný | pancakes
+  сок | sok | juice
+  счёт | shchot | bill
+talk: Lunch
+  Nina: Здравствуйте! Что вы будете? | Zdrástvuytye! Shto vy búditye? | Hello! What will you have?
+  Tom: Мне, пожалуйста, борщ и блины. | Mnye, pazhálsta, borshch i bliný | Borscht and pancakes for me, please.
+  Nina: А пить? | A pit’? | And to drink?
+  Tom: Чай, пожалуйста. | Chay, pazhálsta | Tea, please.
+gap: Choose the form.
+  Мне, пожалуйста, [рыбу]. | рыба | рыбе = The fish for me, please.
+  Можно [счёт]? | счёта нет | счету = May I have the bill?
+  Я [буду] сок. | есть | быть = I'll have juice.
+order: In the café.
+  Можно меню?
+  Мне, пожалуйста, борщ.
+  Очень вкусно!
+  Можно счёт?
+sort: Eat or drink?
+  Eat: блины ; салат ; пирог
+  Drink: сок ; чай ; вода
+match: Match the wish and the words.
+  You want to see what there is. = Можно меню?
+  You want to pay. = Можно счёт?
+  You want more bread. = Ещё хлеб, пожалуйста!
+  You are full. = Спасибо, я больше не хочу.
+build: Put the words in order.
+  Мне, пожалуйста, чай. | Mnye, pazhálsta, chay | Tea for me, please.
+? A waiter asks “Что вы будете?” | What will you have? | What will you become? | Where will you be? | Who are you? | Literally “what will you be”. Do not answer: a doctor.
+
+= With and without | С молоком, без сахара. | words
+Learn these as fixed pairs now; the rule comes in Stage 2. **с** … **-ом** / **-ой** with; **без** … **-а** / **-ы** without.
+voc: Fixed pairs
+  чай с сахаром | chay s sákharam | tea with sugar
+  чай с лимоном | chay s limónam | tea with lemon
+  кофе с молоком | kófye s malakóm | coffee with milk
+  блины с мёдом | bliný s myódam | pancakes with honey
+  хлеб с маслом | khlyep s máslam | bread and butter
+  без сахара | bis sákhara | without sugar
+  без мяса | biz myása | without meat
+gap: Choose the form.
+  Чай с [лимоном], пожалуйста. | лимон | лимона = Tea with lemon, please.
+  Кофе без [сахара]. | сахар | сахаром = Coffee without sugar.
+sort: with or without?
+  с: молоком ; рыбой ; мёдом
+  без: молока ; рыбы ; мяса
+match: Match the food and what goes with it.
+  хлеб = с маслом
+  чай = с лимоном
+  суп = с мясом
+  блины = с мёдом
+talk: Tea
+  Olga: Чай с сахаром? | Chay s sákharam? | Tea with sugar?
+  Tom: Без сахара, но с лимоном. | Bis sákhara, no s limónam | Without sugar, but with lemon.
+build: Put the words in order.
+  Кофе с молоком, пожалуйста. | Kófye s malakóm, pazhálsta | Coffee with milk, please.
+? You eat no meat. You ask for soup | без мяса | с мясом | из мяса | мяса нет хочу | without: без.
+order: Russian tea, step by step.
+  Вода горячая.
+  Чай в чайнике.
+  Чай в чашке.
+  Лимон в чае.
+
+= I like it | Вкусно! Мне нравится. | talk
+voc: Praise and more
+  мне нравится | mnye nrávitsa | I like it
+  вкусно | fkúsna | tasty, delicious
+  очень | óchin’ | very
+  горячий | garyáchiy | hot
+  холодный | khalódnyy | cold
+  солёный | salyónyy | salty
+  сладкий | slátkiy | sweet
+  приятного аппетита! | priyátnava appitíta! | enjoy your meal!
+talk: At Grandma's
+  Babushka: Вкусно? | Fkúsna? | Is it good?
+  Tom: Очень вкусно! Мне нравится. | Óchin’ fkúsna! Mnye nrávitsa | Very good! I like it.
+  Babushka: Ещё суп? | Yishchó sup? | More soup?
+  Tom: Спасибо, я больше не могу. | Spasíba, ya ból’she ni magú | Thank you, I can't any more.
+  Babushka: Значит, не вкусно! | Znáchit, ni fkúsna! | So it is not good!
+gap: Choose the word.
+  [Мне] нравится этот суп. | Я | Меня = I like this soup.
+  Чай очень [горячий]. | горячая | горячо бы = The tea is very hot.
+match: Match the food and its taste.
+  мёд = сладкий
+  море = солёное
+  лёд = холодный
+  лимон = кислый
+sort: Praise or complaint?
+  Praise: вкусно ; мне нравится
+  Complaint: суп холодный ; слишком солёный
+build: Put the words in order.
+  Мне нравится этот город. | Mnye nrávitsa état górat | I like this city.
+? At Grandma's table one should | leave room for a second plate | refuse at the door | eat standing up | bring one's own soup | A refusal counts as an insult to the soup.
+
+= Fast and slow words at table | The bill, the tip, the wrong plate. | talk
+voc: At table
+  вилка | vílka | fork
+  нож | nosh | knife
+  тарелка | taryélka | plate
+  стакан | stakán | glass
+  чашка | cháshka | cup
+  официант | afitsyánt | waiter
+  вместе | vmyéstye | together
+  чаевые | chayivýye | tip
+talk: The wrong plate
+  Ivan: Извините, это не мой суп. | Izvinítye, éta ni moy sup | Excuse me, this is not my soup.
+  Lena: А что у вас? | A shto u vas? | And what do you have?
+  Ivan: У меня рыба. | U minyá rýba | I have the fish.
+  Lena: Ой, извините! Вот ваша рыба. | Oy, izvinítye! Vot vásha rýba | Oh, sorry! Here is your fish.
+gap: Choose the word.
+  Дайте, пожалуйста, [вилку]. | вилка | вилке = Give me a fork, please.
+  Это не [моя] тарелка. | мой | моё = This is not my plate.
+match: Match the food and the tool.
+  суп = ложка
+  мясо = нож и вилка
+  чай = чашка
+  вода = стакан
+sort: Which kind?
+  он: нож ; стакан
+  она: вилка ; ложка ; чашка
+build: Put the words in order.
+  Извините, это не мой суп. | Izvinítye, éta ni moy sup | Excuse me, this is not my soup.
+  У меня нет вилки. | U minyá nyet vílki | I have no fork.
+? “Вместе или отдельно?” asks the waiter. He means | one bill or two | hot or cold | here or to go | now or later | together or apart.
+
+= Look back: a birthday in the café | Order, like, pay. | talk
+voc: The feast
+  день рождения | dyen’ razhdyéniya | birthday
+  торт | tort | cake
+  поздравляю! | pazdravlyáyu! | congratulations!
+  подарок | padárak | present
+  гость | gost’ | guest
+talk: Maxim's cake
+  Katya: Поздравляю, Дима! Вот подарок. | Pazdravlyáyu, Díma! Vot padárak | Congratulations, Dima! Here is a present.
+  Dima: Спасибо! А где торт? | Spasíba! A gdye tort? | Thank you! And where is the cake?
+  Nina: Торта нет. Но есть блины с мёдом! | Tórta nyet. No yest’ bliný s myódam! | There is no cake. But there are pancakes with honey!
+  Dima: Отлично! Мне двадцать, пожалуйста. | Atlíchna! Mnye dváttsat’, pazhálsta | Great! Twenty for me, please.
+  Katya: Тебе сколько лет? Двадцать? | Tibyé skól’ka lyet? Dváttsat’? | How old are you? Twenty?
+  Dima: Да. Двадцать лет — двадцать блинов! | Da. Dváttsat’ lyet — dváttsat’ blinóf! | Yes. Twenty years, twenty pancakes!
+match: Match the question and the answer.
+  Где торт? = Торта нет.
+  Что есть? = Блины с мёдом.
+  Сколько лет Диме? = Двадцать.
+  Сколько блинов? = Тоже двадцать.
+gap: Choose the form.
+  У нас нет [торта]. | торт | торту = We have no cake.
+  Блины с [мёдом]. | мёд | мёда = Pancakes with honey.
+sort: Is it there?
+  Yes: подарок ; блины ; мёд
+  No: торт
+? How old is Dima? | twenty | twelve | nineteen | two | Двадцать лет.
+build: Put the words in order.
+  Сколько тебе лет? | Skól’ka tibyé lyet? | How old are you?
+order: The feast.
+  Поздравляю!
+  Вот подарок.
+  Где торт?
+  Спасибо, было вкусно!
+
+= Asking the way | Как пройти? | talk
+On foot: **как пройти**; by wheels: **как проехать**.
+voc: The way
+  как пройти? | kak praytí? | how do I get to? (on foot)
+  идите прямо | idítye pryáma | go straight ahead
+  направо | napráva | to the right
+  налево | nalyéva | to the left
+  перекрёсток | pirikryóstak | crossroads
+  светофор | svitafór | traffic light
+  угол | úgal | corner
+  до | do | as far as, up to
+talk: To the museum
+  Tom: Извините, как пройти в музей? | Izvinítye, kak praytí v muzyéy? | Excuse me, how do I get to the museum?
+  Olga: Идите прямо до светофора, потом налево. | Idítye pryáma da svitafóra, patóm nalyéva | Go straight ahead to the traffic light, then left.
+  Tom: Это далеко? | Éta dalikó? | Is it far?
+  Olga: Нет, пять минут. | Nyet, pyat’ minút | No, five minutes.
+gap: Choose the word.
+  Идите [прямо], потом направо. | справа | пешком бы = Go straight ahead, then right.
+  Как [пройти] на вокзал? | прошёл | идёте = How do I get to the station?
+match: Match куда and где.
+  направо = справа
+  налево = слева
+  туда = там
+  домой = дома
+sort: Direction or place?
+  Direction: направо ; прямо ; сюда
+  Place: слева ; на углу ; здесь
+order: To the museum.
+  Идите прямо.
+  Вот светофор.
+  Потом налево.
+  Вот музей!
+build: Put the words in order.
+  Извините, как пройти в музей? | Izvinítye, kak praytí v muzyéy? | Excuse me, how do I get to the museum?
+? “Музей справа” or “Музей направо”? | справа: it is on the right | направо: it stands there | both, without any difference | neither, one says право | направо is where you turn.
+
+= In the metro | Осторожно! | words
+voc: Under the ground
+  станция | stántsyya | station (metro)
+  линия | líniya | line
+  пересадка | pirisátka | change of trains
+  выходить | vykhadít’ | to get out
+  вы выходите? | vy vykhadítye? | are you getting out?
+  осторожно | astarózhna | careful
+  двери | dvyéri | doors
+  следующий | slyéduyushchiy | next
+talk: In the crowd
+  Nina: Вы сейчас выходите? | Vy siychás vykhadítye? | Are you getting out now?
+  Boris: Нет, на следующей. | Nyet, na slyéduyushchiy | No, at the next one.
+  Nina: Можно пройти? | Mózhna praytí? | May I get through?
+  Boris: Пожалуйста! | Pazhálsta! | Please!
+gap: Choose the word.
+  Вы [выходите]? | выхожу | вход = Are you getting out?
+  [Следующая] станция — «Арбат». | Следующий | Следующее = Next station: Arbat.
+match: Match the word and its meaning in the metro.
+  вход = here you go in
+  выход = here you go out
+  пересадка = here you change trains
+  касса = here you buy a ticket
+read: What the voice says
+  Осторожно, двери закрываются! | Astarózhna, dvyéri zakryváyutsa! | Careful, the doors are closing!
+  Следующая станция — «Парк культуры». | Slyéduyushchaya stántsyya — “Park kul’túry” | Next station: Park of Culture.
+sort: Metro or airport?
+  Metro: станция ; линия ; пересадка
+  Airport: самолёт ; паспорт
+build: Put the words in order.
+  Вы выходите на следующей? | Vy vykhadítye na slyéduyushchiy? | Are you getting out at the next one?
+? Someone behind you asks: “Вы выходите?” You stay. You | step aside | get out | show your ticket | sit down on the floor | The question means: let me through.
+
+= Let's go! | Давай пойдём. | talk
+**Давай** (to a friend), **давайте** (polite): let's. **Пойдём!** let's go (on foot), **поедем!** (by wheels).
+voc: Plans
+  давай | daváy | let's (to a friend)
+  пойдём! | paydyóm! | let's go!
+  в кино | f kinó | to the movies
+  сегодня вечером | sivódnya vyéchiram | tonight
+  завтра | záftra | tomorrow
+  с удовольствием | s udavól’stviyim | with pleasure
+  в другой раз | v drugóy ras | another time
+  договорились | dagavarílis’ | agreed, it's a deal
+talk: Tonight?
+  Sasha: Давай пойдём в кино! | Daváy paydyóm f kinó! | Let's go to the movies!
+  Lena: Сегодня не могу. А завтра? | Sivódnya ni magú. A záftra? | I can't today. And tomorrow?
+  Sasha: Завтра в семь? | Záftra f syem’? | Tomorrow at seven?
+  Lena: Договорились! | Dagavarílis’! | Agreed!
+match: Match the offer and the answer.
+  Пойдём в театр? = С удовольствием!
+  Ты сегодня свободен? = Нет, я работаю.
+  В семь часов? = Договорились.
+  Давай на «ты»! = Давай!
+sort: Yes or no?
+  Yes: с удовольствием ; договорились ; конечно
+  No: в другой раз ; не могу
+gap: Choose the word.
+  [Давай] пойдём в парк! | Дай | Даю = Let's go to the park!
+  Завтра в семь? – [Договорились]! | Извините | Поздравляю = Tomorrow at seven? – Agreed!
+build: Put the words in order.
+  Давай пойдём в кино! | Daváy paydyóm f kinó! | Let's go to the movies!
+? “Давай на ты!” is an offer to | say ты to each other | give a present | pay for both | go for a run | From вы to ты: from that moment you are friends.
+
+= On the telephone | Алло, это я. | talk
+voc: On the phone
+  алло | alló | hello (phone)
+  можно Анну? | mózhna Ánnu? | may I speak to Anna?
+  её нет дома | yiyó nyet dóma | she is not at home
+  перезвонить | pirizvanít’ | to call back
+  номер | nómir | number
+  сообщение | saapshchéniye | message
+  минутку! | minútku! | one moment!
+talk: Is Anna there?
+  Ivan: Алло! Здравствуйте, можно Анну? | Alló! Zdrástvuytye, mózhna Ánnu? | Hello! Good day, may I speak to Anna?
+  Mama: Её нет дома. Кто говорит? | Yiyó nyet dóma. Kto gavarít? | She is not at home. Who is speaking?
+  Ivan: Это Иван. Когда она будет? | Éta Iván. Kagdá aná búdit? | This is Ivan. When will she be there?
+  Mama: Вечером, часов в восемь. | Vyéchiram, chasóf v vósim’ | In the evening, around eight.
+  Ivan: Спасибо, я перезвоню. | Spasíba, ya pirizvanyú | Thank you, I will call back.
+gap: Choose the form.
+  Можно [Анну]? | Анна | Анны = May I speak to Anna?
+  [Её] нет дома. | Она | Ей = She is not at home.
+match: Match the words and the moment.
+  Алло! = one lifts the phone
+  Минутку! = one goes to look for someone
+  Я перезвоню. = one will call again
+  Вы ошиблись номером. = it is a wrong number
+sort: Who says it?
+  Caller: Можно Анну? ; Я перезвоню.
+  The one who answers: Кто говорит? ; Её нет дома.
+order: Put the call in order.
+  Алло!
+  Можно Анну?
+  Её нет дома.
+  Спасибо, я перезвоню.
+build: Put the words in order.
+  Когда она будет дома? | Kagdá aná búdit dóma? | When will she be at home?
+? “часов в восемь”, with the hour first, means | about eight | exactly at eight | eight hours long | before eight | Turning number and noun round makes “about”.
+
+= Look back: Tom shows the way | The whole first stage. | read
+voc: In the story
+  турист | turíst | tourist
+  спрашивать | spráshyvat’ | to ask
+  отвечать | atvichát’ | to answer
+  вдруг | vdruk | suddenly
+  гордый | górdyy | proud
+read: Three months later
+  Том идёт на работу. Холодно, но у него есть тёплая шапка. | Tom idyót na rabótu. Khóladna, no u nivó yest’ tyóplaya shápka | Tom is walking to work. It is cold, but he has a warm hat.
+  Вдруг туристка спрашивает: «Извините, как пройти на Красную площадь?» | Vdruk turístka spráshyvayit: “Izvinítye, kak praytí na Krásnuyu plóshchat’?” | Suddenly a tourist asks: “Excuse me, how do I get to Red Square?”
+  Том отвечает: «Идите прямо, потом налево. Это недалеко». | Tom atvicháyit: “Idítye pryáma, patóm nalyéva. Éta nidalikó” | Tom answers: “Go straight ahead, then left. It is not far.”
+  «Спасибо! Вы москвич?» — «Да, — говорит Том, — я живу здесь». | “Spasíba! Vy maskvích?” — “Da, — gavarít Tom, — ya zhyvú zdyes’” | “Thank you! Are you a Muscovite?” “Yes,” says Tom, “I live here.”
+  Он очень гордый. Но площадь — направо! | On óchin’ górdyy. No plóshchat’ — napráva! | He is very proud. But the square is to the right!
+order: Put the story in order.
+  Том идёт на работу.
+  Туристка спрашивает.
+  Том отвечает.
+  Туристка идёт налево.
+match: Match the person and the fact.
+  Том = у него тёплая шапка
+  туристка = ищет площадь
+  площадь = направо
+  погода = холодно
+gap: Choose the form.
+  Как пройти на Красную [площадь]? | площади | площадью = How do I get to Red Square?
+  У [него] есть шапка. | он | ему = He has a hat.
+sort: True or false?
+  True: Том идёт на работу. ; Холодно.
+  False: Площадь налево. ; У Тома нет шапки.
+? What was Tom's mistake? | he said left, it was right | he spoke English | he lost his hat | he was late | Но площадь — направо!
+build: Put the words in order.
+  Туристка спрашивает, где площадь. | Turístka spráshyvayit, gdye plóshchat’ | The tourist asks where the square is.

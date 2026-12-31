@@ -1,0 +1,625 @@
+= Ich bin, du bist | The verb sein, to be. | grammar
+|Person|sein
+|ich|bin
+|du|bist
+|er, sie, es|ist
+|wir|sind
+|ihr|seid
+|sie, Sie|sind
+> **du**: one friend; **ihr**: several friends; **Sie**: polite, one or many.
+voc: To be
+  ich bin | I am
+  du bist | you are (one friend)
+  er ist | he is
+  sie ist | she is
+  wir sind | we are
+  ihr seid | you are (friends)
+  Sie sind | you are (polite)
+gap: Choose the form.
+  Ich [bin] müde. | bist | ist = I am tired.
+  Wir [sind] hier. | seid | bin = We are here.
+  [Seid] ihr da? | Sind | Bist = Are you there?
+match: Match the person and the form.
+  du = bist
+  er = ist
+  ihr = seid
+  wir = sind
+build: Put the words in order.
+  Wir sind müde. | We are tired.
+? To two friends you say | Seid ihr da? | Sind du da? | Bist ihr da? | Ist ihr da? | ihr seid.
+
+= Where from? | Woher kommst du? | talk
+Countries mostly have no article: *aus Deutschland, aus Kanada*. A few have one: **die** Schweiz, **die** Türkei → *aus **der** Schweiz*.
+voc: Coming and living
+  Woher? | from where?
+  ich komme aus | I come from
+  ich wohne in | I live in
+  Wo? | where?
+  das Land | country
+  jetzt | now
+talk: In the kitchen of the house
+  Karim: Woher kommst du? | Where do you come from?
+  Emma: Ich komme aus Kanada. Und du? | I come from Canada. And you?
+  Karim: Aus Köln! Aber ich wohne jetzt in Berlin. | From Cologne! But I live in Berlin now.
+gap: Choose the word.
+  Ich komme [aus] Italien. | in | von der = I come from Italy.
+  Ich wohne [in] Hamburg. | aus | nach = I live in Hamburg.
+  Sie kommt aus [der] Schweiz. | die | den = She comes from Switzerland.
+sort: Wo or woher?
+  Wo?: in Berlin ; hier ; in der Schweiz
+  Woher?: aus Kanada ; aus der Türkei
+match: Match the question and the answer.
+  Woher kommen Sie? = Aus Österreich.
+  Wo wohnen Sie? = In Wien.
+  Wie heißen Sie? = Klara Weber.
+  Sind Sie müde? = Nein, danke!
+build: Put the words in order.
+  Ich komme aus Kanada. | I come from Canada.
+  Wo wohnst du jetzt? | Where do you live now?
+? aus der Schweiz: why der? | the country has an article, and aus changes die to der | Switzerland is a he-word in every sentence | it is a mistake for die | because it lies in the mountains | More on this with the dative.
+
+= What are you? | Ich bin Lehrerin. | words
+Jobs have **no article**: *Ich bin Arzt.* Women’s forms take **-in**: *Lehrer, Lehrerin*.
+voc: Jobs
+  der Arzt | doctor (man)
+  die Ärztin | doctor (woman)
+  die Lehrerin | teacher (woman)
+  der Koch | cook
+  der Student | student (at a university)
+  die Verkäuferin | saleswoman
+  der Ingenieur | engineer
+  von Beruf | by profession
+match: Match the job and the place.
+  Arzt = im Krankenhaus
+  Lehrerin = in der Schule
+  Koch = in der Küche
+  Verkäuferin = im Laden
+gap: Choose the word.
+  Ich bin [Lehrerin]. | eine die Lehrerin | Lehrern = I am a teacher.
+  Was sind Sie von [Beruf]? | Berg | Brot = What do you do for a living?
+sort: Man or woman?
+  Man: der Koch ; der Arzt ; der Student
+  Woman: die Ärztin ; die Verkäuferin ; die Lehrerin
+talk: On the train
+  Herr Weber: Was sind Sie von Beruf? | What do you do for a living?
+  Nadia: Ich bin Ärztin. Und Sie? | I am a doctor. And you?
+  Herr Weber: Ich bin Koch. | I am a cook.
+build: Put the words in order.
+  Ich bin Ärztin. | I am a doctor. (woman)
+? “I am an engineer” is | Ich bin Ingenieur. | Ich bin ein der Ingenieur. | Ich habe Ingenieur. | Ich Ingenieur bin. | No article with jobs.
+
+= Not: nicht | Ich bin nicht müde. | grammar
+**nicht** denies a verb, an adjective or a place; **kein** denies a noun that would have *ein* or nothing.
+voc: Feelings
+  müde | tired
+  krank | sick
+  gesund | healthy
+  zu Hause | at home
+  allein | alone
+  glücklich | happy
+gap: Choose the word.
+  Ich bin [nicht] krank. | kein | nein = I am not sick.
+  Das ist [kein] Hund. | nicht | nein = That is not a dog.
+  Er ist [nicht] zu Hause. | keine | nein = He is not at home.
+sort: nicht or kein?
+  nicht: müde ; hier ; allein
+  kein: Problem ; Kind ; Geld
+match: Match the opposites.
+  krank = gesund
+  allein = zusammen
+  müde = wach
+  glücklich = traurig
+build: Put the words in order.
+  Ich bin nicht müde. | I am not tired.
+  Er ist nicht zu Hause. | He is not at home.
+? “No, I am not alone.” | Nein, ich bin nicht allein. | Nicht, ich bin nein allein. | Nein, ich bin kein allein. | Kein, ich nicht allein bin. | nein: no; nicht: not.
+talk: At the door
+  Mia: Bist du krank? | Are you sick?
+  Paul: Nein, ich bin nicht krank. Ich bin nur müde. | No, I am not sick. I am only tired.
+
+= Look back: a form | Name, country, job. | read
+voc: On the form
+  der Vorname | first name
+  der Nachname | last name
+  die Adresse | address
+  das Alter | age
+  das Formular | form
+read: A new neighbor
+  Hallo! Ich heiße Emma und bin Studentin. | Hi! My name is Emma and I am a student.
+  Ich komme aus Kanada, aber ich wohne jetzt in Leipzig. | I come from Canada, but I live in Leipzig now.
+  Mein Nachbar heißt Karim. Er ist Koch. | My neighbor is called Karim. He is a cook.
+  Das ist kein Problem für mich! | That is no problem for me!
+match: Fill in the form.
+  Vorname = Emma
+  Land = Kanada
+  Stadt = Leipzig
+  Beruf = Studentin
+gap: Choose the form.
+  Emma [ist] Studentin. | bin | sind = Emma is a student.
+  Emma und Karim [sind] Nachbarn. | seid | ist = Emma and Karim are neighbors.
+sort: True or false?
+  True: Emma wohnt in Leipzig. ; Karim ist Koch.
+  False: Emma kommt aus Köln. ; Karim ist krank.
+? Why is Emma happy about Karim? | he can cook | he is Canadian, too | he is a teacher | he has a car | “Das ist kein Problem für mich!”
+build: Put the words in order.
+  Mein Nachbar ist Koch. | My neighbor is a cook.
+
+= Ich habe, du hast | The verb haben, to have. | grammar
+|Person|haben
+|ich|habe
+|du|hast
+|er, sie, es|hat
+|wir|haben
+|ihr|habt
+|sie, Sie|haben
+voc: To have
+  ich habe | I have
+  du hast | you have (one friend)
+  er hat | he has
+  wir haben | we have
+  die Zeit | time
+  das Geld | money
+  die Idee | idea
+  das Auto | car
+gap: Choose the form.
+  Ich [habe] Zeit. | hat | hast = I have time.
+  [Hast] du Geld? | Habt | Hat = Do you have money?
+  Sie [hat] eine Idee. | habe | hast = She has an idea.
+match: Match the person and the form.
+  ich = habe
+  du = hast
+  sie (one woman) = hat
+  ihr = habt
+sort: sein or haben?
+  sein: müde ; krank ; hier
+  haben: Zeit ; Geld ; Hunger
+build: Put the words in order.
+  Ich habe eine Idee. | I have an idea.
+  Hast du Zeit? | Do you have time?
+? “Do you have time?” to your boss: | Haben Sie Zeit? | Hast Sie Zeit? | Habt du Zeit? | Sind Sie Zeit? | Sie takes the same form as wir.
+
+= Hungry, thirsty, afraid | Ich habe Hunger. | words
+German **has** hunger and thirst, where English *is* hungry.
+voc: One has
+  Hunger haben | to be hungry
+  Durst haben | to be thirsty
+  Angst haben | to be afraid
+  recht haben | to be right
+  Glück haben | to be lucky
+  Fieber haben | to have a fever
+gap: Choose the word.
+  Ich [habe] Hunger. | bin | ist = I am hungry.
+  Du hast [recht]. | richtig | gut = You are right.
+  Das Kind hat [Angst]. | müde | klein = The child is afraid.
+match: Match the need and the help.
+  Ich habe Hunger. = Hier ist Brot.
+  Ich habe Durst. = Hier ist Wasser.
+  Ich habe Angst. = Ich bin ja da.
+  Ich habe Fieber. = Ab ins Bett!
+talk: On a hike
+  Paul: Hast du Hunger? | Are you hungry?
+  Lena: Nein, aber ich habe Durst. | No, but I am thirsty.
+  Paul: Da ist Wasser! | There is water!
+  Lena: Wir haben Glück! | We are lucky!
+sort: haben or sein, in German?
+  haben: hungry ; thirsty ; afraid ; right
+  sein: tired ; sick ; alone
+build: Put the words in order.
+  Wir haben Glück. | We are lucky.
+? “I am thirsty.” | Ich habe Durst. | Ich bin Durst. | Ich mache Durst. | Mir ist der Durst. | One has thirst.
+
+= Einen: the first change | Ich habe einen Hund. | grammar
+What one has, sees or buys is the **object**. Then **der** becomes **den**, **ein** becomes **einen**. Die and das do not change. Only the he-words care.
+|Article|Subject|Object|Example
+|der|ein|einen|Ich habe einen Hund.
+|die|eine|eine|Ich habe eine Katze.
+|das|ein|ein|Ich habe ein Pferd.
+voc: Animals
+  der Hund | dog
+  die Katze | cat
+  das Pferd | horse
+  der Vogel | bird
+  der Fisch | fish
+  das Tier | animal
+gap: Choose the word.
+  Ich habe [einen] Vogel. | ein | eine = I have a bird.
+  Sie hat [eine] Katze. | einen | ein = She has a cat.
+  Wir haben [ein] Pferd. | einen | eine = We have a horse.
+sort: einen, eine or ein, after ich habe?
+  einen: Hund ; Fisch ; Tisch
+  eine: Katze ; Lampe
+  ein: Pferd ; Auto
+match: Match subject and object.
+  der Hund = den Hund
+  die Katze = still die Katze
+  ein Vogel = einen Vogel
+  kein Fisch = keinen Fisch
+build: Put the words in order.
+  Ich habe einen Hund. | I have a dog.
+  Er hat keine Katze. | He has no cat.
+? Which article changes when it is an object? | only der | only die | only das | all three | der → den, ein → einen, mein → meinen.
+
+= How old? Numbers to 100 | Einundzwanzig. | words
+From 13: *dreizehn, vierzehn*, but **sechzehn**, **siebzehn**. From 21 the small number comes first: **ein**und**zwanzig**, one-and-twenty.
+voc: Bigger numbers
+  dreizehn | thirteen
+  sechzehn | sixteen
+  siebzehn | seventeen
+  zwanzig | twenty
+  einundzwanzig | twenty-one
+  dreißig | thirty
+  vierzig | forty
+  fünfzig | fifty
+  hundert | a hundred
+match: Match the number.
+  siebenunddreißig = 37
+  dreiundsiebzig = 73
+  fünfundvierzig = 45
+  vierundfünfzig = 54
+gap: Choose the number.
+  Ich bin [einundzwanzig] Jahre alt. | zwanzigeins | einzwanzig = I am 21 years old.
+  Neun und sieben ist [sechzehn]. | sechszehn | siebzehn = Nine and seven is sixteen.
+order: From small to large.
+  dreizehn
+  einundzwanzig
+  dreißig
+  vierundfünfzig
+  hundert
+talk: How old?
+  Oma: Wie alt bist du? | How old are you?
+  Max: Ich bin sieben. Und du, Oma? | I am seven. And you, Grandma?
+  Oma: Siebzig. | Seventy.
+  Max: Das ist nur eine Null mehr! | That is only one zero more!
+sort: Over or under fifty?
+  Under: neunundvierzig ; dreizehn
+  Over: vierundsechzig ; einundneunzig
+? You hear vierundachtzig. You write | 84 | 48 | 14 | 804 | Four and eighty.
+build: Put the words in order.
+  Wie alt bist du? | How old are you?
+
+= Look back: in the pet shop | Haben, numbers, einen. | talk
+voc: In the shop
+  das Tiergeschäft | pet shop
+  klein | small
+  der Käfig | cage
+  Was kostet das? | How much is that?
+  es kostet | it costs
+talk: A bird that speaks
+  Jonas: Guten Tag! Haben Sie einen Vogel? | Hello! Do you have a bird?
+  Frau Müller: Ja, hier. Er ist klein und grün. | Yes, here. He is small and green.
+  Jonas: Was kostet er? | How much is he?
+  Frau Müller: Fünfunddreißig Euro. | Thirty-five euros.
+  Vogel: Zu viel! Zu viel! | Too much! Too much!
+  Frau Müller: Gut, dreißig. | All right, thirty.
+sort: True or false?
+  True: Der Vogel ist grün. ; Er kostet am Ende dreißig Euro.
+  False: Der Vogel ist groß. ; Jonas hat einen Hund.
+gap: Choose the word.
+  Haben Sie [einen] Vogel? | ein | eine = Do you have a bird?
+  Er [kostet] dreißig Euro. | hat | heißt = He costs thirty euros.
+match: Match the question and the answer.
+  Haben Sie einen Käfig? = Ja, einen kleinen.
+  Was kostet das? = Zwanzig Euro.
+  Wie alt ist er? = Zwei Jahre.
+  Haben Sie Zeit? = Ja, kommen Sie!
+order: Put the prices in order as they fell.
+  fünfunddreißig
+  dreißig
+  neunundzwanzig
+  zwanzig
+? Who makes the price go down? | the bird | Jonas | the seller’s mother | a dog | “Zu viel! Zu viel!”
+build: Put the words in order.
+  Was kostet der Vogel? | How much is the bird?
+
+= The family | Mutter, Bruder, Tante. | words
+voc: Family
+  die Eltern | parents
+  der Bruder | brother
+  die Schwester | sister
+  der Sohn | son
+  die Tochter | daughter
+  die Großmutter | grandmother
+  der Großvater | grandfather
+  der Onkel | uncle
+  die Tante | aunt
+  die Geschwister | brothers and sisters
+match: Solve the family riddle.
+  the mother of my mother = Großmutter
+  the brother of my father = Onkel
+  the son of my parents = Bruder
+  my father and my mother = Eltern
+sort: Man or woman?
+  Man: Sohn ; Onkel ; Großvater
+  Woman: Tochter ; Tante ; Schwester
+gap: Choose the word.
+  Ich habe eine [Schwester]. | Bruder | Eltern = I have a sister.
+  Ich habe einen [Bruder]. | Tante | Tochter = I have a brother.
+talk: Brothers and sisters
+  Nadia: Hast du Geschwister? | Do you have brothers and sisters?
+  Jonas: Ja, einen Bruder und zwei Schwestern. | Yes, a brother and two sisters.
+build: Put the words in order.
+  Ich habe einen Bruder. | I have a brother.
+? Eltern exists only | in the plural | for women | with das | in Austria | die Eltern: two at once.
+
+= Mein, dein, sein, ihr | Whose? | grammar
+They end like **ein**: *mein Bruder, meine Schwester, mein Kind*; for many: *meine Eltern*. Object: *meinen Bruder*.
+|Person|his, her...
+|ich|mein
+|du|dein
+|er|sein
+|sie|ihr
+|wir|unser
+|Sie|Ihr
+voc: Whose
+  mein | my
+  dein | your (friend)
+  sein | his
+  ihr | her; their
+  unser | our
+  Ihr | your (polite)
+gap: Choose the word.
+  Das ist [meine] Schwester. | mein | meinen = That is my sister.
+  Klara und [ihr] Bruder sind hier. | sein | er = Klara and her brother are here.
+  Ich habe [meinen] Hund hier. | mein | meine = I have my dog here.
+match: Match the person and the word.
+  ich = mein Haus
+  er = sein Haus
+  sie = ihr Haus
+  wir = unser Haus
+sort: mein or meine?
+  mein: Bruder ; Kind ; Haus
+  meine: Mutter ; Eltern ; Lampe
+build: Put the words in order.
+  Das ist mein Bruder. | That is my brother.
+  Ist das Ihre Tasche? | Is that your bag? (polite)
+? “Paul and his sister”: | Paul und seine Schwester | Paul und ihre Schwester | Paul und sein Schwester | Paul und deine Schwester | Paul → sein; Schwester → -e.
+
+= Er, sie, es for things | Der Tisch? Er ist neu. | grammar
+A thing is **er** if it is der, **sie** if it is die, **es** if it is das.
+voc: In the room
+  der Schrank | cupboard, wardrobe
+  das Regal | shelf
+  der Teppich | carpet
+  die Blume | flower
+  kaputt | broken
+  schnell | fast
+gap: Choose the word.
+  Der Schrank ist alt. [Er] ist schön. | Es | Sie = The cupboard is old. It is beautiful.
+  Die Lampe? [Sie] ist kaputt. | Er | Es = The lamp? It is broken.
+  Das Auto ist neu. [Es] ist schnell. | Er | Sie = The car is new. It is fast.
+sort: er, sie or es?
+  er: Teppich ; Schrank ; Stuhl
+  sie: Blume ; Uhr ; Lampe
+  es: Regal ; Bild ; Bett
+match: Match the question and the answer.
+  Ist der Teppich neu? = Nein, er ist alt.
+  Ist die Blume schön? = Ja, sie ist sehr schön.
+  Ist das Regal groß? = Ja, es ist zu groß.
+  Sind die Stühle kaputt? = Ja, sie sind kaputt.
+build: Put the words in order.
+  Die Uhr ist kaputt. | The clock is broken.
+talk: Moving in
+  Emma: Wo ist der Schrank? | Where is the cupboard?
+  Karim: Er ist hier. | It is here.
+  Emma: Und die Lampe? | And the lamp?
+  Karim: Sie ist leider kaputt. | It is broken, unfortunately.
+? Your spoon (der Löffel) is lost. “Where is it?” | Wo ist er? | Wo ist es? | Wo ist sie? | Wo ist ihr? | Things have he and she, too.
+
+= Speaking of the family | He is a cook, she is sick. | talk
+voc: About people
+  verheiratet | married
+  der Enkel | grandson
+  der Nachbar | neighbor
+  nett | nice, kind
+  streng | strict
+  lustig | funny
+read: My family
+  Das ist meine Familie. | This is my family.
+  Mein Vater heißt Peter und ist Koch. Er ist lustig. | My father is called Peter and is a cook. He is funny.
+  Meine Mutter ist Lehrerin. Sie ist streng, aber nett. | My mother is a teacher. She is strict, but kind.
+  Mein Bruder ist fünf. Sein Hund heißt Bello. | My brother is five. His dog is called Bello.
+match: Match the person and the fact.
+  der Vater = ist Koch
+  die Mutter = ist Lehrerin
+  der Bruder = ist fünf
+  Bello = ist ein Hund
+gap: Choose the word.
+  Meine Mutter ist streng, [aber] nett. | oder | wer = My mother is strict, but kind.
+  [Sein] Hund heißt Bello. | Ihre | Sie = His dog is called Bello.
+sort: Praise or not?
+  Praise: nett ; lustig
+  Not so nice: streng ; kaputt
+build: Put the words in order.
+  Mein Vater ist Koch. | My father is a cook.
+  Sein Hund heißt Bello. | His dog is called Bello.
+? Whose dog is Bello? | the brother’s | the father’s | the mother’s | the neighbor’s | Sein Hund, right after Mein Bruder.
+
+= Look back: the photo album | Family, whose, er and sie. | talk
+voc: Photos
+  das Foto | photo
+  links | on the left
+  rechts | on the right
+  in der Mitte | in the middle
+  jung | young
+talk: Grandma’s album
+  Mia: Oma, wer ist das links? | Grandma, who is that on the left?
+  Oma: Das ist mein Bruder, dein Großonkel. | That is my brother, your great-uncle.
+  Mia: Und die Frau rechts? Sie ist so jung! | And the woman on the right? She is so young!
+  Oma: Das bin ich, mein Kind. | That is me, my child.
+match: Match the place and the person.
+  links = Omas Bruder
+  rechts = Oma
+  in der Mitte = ein Hund
+  vor dem Foto = Mia
+gap: Choose the word.
+  Das ist [mein] Bruder. | meine | meinen = That is my brother.
+  Die Frau ist jung. [Sie] ist schön. | Er | Es = The woman is young. She is beautiful.
+sort: Who is older than Mia?
+  Older: Oma ; der Großonkel ; der Vater
+  Younger: das Baby
+order: From old to young.
+  die Großmutter
+  die Mutter
+  die Tochter
+  das Baby
+? “Das bin ich” means | that is me | that am I not | I have that | I am from there | The verb goes with ich.
+build: Put the words in order.
+  Wer ist die Frau rechts? | Who is the woman on the right?
+
+= More than one | Tische, Lampen, Kinder. | grammar
+The plural article is always **die**. The ending must be learned with the noun; these are the common ways:
+|Way|One|Many
+|-e|der Tisch|die Tische
+|-(e)n|die Lampe|die Lampen
+|-er, often with dots|das Kind, das Buch|die Kinder, die Bücher
+|-s|das Auto|die Autos
+|nothing|der Lehrer|die Lehrer
+voc: Plurals
+  die Tische | tables
+  die Lampen | lamps
+  die Kinder | children
+  die Bücher | books
+  die Autos | cars
+  die Äpfel | apples
+  die Häuser | houses
+gap: Choose the plural.
+  Ich habe drei [Bücher]. | Buchs | Buche = I have three books.
+  Die [Kinder] sind müde. | Kinds | Kinde = The children are tired.
+  Zwei [Lampen] sind kaputt. | Lampe | Lampes = Two lamps are broken.
+match: Match one and many.
+  der Apfel = die Äpfel
+  das Haus = die Häuser
+  die Frau = die Frauen
+  der Hund = die Hunde
+sort: Which ending?
+  -n: Lampe ; Katze ; Blume
+  -s: Auto ; Foto ; Hotel
+  -e: Tisch ; Hund ; Tag
+build: Put the words in order.
+  Die Kinder haben Hunger. | The children are hungry.
+? “the books” is | die Bücher | das Bücher | die Buchen | der Bücher | die Buchen are beech trees!
+
+= What is it like? | Groß, klein, neu. | words
+After *sein* the adjective has **no ending**: *Der Tisch ist groß, die Häuser sind groß.*
+voc: Opposites
+  lang | long
+  kurz | short
+  teuer | expensive
+  billig | cheap
+  warm | warm
+  kalt | cold
+  leicht | easy; light
+  schwer | difficult; heavy
+match: Match the opposites.
+  lang = kurz
+  teuer = billig
+  warm = kalt
+  leicht = schwer
+  neu = alt
+gap: Choose the word.
+  Das Wasser ist [kalt]. | kalte | kurz = The water is cold.
+  Die Uhr ist zu [teuer]. | leicht | lang = The watch is too expensive.
+sort: Praise or complaint, for a hotel?
+  Praise: schön ; billig ; warm
+  Complaint: kalt ; kaputt ; teuer
+talk: In a shop
+  Nadia: Die Tasche ist schön! | The bag is beautiful!
+  Max: Ja, aber sie ist teuer und schwer. | Yes, but it is expensive and heavy.
+build: Put the words in order.
+  Das Buch ist nicht schwer. | The book is not difficult.
+  Ist der Kaffee noch warm? | Is the coffee still warm?
+? Deutsch ist nicht schwer! Here schwer means | difficult | heavy | swearing | grave | Both: a heavy bag, a heavy lesson.
+
+= Colors | Blau, rot, grün. | words
+voc: Colors
+  rot | red
+  schwarz | black
+  weiß | white
+  braun | brown
+  grau | gray
+  hell | light, bright
+  dunkel | dark
+  bunt | many-colored
+  Welche Farbe? | what color?
+match: Match the thing and its color.
+  Milch = weiß
+  die Nacht = schwarz
+  eine Tomate = rot
+  der Himmel im Regen = grau
+  das Gras = grün
+gap: Choose the word.
+  Der Apfel ist [rot]. | Brot | rund um = The apple is red.
+  Das Zimmer ist [hell]. | heiß | halb = The room is bright.
+sort: Light or dark?
+  Light: weiß ; gelb
+  Dark: schwarz ; dunkelblau ; braun
+talk: The lost umbrella
+  Frau Weber: Welche Farbe hat Ihr Schirm? | What color is your umbrella?
+  Tom: Er ist schwarz. | It is black.
+  Frau Weber: Hier sind zwanzig Schirme. Alle sind schwarz. | Here are twenty umbrellas. All are black.
+build: Put the words in order.
+  Mein Schirm ist schwarz. | My umbrella is black.
+? “light blue” in one word: | hellblau | blauhell | leichtblau | weißblau | hell + blau; dunkel + rot.
+
+= There is: es gibt | Es gibt einen Park. | grammar
+**es gibt** + object: *there is, there are*. It never changes. **viel** much, **viele** many, **wenig** little.
+voc: In town
+  es gibt | there is, there are
+  viele | many
+  viel | much
+  der Park | park
+  der Baum | tree
+  die Kirche | church
+  der Bahnhof | train station
+gap: Choose the word.
+  Hier [gibt] es einen Park. | ist | hat = There is a park here.
+  Es gibt [viele] Bäume. | viel | sehr = There are many trees.
+  Es gibt [keinen] Bahnhof. | nicht | kein = There is no train station.
+sort: viel or viele?
+  viel: Wasser ; Zeit ; Geld
+  viele: Bäume ; Kinder ; Häuser
+read: A small town
+  Meine Stadt ist klein. | My town is small.
+  Es gibt eine Kirche, eine Schule und zwei Bäckereien. | There is a church, a school and two bakeries.
+  Es gibt keinen Bahnhof, aber viele Bäume. | There is no train station, but many trees.
+match: Match the question and the answer.
+  Gibt es hier ein Hotel? = Ja, da links.
+  Gibt es viele Kinder? = Ja, sehr viele.
+  Gibt es noch Kaffee? = Nein, nur Tee.
+  Gibt es einen Bahnhof? = Nein, nur einen Bus.
+build: Put the words in order.
+  Es gibt viele Bäume. | There are many trees.
+? es gibt is followed by | the object form: einen Park | the subject form: der Park | the verb sein | a plural only | es gibt einen, eine, ein.
+
+= Look back: a new home | Describe a flat. | read
+voc: The flat
+  die Wohnung | apartment
+  das Zimmer | room
+  die Küche | kitchen
+  das Bad | bathroom
+  ruhig | quiet
+  laut | loud
+read: An ad, and the truth
+  Wohnung in Berlin: drei Zimmer, Küche, Bad. Ruhig und hell! | Apartment in Berlin: three rooms, kitchen, bath. Quiet and bright!
+  Emma ist da. Die Wohnung hat drei Zimmer, aber sie sind sehr klein. | Emma is there. The apartment has three rooms, but they are very small.
+  Es ist hell: Es gibt kein Dach! | It is bright: there is no roof!
+  Und es ist ruhig: Die Nachbarn sind nicht da. | And it is quiet: the neighbors are not there.
+sort: In the ad or in truth only?
+  Ad: ruhig ; hell ; drei Zimmer
+  Truth: sehr klein ; kein Dach
+gap: Choose the word.
+  Die Zimmer [sind] klein. | ist | seid = The rooms are small.
+  Es gibt [kein] Dach. | nicht | keine = There is no roof.
+match: Match the word and its opposite.
+  ruhig = laut
+  hell = dunkel
+  klein = groß
+  neu = alt
+build: Put the words in order.
+  Die Wohnung hat drei Zimmer. | The apartment has three rooms.
+order: From small to large.
+  das Bett
+  das Zimmer
+  die Wohnung
+  das Haus
+? Why is the flat so bright? | it has no roof | it has large lamps | it is painted white | it stands on a mountain | “Es gibt kein Dach!”

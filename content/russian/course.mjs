@@ -1,0 +1,31 @@
+const S = n => `Stage ${n} of this course`;
+export default {
+  tongue: { lang: 'ru', names: ['Анна', 'Том', 'Иван', 'Ольга', 'Маша', 'Саша', 'Борис', 'Лена', 'Пётр', 'Нина', 'Виктор', 'Дима', 'Катя', 'Николай', 'Москва', 'Петербург', 'Россия', 'Америка', 'Волга', 'Сибирь', 'Байкал', 'Казань', 'Сочи', 'Урал', 'Нева', 'Мурка', 'Барсик', 'Тузик', 'Лондон', 'Канада', 'Париж', 'Европа', 'Ташкент', 'Иванова', 'Петрович', 'Ивановна', 'Арбат', 'Крым', 'Киев', 'Минск'] },
+  headline: 'Read, speak and enjoy Russian, from the first letters to Pushkin and Chekhov',
+  intro: 'Russian has its own alphabet, but you will read it in four weeks: a third of the letters you know already. The real work is in the endings, which tell who does what to whom, so that the words may stand in almost any order. In this course each word and sentence comes with its sound in Latin letters, and an accent mark shows the stressed vowel, which Russian books do not print. Tap any Russian text to hear it, if your device has a Russian voice.',
+  skills: { read: 'Reading and writing', words: 'Words', grammar: 'Grammar', talk: 'Conversation', texts: 'Texts and literature' },
+  stages: [
+    { n: 1, title: 'First steps', about: 'The alphabet, first sentences, daily life and getting around.' },
+    { n: 2, title: 'Telling about your life', about: 'Past and future, the cases one by one, health, home, work and feasts.', needs: S(1) },
+    { n: 3, title: 'On your own in Russian', about: 'Verbs of motion, aspect, joined ideas, participles, news and good writing.', needs: S(2) },
+    { n: 4, title: 'Mastery', about: 'Idioms and proverbs, prose, poetry, translation and a work of your own.', needs: S(3) },
+  ],
+  categories: [
+    { stage: 1, skill: 'read', script: true, title: 'The alphabet', about: 'All 33 letters, stress, soft and hard, and first greetings.', weeks: ['Friends and false friends', 'New shapes', 'Hushers and signs', 'How words really sound'] },
+    { stage: 1, skill: 'grammar', script: true, title: 'First sentences', about: 'This is, he, she and it, my and your, many, and where things are.', weeks: ['Who and what', 'He, she, it', 'Mine, yours, many', 'Where?'] },
+    { stage: 1, skill: 'grammar', script: true, title: 'Daily life', about: 'Verbs in the present, the object, going, the clock and the week.', weeks: ['I read, I speak', 'Whom and what', 'Going', 'Time and days'] },
+    { stage: 1, skill: 'talk', script: true, title: 'Getting around', about: 'To have, prices and numbers, shops, cafés, streets and plans.', weeks: ['I have, I have not', 'How much?', 'Eating out', 'Streets and plans'] },
+    { stage: 2, skill: 'grammar', script: true, title: 'Past and future', about: 'The past tense, two kinds of verbs, and what will be.', weeks: ['The past', 'Done or doing', 'The future', 'Telling a day'] },
+    { stage: 2, skill: 'grammar', script: true, title: 'Of and to', about: 'The genitive and the dative: of whom, without, to whom, I like, one must.', weeks: ['Of and without', 'How many?', 'To whom', 'I like, one must'] },
+    { stage: 2, skill: 'grammar', script: true, title: 'With and about', about: 'The instrumental and the prepositional, adjectives with nouns, and comparing.', weeks: ['With whom, by what', 'About whom', 'What kind?', 'More and most'] },
+    { stage: 2, skill: 'words', script: true, title: 'Health, home and work', about: 'The body, the house, school, the office and the feasts.', weeks: ['Body and health', 'Home', 'Study and work', 'Feasts and friends'] },
+    { stage: 3, skill: 'grammar', script: true, title: 'Verbs of motion', about: 'On foot or by wheels, once or often, and what the prefixes add.', weeks: ['One way or back and forth', 'Come, leave, enter', 'Across, around, up to', 'Carry, lead, drive'] },
+    { stage: 3, skill: 'grammar', script: true, title: 'Joined ideas', about: 'Which, that, in order to, if, although, and the finer use of aspect.', weeks: ['Which and who', 'That and in order to', 'If and would', 'Aspect in depth'] },
+    { stage: 3, skill: 'grammar', script: true, title: 'The written language', about: 'Participles, verbal adverbs, the passive, numbers with cases and word order.', weeks: ['Reading, having read', 'Who reads, what is read', 'Passive and impersonal', 'Numbers and order'] },
+    { stage: 3, skill: 'texts', script: true, title: 'News, opinion and writing', about: 'Read reports, argue politely, and write letters and essays.', weeks: ['Headlines', 'Reports', 'Opinions', 'Writing'] },
+    { stage: 4, skill: 'words', script: true, title: 'Idiom and wit', about: 'Proverbs, idioms, small words with big feeling, and how words are built.', weeks: ['Proverbs', 'Idioms', 'Small words', 'Building words'] },
+    { stage: 4, skill: 'texts', script: true, title: 'Prose', about: 'Folk tales, Krylov, Pushkin, Gogol, Tolstoy and Chekhov.', weeks: ['Folk tales', 'Krylov and Pushkin', 'Gogol and Turgenev', 'Tolstoy and Chekhov'] },
+    { stage: 4, skill: 'texts', script: true, title: 'Poetry', about: 'How verse works, and poems on nature, home, freedom and time.', weeks: ['How verse works', 'Pushkin', 'Lermontov and Tyutchev', 'To the Silver Age'] },
+    { stage: 4, skill: 'texts', script: true, title: 'Translation and your own work', about: 'Carry sense and tone, then write and present a work of your own.', weeks: ['Sense', 'Tone', 'Your work', 'Presenting'] },
+  ],
+};

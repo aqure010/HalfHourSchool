@@ -1,0 +1,31 @@
+const S = n => `Stage ${n} of this course`;
+export default {
+  tongue: { lang: 'de', latin: true, names: ['Anna', 'Tom', 'Lena', 'Paul', 'Max', 'Mia', 'Karim', 'Nadia', 'Jonas', 'Emma', 'Peter', 'Klara', 'Weber', 'Schmidt', 'Müller', 'Schneider', 'Berlin', 'Hamburg', 'München', 'Köln', 'Leipzig', 'Dresden', 'Bremen', 'Frankfurt', 'Stuttgart', 'Wien', 'Zürich', 'Bern', 'Salzburg', 'Deutschland', 'Österreich', 'Schweiz', 'Amerika', 'Kanada', 'England', 'London', 'Paris', 'Italien', 'Spanien', 'Frankreich', 'Türkei', 'Europa', 'Rhein', 'Elbe', 'Donau', 'Alpen', 'Minka', 'Bello', 'Felix', 'Hans', 'Oma', 'Opa', 'Ostern', 'Weihnachten', 'Silvester', 'Bach', 'Goethe', 'Grimm'] },
+  headline: 'Speak, read and enjoy German, from guten Tag to Goethe and Kafka',
+  intro: 'German is the closest big relative of English: Haus, Hand, Wasser, Brot. It is said almost exactly as it is written. Two things need patience: der, die or das, and the verb that likes to wait at the end of the sentence. Small steps, used at once in sentences and short talks, then news, tales and poems. Every noun has a capital letter. Tap any German text to hear it, if your device has a German voice.',
+  skills: { read: 'Reading and spelling', words: 'Words', grammar: 'Grammar', talk: 'Conversation', texts: 'Texts and literature' },
+  stages: [
+    { n: 1, title: 'First steps', about: 'Sounds, first sentences, daily life and getting around.' },
+    { n: 2, title: 'Telling about your life', about: 'The past, clauses, describing, wishes, health, home, work and feasts.', needs: S(1) },
+    { n: 3, title: 'On your own in German', about: 'Genitive and passive, joined ideas, reported speech, news, opinion and good writing.', needs: S(2) },
+    { n: 4, title: 'Mastery', about: 'Registers and idioms, prose, poetry, translation and a work of your own.', needs: S(3) },
+  ],
+  categories: [
+    { stage: 1, skill: 'read', title: 'Sounds and first words', about: 'How German is read, greetings, numbers, and der, die, das.', weeks: ['Letters and sounds', 'Umlauts and clusters', 'Greetings and names', 'Der, die, das'] },
+    { stage: 1, skill: 'grammar', title: 'First sentences', about: 'Being and having, questions, not, family and describing.', weeks: ['Sein: who and where', 'Haben: what one has', 'Family and mine', 'Many, and what it is like'] },
+    { stage: 1, skill: 'grammar', title: 'Daily life', about: 'Verbs, the object, can and must, the clock and verbs that split.', weeks: ['Verbs in the present', 'Den and einen', 'Can, must, want', 'Time and split verbs'] },
+    { stage: 1, skill: 'talk', title: 'Getting around', about: 'The dative, directions, shops, restaurants and travel.', weeks: ['Mit dem, zu der', 'In the street', 'Shopping and eating', 'Travel and plans'] },
+    { stage: 2, skill: 'grammar', title: 'What happened', about: 'The perfect: ich habe gemacht, ich bin gegangen.', weeks: ['Ich habe gemacht', 'Ich bin gegangen', 'To him, to me', 'Telling a day'] },
+    { stage: 2, skill: 'grammar', title: 'The verb waits', about: 'Because, that, when and if, and the simple past.', weeks: ['Weil and dass', 'Wenn and als', 'The simple past', 'Telling a story'] },
+    { stage: 2, skill: 'grammar', title: 'What kind, where to', about: 'Adjective endings, comparing, place and direction, and wishes.', weeks: ['Endings', 'More and most', 'Where or where to', 'Wishes and plans'] },
+    { stage: 2, skill: 'words', title: 'Health, home and work', about: 'The body, the house, school, the office and the feasts.', weeks: ['Body and health', 'Home', 'Study and work', 'Feasts and friends'] },
+    { stage: 3, skill: 'grammar', title: 'Whose, by whom', about: 'The genitive, the passive and relative clauses.', weeks: ['Whose', 'The one who', 'It is being done', 'Other ways to say it'] },
+    { stage: 3, skill: 'grammar', title: 'Joined ideas', about: 'In order to, although, instead of, the sooner the better.', weeks: ['In order to', 'Although and in spite of', 'Before, after, while', 'Pairs'] },
+    { stage: 3, skill: 'grammar', title: 'If it were so', about: 'Würde, wäre, hätte, what might have been, and reported speech.', weeks: ['If I were', 'If I had known', 'He said he was', 'Shades of sure'] },
+    { stage: 3, skill: 'texts', title: 'News, opinion and writing', about: 'Read reports, argue politely, and write letters and essays.', weeks: ['Headlines', 'Reports', 'Opinions', 'Writing'] },
+    { stage: 4, skill: 'words', title: 'Words that build', about: 'Compounds, prefixes, little particles, idioms, and German in three countries.', weeks: ['Building words', 'Prefixes', 'Doch, mal, ja', 'Idioms and regions'] },
+    { stage: 4, skill: 'texts', title: 'Prose', about: 'The brothers Grimm, Hebel, Kleist, Storm, Kafka and others.', weeks: ['Grimm', 'Hebel and Kleist', 'The nineteenth century', 'Kafka and his time'] },
+    { stage: 4, skill: 'texts', title: 'Poetry', about: 'How verse works, and poems on nature, night, time and courage.', weeks: ['How verse works', 'Goethe and Schiller', 'Eichendorff to Mörike', 'Rilke and after'] },
+    { stage: 4, skill: 'texts', title: 'Translation and your own work', about: 'Carry sense and tone, then write and present a work of your own.', weeks: ['Sense', 'Tone', 'Your work', 'Presenting'] },
+  ],
+};

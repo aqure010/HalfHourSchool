@@ -1,0 +1,660 @@
+= No “is” in Russian | Это дом. Я Анна. | grammar
+Russian leaves out *am, is, are*: *Я Анна*, I (am) Anna. In writing a dash may stand between two nouns: *Москва — город*. There is no *a* and no *the*, either.
+voc: Persons
+  он | on | he
+  она | aná | she
+  они | aní | they
+  студент | studyént | student (man)
+  студентка | studyéntka | student (woman)
+  врач | vrach | doctor
+  учитель | uchítil’ | teacher
+gap: Choose the word.
+  [Это] мой дом. | Он | Они = This is my house.
+  [Она] студентка. | Он | Это мы = She is a student.
+match: Match the person and the noun.
+  он = студент
+  она = студентка
+  мы = студенты
+  я, Анна = тоже студентка
+build: Put the words in order.
+  Это мой дом. | Éta moy dom | This is my house.
+  Она врач. | Aná vrach | She is a doctor.
+sort: How many words has the Russian sentence?
+  Two: She is a doctor. ; I am Anna.
+  Three: This is my house. ; Anna is my friend.
+talk: At the clinic
+  Anna: Вы врач? | Vy vrach? | Are you a doctor?
+  Boris: Нет, я студент. А вы? | Nyet, ya studyént. A vy? | No, I am a student. And you?
+  Anna: Я врач! | Ya vrach! | I am the doctor!
+? “He is a teacher.” | Он учитель. | Он есть один учитель. | Это учитель он есть. | Учитель есть. | Two words are enough.
+
+= Who? What? | Кто это? Что это? | grammar
+voc: Things around you
+  стол | stol | table
+  стул | stul | chair
+  книга | kníga | book
+  ручка | rúchka | pen
+  дверь | dvyer’ | door
+  ключ | klyuch | key
+  тоже | tózhe | also, too
+  или | íli | or
+talk: In the box
+  Masha: Что это? | Shto éta? | What is this?
+  Dima: Это ключ. | Éta klyuch | This is a key.
+  Masha: А это? Тоже ключ? | A éta? Tózhe klyuch? | And this? A key, too?
+  Dima: Нет, это не ключ. Это ложка! | Nyet, éta ni klyuch. Éta lóshka! | No, this is not a key. This is a spoon!
+gap: Choose the word.
+  [Что] это? Это ручка. | Кто | Где = What is this? This is a pen.
+  [Кто] это? Это учитель. | Что | Как = Who is this? This is a teacher.
+  Это [не] ключ. | нет | да = This is not a key.
+match: Match the question and the answer.
+  Что это? = Это книга.
+  Кто это? = Это Борис.
+  Это стол или стул? = Это стул.
+  Это ключ? = Нет, это ложка.
+sort: не or нет?
+  не: Это … дом. ; Я … врач.
+  нет: …, спасибо. ; …, это кот.
+build: Put the words in order.
+  Это не ключ. | Éta ni klyuch | This is not a key.
+  Это стол или стул? | Éta stol íli stul? | Is this a table or a chair?
+? How does one ask yes or no in Russian? | with the voice alone: Это дом? | by putting the verb first | with a word like “do” | with the word что at the end | The voice jumps up on the word in question.
+
+= Three kinds of nouns | Он, она, оно. | grammar
+Look at the **last letter**.
+|Ends in|Kind|Example
+|a consonant, й|he|дом, чай
+|а, я|she|книга, тётя
+|о, е|it|окно, море
+|ь|he or she: learn it|день (he), дверь (she)
+> Words for men in -а are **he**: папа, дядя.
+voc: Sorted nouns
+  море | mórye | sea
+  письмо | pis’mó | letter (mail)
+  газета | gazyéta | newspaper
+  комната | kómnata | room
+  поезд | póyist | train
+  дядя | dyádya | uncle
+  кровать | kravát’ | bed
+sort: Which kind?
+  он: стол ; ключ ; поезд ; дядя
+  она: книга ; газета ; кровать
+  оно: окно ; море ; письмо
+gap: Choose the word.
+  Где газета? Вот [она]. | он | оно = Where is the newspaper? Here it is.
+  Где ключ? Вот [он]. | она | оно = Where is the key? Here it is.
+  Где письмо? Вот [оно]. | он | она = Where is the letter? Here it is.
+match: Match the ending and the kind.
+  -а = она
+  -о = оно
+  a consonant = он
+  -ь = learn it by heart
+build: Put the words in order.
+  Где моя книга? | Gdye mayá kníga? | Where is my book?
+? папа ends in -а, but it is | он, for he is a man | она, by the ending | оно, for it is short | both, as one likes | The person wins over the ending.
+
+= I am a teacher, she is a doctor | Jobs and nations. | words
+Many jobs have one word for all: *врач, инженер*. Nations have two: *русский, русская*. Nations and languages take a **small** letter.
+voc: Jobs and nations
+  инженер | inzhynyér | engineer
+  повар | póvar | cook
+  учительница | uchítil’nitsa | teacher (woman)
+  русский | rússkiy | Russian (man)
+  русская | rússkaya | Russian (woman)
+  американец | amirikánits | American (man)
+  американка | amirikánka | American (woman)
+sort: Man, woman or both?
+  Man: американец ; студент
+  Woman: американка ; учительница
+  Both: врач ; инженер
+gap: Choose the word.
+  Том [американец]. | американка | Америка = Tom is an American.
+  Ольга [русская]. | русский | Россия = Olga is Russian.
+match: Match the person and the place.
+  повар = кухня
+  учитель = школа
+  врач = больница
+  продавец = магазин
+talk: On the train
+  Olga: Вы американец? | Vy amirikánits? | Are you an American?
+  Tom: Да. А вы русская? | Da. A vy rússkaya? | Yes. And are you Russian?
+  Olga: Да, я русская. Я инженер. | Da, ya rússkaya. Ya inzhynyér | Yes, I am Russian. I am an engineer.
+build: Put the words in order.
+  Я не повар, я инженер. | Ya ni póvar, ya inzhynyér | I am not a cook, I am an engineer.
+? “Anna is an engineer.” | Анна инженер. | Анна инженерка есть. | Анна есть один инженер. | Анна Инженер, with a capital. | One word for men and women.
+
+= Look back: the wrong door | Who, what, he, she. | talk
+voc: In the scene
+  сосед | sasyét | neighbor (man)
+  соседка | sasyétka | neighbor (woman)
+  квартира | kvartíra | apartment
+  этаж | etásh | floor, story
+  новый | nóvyy | new
+talk: The new neighbor
+  Nina: Кто там? | Kto tam? | Who is there?
+  Tom: Это я, Том! | Éta ya, Tom! | It's me, Tom!
+  Nina: Кто вы? | Kto vy? | Who are you?
+  Tom: Я новый сосед. Это не моя квартира? | Ya nóvyy sasyét. Éta ni mayá kvartíra? | I am the new neighbor. Is this not my apartment?
+  Nina: Нет, это моя квартира. А вот ваш ключ! | Nyet, éta mayá kvartíra. A vot vash klyuch! | No, this is my apartment. But here is your key!
+match: Match the thing and its owner.
+  квартира = Нина
+  ключ = Том
+  новый сосед = also Том
+  соседка = also Нина
+gap: Choose the word.
+  Я новый [сосед]. | соседка | этаж = I am the new neighbor.
+  Это [моя] квартира. | мой | моё = This is my apartment.
+sort: Which kind?
+  он: сосед ; этаж ; ключ
+  она: соседка ; квартира
+order: Put the talk in order.
+  Кто там?
+  Это я, Том!
+  Я новый сосед.
+  Вот ваш ключ!
+? What did Tom do? | he went to the wrong door | he lost his cat | he came to repair the lamp | he rang at the school | Это не моя квартира?
+build: Put the words in order.
+  Я новый сосед. | Ya nóvyy sasyét | I am the new neighbor.
+
+= My, your | Мой, моя, моё, мои. | grammar
+The word for *my* agrees with the **thing**, not with the owner.
+|Kind|my|your (friend)|our
+|he|мой дом|твой дом|наш дом
+|she|моя книга|твоя книга|наша книга
+|it|моё окно|твоё окно|наше окно
+|many|мои дети|твои дети|наши дети
+voc: Whose
+  мой | moy | my (he-word)
+  моя | mayá | my (she-word)
+  моё | mayó | my (it-word)
+  твой | tvoy | your (friend; he-word)
+  наш | nash | our (he-word)
+  ваш | vash | your (polite, or many; he-word)
+  чей? | chey? | whose? (he-word)
+gap: Choose the word.
+  Это [моя] сестра. | мой | моё = This is my sister.
+  Это [твоё] письмо? | твой | твоя = Is this your letter?
+  Это [наш] дом. | наша | наше = This is our house.
+sort: мой, моя or моё?
+  мой: брат ; стол
+  моя: мама ; комната
+  моё: письмо ; имя
+match: Match the noun and the right word.
+  чай = твой
+  каша = твоя
+  молоко = твоё
+  ключи = твои
+build: Put the words in order.
+  Это не моя ручка. | Éta ni mayá rúchka | This is not my pen.
+? Ivan says “my book”. It is | моя книга | мой книга, for he is a man | моё книга | мои книга | The book is a she-word, whoever owns it.
+
+= His, her, their | Его, её, их never change. | grammar
+voc: Family
+  брат | brat | brother
+  сестра | sistrá | sister
+  сын | syn | son
+  дочь | doch’ | daughter
+  бабушка | bábushka | grandmother
+  дедушка | dyédushka | grandfather
+  семья | sim’yá | family
+  её | yiyó | her; hers
+  их | ikh | their; them
+gap: Choose the word.
+  Вот Анна, а вот [её] брат. | его | их = Here is Anna, and here is her brother.
+  Вот Иван, а вот [его] сестра. | её | их = Here is Ivan, and here is his sister.
+  Это Маша и Саша, а это [их] мама. | его | её = These are Masha and Sasha, and this is their mother.
+match: Solve the family riddle.
+  mother of my mother = бабушка
+  son of my parents = брат
+  daughter of my parents = сестра
+  father of my father = дедушка
+sort: он or она?
+  он: дедушка ; сын ; брат
+  она: дочь ; бабушка ; сестра
+read: A photo
+  Это наша семья. | Éta násha sim’yá | This is our family.
+  Вот мой брат Саша и его жена Лена. | Vot moy brat Sásha i yivó zhyná Lyéna | Here is my brother Sasha and his wife Lena.
+  А вот их сын. Его зовут Дима. | A vot ikh syn. Yivó zavút Díma | And here is their son. His name is Dima.
+build: Put the words in order.
+  Это её сестра. | Éta yiyó sistrá | This is her sister.
+? его книга, его дом, его окно: what changes in его? | nothing | the last letter | the stress | the first letter | его, её, их are fixed.
+
+= More than one | Столы, книги, окна. | grammar
+|Kind|One|Many
+|he|стол|столы'
+|she|газета|газеты
+|it|окно|о'кна
+|soft|дверь|двери
+> After к, г, х, ж, ш, ч, щ write **и**, never ы: *книги, ключи*.
+voc: Many
+  столы | stalý | tables
+  книги | knígi | books
+  окна | ókna | windows
+  студенты | studyénty | students
+  дома | damá | houses | a few he-words take -а
+  друзья | druz’yá | friends
+  дети | dyéti | children
+  люди | lyúdi | people
+gap: Choose the form.
+  Это мои [книги]. | книгы | книга = These are my books.
+  Где [ключи]? | ключы | ключа = Where are the keys?
+  Вот [окна]. | окны | окно = Here are the windows.
+match: Match one and many.
+  друг = друзья
+  ребёнок = дети
+  человек = люди
+  брат = братья
+sort: -ы or -и?
+  -ы: газета ; студент ; комната
+  -и: книга ; ключ ; дверь
+build: Put the words in order.
+  Где мои ключи? | Gdye maí klyuchí? | Where are my keys?
+  Это мои дети. | Éta maí dyéti | These are my children.
+? The plural of человек (person) is | люди | человеки | человекы | людик | Like person, people.
+
+= Adjectives | Новый дом, новая книга. | grammar
+|Kind|Ending|Example
+|he|-ый, -ий, -ой|новый дом, большо'й дом
+|she|-ая|новая книга
+|it|-ое, -ее|новое окно
+|many|-ые, -ие|новые дома'
+voc: What kind
+  большой | bal’shóy | big
+  маленький | málin’kiy | small
+  старый | stáryy | old
+  хороший | kharóshyy | good
+  плохой | plakhóy | bad
+  красивый | krasívyy | beautiful
+  интересный | intiryésnyy | interesting
+  какой? | kakóy? | what kind of?
+gap: Choose the form.
+  Это [новая] газета. | новый | новое = This is a new newspaper.
+  Какое [большое] окно! | большой | большая = What a big window!
+  Это [хорошие] люди. | хороший | хорошая = These are good people.
+match: Match the opposites.
+  новый = старый
+  большой = маленький
+  хороший = плохой
+  белый = чёрный
+sort: Which kind of noun follows?
+  he: красивый ; плохой
+  she: старая ; маленькая
+  it: новое ; хорошее
+  many: старые ; большие
+build: Put the words in order.
+  Это очень интересная книга. | Éta óchin’ intiryésnaya kníga | This is a very interesting book.
+  Какой красивый дом! | Kakóy krasívyy dom! | What a beautiful house!
+? “a good morning”: добр__ утро | -ое | -ый | -ая | -ые | утро ends in -о: доброе утро. And добрый день, добрая ночь.
+
+= Look back: lost and found | Whose, what kind, how many. | talk
+voc: Lost things
+  сумка | súmka | bag
+  зонт | zont | umbrella
+  очки | achkí | eyeglasses
+  часы | chasý | watch, clock
+  цвет | tsvyet | color
+  синий | síniy | dark blue
+  красный | krásnyy | red
+talk: At the desk
+  Viktor: Это ваша сумка? | Éta vásha súmka? | Is this your bag?
+  Lena: Нет, моя сумка красная. | Nyet, mayá súmka krásnaya | No, my bag is red.
+  Viktor: А чей это зонт? Синий, большой. | A chey éta zont? Síniy, bal’shóy | And whose umbrella is this? Blue, big.
+  Lena: Это мой зонт! А где мои очки? | Éta moy zont! A gdye maí achkí? | That is my umbrella! And where are my glasses?
+  Viktor: На носу. | Na nasú | On your nose.
+match: Match the thing and its word.
+  сумка = красная
+  зонт = синий
+  очки = старые
+  письмо = новое
+gap: Choose the word.
+  [Чей] это зонт? | Чья | Кто = Whose umbrella is this?
+  Моя сумка [красная]. | красный | красное = My bag is red.
+sort: One or many?
+  One: сумка ; зонт
+  Many: очки ; часы ; ключи
+order: Put the talk in order.
+  Это ваша сумка?
+  Нет, моя сумка красная.
+  А где мои очки?
+  На носу.
+? часы (a watch) is always plural, like English | scissors, glasses | milk, water | news, physics | a clock | Мои часы новые.
+build: Put the words in order.
+  Это мой зонт! | Éta moy zont! | That is my umbrella!
+
+= Where? В and на | В доме, на столе. | grammar
+After **в** (in) and **на** (on, at) the noun takes the ending **-е**: this is the **prepositional** case.
+|Base|Where?
+|стол|на столе'
+|Москва|в Москве
+|окно|на окне
+|Россия, дверь|в России, на двери
+voc: Places
+  в доме | v dómye | in the house
+  на столе | na stalyé | on the table
+  в Москве | v Maskvyé | in Moscow
+  в школе | f shkólye | at school
+  в городе | v góradye | in the city
+  на улице | na úlitse | in the street, outside
+  на работе | na rabótye | at work
+  в комнате | f kómnatye | in the room
+gap: Choose the form.
+  Книга на [столе]. | стол | стола = The book is on the table.
+  Мы в [Москве]. | Москва | Москву = We are in Moscow.
+  Дети в [школе]. | школа | школу = The children are at school.
+sort: в or на?
+  в: доме ; Москве ; сумке
+  на: столе ; улице ; работе
+match: Match the person and the place.
+  повар = на кухне
+  врач = в больнице
+  учитель = в школе
+  кот = на окне
+build: Put the words in order.
+  Кот на столе! | Kot na stalyé! | The cat is on the table!
+  Мама на работе. | Máma na rabótye | Mom is at work.
+? “in Russia”: | в России | в Россия | на Россие | в Россие | Words in -ия take -ии.
+
+= The в or на question | Learned pairs. | words
+**в**: inside. **на**: on a surface; also with events, open places and some words you must learn.
+|в|на
+|в парке|на стадионе
+|в театре|на концерте
+|в магазине|на рынке
+|в музее|на вокзале
+|в самолёте|на почте
+voc: Where one is
+  в магазине | v magazínye | in the shop
+  на рынке | na rýnkye | at the market
+  в театре | f tiátrye | at the theater
+  на концерте | na kantsértye | at a concert
+  на вокзале | na vagzálye | at the train station
+  на почте | na póchtye | at the post office
+  в парке | f párkye | in the park
+  в университете | v univirsityétye | at the university
+sort: в or на?
+  в: парке ; театре ; университете
+  на: рынке ; вокзале ; концерте
+gap: Choose the word.
+  Дедушка [в] парке. | на | о = Grandpa is in the park.
+  Мы [на] концерте. | в | из = We are at a concert.
+match: Match the need and the place.
+  a train = на вокзале
+  a stamp = на почте
+  fresh fish = на рынке
+  a play = в театре
+talk: On the phone
+  Nina: Ты где? | Ty gdye? | Where are you?
+  Dima: Я на вокзале. А ты? | Ya na vagzálye. A ty? | I am at the station. And you?
+  Nina: Я тоже на вокзале! | Ya tózhe na vagzálye! | I am at the station, too!
+build: Put the words in order.
+  Я сейчас на почте. | Ya siychás na póchtye | I am at the post office now.
+? A concert takes на because | events do | one stands on the stage | it is loud | it is in the evening | на концерте, на уроке, на работе.
+
+= Under, near, here, there | Little words of place. | words
+voc: Place
+  здесь | zdyes’ | here
+  справа | správa | on the right
+  слева | slyéva | on the left
+  рядом | ryádam | nearby, next door
+  далеко | dalikó | far away
+  близко | blíska | near
+  наверху | navirkhú | upstairs, above
+  внизу | vnizú | downstairs, below
+match: Match the opposites.
+  здесь = там
+  справа = слева
+  далеко = близко
+  наверху = внизу
+gap: Choose the word.
+  Метро [рядом]. | очень | тоже = The metro is nearby.
+  Аптека [слева], а банк справа. | там же | далеко = The pharmacy is on the left, and the bank on the right.
+talk: In the street
+  Tom: Извините, где метро? | Izvinítye, gdye mitró? | Excuse me, where is the metro?
+  Olga: Близко. Вот там, справа. | Blíska. Vot tam, správa | Near. Over there, on the right.
+  Tom: Спасибо! | Spasíba! | Thank you!
+sort: Near or far?
+  Near: здесь ; рядом ; близко
+  Far: далеко
+read: Our street
+  Слева школа, справа парк. | Slyéva shkóla, správa park | On the left is the school, on the right the park.
+  Рядом магазин, а в магазине кафе. | Ryádam magazín, a v magazínye kafyé | Nearby is a shop, and in the shop a café.
+  Моя работа далеко, но метро близко. | Mayá rabóta dalikó, no mitró blíska | My work is far, but the metro is near.
+build: Put the words in order.
+  Извините, где здесь аптека? | Izvinítye, gdye zdyes’ aptyéka? | Excuse me, where is there a pharmacy here?
+? “Метро далеко?” “Нет, рядом.” You will | walk | take a taxi | stay at home | buy a ticket to Sochi | рядом: next door.
+
+= I live in | Я живу в Москве. | talk
+Your first verb: **жить**, to live.
+|Person|жить
+|я|живу
+|ты|живёшь
+|он, она|живёт
+|мы|живём
+|вы|живёте
+|они|живут
+voc: Living
+  я живу | ya zhyvú | I live
+  ты живёшь | ty zhyvyósh | you live (one friend)
+  он живёт | on zhyvyót | he lives
+  мы живём | my zhyvyóm | we live
+  они живут | aní zhyvút | they live
+  страна | straná | country
+  деревня | diryévnya | village
+  сейчас | siychás | now
+gap: Choose the form.
+  Я [живу] в Казани. | живёт | живут = I live in Kazan.
+  Где вы [живёте]? | живу | живёшь = Where do you live?
+  Они [живут] в деревне. | живёт | живём = They live in a village.
+match: Match the person and the form.
+  ты = живёшь
+  она = живёт
+  мы = живём
+  они = живут
+talk: Where from?
+  Katya: Вы откуда, Том? | Vy atkúda, Tom? | Where are you from, Tom?
+  Tom: Я из Америки, но сейчас живу в Москве. | Ya is Amyériki, no siychás zhyvú v Maskvyé | I am from America, but I live in Moscow now.
+  Katya: А я живу в Петербурге. | A ya zhyvú f Pitirbúrgye | And I live in Petersburg.
+sort: Where does one live?
+  в: в городе ; в доме ; в Сибири
+  на: на юге ; на Урале
+build: Put the words in order.
+  Я живу в большом городе. | Ya zhyvú v bal’shóm góradye | I live in a big city.
+? “Where do you live?” to a child: | Где ты живёшь? | Где вы живёт? | Кто ты живёшь? | Где живу ты? | ты -ёшь.
+
+= Look back: a postcard | Places and people. | read
+voc: On the card
+  открытка | atkrýtka | postcard
+  гостиница | gastínitsa | hotel
+  погода | pagóda | weather
+  холодно | khóladna | (it is) cold
+  тепло | tipló | (it is) warm
+  площадь | plóshchat’ | (city) square
+read: From Petersburg
+  Привет, бабушка! Мы в Петербурге. | Privyét, bábushka! My f Pitirbúrgye | Hi, Grandma! We are in Petersburg.
+  Наша гостиница на площади, рядом музей. | Násha gastínitsa na plóshchadi, ryádam muzyéy | Our hotel is on the square, a museum is nearby.
+  Погода плохая, холодно. Но город очень красивый! | Pagóda plakháya, khóladna. No górat óchin’ krasívyy! | The weather is bad, it is cold. But the city is very beautiful!
+  Папа в кафе, мама в музее, а я в кровати. Дима. | Pápa f kafyé, máma v muzyéye, a ya f kraváti. Díma | Dad is in the café, Mom is in the museum, and I am in bed. Dima.
+match: Match the person and the place.
+  папа = в кафе
+  мама = в музее
+  Дима = в кровати
+  бабушка = дома
+gap: Choose the word.
+  Гостиница на [площади]. | площадь | площадя = The hotel is on the square.
+  Погода [плохая]. | плохой | плохое = The weather is bad.
+sort: Praise or complaint?
+  Praise: город красивый ; тепло
+  Complaint: погода плохая ; холодно
+? Who sees the paintings? | Mom | Dad | Dima | Grandma | мама в музее.
+build: Put the words in order.
+  Город очень красивый. | Górat óchin’ krasívyy | The city is very beautiful.
+order: From small to large.
+  кровать
+  комната
+  гостиница
+  город
+  страна
+
+= There is: есть | В городе есть парк. | grammar
+**есть** says that something exists. If you only describe or place it, leave it out.
+voc: In town
+  есть | yest’ | there is, there are
+  река | riká | river
+  мост | most | bridge
+  церковь | tsérkaf’ | church
+  завод | zavót | factory
+  много | mnóga | much, many
+  мало | mála | little, few
+gap: Choose the word.
+  Здесь [есть] аптека? | это | эта = Is there a pharmacy here?
+  В городе есть [река]. | реку | реке = There is a river in the city.
+read: My town
+  Мой город маленький. | Moy górat málin’kiy | My town is small.
+  В городе есть река, старый мост и парк. | V góradye yest’ riká, stáryy most i park | In the town there is a river, an old bridge and a park.
+  Есть школа, но нет театра. | Yest’ shkóla, no nyet tiátra | There is a school, but no theater.
+match: Match the question and the answer.
+  Здесь есть кафе? = Да, на площади.
+  Где кафе? = Вон там, справа.
+  Какое кафе? = Маленькое, но хорошее.
+  Чьё это кафе? = Бориса Петровича.
+sort: Does it ask whether something exists, or where it is?
+  Exists: Здесь есть банк? ; Тут есть метро?
+  Where: Где банк? ; Где метро?
+build: Put the words in order.
+  Здесь есть кафе? | Zdyes’ yest’ kafyé? | Is there a café here?
+  В городе есть старый мост. | V góradye yest’ stáryy most | There is an old bridge in the town.
+? “Is there a bank here?” | Здесь есть банк? | Где есть здесь? | Банк это здесь есть где? | Это банк есть? | There is: есть.
+
+= This and that | Этот, эта, это, эти. | grammar
+|Kind|this|that
+|he|этот дом|тот дом
+|she|эта книга|та книга
+|it|это окно|то окно
+|many|эти люди|те люди
+> **Это** alone, at the start, never changes: *Это моя книга.* But with a noun: *Эта книга моя.*
+voc: Pointing
+  этот | état | this (he-word)
+  эта | éta | this (she-word)
+  эти | éti | these
+  тот | tot | that (he-word)
+  дорогой | daragóy | expensive; dear
+  дешёвый | dishóvyy | cheap
+gap: Choose the word.
+  [Эта] сумка дорогая. | Этот | Это = This bag is expensive.
+  [Этот] зонт дешёвый. | Эта | Эти = This umbrella is cheap.
+  [Эти] люди мои друзья. | Этот | Это = These people are my friends.
+sort: этот, эта, это or эти?
+  этот: ключ ; город
+  эта: улица ; ручка
+  это: море ; письмо
+  эти: дети ; часы
+match: Match the two halves.
+  Это = моя книга.
+  Эта книга = моя.
+  Этот стол = старый.
+  Эти окна = большие.
+build: Put the words in order.
+  Эта книга интересная. | Éta kníga intiryésnaya | This book is interesting.
+  Это моя сумка. | Éta mayá súmka | This is my bag.
+? “This is a new house.” | Это новый дом. | Этот новый дом есть. | Эта новый дом. | Эти новый дом. | Это alone means this is.
+
+= Numbers to 100 | Двадцать один, сорок. | words
+11 to 19: a number + **-надцать** (on ten). Then the odd ones: **сорок** 40, **девяносто** 90, **сто** 100.
+voc: Bigger numbers
+  одиннадцать | adínnattsat’ | eleven
+  двенадцать | dvináttsat’ | twelve
+  пятнадцать | pitnáttsat’ | fifteen
+  двадцать | dváttsat’ | twenty
+  тридцать | tríttsat’ | thirty
+  сорок | sórak | forty
+  пятьдесят | pid’disyát | fifty
+  девяносто | divinósta | ninety
+  сто | sto | a hundred
+match: Match the number.
+  двадцать один = 21
+  сорок пять = 45
+  тридцать семь = 37
+  девяносто девять = 99
+order: From small to large.
+  двенадцать
+  пятнадцать
+  двадцать
+  сорок
+  пятьдесят
+  сто
+gap: Choose the number.
+  Десять и пять — [пятнадцать]. | пятьдесят | пять десять = Ten and five is fifteen.
+  Двадцать и двадцать — [сорок]. | четыредцать | тридцать = Twenty and twenty is forty.
+sort: Under or over thirty?
+  Under: девятнадцать ; двадцать восемь
+  Over: сорок один ; шестьдесят
+? You hear пятьдесят. You write | 50 | 15 | 510 | 55 | пятнадцать 15, пятьдесят 50: listen to the end.
+spell: Spell the word.
+  сорок | sórak | forty
+  двадцать | dváttsat’ | twenty
+
+= Questions in a row | Кто, что, где, как, какой, чей, сколько, почему. | grammar
+voc: Question words
+  как | kak | how
+  когда | kagdá | when
+  сколько | skól’ka | how much, how many
+  почему | pachimú | why
+  потому что | patamú shto | because
+  откуда | atkúda | from where
+  чья | ch’ya | whose (she-word)
+match: Match the question word and the answer.
+  где? = дома
+  когда? = завтра
+  сколько? = сорок
+  почему? = потому что холодно
+  чья? = моя
+  какая? = новая
+gap: Choose the word.
+  [Почему] ты дома? – Потому что холодно. | Когда | Чья = Why are you at home? – Because it is cold.
+  [Сколько] здесь книг? – Сто. | Какие | Почему = How many books are here? – A hundred.
+talk: A small child
+  Dima: Почему небо синее? | Pachimú nyéba síniye? | Why is the sky blue?
+  Boris: Потому что день. | Patamú shto dyen’ | Because it is day.
+  Dima: А почему день? | A pachimú dyen’? | And why is it day?
+  Boris: Потому что... Нина, где ты? | Patamú shto... Nína, gdye ty? | Because... Nina, where are you?
+sort: About a person, a place or a time?
+  Person: кто ; чей
+  Place: где ; откуда
+  Time: когда
+build: Put the words in order.
+  Почему ты не дома? | Pachimú ty ni dóma? | Why are you not at home?
+? потому что answers | почему? | когда? | сколько? | откуда? | Why? Because.
+
+= Look back: Tom's first week | Everything from this month. | read
+voc: In the diary
+  неделя | nidyélya | week
+  первый | pyérvyy | first
+  кухня | kúkhnya | kitchen
+  лифт | lift | elevator
+  сломан | slóman | broken (he-word)
+read: A diary
+  Я живу в Москве, на улице Арбат. | Ya zhyvú v Maskvyé, na úlitse Arbát | I live in Moscow, on Arbat Street.
+  Мой дом старый, но красивый. | Moy dom stáryy, no krasívyy | My house is old, but beautiful.
+  Моя квартира на девятом этаже, а лифт сломан. | Mayá kvartíra na divyátam etazhé, a lift slóman | My apartment is on the ninth floor, and the elevator is broken.
+  Мои соседи — хорошие люди. Нина — врач, её муж — повар. | Maí sasyédi — kharóshyye lyúdi. Nína — vrach, yiyó mush — póvar | My neighbors are good people. Nina is a doctor, her husband is a cook.
+  Здесь есть всё: метро, парк, магазин. Только нет лифта! | Zdyes’ yest’ fsyo: mitró, park, magazín. Tól’ka nyet lífta! | There is everything here: metro, park, shop. Only no elevator!
+sort: True or false?
+  True: Дом старый. ; Нина врач.
+  False: Лифт новый. ; Том живёт в деревне.
+match: Match the word and what is said of it.
+  дом = старый
+  лифт = сломан
+  соседи = хорошие люди
+  муж Нины = повар
+gap: Choose the word.
+  Мой дом [старый]. | старая | старое = My house is old.
+  Мои [соседи] хорошие люди. | сосед | соседка = My neighbors are good people.
+? What will make Tom strong this winter? | the stairs to the ninth floor | the cook next door | the park in the snow | the long way to the metro | Лифт сломан.
+build: Put the words in order.
+  Я живу на улице Арбат. | Ya zhyvú na úlitse Arbát | I live on Arbat Street.
+  Лифт сломан. | Lift slóman | The elevator is broken.
+order: From small to large.
+  лифт
+  квартира
+  дом
+  улица

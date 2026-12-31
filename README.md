@@ -109,11 +109,29 @@ Learners write real pages and see them in a sandboxed frame (`public/frame.html`
 |---|---|
 | All 4 stages (categories 1-16), from silent letters to the subjunctive, news, registers, La Fontaine, Hugo, Daudet and Proust, verse from Charles d'Orléans to Apollinaire, translation and a work of your own: 320 lessons, 1,896 activities | Ready |
 
+### Russian
+
+| Part | Status |
+|---|---|
+| Stages 1 and 2 (categories 1-8), from the Cyrillic letters to all six cases, aspect, comparing, health, home and work: 160 lessons, 874 activities | Ready |
+| Stage 3, category 9: verbs of motion | Ready |
+| The rest of stages 3 and 4 (categories 10-16) | Being written |
+
+Every Russian word carries a line in Latin letters with the stressed vowel marked. The stress was set with the `silero-stress` tool and corrected where it was wrong; no native speaker has checked it yet.
+
+### German
+
+| Part | Status |
+|---|---|
+| Stages 1 and 2 (categories 1-8), from the first sounds to clauses, the past, adjective endings, health, home and work: 160 lessons, 873 activities | Ready |
+| Stage 3, categories 9 and 10: the genitive, relative clauses, the passive and joined ideas | Ready |
+| The rest of stages 3 and 4 (categories 11-16) | Being written |
+
 Language lessons use `voc`, `glyphs`, `build`, `spell`, `gap`, `talk`, `read` and `letters` blocks (see `scripts/courses.mjs`). `WORDS=1 npm run build:courses` lists words that are used before a lesson teaches them. Speech comes from a voice on the learner's device.
 
 ### Next, in this order
 
-Russian, German. Java is on hold until there is a way to run it on the page. The list with prerequisites is in `content/catalog.mjs`.
+The second half of Russian and German. Java is on hold until there is a way to run it on the page. The list with prerequisites is in `content/catalog.mjs`.
 
 ### Writing a course
 

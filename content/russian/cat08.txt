@@ -1,0 +1,712 @@
+= The body | Голова, рука, нога. | words
+**рука'** is hand and arm, **нога'** foot and leg.
+voc: The body
+  голова | galavá | head
+  рука | ruká | hand, arm
+  нога | nagá | foot, leg
+  спина | spiná | back
+  живот | zhyvót | belly
+  горло | górla | throat
+  палец | pálits | finger, toe
+  зубы | zúby | teeth
+  сердце | syértse | heart
+match: Match the act and the part.
+  видеть = глаза
+  слышать = уши
+  бегать = ноги
+  думать = голова
+sort: Which kind?
+  он: живот ; нос ; палец
+  она: рука ; спина ; голова
+  оно: горло ; сердце ; ухо
+order: From top to bottom.
+  голова
+  горло
+  живот
+  колено
+  пальцы ног
+gap: Choose the word.
+  У меня две [руки]. | рука | рук = I have two hands.
+  На руке пять [пальцев]. | пальцы | палец = There are five fingers on a hand.
+talk: Morning exercise
+  Radio: Руки вверх! Руки вниз! | Rúki vvyerkh! Rúki vnis! | Arms up! Arms down!
+  Boris: Можно я буду слушать лёжа? | Mózhna ya búdu slúshat’ lyózha? | May I listen lying down?
+  Nina: Радио тебя не видит. | Rádia tibyá ni vídit | The radio can't see you.
+build: Put the words in order.
+  У меня болит голова. | U minyá balít galavá | I have a headache.
+? «Золотые руки» (golden hands) has a person who | can make and mend anything | is very rich and wears rings | is always cold | never works | Of a master of his craft.
+
+= What hurts? | У меня болит. | talk
+**У меня болит** + one thing; **болят** + many. *Мне плохо*: I feel unwell.
+voc: Pain
+  у меня болит | u minyá balít | (it) hurts me
+  у меня болят | u minyá balyát | (they) hurt me
+  простуда | prastúda | cold
+  кашель | káshyl’ | cough
+  насморк | násmark | runny nose
+  температура | timpiratúra | temperature, fever
+  мне плохо | mnye plókha | I feel unwell
+  мне лучше | mnye lúchshe | I feel better
+gap: Choose the form.
+  У меня [болит] горло. | болят | болеть = My throat hurts.
+  У него [болят] ноги. | болит | болею = His legs hurt.
+  [Мне] плохо. | Я | Меня = I feel unwell.
+match: Match the sign and the cause.
+  температура 39 = грипп
+  болят зубы = много конфет
+  болит спина = тяжёлый шкаф
+  болит голова = мало сна
+sort: Sick or well?
+  Sick: у меня кашель ; мне плохо
+  Well: мне лучше ; я здоров
+talk: At the doctor's
+  Doktor: Что у вас болит? | Shto u vas balít? | What hurts?
+  Tom: Всё! Голова, рука, нога... | Fsyo! Galavá, ruká, nagá | Everything! Head, hand, leg...
+  Doktor: Покажите пальцем. | Pakazhýtye pál’tsym | Show me with your finger.
+  Tom: Ой! Палец тоже! | Oy! Pálits tózhe! | Ouch! The finger, too!
+build: Put the words in order.
+  У меня болит горло. | U minyá balít górla | My throat hurts.
+? «Что с вами?» asks | What is the matter with you? | Who is with you? | What do you have in your hand? | Where are you going? | Literally: what is with you?
+
+= At the doctor's | Врач, рецепт, аптека. | talk
+voc: At the doctor's
+  поликлиника | paliklínika | clinic, doctors' offices
+  записаться к врачу | zapisátsa k vrachú | to make a doctor's appointment
+  рецепт | ritsépt | prescription; recipe
+  лекарство | likárstva | medicine
+  таблетка | tablyétka | tablet
+  три раза в день | tri ráza v dyen’ | three times a day
+  скорая помощь | skóraya pómashch’ | ambulance
+  Выздоравливайте! | Vyzdarávlivaytye! | get well!
+order: At the doctor's.
+  Я записался к врачу.
+  Я жду в коридоре.
+  Врач меня осмотрел.
+  Он выписал рецепт.
+  Я иду в аптеку.
+gap: Choose the form.
+  Принимайте [лекарство] три раза в день. | лекарства | лекарству = Take the medicine three times a day.
+  Мне надо [к] врачу. | у | от = I have to go to the doctor.
+match: Match the instruction and the sense.
+  до еды = before the meal
+  после еды = after the meal
+  на ночь = at bedtime
+  раз в день = once a day
+talk: At the pharmacy
+  Lena: Дайте что-нибудь от кашля. | Dáytye shto-nibút’ at káshlya | Give me something for a cough.
+  Viktor: Вот сироп. Пейте после еды. | Vot siróp. Pyéytye póslye yidý | Here is a syrup. Drink it after meals.
+  Lena: А если еды нет? | A yésli yidý nyet? | And if there is no food?
+  Viktor: Тогда вам нужен магазин. | Tagdá vam núzhyn magazín | Then you need a shop.
+sort: Doctor or patient?
+  Doctor: Откройте рот! ; Дышите глубоко!
+  Patient: Мне больно. ; Это серьёзно?
+build: Put the words in order.
+  Дайте, пожалуйста, что-нибудь от кашля. | Dáytye, pazhálsta, shto-nibút’ at káshlya | Give me something for a cough, please.
+? In an emergency in Russia you call | 112 or 103 | 911 only | 999 | 555 | 103 is the ambulance; 112 takes all calls.
+
+= Healthy life | Спорт, сон, баня. | texts
+voc: Health
+  здоровый | zdaróvyy | healthy
+  заниматься спортом | zanimátsa spórtam | to do sports
+  бегать | byégat’ | to run
+  овощи | óvashchi | vegetables
+  фрукты | frúkty | fruit
+  баня | bánya | (steam) bathhouse
+  привычка | privýchka | habit
+  вредный | vryédnyy | harmful
+read: Grandfather's rules
+  Моему дедушке девяносто лет, и он никогда не болеет. | Mayimú dyédushkye divinósta lyet, i on nikagdá ni balyéyit | My grandfather is ninety, and he is never ill.
+  Он встаёт в шесть, делает зарядку и ест кашу. | On fstayót f shest’, dyélayit zaryátku i yest káshu | He gets up at six, does his exercises and eats porridge.
+  По субботам он ходит в баню, а потом пьёт чай с мёдом. | Pa subbótam on khódit v bányu, a patóm p’yot chay s myódam | On Saturdays he goes to the bathhouse and then drinks tea with honey.
+  «Главное, — говорит он, — не читать о болезнях перед сном». | “Glávnaye, — gavarít on, — ni chitát’ a balyéznikh pyérit snom” | “The main thing,” he says, “is not to read about illnesses before sleep.”
+sort: Good or bad for you?
+  Good: овощи ; сон ; зарядка
+  Bad: курить ; сидеть весь день
+match: Match the time and the habit.
+  в шесть утра = зарядка
+  по субботам = баня
+  после бани = чай с мёдом
+  перед сном = никаких болезней в книгах
+gap: Choose the form.
+  Я занимаюсь [спортом]. | спорт | спорту = I do sports.
+  Чай с [мёдом]. | мёд | мёда = Tea with honey.
+build: Put the words in order.
+  По субботам он ходит в баню. | Pa subbótam on khódit v bányu | On Saturdays he goes to the bathhouse.
+? After the bath one wishes: | С лёгким паром! | С Новым годом! | Приятного аппетита! | Спокойной ночи! | “With light steam!”
+
+= Look back: a sick note | Body, pain, advice. | read
+voc: In the note
+  справка | spráfka | certificate, note
+  болеть | balyét’ | to be ill; to hurt
+  отсутствовать | atsútstvavat’ | to be absent
+  почерк | póchirk | handwriting
+  подписаться | patpisátsa | to sign
+read: Dear teacher
+  «Уважаемая Нина Ивановна! Саша вчера не был в школе, потому что у него болел живот. | “Uvazháyimaya Nína Ivánavna! Sásha fchirá ni byl f shkólye, patamú shto u nivó balyél zhyvót | “Dear Nina Ivanovna! Sasha was not at school yesterday because he had a stomachache.
+  Сегодня ему лучше, но он не может писать контрольную. | Sivódnya yimú lúchshe, no on ni mózhyt pisát’ kantról’nuyu | Today he is better, but he cannot write the test.
+  С уважением, моя мама». | S uvazhéniyim, mayá máma” | Respectfully, my mom.”
+  Учительница прочитала и засмеялась: «Передай своей маме, что у неё очень красивый почерк». | Uchítil’nitsa prachitála i zasmiyálas’: “Piridáy svayéy mámye, shto u niyó óchin’ krasívyy póchirk” | The teacher read it and laughed: “Tell your mom that she has very beautiful handwriting.”
+gap: Choose the form.
+  У него болел [живот]. | живота | животом = His belly hurt.
+  [Ему] лучше. | Он | Его = He is better.
+match: Match the part of the letter and the words.
+  opening = Уважаемая Нина Ивановна!
+  reason = потому что у него болел живот
+  request = он не может писать контрольную
+  end = С уважением
+sort: True or false?
+  True: Записку написал Саша. ; Саша не хочет писать тест.
+  False: Записку написала мама. ; У Саши болела голова.
+? Which words gave him away? | «моя мама» | «вчера» | «живот» | «С уважением» | Whose mom? The writer's!
+build: Put the words in order.
+  Вчера у него болел живот. | Fchirá u nivó balyél zhyvót | Yesterday he had a stomachache.
+order: Put the story in order.
+  Саша не был в школе.
+  Он написал записку.
+  Учительница прочитала её.
+  Она засмеялась.
+
+= House and flat | Комната, кухня, балкон. | words
+Count of the floors begins at the street: **первый этаж** is the ground floor. A *двухкомнатная* flat has two rooms, the kitchen not counted.
+voc: The home
+  гостиная | gastínaya | living room
+  спальня | spál’nya | bedroom
+  ванная | vánnaya | bathroom
+  балкон | balkón | balcony
+  лестница | lyésnitsa | stairs
+  двор | dvor | yard
+  крыша | krýsha | roof
+  однокомнатная квартира | adnakómnatnaya kvartíra | one-room apartment
+match: Match the act and the room.
+  спать = в спальне
+  готовить = на кухне
+  мыться = в ванной
+  принимать гостей = в гостиной
+order: From bottom to top.
+  подвал
+  первый этаж
+  второй этаж
+  крыша
+gap: Choose the form.
+  Мы живём на [пятом] этаже. | пятый | пятого = We live on the fifth floor.
+  Дети играют во [дворе]. | двор | двора = The children play in the yard.
+sort: в or на?
+  в: спальне ; ванной ; гостиной
+  на: кухне ; балконе ; пятом этаже
+talk: The flat
+  Tom: Сколько у вас комнат? | Skól’ka u vas kómnat? | How many rooms do you have?
+  Olga: Две. И кухня. | Dvye. I kúkhnya | Two. And the kitchen.
+  Tom: А где вы принимаете гостей? | A gdye vy prinimáyitye gastyéy? | And where do you receive guests?
+  Olga: На кухне. Всегда на кухне. | Na kúkhnye. Fsigdá na kúkhnye | In the kitchen. Always in the kitchen.
+build: Put the words in order.
+  Мы живём на первом этаже. | My zhyvyóm na pyérvam etazhé | We live on the ground floor.
+? первый этаж in American English is | the first floor | the second floor | the cellar | the roof | Same count as in America; different from Germany and England.
+
+= Furniture and order | Поставить, положить, повесить. | grammar
+**поставить** put upright, **положить** put flat, **повесить** hang: **куда?** with the object form. And then it **стоит, лежит, висит**: **где?**
+|куда?|где?
+|поставить на стол|стоит на столе
+|положить в сумку|лежит в сумке
+|повесить на стену|висит на стене
+voc: Things and acts
+  положить | palazhýt’ | to put (flat)
+  поставить | pastávit’ | to put (upright)
+  повесить | pavyésit’ | to hang
+  шкаф | shkaf | cupboard, wardrobe
+  диван | diván | sofa
+  полка | pólka | shelf
+  ковёр | kavyór | carpet
+  зеркало | zyérkala | mirror
+gap: Choose the form.
+  Поставь вазу на [стол]! | столе | стола = Put the vase on the table!
+  Ваза стоит на [столе]. | стол | стола = The vase is on the table.
+  Повесь пальто в [шкаф]! | шкафу | шкафа = Hang the coat in the wardrobe!
+match: Match the thing and the act.
+  книгу = положить
+  бутылку = поставить
+  картину = повесить
+  ребёнка = посадить на стул
+sort: куда or где?
+  куда: на полку ; в шкаф
+  где: на полке ; в шкафу
+talk: The new shelf
+  Lena: Куда повесить полку? | Kudá pavyésit’ pólku? | Where shall I hang the shelf?
+  Ivan: Над диваном. | Nat divánam | Above the sofa.
+  Lena: А если она упадёт? | A yésli aná upadyót? | And if it falls?
+  Ivan: Тогда поставим её на диван. | Tagdá pastávim yiyó na diván | Then we will put it on the sofa.
+build: Put the words in order.
+  Положи книгу на полку! | Palazhý knígu na pólku! | Put the book on the shelf!
+? A plate on the table, in Russian, | стоит | лежит always | висит | сидит | тарелка стоит, вилка лежит.
+
+= Housework | Мыть, стирать, убирать. | words
+voc: Chores
+  убирать | ubirát’ | to tidy up, to clean
+  мыть посуду | myt’ pasúdu | to do the dishes
+  стирать | stirát’ | to wash (clothes)
+  гладить | gládit’ | to iron; to stroke
+  пылесос | pylisós | vacuum cleaner
+  мусор | músar | trash
+  вынести мусор | výnisti músar | to take out the trash
+  грязный | gryáznyy | dirty
+  чистый | chístyy | clean
+match: Match the problem and the act.
+  грязная посуда = помыть
+  грязная рубашка = постирать
+  мятая рубашка = погладить
+  полное ведро = вынести мусор
+gap: Choose the verb.
+  Кто сегодня [моет] посуду? | стирает | гладит = Who is doing the dishes today?
+  Надо [вынести] мусор. | погладить | постирать = One has to take out the trash.
+sort: Clean or dirty?
+  Before: грязный ; мятый
+  After: чистый ; гладкий
+talk: Whose turn?
+  Mama: Дима, вынеси мусор! | Díma, výnisi músar! | Dima, take out the trash!
+  Dima: Я вчера выносил! | Ya fchirá vynasíl! | I took it out yesterday!
+  Mama: Мусор тоже новый. | Músar tózhe nóvyy | The trash is new, too.
+order: After dinner.
+  Мы поужинали.
+  Папа помыл посуду.
+  Дима вынес мусор.
+  Все пьют чай.
+build: Put the words in order.
+  Сегодня посуду моет папа. | Sivódnya pasúdu móyit pápa | Today Dad is doing the dishes.
+? «Я выносил» (imperfective) in Dima's mouth means | I have had my turn | the trash is still out | I will do it | I am doing it now | The act took place, once; its result is gone.
+
+= It does not work | Сломалось! | talk
+voc: Broken
+  сломаться | slamátsa | to break down
+  сломался | slamálsya | (it) broke (he-word)
+  не работает | ni rabótayit | is not working
+  починить | pachinít’ | to repair
+  мастер | mástir | repairman; master
+  кран | kran | faucet
+  отопление | ataplyéniye | heating
+  выключить | výklyuchit’ | to switch off
+  включить | fklyuchít’ | to switch on
+talk: The washing machine
+  Nina: У меня сломалась стиральная машина. | U minyá slamálas’ stirál’naya mashýna | My washing machine has broken down.
+  Master: Что она делает? | Shto aná dyélayit? | What does it do?
+  Nina: Ничего. В том и проблема. | Nichivó. F tom i prablyéma | Nothing. That is the problem.
+  Master: А вы её включили? | A vy yiyó fklyuchíli? | And did you switch it on?
+  Nina: ...Извините за звонок. | ...Izvinítye za zvanók | ...Sorry for the call.
+gap: Choose the form.
+  Лифт [сломался]. | сломалась | сломалось = The elevator has broken down.
+  Машина [сломалась]. | сломался | сломались = The car has broken down.
+  Радио не [работает]. | работают | работаю = The radio is not working.
+match: Match the trouble and the first step.
+  Капает кран. = позвонить мастеру
+  Темно. = включить свет
+  Пахнет дымом. = вызвать пожарных
+  Не работает лифт. = идти пешком
+sort: On or off?
+  On: включить ; открыть кран
+  Off: выключить ; закрыть кран
+order: The repair.
+  Кран капает.
+  Нина звонит мастеру.
+  Мастер чинит кран.
+  Кран не капает.
+build: Put the words in order.
+  У меня сломался телефон. | U minyá slamálsya tilifón | My telephone has broken.
+? “U меня сломался телефон”: who broke it? | it is left open: no one is blamed | I did it myself, and on purpose | my brother | the shop | У меня: it happened to me.
+
+= Look back: the new flat | Rooms, putting, repairs. | read
+voc: In the story
+  новоселье | navasyél’ye | housewarming
+  переезд | piriyést | move (house)
+  грузовик | gruzavík | truck
+  традиция | tradítsyya | tradition
+  порог | parók | threshold
+read: First comes the cat
+  В субботу у Кати новоселье. | F subbótu u Káti navasyél’ye | On Saturday Katya has her housewarming.
+  По старой традиции первой в новую квартиру входит кошка. | Pa stáray tradítsyi pyérvay v nóvuyu kvartíru fkhódit kóshka | By an old tradition the cat enters a new apartment first.
+  Все стояли на лестнице: Катя, друзья, диван и пианино. | Fsye stayáli na lyésnitse: Kátya, druz’yá, diván i pianína | Everybody stood on the stairs: Katya, friends, the sofa and the piano.
+  Мурка посмотрела на порог, села и начала мыться. | Múrka pasmatryéla na parók, silá i nachalá mýtsa | Murka looked at the threshold, sat down and began to wash.
+  Через час соседи принесли на лестницу чай. | Chéris chas sasyédi prinislí na lyésnitsu chay | After an hour the neighbors brought tea to the stairs.
+order: Put the story in order.
+  Все стоят на лестнице.
+  Мурка садится у порога.
+  Она моется.
+  Соседи приносят чай.
+gap: Choose the form.
+  Первой входит [кошка]. | кошку | кошке = The cat enters first.
+  Все стояли на [лестнице]. | лестницу | лестница = Everybody stood on the stairs.
+match: Match who and what.
+  Мурка = моется
+  Катя = ждёт
+  соседи = приносят чай
+  пианино = стоит на лестнице
+sort: True or false?
+  True: Кошка не спешит. ; Соседи добрые.
+  False: Диван уже в квартире. ; Мурка вошла сразу.
+? What did the cat give Katya without meaning to? | friends in the new house | a new sofa for the living room | a mouse | bad luck | Tea on the stairs with the neighbors.
+build: Put the words in order.
+  Первой в квартиру входит кошка. | Pyérvay f kvartíru fkhódit kóshka | The cat enters the apartment first.
+
+= School and university | Учиться, учить, изучать. | words
+**учиться** to be a pupil, to study somewhere; **учить** to learn by heart (or to teach); **изучать** to study a field.
+voc: Study
+  предмет | pridmyét | subject; object
+  экзамен | egzámin | exam
+  сдать экзамен | zdat’ egzámin | to pass an exam
+  оценка | atsénka | grade
+  домашнее задание | damáshniye zadániye | homework
+  каникулы | kaníkuly | (school) vacation
+  расписание | raspisániye | timetable
+  учить | uchít’ | to learn; to teach
+gap: Choose the verb.
+  Он [учится] в школе. | учит | изучает = He goes to school.
+  Она [изучает] физику в университете. | учится | учат = She studies physics at the university.
+  Я [учу] новые слова. | учусь | учится = I am learning new words.
+match: Match the subject and the matter.
+  математика = числа
+  история = прошлое
+  география = страны и реки
+  литература = книги
+order: From bad to excellent in a Russian school.
+  двойка
+  тройка
+  четвёрка
+  пятёрка
+sort: Glad or sorry?
+  Glad: каникулы ; пятёрка
+  Sorry: двойка ; контрольная
+talk: The report
+  Papa: Что ты получил по математике? | Shto ty paluchíl pa matimátikye? | What did you get in math?
+  Dima: Два. | Dva | A two.
+  Papa: Почему? | Pachimú? | Why?
+  Dima: Учитель спросил, сколько будет два и три, и я сказал: шесть. | Uchítil’ sprasíl, skól’ka búdit dva i tri, i ya skazál: shest’ | The teacher asked how much two and three is, and I said: six.
+  Papa: Это правильно за две оценки: два и два! | Éta právil’na za dvye atsénki: dva i dva! | That is worth two grades: a two and a two!
+build: Put the words in order.
+  Она сдала экзамен на пятёрку. | Aná zdalá egzámin na pityórku | She passed the exam with an A.
+? сдавать экзамен and сдать экзамен: | to take it, to pass it | to pass it, to fail it | to write it, to read it | no difference | Doing and done: Он сдавал, но не сдал.
+
+= At work | Работа, начальник, зарплата. | words
+voc: Work
+  начальник | nachál’nik | boss
+  коллега | kallyéga | colleague
+  зарплата | zarpláta | salary
+  совещание | savishchániye | meeting
+  перерыв | pirirýf | break
+  командировка | kamandirófka | business trip
+  уволиться | uvólitsa | to quit (a job)
+  офис | ófis | office
+match: Match the word and the sense.
+  перерыв = twenty minutes for tea
+  отпуск = weeks by the sea
+  зарплата = money at the end of the month
+  командировка = a trip for the firm
+gap: Choose the form.
+  У нас [совещание] в десять. | совещания | совещанию = We have a meeting at ten.
+  Он в [командировке]. | командировка | командировку = He is on a business trip.
+talk: Monday
+  Viktor: Почему вы спите на работе? | Pachimú vy spítye na rabótye? | Why are you sleeping at work?
+  Ivan: Извините! Дома маленький ребёнок. | Izvinítye! Dóma málin’kiy ribyónak | Sorry! There's a small child at home.
+  Viktor: Не даёт спать? | Ni dayót spat’? | Doesn't it let you sleep?
+  Ivan: Даёт. Но здесь тише. | Dayót. No zdyes’ tíshe | It does. But it is quieter here.
+order: The day.
+  прийти на работу
+  прочитать почту
+  провести совещание
+  пойти на обед
+  уйти домой
+sort: Glad or sorry?
+  Glad: отпуск ; премия
+  Sorry: совещание в пятницу вечером ; потерять работу
+build: Put the words in order.
+  У нас совещание в десять часов. | U nas savishchániye v dyésit’ chasóf | We have a meeting at ten o'clock.
+? «Я на работе» and «Я в работе»: which says where you are? | на работе | в работе | both | neither | работа takes на.
+
+= The interview | Расскажите о себе. | talk
+voc: Applying
+  резюме | rizyumyé | resume
+  опыт работы | ópyt rabóty | work experience
+  собеседование | sabisyédavaniye | job interview
+  образование | abrazavániye | education
+  вакансия | vakánsiya | vacancy
+  ответственный | atvyétstvinnyy | responsible
+  общительный | apshchítil’nyy | sociable
+  требуется | tryébuyitsa | is wanted, is required
+talk: Night guard
+  Olga: Расскажите о себе. | Rasskazhýtye a sibyé | Tell me about yourself.
+  Boris: Я ответственный. На прошлой работе, если что-то случалось, всегда говорили, что я ответственный. | Ya atvyétstvinnyy. Na próshlay rabótye, yésli shto-to sluchálas’, fsigdá gavaríli, shto ya atvyétstvinnyy | I am responsible. At my last job, whenever something happened, they always said that I was responsible.
+  Olga: Почему вы хотите работать ночью? | Pachimú vy khatítye rabótat’ nóch’yu? | Why do you want to work at night?
+  Boris: Днём я сплю. | Dnyom ya splyu | In the daytime I sleep.
+gap: Choose the form.
+  Расскажите о [себе]! | себя | собой = Tell me about yourself!
+  У меня [большой] опыт. | большая | большое = I have much experience.
+  Требуется [повар]. | повара бы | поваром = A cook is wanted.
+match: Match the question and the good answer.
+  Какое у вас образование? = Я окончил университет.
+  Есть ли у вас опыт? = Да, три года в банке.
+  Когда вы можете начать? = С первого июня.
+  Почему вы выбрали нас? = Мне интересна ваша работа.
+sort: Say it or not?
+  Say: Я быстро учусь. ; Я люблю свою работу.
+  Not: А спать можно? ; Мой начальник был глупый.
+order: The way to the job.
+  найти вакансию
+  послать резюме
+  прийти на собеседование
+  начать работать
+build: Put the words in order.
+  У меня есть опыт работы. | U minyá yest’ ópyt rabóty | I have work experience.
+? Boris uses ответственный in the sense of | guilty | careful | punctual | sleepy | Responsible for the damage!
+
+= Letters and messages | Уважаемый, дорогой. | texts
+|Formal|Friendly
+|Уважаемый Иван Петрович!|Дорогой Саша! Привет, Лена!
+|Уважаемая Анна Ивановна!|Дорогая бабушка!
+|С уважением,|Обнимаю, Целую (family)
+> After the greeting stands an **exclamation mark**, and the next word begins with a capital.
+voc: In a letter
+  уважаемый | uvazháyimyy | dear, respected (man)
+  с уважением | s uvazhéniyim | respectfully, yours sincerely
+  сообщите, пожалуйста | saapshchítye, pazhálsta | please let me know
+  благодарю вас | blagadaryú vas | I thank you
+  приложение | prilazhéniye | attachment; app
+  жду ответа | zhdu atvyéta | awaiting your answer
+sort: Formal or friendly?
+  Formal: Уважаемая Нина Ивановна! ; Благодарю вас.
+  Friendly: Привет, Маша! ; Пока! ; Обнимаю!
+read: To the language school
+  Уважаемые господа! | Uvazháyimyye gaspadá! | Dear Sir or Madam,
+  Меня интересует ваш вечерний курс русского языка. | Minyá intirisúyit vash vichérniy kurs rússkava yizyká | I am interested in your evening Russian course.
+  Сообщите, пожалуйста, когда он начинается и сколько стоит. | Saapshchítye, pazhálsta, kagdá on nachináyitsa i skól’ka stóit | Please let me know when it begins and how much it costs.
+  С уважением, Том Миллер | S uvazhéniyim, Tom Míllir | Yours sincerely, Tom Miller
+order: The parts of a formal letter.
+  Уважаемая Анна Ивановна!
+  Я пишу вам, потому что…
+  Сообщите, пожалуйста…
+  С уважением
+gap: Choose the word.
+  [Уважаемый] Иван Петрович! | Уважаемая | Уважение = Dear Ivan Petrovich,
+  С [уважением], Том Миллер | уважение | уважения = Yours sincerely, Tom Miller
+match: Match the purpose and the sentence.
+  asking = Сообщите, пожалуйста…
+  thanking = Благодарю вас за письмо.
+  excusing = К сожалению, я не смогу прийти.
+  closing = С уважением
+build: Put the words in order.
+  Благодарю вас за быстрый ответ. | Blagadaryú vas za býstryy atvyét | Thank you for the quick answer.
+? How do you address your friend's teacher, Petrov, whose father was Ivan? | Name and father's name: Пётр Иванович | Петров! | Господин Пётр! | Привет, Петя! | First name plus father's name is the polite form.
+
+= Look back: the first working day | Study, work, letters. | read
+voc: In the story
+  стажёр | stazhór | trainee
+  кофемашина | kafimashýna | coffee machine
+  кнопка | knópka | button
+  документ | dakumyént | document
+  уничтожать | unishtazhát’ | to destroy
+read: The machine
+  Поздно вечером директор стоял перед машиной с документом в руках. | Pózna vyéchiram diryéktar stayál pyérit mashýnay z dakumyéntam v rukákh | Late in the evening the director stood in front of a machine with a document in his hands.
+  «Это очень важный документ, — сказал он новому стажёру. — Вы умеете работать с этой машиной?» | “Éta óchin’ vázhnyy dakumyént, — skazál on nóvamu stazhóru. — Vy umyéyitye rabótat’ s étay mashýnay?” | “This is a very important document,” he said to the new trainee. “Can you work this machine?”
+  «Конечно!» Саша включил машину и вставил документ. | “Kanyéshna!” Sásha fklyuchíl mashýnu i fstávil dakumyént | “Of course!” Sasha switched on the machine and put in the document.
+  «Отлично! — сказал директор. — Мне нужна только одна копия». | “Atlíchna! — skazál diryéktar. — Mnye nuzhná tól’ka adná kópiya” | “Great!” said the director. “I need only one copy.”
+  Но это была машина, которая уничтожает бумаги. | No éta bylá mashýna, katóraya unishtazháyit bumági | But it was the machine that destroys papers.
+order: Put the story in order.
+  Директор стоит перед машиной.
+  Он просит помощи.
+  Саша включает машину.
+  Документа больше нет.
+gap: Choose the form.
+  Он стоял перед [машиной]. | машину | машина = He stood in front of the machine.
+  Мне нужна [одна] копия. | один | одно = I need one copy.
+match: Match the person and the mistake.
+  директор = не прочитал надпись
+  Саша = не спросил
+  машина = работала правильно
+  документ = не имел копии
+sort: Which case?
+  Dative: стажёру ; мне
+  Instrumental: перед машиной ; с документом
+? What does the story teach? | ask before you press the button | never work late in the evening | buy better machines | copy every page twice | «Вы умеете?» «Конечно!»
+build: Put the words in order.
+  Мне нужна только одна копия. | Mnye nuzhná tól’ka adná kópiya | I need only one copy.
+
+= Feasts of the year | Новый год, Масленица. | words
+**С** + instrumental: *С Новым годом! С праздником! С днём рождения!* (I congratulate you with …)
+voc: Feasts
+  праздник | práznik | feast, holiday
+  Новый год | Nóvyy got | New Year
+  Рождество | Razhdistvó | Christmas
+  Масленица | Máslinitsa | Pancake Week
+  Пасха | Páskha | Easter
+  поздравлять | pazdravlyát’ | to congratulate
+  подарок | padárak | present
+  С праздником! | S práznikam! | happy holiday!
+match: Match the feast and the custom.
+  Новый год = ёлка и Дед Мороз
+  Масленица = блины
+  Пасха = крашеные яйца
+  первое сентября = цветы для учителя
+order: Through the year.
+  Рождество, 7 января
+  Масленица
+  Пасха
+  День знаний, 1 сентября
+gap: Choose the form.
+  С [Новым годом]! | Новый год | Нового года = Happy New Year!
+  С днём [рождения]! | рождение | рождению = Happy birthday!
+read: Seven days of pancakes
+  В конце зимы в России празднуют Масленицу. | F kantsé zímy v Rassíi práznuyut Máslinitsu | At the end of winter Russia celebrates Maslenitsa.
+  Всю неделю люди пекут блины, круглые и жёлтые, как солнце. | Fsyu nidyélyu lyúdi pikút bliný, krúglyye i zhóltyye, kak sóntse | All week people bake pancakes, round and yellow like the sun.
+  В последний день все просят друг у друга прощения. | F paslyédniy dyen’ fsye prósit druk u drúga prashchéniya | On the last day all ask each other for forgiveness.
+sort: Winter or spring?
+  Winter: Новый год ; Рождество
+  Spring: Пасха ; День Победы
+build: Put the words in order.
+  Поздравляю вас с праздником! | Pazdravlyáyu vas s práznikam! | I wish you a happy holiday!
+? Why is Russian Christmas on January 7? | the Church keeps the old calendar | it is a mistake in the printed calendars | the post was slow | winter begins later there | December 25 of the old calendar.
+talk: Midnight
+  Masha: С Новым годом! | S Nóvym gódam! | Happy New Year!
+  Dima: С новым счастьем! | S nóvym shchást’yim! | And new happiness!
+  Masha: Что ты пожелал? | Shto ty pazhylál? | What did you wish for?
+  Dima: Чтобы салата хватило до вечера. | Shtóby saláta khvatíla da vyéchira | That the salad should last till evening.
+
+= Feasts of other faiths and peoples | Курбан-байрам, Навруз. | texts
+In Russia live almost two hundred peoples: Tatars, Bashkirs, Chuvash, Chechens, Yakuts and many more. Kazan has a mosque and a cathedral inside one kremlin.
+voc: Many peoples
+  народ | narót | people, nation
+  мечеть | michét’ | mosque
+  церковь | tsérkaf’ | church
+  Ураза-байрам | Uráza-bayrám | Eid al-Fitr
+  угощать | ugashchát’ | to treat (to food)
+  уважать | uvazhát’ | to respect
+  вера | vyéra | faith
+read: Two neighbors in Kazan
+  Ольга и Амина живут в одном доме в Казани. | Ól’ga i Amína zhyvút v adnóm dómye f Kazáni | Olga and Amina live in the same house in Kazan.
+  На Пасху Ольга приносит Амине кулич, а на праздник после Рамадана Амина угощает Ольгу чак-чаком. | Na Páskhu Ól’ga prinósit Amínye kulích, a na práznik póslye Ramadána Amína ugashcháyit Ól’gu chak-chákam | At Easter Olga brings Amina a kulich, and at the feast after Ramadan Amina treats Olga to chak-chak.
+  Дети в этом доме знают все праздники. | Dyéti v étam dómye znáyut fsye prázniki | The children in this house know all the feasts.
+  «У нас, — говорит Дима, — самый сладкий дом в городе». | “U nas, — gavarít Díma, — sámyy slátkiy dom v góradye” | “Ours,” says Dima, “is the sweetest house in the city.”
+match: Match the cake and the feast.
+  кулич = Пасха
+  блины = Масленица
+  чак-чак = татарский праздник
+  торт = день рождения
+gap: Choose the form.
+  Ольга приносит [Амине] кулич. | Амина | Амину = Olga brings Amina a kulich.
+  Амина угощает [Ольгу]. | Ольга | Ольге = Amina treats Olga.
+sort: House of prayer or food?
+  Prayer: мечеть ; церковь
+  Food: кулич ; чак-чак
+order: Through the year in their house.
+  Рождество
+  Масленица
+  Пасха
+  первое сентября
+? Why is it the sweetest house? | every feast brings its cakes | sugar is cheap there all year | a baker lives below | the children buy sweets | Four faiths, forty cakes.
+build: Put the words in order.
+  Соседи угощают друг друга. | Sasyédi ugashcháyut druk drúga | The neighbors treat each other.
+talk: At the door
+  Olga: С праздником, Амина! | S práznikam, Amína! | Happy feast, Amina!
+  Amina: Спасибо! Заходите, чай уже готов. | Spasíba! Zakhadítye, chay uzhé gatóf | Thank you! Come in, the tea is ready.
+
+= Guests | В гостях хорошо. | talk
+**идти в гости** go visiting; **быть в гостях** be on a visit; **к кому?** to whom.
+voc: Guests
+  идти в гости | ittí v gósti | to go visiting
+  в гостях | v gastyákh | on a visit
+  проходите! | prakhadítye! | come in!
+  угощайтесь! | ugashcháytis’! | help yourself!
+  приглашение | priglashéniye | invitation
+  хозяйка | khazyáyka | hostess
+  тост | tost | toast (speech)
+  тапочки | tápachki | slippers
+talk: At the door
+  Olga: Проходите! Вот тапочки. | Prakhadítye! Vot tápachki | Come in! Here are slippers.
+  Tom: Спасибо. Это вам. | Spasíba. Éta vam | Thank you. This is for you.
+  Olga: Какие красивые цветы! Раз, два, три, четыре... | Kakíye krasívyye tsvitý! Ras, dva, tri, chitýrye | What beautiful flowers! One, two, three, four...
+  Tom: Шесть! | Shest’! | Six!
+  Olga: Подождите. Один я поставлю отдельно. | Padazhdítye. Adín ya pastávlyu addyél’na | Wait. I'll put one separately.
+order: The evening.
+  Проходите!
+  Вот тапочки.
+  Садитесь за стол!
+  Угощайтесь!
+  Приходите ещё!
+gap: Choose the form.
+  Мы идём в гости к [Ольге]. | Ольга | Ольгу = We are going to visit Olga.
+  Вчера мы были в [гостях]. | гости | гостей = Yesterday we were on a visit.
+match: Match the moment and the words.
+  The guest enters. = Проходите!
+  The food is on the table. = Угощайтесь!
+  The guest leaves. = Приходите ещё!
+  The guest gives flowers. = Это вам!
+sort: Guest or hostess?
+  Guest: Спасибо за приглашение! ; Всё очень вкусно!
+  Hostess: Садитесь! ; Ещё кусочек?
+build: Put the words in order.
+  Спасибо за приглашение! | Spasíba za priglashéniye! | Thank you for the invitation!
+? Why did Olga take one flower out? | an even number is for funerals | it was broken | she had a small vase | it was yellow | Always give an odd number: three, five, seven.
+
+= Making peace | Прости, я был неправ. | talk
+voc: Peace
+  ссориться | ssóritsa | to quarrel
+  помириться | pamirítsa | to make up
+  прости | prastí | forgive me (friend)
+  простите | prastítye | forgive me (polite)
+  я был неправ | ya byl nipráf | I was wrong (man)
+  виноват | vinavát | guilty, to blame (man)
+  обижаться | abizhátsa | to be offended
+  ничего страшного | nichivó stráshnava | no harm done
+talk: The broken cup
+  Sasha: Прости, я разбил твою чашку. | Prastí, ya razbíl tvayú cháshku | Forgive me, I broke your cup.
+  Masha: Мою любимую?! | Mayú lyubímuyu?! | My favorite one?!
+  Sasha: Я виноват. Вот новая. | Ya vinavát. Vot nóvaya | It is my fault. Here is a new one.
+  Masha: Ничего страшного. Чашки бьются к счастью. | Nichivó stráshnava. Cháshki b’yútsa k shchást’yu | No harm done. Cups break for good luck.
+  Sasha: Правда? Тогда я разбил две. | Právda? Tagdá ya razbíl dvye | Really? Then I broke two.
+order: From quarrel to peace.
+  Они поссорились.
+  Он подумал.
+  Он сказал: «Прости».
+  Они помирились.
+gap: Choose the form.
+  [Простите], я опоздал. | Прощать | Простил = Forgive me, I am late.
+  Анна сказала: я была [неправа]. | неправ | неправы = Anna said: I was wrong.
+match: Match the words and their force.
+  Извините! = one stepped on a foot
+  Простите меня. = one is truly sorry
+  Ничего страшного. = it is forgiven
+  Я обиделся. = it still hurts
+sort: Peace or quarrel?
+  Peace: Давай помиримся! ; Я был неправ.
+  Quarrel: Ты всегда так! ; Мне всё равно!
+build: Put the words in order.
+  Прости, я был неправ. | Prastí, ya byl nipráf | Forgive me, I was wrong.
+? A bad peace is better than | a good quarrel | a new cup | a long letter | a cold soup | Proverb: Худой мир лучше доброй ссоры.
+
+= Look back: the feast in the yard | All of Stage 2. | texts
+voc: In the story
+  двор | dvor | yard
+  скамейка | skamyéyka | bench
+  вместе | vmyéstye | together
+  познакомиться | paznakómitsa | to get to know
+  отключить | atklyuchít’ | to cut off, to switch off
+read: The night without light
+  Раньше соседи в нашем доме почти не здоровались. | Rán’she sasyédi v náshym dómye pachtí ni zdaróvalis’ | In the past the neighbors in our house hardly said hello.
+  Однажды зимой в доме отключили свет, и лифт остановился. В лифте были Виктор и Нина Ивановна. | Adnázhdy zimóy v dómye atklyuchíli svyet, i lift astanavílsya. V líftye býli Víktar i Nína Ivánavna | One winter day the power was cut in the house, and the elevator stopped. In the elevator were Viktor and Nina Ivanovna.
+  Все вышли на лестницу со свечами, принесли чай, и Виктор играл на гитаре прямо в лифте. | Fsye výshli na lyésnitsu sa svichámi, prinislí chay, i Víktar igrál na gitárye pryáma v líftye | Everyone came out on the stairs with candles, brought tea, and Viktor played the guitar right in the elevator.
+  Через два часа дали свет. Но никто не ушёл. | Chéris dva chasá dáli svyet. No niktó ni ushól | After two hours the power came back. But nobody left.
+  С тех пор мы каждый год празднуем День лифта. | S tyekh por my kázhdyy got práznuyim Dyen’ lífta | Since then we celebrate Elevator Day every year.
+order: Put the story in order.
+  Соседи не здороваются.
+  Свет гаснет.
+  Лифт останавливается.
+  Все пьют чай на лестнице.
+  Они празднуют День лифта.
+gap: Choose the form.
+  Все вышли со [свечами]. | свечи | свечам = Everyone came out with candles.
+  Через два [часа] дали свет. | часов | час = After two hours the power came back.
+match: Match the case and the example.
+  genitive = в доме не было света
+  dative = Нине Ивановне было весело
+  instrumental = со свечами
+  prepositional = в лифте
+sort: Before or after that night?
+  Before: почти не здоровались
+  After: праздник каждый год ; знают друг друга
+? What does the house celebrate? | a night of trouble that made friends | the birthday of Viktor and Nina Ivanovna | the new elevator | the end of winter | День лифта.
+build: Put the words in order.
+  С тех пор мы празднуем вместе. | S tyekh por my práznuyim vmyéstye | Since then we celebrate together.

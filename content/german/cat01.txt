@@ -1,0 +1,612 @@
+= You know more than you think | Read words that German and English share. | read
+German and English are cousins. Read every letter: nothing is silent at the end. Every **noun** has a capital letter.
+voc: Cousins
+  Haus | house
+  Hand | hand
+  Wasser | water | ~w sounds like v
+  Brot | bread
+  Milch | milk
+  Buch | book
+  Finger | finger
+match: Match the German word and its cousin.
+  Haus = house
+  Wasser = water
+  Milch = milk
+  Buch = book
+spell: Spell the word.
+  Hand | hand
+  Brot | bread
+gap: Choose the word.
+  Das ist [Wasser]. | Hand | Buch = That is water.
+sort: Food and drink, or not?
+  Yes: Brot ; Milch
+  No: Haus ; Buch
+? Why is Haus written with a capital H? | every noun has one | it begins a sentence | it is a name | it is an old word | Der Tisch, die Hand, das Brot: always.
+
+= The vowels | Long and short a, e, i, o, u. | read
+Five clear vowels: **a** as in father, **e** as in day (without the y), **i** as in see, **o** as in no (one sound), **u** as in rule. Before two consonants they are **short**: *Bett, Mann*.
+|Long|Short
+|Name|Mann
+|Tee|Bett
+|Kino|Kind
+|Brot|Kopf
+|gut|Mutter
+voc: Long or short?
+  Tee | tea
+  Bett | bed
+  Mann | man
+  Name | name
+  Kino | movie theater
+  Kopf | head
+  gut | good
+sort: Is the vowel long or short?
+  Long: Tee ; Name ; gut
+  Short: Bett ; Mann ; Kopf
+spell: Spell the word.
+  Bett | bed
+  Name | name
+match: Match the word and the place.
+  Bett = where one sleeps
+  Kino = where one sees a film
+  Tee = in a cup
+  Kopf = under a hat
+? A vowel before a double consonant is | short | long | silent | said through the nose | Bett, Mann, Mutter.
+
+= W, V, Z, S, J | Letters that sound different. | read
+glyphs: Watch out
+  w | v, as in very | Wasser, wo
+  v | f, as in far | Vater, vier
+  z | ts, as in cats | Zeit, zehn
+  s before a vowel | z, as in zoo | Sonne, sie
+  j | y, as in yes | ja, Jahr
+voc: Say them
+  Vater | father
+  Wein | wine
+  Zeit | time
+  Sonne | sun
+  Jahr | year
+  vier | four
+  ja | yes
+match: Match the letter and its sound.
+  w = v
+  v = f
+  z = ts
+  j = y
+gap: Choose the letter.
+  [V]ater | W | F = father
+  [Z]eit | S | T = time
+  [J]ahr | Y | G = year
+spell: Spell the word.
+  Vater | father
+  Sonne | sun
+sort: First sound f or v?
+  f: Vater ; vier ; Finger
+  v: Wasser ; Wein
+? Volkswagen begins with the sound | f | v, as in English | w | p | Folks-vahgen: v is f, w is v.
+
+= Ei, ie, au, eu | Pairs of vowels. | read
+**ei** is *eye*; **ie** is *ee*. The trick: say the English name of the **second** letter. **au** is *ow*; **eu** and **äu** are *oy*.
+glyphs: Pairs
+  ei | eye | mein, drei
+  ie | ee | sie, hier
+  au | ow, as in now | Haus, blau
+  eu | oy, as in boy | neu, Freund
+voc: Read
+  mein | my
+  drei | three
+  hier | here
+  blau | blue
+  neu | new
+  Freund | friend
+  Liebling | darling, favorite
+gap: Choose the vowels.
+  dr[ei] | ie | eu = three
+  h[ie]r | ei | au = here
+  n[eu] | au | ei = new
+match: Match the pair and the sound.
+  ei = eye
+  ie = ee
+  au = ow
+  eu = oy
+spell: Spell the word.
+  Freund | friend
+  drei | three
+? Wein and Wien: which is the city? | Wien, said veen | Wein, said vine | both, it depends on the country | neither of them, both are drinks | Wein is wine, Wien is Vienna.
+
+= Look back: read a shop street | Signs you can read now. | read
+voc: Signs
+  Bäckerei | bakery
+  Apotheke | pharmacy
+  Bank | bank; bench
+  Post | post office
+  Hotel | hotel
+  Eingang | entrance
+  Ausgang | exit
+match: Match the need and the sign.
+  bread = Bäckerei
+  a headache = Apotheke
+  a stamp = Post
+  a bed for one night = Hotel
+sort: Which vowel sound?
+  eye: mein ; drei ; Eingang
+  ow: Haus ; Ausgang ; blau
+  ee: hier ; Wien
+gap: Choose the letters.
+  [Aus]gang | Ein | An = exit
+  [Ein]gang | Aus | Ab = entrance
+spell: Spell the word.
+  Post | post office
+  Bank | bank; bench
+order: Your way to a bed.
+  Eingang
+  Hotel
+  Bett
+  Kopf auf das Kissen
+? You want to leave the building. You look for | Ausgang | Eingang | Apotheke | Bäckerei | aus: out; ein: in.
+
+= Ä, Ö, Ü | Three letters with dots. | read
+**ä**: like e in *bed*. **ö**: say *e* and round your lips. **ü**: say *ee* and round your lips. The dots change the word: *schon* already, *schön* beautiful.
+glyphs: Umlauts
+  ä | e, as in bed | Käse, Mädchen
+  ö | e with round lips | schön, hören
+  ü | ee with round lips | Tür, fünf
+voc: Read
+  Käse | cheese
+  Mädchen | girl
+  schön | beautiful
+  hören | to hear
+  Tür | door
+  fünf | five
+  grün | green
+gap: Choose the letter.
+  T[ü]r | u | ö = door
+  sch[ö]n | o | ü = beautiful
+  K[ä]se | a | e = cheese
+match: Match the word and its meaning.
+  schon = already
+  schön = beautiful
+  Mutter = mother
+  Mütter = mothers
+spell: Spell the word.
+  grün | green
+  Mädchen | girl
+  hören | to hear
+? No ü on your keyboard? Write | ue | u | y | uu | Müller, Mueller; ä is ae, ö is oe.
+
+= Ch and ß | Ich, Buch, Straße. | read
+**ch** after a, o, u, au: in the throat, *Buch, Nacht*. After all others: a hiss like a long h in *huge*, *ich, Milch*. **ß** is a sharp s after a long vowel: *Straße*.
+glyphs: Two sounds of ch, and ß
+  ach | kh, in the throat | Nacht, Buch
+  ich | a soft hiss | ich, nicht
+  ß | sharp s | Straße, groß
+voc: Read
+  ich | I
+  nicht | not
+  Nacht | night
+  acht | eight
+  Straße | street
+  groß | big
+  heißen | to be called
+sort: Throat or hiss?
+  Throat: Nacht ; Buch ; acht
+  Hiss: ich ; nicht ; Milch
+gap: Choose the letters.
+  Na[ch]t | sch | ck = night
+  gro[ß] | z | sch = big
+spell: Spell the word.
+  Straße | street
+  nicht | not
+  acht | eight
+match: Match the opposites and pairs.
+  Nacht = Tag
+  groß = klein
+  ich = du
+  ja = nein
+? ß tells you that the vowel before it is | long | short | silent | an umlaut | Straße (long) but Wasser (short). In Switzerland one writes ss for both.
+
+= Sch, sp, st | Schule, Sport, Stadt. | read
+**sch** is *sh*. At the start of a word **sp** and **st** are said *shp* and *sht*.
+voc: Read
+  Schule | school
+  Tisch | table
+  Sport | sport
+  Stadt | city
+  Stein | stone
+  sprechen | to speak
+  schlafen | to sleep
+  Fenster | window | ~in the middle: plain st
+sort: Is there a sh sound?
+  Yes: Schule ; Stadt ; Sport
+  No: Fenster ; Haus ; Post
+gap: Choose the letters.
+  [Sch]ule | Sh | Ch = school
+  [St]adt | Scht | Sd = city
+spell: Spell the word.
+  Tisch | table
+  Stein | stone
+  Schule | school
+match: Match the word and the thing one does there or with it.
+  Schule = learn
+  Tisch = eat
+  Bett = sleep
+  Fenster = look out
+? Stein is said | shtine | steen | stain | tstine | st at the start: sht; ei: eye.
+
+= Falling voices and the r | Tag, Hund, Vater. | read
+At the end of a word **b, d, g** lose their voice: *Tag* tahk, *Hund* hunt, *gelb* gelp. **-ig** is said *-ich*. **-er** at the end is a weak *a*: *Vater* fahta.
+voc: Listen to the end
+  Tag | day
+  Hund | dog
+  gelb | yellow
+  Berg | mountain
+  Kind | child
+  zwanzig | twenty
+  Mutter | mother
+match: Match the letter and what is heard at the end.
+  b = p
+  d = t
+  g = k
+  -ig = -ich
+  -er = a weak a
+gap: Choose the letter.
+  Hun[d] | t | dt = dog
+  Ta[g] | k | ck = day
+spell: Spell the word.
+  Kind | child
+  Berg | mountain
+sort: Color, person or animal?
+  Color: gelb ; blau ; grün
+  Person: Kind ; Mutter
+  Animal: Hund ; Katze
+? In Hunde (dogs) the d is | a true d again, for a vowel follows | still a t, as in the single form | silent, for it stands in the middle | said like the English th | Only the end of the word takes the voice away.
+
+= Look back: a tongue walk | All sounds in one place. | read
+voc: Long words, short steps
+  Kühlschrank | refrigerator | ~kühl cool + Schrank cupboard
+  Handschuh | glove | ~a hand shoe
+  Streichholz | match (for fire)
+  zwölf | twelve
+  Flugzeug | airplane | ~a flying thing
+  Schmetterling | butterfly
+match: Match the parts and the whole.
+  Hand + Schuh = Handschuh
+  kühl + Schrank = Kühlschrank
+  Flug + Zeug = Flugzeug
+  Haus + Tür = Haustür
+sort: How many sounds sh?
+  One: Schule ; Handschuh
+  None: Flugzeug ; zwölf
+spell: Spell the word.
+  zwölf | twelve
+  Flugzeug | airplane
+gap: Choose the word.
+  Hand + Schuh = Hand[schuh] | hut | buch = glove
+? A Handschuh is a shoe for | the hand | the house | the foot of a child | a horse | German builds words like bricks.
+order: From small to large.
+  Schmetterling
+  Handschuh
+  Kühlschrank
+  Flugzeug
+
+= Hello and goodbye | Guten Tag, tschüss. | talk
+voc: Greetings
+  Hallo | hi, hello
+  Guten Morgen | good morning
+  Guten Tag | good day, hello
+  Guten Abend | good evening
+  Gute Nacht | good night
+  Auf Wiedersehen | goodbye
+  Tschüss | bye
+  Bis morgen | see you tomorrow
+talk: At the door
+  Lena: Guten Morgen, Frau Weber! | Good morning, Mrs. Weber!
+  Frau Weber: Guten Morgen, Lena! | Good morning, Lena!
+  Lena: Tschüss, bis morgen! | Bye, see you tomorrow!
+order: Through the day.
+  Guten Morgen
+  Guten Tag
+  Guten Abend
+  Gute Nacht
+sort: Hello or goodbye?
+  Hello: Hallo ; Guten Tag
+  Goodbye: Tschüss ; Auf Wiedersehen ; Bis morgen
+gap: Choose the word.
+  Guten [Morgen]! | Nacht | Wiedersehen = Good morning!
+  Auf [Wiedersehen]! | Abend | Tag = Goodbye!
+match: Match the time and the greeting.
+  7 a.m. = Guten Morgen
+  2 p.m. = Guten Tag
+  7 p.m. = Guten Abend
+  going to bed = Gute Nacht
+? In Bavaria and Austria you will also hear | Grüß Gott and Servus | only English greetings | Tschüss as a word for hello | nothing before ten o’clock | In Hamburg: Moin!
+
+= Please, thank you, sorry | Small words that open doors. | talk
+voc: Polite words
+  bitte | please; you’re welcome
+  danke | thanks
+  vielen Dank | many thanks
+  Entschuldigung | excuse me, sorry
+  kein Problem | no problem
+  nein | no
+  gern | gladly
+talk: On the bus
+  Tom: Entschuldigung! | Sorry!
+  Frau Schmidt: Kein Problem. | No problem.
+  Tom: Danke! | Thanks!
+  Frau Schmidt: Bitte. | You’re welcome.
+match: Match the moment and the word.
+  You step on a foot. = Entschuldigung!
+  You get a present. = Vielen Dank!
+  You are thanked. = Bitte!
+  You are offered tea. = Ja, gern!
+gap: Choose the word.
+  Tee? – Ja, [bitte]. | danke schön nein | tschüss = Tea? – Yes, please.
+  Vielen [Dank]! | Danke | Bitte = Many thanks!
+sort: Do you ask, thank or excuse yourself?
+  Ask: bitte
+  Thank: danke ; vielen Dank
+  Excuse: Entschuldigung
+build: Put the words in order.
+  Ja, bitte. | Yes, please.
+  Nein, danke. | No, thanks.
+? “Danke!” alone, when someone offers more cake, often means | no, thanks | yes, please | give me two | you’re welcome | To say yes, answer Ja, bitte or Ja, gern.
+
+= My name is | Ich heiße Tom. | talk
+voc: Names
+  ich heiße | my name is
+  ich bin | I am
+  Wie heißen Sie? | What is your name? (polite)
+  Wie heißt du? | What is your name? (friend, child)
+  Herr | Mr.
+  Frau | Mrs., Ms.
+  Freut mich! | Pleased to meet you!
+talk: At a course
+  Anna: Guten Tag! Ich heiße Anna Müller. | Hello! My name is Anna Müller.
+  Karim: Freut mich! Ich bin Karim. | Pleased to meet you! I am Karim.
+  Anna: Und wie heißt du? | And what is your name?
+  Mia: Ich heiße Mia. | My name is Mia.
+gap: Choose the word.
+  Ich [heiße] Paul. | heißt | bist = My name is Paul.
+  Wie heißen [Sie]? | du | ich = What is your name? (polite)
+  Ich [bin] Anna. | ist | heißt = I am Anna.
+build: Put the words in order.
+  Ich heiße Tom. | My name is Tom.
+  Wie heißt du? | What is your name?
+sort: Sie or du?
+  Sie: Herr Weber ; Frau Müller ; the doctor
+  du: a child ; your sister ; a friend
+match: Match the question and the answer.
+  Wie heißt du? = Ich heiße Mia.
+  Wie heißen Sie? = Weber, Klara Weber.
+  Sind Sie Frau Weber? = Ja, ich bin Frau Weber.
+  Freut mich! = Freut mich auch!
+? Sie with a capital S means | you, polite | she | they | I | In speech, sie (she, they) sounds the same.
+
+= Numbers 0 to 12 | Count to twelve. | words
+voc: Numbers
+  null | zero
+  eins | one
+  zwei | two
+  drei | three
+  vier | four
+  fünf | five
+  sechs | six
+  sieben | seven
+  acht | eight
+  neun | nine
+  zehn | ten
+  elf | eleven
+  zwölf | twelve
+order: Count.
+  eins
+  zwei
+  drei
+  vier
+  fünf
+order: Count down.
+  zwölf
+  elf
+  zehn
+  neun
+  acht
+match: Match the number.
+  sieben = 7
+  sechs = 6
+  zwölf = 12
+  null = 0
+gap: Choose the number.
+  zwei, vier, [sechs] | sieben | drei = two, four, six
+  neun, zehn, [elf] | zwölf | acht = nine, ten, eleven
+sort: Even or odd?
+  Even: zwei ; acht ; zehn
+  Odd: drei ; sieben ; elf
+? On the telephone zwei is often said | zwo | zwu | zwie | duo | Because zwei and drei sound alike.
+
+= Look back: who is calling? | Greet, name, number. | talk
+voc: On the phone
+  Telefon | telephone
+  Nummer | number
+  Wer ist da? | Who is there?
+  falsch | wrong
+  richtig | right, correct
+  noch einmal | once more
+talk: A wrong number
+  Herr Schmidt: Schmidt, guten Tag! | Schmidt, hello!
+  Lena: Guten Tag! Ist da die Pizzeria? | Hello! Is that the pizzeria?
+  Herr Schmidt: Nein, falsche Nummer. | No, wrong number.
+  Lena: Oh, Entschuldigung! Auf Wiederhören! | Oh, sorry! Goodbye!
+order: Put the call in order.
+  Schmidt, guten Tag!
+  Ist da die Pizzeria?
+  Nein, falsche Nummer.
+  Entschuldigung!
+match: Match the question and the answer.
+  Wer ist da? = Hier ist Lena.
+  Ist da die Pizzeria? = Nein, hier ist Schmidt.
+  Noch einmal, bitte! = Acht, neun, drei.
+  Danke! = Bitte!
+gap: Choose the word.
+  Noch [einmal], bitte! | eins | nein = Once more, please!
+sort: Right or wrong?
+  richtig: 2 + 2 = 4 ; 5 + 5 = 10
+  falsch: 2 + 3 = 6 ; 10 + 1 = 12
+? On the phone one parts with | Auf Wiederhören! | Auf Wiedersehen, always | Guten Morgen! | Eingang! | One does not see each other: hören, to hear.
+build: Put the words in order.
+  Hier ist Lena. | This is Lena. (on the phone)
+
+= Der, die, das | Three little words for the. | grammar
+Every noun belongs to **der**, **die** or **das**. It is not about men and women: *der Tisch, die Lampe, das Fenster*. Learn each noun **with** its article, as one word.
+voc: With the article
+  der Mann | the man
+  die Frau | the woman
+  das Kind | the child
+  der Tisch | the table
+  die Lampe | the lamp
+  das Fenster | the window
+  der Stuhl | the chair
+  das Bett | the bed
+sort: Which group?
+  der: Tisch ; Stuhl ; Mann
+  die: Lampe ; Frau
+  das: Fenster ; Bett ; Kind
+gap: Choose the article.
+  [Der] Tisch ist neu. | Die | Das = The table is new.
+  [Die] Lampe ist schön. | Der | Das = The lamp is beautiful.
+  [Das] Kind ist hier. | Der | Die = The child is here.
+match: Match the noun and its article group.
+  Stuhl = der, like Tisch
+  Frau = die, like Lampe
+  Bett = das, like Fenster
+  die Tür = the door
+? How should you learn the word Tisch? | der Tisch, as one piece | Tisch, the article comes later | a Tisch | by its color | Write it with a color: blue der, red die, green das.
+build: Put the words in order.
+  Der Tisch ist groß. | The table is big.
+
+= A few safe signs | Endings that tell the article. | grammar
+Most nouns do not tell, but some endings do.
+|Ending|Article
+|-ung, -heit, -keit, -ion|die
+|-chen, -lein, -um|das
+|-er (one who does), -ling|der
+Most words in **-e** are die: *die Schule, die Straße*.
+voc: Signs
+  die Zeitung | newspaper
+  die Freiheit | freedom
+  die Nation | nation
+  das Mädchen | girl
+  das Museum | museum
+  der Lehrer | teacher
+  die Schule | school
+  das Brötchen | roll (small bread)
+sort: der, die or das?
+  der: Lehrer ; Schmetterling
+  die: Zeitung ; Freiheit ; Nation
+  das: Mädchen ; Museum ; Brötchen
+gap: Choose the article.
+  [die] Zeitung | der | das = the newspaper
+  [das] Brötchen | die | der = the roll
+  [der] Lehrer | die | das = the teacher
+match: Match the ending and the article.
+  -ung = die
+  -chen = das
+  -ling = der
+  -heit = also die
+? Why is Mädchen das? | the ending -chen makes everything das | girls are not counted as people | it is a mistake that nobody mended | it is a plural | -chen makes things small: das Brot, das Brötchen.
+build: Put the words in order.
+  Die Zeitung ist hier. | The newspaper is here.
+  Das Museum ist neu. | The museum is new.
+
+= A and an: ein, eine | Das ist ein Tisch. | grammar
+**ein** for der and das words, **eine** for die words. **kein, keine**: not a, no.
+voc: Things on the table
+  ein Apfel | an apple (der)
+  eine Tasse | a cup (die)
+  ein Ei | an egg (das)
+  ein Löffel | a spoon (der)
+  eine Gabel | a fork (die)
+  ein Messer | a knife (das)
+  das ist | that is, this is
+gap: Choose the article.
+  Das ist [eine] Tasse. | ein | der = That is a cup.
+  Das ist [ein] Apfel. | eine | die = That is an apple.
+  Das ist [kein] Löffel, das ist eine Gabel. | keine | nicht = That is not a spoon, that is a fork.
+sort: ein or eine?
+  ein: Apfel ; Messer ; Ei
+  eine: Tasse ; Gabel ; Lampe
+match: Match the thing and its use.
+  ein Messer = for cutting
+  eine Tasse = for tea
+  ein Löffel = for soup
+  ein Ei = for breakfast
+build: Put the words in order.
+  Das ist ein Ei. | That is an egg.
+  Das ist keine Tasse. | That is not a cup.
+? Which is right? | Das ist keine Lampe. | Das ist nicht eine Lampe, as a rule. | Das ist kein Lampe. | Das ist nein Lampe. | kein goes where English says not a.
+
+= What is that? | Was ist das? Wer ist das? | grammar
+voc: Questions
+  was | what
+  wer | who
+  Was ist das? | What is that?
+  Wer ist das? | Who is that?
+  auch | also, too
+  und | and
+  oder | or
+talk: In the attic
+  Mia: Was ist das? | What is that?
+  Opa: Das ist ein Radio. | That is a radio.
+  Mia: Und das? Ist das auch ein Radio? | And that? Is that a radio, too?
+  Opa: Nein, das ist kein Radio. Das ist eine Lampe. | No, that is not a radio. That is a lamp.
+  Mia: Und wer ist das? | And who is that?
+  Opa: Das bin ich! | That is me!
+gap: Choose the word.
+  [Was] ist das? – Ein Radio. | Wer | Wie = What is that? – A radio.
+  [Wer] ist das? – Mein Opa. | Was | Wo = Who is that? – My grandpa.
+sort: wer or was?
+  wer: Opa ; Frau Weber ; das Kind
+  was: der Tisch ; das Radio ; die Lampe
+match: Match the question and the answer.
+  Was ist das? = Das ist ein Buch.
+  Wer ist das? = Das ist Karim.
+  Ist das ein Radio? = Nein, eine Lampe.
+  Wie heißt du? = Mia.
+build: Put the words in order.
+  Was ist das? | What is that?
+  Ist das ein Radio? | Is that a radio?
+? How do you make a yes-or-no question? | put the verb first | add “do” at the start | add ka at the end | raise a hand | Das ist… → Ist das…?
+
+= Look back: the flea market | Name things, greet, count. | talk
+voc: At the market
+  der Flohmarkt | flea market
+  das Bild | picture
+  die Uhr | clock, watch
+  alt | old
+  der Euro | euro
+  nur | only
+talk: A clock for five euros
+  Paul: Guten Tag! Was ist das? | Hello! What is that?
+  Frau Schneider: Das ist eine Uhr. Sie ist alt. | That is a clock. It is old.
+  Paul: Und das Bild? | And the picture?
+  Frau Schneider: Das ist auch alt. Nur fünf Euro! | That is old, too. Only five euros!
+  Paul: Danke, nein. Die Uhr, bitte! | Thanks, no. The clock, please!
+sort: der, die or das?
+  der: Flohmarkt ; Euro
+  die: Uhr
+  das: Bild
+match: Match the question and the answer.
+  Was ist das? = Eine Uhr.
+  Ist das Bild alt? = Ja, es ist alt.
+  Fünf Euro? = Ja, nur fünf Euro.
+  Wer ist das auf dem Bild? = Mein Opa.
+gap: Choose the word.
+  Das ist [eine] Uhr. | ein | der = That is a clock.
+  Nur [fünf] Euro! | Finger | Fenster = Only five euros!
+order: Put the talk in order.
+  Guten Tag!
+  Was ist das?
+  Das ist eine Uhr.
+  Die Uhr, bitte!
+? What does Paul take home? | the clock | the picture | both | a lamp | “Die Uhr, bitte!”
+build: Put the words in order.
+  Die Uhr ist alt. | The clock is old.
+  Das Bild ist auch alt. | The picture is old, too.

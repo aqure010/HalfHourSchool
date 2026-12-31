@@ -1,0 +1,669 @@
+= Because: weil | The verb goes to the end. | grammar
+**weil** opens a clause in which the verb stands **last**: *Ich bleibe zu Hause, **weil** ich krank **bin**.* A comma always stands before weil. **denn** also means because, but changes nothing: *denn ich bin krank.*
+voc: Reasons
+  weil | because
+  denn | because, for (verb stays second)
+  warum | why
+  der Grund | reason
+  müde | tired
+  das Fieber | fever
+  zu spät | too late
+build: Put the words in order.
+  Ich bleibe zu Hause, weil ich krank bin. | I am staying home because I am sick.
+  Er lernt Deutsch, weil er in Wien arbeitet. | He is learning German because he works in Vienna.
+gap: Choose the words.
+  Sie lacht, weil der Film [lustig ist]. | ist lustig | lustig = She is laughing because the film is funny.
+  Ich gehe nicht, denn ich [bin müde]. | müde bin | müde = I am not going, for I am tired.
+sort: Right or wrong?
+  Right: weil ich keine Zeit habe ; denn ich habe keine Zeit
+  Wrong: weil ich habe keine Zeit ; denn ich keine Zeit habe
+match: Match question and reason.
+  Warum isst du nichts? = Weil ich keinen Hunger habe.
+  Warum nimmst du den Schirm? = Weil es regnet.
+  Warum läufst du? = Weil der Bus kommt.
+  Warum flüsterst du? = Weil das Baby schläft.
+talk: Late
+  Frau Weber: Warum kommen Sie zu spät? | Why are you late?
+  Paul: Weil der Zug Verspätung hatte. | Because the train was late.
+  Frau Weber: Sie wohnen doch nebenan! | But you live next door!
+? With two verbs: weil ich heute arbeiten | muss | müssen | gemusst | mich | The one that is bent stands last of all: arbeiten muss.
+
+= That: dass | Ich glaube, dass er kommt. | grammar
+**dass** sends the verb to the end, too. Do not mix it with **das**, the.
+voc: Thinking and saying
+  dass | that
+  glauben | to believe, to think
+  denken | to think
+  hoffen | to hope
+  wissen | to know (a fact)
+  ich weiß | I know
+  sicher | sure, certain
+  schade | a pity
+build: Put the words in order.
+  Ich glaube, dass er heute kommt. | I think that he is coming today.
+  Ich weiß, dass du recht hast. | I know that you are right.
+gap: Choose the word.
+  Ich hoffe, [dass] du kommst. | das | weil = I hope that you are coming.
+  Ist [das] Buch neu? | dass | der = Is the book new?
+  Es ist schade, dass du nicht [kannst]. | kann | können = It is a pity that you can’t.
+match: Match the two halves.
+  Ich hoffe, = dass es dir gut geht.
+  Es ist schade, = dass du krank bist.
+  Ich bin sicher, = dass der Schlüssel hier lag.
+  Wussten Sie, = dass Bienen tanzen?
+sort: das or dass?
+  das: ... Kind schläft. ; ... ist mein Hut.
+  dass: Ich weiß, ... er kommt. ; Schade, ... es regnet.
+talk: The forecast
+  Klara: Glaubst du, dass es regnet? | Do you think that it will rain?
+  Opa: Mein Knie sagt, dass es schneit. | My knee says that it will snow.
+  Klara: Im Juli? | In July?
+? Test for das: you can put in its place | dies or welches | weil or denn or da | nicht | the verb | If dies fits, one s is enough.
+
+= I don’t know if | Ob, wo, wann. | grammar
+An asked question inside another sentence: verb last. Yes-or-no: **ob**; the others keep their question word.
+|Direct|Inside
+|Kommt er?|Ich weiß nicht, **ob** er kommt.
+|Wo ist sie?|Weißt du, **wo** sie ist?
+voc: Asking politely
+  ob | if, whether
+  Können Sie mir sagen, …? | can you tell me …?
+  Wissen Sie, …? | do you know …?
+  ich frage mich | I wonder
+  keine Ahnung | no idea
+  egal | all the same, it doesn’t matter
+build: Put the words in order.
+  Können Sie mir sagen, wo der Bahnhof ist? | Can you tell me where the station is?
+  Ich weiß nicht, ob sie zu Hause ist. | I don’t know if she is at home.
+gap: Choose the word.
+  Weißt du, [ob] der Laden offen ist? | dass | wenn = Do you know if the shop is open?
+  Ich frage mich, [warum] er lacht. | ob warum | dass = I wonder why he is laughing.
+match: Match the direct and the inside question.
+  Wie spät ist es? = ... wie spät es ist
+  Ist es spät? = ... ob es spät ist
+  Wer kommt? = ... wer kommt
+  Wann beginnt es? = ... wann es beginnt
+sort: ob or dass?
+  ob: Ich weiß nicht, ... ; Er fragt, ...
+  dass: Ich weiß genau, ... ; Er sagt, ...
+talk: Very polite
+  Tom: Entschuldigung, wissen Sie, wie spät es ist? | Excuse me, do you know what time it is?
+  Herr Schmidt: Ja. | Yes.
+  Tom: ... Und wie spät ist es? | ... And what time is it?
+? Which is the most polite? | Könnten Sie mir sagen, wo die Post ist? | Wo ist die Post? | Post? | Sagen Sie mir jetzt sofort, wo hier die Post ist! | A question wrapped in a question.
+
+= The clause first | Weil ich krank bin, bleibe ich hier. | grammar
+If the clause comes first, it fills **place one**; the main verb follows **at once**: verb, comma, verb. *Weil ich krank **bin**, **bleibe** ich zu Hause.*
+voc: In the clauses
+  obwohl | although
+  da | since, as (reason)
+  der Regen | rain
+  laut | loud
+  der Lärm | noise
+  sich freuen | to be glad
+build: Put the words in order; begin with the clause.
+  Weil es regnet, bleiben wir hier. | Because it is raining, we are staying here.
+  Dass du kommst, freut mich. | That you are coming makes me glad.
+gap: Choose the words.
+  Weil er müde ist, [geht er] nach Hause. | er geht | geht = Because he is tired, he goes home.
+  Ob sie kommt, [weiß ich] nicht. | ich weiß | weiß = Whether she is coming, I do not know.
+sort: Right or wrong?
+  Right: Weil ich Hunger habe, koche ich. ; Ich koche, weil ich Hunger habe.
+  Wrong: Weil ich Hunger habe, ich koche. ; Ich koche, weil habe ich Hunger.
+match: Match the two halves.
+  Weil es kalt ist, = ziehe ich den Mantel an.
+  Weil der Laden zu ist, = kaufen wir morgen ein.
+  Weil das Kind schläft, = sprechen wir leise.
+  Weil du Geburtstag hast, = gibt es Kuchen.
+talk: Reasons
+  Mia: Weil ich groß bin, darf ich lange aufbleiben. | Because I am big, I may stay up late.
+  Oma: Und weil du lange aufbleibst, bist du morgens müde. | And because you stay up late, you are tired in the morning.
+? What stands in the very middle of such a sentence? | two verbs with a comma between | two nouns, both in the dative | the subject twice | nothing special | …krank bin, bleibe ich…
+
+= Look back: excuses | weil, dass, ob. | read
+voc: In the story
+  die Ausrede | excuse
+  die Hausaufgabe | homework
+  der Papagei | parrot
+  wiederholen | to repeat
+  behaupten | to claim
+read: The best excuse
+  Max hat die Hausaufgaben nicht, weil er sie vergessen hat. | Max does not have the homework because he forgot it.
+  Er behauptet aber, dass sein Papagei das Heft gefressen hat. | But he claims that his parrot ate the notebook.
+  Die Lehrerin fragt, ob sie den Papagei sehen kann. | The teacher asks if she can see the parrot.
+  Am nächsten Tag bringt Max den Vogel mit. | The next day Max brings the bird along.
+  Der Papagei sagt: „Ich habe keine Lust! Ich spiele lieber!“ | The parrot says: “I don’t feel like it! I’d rather play!”
+order: Put the story in order.
+  Max hat keine Hausaufgaben.
+  Er erzählt vom Papagei.
+  Die Lehrerin will den Vogel sehen.
+  Der Papagei spricht.
+gap: Choose the word.
+  Er sagt, [dass] der Papagei das Heft gefressen hat. | das | ob = He says that the parrot ate the notebook.
+  Sie fragt, [ob] sie ihn sehen kann. | dass | weil = She asks if she can see him.
+match: Match the person and the act.
+  Max = erfindet eine Ausrede
+  die Lehrerin = ist neugierig
+  der Papagei = wiederholt, was er hört
+  das Heft = liegt noch zu Hause
+sort: Truth or excuse?
+  Truth: Max hat es vergessen. ; Max spielt lieber.
+  Excuse: Der Papagei hat das Heft gefressen.
+? Who gave Max away? | the parrot, with Max’s own words | the teacher’s sister | his mother on the phone | the notebook itself | Parrots repeat what they hear.
+build: Put the words in order.
+  Sie fragt, ob sie den Papagei sehen kann. | She asks if she can see the parrot.
+
+= When, whenever, if | Wenn. | grammar
+**wenn**: if; and *whenever*, now or in the future. Verb last.
+voc: If and when
+  wenn | if; when, whenever
+  falls | in case, if
+  jedes Mal | every time
+  sonst | otherwise
+  bald | soon
+  erreichen | to reach
+build: Put the words in order.
+  Wenn es regnet, nehme ich den Bus. | When it rains, I take the bus.
+  Ruf mich an, wenn du Zeit hast! | Call me when you have time!
+gap: Choose the word.
+  [Wenn] du Hunger hast, iss etwas! | Wann | Ob = If you are hungry, eat something!
+  [Wann] kommst du? | Wenn | Ob = When are you coming?
+match: Match the two halves.
+  Wenn du müde bist, = geh schlafen!
+  Wenn die Ampel rot ist, = muss man warten.
+  Wenn ich Geburtstag habe, = lade ich dich ein.
+  Falls du mich brauchst, = ruf an!
+sort: wenn or wann?
+  wenn: ... ich Zeit habe, lese ich. ; Komm, ... du willst!
+  wann: ... fährt der Zug? ; Weißt du, ... er kommt?
+talk: Rules
+  Felix: Darf ich spielen? | May I play?
+  Mama: Wenn du fertig bist. | When you are finished.
+  Felix: Und wenn ich nie fertig bin? | And if I am never finished?
+? wann is only for | questions about time | conditions | the past | habits | Wann?: at what time?
+
+= Als: once, in the past | Als ich klein war. | grammar
+**als**: *when*, for **one** time or one stretch in the **past**. Repeated in the past: *(immer) wenn*.
+voc: Once
+  als | when (once, in the past)
+  klein | small, little
+  damals | back then
+  die Jugend | youth
+  auf einmal | all at once
+  kennenlernen | to get to know, to meet
+build: Put the words in order.
+  Als ich klein war, wohnten wir auf dem Land. | When I was little, we lived in the country.
+  Als er nach Hause kam, war niemand da. | When he came home, nobody was there.
+gap: Choose the word.
+  [Als] ich zehn war, bekam ich ein Fahrrad. | Wenn | Wann = When I was ten, I got a bicycle.
+  Immer [wenn] Oma kam, gab es Kuchen. | als | wann = Whenever Grandma came, there was cake.
+sort: als or wenn?
+  als: einmal, gestern ; damals, mit sechs
+  wenn: jeden Sommer ; morgen ; immer wieder
+match: Match the two halves.
+  Als ich aufwachte, = war es schon hell.
+  Als der Film zu Ende war, = klatschten alle.
+  Wenn du kommst, = koche ich etwas.
+  Als sie jung war, = tanzte Oma gern.
+talk: Back then
+  Mia: Opa, was war, als du klein warst? | Grandpa, how was it when you were little?
+  Opa: Als ich klein war, war alles groß. | When I was little, everything was big.
+? “When I was in Berlin last May ...” | Als ich im letzten Mai in Berlin war | Wenn ich im letzten Mai in Berlin war | Wann ich in Berlin war | Ob ich in Berlin war | Once, in the past: als.
+
+= While, before, after | Während, bevor, nachdem. | grammar
+voc: Order in time
+  während | while; during
+  bevor | before
+  nachdem | after
+  bis | until
+  sobald | as soon as
+  seitdem | since (that time)
+> With **nachdem** the first act stands one step further back: *Nachdem ich gegessen **hatte**, ging ich.*
+build: Put the words in order.
+  Bevor du gehst, mach das Licht aus! | Before you go, turn off the light!
+  Während ich koche, deckst du den Tisch. | While I cook, you set the table.
+gap: Choose the word.
+  Warte hier, [bis] ich komme! | bevor | nachdem = Wait here until I come!
+  [Sobald] ich etwas weiß, rufe ich an. | Während | Bis = As soon as I know something, I will call.
+order: One after another.
+  bevor wir essen
+  während wir essen
+  nachdem wir gegessen haben
+  sobald die Küche sauber ist
+match: Match word and sense.
+  bevor = earlier
+  nachdem = later
+  während = at the same time
+  bis = up to that point
+sort: Which act is first?
+  The clause: nachdem ich gelesen habe ; sobald er da ist
+  The main part: bevor ich schlafe ; bis der Bus kommt
+talk: The dishes
+  Mama: Wer spült ab, nachdem wir gegessen haben? | Who does the dishes after we have eaten?
+  Max: Ich, sobald ich groß bin. | I will, as soon as I am big.
+? „Bevor ich ins Bett gehe, putze ich die Zähne.“ What comes first? | the teeth | the bed | both together | neither | bevor: the bed comes later.
+
+= To do something: zu | Ich versuche zu schlafen. | grammar
+After many verbs and phrases a second verb takes **zu** and stands at the end. In splitting verbs zu slips inside: *auf**zu**stehen*. **Not** after können, müssen, gehen, sehen.
+voc: Verbs with zu
+  versuchen | to try
+  vergessen | to forget
+  anfangen | to begin
+  Es ist wichtig, … | it is important …
+  Es macht Spaß, … | it is fun …
+  vorhaben | to plan, to intend
+  aufhören | to stop
+build: Put the words in order.
+  Ich versuche, Deutsch zu sprechen. | I try to speak German.
+  Es macht Spaß, im See zu schwimmen. | It is fun to swim in the lake.
+gap: Choose the words.
+  Ich habe vergessen, Brot [zu kaufen]. | kaufen | gekauft = I forgot to buy bread.
+  Es ist schwer, früh [aufzustehen]. | zu aufstehen | aufstehen = It is hard to get up early.
+  Ich kann nicht [schlafen]. | zu schlafen | geschlafen = I cannot sleep.
+sort: With zu or without?
+  With: versuchen ; vergessen ; anfangen
+  Without: können ; müssen ; wollen
+match: Match the two halves.
+  Er hört nie auf, = zu reden.
+  Hast du Lust, = ins Kino zu gehen?
+  Es ist verboten, = hier zu rauchen.
+  Vergiss nicht, = die Tür zu schließen!
+talk: Sport
+  Emma: Ich habe vor, jeden Tag zu laufen. | I plan to run every day.
+  Karim: Seit wann? | Since when?
+  Emma: Ab morgen. | From tomorrow.
+? “to get up” with zu is | aufzustehen | zu aufstehen | aufstehen zu | aufstehenzu | The zu goes into the crack.
+
+= Look back: the first day of work | All the clauses. | read
+voc: At work
+  der Chef | boss
+  die Kollegin | colleague (woman)
+  der Aufzug | elevator
+  nervös | nervous
+  sich vorstellen | to introduce oneself
+read: Jonas starts
+  Als Jonas ins Büro kam, war er sehr nervös. | When Jonas came into the office, he was very nervous.
+  Im Aufzug traf er einen Mann, der freundlich lächelte. | In the elevator he met a man who smiled in a friendly way.
+  „Ist der Chef wirklich so streng, wie man sagt?“, fragte Jonas. | “Is the boss really as strict as they say?” asked Jonas.
+  „Nur, wenn man zu spät kommt“, sagte der Mann. „Wissen Sie, wer ich bin?“ | “Only when one is late,” said the man. “Do you know who I am?”
+  „Nein.“ – „Ich bin der Chef. Und wissen Sie, dass wir beide zu spät sind?“ | “No.” “I am the boss. And do you know that we are both late?”
+order: Put the story in order.
+  Jonas kommt ins Büro.
+  Er steht im Aufzug.
+  Er fragt nach dem Chef.
+  Der Mann stellt sich vor.
+gap: Choose the word.
+  [Als] Jonas kam, war er nervös. | Wenn | Ob = When Jonas came, he was nervous.
+  Er fragt, [ob] der Chef streng ist. | dass | als = He asks whether the boss is strict.
+match: Match the word and the job.
+  als = once, in the past
+  wenn = whenever, if
+  ob = whether
+  weil = the reason
+  dass = the content
+sort: True or false?
+  True: Der Chef lächelt. ; Beide sind zu spät.
+  False: Jonas kennt den Chef. ; Der Chef kommt immer pünktlich.
+? Why is Jonas lucky? | the boss is late, too | the elevator stops | nobody saw him | he has a day off | „dass wir beide zu spät sind“
+build: Put the words in order.
+  Als Jonas kam, war er sehr nervös. | When Jonas came, he was very nervous.
+
+= The simple past: regular | Ich machte. | grammar
+Books, news and tales use the **simple past**: stem + **-te**. *ich* and *er* are alike.
+|Person|machen
+|ich, er, sie|machte
+|du|machtest
+|wir, sie, Sie|machten
+|ihr|machtet
+voc: Past in -te
+  machte | made
+  sagte | said
+  fragte | asked
+  wohnte | lived
+  lachte | laughed
+  öffnete | opened
+  wartete | waited
+gap: Choose the form.
+  Es war dunkel, und niemand [antwortete]. | antwortet | geantwortet = It was dark, and nobody answered.
+  Die Kinder [spielten] im Hof. | spielte | gespielt = The children played in the yard.
+match: Match now and then.
+  sagt = sagte
+  wohnen = wohnten
+  fragst = fragtest
+  hört = hörte
+sort: Spoken or written past?
+  Spoken: Er hat gelacht. ; Ich habe gefragt.
+  Written: Er lachte. ; Sie öffnete die Tür.
+build: Put the words in order.
+  Der alte Mann lachte und öffnete die Tür. | The old man laughed and opened the door.
+read: The beginning of a tale
+  Am Rand des Waldes wohnte ein Müller. | At the edge of the forest lived a miller.
+  Jeden Abend klopfte es an der Tür, aber niemand war da. | Every evening there was a knock at the door, but nobody was there.
+  Eines Tages wartete er hinter der Tür. | One day he waited behind the door.
+? ich machte, er | machte | machtet | macht | machtest | In the past ich and er never differ.
+talk: Reading aloud
+  Mia: Und was machte der Müller dann? | And what did the miller do then?
+  Oma: Er öffnete ganz leise die Tür. | He opened the door very softly.
+
+= Went, came, saw | Strong verbs in the past. | grammar
+No ending with ich and er; the **vowel** changes.
+|Verb|Past|Perfect
+|gehen|ging|ist gegangen
+|kommen|kam|ist gekommen
+|sehen|sah|hat gesehen
+|finden|fand|hat gefunden
+|schreiben|schrieb|hat geschrieben
+|geben|gab|hat gegeben
+voc: Strong past
+  ging | went
+  kam | came
+  sah | saw
+  fand | found
+  gab | gave
+  nahm | took
+  stand | stood
+  lief | ran
+  sprach | spoke
+gap: Choose the form.
+  Plötzlich [kam] ein Hund. | kamte | kommte = Suddenly a dog came.
+  Sie [fanden] den Weg nicht. | findeten | fand = They did not find the way.
+  Er [nahm] seinen Hut und ging. | nehmte | nimmte = He took his hat and went.
+match: Match verb and past.
+  schreiben = schrieb
+  laufen = lief
+  sprechen = sprach
+  essen = aß
+  trinken = trank
+sort: Weak or strong?
+  Weak: sagte ; lachte ; wohnte
+  Strong: ging ; sah ; stand
+build: Put the words in order.
+  Er sah einen Hund und lief weg. | He saw a dog and ran away.
+? sing, sang, sung is in German | singen, sang, gesungen | singen, singte, gesingt | singen, sung, gesangen | singen, sangte, gesungt | English and German keep the same old music.
+talk: Learning
+  Tom: Ich gehte... | I goed...
+  Klara: Ich ging! | I went!
+  Tom: Ich ging nach Hause und schlafte. | I went home and sleeped.
+  Klara: Schlief. Aber gute Nacht! | Slept. But good night!
+
+= Brought, thought, knew | The mixed ones. | grammar
+A few change the vowel **and** take **-te**. The modals lose their dots.
+|Verb|Past
+|bringen|brachte
+|denken|dachte
+|wissen|wusste
+|kennen|kannte
+|können|konnte
+|müssen|musste
+|wollen|wollte
+|dürfen|durfte
+voc: Mixed past
+  brachte | brought
+  dachte | thought
+  wusste | knew (a fact)
+  kannte | knew (a person)
+  konnte | could
+  musste | had to
+  wollte | wanted
+  durfte | was allowed to
+gap: Choose the form.
+  Ich [wusste] das nicht. | wisste | weißte = I did not know that.
+  Wir [mussten] lange warten. | müssten | muss = We had to wait a long time.
+  Als Kind [durfte] ich nicht fernsehen. | dürfte | darfte = As a child I was not allowed to watch TV.
+match: Match now and then.
+  ich kann = ich konnte
+  ich will = ich wollte
+  ich muss = ich musste
+  ich weiß = ich wusste
+sort: Which kind?
+  Mixed: brachte ; dachte ; kannte
+  Strong: kam ; gab ; schrieb
+build: Put the words in order.
+  Ich wollte dich gestern anrufen. | I wanted to call you yesterday.
+talk: I wanted to
+  Lena: Warum hast du nicht angerufen? | Why didn’t you call?
+  Felix: Ich wollte, aber ich konnte nicht. | I wanted to, but I couldn’t.
+  Lena: Warum? | Why?
+  Felix: Ich musste schlafen. | I had to sleep.
+? In speech, too, one says ich konnte, ich musste, not | ich habe gekonnt, ich habe gemusst | ich kann, ich muss | ich war, ich hatte | ich darf, ich soll | Modals, war and hatte: the short past everywhere.
+
+= Had done: one step back | Ich hatte schon gegessen. | grammar
+What lies **before** the past: **hatte** or **war** + participle.
+voc: Before that
+  hatte gegessen | had eaten
+  war gegangen | had gone
+  vorher | before that
+  bereits | already
+  der Wecker | alarm clock
+  klingelte | rang
+gap: Choose the word.
+  Als ich kam, [hatte] er schon gegessen. | hat | war = When I came, he had already eaten.
+  Der Zug [war] schon abgefahren. | hatte | ist = The train had already left.
+order: From earliest to latest.
+  Der Wecker hatte nicht geklingelt.
+  Ich wachte zu spät auf.
+  Ich rannte zum Bahnhof.
+  Der Zug war weg.
+match: Match the two halves.
+  Er war müde, = weil er schlecht geschlafen hatte.
+  Sie war nass, = weil sie ohne Schirm gegangen war.
+  Das Haus war leer, = weil alle weggefahren waren.
+  Ich kannte ihn, = weil ich ihn einmal getroffen hatte.
+sort: Earlier or later act?
+  Earlier: hatte vergessen ; war gegangen
+  Later: suchte ; fand
+build: Put the words in order.
+  Der Film hatte schon angefangen. | The film had already begun.
+talk: At the ticket office
+  Paul: Ich lief zum Kino, aber der Film hatte schon angefangen. | I ran to the movies, but the film had already begun.
+  Mia: Schade! Und dann? | A pity! And then?
+  Paul: Ich habe das Ende zuerst gesehen. | I saw the end first.
+? nachdem er gegessen hatte, | ging er | ist er gehen | er ging | geht er gegangen | Earlier: hatte gegessen; later: ging. And the verb comes first after the clause.
+
+= Look back: the lantern | A whole tale in the past. | texts
+> A story made for this lesson.
+voc: In the tale
+  der Wanderer | traveler on foot
+  die Laterne | lantern
+  der Nebel | fog
+  blind | blind
+  sichtbar | visible
+read: The lantern
+  In einer dunklen Nacht ging ein Wanderer durch den Nebel. | On a dark night a traveler walked through the fog.
+  Da sah er ein Licht. Ein alter Mann kam ihm mit einer Laterne entgegen. | Then he saw a light. An old man came toward him with a lantern.
+  Als sie voreinander standen, merkte der Wanderer, dass der Alte blind war. | When they stood before each other, the traveler noticed that the old man was blind.
+  „Warum trägst du eine Laterne, wenn du nichts siehst?“, fragte er. | “Why do you carry a lantern if you see nothing?” he asked.
+  „Damit du mich siehst“, sagte der Alte und ging weiter. | “So that you see me,” said the old man and walked on.
+order: Put the tale in order.
+  Ein Wanderer ging durch den Nebel.
+  Er sah ein Licht.
+  Er merkte, dass der Mann blind war.
+  Der Alte erklärte alles.
+match: Match verb and past in the tale.
+  gehen = ging
+  sehen = sah
+  kommen = kam
+  stehen = stand
+gap: Choose the form.
+  Der Alte [trug] eine Laterne. | tragte | getragen = The old man carried a lantern.
+  Er [merkte], dass der Mann blind war. | mork | gemerkt = He noticed that the man was blind.
+sort: Weak or strong?
+  Weak: merkte ; fragte ; sagte
+  Strong: ging ; sah ; trug
+? For whom is the lantern? | for the others | for the blind man’s eyes | for the dog | for the king | „Damit du mich siehst.“
+build: Put the words in order.
+  Da sah er ein Licht. | Then he saw a light.
+
+= Once upon a time | Es war einmal. | texts
+voc: Words of the tale
+  Es war einmal | once upon a time there was
+  der König | king
+  die Königin | queen
+  der Wald | forest
+  der Wolf | wolf
+  die Hexe | witch
+  der Zwerg | dwarf
+  arm | poor
+  reich | rich
+match: Match the tale and its thing.
+  Rotkäppchen = die Kappe und der Wolf
+  Hänsel und Gretel = das Haus aus Kuchen
+  Schneewittchen = sieben Zwerge
+  Frau Holle = der Schnee aus den Betten
+gap: Choose the word.
+  Es [war] einmal ein König. | ist | hatte = Once upon a time there was a king.
+  Der König [hatte] drei Söhne. | war | habe = The king had three sons.
+sort: Good or bad in the tales?
+  Good: Rotkäppchen ; der Jäger
+  Bad: der Wolf ; die Hexe
+read: Three sons, retold
+  Es war einmal ein König, der hatte drei Söhne. | Once upon a time there was a king who had three sons.
+  Zwei waren klug, aber der dritte sprach nicht viel und hieß der Dummling. | Two were clever, but the third did not talk much and was called the simpleton.
+  Am Ende gewann der Dummling, denn er war freundlich zu allen. | In the end the simpleton won, for he was kind to everyone.
+build: Put the words in order.
+  Es war einmal ein armer Müller. | Once upon a time there was a poor miller.
+? Which number rules the tales? | three | five | eight | twenty | Three sons, three wishes, three tasks.
+order: How a tale goes.
+  Es war einmal ein König.
+  Der jüngste Sohn zieht in die Welt.
+  Er hilft drei Tieren.
+  Die Tiere helfen ihm.
+  Und wenn sie nicht gestorben sind, dann leben sie noch heute.
+
+= Setting the scene | Who, where, weather, sound. | texts
+voc: A scene
+  die Stille | silence
+  der Schatten | shadow
+  neblig | foggy
+  einsam | lonely
+  der Schritt | step
+  knarren | to creak
+  zittern | to tremble
+read: Two beginnings
+  Es war neblig. Eine Tür knarrte. Schritte kamen näher. | It was foggy. A door creaked. Steps came nearer.
+  Es war ein heller Morgen. Die Vögel sangen, und irgendwo roch es nach Brot. | It was a bright morning. The birds sang, and somewhere it smelled of bread.
+sort: Which scene?
+  Dark: der Schatten ; der Nebel ; knarren
+  Bright: die Vögel ; die Sonne ; frisches Brot
+match: Match sense and word.
+  the ear = die Tür knarrte
+  the nose = es roch nach Brot
+  the eye = ein Schatten an der Wand
+  the skin = es war eiskalt
+gap: Choose the word.
+  Kein Laut war zu hören. Die [Stille] machte ihm Angst. | Stelle | Straße = Not a sound was to be heard. The silence frightened him.
+  Er hörte [Schritte] auf der Treppe. | Schnitte | Schilder = He heard steps on the stairs.
+build: Put the words in order.
+  Die Vögel sangen, und es roch nach Brot. | The birds sang, and it smelled of bread.
+? What makes the first beginning tense? | short sentences and sounds | long names | many colors | a joke | Three small sentences, three beats.
+order: From far to near.
+  Man hört Schritte auf der Straße.
+  Man hört sie auf der Treppe.
+  Man hört sie vor der Tür.
+  Die Tür geht auf.
+
+= He said, she said | Voices in a story. | texts
+German marks speech „**so**“: low, then high. After it: *sagte er*, verb first.
+voc: Ways of speaking
+  rufen | to call
+  flüstern | to whisper
+  schreien | to shout
+  murmeln | to mumble
+  erwidern | to reply
+  schweigen | to be silent
+  die Stimme | voice
+order: From quiet to loud.
+  schweigen
+  flüstern
+  sprechen
+  rufen
+  schreien
+gap: Choose the words.
+  „Komm!“, [rief sie]. | sie rief | sie hat rufen = “Come!” she called.
+  „Leise!“, [flüsterte] er. | schrie | sang = “Quiet!” he whispered.
+match: Match the line and the verb.
+  „Hilfe!“ = schrie er
+  „Pst, das Baby schläft.“ = flüsterte sie
+  „Hm, tja, weiß nicht.“ = murmelte er
+  „Wo bist du?“ = fragte sie
+talk: In the library
+  Mia: Max! Max! Wo bist du? | Max! Max! Where are you?
+  Max: Pst! Hier spricht man leise! | Shh! One speaks softly here!
+  Mia: Aber ich finde dich nicht! | But I can’t find you!
+  Max: Weil ich mich verstecke. | Because I am hiding.
+build: Put the words in order.
+  Wo ist der Schlüssel, fragte der König. | Where is the key, asked the king.
+? After the closing mark German puts | verb, then subject: sagte er | subject, then verb: er sagte | nothing at all | dass | The speech itself fills place one.
+sort: One voice or none?
+  Voice: rufen ; murmeln ; schreien
+  None: schweigen ; nicken
+
+= Little ones: -chen and -lein | Hänschen, Tischlein. | words
+**-chen** and **-lein** make things small and dear; the vowel often takes dots, and the word becomes **das**: *der Hut, das Hütchen*.
+voc: Little things
+  das Hütchen | little hat
+  das Häuschen | little house
+  das Männlein | little man
+  das Tischlein | little table
+  das Vögelchen | little bird
+  das Märchen | fairy tale
+  niedlich | cute
+gap: Choose the word.
+  Im Wald stand ein [Häuschen]. | Hauschen | Häusling = In the forest stood a little house.
+  „[Tischlein], deck dich!“ | Tischling | Tischler = “Little table, set yourself!”
+match: Match the big and the small.
+  der Vogel = das Vögelchen
+  die Katze = das Kätzchen
+  der Hund = das Hündchen
+  das Lied = das Liedchen
+sort: Which article?
+  der: Hut ; Vogel ; Mann
+  das: Hütchen ; Vögelchen ; Männlein
+read: Tischlein deck dich, retold
+  Ein junger Tischler bekam von seinem Meister ein kleines Tischchen. | A young carpenter got a little table from his master.
+  Wenn er sagte: „Tischlein, deck dich!“, stand gutes Essen darauf. | When he said, “Little table, set yourself!”, good food stood on it.
+  In einem Wirtshaus tauschte der Wirt es heimlich gegen ein gewöhnliches. | At an inn the landlord secretly exchanged it for an ordinary one.
+  Zu Hause sagte der Junge die Worte, aber der Tisch blieb leer. | At home the boy said the words, but the table stayed empty.
+order: Put the tale in order.
+  Der Tischler bekommt ein Tischchen.
+  Es gibt gutes Essen.
+  Der Wirt tauscht den Tisch.
+  Der Tisch bleibt leer.
+build: Put the words in order.
+  Der Tisch blieb leer. | The table stayed empty.
+? Why did the table stay empty at home? | it was another table | he forgot the magic words | the cook was ill | it was not dinner time yet | The landlord had exchanged it.
+
+= Look back: the talking pot | Your own tale, step by step. | texts
+> A story made for this lesson.
+voc: In the tale
+  die Witwe | widow
+  der Topf | pot
+  versprechen | to promise
+  satt | full, no longer hungry
+  gierig | greedy
+read: The talking pot
+  Es war einmal eine arme Witwe, die hatte nur einen alten Topf. | Once upon a time there was a poor widow who had only an old pot.
+  Eines Abends sprach der Topf: „Gib den ersten Löffel einem anderen, dann bin ich nie leer.“ | One evening the pot spoke: “Give the first spoonful to another, then I am never empty.”
+  Sie tat es, und alle in der Straße wurden satt. | She did so, and everyone in the street had enough to eat.
+  Da stahl der reiche Nachbar den Topf. Er aß den ersten Löffel selbst. | Then the rich neighbor stole the pot. He ate the first spoonful himself.
+  „Jetzt bist du an der Reihe“, sagte der Topf und schwieg für immer. | “Now it is your turn,” said the pot and was silent forever.
+order: Put the tale in order.
+  Die Witwe hat nur einen Topf.
+  Der Topf spricht.
+  Alle werden satt.
+  Der Nachbar stiehlt den Topf.
+  Der Topf schweigt.
+match: Match the part of a tale and its line.
+  beginning = Es war einmal
+  rule = Gib den ersten Löffel einem anderen!
+  break = Der Nachbar stahl den Topf.
+  end = Der Topf schwieg für immer.
+gap: Choose the form.
+  Der Topf [sprach] zu ihr. | sprechte | spricht gestern = The pot spoke to her.
+  Alle [wurden] satt. | werdeten | geworden = Everyone had enough to eat.
+sort: Generous or greedy?
+  Generous: die Witwe
+  Greedy: der Nachbar
+? Why did the pot stop? | the first spoonful was not shared | it was too old | the widow called it | the fire went out | The rule was broken.
+build: Put the words in order.
+  Der reiche Nachbar stahl den Topf. | The rich neighbor stole the pot.
