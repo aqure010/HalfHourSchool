@@ -15,10 +15,10 @@ voc: Verse
   poeta | poet
   fondersi | melt together
 match: Match the words and their beats.
-  vita = 2
-  cammino = 3
-  selva oscura = 4, with one melting
-  diritta via = 5
+  vita = two beats
+  cammino = three beats
+  selva oscura = four beats, with one melting
+  diritta via = five beats
 order: Count a line.
   Divide the words into syllables.
   Look where vowel meets vowel.
