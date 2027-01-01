@@ -1,0 +1,1723 @@
+= When something goes wrong | Catch an exception.
+If something cannot go on, Java **throws** an **exception**. Without protection the program ends. With `try` and `catch` you decide what happens then.
+play: Type a word in place of the number. Then take away the try and the catch, and do it again.
+  in: 12
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          String line = in.nextLine();
+          try {
+              int n = Integer.parseInt(line);
+              System.out.println("Half of it is " + n / 2.0);
+          } catch (NumberFormatException e) {
+              System.out.println("“" + line + "” is not a whole number.");
+          }
+          System.out.println("The program goes on.");
+      }
+  }
+order: `parseInt` fails inside a try. What happens?
+  Java creates an exception object
+  The rest of the try block is skipped
+  Java looks for a catch that fits
+  The catch block runs
+  The program goes on after the try and catch
+out: What does this print?
+  try {
+      System.out.print("a");
+      int x = Integer.parseInt("b");
+      System.out.print("c");
+  } catch (NumberFormatException e) {
+      System.out.print("d");
+  }
+  System.out.print("e");
+  ---
+  acde
+  ade d
+  abcde
+  why: After a, the line with parseInt fails. c is skipped.
+match: Which exception is it?
+  `Integer.parseInt("x")` = NumberFormatException
+  `a[7]` with three places = ArrayIndexOutOfBoundsException
+  `null` and then `.length()` = NullPointerException
+  `7 / 0` with whole numbers = ArithmeticException
+py: Write `static int toNumber(String s, int instead)`. It turns the text into a number, and returns `instead` if that is not possible. Spaces at both ends do not matter.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(toNumber(" 42 ", 0) + toNumber("x", 5));
+      }
+  }
+  ---
+  public class Main {
+      static int toNumber(String s, int instead) {
+          try {
+              return Integer.parseInt(s.trim());
+          } catch (NumberFormatException e) {
+              return instead;
+          }
+      }
+
+      public static void main(String[] args) {
+          System.out.println(toNumber(" 42 ", 0) + toNumber("x", 5));
+      }
+  }
+  ---
+  toNumber(" 42 ", 0) == 42 :: Spaces do not matter
+  toNumber("x", 5) == 5 :: A wrong text gives the replacement
+  toNumber("", -1) == -1 :: An empty text too
+  toNumber("99999999999", 1) == 1 :: A number too large for int as well
+? What does `e.getMessage()` give? | The explanation that the exception carries | The line of the program as a text | The name of the class that caught it | The value that the method would have given | Good messages name the wrong value.
+? Should you put the whole program into one try? | No, only the lines that can fail, and that you can deal with | Yes, because then nothing can ever go wrong in the program any more | Yes, but only if the program has a main method | No, a try block may hold one single line only | The smaller the block, the clearer what failed.
+
+= Checked and unchecked | Know which exceptions Java makes you handle.
+There are two families. **Unchecked** exceptions, below `RuntimeException`, mostly mean a mistake in the program: null, a wrong index. **Checked** exceptions mean that something outside can fail: a file, a network. Java forces you to handle them, or to pass them on with `throws`.
+play: Take away `throws IOException` from `readName`, and read the message.
+  import java.io.IOException;
+
+  public class Main {
+      static String readName(boolean there) throws IOException {
+          if (!there) {
+              throw new IOException("name.txt is missing");
+          }
+          return "Ana";
+      }
+
+      public static void main(String[] args) {
+          try {
+              System.out.println(readName(true));
+              System.out.println(readName(false));
+          } catch (IOException e) {
+              System.out.println("Problem: " + e.getMessage());
+          }
+      }
+  }
+sort: Checked or unchecked?
+  Checked: IOException ; InterruptedException ; Exception
+  Unchecked: NullPointerException ; IllegalArgumentException ; IndexOutOfBoundsException
+match: What does the word do?
+  `throw` = throws one exception now
+  `throws` = announces in the head which ones may come
+  `try` = marks the lines that are watched
+  `catch` = deals with one kind of exception
+spot: Which pieces does Java refuse?
+  * `static void f() { throw new Exception("x"); }` :: A checked exception is neither caught nor announced.
+  `static void f() { throw new IllegalStateException("x"); }`
+  `static void f() throws Exception { throw new Exception("x"); }`
+  * `try { int a = 1; } catch (IOException e) { }` :: Nothing in the block can cause it.
+py: `load(int id)` throws an `IOException` for unknown numbers. Write `static String title(int id)`, which returns the title, or `unknown` if `load` fails.
+  import java.io.IOException;
+
+  public class Main {
+      static String load(int id) throws IOException {
+          if (id == 1) {
+              return "Rivers";
+          }
+          throw new IOException("no book " + id);
+      }
+
+      public static void main(String[] args) {
+          System.out.println(title(1) + " " + title(2));
+      }
+  }
+  ---
+  import java.io.IOException;
+
+  public class Main {
+      static String load(int id) throws IOException {
+          if (id == 1) {
+              return "Rivers";
+          }
+          throw new IOException("no book " + id);
+      }
+
+      static String title(int id) {
+          try {
+              return load(id);
+          } catch (IOException e) {
+              return "unknown";
+          }
+      }
+
+      public static void main(String[] args) {
+          System.out.println(title(1) + " " + title(2));
+      }
+  }
+  ---
+  title(1).equals("Rivers") :: Book 1 is found
+  title(2).equals("unknown") :: Book 2 gives unknown
+? Why should a NullPointerException usually not be caught? | It shows a mistake that must be repaired | It cannot be caught by any program at all | It is thrown only after the program has ended | It belongs to the checked exceptions | Repair the cause, and do not hide it.
+? When do you pass an exception on with `throws`? | When the caller can decide better what to do | When the method is longer than one page | When the exception has no message | When the method returns no value | Each method catches only what it can deal with sensibly.
+
+= Order of the catches, and finally | Handle several cases and always tidy up.
+A try can have several catches. Java takes the **first** that fits, so the more exact ones come first. `finally` runs **always**, with or without an error.
+play: Change `"4"` to `"0"`, then to `"x"`.
+  public class Main {
+      static void share(String text) {
+          try {
+              int n = Integer.parseInt(text);
+              System.out.println("Each gets " + 20 / n);
+          } catch (NumberFormatException e) {
+              System.out.println("Not a number");
+          } catch (ArithmeticException e) {
+              System.out.println("Nobody is there");
+          } finally {
+              System.out.println("Done with " + text);
+          }
+      }
+
+      public static void main(String[] args) {
+          share("4");
+      }
+  }
+out: What does this print?
+  static int f() {
+      try {
+          System.out.print("1");
+          return 7;
+      } finally {
+          System.out.print("2");
+      }
+  }
+  main:
+  System.out.print(f());
+  ---
+  17
+  172
+  71
+  why: finally runs before the method really returns. So 1, 2, then 7.
+spot: Which blocks are wrong?
+  `catch (NumberFormatException | ArithmeticException e)`
+  * `catch (Exception e) { } catch (IOException e) { }` :: The first takes everything, so the second can never run. Java refuses it.
+  * `catch (Exception e) { }` with an empty block :: The problem disappears without a trace.
+  `catch (IOException e) { throw new IllegalStateException("save failed", e); }`
+match: What is it for?
+  several catches = a different reaction for each kind
+  `A | B e` = the same reaction for two kinds
+  `finally` = something that must happen in every case
+  `new X("text", e)` = a new exception that keeps the cause
+py: Write `static String divide(String a, String b)`. It returns the whole-number result as text, `no number` if one of the texts is not a number, and `by zero` for a division by zero.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(divide("17", "5"));
+      }
+  }
+  ---
+  public class Main {
+      static String divide(String a, String b) {
+          try {
+              return String.valueOf(Integer.parseInt(a) / Integer.parseInt(b));
+          } catch (NumberFormatException e) {
+              return "no number";
+          } catch (ArithmeticException e) {
+              return "by zero";
+          }
+      }
+
+      public static void main(String[] args) {
+          System.out.println(divide("17", "5"));
+      }
+  }
+  ---
+  divide("17", "5").equals("3") :: 17 by 5 is 3
+  divide("x", "5").equals("no number") :: x is no number
+  divide("5", "").equals("no number") :: An empty text is no number
+  divide("5", "0").equals("by zero") :: 5 by 0
+sort: Does the line run in each case?
+  Always: the block of `finally` ; the closing in try-with-resources
+  Only without an error: the lines after the failing one in the try
+  Only with an error: the block of a catch that fits
+? What is worse than a program that stops with an error? | A program that goes on with wrong data | A program that prints too many messages | A program with more than one catch block | A program that asks the user for a number | An empty catch leads to exactly that.
+? Why keep the cause in `new IllegalStateException("...", e)`? | So that the real reason can still be found | So that the program does not stop at once | So that the message becomes longer for the user | So that the old exception is thrown twice | The error report then shows “Caused by: ...”.
+
+= Your own exceptions, and closing things | Write exceptions and use try-with-resources.
+An exception of your own names the problem in the words of the subject. It extends `RuntimeException`, or `Exception` if the caller must deal with it. It can carry data.
+play: Let Ana pay 30.
+  class NotEnoughMoney extends RuntimeException {
+      private final int missing;
+
+      NotEnoughMoney(int missing) {
+          super(missing + " cents are missing");
+          this.missing = missing;
+      }
+
+      int missing() {
+          return missing;
+      }
+  }
+
+  class Wallet {
+      private int cents = 50;
+
+      void pay(int price) {
+          if (price > cents) {
+              throw new NotEnoughMoney(price - cents);
+          }
+          cents -= price;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Wallet w = new Wallet();
+          try {
+              w.pay(80);
+              System.out.println("Paid");
+          } catch (NotEnoughMoney e) {
+              System.out.println(e.getMessage() + " / " + e.missing());
+          }
+      }
+  }
+Files and connections must be **closed**, even after an error. If a class implements `AutoCloseable`, `try ( ... )` closes the object by itself:
+play: Look at the order of the lines. Then let the work fail with an exception.
+  class Connection implements AutoCloseable {
+      private final String name;
+
+      Connection(String name) {
+          this.name = name;
+          System.out.println("open " + name);
+      }
+
+      void send(String text) {
+          System.out.println(name + " sends " + text);
+      }
+
+      @Override
+      public void close() {
+          System.out.println("close " + name);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          try (Connection a = new Connection("A"); Connection b = new Connection("B")) {
+              a.send("hello");
+          }
+          System.out.println("end");
+      }
+  }
+order: The program above prints five lines before `end`. In which order?
+  open A
+  open B
+  A sends hello
+  close B
+  close A
+match: Which exception fits?
+  a parameter with a value that makes no sense = IllegalArgumentException
+  a call at the wrong moment = IllegalStateException
+  something that this class never offers = UnsupportedOperationException
+  a special case of your subject = a class of your own
+py: Write the exception `SoldOut` (unchecked) with a constructor for the name of the show. Its message is for example `Hamlet is sold out`. `Show(String name, int seats)` has `void book(int n)`, which throws `SoldOut` if there are not enough seats, and `int free()`. A failed booking takes no seats.
+  // your classes here
+
+  public class Main {
+      public static void main(String[] args) {
+          Show s = new Show("Hamlet", 2);
+          s.book(2);
+          try {
+              s.book(1);
+          } catch (SoldOut e) {
+              System.out.println(e.getMessage());
+          }
+      }
+  }
+  ---
+  class SoldOut extends RuntimeException {
+      SoldOut(String name) {
+          super(name + " is sold out");
+      }
+  }
+
+  class Show {
+      private final String name;
+      private int free;
+
+      Show(String name, int seats) {
+          this.name = name;
+          this.free = seats;
+      }
+
+      void book(int n) {
+          if (n > free) {
+              throw new SoldOut(name);
+          }
+          free -= n;
+      }
+
+      int free() {
+          return free;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Show s = new Show("Hamlet", 2);
+          s.book(2);
+          try {
+              s.book(1);
+          } catch (SoldOut e) {
+              System.out.println(e.getMessage());
+          }
+      }
+  }
+  ---
+  out.trim().equals("Hamlet is sold out") :: The message names the show
+  left() == 3 :: A failed booking takes no seats
+  new SoldOut("x") instanceof RuntimeException :: It is unchecked
+  ---
+  class Probe { static int left() { Show s = new Show("a", 3); try { s.book(4); } catch (SoldOut e) { } return s.free(); } }
+? What does try-with-resources save you? | A finally block with close in it | The catch block for each error | The check whether a file exists | The import of the exception class | And it also closes correctly when two things go wrong at once.
+? When is a class of your own worth it? | When someone wants to react to exactly this problem | For each place where something is thrown | Whenever the message of an error has more than ten words | Only in programs with several packages | Otherwise the ready-made ones are enough.
+
+= Look back: exceptions | Decide where an error is thrown, and where it is caught.
+A good rule: **throw early, catch late**. Check values at the entrance, and stop at once. Catch where you can really do something: ask again, try another way, inform the user.
+play: The reading, the checking and the reaction each have their place.
+  in: 200 ; abc ; 35
+  import java.util.Scanner;
+
+  public class Main {
+      static int parseAge(String s) {
+          int age;
+          try {
+              age = Integer.parseInt(s.trim());
+          } catch (NumberFormatException e) {
+              throw new IllegalArgumentException("“" + s + "” is not a number");
+          }
+          if (age < 0 || age > 130) {
+              throw new IllegalArgumentException(age + " is not a possible age");
+          }
+          return age;
+      }
+
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          while (in.hasNextLine()) {
+              try {
+                  System.out.println("Age: " + parseAge(in.nextLine()));
+                  break;
+              } catch (IllegalArgumentException e) {
+                  System.out.println(e.getMessage() + ". Please try again.");
+              }
+          }
+      }
+  }
+sort: A good reaction or a bad one?
+  Good: ask the user again ; write it into a log and inform somebody ; throw a clearer exception with the cause
+  Bad: an empty catch ; return 0 as if nothing had happened ; catch Exception around everything
+py: Write `static List<Integer> readAll(List<String> lines)`, which turns all lines into numbers. If a line is wrong, it throws an `IllegalArgumentException` with the message `line 2: abc`, where the first line has the number 1.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(readAll(List.of("4", "8")));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static List<Integer> readAll(List<String> lines) {
+          List<Integer> result = new ArrayList<>();
+          for (int i = 0; i < lines.size(); i++) {
+              try {
+                  result.add(Integer.parseInt(lines.get(i)));
+              } catch (NumberFormatException e) {
+                  throw new IllegalArgumentException("line " + (i + 1) + ": " + lines.get(i), e);
+              }
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(readAll(List.of("4", "8")));
+      }
+  }
+  ---
+  readAll(List.of("4", "8")).equals(List.of(4, 8)) :: Correct lines become numbers
+  message("4", "abc", "x").equals("line 2: abc") :: The message names the first wrong line
+  message("").equals("line 1: ") :: An empty line is wrong too
+  ---
+  class Probe { static String message(String... l) { try { Main.readAll(List.of(l)); return "nothing was thrown"; } catch (NumberFormatException e) { return "the message does not name the line"; } catch (IllegalArgumentException e) { return e.getMessage(); } } }
+match: Who should deal with it?
+  the user typed a wrong date = the input part asks again
+  the server does not answer = the caller tries again, and then reports it
+  a list is null because of a mistake in the program = nobody, the mistake is repaired
+  a file was opened = try-with-resources closes it
+out: What does this print?
+  static void a() {
+      try {
+          b();
+      } catch (IllegalStateException e) {
+          System.out.print("A:" + e.getMessage() + " ");
+          throw new RuntimeException("again");
+      }
+  }
+  static void b() {
+      throw new IllegalStateException("b");
+  }
+  main:
+  try {
+      a();
+  } catch (RuntimeException e) {
+      System.out.print("M:" + e.getMessage());
+  }
+  ---
+  M:b
+  A:b
+  A:b M:b
+  why: a catches, prints, and throws a new one. main gets the new one.
+? Which message helps most? | “Age must be 0 to 130, but was 200” | “Error” | “Something went wrong, sorry” | “Exception in method parseAge in line 12” | It names the rule and the wrong value.
+? What does “throw early” mean? | Check at the entrance, before any damage is done | Put all exceptions at the top of the file | Throw an exception before the program starts | End the program as soon as the user types | Then the cause is close to the place where it shows.
+
+= Why tests | Let the computer check your code again and again.
+A **test** calls your code with known values and compares the result with what it should be. You write it once and run it a thousand times. So you can change code without fear. Tests in this course work the same way: you have seen them in every exercise.
+play: One of the tests fails. Find the mistake in `isLeap`.
+  public class Main {
+      static boolean isLeap(int year) {
+          return year % 4 == 0 && year % 100 != 0;
+      }
+
+      static int failed = 0;
+
+      static void check(String name, boolean ok) {
+          System.out.println((ok ? "ok    " : "FAILED ") + name);
+          if (!ok) {
+              failed++;
+          }
+      }
+
+      public static void main(String[] args) {
+          check("2024 is a leap year", isLeap(2024));
+          check("2026 is not", !isLeap(2026));
+          check("1900 is not", !isLeap(1900));
+          check("2000 is one", isLeap(2000));
+          System.out.println(failed + " failed");
+      }
+  }
+order: A test in three steps: arrange, act, assert.
+  Create the objects and values that are needed
+  Call the method that is tested
+  Compare the result with the expected one
+  Report clearly if they differ
+match: Name the kind of test.
+  one method or class alone = unit test
+  several parts together, with a real database perhaps = integration test
+  the whole program, as a user sees it = end-to-end test
+  a test that was added after a mistake was found = regression test
+sort: A good test or a bad one?
+  Good: gives the same result each time ; tests one thing ; its name says what is expected
+  Bad: depends on today's date ; only prints something that a person must read ; needs another test to run first
+py: Write `static String season(int month)`: 12, 1 and 2 give `winter`, 3 to 5 `spring`, 6 to 8 `summer`, 9 to 11 `autumn`. Other numbers throw an `IllegalArgumentException`.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(season(4));
+      }
+  }
+  ---
+  public class Main {
+      static String season(int month) {
+          return switch (month) {
+              case 12, 1, 2 -> "winter";
+              case 3, 4, 5 -> "spring";
+              case 6, 7, 8 -> "summer";
+              case 9, 10, 11 -> "autumn";
+              default -> throw new IllegalArgumentException("month " + month);
+          };
+      }
+
+      public static void main(String[] args) {
+          System.out.println(season(4));
+      }
+  }
+  ---
+  season(12).equals("winter") && season(2).equals("winter") :: 12 and 2 are winter
+  season(3).equals("spring") && season(5).equals("spring") :: 3 and 5 are spring
+  season(6).equals("summer") && season(8).equals("summer") :: 6 and 8 are summer
+  season(9).equals("autumn") && season(11).equals("autumn") :: 9 and 11 are autumn
+  refuses(0) && refuses(13) :: 0 and 13 are refused
+  ---
+  class Probe { static boolean refuses(int m) { try { Main.season(m); return false; } catch (IllegalArgumentException e) { return true; } } }
+? What can tests **not** show? | That there are no mistakes at all | That a certain case works | That an old mistake is back | That two versions behave the same | They only show that the tested cases work.
+? When is a test worth most? | When the code is changed later | On the day on which it is written | When the program is deleted | When it is never run again | It tells you at once what has broken.
+
+= JUnit | Read and write tests as professionals do.
+In real projects, tests are written with **JUnit**. Each test is a small method with `@Test` above it. Your development environment runs them all with one click. This page does not include JUnit, so here you read it, and practice with plain Java.
+```java
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class CartTest {
+    @Test
+    void emptyCartCostsNothing() {
+        Cart cart = new Cart();
+        assertEquals(0, cart.total());
+    }
+
+    @Test
+    void refusesNegativePrices() {
+        Cart cart = new Cart();
+        assertThrows(IllegalArgumentException.class, () -> cart.add("tea", -1));
+    }
+}
+```
+match: What does each line check?
+  `assertEquals(8, f(3))` = the result must be 8
+  `assertTrue(x.isEmpty())` = the condition must be true
+  `assertThrows(X.class, () -> f(-1))` = the call must throw this exception
+  `assertNull(find("?"))` = the result must be null
+order: How does JUnit work through a class with tests?
+  It creates a new object of the test class
+  It runs the method with @BeforeEach
+  It runs one test
+  It notes whether it passed or failed
+  It begins again with a new object for the next test
+sort: Which name says more?
+  Helpful: `refusesNegativePrices` ; `emptyCartCostsNothing` ; `discountBeginsAtTenItems`
+  Not helpful: `test1` ; `testCart` ; `works`
+spot: What is wrong with these tests?
+  `assertEquals(36, value(QUARTER, DIME, PENNY));`
+  * `assertEquals(cart.total(), cart.total());` :: It compares a value with itself and can never fail.
+  * `assertTrue(true);` :: It tests nothing.
+  * A test without any assert :: It only notices exceptions.
+py: Build a tiny JUnit. Write a class `Assert` with `static void equals(Object expected, Object actual)`. If the two are not equal, it throws an `AssertionError` with the message `expected 3 but was 4`. Two nulls are equal.
+  import java.util.Objects;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Assert.equals(4, 2 + 2);
+          System.out.println("passed");
+      }
+  }
+  ---
+  import java.util.Objects;
+
+  class Assert {
+      static void equals(Object expected, Object actual) {
+          if (!Objects.equals(expected, actual)) {
+              throw new AssertionError("expected " + expected + " but was " + actual);
+          }
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Assert.equals(4, 2 + 2);
+          System.out.println("passed");
+      }
+  }
+  ---
+  result(3, 4).equals("expected 3 but was 4") :: The message names both values
+  result("a", "a").equals("") :: Equal values do nothing
+  result(null, null).equals("") :: Two nulls are equal
+  result(null, 1).equals("expected null but was 1") :: null against a value
+  ---
+  class Probe { static String result(Object a, Object b) { try { Assert.equals(a, b); return ""; } catch (AssertionError e) { return e.getMessage(); } } }
+? Why does JUnit create a new object for each test? | So that no test influences another | So that the tests run in a fixed order | So that memory is used evenly | So that private methods can be tested | Tests must pass alone and in each order.
+? In `assertEquals(a, b)`, which one is the expected value? | The first | The second | The larger one | It does not matter for the message | Otherwise the message says it the wrong way round.
+
+= Which cases to test | Find the values where mistakes hide.
+You cannot test all values. Choose those where something **changes**: the edges, the empty case, the single case, the unusual one. If the rule is “from 10 items on, 5 percent off”, test 9, 10 and 11.
+match: Which values test the rule best?
+  “from 10 items on” = 9 and 10
+  “a name has 1 to 20 letters” = 0, 1, 20 and 21
+  “the largest number in a list” = one element, and only negative numbers
+  “the text may be empty” = an empty text and one with only spaces
+sort: Which kind of case is it, for a method that finds the largest number in a list?
+  Normal: 3, 9, 4
+  Edge: a list with one number ; two equal largest numbers ; the largest is the last
+  Error: an empty list ; null in place of a list
+play: This method passes the two tests. Add a test that shows the mistake, and then repair it.
+  public class Main {
+      static int max(int[] a) {
+          int m = 0;
+          for (int x : a) {
+              if (x > m) {
+                  m = x;
+              }
+          }
+          return m;
+      }
+
+      static void check(String name, int expected, int actual) {
+          System.out.println(expected == actual ? "ok " + name : "FAILED " + name + ": expected " + expected + ", was " + actual);
+      }
+
+      public static void main(String[] args) {
+          check("in the middle", 9, max(new int[]{3, 9, 4}));
+          check("at the end", 8, max(new int[]{1, 2, 8}));
+      }
+  }
+py: The rule: orders below 50 dollars pay 5 dollars for shipping, from 50 on it is free; members never pay. Write `static int shipping(int dollars, boolean member)`. The tests look exactly at the edges.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(shipping(49, false));
+      }
+  }
+  ---
+  public class Main {
+      static int shipping(int dollars, boolean member) {
+          return member || dollars >= 50 ? 0 : 5;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(shipping(49, false));
+      }
+  }
+  ---
+  shipping(49, false) == 5 :: 49 dollars pay
+  shipping(50, false) == 0 :: From 50 on it is free
+  shipping(0, true) == 0 :: Members never pay
+  shipping(0, false) == 5 :: An order of 0 dollars pays too
+order: Find the test cases for a rule.
+  Underline every number and every “if” in the description
+  Take the value at each edge, and its neighbors
+  Add the empty case and the single case
+  Add values that are not allowed
+  Combine the conditions that influence each other
+? A method has two conditions, each true or false. How many combinations are there? | 4 | 2 | 3 | 8 | true/true, true/false, false/true, false/false.
+? All tests pass, but each of them uses only the numbers 1 to 5. What is missing? | Zero, negative and very large numbers | More tests with the numbers from 1 to 5 | Tests that run more slowly than these | A test without any number in it | Mistakes live where nobody looks.
+
+= Testing with stand-ins | Test a class without its surroundings.
+A class that sends mail or asks the time is hard to test. So give it an interface, and in the test a **stand-in**. A **stub** gives fixed answers. A **fake** is a simple version that works. A **spy** remembers what was called.
+play: The clock is a stub. Test the hour 11 as well.
+  import java.util.ArrayList;
+  import java.util.List;
+
+  interface Clock {
+      int hour();
+  }
+
+  interface Mailer {
+      void send(String to, String text);
+  }
+
+  class Greeter {
+      private final Clock clock;
+      private final Mailer mailer;
+
+      Greeter(Clock clock, Mailer mailer) {
+          this.clock = clock;
+          this.mailer = mailer;
+      }
+
+      void greet(String name) {
+          String part = clock.hour() < 12 ? "Good morning" : "Good day";
+          mailer.send(name, part + ", " + name);
+      }
+  }
+
+  class SpyMailer implements Mailer {
+      final List<String> sent = new ArrayList<>();
+
+      @Override
+      public void send(String to, String text) {
+          sent.add(text);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          SpyMailer mailer = new SpyMailer();
+          new Greeter(() -> 9, mailer).greet("Ana");
+          new Greeter(() -> 15, mailer).greet("Ben");
+          System.out.println(mailer.sent);
+      }
+  }
+`() -> 9` is a lambda that plays the clock: an interface with one method can be written so briefly.
+match: Which stand-in is it?
+  always answers 9 = stub
+  a map in memory in place of a database = fake
+  remembers all messages that were sent = spy
+  the real mail server = no stand-in, and slow and annoying in a test
+spot: Which classes are hard to test?
+  `Report(Clock clock)`
+  * calls `System.currentTimeMillis()` in the middle of a method :: The result depends on the time of the test.
+  * creates `new MailServer("live")` itself :: Each test would send real mail.
+  A method that gets its values as parameters and returns a result
+py: `Price` is an interface with `int cents(String item)`. Write `Till` with a constructor for a `Price`, `void scan(String item)`, and `int total()`. The third piece of the same item is free (and the sixth, and so on).
+  import java.util.*;
+
+  interface Price {
+      int cents(String item);
+  }
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Till t = new Till(item -> 100);
+          t.scan("tea");
+          t.scan("tea");
+          t.scan("tea");
+          System.out.println(t.total());
+      }
+  }
+  ---
+  import java.util.*;
+
+  interface Price {
+      int cents(String item);
+  }
+
+  class Till {
+      private final Price price;
+      private final Map<String, Integer> counts = new HashMap<>();
+      private int total;
+
+      Till(Price price) {
+          this.price = price;
+      }
+
+      void scan(String item) {
+          int n = counts.merge(item, 1, Integer::sum);
+          if (n % 3 != 0) {
+              total += price.cents(item);
+          }
+      }
+
+      int total() {
+          return total;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Till t = new Till(item -> 100);
+          t.scan("tea");
+          t.scan("tea");
+          t.scan("tea");
+          System.out.println(t.total());
+      }
+  }
+  ---
+  sum("tea", "tea", "tea") == 200 :: Three pieces cost as much as two
+  sum("tea", "tea", "cup") == 210 :: Different items are counted separately
+  sum("tea", "tea", "tea", "tea", "tea", "tea") == 400 :: The sixth is free too
+  sum() == 0 :: Nothing scanned costs nothing
+  ---
+  class Probe { static int sum(String... items) { Till t = new Till(i -> i.equals("cup") ? 10 : 100); for (String s : items) t.scan(s); return t.total(); } }
+sort: Does it need a stand-in in a unit test?
+  Yes: the current time ; a payment service ; random numbers
+  No: a list ; a record with two numbers ; the method itself that is tested
+? What is the danger of too many stand-ins? | The test passes, but the real parts do not fit together | The test becomes much too short to find any mistake in the code | Stand-ins change the code of the real class | Java allows only three of them in each test | So you also need some tests with the real parts.
+? What makes a class easy to test? | Its parts come in from outside | All its methods are static | It has no constructor | It is written in one file with main | Then a test can hand over what it needs.
+
+= Look back: tests | Write the test first.
+In **test-driven development** you write the test **before** the code: a test that fails (red), the simplest code that passes (green), then tidy up. Small steps, many times an hour.
+order: One round.
+  Write a small test for the next wish
+  Run it and see it fail
+  Write just enough code
+  Run all tests and see them pass
+  Tidy up the code, and run the tests again
+play: Roman numerals, step by step. The tests are ready. Uncomment the next one, and extend the method.
+  public class Main {
+      static String roman(int n) {
+          String r = "";
+          while (n >= 5) {
+              r += "V";
+              n -= 5;
+          }
+          while (n >= 1) {
+              r += "I";
+              n -= 1;
+          }
+          return r;
+      }
+
+      static void check(int n, String expected) {
+          String actual = roman(n);
+          System.out.println((actual.equals(expected) ? "ok     " : "FAILED ") + n + " " + actual);
+      }
+
+      public static void main(String[] args) {
+          check(1, "I");
+          check(3, "III");
+          check(6, "VI");
+          // check(4, "IV");
+          // check(9, "IX");
+          // check(14, "XIV");
+      }
+  }
+py: Finish it. `roman(int n)` gives the Roman numeral for 1 to 3999. Use two arrays: the values 1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1, and the texts M, CM, D, CD, C, XC, L, XL, X, IX, V, IV, I.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(roman(1994));
+      }
+  }
+  ---
+  public class Main {
+      static final int[] VALUES = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+      static final String[] TEXTS = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+
+      static String roman(int n) {
+          StringBuilder sb = new StringBuilder();
+          for (int i = 0; i < VALUES.length; i++) {
+              while (n >= VALUES[i]) {
+                  sb.append(TEXTS[i]);
+                  n -= VALUES[i];
+              }
+          }
+          return sb.toString();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(roman(1994));
+      }
+  }
+  ---
+  roman(1).equals("I") && roman(3).equals("III") :: 1 and 3
+  roman(4).equals("IV") && roman(9).equals("IX") :: 4 and 9
+  roman(14).equals("XIV") :: 14
+  roman(1994).equals("MCMXCIV") :: 1994
+  roman(3999).equals("MMMCMXCIX") :: 3999
+match: What does each color mean?
+  red = a test fails, so the wish is not fulfilled yet
+  green = all tests pass
+  tidy up = the code becomes clearer, and behaves as before
+  red after tidying up = something was broken, go back one step
+sort: What belongs to “tidying up” (refactoring)?
+  Yes: give a method a better name ; cut a long method in two ; remove a repeated block
+  No: add a new function ; repair a wrong result ; delete a test that fails
+? Why see the test fail first? | It proves that the test can notice the mistake | It makes the later success more enjoyable | Java runs failing tests faster than others | The test would otherwise not be saved | A test that always passes tests nothing.
+? What is the advantage of small steps? | If something breaks, the cause was in the last few lines | The program will have fewer lines in the end | The tests then need not be run so often any more as before | You never have to think about the design | Going back costs two minutes, and not two days.
+
+= Reading an error report | Find the line that matters.
+When a program stops, Java prints a **stack trace**: the kind of the exception, its message, and the calls that led there, the newest on top. Read the first line. Then look from the top for the first line that belongs to **your** code.
+```text
+Exception in thread "main" java.lang.NullPointerException:
+    Cannot invoke "String.length()" because "name" is null
+    at Names.longest(Names.java:14)
+    at Report.print(Report.java:31)
+    at Main.main(Main.java:8)
+```
+match: Read the report above.
+  the kind of problem = NullPointerException
+  which variable was null = name
+  where it happened = Names.java, line 14
+  who called this method = print in Report.java
+order: Go from the report to the cause.
+  Read the kind and the message
+  Open the top line that belongs to your code
+  Ask which value was wrong there
+  Go down one call: where did this value come from?
+  Repair it at its origin, not where it showed
+play: Run it and read the error. The report names a line, but the cause is in another one. Find it.
+  import java.util.*;
+
+  public class Main {
+      static Map<String, String> cities = new HashMap<>();
+
+      static void load() {
+          cities.put("Ana", "Lima");
+          cities.put("ben", "Oslo");
+      }
+
+      static String shout(String name) {
+          String city = cities.get(name);
+          return city.toUpperCase();
+      }
+
+      public static void main(String[] args) {
+          load();
+          System.out.println(shout("Ana"));
+          System.out.println(shout("Ben")); // stops with an error
+      }
+  }
+sort: Where is the cause?
+  In the line that is named: `a[a.length]` ; `10 / 0`
+  Somewhere before it: a null that came out of a map ; a wrong number that was calculated three methods earlier
+spot: Which reactions do not help?
+  Read the message slowly.
+  * Put `if (city != null)` there, without asking why it is null. :: The mistake is hidden, and comes back somewhere else.
+  * Put the line into a try with an empty catch. :: Now nobody notices it at all.
+  Look at where the value was created.
+? There is “Caused by:” further down in the report. What is it? | The original problem, which was wrapped in a new exception | The name of the programmer who wrote this line | A complete list of the exceptions that may still follow next | The line that will be run after the error | The last “Caused by” is usually the most important part.
+? The report names only classes of the library, such as `ArrayList`, at the top. Where do you look? | At the first line below that belongs to your own code | Into the source code of the class ArrayList first | At the last line, which is always the cause | In the documentation of the operating system | Almost always your call was wrong, and not the library.
+
+= Searching systematically | Halve the problem.
+Do not guess. First make the error **repeatable**. Then make the case smaller, and halve the place where it can be: is the value still right in the middle? If yes, the cause is later. If no, it is earlier.
+order: Hunt a mistake.
+  Find an input with which it happens each time
+  Make this input as small as possible
+  Form a guess about the cause
+  Check the guess with a print or with the debugger
+  Repair it
+  Add a test, so that it never comes back
+play: The average is wrong. Add `System.out.println` lines to see the values in between, then repair it.
+  public class Main {
+      static double average(int[] a) {
+          int sum = 0;
+          for (int i = 1; i < a.length; i++) {
+              sum += a[i];
+          }
+          return sum / a.length;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(average(new int[]{10, 20, 25}));
+      }
+  }
+match: What does each tool of a debugger do?
+  breakpoint = stops the program at this line
+  step over = runs this line and stops at the next
+  step into = goes into the method that is called
+  watch = shows the value of a variable all the time
+py: This method should count the words in a text. Words are separated by one or more spaces. It gives wrong results for an empty text, and for spaces at the beginning. Repair it.
+  public class Main {
+      static int words(String s) {
+          return s.split(" ").length;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(words("  two   words "));
+      }
+  }
+  ---
+  public class Main {
+      static int words(String s) {
+          if (s.isBlank()) {
+              return 0;
+          }
+          return s.trim().split(" +").length;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(words("  two   words "));
+      }
+  }
+  ---
+  words("  two   words ") == 2 :: Several spaces do not matter
+  words("") == 0 :: An empty text has no words
+  words("   ") == 0 :: Only spaces are no words
+  words("one") == 1 :: One word
+  words("a b c") == 3 :: Three words
+sort: What does it tell you?
+  The mistake is earlier: the value is already wrong in the middle
+  The mistake is later: the value is still right in the middle
+  The guess was wrong: the repair changes nothing
+? A mistake appears only now and then. What do you look for first? | What is different in the cases where it appears | A faster computer on which it does not appear | A way to start the program again by itself | The newest version of the Java language | Time, order, size, chance, a certain input.
+? You have changed five things, and now it works. What is the problem? | You do not know which change was the repair | The program has become longer than before | Five changes are not allowed at the same time | The tests must now be written again | Change one thing at a time. Undo what did not help.
+
+= Mistakes that everybody makes | Recognize the classics.
+Some mistakes come back in each project. If you know them, you find them in seconds.
+match: What is the trap?
+  `if (a == b)` with two Strings = compares the objects, not the texts
+  `double avg = sum / n;` with two ints = the digits after the point are lost
+  `for (int i = 0; i <= a.length; i++)` = one step too far
+  `s.trim();` alone on a line = the result is thrown away
+spot: Which of these conditions are wrong?
+  `if (x >= 1 && x <= 10)`
+  * `if (x > 1 && x < 10)` for “from 1 to 10” :: 1 and 10 are left out.
+  * `if (!a && b)` for “not both” :: It must be !(a && b).
+  * `if (d == 0.3)` with `double d = 0.1 + 0.2;` :: The sum is 0.30000000000000004. Compare with a small tolerance.
+eval: What is the value?
+  0.1 + 0.2 == 0.3 | true | 0.3 | 0
+  Math.abs(0.1 + 0.2 - 0.3) < 1e-9 | false | 0 | 0.3
+  Integer.MAX_VALUE + 1 < 0 | false | 0 | 2147483648
+  (int) 2.99 | 3 | 2.99 | 29
+  1_000_000 * 1_000_000 == 1_000_000_000_000L | true | 1 | 0
+> An `int` that grows too large starts again at the negative end, **without a message**. `Math.multiplyExact` and `Math.addExact` stop with an exception instead. Or calculate with `long`.
+py: Repair all three methods. `same` compares two texts. `percent` gives what percentage `part` is of `whole`, with digits after the point. `lastChar` gives the last character.
+  public class Main {
+      static boolean same(String a, String b) {
+          return a == b;
+      }
+
+      static double percent(int part, int whole) {
+          return part / whole * 100;
+      }
+
+      static char lastChar(String s) {
+          return s.charAt(s.length());
+      }
+
+      public static void main(String[] args) {
+          System.out.println(percent(1, 8));
+      }
+  }
+  ---
+  public class Main {
+      static boolean same(String a, String b) {
+          return a.equals(b);
+      }
+
+      static double percent(int part, int whole) {
+          return 100.0 * part / whole;
+      }
+
+      static char lastChar(String s) {
+          return s.charAt(s.length() - 1);
+      }
+
+      public static void main(String[] args) {
+          System.out.println(percent(1, 8));
+      }
+  }
+  ---
+  same("ab", "a" + "b".trim()) :: Equal texts are the same
+  !same("a", "b") :: Different texts are not
+  percent(1, 8) == 12.5 :: 1 of 8 is 12.5 percent
+  lastChar("tea") == 'a' :: The last character of tea is a
+sort: Who finds this mistake?
+  The compiler: a missing return ; a String in an int
+  A test: `<` in place of `<=` ; a discount with the wrong sign
+  Neither, without care: a wrong idea of what the customer wants
+? `long ms = 1000 * 60 * 60 * 24 * 30;` gives a negative number. Why? | It is calculated with int, and that overflows first | A month does not always have thirty days in it | long cannot hold more than a million | The stars must stand in parentheses | Write 1000L, then the whole calculation is done with long.
+? What is the best protection against such classics? | Tests at the edges, and a second pair of eyes | Writing the program at night, when it is quiet | Using as few variables as possible | Learning all error messages by heart | And reading the warnings of your editor.
+
+= Logging | Let the program tell what it does.
+A program on a server has no screen. It writes a **log**. Each entry has a **level**, so that you can filter. Real projects use a library such as SLF4J with Logback. The idea is the same as in this small version:
+play: Change the limit to `DEBUG`, then to `ERROR`.
+  enum Level {
+      DEBUG, INFO, WARN, ERROR
+  }
+
+  class Log {
+      private final Level limit;
+
+      Log(Level limit) {
+          this.limit = limit;
+      }
+
+      void write(Level level, String text, Object... values) {
+          if (level.compareTo(limit) >= 0) {
+              System.out.printf("%-5s %s%n", level, String.format(text, values));
+          }
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Log log = new Log(Level.INFO);
+          log.write(Level.DEBUG, "checking %d items", 3);
+          log.write(Level.INFO, "order %d received", 1041);
+          log.write(Level.WARN, "stock of %s is low: %d", "tea", 2);
+          log.write(Level.ERROR, "payment for order %d failed", 1041);
+      }
+  }
+match: Which level fits?
+  details for the developer = DEBUG
+  something normal and important happened = INFO
+  strange, but it goes on = WARN
+  something failed, and somebody must look at it = ERROR
+spot: Which entries should not be written like this?
+  `order 1041 received`
+  * `login of ana with password sunshine7 failed` :: Passwords never belong in a log.
+  * `error` :: Nobody knows what and where. Name the order, the value and the cause.
+  * `card 4111 1111 1111 1111 refused` :: Card numbers must not be stored there either.
+  `payment for order 1041 refused: card expired`
+py: Write a class `Log` with a list inside. `info(String)` and `error(String)` store entries such as `INFO started`. `errors()` returns only the entries with ERROR, as a list that cannot be changed.
+  import java.util.*;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Log log = new Log();
+          log.info("started");
+          log.error("disk full");
+          System.out.println(log.errors());
+      }
+  }
+  ---
+  import java.util.*;
+
+  class Log {
+      private final List<String> entries = new ArrayList<>();
+
+      void info(String text) {
+          entries.add("INFO " + text);
+      }
+
+      void error(String text) {
+          entries.add("ERROR " + text);
+      }
+
+      List<String> errors() {
+          List<String> result = new ArrayList<>();
+          for (String e : entries) {
+              if (e.startsWith("ERROR ")) {
+                  result.add(e);
+              }
+          }
+          return List.copyOf(result);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Log log = new Log();
+          log.info("started");
+          log.error("disk full");
+          System.out.println(log.errors());
+      }
+  }
+  ---
+  out.trim().equals("[ERROR disk full]") :: Only the error is listed
+  new Log().errors().isEmpty() :: A new log has no errors
+  tricky() == 1 :: An info text with the word ERROR is not counted
+  ---
+  class Probe { static int tricky() { Log l = new Log(); l.info("ERROR in the title"); l.error("x"); return l.errors().size(); } }
+sort: `println` or a log?
+  println: a small program for yourself ; the result of a tool on the command line
+  A log: a web service that runs all day ; something that you want to look up in three weeks
+? Why have levels? | So that you can choose how much you want to see | So that errors are repaired by themselves | So that the log is sorted by the alphabet | So that each user has a log of their own | In daily use INFO, while hunting a mistake DEBUG.
+? What should each entry about a request contain? | A number that connects all entries of this request | The complete data of the customer, with the address | The source code of the method | A picture of the screen | So you can follow one request through many lines.
+
+= Look back: finding faults | Repair a program with several mistakes.
+play: The program should print the cheapest item for each group. It has three mistakes. Find them one after the other.
+  import java.util.*;
+
+  public class Main {
+      record Item(String group, String name, int cents) { }
+
+      static Map<String, Item> cheapest(List<Item> items) {
+          Map<String, Item> best = new TreeMap<>();
+          for (int i = 1; i < items.size(); i++) {
+              Item x = items.get(i);
+              Item old = best.get(x.group());
+              if (old == null || x.cents() > old.cents()) {
+                  best.put(x.name(), x);
+              }
+          }
+          return best;
+      }
+
+      public static void main(String[] args) {
+          List<Item> items = List.of(
+              new Item("tea", "green", 300), new Item("tea", "black", 250),
+              new Item("cup", "white", 700), new Item("cup", "blue", 900));
+          for (Map.Entry<String, Item> e : cheapest(items).entrySet()) {
+              System.out.println(e.getKey() + ": " + e.getValue().name());
+          }
+      }
+  }
+py: Repair it here as well. `cheapest` must return the cheapest item for each group, with the group as the key.
+  import java.util.*;
+
+  public class Main {
+      record Item(String group, String name, int cents) { }
+
+      static Map<String, Item> cheapest(List<Item> items) {
+          Map<String, Item> best = new TreeMap<>();
+          for (int i = 1; i < items.size(); i++) {
+              Item x = items.get(i);
+              Item old = best.get(x.group());
+              if (old == null || x.cents() > old.cents()) {
+                  best.put(x.name(), x);
+              }
+          }
+          return best;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(cheapest(List.of(new Item("tea", "green", 300), new Item("tea", "black", 250))));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      record Item(String group, String name, int cents) { }
+
+      static Map<String, Item> cheapest(List<Item> items) {
+          Map<String, Item> best = new TreeMap<>();
+          for (Item x : items) {
+              Item old = best.get(x.group());
+              if (old == null || x.cents() < old.cents()) {
+                  best.put(x.group(), x);
+              }
+          }
+          return best;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(cheapest(List.of(new Item("tea", "green", 300), new Item("tea", "black", 250))));
+      }
+  }
+  ---
+  cheapest(List.of(new Item("t", "a", 5))).get("t").name().equals("a") :: A single item is found
+  cheapest(List.of(new Item("t", "a", 5), new Item("t", "b", 3), new Item("t", "c", 4))).get("t").name().equals("b") :: The cheapest wins
+  cheapest(List.of(new Item("t", "a", 5), new Item("u", "b", 3))).keySet().toString().equals("[t, u]") :: The keys are the groups
+match: What was the lesson of each mistake?
+  `int i = 1` = the first element was forgotten, so test lists with one element
+  `>` in place of `<` = test with values where the order matters
+  `x.name()` as the key = look at the whole result, not only at its size
+  three mistakes at once = repair them one by one, with a test for each
+sort: In which phase does it belong?
+  Before the search: make the error repeatable ; make the input small
+  During the search: print values in between ; halve the area
+  After the repair: add a test ; look for the same mistake elsewhere
+out: What does this print?
+  static int f(List<Integer> l) {
+      int s = 0;
+      for (int x : l) {
+          if (x < 0) {
+              break;
+          }
+          s += x;
+      }
+      return s;
+  }
+  main:
+  System.out.println(f(List.of(4, 5, -1, 6)));
+  ---
+  15
+  14
+  0
+  why: break ends the loop at -1. If negative numbers should only be skipped, it must be continue.
+? You have repaired a mistake. What is the last step? | Keep the test that shows it | Delete the test that showed it | Tell nobody about it | Write the class anew from the beginning | It protects against the same mistake for years.
+? Why explain the problem aloud to somebody, or to a rubber duck? | While explaining, you notice what you took for granted | Another person will always know the right answer to it | The program listens and repairs the mistake | Mistakes disappear as soon as they are named | Surprisingly often you find it in the middle of a sentence.
+
+= Names and short methods | Write code that reads like a text.
+Code is read ten times as often as it is written. Good names save comments. A method should fit on one screen and stay at one level: either it tells the story, or it does a detail.
+play: Both methods do the same. Which one would you like to change in a year?
+  public class Main {
+      static int c(int[] d, int x) {
+          int r = 0;
+          for (int i = 0; i < d.length; i++) {
+              if (d[i] >= x) r++;
+          }
+          return r;
+      }
+
+      static int countPassed(int[] points, int pointsToPass) {
+          int passed = 0;
+          for (int p : points) {
+              if (p >= pointsToPass) {
+                  passed++;
+              }
+          }
+          return passed;
+      }
+
+      public static void main(String[] args) {
+          int[] points = {40, 55, 71, 50};
+          System.out.println(c(points, 50) + " " + countPassed(points, 50));
+      }
+  }
+match: Find the better name.
+  `int d;` for elapsed days = `elapsedDays`
+  `boolean flag;` = `isPaid`
+  `void process()` = `sendReminders`
+  `List<String> list2` = `missingNames`
+sort: Java's customs: how is it written?
+  `UpperCamelCase`: classes ; records ; enums
+  `lowerCamelCase`: methods ; variables ; fields
+  `UPPER_CASE`: constants
+spot: Which comments could be replaced by better code?
+  * `// check if customer may order` above `if (c.a > 17 && !c.b)` :: Write a method mayOrder(customer).
+  `// The law requires us to keep invoices for ten years.`
+  * `int t = 86400; // seconds per day` :: Write SECONDS_PER_DAY.
+  * `// loop over all items` :: The line below says so itself.
+py: Make this readable, without changing what it does. The method must be called `deliveryCents`. Use at least two constants (`static final`), and no number 2000, 490 or 990 inside the method.
+  public class Main {
+      // w = weight in grams, e = express
+      static int deliveryCents(int w, boolean e) {
+          int r = 490;
+          if (w > 2000) r = 990;
+          if (e) r = r * 2;
+          return r;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(deliveryCents(2500, true));
+      }
+  }
+  ---
+  public class Main {
+      static final int SMALL_PARCEL_GRAMS = 2000;
+      static final int SMALL_PARCEL_CENTS = 490;
+      static final int LARGE_PARCEL_CENTS = 990;
+
+      static int deliveryCents(int grams, boolean express) {
+          int cents = grams > SMALL_PARCEL_GRAMS ? LARGE_PARCEL_CENTS : SMALL_PARCEL_CENTS;
+          return express ? cents * 2 : cents;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(deliveryCents(2500, true));
+      }
+  }
+  ---
+  deliveryCents(2500, true) == 1980 && deliveryCents(2500, false) == 990 :: Large parcels cost the same as before
+  deliveryCents(2000, false) == 490 && deliveryCents(100, true) == 980 :: Small parcels too
+  code.split("static final").length >= 3 :: Has at least two constants
+  !code.substring(code.indexOf("deliveryCents(")).split("public static void main")[0].matches("(?s).*(2000|490|990).*") :: No bare numbers inside the method
+? What is a “magic number”? | A number in the code whose meaning nobody can see | A number that changes by itself while running | The largest number that fits into an int | A number that only the compiler may use | Give it a name, and it explains itself.
+? When is a comment right? | When it gives a reason that the code cannot show | Above each line, so that beginners understand it | In place of a good name for a variable | When the code is too long for a method | Why, and not what.
+
+= Repetition and simple solutions | Remove copies, and avoid too much cleverness.
+If the same knowledge stands in two places, one of them will be forgotten in the next change. But do not merge what only looks alike by chance. And do not build for a future that may never come.
+match: What does the short form mean?
+  DRY, don't repeat yourself = each piece of knowledge stands in one place
+  KISS, keep it simple = the simplest solution that works
+  YAGNI, you aren't gonna need it = do not build it before it is needed
+  the rule of three = merge when it occurs for the third time
+sort: Merge it, or leave it?
+  Merge: the tax rate stands in five classes ; the same check of an e-mail address in three forms
+  Leave it: two methods that both happen to add 14 days, for different reasons
+spot: Where is too much cleverness?
+  * `return x ^ (x = y) ^ (y = x);` to swap two numbers :: A third variable is clearer.
+  `return a.isEmpty() ? 0 : a.size() * price;`
+  * An interface, a factory and a configuration file for a greeting :: One method would do.
+  * Six conditions in one line, without names :: Give the parts names, such as isAdult.
+play: Three ifs, one pattern. Look at how the repetition disappears.
+  import java.util.Map;
+
+  public class Main {
+      static int before(String size) {
+          if (size.equals("S")) {
+              return 250;
+          }
+          if (size.equals("M")) {
+              return 320;
+          }
+          if (size.equals("L")) {
+              return 390;
+          }
+          throw new IllegalArgumentException("size " + size);
+      }
+
+      static final Map<String, Integer> CENTS = Map.of("S", 250, "M", 320, "L", 390);
+
+      static int after(String size) {
+          Integer cents = CENTS.get(size);
+          if (cents == null) {
+              throw new IllegalArgumentException("size " + size);
+          }
+          return cents;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(before("M") + " " + after("M"));
+      }
+  }
+py: Two methods are almost equal. Put the common part into a method of its own, `static String line(String label, int cents)`, and use it in both. The output stays the same.
+  public class Main {
+      static void printNet(int cents) {
+          System.out.println("Net" + ".".repeat(10 - "Net".length()) + String.format("%d.%02d", cents / 100, cents % 100));
+      }
+
+      static void printTax(int cents) {
+          System.out.println("Tax" + ".".repeat(10 - "Tax".length()) + String.format("%d.%02d", cents / 100, cents % 100));
+      }
+
+      public static void main(String[] args) {
+          printNet(1250);
+          printTax(105);
+      }
+  }
+  ---
+  public class Main {
+      static String line(String label, int cents) {
+          return label + ".".repeat(10 - label.length()) + String.format("%d.%02d", cents / 100, cents % 100);
+      }
+
+      static void printNet(int cents) {
+          System.out.println(line("Net", cents));
+      }
+
+      static void printTax(int cents) {
+          System.out.println(line("Tax", cents));
+      }
+
+      public static void main(String[] args) {
+          printNet(1250);
+          printTax(105);
+      }
+  }
+  ---
+  out.equals("Net.......12.50\nTax.......1.05\n") :: The output is as before
+  line("Total", 5).equals("Total.....0.05") :: line works for other labels
+  code.split("String.format").length == 2 :: The format stands in one place only
+order: Remove a repetition safely.
+  Make sure that tests exist
+  Make both pieces look exactly alike, except for the values
+  Put them into a method with these values as parameters
+  Replace the first piece, and run the tests
+  Replace the second one, and run them again
+? Two pieces of code look alike, but change for different reasons. What do you do? | Leave them separate | Merge them at once | Delete the older one | Write a comment to both | Otherwise a change for one reason breaks the other.
+? A colleague wants to prepare the program for 20 languages, although one customer uses it. What do you answer? | Let us build it when it is needed, and keep the code easy to change | Good idea, since it will take only a few weeks of our time | Then we should begin at once with the largest of the languages | That is forbidden, because one customer is not enough for it | Good tests and small classes are the best preparation.
+
+= Improving old code | Change the structure, and keep the behavior.
+Most work happens in existing code. **Refactoring** means: many small steps, each of which leaves the behavior unchanged, with the tests after each one. Never change structure and behavior at the same time.
+match: Which step removes the problem?
+  a long method with a comment above each part = extract a method for each part
+  five parameters that always travel together = create a record
+  a condition that is hard to read = give it a name as a boolean or a method
+  the same switch over a type in four places = let each class have its own method
+order: You must change old code that has no tests.
+  Understand what it does today
+  Write tests that fix today's behavior
+  Refactor in small steps until the change becomes easy
+  Make the change, with a new test
+  Leave the place a little cleaner than you found it
+play: Nested ifs become flat, with “guard clauses”: deal with the special cases first, and leave.
+  public class Main {
+      static String before(String name, int age, boolean paid) {
+          if (name != null) {
+              if (age >= 18) {
+                  if (paid) {
+                      return "welcome";
+                  } else {
+                      return "please pay";
+                  }
+              } else {
+                  return "too young";
+              }
+          } else {
+              return "no name";
+          }
+      }
+
+      static String after(String name, int age, boolean paid) {
+          if (name == null) {
+              return "no name";
+          }
+          if (age < 18) {
+              return "too young";
+          }
+          if (!paid) {
+              return "please pay";
+          }
+          return "welcome";
+      }
+
+      public static void main(String[] args) {
+          System.out.println(before("Ana", 20, false) + " / " + after("Ana", 20, false));
+      }
+  }
+py: Write this method anew without an `else` and without nested ifs. The behavior stays exactly the same.
+  public class Main {
+      static int bonus(int years, boolean manager, boolean sick) {
+          int b = 0;
+          if (!sick) {
+              if (years > 5) {
+                  if (manager) {
+                      b = 1000;
+                  } else {
+                      b = 500;
+                  }
+              } else {
+                  b = 100;
+              }
+          } else {
+              b = 50;
+          }
+          return b;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(bonus(6, true, false));
+      }
+  }
+  ---
+  public class Main {
+      static int bonus(int years, boolean manager, boolean sick) {
+          if (sick) {
+              return 50;
+          }
+          if (years <= 5) {
+              return 100;
+          }
+          if (manager) {
+              return 1000;
+          }
+          return 500;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(bonus(6, true, false));
+      }
+  }
+  ---
+  bonus(6, true, false) == 1000 && bonus(6, false, false) == 500 :: More than five years
+  bonus(5, true, false) == 100 && bonus(0, false, false) == 100 :: Up to five years
+  bonus(9, true, true) == 50 && bonus(1, false, true) == 50 :: Sick
+  !code.contains("else") :: No else
+sort: Is it refactoring?
+  Yes: move a method into another class ; rename a variable ; split a class
+  No: make a wrong calculation right ; add a field to a form
+? Why not refactor and add a function in the same step? | If a test fails, you do not know which of the two was the cause | It is forbidden by the rules of the Java language | The program would run twice as long as it did before this change was made | The new function would have to be written twice | Two separate steps, and two separate commits.
+? What makes refactoring safe? | Tests that run often | A backup from last month | A printed version of the code | A comment with the date | And small steps, so that you can always go back.
+
+= Working in a team | Use Git and reviews.
+In a team, several people change the same program. **Git** stores every state with a message, and brings the changes together. In a **review**, someone else reads your change before it goes into the main version. Java formatting and customs are checked by tools.
+match: What does the Git command do?
+  `git add` = marks the changes for the next state
+  `git commit` = stores a state with a message
+  `git push` = sends the stored states to the server
+  `git switch -c fix-rounding` = begins a branch of its own
+sort: A good or a bad commit message?
+  Good: “Round prices after adding the tax” ; “Refuse empty names in the order form”
+  Bad: “fix” ; “changes of today” ; “final version 2, now really”
+spot: Which review comments help?
+  * “What happens here if the list is empty?” :: It asks about a concrete case.
+  “This is bad.”
+  * “Could this be called `dueDate`? Then the comment would not be needed.” :: A concrete suggestion with a reason.
+  “I would have written it completely differently.”
+order: From a wish to the main version.
+  Take a task and start a branch
+  Write code and tests in small commits
+  Let the server build and test everything
+  Ask for a review
+  Answer the comments and improve
+  Merge it into the main version
+py: A reviewer writes: “`findUser` returns null, and that has caused two failures. Throw a `NoSuchElementException` with the name in the message, and offer `hasUser` for asking beforehand.” Carry it out.
+  import java.util.*;
+
+  class Users {
+      private final Map<String, Integer> ages = new HashMap<>(Map.of("ana", 31));
+
+      Integer findUser(String name) {
+          return ages.get(name);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Users().findUser("ana"));
+      }
+  }
+  ---
+  import java.util.*;
+
+  class Users {
+      private final Map<String, Integer> ages = new HashMap<>(Map.of("ana", 31));
+
+      boolean hasUser(String name) {
+          return ages.containsKey(name);
+      }
+
+      Integer findUser(String name) {
+          if (!hasUser(name)) {
+              throw new NoSuchElementException("No user named " + name);
+          }
+          return ages.get(name);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Users().findUser("ana"));
+      }
+  }
+  ---
+  new Users().findUser("ana") == 31 :: ana is found
+  new Users().hasUser("ana") && !new Users().hasUser("bob") :: hasUser tells whether somebody exists
+  message("bob").contains("bob") :: The exception names the user
+  ---
+  class Probe { static String message(String n) { try { new Users().findUser(n); return ""; } catch (NoSuchElementException e) { return String.valueOf(e.getMessage()); } } }
+? What is the main purpose of a review? | To find problems and to share knowledge | To find out who writes the worst code | To delay changes for a few days | To replace the tests in the project | Afterwards, two people know the code.
+? Why small changes, and not one large one per month? | They can be read, tested and undone more easily | The server accepts only ten lines at a time | Large changes are always deleted by Git | Small ones need no message and no tests | A change of 2,000 lines gets no real review.
+
+= Look back: clean code | Tidy up a complete program.
+play: This program works. Read it, and note what you would improve, before you look at the next exercise.
+  import java.util.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          List<String> l = List.of("Ana;tea;2;300", "Ben;cup;1;700", "Ana;cup;1;700");
+          Map<String, Integer> m = new TreeMap<>();
+          for (String s : l) {
+              String[] p = s.split(";");
+              int x = Integer.parseInt(p[2]) * Integer.parseInt(p[3]);
+              if (Integer.parseInt(p[2]) * Integer.parseInt(p[3]) > 500) {
+                  x = x - x / 10;
+              }
+              if (m.containsKey(p[0])) {
+                  m.put(p[0], m.get(p[0]) + x);
+              } else {
+                  m.put(p[0], x);
+              }
+          }
+          for (String k : m.keySet()) {
+              System.out.println(k + " " + m.get(k));
+          }
+      }
+  }
+match: What would you do about it?
+  `l`, `m`, `p`, `x` = give them names from the subject
+  the splitting of the text = a record `Sale` with a method `parse`
+  500 and 10 = constants with names
+  containsKey, get and put = one line with `merge`
+py: Write it properly. A record `Sale(String customer, String item, int count, int cents)` with `static Sale parse(String line)` and `int total()`: more than 500 cents give 10 percent off. And in `Main`, `static Map<String, Integer> totals(List<Sale> sales)`, sorted by name.
+  import java.util.*;
+
+  // your record here
+
+  public class Main {
+
+      public static void main(String[] args) {
+          List<Sale> sales = new ArrayList<>();
+          for (String line : List.of("Ana;tea;2;300", "Ben;cup;1;700", "Ana;cup;1;700")) {
+              sales.add(Sale.parse(line));
+          }
+          totals(sales).forEach((name, cents) -> System.out.println(name + " " + cents));
+      }
+  }
+  ---
+  import java.util.*;
+
+  record Sale(String customer, String item, int count, int cents) {
+      static final int DISCOUNT_ABOVE_CENTS = 500;
+      static final int DISCOUNT_PERCENT = 10;
+
+      static Sale parse(String line) {
+          String[] p = line.split(";");
+          return new Sale(p[0], p[1], Integer.parseInt(p[2]), Integer.parseInt(p[3]));
+      }
+
+      int total() {
+          int full = count * cents;
+          return full > DISCOUNT_ABOVE_CENTS ? full - full * DISCOUNT_PERCENT / 100 : full;
+      }
+  }
+
+  public class Main {
+      static Map<String, Integer> totals(List<Sale> sales) {
+          Map<String, Integer> result = new TreeMap<>();
+          for (Sale s : sales) {
+              result.merge(s.customer(), s.total(), Integer::sum);
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          List<Sale> sales = new ArrayList<>();
+          for (String line : List.of("Ana;tea;2;300", "Ben;cup;1;700", "Ana;cup;1;700")) {
+              sales.add(Sale.parse(line));
+          }
+          totals(sales).forEach((name, cents) -> System.out.println(name + " " + cents));
+      }
+  }
+  ---
+  out.equals("Ana 1170\nBen 630\n") :: The output is the same as before
+  Sale.parse("Ana;tea;2;300").equals(new Sale("Ana", "tea", 2, 300)) :: parse reads a line
+  new Sale("a", "b", 1, 500).total() == 500 && new Sale("a", "b", 1, 600).total() == 540 :: The discount begins above 500
+sort: What did you gain?
+  Easier to test: `Sale.parse` ; `Sale.total`
+  Easier to change: the limit of the discount ; the separator in the lines
+order: The most useful order when tidying up.
+  Fix today's output in a test
+  Give things better names
+  Take out methods and classes
+  Replace bare numbers by constants
+  Simplify what remains
+spot: Which ideas would be too much here?
+  A record for a sale
+  * An interface for each record :: There is only one kind of sale.
+  * A class `AbstractSaleParserFactory` :: The static method parse is enough.
+  A test for the limit of 500
+? How do you recognize good code? | Others understand it quickly and can change it without fear | It has as few lines as is possible in any way | It uses each new possibility of the language once | It was written in one single go and was never touched again after that | That is the goal behind all these rules.
+? You have finished Stage 2. What can you do now? | Design, write, test and repair programs of several classes | Write each and every program in the world without any help | Only print texts and add up numbers | Programs without classes, but none with them | In Stage 3 come functions as values, streams, files and algorithms.

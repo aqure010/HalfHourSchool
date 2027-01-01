@@ -1,0 +1,1866 @@
+= ArrayList | Use a list that grows.
+An array has a fixed size. An **ArrayList** grows and shrinks. Between `<` and `>` stands the type of its elements. The variable usually has the type of the interface, `List`.
+play: Add two more guests, and remove one.
+  import java.util.ArrayList;
+  import java.util.List;
+
+  public class Main {
+      public static void main(String[] args) {
+          List<String> guests = new ArrayList<>();
+          guests.add("Ana");
+          guests.add("Ben");
+          guests.add(0, "Cem");
+          System.out.println(guests);
+          System.out.println(guests.get(1) + ", " + guests.size());
+          guests.remove("Ben");
+          System.out.println(guests.contains("Ben"));
+      }
+  }
+match: Array or list: how do you say it?
+  `a[i]` = `list.get(i)`
+  `a[i] = x` = `list.set(i, x)`
+  `a.length` = `list.size()`
+  not possible with an array = `list.add(x)`
+eval: What is the value?
+  List<Integer> l = new ArrayList<>(List.of(5, 6, 7)); l.get(2) | 6 | 3 | 5
+  List<Integer> l = new ArrayList<>(List.of(5, 6, 7)); l.indexOf(6) | 2 | 6 | -1
+  List<Integer> l = new ArrayList<>(List.of(5, 6, 7)); l.add(8); l.size() | 3 | 8 | 5
+  List<String> l = List.of("a", "b"); l.contains("c") | true | -1 | 0
+> In `<...>` only classes may stand, not `int`. For numbers use `Integer` or `Double`. Java converts by itself.
+py: Read lines until `end`. Then print them in reverse order, one per line.
+  import java.util.ArrayList;
+  import java.util.List;
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          List<String> lines = new ArrayList<>();
+
+      }
+  }
+  ---
+  import java.util.ArrayList;
+  import java.util.List;
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          List<String> lines = new ArrayList<>();
+          String line = in.nextLine();
+          while (!line.equals("end")) {
+              lines.add(line);
+              line = in.nextLine();
+          }
+          for (int i = lines.size() - 1; i >= 0; i--) {
+              System.out.println(lines.get(i));
+          }
+      }
+  }
+  ---
+  in: one ; two ; three ; end
+  out.equals("three\ntwo\none\n") :: Prints three, two, one
+  in: end
+  out.isEmpty() :: Without lines it prints nothing
+? A list holds three elements. What does `list.get(3)` do? | It stops with an IndexOutOfBoundsException | It gives null, because nothing is there | It gives the third element of the list | It makes the list one place longer, with null at the end | The places are 0, 1 and 2.
+? Why write `List<String>` on the left side and not `ArrayList<String>`? | The kind of list can be exchanged later | ArrayList is not allowed for variables | It makes the list shorter in memory | Java would create two lists otherwise | The rest of the program relies only on the interface.
+
+= Going through a list | Read, change and remove safely.
+The for-each loop also works with lists. But one thing is forbidden: **adding or removing while a for-each loop goes through the list**. The program then stops with a `ConcurrentModificationException`. For removing there is `removeIf`.
+play: This stops with an error. Replace the loop by `words.removeIf(w -> w.length() > 4);`.
+  import java.util.ArrayList;
+  import java.util.List;
+
+  public class Main {
+      public static void main(String[] args) {
+          List<String> words = new ArrayList<>(List.of("tree", "flower", "sun", "garden"));
+          for (String w : words) {
+              if (w.length() > 4) {
+                  words.remove(w);
+              }
+          }
+          System.out.println(words);
+      }
+  }
+`w -> w.length() > 4` is a **lambda**: a small condition that you hand over. Read it as “w, for which the length is greater than 4”. Stage 3 explains it fully.
+match: Which tool fits?
+  only read all elements = for-each
+  replace elements at their place = for with an index and `set`
+  remove all that fit a condition = `removeIf`
+  add up = for-each with a variable before the loop
+out: What does this print?
+  List<Integer> l = new ArrayList<>(List.of(10, 20, 30));
+  l.remove(1);
+  l.remove(Integer.valueOf(30));
+  System.out.println(l);
+  ---
+  [20, 30]
+  [10, 20]
+  []
+  why: With an int, remove takes the place: 20 goes. With an Integer, it looks for the value: 30 goes. Left is [10].
+py: Write `static void shout(List<String> l)`, which turns every text in the list into capitals, and `static List<Integer> positive(List<Integer> l)`, which returns a **new** list with the numbers above 0. The old list stays as it is.
+  import java.util.ArrayList;
+  import java.util.List;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(positive(List.of(3, -1, 0, 8)));
+      }
+  }
+  ---
+  import java.util.ArrayList;
+  import java.util.List;
+
+  public class Main {
+      static void shout(List<String> l) {
+          for (int i = 0; i < l.size(); i++) {
+              l.set(i, l.get(i).toUpperCase());
+          }
+      }
+
+      static List<Integer> positive(List<Integer> l) {
+          List<Integer> result = new ArrayList<>();
+          for (int x : l) {
+              if (x > 0) {
+                  result.add(x);
+              }
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(positive(List.of(3, -1, 0, 8)));
+      }
+  }
+  ---
+  positive(List.of(3, -1, 0, 8)).equals(List.of(3, 8)) :: positive keeps 3 and 8
+  positive(List.of()).isEmpty() :: An empty list stays empty
+  shouted().equals("[A, BC]") :: shout changes the list itself
+  ---
+  class Probe { static String shouted() { List<String> l = new ArrayList<>(List.of("a", "bc")); Main.shout(l); return l.toString(); } }
+sort: Does it change the list, or give a new one?
+  Changes the list: `l.add(x)` ; `l.sort(null)` ; `l.removeIf(...)`
+  Gives something new: `new ArrayList<>(l)` ; `List.copyOf(l)`
+? Why does removing inside a for-each loop fail? | The loop no longer knows where it is in the list | Lists may only be changed once in a program | The loop makes a copy, and the copy is locked | The elements are read from the end to the start | Java stops with an error before elements are skipped.
+? What does `l.remove(5)` do with a `List<Integer>`? | It removes the element at place 5 | It removes the number 5 | It removes five elements | It removes all of the fives in this list | For the number, write `l.remove(Integer.valueOf(5))`.
+
+= Lists that cannot change | Use List.of and copies.
+`List.of(1, 2, 3)` creates a list that **nobody can change**. Attempts stop with an `UnsupportedOperationException`. That is a protection. If you need a list that you can change, make a copy: `new ArrayList<>(other)`.
+play: Uncomment the line that tries to add something.
+  import java.util.ArrayList;
+  import java.util.List;
+
+  public class Main {
+      public static void main(String[] args) {
+          List<String> fixed = List.of("Mon", "Tue");
+          // fixed.add("Wed");
+          List<String> open = new ArrayList<>(fixed);
+          open.add("Wed");
+          System.out.println(fixed + " " + open);
+      }
+  }
+match: What do you get?
+  `List.of("a")` = a list that cannot be changed
+  `new ArrayList<>(l)` = a copy that can be changed
+  `List.copyOf(l)` = a copy that cannot be changed
+  `b = a` = a second name for the same list
+spot: The class `Team` has a private list `names`. Where can strangers change it?
+  * `List<String> names() { return names; }` :: The caller gets the real list and can empty it.
+  `List<String> names() { return List.copyOf(names); }`
+  * `Team(List<String> n) { names = n; }` :: The caller still holds the same list.
+  `Team(List<String> n) { names = new ArrayList<>(n); }`
+py: Write a class `Menu`. Its constructor takes a `List<String>` and copies it. `dishes()` returns a list that cannot be changed. `add(String)` adds a dish.
+  import java.util.ArrayList;
+  import java.util.List;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Menu m = new Menu(List.of("soup"));
+          m.add("rice");
+          System.out.println(m.dishes());
+      }
+  }
+  ---
+  import java.util.ArrayList;
+  import java.util.List;
+
+  class Menu {
+      private final List<String> dishes;
+
+      Menu(List<String> start) {
+          dishes = new ArrayList<>(start);
+      }
+
+      void add(String dish) {
+          dishes.add(dish);
+      }
+
+      List<String> dishes() {
+          return List.copyOf(dishes);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Menu m = new Menu(List.of("soup"));
+          m.add("rice");
+          System.out.println(m.dishes());
+      }
+  }
+  ---
+  out.trim().equals("[soup, rice]") :: Prints soup and rice
+  copied() :: Changes to the list from outside do not reach the menu
+  safe() :: Nobody can change the menu through dishes()
+  ---
+  class Probe { static boolean copied() { List<String> l = new ArrayList<>(List.of("a")); Menu m = new Menu(l); l.clear(); return m.dishes().size() == 1; } static boolean safe() { Menu m = new Menu(List.of("a")); try { m.dishes().add("x"); } catch (UnsupportedOperationException e) { } return m.dishes().size() == 1; } }
+sort: Which kind of list?
+  Cannot change: the days of the week ; a result that you hand out
+  Can change: a shopping list ; the results that are being collected in a loop
+? `List.of("a", null)` stops with an error. Why? | These lists do not accept null | The list is too short for two elements | null must be written in quotes | Only numbers are allowed in List.of | So nobody has to check for null later.
+? What is an advantage of values that never change? | They can be shared without worry | They take longer to be created | They can hold more elements | They are sorted automatically | Nobody can change them behind your back.
+
+= Sorting lists | Put objects in the order you want.
+`list.sort(null)` uses the natural order. For any other order you hand over a **Comparator**. `Comparator.comparing(Person::age)` reads like a sentence: compare by age.
+play: Sort by name only. Then by city, and within a city by age.
+  import java.util.ArrayList;
+  import java.util.Comparator;
+  import java.util.List;
+
+  record Person(String name, int age, String city) { }
+
+  public class Main {
+      public static void main(String[] args) {
+          List<Person> p = new ArrayList<>(List.of(
+              new Person("Ana", 31, "Lima"), new Person("Ben", 25, "Oslo"), new Person("Cem", 31, "Oslo")));
+          p.sort(Comparator.comparing(Person::age).reversed().thenComparing(Person::name));
+          for (Person x : p) {
+              System.out.println(x);
+          }
+      }
+  }
+match: What does each part mean?
+  `Comparator.comparing(Person::age)` = by age, smallest first
+  `.reversed()` = turns the order around
+  `.thenComparing(Person::name)` = decides by name if the first is equal
+  `Person::age` = the method age of Person, handed over as a value
+out: What does this print?
+  List<String> l = new ArrayList<>(List.of("pear", "fig", "apple", "kiwi"));
+  l.sort(Comparator.comparing(String::length).thenComparing(Comparator.naturalOrder()));
+  System.out.println(l);
+  ---
+  [apple, fig, kiwi, pear]
+  [fig, pear, kiwi, apple]
+  [apple, kiwi, pear, fig]
+  why: First by length, and then in alphabetical order: kiwi comes before pear.
+py: Write `static List<Book> ranking(List<Book> all)`. It returns a new list: the books with the most stars first, and with equal stars the cheaper one first.
+  import java.util.ArrayList;
+  import java.util.Comparator;
+  import java.util.List;
+
+  record Book(String title, int stars, int cents) { }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(ranking(List.of(new Book("a", 3, 900), new Book("b", 5, 1200), new Book("c", 5, 700))));
+      }
+  }
+  ---
+  import java.util.ArrayList;
+  import java.util.Comparator;
+  import java.util.List;
+
+  record Book(String title, int stars, int cents) { }
+
+  public class Main {
+      static List<Book> ranking(List<Book> all) {
+          List<Book> result = new ArrayList<>(all);
+          result.sort(Comparator.comparing(Book::stars).reversed().thenComparing(Book::cents));
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(ranking(List.of(new Book("a", 3, 900), new Book("b", 5, 1200), new Book("c", 5, 700))));
+      }
+  }
+  ---
+  order("a", 3, 900, "b", 5, 1200, "c", 5, 700).equals("cba") :: c, then b, then a
+  order("x", 1, 5, "y", 2, 9, "z", 3, 1).equals("zyx") :: The stars decide first
+  ---
+  class Probe { static String order(String a, int b, int c, String d, int e, int f, String g, int h, int i) { String s = ""; for (Book x : Main.ranking(List.of(new Book(a, b, c), new Book(d, e, f), new Book(g, h, i)))) s += x.title(); return s; } }
+sort: Comparable or Comparator?
+  Comparable, in the class itself: the one natural order of dates ; the order of version numbers
+  Comparator, from outside: employees by salary today, and by name tomorrow ; texts by their length
+? `List.of(3, 1, 2).sort(null)` stops with an error. Why? | This list cannot be changed | null is never allowed as an order | Numbers have no natural order | The list is sorted already | Make a copy first: `new ArrayList<>(...)`.
+? What does a “stable” sort mean? | Equal elements keep their order | The list cannot be changed later | It always takes the same time | The result is checked twice | `List.sort` is stable. So you can sort by name first, and then by city.
+
+= Look back: lists | Solve a task with lists of objects.
+play: A waiting list for a course. Change the number of places.
+  import java.util.ArrayList;
+  import java.util.List;
+
+  class Course {
+      private final int places;
+      private final List<String> members = new ArrayList<>();
+      private final List<String> waiting = new ArrayList<>();
+
+      Course(int places) {
+          this.places = places;
+      }
+
+      void join(String name) {
+          if (members.size() < places) {
+              members.add(name);
+          } else {
+              waiting.add(name);
+          }
+      }
+
+      void leave(String name) {
+          if (members.remove(name) && !waiting.isEmpty()) {
+              members.add(waiting.remove(0));
+          }
+      }
+
+      @Override
+      public String toString() {
+          return members + " waiting " + waiting;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Course c = new Course(2);
+          c.join("Ana");
+          c.join("Ben");
+          c.join("Cem");
+          System.out.println(c);
+          c.leave("Ana");
+          System.out.println(c);
+      }
+  }
+match: What does each call give back?
+  `members.remove("Ana")` = true if Ana was in the list
+  `waiting.remove(0)` = the element that was at place 0
+  `list.add("x")` = true
+  `list.set(0, "x")` = the element that was there before
+py: Write `static List<String> merge(List<String> a, List<String> b)`, which returns all texts of both lists in alphabetical order, without repetitions. The given lists stay as they are.
+  import java.util.ArrayList;
+  import java.util.List;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(merge(List.of("pen", "cup"), List.of("book", "pen")));
+      }
+  }
+  ---
+  import java.util.ArrayList;
+  import java.util.List;
+
+  public class Main {
+      static List<String> merge(List<String> a, List<String> b) {
+          List<String> all = new ArrayList<>();
+          for (String s : a) {
+              if (!all.contains(s)) {
+                  all.add(s);
+              }
+          }
+          for (String s : b) {
+              if (!all.contains(s)) {
+                  all.add(s);
+              }
+          }
+          all.sort(null);
+          return all;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(merge(List.of("pen", "cup"), List.of("book", "pen")));
+      }
+  }
+  ---
+  merge(List.of("pen", "cup"), List.of("book", "pen")).equals(List.of("book", "cup", "pen")) :: book, cup, pen
+  merge(List.of("a", "a"), List.of()).equals(List.of("a")) :: Repetitions in one list disappear too
+  merge(List.of(), List.of()).isEmpty() :: Two empty lists give an empty one
+sort: What kind of mistake is it?
+  Java refuses the program: `List<int>` ; `list.add(5)` with a `List<String>`
+  It stops while running: `List.of(1).add(2)` ; `list.get(list.size())` ; removing inside a for-each loop
+out: What does this print?
+  List<List<Integer>> g = new ArrayList<>();
+  for (int i = 0; i < 3; i++) {
+      g.add(new ArrayList<>());
+  }
+  g.get(1).add(7);
+  g.get(1).add(8);
+  System.out.println(g + " " + g.get(1).size());
+  ---
+  [7, 8] 2
+  [[], [7], [8]] 1
+  [[7, 8], [7, 8], [7, 8]] 2
+  why: A list can hold lists. Only the one at place 1 got the numbers.
+? `contains` on a list of your own class always gives false. What is missing? | An `equals` in this class | A `toString` in this class | An import for the list | A Comparator for the list | Without it, two objects are equal only if they are the same object.
+? Which is better for 100,000 `contains` questions? | A HashSet, as in the next lesson | A longer ArrayList | An array with the same values | Two lists, one after the other | A list must look at the elements one after the other.
+
+= Sets | Keep each value only once.
+A **Set** holds no value twice, and answers “is it in there?” very quickly. `HashSet` has no fixed order. `LinkedHashSet` keeps the order of adding. `TreeSet` keeps everything sorted.
+play: Compare the three kinds.
+  import java.util.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          List<String> words = List.of("pear", "fig", "pear", "apple", "fig");
+          System.out.println(new HashSet<>(words));
+          System.out.println(new LinkedHashSet<>(words));
+          System.out.println(new TreeSet<>(words));
+          Set<String> seen = new HashSet<>();
+          System.out.println(seen.add("x") + " " + seen.add("x"));
+      }
+  }
+match: Which set do you need?
+  only “is it in there?” = HashSet
+  the order of adding matters = LinkedHashSet
+  always sorted = TreeSet
+  must never change = Set.of
+eval: What is the value?
+  Set<Integer> s = new HashSet<>(List.of(4, 4, 5)); s.size() | 3 | 4 | 13
+  Set<Integer> s = new TreeSet<>(List.of(9, 2, 5)); s.iterator().next() | 9 | 5 | 0
+  Set<Integer> s = new HashSet<>(List.of(1, 2)); s.add(2) | true | 2 | 3
+  TreeSet<Integer> s = new TreeSet<>(List.of(10, 20, 30)); s.floor(25) | 30 | 25 | 10
+py: Two lists of visitors, for Monday and Tuesday. Print three lines: all who came on both days, all who came on Monday only, and how many different people came. Names in alphabetical order, in the form of a set.
+  import java.util.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          List<String> mon = List.of("Dua", "Ana", "Ben", "Ana");
+          List<String> tue = List.of("Ben", "Cem", "Dua");
+
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          List<String> mon = List.of("Dua", "Ana", "Ben", "Ana");
+          List<String> tue = List.of("Ben", "Cem", "Dua");
+          Set<String> both = new TreeSet<>(mon);
+          both.retainAll(tue);
+          Set<String> only = new TreeSet<>(mon);
+          only.removeAll(tue);
+          Set<String> all = new TreeSet<>(mon);
+          all.addAll(tue);
+          System.out.println(both);
+          System.out.println(only);
+          System.out.println(all.size());
+      }
+  }
+  ---
+  lines[0].equals("[Ben, Dua]") :: Ben and Dua came on both days
+  lines[1].equals("[Ana]") :: Only Ana came on Monday alone
+  lines[2].equals("4") :: Four different people
+match: What does it do with two sets a and b?
+  `a.addAll(b)` = everything that is in at least one of them
+  `a.retainAll(b)` = only what is in both
+  `a.removeAll(b)` = what is in a, but not in b
+  `a.containsAll(b)` = asks whether b is completely in a
+? Your own class is put into a HashSet, and equal objects appear twice. What is missing? | equals and hashCode | toString and a constructor | Comparable and compareTo | A getter for each field | Records have both by themselves.
+? What does `TreeSet` need from its elements? | An order, by Comparable or Comparator | A hashCode that never repeats itself | A name that starts with a capital letter | A number that counts the elements | Otherwise it stops with a ClassCastException.
+
+= Maps | Look up values by a key.
+A **Map** connects **keys** with **values**, like a dictionary: word and translation, name and phone number. Each key exists once. If you put the same key again, the old value is replaced.
+play: Change Ana's number. Then ask for somebody who is not there.
+  import java.util.HashMap;
+  import java.util.Map;
+
+  public class Main {
+      public static void main(String[] args) {
+          Map<String, String> phone = new HashMap<>();
+          phone.put("Ana", "555-0101");
+          phone.put("Ben", "555-0102");
+          System.out.println(phone.get("Ana"));
+          System.out.println(phone.get("Cem"));
+          System.out.println(phone.getOrDefault("Cem", "unknown"));
+          System.out.println(phone.containsKey("Ben") + " " + phone.size());
+      }
+  }
+match: What does each call do?
+  `m.put("a", 1)` = stores the value 1 under the key a
+  `m.get("a")` = gives the value, or null if the key is missing
+  `m.getOrDefault("a", 0)` = gives the value, or 0 if the key is missing
+  `m.remove("a")` = deletes the key with its value
+Three ways to go through a map:
+play: Print only the countries with more than 50 million people.
+  import java.util.Map;
+  import java.util.TreeMap;
+
+  public class Main {
+      public static void main(String[] args) {
+          Map<String, Integer> millions = new TreeMap<>(Map.of("Spain", 48, "Japan", 124, "Kenya", 55));
+          for (String k : millions.keySet()) {
+              System.out.print(k + " ");
+          }
+          System.out.println();
+          for (Map.Entry<String, Integer> e : millions.entrySet()) {
+              System.out.println(e.getKey() + ": " + e.getValue());
+          }
+          millions.forEach((k, v) -> System.out.print(v + " "));
+      }
+  }
+out: What does this print?
+  Map<String, Integer> m = new HashMap<>();
+  m.put("a", 1);
+  m.put("b", 2);
+  m.put("a", 3);
+  System.out.println(m.get("a") + " " + m.size());
+  ---
+  1 3
+  4 2
+  3 3
+  why: The second put for a replaces the value. Two keys remain.
+py: Write `static String translate(String sentence, Map<String, String> words)`. It replaces every word by its translation. Unknown words stay as they are. Words are separated by single spaces.
+  import java.util.Map;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(translate("guten Morgen Ana", Map.of("guten", "good", "Morgen", "morning")));
+      }
+  }
+  ---
+  import java.util.Map;
+
+  public class Main {
+      static String translate(String sentence, Map<String, String> words) {
+          StringBuilder sb = new StringBuilder();
+          for (String w : sentence.split(" ")) {
+              if (!sb.isEmpty()) {
+                  sb.append(" ");
+              }
+              sb.append(words.getOrDefault(w, w));
+          }
+          return sb.toString();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(translate("guten Morgen Ana", Map.of("guten", "good", "Morgen", "morning")));
+      }
+  }
+  ---
+  translate("guten Morgen Ana", Map.of("guten", "good", "Morgen", "morning")).equals("good morning Ana") :: good morning Ana
+  translate("a b", Map.of()).equals("a b") :: Without a dictionary nothing changes
+  translate("x", Map.of("x", "y z")).equals("y z") :: One word may become two
+eval: What is the value?
+  Map<String, Integer> m = new HashMap<>(Map.of("a", 4)); m.getOrDefault("z", 0) | 4 | null | -1
+  Map<String, Integer> m = new HashMap<>(Map.of("a", 4)); m.containsKey("a") | 4 | false | "a"
+  Map<String, Integer> m = new HashMap<>(Map.of("a", 4)); m.put("a", 9) | 9 | null | true
+? `int n = map.get("x");` stops with a NullPointerException. Why? | The key is missing, and null is no int | The map is not sorted by its keys | The key must be written without quotes | The value was stored as a text | Use getOrDefault or containsKey.
+? In which order does a HashMap give its keys? | In no order you may rely on | In the order of adding them | In alphabetical order | With the largest value first | For an order, take LinkedHashMap or TreeMap.
+
+= Counting and grouping | Use the patterns that come up again and again.
+Counting with a map takes one line: `count.merge(word, 1, Integer::sum)`. It stores 1 if the word is new, and otherwise adds 1. For grouping there is `computeIfAbsent`: it creates an empty list if the key is new, and gives you the list.
+play: Count letters in place of words.
+  import java.util.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          String text = "the cat and the dog and the bird";
+          Map<String, Integer> count = new TreeMap<>();
+          Map<Integer, List<String>> byLength = new TreeMap<>();
+          for (String w : text.split(" ")) {
+              count.merge(w, 1, Integer::sum);
+              byLength.computeIfAbsent(w.length(), k -> new ArrayList<>()).add(w);
+          }
+          System.out.println(count);
+          System.out.println(byLength);
+      }
+  }
+match: What does the line do?
+  `m.merge(k, 1, Integer::sum)` = counts
+  `m.merge(k, x, Integer::sum)` = adds up x for each key
+  `m.computeIfAbsent(k, q -> new ArrayList<>()).add(v)` = collects a list for each key
+  `m.putIfAbsent(k, v)` = stores only if the key is new
+order: Find the most frequent word.
+  Count all words in a map
+  Start with an empty best word and the number 0
+  Go through the entries of the map
+  Remember the entry if its number is larger
+  Print the word that you remembered
+py: `sales` holds lines such as `Ana;120`. Write `static Map<String, Integer> totals(List<String> sales)`, which adds up the amounts for each name. The names are in alphabetical order.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(totals(List.of("Ben;50", "Ana;120", "Ben;25")));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static Map<String, Integer> totals(List<String> sales) {
+          Map<String, Integer> result = new TreeMap<>();
+          for (String line : sales) {
+              String[] p = line.split(";");
+              result.merge(p[0], Integer.parseInt(p[1]), Integer::sum);
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(totals(List.of("Ben;50", "Ana;120", "Ben;25")));
+      }
+  }
+  ---
+  totals(List.of("Ben;50", "Ana;120", "Ben;25")).toString().equals("{Ana=120, Ben=75}") :: Ana 120, Ben 75
+  totals(List.of()).isEmpty() :: No lines give an empty map
+py: Write `static Map<Character, List<String>> index(List<String> names)`, which sorts names into lists by their first letter. Letters and names are in alphabetical order.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(index(List.of("Ben", "Ana", "Bo", "Ali")));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static Map<Character, List<String>> index(List<String> names) {
+          Map<Character, List<String>> result = new TreeMap<>();
+          for (String n : new TreeSet<>(names)) {
+              result.computeIfAbsent(n.charAt(0), k -> new ArrayList<>()).add(n);
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(index(List.of("Ben", "Ana", "Bo", "Ali")));
+      }
+  }
+  ---
+  index(List.of("Ben", "Ana", "Bo", "Ali")).toString().equals("{A=[Ali, Ana], B=[Ben, Bo]}") :: Two letters with two names each
+  index(List.of("Zoe")).get('Z').size() == 1 :: A single name
+out: What does this print?
+  Map<Character, Integer> m = new TreeMap<>();
+  for (char c : "letter".toCharArray()) {
+      m.merge(c, 1, Integer::sum);
+  }
+  System.out.println(m);
+  ---
+  {l=1, e=2, t=2, r=1}
+  {e=1, l=1, r=1, t=1}
+  {2=[e, t], 1=[l, r]}
+  why: TreeMap sorts the keys: e, l, r, t.
+? What does `merge` give to the function `Integer::sum`? | The old value and the new one | The key and the value | The number of keys that are in it so far | The two largest values | The result is stored as the new value.
+? Why not write `m.put(k, m.get(k) + 1)` for a new key? | get gives null, and null + 1 stops the program | put may be used only once for each key in a map | The key would be counted twice then | It works, but the result is always 1 | merge looks after the first time by itself.
+
+= Keys of your own | Use records as keys.
+A key can consist of several parts: row and seat, year and month. A **record** is perfect for this, because it has `equals` and `hashCode`, and cannot change.
+play: Plan a second event at the same time in another room.
+  import java.util.HashMap;
+  import java.util.Map;
+
+  record Slot(String room, int hour) { }
+
+  public class Main {
+      public static void main(String[] args) {
+          Map<Slot, String> plan = new HashMap<>();
+          plan.put(new Slot("A", 9), "Math");
+          plan.put(new Slot("A", 10), "Art");
+          System.out.println(plan.get(new Slot("A", 9)));
+          System.out.println(plan.get(new Slot("B", 9)));
+          System.out.println(plan.putIfAbsent(new Slot("A", 9), "Music"));
+      }
+  }
+sort: A good key or a bad one?
+  Good: a record ; a String ; an enum value
+  Bad: an array ; an object whose fields change ; a class without equals and hashCode
+out: An array as a key. What does this print?
+  Map<int[], String> m = new HashMap<>();
+  m.put(new int[]{1, 2}, "x");
+  System.out.println(m.get(new int[]{1, 2}));
+  ---
+  x
+  [1, 2]
+  1
+  why: It prints null. Arrays compare by identity, so the second array is another key.
+py: A board game: write a record `Field(int x, int y)` and a class `Board` with a map inside. `put(int x, int y, String piece)` returns `false` if the field is taken, otherwise it stores the piece and returns `true`. `move(int x, int y, int toX, int toY)` moves a piece and returns whether that worked. `at(int x, int y)` returns the piece or `.`.
+  import java.util.HashMap;
+  import java.util.Map;
+
+  // your record and class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Board b = new Board();
+          b.put(1, 1, "K");
+          b.move(1, 1, 2, 1);
+          System.out.println(b.at(1, 1) + b.at(2, 1));
+      }
+  }
+  ---
+  import java.util.HashMap;
+  import java.util.Map;
+
+  record Field(int x, int y) { }
+
+  class Board {
+      private final Map<Field, String> pieces = new HashMap<>();
+
+      boolean put(int x, int y, String piece) {
+          return pieces.putIfAbsent(new Field(x, y), piece) == null;
+      }
+
+      boolean move(int x, int y, int toX, int toY) {
+          Field from = new Field(x, y);
+          Field to = new Field(toX, toY);
+          if (!pieces.containsKey(from) || pieces.containsKey(to)) {
+              return false;
+          }
+          pieces.put(to, pieces.remove(from));
+          return true;
+      }
+
+      String at(int x, int y) {
+          return pieces.getOrDefault(new Field(x, y), ".");
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Board b = new Board();
+          b.put(1, 1, "K");
+          b.move(1, 1, 2, 1);
+          System.out.println(b.at(1, 1) + b.at(2, 1));
+      }
+  }
+  ---
+  out.trim().equals(".K") :: The king has moved
+  taken() :: A field cannot be used twice
+  moves() :: Moving fails from an empty field and to a taken one
+  ---
+  class Probe { static boolean taken() { Board b = new Board(); return b.put(0, 0, "a") && !b.put(0, 0, "b") && b.at(0, 0).equals("a"); } static boolean moves() { Board b = new Board(); b.put(0, 0, "a"); b.put(1, 0, "b"); return !b.move(5, 5, 6, 6) && !b.move(0, 0, 1, 0) && b.at(0, 0).equals("a"); } }
+match: Which map describes it?
+  a price for each product = `Map<Product, Integer>`
+  all books of each author = `Map<String, List<Book>>`
+  the piece on each field = `Map<Field, String>`
+  for each city the temperature on each day = `Map<String, Map<Integer, Double>>`
+? You change a field of an object that is a key in a HashMap. What happens? | The map can no longer find it | The map sorts itself again | The value changes as well | Java refuses the change | It lies at the place of its old hashCode.
+? Why are Strings good keys? | They have equals and hashCode, and never change | They are always shorter than numbers | They are the only type that is allowed | They are always in alphabetical order already | The same is true for records with such fields.
+
+= Look back: sets and maps | Choose by the question you ask.
+play: Who knows whom? Add a friendship, and watch the result.
+  import java.util.*;
+
+  class Friends {
+      private final Map<String, Set<String>> map = new TreeMap<>();
+
+      void connect(String a, String b) {
+          map.computeIfAbsent(a, k -> new TreeSet<>()).add(b);
+          map.computeIfAbsent(b, k -> new TreeSet<>()).add(a);
+      }
+
+      Set<String> of(String name) {
+          return map.getOrDefault(name, Set.of());
+      }
+
+      Set<String> common(String a, String b) {
+          Set<String> result = new TreeSet<>(of(a));
+          result.retainAll(of(b));
+          return result;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Friends f = new Friends();
+          f.connect("Ana", "Ben");
+          f.connect("Ana", "Cem");
+          f.connect("Dua", "Ben");
+          f.connect("Dua", "Cem");
+          System.out.println(f.of("Ana"));
+          System.out.println(f.common("Ana", "Dua"));
+          System.out.println(f.of("Eli"));
+      }
+  }
+match: Which collection answers the question?
+  Who was third? = List
+  Was she already here? = Set
+  What does it cost? = Map
+  Who comes first in the alphabet? = TreeSet
+sort: List, set or map?
+  List: the songs of an evening in their order ; the lines of a file
+  Set: the numbers that were drawn ; all words that occur in a book
+  Map: the points of each player ; a name for each postal code
+py: Write `static boolean anagram(String a, String b)`. It returns `true` if both texts consist of the same letters, equally often. Capitals and spaces do not matter.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(anagram("Listen", "Silent"));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static Map<Character, Integer> letters(String s) {
+          Map<Character, Integer> m = new HashMap<>();
+          for (char c : s.toLowerCase().replace(" ", "").toCharArray()) {
+              m.merge(c, 1, Integer::sum);
+          }
+          return m;
+      }
+
+      static boolean anagram(String a, String b) {
+          return letters(a).equals(letters(b));
+      }
+
+      public static void main(String[] args) {
+          System.out.println(anagram("Listen", "Silent"));
+      }
+  }
+  ---
+  anagram("Listen", "Silent") :: Listen and Silent
+  anagram("dirty room", "dormitory") :: Spaces do not matter
+  !anagram("aab", "abb") :: The number of each letter counts
+  !anagram("abc", "abcd") :: One letter more is not the same
+out: What does this print?
+  Map<String, Integer> m = new TreeMap<>(Map.of("b", 2, "a", 1, "c", 3));
+  m.values().removeIf(v -> v % 2 == 1);
+  m.replaceAll((k, v) -> v * 10);
+  System.out.println(m);
+  ---
+  {a=10, c=30}
+  {b=2}
+  {a=10, b=20, c=30}
+  why: Entries with an odd value are removed. The rest is multiplied: {b=20}.
+? `of` gives back `Set.of()` for unknown names, and not null. What is the gain? | The caller can work with it without a check | The set can be filled by the caller | The map becomes smaller over time | Unknown names are stored with it for the next time | An empty collection is almost always better than null.
+? What does a `TreeMap` offer that a `HashMap` does not? | Keys in order, and the nearest key above or below | Values that can never be changed again | Two different values for the same key at once | A lookup without comparing the keys | For example floorKey and ceilingKey.
+
+= Generic classes | Write a class that works for any type.
+`ArrayList<String>` and `ArrayList<Integer>` are one class. You can write such classes too. In place of a fixed type you write a **type parameter**, usually `T`. Whoever uses the class chooses the type, and Java checks it.
+play: Try to put a number into the box for texts.
+  class Box<T> {
+      private T content;
+
+      void put(T value) {
+          content = value;
+      }
+
+      T take() {
+          T value = content;
+          content = null;
+          return value;
+      }
+
+      boolean isEmpty() {
+          return content == null;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Box<String> b = new Box<>();
+          b.put("letter");
+          String s = b.take();
+          System.out.println(s.length() + " " + b.isEmpty());
+      }
+  }
+match: What does each part mean?
+  `class Box<T>` = T stands for a type that is chosen later
+  `Box<String>` = here T is String
+  `new Box<>()` = Java takes the type from the left side
+  `T take()` = gives back a value of the chosen type
+spot: Why is this old way, without generics, worse?
+  * `Box b = new Box(); b.put(5); String s = (String) b.take();` :: The mistake shows only while the program runs, as a ClassCastException.
+  `Box<String> b = new Box<>(); b.put("a");`
+  * `class Box { Object content; }` :: Everything fits in, and each time you need a cast.
+  `class Box<T> { T content; }`
+py: Write a generic record `Pair<A, B>` with `first` and `second`, and a method `swap()` that returns a pair with both exchanged.
+  // your record here
+
+  public class Main {
+      public static void main(String[] args) {
+          Pair<String, Integer> p = new Pair<>("age", 30);
+          System.out.println(p.swap());
+      }
+  }
+  ---
+  record Pair<A, B>(A first, B second) {
+      Pair<B, A> swap() {
+          return new Pair<>(second, first);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Pair<String, Integer> p = new Pair<>("age", 30);
+          System.out.println(p.swap());
+      }
+  }
+  ---
+  new Pair<>("age", 30).swap().equals(new Pair<>(30, "age")) :: swap exchanges both
+  new Pair<>("age", 30).first().length() == 3 :: The type of first is String
+  types() == 31 :: After swap, the first is a number
+  ---
+  class Probe { static int types() { Pair<String, Integer> p = new Pair<>("x", 30); int n = p.swap().first(); return n + 1; } }
+sort: Is a type parameter useful?
+  Yes: a stack for any objects ; a pair of two values ; a cache
+  No: a class for bank accounts ; a printer for invoices
+? Why does `Box<int>` not work? | Only classes can stand for T | int is too large for a box | The box would have to be final | The type must begin with a T | Write `Box<Integer>`.
+? What is the main gain of generics? | Wrong types are found before the program runs | The program needs fewer classes of the library | Objects take up less room in the memory | All methods become faster by themselves | And casts disappear.
+
+= Generic methods | Let a method work out its type.
+A single method can have a type parameter too. It stands before the result: `static <T> T last(List<T> list)`. With `<T extends Comparable<T>>` you demand something from the type: it must be comparable.
+play: Call `largest` with a list of texts.
+  import java.util.List;
+
+  public class Main {
+      static <T> T last(List<T> list) {
+          return list.get(list.size() - 1);
+      }
+
+      static <T extends Comparable<T>> T largest(List<T> list) {
+          T best = list.get(0);
+          for (T x : list) {
+              if (x.compareTo(best) > 0) {
+                  best = x;
+              }
+          }
+          return best;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(last(List.of("a", "b")));
+          System.out.println(largest(List.of(4, 9, 2)));
+      }
+  }
+match: What does the head say?
+  `static <T> void print(T x)` = takes any object
+  `static <T> List<T> twice(T x)` = gives a list of the same type
+  `static <T extends Comparable<T>> T max(T a, T b)` = takes only what can be compared
+  `static <K, V> V find(Map<K, V> m, K key)` = has two type parameters
+spot: Which calls does Java refuse, with `largest` from above?
+  `largest(List.of("x", "y"))`
+  * `largest(List.of(new Object()))` :: An Object cannot be compared.
+  * `String s = largest(List.of(1, 2));` :: The result is an Integer.
+  `int n = largest(List.of(1, 2));`
+py: Write `static <T> List<T> everySecond(List<T> list)`, which returns a new list with the elements at the places 0, 2, 4 and so on.
+  import java.util.ArrayList;
+  import java.util.List;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(everySecond(List.of("a", "b", "c", "d", "e")));
+      }
+  }
+  ---
+  import java.util.ArrayList;
+  import java.util.List;
+
+  public class Main {
+      static <T> List<T> everySecond(List<T> list) {
+          List<T> result = new ArrayList<>();
+          for (int i = 0; i < list.size(); i += 2) {
+              result.add(list.get(i));
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(everySecond(List.of("a", "b", "c", "d", "e")));
+      }
+  }
+  ---
+  everySecond(List.of("a", "b", "c", "d", "e")).equals(List.of("a", "c", "e")) :: a, c, e
+  everySecond(List.of(1, 2)).get(0) + 1 == 2 :: With numbers the elements are numbers
+  everySecond(List.of()).isEmpty() :: An empty list stays empty
+py: Write `static <T extends Comparable<T>> boolean isSorted(List<T> list)`, which tells whether each element is at most as large as the next.
+  import java.util.List;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(isSorted(List.of(1, 3, 3, 8)));
+      }
+  }
+  ---
+  import java.util.List;
+
+  public class Main {
+      static <T extends Comparable<T>> boolean isSorted(List<T> list) {
+          for (int i = 0; i < list.size() - 1; i++) {
+              if (list.get(i).compareTo(list.get(i + 1)) > 0) {
+                  return false;
+              }
+          }
+          return true;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(isSorted(List.of(1, 3, 3, 8)));
+      }
+  }
+  ---
+  isSorted(List.of(1, 3, 3, 8)) :: Equal neighbors are fine
+  !isSorted(List.of(2, 1)) :: 2, 1 is not sorted
+  isSorted(List.of("a", "b")) && !isSorted(List.of("b", "a")) :: Works for texts
+  isSorted(List.of(5)) :: One element is always sorted
+sort: What does the method need to know about T?
+  Nothing: the first element of a list ; the number of elements ; a list backwards
+  It must be comparable: the smallest element ; sorting
+? Where does Java get `T` from in `last(List.of("a", "b"))`? | From the argument | From the name of the method | From the first line of main | It asks when the program runs | You hardly ever have to write the type yourself.
+? What does `T extends Comparable<T>` allow you to do in the method? | Call compareTo on a T | Create a new T | Cast each T to a number | Use T as an int | Without it, T has only the methods of Object.
+
+= Wildcards | Accept lists of related types.
+A `List<Integer>` is **not** a `List<Number>`. If it were, someone could put a 2.5 into the list of whole numbers. A method that only **reads** writes `List<? extends Number>`: a list of some kind of number.
+play: Uncomment the last line, and read the message.
+  import java.util.ArrayList;
+  import java.util.List;
+
+  public class Main {
+      static double sum(List<? extends Number> list) {
+          double s = 0;
+          for (Number n : list) {
+              s += n.doubleValue();
+          }
+          return s;
+      }
+
+      static void fill(List<? super Integer> list) {
+          for (int i = 1; i <= 3; i++) {
+              list.add(i);
+          }
+      }
+
+      public static void main(String[] args) {
+          System.out.println(sum(List.of(1, 2, 3)) + sum(List.of(0.5)));
+          List<Number> numbers = new ArrayList<>();
+          fill(numbers);
+          System.out.println(numbers);
+          // List<Number> wrong = new ArrayList<Integer>();
+      }
+  }
+match: What is allowed with the list?
+  `List<? extends Number>` = take numbers out, but put nothing in
+  `List<? super Integer>` = put whole numbers in
+  `List<?>` = only what works for every type, such as size()
+  `List<Number>` = take out and put in, but it must be exactly this type
+> A rule to remember: **producer extends, consumer super**. If the list gives you something, write extends. If it receives something, write super.
+sort: extends or super?
+  `? extends T`: add up a list ; find the largest element ; copy **from** this list
+  `? super T`: copy **into** this list ; collect results in it
+spot: Which lines does Java refuse?
+  `List<? extends Number> a = List.of(1, 2);`
+  * `a.add(3);` with the list above :: It could be a list of doubles.
+  `Number n = a.get(0);`
+  * `List<Object> o = new ArrayList<String>();` :: Related elements do not make related lists.
+py: Write `static <T> void copy(List<? extends T> from, List<? super T> to)`, which adds all elements of one list to the other. Then the call in `main` works.
+  import java.util.ArrayList;
+  import java.util.List;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          List<Object> all = new ArrayList<>();
+          copy(List.of(1, 2), all);
+          copy(List.of("a"), all);
+          System.out.println(all);
+      }
+  }
+  ---
+  import java.util.ArrayList;
+  import java.util.List;
+
+  public class Main {
+      static <T> void copy(List<? extends T> from, List<? super T> to) {
+          for (T x : from) {
+              to.add(x);
+          }
+      }
+
+      public static void main(String[] args) {
+          List<Object> all = new ArrayList<>();
+          copy(List.of(1, 2), all);
+          copy(List.of("a"), all);
+          System.out.println(all);
+      }
+  }
+  ---
+  out.trim().equals("[1, 2, a]") :: Numbers and a text arrive in one list
+  code.contains("? extends T") && code.contains("? super T") :: Uses both wildcards
+? Why is `List<Integer>` no `List<Number>`? | Someone could add a 2.5 to it | Integer is no Number in Java | Lists of numbers must be sorted | The list would become too long | Arrays allow it, and then stop with an ArrayStoreException while running.
+? When do you need wildcards most often? | In methods that others will use with their own types | In each and every variable that holds a list of numbers | In the main method of a larger program | In records with more than three fields | In everyday code, simple types are usually enough.
+
+= A linked list of your own | Build a generic collection from nodes.
+An ArrayList keeps its elements next to each other. A **linked list** consists of **nodes**: each holds a value and a reference to the next node. Adding at the front is quick, but to reach place 1000 you must go through 1000 nodes.
+play: Add a method `contains`.
+  class Chain<T> {
+      private static class Node<T> {
+          final T value;
+          Node<T> next;
+
+          Node(T value, Node<T> next) {
+              this.value = value;
+              this.next = next;
+          }
+      }
+
+      private Node<T> first;
+      private int size;
+
+      void addFirst(T value) {
+          first = new Node<>(value, first);
+          size++;
+      }
+
+      T get(int index) {
+          if (index < 0 || index >= size) {
+              throw new IndexOutOfBoundsException("Index " + index);
+          }
+          Node<T> n = first;
+          for (int i = 0; i < index; i++) {
+              n = n.next;
+          }
+          return n.value;
+      }
+
+      @Override
+      public String toString() {
+          StringBuilder sb = new StringBuilder();
+          for (Node<T> n = first; n != null; n = n.next) {
+              sb.append(n.value).append(" -> ");
+          }
+          return sb.append("end").toString();
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Chain<String> c = new Chain<>();
+          c.addFirst("c");
+          c.addFirst("b");
+          c.addFirst("a");
+          System.out.println(c);
+          System.out.println(c.get(2));
+      }
+  }
+order: What does `first = new Node<>(value, first)` do?
+  A new node is created
+  It stores the value
+  It points to the node that was first until now
+  `first` now refers to the new node
+match: Array list or linked list?
+  read element 5000 = quick in an ArrayList, slow in a linked list
+  add at the front = slow in an ArrayList, quick in a linked list
+  the elements lie side by side in memory = ArrayList
+  each element knows the next one = linked list
+py: Write a generic class `Stack<T>` from nodes: `push(T)`, `pop()` which takes the last value off and returns it, and `isEmpty()`. `pop` on an empty stack throws an `IllegalStateException`. Use no collection of the library.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Stack<Integer> s = new Stack<>();
+          s.push(1);
+          s.push(2);
+          System.out.println(s.pop() + " " + s.pop() + " " + s.isEmpty());
+      }
+  }
+  ---
+  class Stack<T> {
+      private static class Node<T> {
+          final T value;
+          final Node<T> below;
+
+          Node(T value, Node<T> below) {
+              this.value = value;
+              this.below = below;
+          }
+      }
+
+      private Node<T> top;
+
+      void push(T value) {
+          top = new Node<>(value, top);
+      }
+
+      T pop() {
+          if (top == null) {
+              throw new IllegalStateException("The stack is empty");
+          }
+          T value = top.value;
+          top = top.below;
+          return value;
+      }
+
+      boolean isEmpty() {
+          return top == null;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Stack<Integer> s = new Stack<>();
+          s.push(1);
+          s.push(2);
+          System.out.println(s.pop() + " " + s.pop() + " " + s.isEmpty());
+      }
+  }
+  ---
+  out.trim().equals("2 1 true") :: The last one in comes out first
+  refuses() :: pop refuses on an empty stack
+  order().equals("cba") :: Works for texts and mixed steps
+  !code.contains("java.util") :: Uses no collection of the library
+  ---
+  class Probe { static boolean refuses() { try { new Stack<String>().pop(); return false; } catch (IllegalStateException e) { return true; } } static String order() { Stack<String> s = new Stack<>(); s.push("a"); s.push("x"); s.pop(); s.push("b"); s.push("c"); return s.pop() + s.pop() + s.pop(); } }
+So that a for-each loop works with your collection, it implements `Iterable<T>`. Its method `iterator()` returns an object with `hasNext()` and `next()`.
+out: What does this print?
+  class Countdown implements Iterable<Integer> {
+      public Iterator<Integer> iterator() {
+          return new Iterator<>() {
+              int n = 3;
+              public boolean hasNext() {
+                  return n > 0;
+              }
+              public Integer next() {
+                  return n--;
+              }
+          };
+      }
+  }
+  main:
+  for (int i : new Countdown()) {
+      System.out.print(i + " ");
+  }
+  ---
+  3 2 1 0
+  1 2 3
+  2 1 0
+  why: next() gives the value first and then counts down. At 0, hasNext is false.
+? Why does nobody write `LinkedList` for most tasks? | In practice, ArrayList is faster for nearly everything | LinkedList cannot hold more than a thousand elements | LinkedList has been removed from the newer versions of Java | ArrayList is the only one that works with generics | Elements side by side suit the processor. Measure before you switch.
+? What is the last node's `next`? | null | The first node | Itself | The size of the list | That is how the loop knows where to stop.
+
+= Look back: generics | Combine type parameters with collections.
+play: A cache that keeps only the newest entries. Change the limit.
+  import java.util.*;
+
+  class Cache<K, V> {
+      private final int limit;
+      private final Map<K, V> map = new LinkedHashMap<>();
+
+      Cache(int limit) {
+          this.limit = limit;
+      }
+
+      void put(K key, V value) {
+          map.remove(key);
+          map.put(key, value);
+          if (map.size() > limit) {
+              map.remove(map.keySet().iterator().next());
+          }
+      }
+
+      Optional<V> get(K key) {
+          return Optional.ofNullable(map.get(key));
+      }
+
+      @Override
+      public String toString() {
+          return map.toString();
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Cache<String, Integer> c = new Cache<>(2);
+          c.put("a", 1);
+          c.put("b", 2);
+          c.put("a", 3);
+          c.put("c", 4);
+          System.out.println(c);
+          System.out.println(c.get("b").isPresent() + " " + c.get("a").get());
+      }
+  }
+`Optional<V>` is a box that holds a value or is empty. It says openly: perhaps there is nothing. Stage 3 returns to it.
+match: What does the sign mean?
+  `<T>` after the class name = the class has a type parameter
+  `<T>` before the result = the method has a type parameter
+  `<?>` = some type that we do not know
+  `<>` = Java fills in the type by itself
+py: Write a generic class `Bag<T>` that counts how often each element is in it. `add(T)` adds one, `count(T)` tells how many there are, and `most()` returns the element that occurs most often. If several are equal, take the one that was added first.
+  import java.util.*;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Bag<String> b = new Bag<>();
+          b.add("x");
+          b.add("y");
+          b.add("y");
+          System.out.println(b.most() + b.count("x"));
+      }
+  }
+  ---
+  import java.util.*;
+
+  class Bag<T> {
+      private final Map<T, Integer> counts = new LinkedHashMap<>();
+
+      void add(T value) {
+          counts.merge(value, 1, Integer::sum);
+      }
+
+      int count(T value) {
+          return counts.getOrDefault(value, 0);
+      }
+
+      T most() {
+          T best = null;
+          for (Map.Entry<T, Integer> e : counts.entrySet()) {
+              if (best == null || e.getValue() > count(best)) {
+                  best = e.getKey();
+              }
+          }
+          return best;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Bag<String> b = new Bag<>();
+          b.add("x");
+          b.add("y");
+          b.add("y");
+          System.out.println(b.most() + b.count("x"));
+      }
+  }
+  ---
+  most("x", "y", "y").equals("y") :: y occurs twice
+  most("b", "a", "b", "a").equals("b") :: If equal, the first one added wins
+  new Bag<Integer>().count(5) == 0 :: An unknown element is counted 0 times
+  ---
+  class Probe { static String most(String... v) { Bag<String> b = new Bag<>(); for (String s : v) b.add(s); return b.most(); } }
+sort: Does it compile?
+  Yes: `List<? extends Number> l = List.of(1.5);` ; `Map<String, List<Integer>> m = new HashMap<>();`
+  No: `List<Number> l = new ArrayList<Integer>();` ; `new T()` in a generic class ; `List<double> l`
+out: What does this print?
+  static <T> List<T> rotate(List<T> l) {
+      List<T> r = new ArrayList<>(l.subList(1, l.size()));
+      r.add(l.get(0));
+      return r;
+  }
+  main:
+  System.out.println(rotate(rotate(List.of(1, 2, 3, 4))));
+  ---
+  [4, 1, 2, 3]
+  [2, 3, 4, 1]
+  [3, 4, 2, 1]
+  why: Each call moves the first element to the end: 2341, then 3412.
+? Why is `new T()` not possible? | T is no longer known while the program runs | T is always an interface in such a class | The word new is only for texts and lists | Generic classes can have no constructors | Java removes the type parameters after checking. This is called type erasure.
+? Which is the best sign that a class should be generic? | You are about to copy it for a second type | It has more than one constructor in it | It is used in only one place of the program | Its fields all have different types | Two copies would have to be repaired twice.
+
+= Queues and stacks | Serve first come, first served, or last in, first out.
+A **queue** gives out what came first. A **stack** gives out what came last. `ArrayDeque` can be both. A `PriorityQueue` always gives out the smallest element, whenever it came.
+play: Turn the queue into a stack by using `push` and `pop`.
+  import java.util.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          Deque<String> queue = new ArrayDeque<>();
+          queue.offer("first");
+          queue.offer("second");
+          queue.offer("third");
+          System.out.println(queue.peek());
+          while (!queue.isEmpty()) {
+              System.out.print(queue.poll() + " ");
+          }
+          System.out.println();
+          PriorityQueue<Integer> pq = new PriorityQueue<>(List.of(5, 1, 4));
+          System.out.println(pq.poll() + " " + pq.poll());
+      }
+  }
+match: What does the call do?
+  `offer(x)` = puts x at the end of the queue
+  `poll()` = takes out the first one, or gives null if it is empty
+  `push(x)` and `pop()` = use the deque as a stack
+  `peek()` = looks at the first one without taking it out
+sort: Queue, stack or priority queue?
+  Queue: print jobs in their order ; customers at a counter
+  Stack: the Undo button ; the way back in a browser
+  Priority queue: patients by urgency ; the next appointment
+out: What does this print?
+  Deque<Integer> d = new ArrayDeque<>();
+  d.push(1);
+  d.push(2);
+  d.addLast(3);
+  System.out.println(d.pop() + " " + d.pollLast() + " " + d);
+  ---
+  1 3 [2]
+  2 1 [3]
+  3 2 [1]
+  why: push puts in front: 2, 1. addLast gives 2, 1, 3. pop takes 2, pollLast takes 3, and 1 remains.
+py: Write `static boolean balanced(String s)`, which checks whether the brackets `()`, `[]` and `{}` in a text open and close correctly. Other characters do not matter. Use a stack.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(balanced("a[(b + c) * {d}]"));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static boolean balanced(String s) {
+          Deque<Character> open = new ArrayDeque<>();
+          for (char c : s.toCharArray()) {
+              switch (c) {
+                  case '(' -> open.push(')');
+                  case '[' -> open.push(']');
+                  case '{' -> open.push('}');
+                  case ')', ']', '}' -> {
+                      if (open.isEmpty() || open.pop() != c) {
+                          return false;
+                      }
+                  }
+                  default -> { }
+              }
+          }
+          return open.isEmpty();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(balanced("a[(b + c) * {d}]"));
+      }
+  }
+  ---
+  balanced("a[(b + c) * {d}]") :: A correct text
+  !balanced("(]") :: The wrong kind of bracket
+  !balanced("((") :: One is never closed
+  !balanced(")") :: One is closed too early
+  balanced("") :: An empty text is fine
+  !balanced("([)]") :: Crossed brackets are wrong
+? Why `ArrayDeque` and not the old class `Stack`? | The library itself recommends it, and it is faster | Stack cannot hold more than ten elements | Stack was written for another programming language once | ArrayDeque is the only one with a pop method | Stack also allows access in the middle, which a stack should not.
+? What do you need for a PriorityQueue of your own class? | Comparable, or a Comparator for the constructor | A field with the name priority in each object | An equals method and nothing more than that | A number for each of the elements when adding it | It must know which one comes first.
+
+= What it costs | Choose by the number of steps.
+For small data nearly everything is fast enough. With a million elements, the choice decides between milliseconds and hours. We ask: if there are **n** elements, how many steps does one operation take?
+|Operation|ArrayList|HashSet, HashMap|TreeSet, TreeMap
+|read by place|1|not possible|not possible
+|add at the end|1|1|about log n
+|contains, get by key|n|1|about log n
+|remove in the middle|n|1|about log n
+`log n` grows very slowly: for a million elements it is about 20.
+match: How many steps for a million elements?
+  `list.contains(x)` = up to a million
+  `set.contains(x)` with a HashSet = about one
+  `treeSet.contains(x)` = about twenty
+  `list.get(500000)` with an ArrayList = one
+play: Compare the times. The numbers differ from run to run, but the pattern stays.
+  import java.util.*;
+
+  public class Main {
+      static long millis(Collection<Integer> c) {
+          long start = System.nanoTime();
+          int hits = 0;
+          for (int i = 0; i < 2000; i++) {
+              if (c.contains(i * 7)) {
+                  hits++;
+              }
+          }
+          return (System.nanoTime() - start) / 1_000_000;
+      }
+
+      public static void main(String[] args) {
+          List<Integer> list = new ArrayList<>();
+          for (int i = 0; i < 5000; i++) {
+              list.add(i);
+          }
+          System.out.println("list: " + millis(list) + " ms");
+          System.out.println("set:  " + millis(new HashSet<>(list)) + " ms");
+      }
+  }
+spot: Which pieces are slow with much data?
+  * `if (!list.contains(x)) list.add(x);` in a loop :: Each round looks through the whole list. Take a LinkedHashSet.
+  `set.add(x)` in a loop
+  * `list.remove(0)` in a loop until it is empty :: All others move up each time. Take an ArrayDeque.
+  * `s += x` for a hundred thousand texts :: Each time the whole text is copied. Take a StringBuilder.
+py: This method is right, but slow. Write it anew so that it goes through the list only once. It returns the first number that occurs for the second time, or -1.
+  import java.util.*;
+
+  public class Main {
+      static int firstRepeat(List<Integer> l) {
+          for (int i = 0; i < l.size(); i++) {
+              for (int j = 0; j < i; j++) {
+                  if (l.get(i).equals(l.get(j))) {
+                      return l.get(i);
+                  }
+              }
+          }
+          return -1;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(firstRepeat(List.of(5, 3, 8, 3, 5)));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static int firstRepeat(List<Integer> l) {
+          Set<Integer> seen = new HashSet<>();
+          for (int x : l) {
+              if (!seen.add(x)) {
+                  return x;
+              }
+          }
+          return -1;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(firstRepeat(List.of(5, 3, 8, 3, 5)));
+      }
+  }
+  ---
+  firstRepeat(List.of(5, 3, 8, 3, 5)) == 3 :: 3 is the first to come again
+  firstRepeat(List.of(1, 2)) == -1 :: Without a repetition it gives -1
+  code.contains("HashSet") :: Uses a HashSet
+  !code.contains("j < i") :: Has no second loop any more
+sort: Worth thinking about, or not?
+  Worth it: a search for each of 100,000 orders in a list of 50,000 customers
+  Not worth it: a list with the twelve months ; a menu with eight entries
+? A program takes 1 second for 1,000 elements and 4 seconds for 2,000. What does that suggest? | The time grows with the square of the number | The time grows evenly with the number | The time does not depend on the number | The computer has become slower meanwhile | Twice the data, four times the time: two nested loops are likely.
+? What do you do before making a program faster? | Measure where the time is spent | Replace each list by a map | Write all loops backwards | Buy a faster computer first | Feelings about speed are often wrong.
+
+= Going through with an iterator | Understand what for-each does.
+Behind each for-each loop works an **iterator**. It has `hasNext()`, `next()` and `remove()`. You rarely need it directly, but with it you may remove elements while going through.
+play: Remove all even numbers.
+  import java.util.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          List<Integer> l = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6));
+          Iterator<Integer> it = l.iterator();
+          while (it.hasNext()) {
+              int x = it.next();
+              if (x % 2 == 1) {
+                  it.remove();
+              }
+          }
+          System.out.println(l);
+      }
+  }
+match: What does each method do?
+  `hasNext()` = tells whether another element is coming
+  `next()` = goes on and gives the element
+  `remove()` = deletes the element that next gave last
+  `iterator()` = gives a new walker at the beginning
+order: What does `for (String s : list)` do behind the scenes?
+  It calls `list.iterator()`
+  It asks `hasNext()`
+  It takes the element with `next()`
+  It runs the block
+  It asks `hasNext()` again
+py: Write a class `Range` that implements `Iterable<Integer>`. `new Range(2, 6)` gives 2, 3, 4, 5 in a for-each loop. It must be possible to go through the same range twice.
+  import java.util.Iterator;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          for (int i : new Range(2, 6)) {
+              System.out.print(i + " ");
+          }
+      }
+  }
+  ---
+  import java.util.Iterator;
+
+  class Range implements Iterable<Integer> {
+      private final int from;
+      private final int to;
+
+      Range(int from, int to) {
+          this.from = from;
+          this.to = to;
+      }
+
+      @Override
+      public Iterator<Integer> iterator() {
+          return new Iterator<>() {
+              private int next = from;
+
+              @Override
+              public boolean hasNext() {
+                  return next < to;
+              }
+
+              @Override
+              public Integer next() {
+                  return next++;
+              }
+          };
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          for (int i : new Range(2, 6)) {
+              System.out.print(i + " ");
+          }
+      }
+  }
+  ---
+  out.trim().equals("2 3 4 5") :: Gives 2, 3, 4, 5
+  twice(new Range(0, 4)) == 12 :: The same range can be used twice
+  twice(new Range(5, 5)) == 0 :: An empty range gives nothing
+  ---
+  class Probe { static int twice(Range r) { int s = 0; for (int i : r) s += i; for (int i : r) s += i; return s; } }
+spot: What is wrong?
+  `while (it.hasNext()) { String s = it.next(); ... }`
+  * `while (it.hasNext()) { if (it.next().isEmpty()) System.out.println(it.next()); }` :: next is called twice in one round, so elements are skipped.
+  * `it.remove();` before the first `next()` :: There is no element yet. An IllegalStateException follows.
+  `it.next(); it.remove();`
+? When do you take `removeIf` and when the iterator? | removeIf for a simple condition, the iterator for more complicated work | The iterator only for short lists, and removeIf for the lists that are very long | removeIf for sets, and the iterator for lists | Both only if the list is sorted beforehand | Most of the time, removeIf is enough and easier to read.
+? `iterator()` returns a **new** object each time. Why? | So that several loops can go through it independently | So that the list becomes shorter with each round | So that the elements are copied for safety reasons | So that next() gives the same element again | Each walker remembers its own place.
+
+= Collections in a class | Protect a collection, and offer clear methods.
+A collection is almost always a private field. Outside, you offer methods with names from the **subject**: `borrow`, `enroll`, `cheapest`. So the kind of collection can change without anybody noticing.
+play: Replace the `HashMap` by a `TreeMap`. Nothing else changes.
+  import java.util.*;
+
+  class Stock {
+      private final Map<String, Integer> pieces = new HashMap<>();
+
+      void deliver(String item, int n) {
+          if (n <= 0) {
+              throw new IllegalArgumentException("n must be above 0");
+          }
+          pieces.merge(item, n, Integer::sum);
+      }
+
+      boolean sell(String item, int n) {
+          int there = pieces.getOrDefault(item, 0);
+          if (there < n) {
+              return false;
+          }
+          if (there == n) {
+              pieces.remove(item);
+          } else {
+              pieces.put(item, there - n);
+          }
+          return true;
+      }
+
+      int count(String item) {
+          return pieces.getOrDefault(item, 0);
+      }
+
+      List<String> items() {
+          List<String> l = new ArrayList<>(pieces.keySet());
+          l.sort(null);
+          return l;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Stock s = new Stock();
+          s.deliver("cup", 10);
+          s.deliver("pen", 3);
+          System.out.println(s.sell("pen", 3) + " " + s.sell("cup", 20));
+          System.out.println(s.items() + " " + s.count("cup"));
+      }
+  }
+match: Better for the outside?
+  `Map<String, Integer> getPieces()` = shows the inside and makes it changeable
+  `int count(String item)` = answers a question about the subject
+  `List<String> items()` with a copy = is safe to hand out
+  `boolean sell(...)` = keeps the rule inside the class
+py: Write a class `Grades`. `add(String name, int grade)` stores a grade from 1 to 10 and refuses others with an `IllegalArgumentException`. `average(String name)` gives the average, or 0 if there are none. `best()` returns the name with the highest average.
+  import java.util.*;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Grades g = new Grades();
+          g.add("Ana", 8);
+          g.add("Ana", 9);
+          g.add("Ben", 10);
+          System.out.println(g.average("Ana") + " " + g.best());
+      }
+  }
+  ---
+  import java.util.*;
+
+  class Grades {
+      private final Map<String, List<Integer>> all = new LinkedHashMap<>();
+
+      void add(String name, int grade) {
+          if (grade < 1 || grade > 10) {
+              throw new IllegalArgumentException("grade must be 1 to 10");
+          }
+          all.computeIfAbsent(name, k -> new ArrayList<>()).add(grade);
+      }
+
+      double average(String name) {
+          List<Integer> l = all.getOrDefault(name, List.of());
+          if (l.isEmpty()) {
+              return 0;
+          }
+          double sum = 0;
+          for (int g : l) {
+              sum += g;
+          }
+          return sum / l.size();
+      }
+
+      String best() {
+          String best = null;
+          for (String n : all.keySet()) {
+              if (best == null || average(n) > average(best)) {
+                  best = n;
+              }
+          }
+          return best;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Grades g = new Grades();
+          g.add("Ana", 8);
+          g.add("Ana", 9);
+          g.add("Ben", 10);
+          System.out.println(g.average("Ana") + " " + g.best());
+      }
+  }
+  ---
+  out.trim().equals("8.5 Ben") :: Ana has 8.5, and Ben is the best
+  new Grades().average("x") == 0 :: Without grades it is 0
+  refuses(0) && refuses(11) && !refuses(1) && !refuses(10) :: Only 1 to 10 are accepted
+  ---
+  class Probe { static boolean refuses(int n) { try { new Grades().add("a", n); return false; } catch (IllegalArgumentException e) { return true; } } }
+sort: Which collection inside?
+  `Map<String, List<Integer>>`: all grades for each pupil
+  `Set<String>`: pupils who are excused today
+  `Deque<String>`: pupils who are waiting for their turn
+? `items()` returns a sorted copy. Why not the keySet itself? | Removing from it would change the stock | The keySet is always in the wrong order | A set cannot be returned by a method | The keySet contains the values as well | The keySet is a view of the map, and not a copy.
+? Why should method names come from the subject? | The reader sees what it is for, not how it is stored | The compiler checks the names against a dictionary | Shorter names make the program run faster | Names from the library are protected by law | enroll says more than putIntoList.
+
+= Look back: collections | Build a program around the right collections.
+play: Statistics on a text. Use a longer text of your own.
+  import java.util.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          String text = "To learn is to grow. To grow is to change, and to change is to learn.";
+          Map<String, Integer> count = new HashMap<>();
+          for (String w : text.toLowerCase().split("[^a-z]+")) {
+              count.merge(w, 1, Integer::sum);
+          }
+          List<Map.Entry<String, Integer>> list = new ArrayList<>(count.entrySet());
+          list.sort(Map.Entry.<String, Integer>comparingByValue().reversed().thenComparing(Map.Entry.comparingByKey()));
+          for (Map.Entry<String, Integer> e : list.subList(0, 3)) {
+              System.out.println(e.getKey() + " " + "*".repeat(e.getValue()));
+          }
+          System.out.println(count.size() + " different words");
+      }
+  }
+order: Choose a collection.
+  Write down the question that is asked most often
+  Ask whether there is a key
+  Ask whether repetitions may occur
+  Ask whether an order is needed
+  Take the simplest collection that fits
+match: Which collection fits?
+  the last 20 opened files, newest first = Deque
+  for each order number the order = Map
+  tasks by urgency = PriorityQueue
+  addresses that are blocked = Set
+py: A music queue. Write a class `Jukebox`: `wish(String song)` puts a song at the end, but not if it is already waiting. `next()` takes the first one, counts it as played, and returns it, or `silence` if none is waiting. `played(String song)` tells how often it was played.
+  import java.util.*;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Jukebox j = new Jukebox();
+          j.wish("Rain");
+          j.wish("Sun");
+          j.wish("Rain");
+          System.out.println(j.next() + " " + j.next() + " " + j.next() + " " + j.played("Rain"));
+      }
+  }
+  ---
+  import java.util.*;
+
+  class Jukebox {
+      private final Set<String> waiting = new LinkedHashSet<>();
+      private final Map<String, Integer> played = new HashMap<>();
+
+      void wish(String song) {
+          waiting.add(song);
+      }
+
+      String next() {
+          if (waiting.isEmpty()) {
+              return "silence";
+          }
+          String song = waiting.iterator().next();
+          waiting.remove(song);
+          played.merge(song, 1, Integer::sum);
+          return song;
+      }
+
+      int played(String song) {
+          return played.getOrDefault(song, 0);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Jukebox j = new Jukebox();
+          j.wish("Rain");
+          j.wish("Sun");
+          j.wish("Rain");
+          System.out.println(j.next() + " " + j.next() + " " + j.next() + " " + j.played("Rain"));
+      }
+  }
+  ---
+  out.trim().equals("Rain Sun silence 1") :: Rain, Sun, silence, and Rain was played once
+  again() == 2 :: After being played, a song may be wished for again
+  new Jukebox().played("x") == 0 :: An unknown song was never played
+  ---
+  class Probe { static int again() { Jukebox j = new Jukebox(); j.wish("a"); j.next(); j.wish("a"); j.next(); j.next(); return j.played("a"); } }
+sort: Which mistake, and where does it show?
+  Java refuses it: a `String` in a `List<Integer>` ; `map.get(1).foo()` with an unknown method
+  It shows while running: `null` from `map.get` is turned into an int ; `List.of(...)` is changed
+  Only a test shows it: a class without equals in a HashSet ; the wrong order of a Comparator
+out: What does this print?
+  Map<String, Set<String>> m = new TreeMap<>();
+  for (String s : List.of("b1", "a2", "b1", "b0")) {
+      m.computeIfAbsent(s.substring(0, 1), k -> new TreeSet<>()).add(s);
+  }
+  System.out.println(m);
+  ---
+  {b=[b1, b1, b0], a=[a2]}
+  {a=[a2], b=[b1, b0]}
+  {a=[a2], b=[b0, b1, b1]}
+  why: The keys are sorted, and each set is sorted and without repetitions: {a=[a2], b=[b0, b1]}.
+? You need the 10 best of a million results. What is a good way? | A PriorityQueue that never holds more than 10 | Ten separate lists with 100,000 results each | A HashSet, since it puts them in order | A stack, because the best ones come last | Each time it has 11, take out the worst one.
+? What is the most common reason to change a collection later? | The questions asked of it have changed | Its name has become much too long to read | The library has removed it again | Its elements have grown older | If it is private, only one class must be changed.

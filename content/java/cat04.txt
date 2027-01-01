@@ -1,0 +1,2135 @@
+= One class extends another | Share what two classes have in common.
+If two classes have much in common, put the common part into one class and let the others **extend** it. The class above is the **superclass**, the one below is the **subclass**. The subclass gets all fields and methods, and can add its own.
+play: Give the truck a method `unload()`.
+  class Vehicle {
+      String plate;
+
+      Vehicle(String plate) {
+          this.plate = plate;
+      }
+
+      void start() {
+          System.out.println(plate + " starts");
+      }
+  }
+
+  class Truck extends Vehicle {
+      int load;
+
+      Truck(String plate, int load) {
+          super(plate);
+          this.load = load;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Truck t = new Truck("B-77", 900);
+          t.start();
+          System.out.println(t.load + " kg");
+      }
+  }
+`super(plate)` calls the constructor of the class above. It must be the first line, because the upper part is built first.
+match: Name the parts.
+  `extends Vehicle` = takes over the fields and methods of Vehicle
+  `super(plate)` = calls the constructor of the class above
+  `Vehicle` = the superclass
+  `Truck` = the subclass
+sort: Does “is a” fit? Only then is extends right.
+  Yes, a kind of it: a truck and a vehicle ; a savings account and an account ; a manager and an employee
+  No, it has one: a car and an engine ; an order and a customer
+py: Write `Bus`, which extends `Vehicle` and has an `int` field `seats`. Its constructor takes the plate and the seats. The method `describe()` returns for example `M-1 with 40 seats`.
+  class Vehicle {
+      String plate;
+
+      Vehicle(String plate) {
+          this.plate = plate;
+      }
+  }
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Bus("M-1", 40).describe());
+      }
+  }
+  ---
+  class Vehicle {
+      String plate;
+
+      Vehicle(String plate) {
+          this.plate = plate;
+      }
+  }
+
+  class Bus extends Vehicle {
+      int seats;
+
+      Bus(String plate, int seats) {
+          super(plate);
+          this.seats = seats;
+      }
+
+      String describe() {
+          return plate + " with " + seats + " seats";
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Bus("M-1", 40).describe());
+      }
+  }
+  ---
+  new Bus("M-1", 40).describe().equals("M-1 with 40 seats") :: describe gives plate and seats
+  ((Object) new Bus("x", 1)) instanceof Vehicle :: A bus is a vehicle
+out: What does this print?
+  class A {
+      A() {
+          System.out.print("A");
+      }
+  }
+  class B extends A {
+      B() {
+          System.out.print("B");
+      }
+  }
+  public class Main {
+      public static void main(String[] args) {
+          new B();
+      }
+  }
+  ---
+  B
+  BA
+  A
+  why: The upper part is always built first. Without super(...) Java calls the empty constructor above by itself.
+? You forget `super(plate)`. Why does Java complain? | Vehicle cannot be built without a plate | A subclass may not have a constructor | Plates are private in every vehicle | The word extends was written twice | Vehicle has no empty constructor that Java could call for you.
+? How many classes can a class extend? | One | Two | As many as it needs | None, if it has fields | Interfaces, in a few lessons, have no such limit.
+
+= Replacing a method | Override what the class above does.
+A subclass can write a method of the superclass anew. This is called **overriding**. Write `@Override` above it, so that Java checks the name and the parameters. With `super.name()` you can still use the old version.
+play: Remove one letter from `toString` in `Savings`, and read the message.
+  class Account {
+      protected long cents;
+
+      Account(long cents) {
+          this.cents = cents;
+      }
+
+      long fee() {
+          return 300;
+      }
+
+      @Override
+      public String toString() {
+          return "cents " + cents + ", fee " + fee();
+      }
+  }
+
+  class Savings extends Account {
+      Savings(long cents) {
+          super(cents);
+      }
+
+      @Override
+      long fee() {
+          return 0;
+      }
+
+      @Override
+      public String toString() {
+          return "Savings: " + super.toString();
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Account(5000));
+          System.out.println(new Savings(5000));
+      }
+  }
+Look at the second line of the output. `toString` of `Account` calls `fee()`, and gets the version of `Savings`, because the **object** is a savings account.
+match: What does each word do?
+  `@Override` = asks Java to check that something is really replaced
+  `super.fee()` = calls the version of the class above
+  `protected` = visible to subclasses and the same package
+  `final` on a method = forbids overriding it
+spot: The method above is `long fee()`. Which lines do not override it correctly?
+  `@Override long fee() { return 0; }`
+  * `@Override long Fee() { return 0; }` :: Another name, because of the capital letter.
+  * `@Override long fee(int days) { return 0; }` :: Other parameters make it a second method, not a replacement.
+  * `@Override int fee() { return 0; }` :: The result must have the same type.
+py: Write `Member`, which extends `Guest`. `price()` of a member is half of the price of a guest. Use `super`. `label()` is **not** changed.
+  class Guest {
+      int price() {
+          return 12;
+      }
+
+      String label() {
+          return "pays " + price();
+      }
+  }
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Member().label());
+      }
+  }
+  ---
+  class Guest {
+      int price() {
+          return 12;
+      }
+
+      String label() {
+          return "pays " + price();
+      }
+  }
+
+  class Member extends Guest {
+      @Override
+      int price() {
+          return super.price() / 2;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Member().label());
+      }
+  }
+  ---
+  new Member().price() == 6 :: A member pays 6
+  new Member().label().equals("pays 6") :: label uses the new price
+  new Guest().price() == 12 :: A guest still pays 12
+  code.contains("super.price()") :: Uses `super.price()`
+sort: Overriding or overloading?
+  Overriding: `toString()` written anew in `Savings` ; `fee()` in the subclass, with the same parameters
+  Overloading: `area(int)` and `area(int, int)` ; `println(int)` and `println(String)`
+? What is the difference between overriding and overloading? | Overriding replaces a method, overloading adds one with other parameters | Overloading replaces a method, overriding adds one with other parameters | Both words mean the same thing in Java | Overriding is only possible for static methods | Same name and parameters, or same name and other parameters.
+? Why is `@Override` useful although Java works without it? | A typing mistake is reported and not silently accepted | It makes the program faster when it is running | It is required in front of every method that has a body | It makes the method visible to other packages | Without it, `tostring()` would just be a new method.
+
+= One variable, many kinds | Understand polymorphism.
+A variable of the type `Animal` can hold a dog or a cat. If you call a method, Java looks at the **object** and takes its version. This is called **polymorphism**. Code that works with `Animal` also works with kinds that are written later.
+play: Add a class `Cow` and put one into the array. The loop stays as it is.
+  class Animal {
+      String sound() {
+          return "...";
+      }
+  }
+
+  class Dog extends Animal {
+      @Override
+      String sound() {
+          return "Woof";
+      }
+
+      void fetch() {
+          System.out.println("runs");
+      }
+  }
+
+  class Cat extends Animal {
+      @Override
+      String sound() {
+          return "Meow";
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Animal[] all = {new Dog(), new Cat(), new Animal()};
+          for (Animal a : all) {
+              System.out.println(a.sound());
+          }
+      }
+  }
+match: With `Animal a = new Dog();`, what happens?
+  `a.sound()` = the version of Dog runs
+  `a.fetch()` = Java refuses, because Animal has no fetch
+  `((Dog) a).fetch()` = works, because the object is a dog
+  `((Cat) a).sound()` = stops with a ClassCastException
+out: What does this print?
+  class P {
+      String name() {
+          return "P";
+      }
+      void show() {
+          System.out.print(name() + " ");
+      }
+  }
+  class Q extends P {
+      String name() {
+          return "Q";
+      }
+  }
+  public class Main {
+      public static void main(String[] args) {
+          P a = new Q();
+          a.show();
+          new P().show();
+      }
+  }
+  ---
+  P P
+  Q Q
+  P Q
+  why: The object decides, not the type of the variable.
+Before a cast, ask. `if (a instanceof Dog d)` checks the kind and gives you the variable `d` in one step.
+py: Write `static int dogs(Animal[] all)`, which counts the dogs in an array. The class `Dog` has a method `fetch()`, and every dog that you count must fetch once.
+  class Animal { }
+
+  class Dog extends Animal {
+      static int fetched;
+
+      void fetch() {
+          fetched++;
+      }
+  }
+
+  class Cat extends Animal { }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(dogs(new Animal[]{new Dog(), new Cat(), new Dog()}));
+      }
+  }
+  ---
+  class Animal { }
+
+  class Dog extends Animal {
+      static int fetched;
+
+      void fetch() {
+          fetched++;
+      }
+  }
+
+  class Cat extends Animal { }
+
+  public class Main {
+      static int dogs(Animal[] all) {
+          int n = 0;
+          for (Animal a : all) {
+              if (a instanceof Dog d) {
+                  d.fetch();
+                  n++;
+              }
+          }
+          return n;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(dogs(new Animal[]{new Dog(), new Cat(), new Dog()}));
+      }
+  }
+  ---
+  dogs(new Animal[]{new Dog(), new Cat(), new Dog()}) == 2 :: Counts two dogs
+  dogs(new Animal[0]) == 0 :: An empty array has none
+  played() == 3 :: Each dog fetches once
+  ---
+  class Probe { static int played() { int before = Dog.fetched; Main.dogs(new Animal[]{new Dog(), new Dog(), new Cat(), new Dog()}); return Dog.fetched - before; } }
+sort: Who decides?
+  The type of the variable: which methods may be called ; whether the program compiles
+  The object: which version of the method runs ; whether a cast succeeds
+? You write `Animal a = new Dog();`. Which methods can you call on `a`? | Those that Animal has | Those that Dog has | All methods of both classes | Only static methods | The type of the variable says what is allowed. The object says which version runs.
+? A long chain of `instanceof` in many places is often a sign of what? | A method is missing that each kind should have itself | The classes have too many fields in them | The program needs far more memory than it really should | The superclass should be deleted from the program | Instead of asking what it is, tell it what to do.
+
+= Abstract classes | Describe what every kind must do.
+Sometimes the upper class makes no sense alone. There is no “shape”, only circles and squares. Such a class is **abstract**: no objects can be made of it. It can have abstract methods without a body, and every subclass must write them.
+play: Remove the method `area` from `Square`, and read the message.
+  abstract class Shape {
+      private final String name;
+
+      Shape(String name) {
+          this.name = name;
+      }
+
+      abstract double area();
+
+      void print() {
+          System.out.printf("%s: %.2f%n", name, area());
+      }
+  }
+
+  class Circle extends Shape {
+      private final double r;
+
+      Circle(double r) {
+          super("Circle");
+          this.r = r;
+      }
+
+      @Override
+      double area() {
+          return Math.PI * r * r;
+      }
+  }
+
+  class Square extends Shape {
+      private final double side;
+
+      Square(double side) {
+          super("Square");
+          this.side = side;
+      }
+
+      @Override
+      double area() {
+          return side * side;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Shape[] shapes = {new Circle(1), new Square(3)};
+          for (Shape s : shapes) {
+              s.print();
+          }
+      }
+  }
+match: What is allowed?
+  `Shape s = new Square(3);` = fine, a square is a shape
+  `new Shape("x")` = refused, because Shape is abstract
+  `abstract double area();` = a method without a body, for the subclasses to write
+  a normal method in an abstract class = allowed, and shared by all subclasses
+sort: Abstract or normal?
+  Abstract makes sense: Shape, with Circle and Square ; Payment, with Card and Cash
+  A normal class: Square ; the address of a customer ; an invoice
+py: Write `Triangle`, which extends `Shape`, with a base and a height. Then write `static double total(Shape... shapes)`, which adds all areas.
+  abstract class Shape {
+      abstract double area();
+  }
+
+  // your class here
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(total(new Triangle(4, 3), new Triangle(2, 2)));
+      }
+  }
+  ---
+  abstract class Shape {
+      abstract double area();
+  }
+
+  class Triangle extends Shape {
+      private final double base;
+      private final double height;
+
+      Triangle(double base, double height) {
+          this.base = base;
+          this.height = height;
+      }
+
+      @Override
+      double area() {
+          return base * height / 2;
+      }
+  }
+
+  public class Main {
+      static double total(Shape... shapes) {
+          double sum = 0;
+          for (Shape s : shapes) {
+              sum += s.area();
+          }
+          return sum;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(total(new Triangle(4, 3), new Triangle(2, 2)));
+      }
+  }
+  ---
+  new Triangle(4, 3).area() == 6 :: 4 by 3 has the area 6
+  total(new Triangle(4, 3), new Triangle(2, 2)) == 8 :: Together they have 8
+  total() == 0 :: No shapes give 0
+? Why may `print` in `Shape` call `area()`, although `Shape` has no body for it? | Every real object has one, or it could not exist | Java uses 0 when a body is missing | The call is skipped for abstract classes | print is copied into each of the subclasses by Java | No object can be made of a class with a missing method.
+? A subclass does not write all abstract methods. What then? | It must be abstract itself | Java writes them by itself | The missing ones return null | It may only be used once | Then a class further below has to do it.
+
+= Look back: inheritance | Use extends, override and abstract together.
+play: Three kinds of employees. Add a `Trainee`, who gets 900 and no bonus.
+  abstract class Employee {
+      private final String name;
+
+      Employee(String name) {
+          this.name = name;
+      }
+
+      abstract int pay();
+
+      int bonus() {
+          return pay() / 10;
+      }
+
+      @Override
+      public String toString() {
+          return name + ": " + pay() + " + " + bonus();
+      }
+  }
+
+  class Clerk extends Employee {
+      Clerk(String name) {
+          super(name);
+      }
+
+      @Override
+      int pay() {
+          return 3000;
+      }
+  }
+
+  class Seller extends Employee {
+      private final int sales;
+
+      Seller(String name, int sales) {
+          super(name);
+          this.sales = sales;
+      }
+
+      @Override
+      int pay() {
+          return 2000 + sales / 20;
+      }
+
+      @Override
+      int bonus() {
+          return super.bonus() + 100;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Employee[] staff = {new Clerk("Ana"), new Seller("Ben", 30000)};
+          for (Employee e : staff) {
+              System.out.println(e);
+          }
+      }
+  }
+order: What happens in `System.out.println(new Seller("Ben", 30000))`?
+  The constructor of Seller is called
+  The constructor of Employee stores the name
+  Seller stores the sales
+  println asks for toString
+  toString of Employee runs and calls pay() of Seller
+match: Which word do you need?
+  a method that each subclass must write = `abstract`
+  the version of the class above = `super`
+  a class that nobody may extend = `final class`
+  a check before a cast = `instanceof`
+py: Write an abstract class `Ticket` with a constructor for the base price in cents, an abstract method `int percent()`, and a method `int price()` that returns that percentage of the base price. Write `Full` (100 percent) and `Child` (40 percent).
+  // your classes here
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Child(1000).price());
+      }
+  }
+  ---
+  abstract class Ticket {
+      private final int base;
+
+      Ticket(int base) {
+          this.base = base;
+      }
+
+      abstract int percent();
+
+      int price() {
+          return base * percent() / 100;
+      }
+  }
+
+  class Full extends Ticket {
+      Full(int base) {
+          super(base);
+      }
+
+      @Override
+      int percent() {
+          return 100;
+      }
+  }
+
+  class Child extends Ticket {
+      Child(int base) {
+          super(base);
+      }
+
+      @Override
+      int percent() {
+          return 40;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Child(1000).price());
+      }
+  }
+  ---
+  new Child(1000).price() == 400 :: A child pays 400 of 1000
+  new Full(1250).price() == 1250 :: An adult pays everything
+  asTicket(new Child(50)) == 20 :: It also works through a variable of the type Ticket
+  code.contains("abstract class Ticket") :: Ticket is abstract
+  ---
+  class Probe { static int asTicket(Ticket t) { return t.price(); } }
+spot: Which uses of extends are wrong?
+  `class Ebook extends Book`
+  * `class Car extends Engine` :: A car has an engine. Use a field.
+  * `class Stack extends Printer`, only because printing is needed :: Borrowing one method is no reason for inheritance.
+  `class Square extends Shape`
+? Why are deep chains of inheritance, with five levels, avoided? | A change at the top reaches everything below | Java allows only three levels of classes in a program | The objects can no longer be created at all | The names of the classes become too long | Two levels are usually enough.
+
+= Interfaces | Promise what a class can do.
+An **interface** is a list of methods that a class promises to have. It says **what**, and not how. Classes that have nothing else in common can keep the same promise: a door, a file and a shop can all be opened.
+play: Write a class `Radio` that can be switched, and add it to the array.
+  interface Switchable {
+      void on();
+
+      void off();
+  }
+
+  class Lamp implements Switchable {
+      @Override
+      public void on() {
+          System.out.println("Light");
+      }
+
+      @Override
+      public void off() {
+          System.out.println("Dark");
+      }
+  }
+
+  class Heater implements Switchable {
+      @Override
+      public void on() {
+          System.out.println("Warm");
+      }
+
+      @Override
+      public void off() {
+          System.out.println("Cold");
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Switchable[] house = {new Lamp(), new Heater()};
+          for (Switchable s : house) {
+              s.on();
+          }
+      }
+  }
+> Methods of an interface are always public. So the class must write `public` too.
+match: What does each part say?
+  `interface Switchable` = names a promise
+  `implements Switchable` = the class keeps the promise
+  `void on();` in the interface = what must be there, without a body
+  `Switchable s` = a variable for anything that keeps the promise
+sort: Which fits better?
+  Interface: can be printed ; can be compared ; can be saved
+  Class to extend: a savings account is an account ; a truck is a vehicle
+py: Write an interface `Priced` with the method `int cents()`. Write the classes `Book` (with a constructor for the price) and `Shipping` (always 490) that implement it. Then write `static int sum(Priced... items)`.
+  // your interface and classes here
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(sum(new Book(1500), new Shipping()));
+      }
+  }
+  ---
+  interface Priced {
+      int cents();
+  }
+
+  class Book implements Priced {
+      private final int cents;
+
+      Book(int cents) {
+          this.cents = cents;
+      }
+
+      @Override
+      public int cents() {
+          return cents;
+      }
+  }
+
+  class Shipping implements Priced {
+      @Override
+      public int cents() {
+          return 490;
+      }
+  }
+
+  public class Main {
+      static int sum(Priced... items) {
+          int sum = 0;
+          for (Priced p : items) {
+              sum += p.cents();
+          }
+          return sum;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(sum(new Book(1500), new Shipping()));
+      }
+  }
+  ---
+  sum(new Book(1500), new Shipping()) == 1990 :: A book and shipping cost 1990
+  sum() == 0 :: Nothing costs nothing
+  new Shipping().cents() == 490 :: Shipping costs 490
+  code.contains("interface Priced") :: `Priced` is an interface
+? A class writes `void on()` without `public` and implements `Switchable`. What does Java say? | It gives weaker access than the interface promises | Nothing, public is added to the method by itself | The interface must be changed to a class first | The method runs, but only inside the class | attempting to assign weaker access privileges; was public.
+? Can a class implement several interfaces? | Yes, separated by commas | No, only one, as with extends | Yes, but only if they are empty | Only if it extends no class | `class Lamp implements Switchable, Priced`
+
+= Default methods | Give an interface ready-made behavior.
+An interface can also contain finished methods. They begin with `default`, and every class gets them as a gift. It can replace them if it wants. Static methods are possible as well.
+play: `Robot` uses the gift, and `Parrot` has its own version.
+  interface Greeter {
+      String name();
+
+      default String greet() {
+          return "Hello, I am " + name() + ".";
+      }
+
+      static Greeter of(String name) {
+          return new Greeter() {
+              @Override
+              public String name() {
+                  return name;
+              }
+          };
+      }
+  }
+
+  class Robot implements Greeter {
+      @Override
+      public String name() {
+          return "R7";
+      }
+  }
+
+  class Parrot implements Greeter {
+      @Override
+      public String name() {
+          return "Coco";
+      }
+
+      @Override
+      public String greet() {
+          return name() + "! " + name() + "!";
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Greeter[] all = {new Robot(), new Parrot(), Greeter.of("Mona")};
+          for (Greeter g : all) {
+              System.out.println(g.greet());
+          }
+      }
+  }
+`new Greeter() { ... }` creates an object of a class without a name, an **anonymous class**. It is handy when it is needed in one place only. In Stage 3, lambdas will make this even shorter.
+match: What is it?
+  a method with a body and the word default = a gift to all classes that implement the interface
+  a method without a body = a duty for these classes
+  a static method in an interface = is called with the name of the interface
+  `new Greeter() { ... }` = an object of a class without a name
+py: Write the interface `Temperature` with `double celsius()` and a default method `double fahrenheit()` (times 9, divided by 5, plus 32). Write a class `Fixed` with a constructor for the degrees.
+  // your interface and class here
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Fixed(25).fahrenheit());
+      }
+  }
+  ---
+  interface Temperature {
+      double celsius();
+
+      default double fahrenheit() {
+          return celsius() * 9 / 5 + 32;
+      }
+  }
+
+  class Fixed implements Temperature {
+      private final double degrees;
+
+      Fixed(double degrees) {
+          this.degrees = degrees;
+      }
+
+      @Override
+      public double celsius() {
+          return degrees;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Fixed(25).fahrenheit());
+      }
+  }
+  ---
+  new Fixed(25).fahrenheit() == 77 :: 25 C are 77 F
+  new Fixed(0).fahrenheit() == 32 :: 0 C are 32 F
+  other().fahrenheit() == 212 :: Every other class gets the method too
+  ---
+  class Probe { static Temperature other() { return new Temperature() { public double celsius() { return 100; } }; } }
+out: What does this print?
+  interface A {
+      default String x() {
+          return "a";
+      }
+  }
+  class B implements A { }
+  class C extends B {
+      public String x() {
+          return A.class.getSimpleName() + super.x();
+      }
+  }
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new B().x() + new C().x());
+      }
+  }
+  ---
+  aa
+  aAA
+  AaAa
+  why: B uses the gift. C puts the name of the interface in front of it.
+sort: Where does it belong?
+  In the interface: what all must be able to do ; a helper that only uses the other methods of the interface
+  In the class: fields with the data ; the constructor
+? Why were default methods added to Java? | Interfaces could grow without breaking old classes | Interfaces should have fields like the classes | Classes had become too slow for the large programs of today | Constructors were needed inside the interfaces | A new method without a body would have made all existing classes incomplete.
+? What can an interface **not** have? | Fields that differ for each object | Static methods | Constants | Methods with a body | For data of each object you need a class.
+
+= Things that can be compared | Implement Comparable.
+`Arrays.sort` can sort numbers and texts. For your own classes it must know the order. They implement `Comparable<Runner>` and its method `compareTo`. It returns a negative number if this object comes **before** the other, a positive one if it comes after, and 0 if they are equal.
+play: Sort by name. Use `name.compareTo(other.name)`.
+  import java.util.Arrays;
+
+  class Runner implements Comparable<Runner> {
+      private final String name;
+      private final double time;
+
+      Runner(String name, double time) {
+          this.name = name;
+          this.time = time;
+      }
+
+      @Override
+      public int compareTo(Runner other) {
+          return Double.compare(time, other.time);
+      }
+
+      @Override
+      public String toString() {
+          return name + " " + time;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Runner[] race = {new Runner("Ana", 13.4), new Runner("Ben", 12.9), new Runner("Cem", 13.1)};
+          Arrays.sort(race);
+          System.out.println(Arrays.toString(race));
+      }
+  }
+eval: What is the value?
+  Integer.compare(3, 8) | 1 | 0 | 5
+  Integer.compare(8, 3) | -1 | 0 | 5
+  "b".compareTo("a") | -1 | 0 | true
+  "same".compareTo("same") | 1 | true | 4
+match: Which result does `a.compareTo(b)` give?
+  a comes before b = a negative number
+  a comes after b = a positive number
+  both are equal in the order = zero
+  b is null = a NullPointerException
+py: `Task` has a priority, where 1 is the most important, and a name. Make tasks comparable: first by priority, and by name if the priorities are equal.
+  import java.util.Arrays;
+
+  class Task {
+      final int priority;
+      final String name;
+
+      Task(int priority, String name) {
+          this.priority = priority;
+          this.name = name;
+      }
+
+      @Override
+      public String toString() {
+          return priority + name;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Task[] t = {new Task(2, "b"), new Task(1, "z"), new Task(2, "a")};
+          Arrays.sort(t);
+          System.out.println(Arrays.toString(t));
+      }
+  }
+  ---
+  import java.util.Arrays;
+
+  class Task implements Comparable<Task> {
+      final int priority;
+      final String name;
+
+      Task(int priority, String name) {
+          this.priority = priority;
+          this.name = name;
+      }
+
+      @Override
+      public int compareTo(Task other) {
+          if (priority != other.priority) {
+              return Integer.compare(priority, other.priority);
+          }
+          return name.compareTo(other.name);
+      }
+
+      @Override
+      public String toString() {
+          return priority + name;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Task[] t = {new Task(2, "b"), new Task(1, "z"), new Task(2, "a")};
+          Arrays.sort(t);
+          System.out.println(Arrays.toString(t));
+      }
+  }
+  ---
+  out.trim().equals("[1z, 2a, 2b]") :: Sorted by priority, then by name
+  new Task(1, "x").compareTo(new Task(1, "x")) == 0 :: Equal tasks give 0
+  new Task(9, "a").compareTo(new Task(1, "b")) > 0 :: The priority comes before the name
+? Why `Integer.compare(a, b)` and not `a - b`? | The subtraction can run over with very large numbers | compare is the only one that is allowed in a class | a - b always gives a negative number | The subtraction works only for two prices | For example, 2,000,000,000 minus -2,000,000,000 does not fit into an int.
+? `Arrays.sort(cars)` stops with a ClassCastException about Comparable. What is missing? | `Car` does not implement `Comparable` | The array has no values yet | The array must be sorted twice in a row | `Car` has no toString method | Java does not know how two cars are ordered.
+
+= Programming against an interface | Exchange parts without changing the rest.
+If a class only knows the interface, you can give it any implementation: the real one in daily use, and a simple one for tests. The part is handed over in the constructor. This is called **dependency injection**.
+play: Give the shop the `Console` in place of the `Memory`.
+  interface Messenger {
+      void send(String to, String text);
+  }
+
+  class Console implements Messenger {
+      @Override
+      public void send(String to, String text) {
+          System.out.println("To " + to + ": " + text);
+      }
+  }
+
+  class Memory implements Messenger {
+      int count;
+      String last;
+
+      @Override
+      public void send(String to, String text) {
+          count++;
+          last = to + "/" + text;
+      }
+  }
+
+  class Shop {
+      private final Messenger messenger;
+
+      Shop(Messenger messenger) {
+          this.messenger = messenger;
+      }
+
+      void order(String customer, String item) {
+          messenger.send(customer, "Thank you for ordering: " + item);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Memory m = new Memory();
+          Shop shop = new Shop(m);
+          shop.order("Ana", "tea");
+          System.out.println(m.count + " message, " + m.last);
+      }
+  }
+match: What is the role of each part?
+  `Messenger` = the promise that the shop relies on
+  `Console` = the version for daily use
+  `Memory` = the version for tests, which remembers everything
+  `new Shop(m)` = hands the part over from outside
+spot: What ties the class `Shop` too firmly to one solution?
+  A field of the type `Messenger`
+  * `private final Console c = new Console();` in the shop :: It can no longer be exchanged, and a test would print real messages.
+  * `if (messenger instanceof Console)` in the shop :: The shop should not know which version it has.
+  The messenger comes in through the constructor.
+py: `Dice` is an interface with `int roll()`. Write the class `Game`, which gets a `Dice` in its constructor. `play()` rolls twice, and returns `win` if the sum is 7 or more, otherwise `lose`. Also write `Loaded`, a die that always gives the number from its constructor.
+  interface Dice {
+      int roll();
+  }
+
+  // your classes here
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Game(new Loaded(4)).play());
+      }
+  }
+  ---
+  interface Dice {
+      int roll();
+  }
+
+  class Loaded implements Dice {
+      private final int value;
+
+      Loaded(int value) {
+          this.value = value;
+      }
+
+      @Override
+      public int roll() {
+          return value;
+      }
+  }
+
+  class Game {
+      private final Dice dice;
+
+      Game(Dice dice) {
+          this.dice = dice;
+      }
+
+      String play() {
+          return dice.roll() + dice.roll() >= 7 ? "win" : "lose";
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Game(new Loaded(4)).play());
+      }
+  }
+  ---
+  new Game(new Loaded(4)).play().equals("win") :: 4 + 4 wins
+  new Game(new Loaded(3)).play().equals("lose") :: 3 + 3 loses
+  threeFour().equals("win") :: 3 + 4 wins, so it really rolls twice
+  ---
+  class Probe { static String threeFour() { return new Game(new Dice() { int n = 2; public int roll() { return ++n; } }).play(); } }
+sort: Is an interface worth it here?
+  Yes: the way in which messages are sent ; the source of the current time ; where data are stored
+  Rather not: an amount of money ; a class that only one place uses, and that will never be exchanged
+? Why does the test use `Loaded` and not a real random die? | The result is the same each time | A real die is too slow for a test | Random numbers are forbidden in Java tests | The game would otherwise have no result | A test that sometimes fails by chance is worth nothing.
+? Who decides which messenger the shop uses? | Whoever creates the shop | The shop itself | The interface Messenger | The class that was written first | Often there is one place, near main, where all parts are put together.
+
+= Look back: interfaces | Keep several promises at once.
+play: A playlist for everything that can be played. Add a `Podcast`.
+  import java.util.Arrays;
+
+  interface Playable extends Comparable<Playable> {
+      String title();
+
+      int seconds();
+
+      default String length() {
+          return String.format("%d:%02d", seconds() / 60, seconds() % 60);
+      }
+
+      @Override
+      default int compareTo(Playable other) {
+          return Integer.compare(seconds(), other.seconds());
+      }
+  }
+
+  class Song implements Playable {
+      private final String title;
+      private final int seconds;
+
+      Song(String title, int seconds) {
+          this.title = title;
+          this.seconds = seconds;
+      }
+
+      @Override
+      public String title() {
+          return title;
+      }
+
+      @Override
+      public int seconds() {
+          return seconds;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Playable[] list = {new Song("Rain", 215), new Song("Sun", 64), new Song("Wind", 180)};
+          Arrays.sort(list);
+          for (Playable p : list) {
+              System.out.println(p.title() + " " + p.length());
+          }
+      }
+  }
+match: Abstract class or interface?
+  shares fields and a constructor = abstract class
+  a class can have several of them = interface
+  promises only what can be done = interface with methods without a body
+  makes a ready object possible in one place = anonymous class
+order: Exchange a part without touching the rest.
+  Find the place where a class creates its helper itself
+  Write an interface with the methods that it really needs
+  Let the old helper implement the interface
+  Hand the helper over through the constructor
+  Write a second, simple version for the tests
+py: Write the interface `Filter` with `boolean accepts(int n)`. Write `Even`, and `Above` with a limit in its constructor. Then write `static int count(int[] a, Filter f)`.
+  // your interface and classes here
+
+  public class Main {
+
+      public static void main(String[] args) {
+          int[] a = {3, 8, 12, 5, 20};
+          System.out.println(count(a, new Even()) + " " + count(a, new Above(10)));
+      }
+  }
+  ---
+  interface Filter {
+      boolean accepts(int n);
+  }
+
+  class Even implements Filter {
+      @Override
+      public boolean accepts(int n) {
+          return n % 2 == 0;
+      }
+  }
+
+  class Above implements Filter {
+      private final int limit;
+
+      Above(int limit) {
+          this.limit = limit;
+      }
+
+      @Override
+      public boolean accepts(int n) {
+          return n > limit;
+      }
+  }
+
+  public class Main {
+      static int count(int[] a, Filter f) {
+          int n = 0;
+          for (int x : a) {
+              if (f.accepts(x)) {
+                  n++;
+              }
+          }
+          return n;
+      }
+
+      public static void main(String[] args) {
+          int[] a = {3, 8, 12, 5, 20};
+          System.out.println(count(a, new Even()) + " " + count(a, new Above(10)));
+      }
+  }
+  ---
+  out.trim().equals("3 2") :: Three are even, two are above 10
+  count(new int[]{10, 11}, new Above(10)) == 1 :: 10 itself is not above 10
+  count(new int[]{1, 2, 3}, not()) == 2 :: count works with every other filter too
+  ---
+  class Probe { static Filter not() { return new Filter() { public boolean accepts(int n) { return n != 2; } }; } }
+out: What does this print?
+  interface Shape {
+      int corners();
+  }
+  class Tri implements Shape {
+      public int corners() {
+          return 3;
+      }
+  }
+  public class Main {
+      public static void main(String[] args) {
+          Shape s = new Tri();
+          Object o = s;
+          System.out.println((o instanceof Shape) + " " + (o instanceof Tri t ? t.corners() : 0));
+      }
+  }
+  ---
+  false 3
+  true 0
+  false 0
+  why: The object is a Tri, and so it is a Shape as well.
+? Which sentence is right? | Extend for what something is, implement for what it can do | Implement for what something is, extend for what it can do | Interfaces are for small programs, classes for large ones | A class must always have at least one interface | It is a rule of thumb that helps in most cases.
+
+= Records | Write a class for data in one line.
+For classes that only hold data, Java has **records**. One line gives you the final fields, the constructor, a method to read each field, `equals`, `hashCode` and `toString`.
+play: Compare two equal points, and print one.
+  record Point(int x, int y) { }
+
+  public class Main {
+      public static void main(String[] args) {
+          Point p = new Point(3, 4);
+          Point q = new Point(3, 4);
+          System.out.println(p);
+          System.out.println(p.x() + p.y());
+          System.out.println(p.equals(q));
+          System.out.println(p == q);
+      }
+  }
+match: With `record Point(int x, int y) { }`, what does each call give?
+  `p.x()` = the value x, without the word get
+  `p.toString()` = Point[x=3, y=4]
+  `p.equals(q)` = true if all the values are equal
+  `p.x = 5` = is refused, because a record never changes
+Records can have methods, and a short constructor that checks the values. Its parameters are not repeated:
+play: Try `new Range(9, 2)`.
+  record Range(int from, int to) {
+      Range {
+          if (from > to) {
+              throw new IllegalArgumentException(from + " is greater than " + to);
+          }
+      }
+
+      int length() {
+          return to - from;
+      }
+
+      boolean contains(int n) {
+          return n >= from && n <= to;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Range r = new Range(2, 9);
+          System.out.println(r + " " + r.length() + " " + r.contains(9));
+      }
+  }
+py: Write a record `Money` with `long cents` and `String currency`. Negative amounts are refused with an `IllegalArgumentException`. `plus(Money other)` returns the sum, and throws the same exception if the currencies differ.
+  // your record here
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Money(250, "EUR").plus(new Money(100, "EUR")));
+      }
+  }
+  ---
+  record Money(long cents, String currency) {
+      Money {
+          if (cents < 0) {
+              throw new IllegalArgumentException("negative amount");
+          }
+      }
+
+      Money plus(Money other) {
+          if (!currency.equals(other.currency)) {
+              throw new IllegalArgumentException("different currencies");
+          }
+          return new Money(cents + other.cents, currency);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Money(250, "EUR").plus(new Money(100, "EUR")));
+      }
+  }
+  ---
+  new Money(250, "EUR").plus(new Money(100, "EUR")).equals(new Money(350, "EUR")) :: 250 and 100 give 350
+  refuses(1) :: Negative amounts are refused
+  refuses(2) :: Different currencies are refused
+  ---
+  class Probe { static boolean refuses(int k) { try { if (k == 1) new Money(-1, "EUR"); else new Money(1, "EUR").plus(new Money(1, "USD")); return false; } catch (IllegalArgumentException e) { return true; } } }
+sort: Record or class?
+  Record: an address ; the result of a calculation with two values ; a date range
+  Class: a bank account whose balance changes ; a connection to a server ; a game in progress
+? How do you “change” a record? | You create a new one with the other value | You call its set method for this field | You write p.x = 5 in the same class | You cannot use it again afterwards | So nobody can change it behind your back.
+? What is the greatest gain of records? | Less code to write, and so fewer mistakes in it | They use no memory in the computer | They can be changed at any time without a method | They replace interfaces in new programs | equals and hashCode are easily wrong when written by hand.
+
+= Enums | Allow only certain values.
+An **enum** is a type with a fixed list of values. A text such as `"Monday"` can be mistyped. `Day.MONDAY` cannot, since Java checks it.
+play: Write `Size.XL` somewhere, and read the message. Then add it to the enum.
+  enum Size {
+      SMALL, MEDIUM, LARGE
+  }
+
+  public class Main {
+      static int cents(Size s) {
+          return switch (s) {
+              case SMALL -> 250;
+              case MEDIUM -> 320;
+              case LARGE -> 390;
+          };
+      }
+
+      public static void main(String[] args) {
+          for (Size s : Size.values()) {
+              System.out.println(s + " " + cents(s));
+          }
+          System.out.println(Size.valueOf("LARGE").ordinal());
+      }
+  }
+> This switch needs no default, because all values have a case. If someone adds `XL`, Java reports each switch that has forgotten it.
+match: What does each call give?
+  `Size.values()` = all values in an array
+  `Size.valueOf("SMALL")` = the value with this name
+  `s.name()` = the name as text
+  `s.ordinal()` = the position, counted from 0
+Values can carry data and have methods. The constructor is private by itself:
+play: Add Mars with the mass 0.107 and the radius 0.532.
+  enum Planet {
+      EARTH(1.0, 1.0),
+      JUPITER(317.8, 11.2);
+
+      private final double mass;
+      private final double radius;
+
+      Planet(double mass, double radius) {
+          this.mass = mass;
+          this.radius = radius;
+      }
+
+      double gravity() {
+          return 9.81 * mass / (radius * radius);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          for (Planet p : Planet.values()) {
+              System.out.printf("%s %.1f%n", p, p.gravity());
+          }
+      }
+  }
+py: Write an enum `Light` with RED, GREEN and YELLOW. `next()` gives the following light: red, then green, then yellow, then red again. `mayGo()` is true only for green.
+  // your enum here
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(Light.RED.next() + " " + Light.YELLOW.next());
+      }
+  }
+  ---
+  enum Light {
+      RED, GREEN, YELLOW;
+
+      Light next() {
+          return switch (this) {
+              case RED -> GREEN;
+              case GREEN -> YELLOW;
+              case YELLOW -> RED;
+          };
+      }
+
+      boolean mayGo() {
+          return this == GREEN;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(Light.RED.next() + " " + Light.YELLOW.next());
+      }
+  }
+  ---
+  Light.RED.next() == Light.GREEN :: After red comes green
+  Light.GREEN.next() == Light.YELLOW :: After green comes yellow
+  Light.YELLOW.next() == Light.RED :: After yellow comes red
+  Light.GREEN.mayGo() && !Light.RED.mayGo() && !Light.YELLOW.mayGo() :: Only green means go
+sort: Is an enum right?
+  Yes: the days of the week ; the state of an order: open, paid, sent ; the suits of playing cards
+  No: the names of customers ; all cities in the world
+? May enum values be compared with `==`? | Yes, each value exists only once | No, equals must always be used for them | Only in a switch, and nowhere else | Only if the enum has no constructor | And `==` also works when the variable is null.
+? What does `Size.valueOf("small")` do? | It stops with an IllegalArgumentException | It gives SMALL, since capitals do not matter | It gives null, since there is no such name | It adds a new value to the enum | The name must be written exactly the same.
+
+= Classes inside classes | Keep small helpers close.
+A class that only makes sense together with another one can stand inside it. With `static` it is an ordinary class with a longer name. Without `static` each object belongs to an object of the outer class. Records, enums and interfaces inside a class are always static.
+play: `Line` is only needed by the receipt, so it stands inside it.
+  class Receipt {
+      private record Line(String item, int cents) { }
+
+      private final Line[] lines = new Line[20];
+      private int count;
+
+      void add(String item, int cents) {
+          lines[count++] = new Line(item, cents);
+      }
+
+      int total() {
+          int sum = 0;
+          for (int i = 0; i < count; i++) {
+              sum += lines[i].cents();
+          }
+          return sum;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Receipt r = new Receipt();
+          r.add("bread", 320);
+          r.add("milk", 150);
+          System.out.println(r.total());
+      }
+  }
+match: Which kind is it?
+  `static class Node` inside `List` = a helper without a tie to one object of the list
+  `class Cursor` inside `List`, without static = belongs to one certain list
+  `new Runnable() { ... }` = a class without a name
+  a class inside a method = can be used only in this method
+spot: In `main` stands `new Helper()`. Which declarations inside `Main` work for it?
+  * `static class Helper { }` :: It needs no object of Main.
+  `class Helper { }`
+  * `record Helper() { }` :: Records are static by themselves.
+py: Write a class `Poll` with an inner `private` record or class for an option and its votes. `Poll(String... options)` creates the options, `vote(String option)` counts a vote, and `winner()` returns the name of the option with the most votes. Unknown options are ignored.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Poll p = new Poll("tea", "milk");
+          p.vote("milk");
+          System.out.println(p.winner());
+      }
+  }
+  ---
+  class Poll {
+      private static class Option {
+          final String name;
+          int votes;
+
+          Option(String name) {
+              this.name = name;
+          }
+      }
+
+      private final Option[] options;
+
+      Poll(String... names) {
+          options = new Option[names.length];
+          for (int i = 0; i < names.length; i++) {
+              options[i] = new Option(names[i]);
+          }
+      }
+
+      void vote(String name) {
+          for (Option o : options) {
+              if (o.name.equals(name)) {
+                  o.votes++;
+              }
+          }
+      }
+
+      String winner() {
+          Option best = options[0];
+          for (Option o : options) {
+              if (o.votes > best.votes) {
+                  best = o;
+              }
+          }
+          return best.name;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Poll p = new Poll("tea", "milk");
+          p.vote("milk");
+          System.out.println(p.winner());
+      }
+  }
+  ---
+  after("milk").equals("milk") :: One vote for milk wins
+  after("tea", "milk", "milk", "juice", "juice", "juice").equals("milk") :: Unknown options do not count
+  after("tea", "tea", "milk").equals("tea") :: tea wins with two votes
+  code.contains("private") :: The helper is private
+  ---
+  class Probe { static String after(String... votes) { Poll p = new Poll("tea", "milk"); for (String v : votes) p.vote(v); return p.winner(); } }
+out: What does this print?
+  class Outer {
+      int n = 1;
+      class Inner {
+          int n = 2;
+          int sum() {
+              return n + Outer.this.n;
+          }
+      }
+  }
+  public class Main {
+      public static void main(String[] args) {
+          Outer o = new Outer();
+          Outer.Inner i = o.new Inner();
+          o.n = 10;
+          System.out.println(i.sum());
+      }
+  }
+  ---
+  3
+  4
+  20
+  why: The inner object belongs to o, and it sees the new value 10. Together with its own 2 that is 12.
+sort: Inside the other class, or in a file of its own?
+  Inside: a node of a linked list ; a line that only the receipt uses
+  Own file: a customer whom many classes use ; an interface for all printers
+? Why is the helper in `Receipt` private? | Nobody outside should depend on it | Private classes run faster than others | Records inside a class must be private | Otherwise it would need a file of its own | You can change it later without asking anybody.
+? You get “non-static variable this cannot be referenced” at `new Helper()` in main. What is the usual repair? | Write `static` before the inner class | Delete the constructor of the inner class | Make the main method private | Write `this.new Helper()` in main | Or move the class out of `Main`.
+
+= The methods every object has | Get equals, hashCode and toString right.
+Every class extends `Object`, even if you do not write it. So every object has `toString`, `equals` and `hashCode`. Collections such as `HashMap` rely on a rule: **equal objects must have the same hashCode**.
+play: Take away `hashCode` and run it again. The set no longer finds the seat.
+  import java.util.HashSet;
+  import java.util.Objects;
+  import java.util.Set;
+
+  class Seat {
+      private final char row;
+      private final int number;
+
+      Seat(char row, int number) {
+          this.row = row;
+          this.number = number;
+      }
+
+      @Override
+      public boolean equals(Object o) {
+          return o instanceof Seat s && row == s.row && number == s.number;
+      }
+
+      @Override
+      public int hashCode() {
+          return Objects.hash(row, number);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Set<Seat> taken = new HashSet<>();
+          taken.add(new Seat('C', 7));
+          System.out.println(taken.contains(new Seat('C', 7)));
+      }
+  }
+match: What must be true?
+  `a.equals(a)` = always true
+  `a.equals(b)` and `b.equals(a)` = the same answer
+  `a.equals(null)` = always false
+  `a.equals(b)` is true = then both have the same hashCode
+sort: Do you have to write equals yourself?
+  Yes: a class with data that should count as equal
+  No: a record ; an enum ; a class whose objects are never compared
+py: Write a class `Isbn` with a `String` in the constructor. Two ISBNs are equal if they are the same after removing all `-`. Write `equals`, `hashCode` and `toString`, which gives the number without `-`.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Isbn("978-3-16").equals(new Isbn("978316")));
+      }
+  }
+  ---
+  class Isbn {
+      private final String digits;
+
+      Isbn(String text) {
+          digits = text.replace("-", "");
+      }
+
+      @Override
+      public boolean equals(Object o) {
+          return o instanceof Isbn i && digits.equals(i.digits);
+      }
+
+      @Override
+      public int hashCode() {
+          return digits.hashCode();
+      }
+
+      @Override
+      public String toString() {
+          return digits;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Isbn("978-3-16").equals(new Isbn("978316")));
+      }
+  }
+  ---
+  new Isbn("978-3-16").equals(new Isbn("978316")) :: Lines do not matter
+  !new Isbn("1").equals(new Isbn("2")) :: Different numbers are not equal
+  new Isbn("9-7").hashCode() == new Isbn("97").hashCode() :: Equal numbers have the same hashCode
+  !new Isbn("1").equals(null) && !new Isbn("1").equals("1") :: null and a text are not equal to it
+  new Isbn("9-7").toString().equals("97") :: toString gives 97
+spot: Which versions are wrong?
+  `public boolean equals(Object o)`
+  * `public boolean equals(Seat s)` :: This is a second method, not the one that collections call. @Override would report it.
+  * `return hashCode() == o.hashCode();` in equals :: Different objects can have the same hashCode by chance.
+  `return Objects.hash(row, number);`
+? Two objects have the same hashCode. Are they equal? | Not necessarily | Yes, always | No, never | Only if they are texts | There are more possible objects than int values.
+? Why should a field used in `hashCode` not change? | A set would look for the object in the wrong place | The hashCode can be worked out only once | Java refuses fields that can change inside of this method | The object would become equal to all others | HashSet stores it at a place that depends on the hashCode.
+
+= Look back: records and enums | Choose the right kind of type.
+play: Orders with a state. Try to send an order that is not paid.
+  enum State {
+      OPEN, PAID, SENT;
+
+      boolean canBecome(State next) {
+          return next.ordinal() == ordinal() + 1;
+      }
+  }
+
+  record Order(int id, String customer, State state) {
+      Order to(State next) {
+          if (!state.canBecome(next)) {
+              throw new IllegalStateException("Order " + id + " cannot go from " + state + " to " + next);
+          }
+          return new Order(id, customer, next);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Order a = new Order(1, "Ana", State.OPEN);
+          Order b = a.to(State.PAID);
+          System.out.println(a);
+          System.out.println(b);
+          System.out.println(b.to(State.SENT).state());
+      }
+  }
+match: Which type fits?
+  a fixed list of values = enum
+  a few values that belong together and never change = record
+  data that change, with rules = class with private fields
+  something that can be done in several ways = interface
+py: Write an enum `Coin` with PENNY (1), NICKEL (5), DIME (10) and QUARTER (25), and a method `cents()`. Then write `static int value(Coin... coins)`.
+  // your enum here
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(value(Coin.QUARTER, Coin.DIME, Coin.PENNY));
+      }
+  }
+  ---
+  enum Coin {
+      PENNY(1), NICKEL(5), DIME(10), QUARTER(25);
+
+      private final int cents;
+
+      Coin(int cents) {
+          this.cents = cents;
+      }
+
+      int cents() {
+          return cents;
+      }
+  }
+
+  public class Main {
+      static int value(Coin... coins) {
+          int sum = 0;
+          for (Coin c : coins) {
+              sum += c.cents();
+          }
+          return sum;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(value(Coin.QUARTER, Coin.DIME, Coin.PENNY));
+      }
+  }
+  ---
+  value(Coin.QUARTER, Coin.DIME, Coin.PENNY) == 36 :: 25 + 10 + 1 is 36
+  value() == 0 :: No coins are worth nothing
+  Coin.values().length == 4 && Coin.NICKEL.cents() == 5 :: Four coins, and a nickel is 5
+out: What does this print?
+  enum Mood { SAD, OK, GLAD }
+  record Entry(String day, Mood mood) { }
+  public class Main {
+      public static void main(String[] args) {
+          Entry a = new Entry("Mon", Mood.OK);
+          Entry b = new Entry("Mon", Mood.valueOf("OK"));
+          System.out.println(a.equals(b) + " " + a.mood().compareTo(Mood.GLAD) + " " + b);
+      }
+  }
+  ---
+  false -1 Entry[day=Mon, mood=OK]
+  true 1 Entry[Mon, OK]
+  true 0 Entry[day=Mon, mood=OK]
+  why: Records compare their values. OK stands one place before GLAD, so compareTo gives -1.
+order: You find the texts "open", "paid" and "sent" all over a program. Replace them.
+  Collect all the values that occur
+  Write an enum with these values
+  Change the type of the field
+  Let Java show you every place that no longer fits
+  Repair these places and run the tests
+? `to` returns a new `Order`. What is the advantage? | The old state stays as it was, for a history for example | The order uses less memory than it did before | The id of the order is counted up by itself at each step | The state can also be changed by other classes | And no other part of the program is surprised by a change.
+? Why does the enum itself know which state may follow? | The rule stands in one place | Records cannot have any methods | switch does not work with enums | Otherwise the order has no id | If a new state is added, you change it there.
+
+= Composition before inheritance | Build objects out of others.
+Inheritance binds two classes very tightly. Often it is better if an object **has** another one and passes the work on. This is **composition**. You can exchange the part, and you show to the outside only what you want.
+play: `Library` has an array, but nobody outside can reach it. Add a method `contains`.
+  class Library {
+      private final String[] titles = new String[100];
+      private int count;
+
+      void add(String title) {
+          if (title == null || title.isBlank()) {
+              throw new IllegalArgumentException("A book needs a title");
+          }
+          titles[count++] = title;
+      }
+
+      int size() {
+          return count;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Library lib = new Library();
+          lib.add("Rivers");
+          System.out.println(lib.size());
+      }
+  }
+sort: Inheritance or composition?
+  Inheritance fits: a circle is a shape ; a text field is a part of a window that can be drawn
+  Composition fits: a library has a list of books ; a car has an engine ; an order has an address
+match: What is the danger with inheritance?
+  The subclass gets all public methods = also those that break its rules
+  The upper class changes = all classes below are affected
+  Only one upper class is possible = the next common feature has no place
+  It is used only to save typing = the sentence “is a” is not true
+spot: `class Library extends ArrayList<String>` looks short. What is wrong with it?
+  * Everybody can call `clear()` and empty the library. :: All methods of the list are public.
+  * The check for an empty title can be bypassed. :: addAll and other methods go past your method.
+  * A library is not a list. It has one. :: The sentence “is a” does not fit.
+  It saves a few lines.
+py: Write a class `Team` that **has** an array of names inside. `add(String)` ignores names that are already in it. `size()` and `has(String)` tell about it. It must work for up to 50 names.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Team t = new Team();
+          t.add("Ana");
+          t.add("Ana");
+          System.out.println(t.size());
+      }
+  }
+  ---
+  class Team {
+      private final String[] names = new String[50];
+      private int count;
+
+      void add(String name) {
+          if (!has(name)) {
+              names[count++] = name;
+          }
+      }
+
+      int size() {
+          return count;
+      }
+
+      boolean has(String name) {
+          for (int i = 0; i < count; i++) {
+              if (names[i].equals(name)) {
+                  return true;
+              }
+          }
+          return false;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Team t = new Team();
+          t.add("Ana");
+          t.add("Ana");
+          System.out.println(t.size());
+      }
+  }
+  ---
+  filled("Ana", "Ana") == 1 :: The same name counts once
+  filled("Ana", "Ben", "Cem", "Ben") == 3 :: Three different names
+  !new Team().has("Ana") :: A new team is empty
+  code.contains("private") :: The array is private
+  ---
+  class Probe { static int filled(String... n) { Team t = new Team(); for (String s : n) t.add(s); return t.size(); } }
+? What does “composition before inheritance” mean? | First ask whether a field is enough | Never use extends in a program | Write the fields above the methods | Create the parts after the whole | Inheritance stays right where “is a” is true and the class is made for it.
+? What can you do with a part held in a field of an interface type? | Exchange it while the program is running | Read its private fields directly from outside | Delete its class from the program | Call it without creating an object | That is not possible with a superclass.
+
+= Small classes with one reason to change | Divide responsibilities.
+A class should have **one** task. A good test: who would ask for a change to it? If accounting, the web team and the database team all would, it does too much.
+sort: Which class should do it?
+  `Invoice`: add up the lines ; work out the tax
+  `InvoicePrinter`: put the lines into columns ; write the page number
+  `InvoiceStore`: save the invoice ; find an invoice by its number
+spot: Which signs say that a class does too much?
+  * Its name is `OrderManagerAndMailer`. :: The word “and” names two tasks.
+  * It has 1,800 lines. :: Nobody can keep them all in mind.
+  It has a constructor.
+  * Half of the methods use only half of the fields. :: There are two classes hidden in it.
+play: `Report` only calculates. How it is shown is the task of the other class. Add a printer with stars.
+  record Report(String title, int[] values) {
+      int total() {
+          int sum = 0;
+          for (int v : values) {
+              sum += v;
+          }
+          return sum;
+      }
+  }
+
+  interface Printer {
+      void print(Report r);
+  }
+
+  class ShortPrinter implements Printer {
+      @Override
+      public void print(Report r) {
+          System.out.println(r.title() + ": " + r.total());
+      }
+  }
+
+  class LongPrinter implements Printer {
+      @Override
+      public void print(Report r) {
+          for (int v : r.values()) {
+              System.out.println("  " + v);
+          }
+          System.out.println(r.title() + " = " + r.total());
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Report r = new Report("Visitors", new int[]{12, 30, 7});
+          new ShortPrinter().print(r);
+          new LongPrinter().print(r);
+      }
+  }
+match: The five SOLID principles in plain words.
+  Single responsibility = one task for each class
+  Open and closed = new kinds are added without changing old code
+  Liskov substitution = a subclass keeps every promise of the class above
+  Interface segregation = many small interfaces are better than one large one
+  Dependency inversion = rely on interfaces, not on certain classes
+order: Divide a class that is too large.
+  Make sure that there are tests
+  Choose one task that can be taken out
+  Move its fields and methods into a new class
+  Let the old class use the new one
+  Run the tests, then take the next task
+? `Square extends Rectangle`, and `setWidth` also changes the height. What goes wrong? | Code that works with any rectangle gets wrong results | A square cannot be described with the help of numbers | Java refuses it, since a square has no width | The area can no longer be worked out at all | The subclass breaks a promise. This is the Liskov principle.
+? Why are new kinds of shapes easy to add in our examples? | The loop only knows `Shape`, and each class brings its own area | The loop is written again for each of the new shapes | Shapes are stored in an array that grows by itself when it is full | Java creates the missing methods when it starts | Open for new classes, closed for changes in old code.
+
+= Objects that talk to each other | Plan who knows whom.
+In a program with many classes, the connections decide how easily it can be changed. Ask each object for a **result**, not for its inner parts. `order.total()` is better than `order.getItems()[0].getProduct().getPrice()`.
+match: Better or worse, and why?
+  `customer.address().city()` in one place = acceptable for plain data in records
+  `a.getB().getC().getD().doIt()` = knows far too much about the inside of others
+  `cart.total()` = asks for a result, and leaves the work to the cart
+  A and B call each other all the time = perhaps they belong together
+spot: Which lines pull work out of the object where it belongs?
+  `account.withdraw(50);`
+  * `if (account.getBalance() >= 50) account.setBalance(account.getBalance() - 50);` :: The rule now stands outside, and can be forgotten in the next place.
+  `if (!account.withdraw(50)) { ... }`
+  * `for (Item i : order.getItems()) sum += i.getPrice() * i.getCount();` in the class Main :: The order should do this.
+play: The vending machine tells nobody how it counts. Add a method that returns the change.
+  class Machine {
+      private int paid;
+      private int stock = 2;
+
+      void insert(int cents) {
+          paid += cents;
+      }
+
+      String press() {
+          if (stock == 0) {
+              return "sold out";
+          }
+          if (paid < 200) {
+              return "missing " + (200 - paid);
+          }
+          paid -= 200;
+          stock--;
+          return "here you are";
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Machine m = new Machine();
+          m.insert(150);
+          System.out.println(m.press());
+          m.insert(100);
+          System.out.println(m.press());
+      }
+  }
+py: Two classes. `Player` has a name and hit points, starting at 20; `hit(int damage)` lowers them, but never below 0, and `alive()` is true above 0. `Duel(Player a, Player b)` has `String fight(int damageOfA, int damageOfB)`: A hits first, then B, in turns, until one is no longer alive. It returns the winner's name.
+  // your classes here
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Duel(new Player("Ana"), new Player("Ben")).fight(7, 9));
+      }
+  }
+  ---
+  class Player {
+      private final String name;
+      private int points = 20;
+
+      Player(String name) {
+          this.name = name;
+      }
+
+      String name() {
+          return name;
+      }
+
+      void hit(int damage) {
+          points = Math.max(0, points - damage);
+      }
+
+      boolean alive() {
+          return points > 0;
+      }
+  }
+
+  class Duel {
+      private final Player a;
+      private final Player b;
+
+      Duel(Player a, Player b) {
+          this.a = a;
+          this.b = b;
+      }
+
+      String fight(int damageOfA, int damageOfB) {
+          while (true) {
+              b.hit(damageOfA);
+              if (!b.alive()) {
+                  return a.name();
+              }
+              a.hit(damageOfB);
+              if (!a.alive()) {
+                  return b.name();
+              }
+          }
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Duel(new Player("Ana"), new Player("Ben")).fight(7, 9));
+      }
+  }
+  ---
+  new Duel(new Player("Ana"), new Player("Ben")).fight(7, 9).equals("Ana") :: Both need three hits, and Ana begins
+  new Duel(new Player("Ana"), new Player("Ben")).fight(5, 10).equals("Ben") :: Ben is faster with 10
+  hitHard() :: The points never fall below 0, and 0 is not alive
+  ---
+  class Probe { static boolean hitHard() { Player p = new Player("x"); p.hit(19); boolean on = p.alive(); p.hit(50); return on && !p.alive(); } }
+sort: Ask for the result, or for the inner parts?
+  Result: `cart.total()` ; `loan.isLate(today)` ; `player.alive()`
+  Inner parts: `cart.getItems().get(0).getPrice()` ; `player.getPoints() > 0` in ten places
+? What does “tell, don't ask” mean? | Tell an object what to do, and do not take its data to do it yourself | Write a comment for each method, and do not ask your colleagues | Print all values, and do not ask the user for anything | Do not use any methods that return a value | The rule stays in the object that has the data.
+? Two classes need each other in both directions. What is the trouble? | Neither can be understood or tested alone | Java cannot run such a program | One of the two must always be abstract then | Both need the same field names | Often a third class or an interface breaks the circle.
+
+= Drawing a design first | Think on paper before you type.
+Before you write many classes, draw them: a box for each class, with its name, its fields and its methods. An arrow shows who uses whom. Simple pencil drawings are enough.
+```text
+  Order  ───has many──▶  Item
+    │                     
+    └──has one──▶  Customer
+  Printer ◀──is a── ShortPrinter
+```
+order: From a description to classes.
+  Underline the nouns, which may become classes
+  Underline the verbs, which may become methods
+  Cross out what is not needed
+  Draw the boxes and the arrows
+  Play through one example with your finger on the drawing
+  Write the code, beginning with the class that needs no other
+sort: “A customer borrows up to three books. Each loan ends after 14 days.” What becomes what?
+  Class or record: customer ; book ; loan
+  Method: borrow ; work out the last day
+  Rule inside a class: at most three books ; 14 days
+match: How do you say it in Java?
+  has one = a field
+  has many = an array or a collection
+  is a = extends or implements
+  uses for a moment = a parameter of a method
+py: Turn the description into code. “A **loan** has a title and the day it starts, as a number. It ends 14 days later. `isLate(int today)` tells whether the end has passed. `fee(int today)` is 20 cents for each late day, otherwise 0.”
+  // your record or class Loan here
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Loan("Rivers", 100).fee(117));
+      }
+  }
+  ---
+  record Loan(String title, int start) {
+      static final int DAYS = 14;
+      static final int CENTS = 20;
+
+      int end() {
+          return start + DAYS;
+      }
+
+      boolean isLate(int today) {
+          return today > end();
+      }
+
+      int fee(int today) {
+          return isLate(today) ? (today - end()) * CENTS : 0;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Loan("Rivers", 100).fee(117));
+      }
+  }
+  ---
+  new Loan("Rivers", 100).fee(117) == 60 :: Three days late cost 60 cents
+  !new Loan("Rivers", 100).isLate(114) :: The last day is not late
+  new Loan("Rivers", 100).isLate(115) :: The day after is late
+  new Loan("Rivers", 100).fee(101) == 0 :: In time costs nothing
+spot: Which ideas are too much for a first version?
+  A class for the loan
+  * An interface `LoanFactoryProvider` :: Nobody needs it yet.
+  * Settings for 12 kinds of fees, although there is one :: Write it when the second kind comes.
+  A test for the last day
+? Why do you not plan every detail beforehand? | You learn only while building what is really needed | Drawings are not allowed in larger companies | Java changes too quickly for a plan to stay valid | A plan must be longer than the program | Draw so much that you can begin, then look at it again.
+? What is the best use of such a drawing? | To talk about it with others before anything is built | To replace the long names of the classes by pictures | To show the boss how much was written | To let Java create the program from it | Changing a line on paper takes seconds.
+
+= Look back: a design from start to finish | Build a small, clean program.
+A parking garage with different rates: a **rate** is exchangeable, a **ticket** never changes, and the **garage** keeps the rules.
+play: Write a `NightRate` of 300 cents for the whole night, and use it.
+  interface Rate {
+      int cents(int minutes);
+  }
+
+  record HourRate(int centsPerHour) implements Rate {
+      @Override
+      public int cents(int minutes) {
+          int hours = (minutes + 59) / 60;
+          return hours * centsPerHour;
+      }
+  }
+
+  record FreeFirst(int freeMinutes, Rate rest) implements Rate {
+      @Override
+      public int cents(int minutes) {
+          return minutes <= freeMinutes ? 0 : rest.cents(minutes - freeMinutes);
+      }
+  }
+
+  record Ticket(int number, int start) { }
+
+  class Garage {
+      private final Rate rate;
+      private int next = 1;
+
+      Garage(Rate rate) {
+          this.rate = rate;
+      }
+
+      Ticket enter(int time) {
+          return new Ticket(next++, time);
+      }
+
+      int leave(Ticket t, int time) {
+          if (time < t.start()) {
+              throw new IllegalArgumentException("left before entering");
+          }
+          return rate.cents(time - t.start());
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Garage g = new Garage(new FreeFirst(15, new HourRate(200)));
+          Ticket t = g.enter(600);
+          System.out.println(g.leave(t, 610));
+          System.out.println(g.leave(t, 700));
+      }
+  }
+match: Which idea do you recognize?
+  `Rate` as an interface = the part can be exchanged
+  `FreeFirst` holds another `Rate` = composition
+  `Ticket` as a record = data that never change
+  `private final Rate rate` = the inside is protected
+py: Write a record `Capped` that implements `Rate`. It has a highest price and another rate, and gives the price of the other rate, but never more than the highest price.
+  interface Rate {
+      int cents(int minutes);
+  }
+
+  record HourRate(int centsPerHour) implements Rate {
+      @Override
+      public int cents(int minutes) {
+          return (minutes + 59) / 60 * centsPerHour;
+      }
+  }
+
+  // your record here: Capped(int max, Rate rest)
+
+  public class Main {
+      public static void main(String[] args) {
+          Rate r = new Capped(1000, new HourRate(200));
+          System.out.println(r.cents(90) + " " + r.cents(900));
+      }
+  }
+  ---
+  interface Rate {
+      int cents(int minutes);
+  }
+
+  record HourRate(int centsPerHour) implements Rate {
+      @Override
+      public int cents(int minutes) {
+          return (minutes + 59) / 60 * centsPerHour;
+      }
+  }
+
+  record Capped(int max, Rate rest) implements Rate {
+      @Override
+      public int cents(int minutes) {
+          return Math.min(max, rest.cents(minutes));
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Rate r = new Capped(1000, new HourRate(200));
+          System.out.println(r.cents(90) + " " + r.cents(900));
+      }
+  }
+  ---
+  new Capped(1000, new HourRate(200)).cents(90) == 400 :: Below the limit nothing changes
+  new Capped(1000, new HourRate(200)).cents(900) == 1000 :: Never more than the limit
+  new Capped(50, new Capped(70, new HourRate(200))).cents(1) == 50 :: It can be put around another one
+sort: What did the design make easy, and what not?
+  Easy: a new rate ; a test of the rate without a garage
+  Takes more work: tickets that are valid for several garages
+order: You add a rate for weekends. What do you touch?
+  Write a test for the new rate
+  Write the new class that implements Rate
+  Run the test
+  Use the new class in the place where the garage is created
+? Which class must be changed for a new rate? | None of the existing ones, except where the garage is created | The class Garage, in its method leave | The record Ticket, which needs a new field | The interface Rate, which needs a new method for each new rate | That is the gain of the interface.
+? `HourRate(200)` and 61 minutes: what does it cost, and why? | 400, since each hour that has begun counts | 200, since only whole hours are counted | 203, since each minute is counted singly | 0, since the first hour is always free | (61 + 59) / 60 is 2 with whole numbers.
