@@ -1,0 +1,70 @@
+[1, 3, 5, 9] 4
+[[0, 0, 0, 0], [0, 0, 10, 0], [1, 0, 0, 0]]
+2147483648 -2147483648 -56 65 C 1 -3 3.5 0.33333334
+c
+100
+25
+0.30000000000000004
+1.0E7 1.0E-4 100.0 1.23456789123E8 0.1 Infinity NaN
+Circle[r=1.5] -> Shape with area 7.07
+Rect[w=2.0, h=3.0] -> Shape with area 6.00
+Rect[w=4.0, h=4.0] -> Shape with area 16.00
+14
+MERCURY    3.70 rock 0
+EARTH      9.81 home 1
+[Ace#3 says Woof, Cat:Misty#2 says Meow, Rex#1 says Woof]
+[Cat:Misty#2 says Meow, Ace#3 says Woof, Rex#1 says Woof]
+[Cat:Misty#2 says Meow, Rex#1 says Woof, Ace#3 says Woof]
+y x y1
+{the=3, and=2, bird=1, cat=1, dog=1}
+the=3
+and=2
+{3=[one, two], 4=[four], 5=[three]}
+{o=1, t=2}
+[n1, n2, n3, n4, n5]10 2.3333333333333335
+3.6666666666666665
+14
+Misty
+7
+[z]
+13
+ABC
+run
+too much: 5 7
+finally
+class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
+java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2
+Cannot invoke "String.length()" because "s" is null
+For input string: "12x"
+java.lang.IllegalArgumentException: negative: -1.0
+java.lang.UnsupportedOperationException null
+java.util.ConcurrentModificationException
+t
+w
+8
+00 01 10 11 
+8
+12 7
+6
+0.2x1cba<
+4 el2ehi1xxxHeLLoa-ba#b#
+int 43
+small 42
+1932053504 6 8 c
+Dear "you",
+  indented joined
+end
+[5, 7]
+30 63 0.6832234717598454 5 true -1.2314225495957323
+true false true
+1074037727 99162322 -32505856 true 994 1073217536
+|   42|42   |00042|1,234,567|ff|3.142|      2.50|s|c|true|%|1.234568e+04|+5
+[banana, date, apple, cherry, fig, grape, elderberry]
+[1, 2, 4, 5] 1 2 4 5 
+[0, 1, 2] 2
+Optional[v!] v!Optional.empty
+[1, 2, 1]
+1,2,4,8,16,32,64,128
+9223372036854775807 3 2 5 1024.0 1.4142135623730951 176-63215-4
+6
+1 false

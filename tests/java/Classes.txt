@@ -1,0 +1,43 @@
+12 (3 (4 5))
+Account ready
+false true 130.5 1001 [open, start 100.0, +50.5, -20.0]
+1205.0 1002 false true
+Error: Deposit must be positive
+[[7.0, 10.0], [15.0, 22.0]]
+52 52 7
+open a
+open b
+use a
+use b
+close b
+close a
+caught bad b
+done
+{1=c, 3=d}
+ADD+7 MUL*12 MULfalseADDHIGH-1
+No enum constant Level.NO
+{LOW=1, HIGH=3}
+Point[x=3, y=4] 5.0 Point[x=2, y=2] true 97 Pair[first=a, second=5] [Point[x=0, y=0], Point[x=1, y=1], Point[x=3, y=4]]
+deep true
+-1 5 2 v1212
+23416728348467685 [1.5, 3.0, 4.5] [1] 6.5 1-c-2.0-null-ztwozeroB
+2 3 5 7 11 13 17 19 23 29 31 37
+[Dua, Ben, Ana, Cem]
+{Cairo=25.0, Lima=32.5, Oslo=25.0}
+{false=[Ben, Dua], true=[Ana, Cem]}
+{Dua=25, Ana=30, Ben=25, Cem=35} IntSummaryStatistics{count=4, sum=115, min=25, average=28.750000, max=35}
+Person[name=Cem, age=35, city=Lima] 3 true [2, 3, 4]
+[1, 2, 5, 8]8
+[[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]]
+[3, 2, 1]2
+ehllo55
+ehllo
+-3773323019221358096 1708211034 -1199461904 cba276b4b881a9f0 1010 32 1931730756
+3.0 1 8a53B195b81000.03.0
+13
+Name? Ali Q|42|3.5|the rest|false
+Level Point int[]
+int str1 num2 chr null arr1 list1 num5 
+7
+1 UP 3 -003.142 [     r] [l     ] 9,876,543.22 10 d01
+dflt -1

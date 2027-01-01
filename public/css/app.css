@@ -98,6 +98,9 @@ code{font:.92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:
 
 .webview{margin-top:14px;overflow-x:auto}.webframe{display:block;width:100%;height:120px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color-scheme:light}.webview+.pybox{border-top:0;padding-top:0}.webhide{position:absolute;left:-9999px;top:0;width:1600px;height:600px;overflow:hidden;visibility:hidden}.widths{margin:0 0 12px}
 .act .row .check{margin-top:0}
+.editor.java{position:relative}.editor .marks{grid-area:1/2;color:transparent;white-space:pre;overflow:hidden;pointer-events:none;width:100%}.editor.java textarea{grid-area:1/2;position:relative}.marks mark{background:none;color:transparent;text-decoration:underline wavy var(--dot) 2px;text-underline-offset:3px;text-decoration-skip-ink:none}.marks mark.soft{text-decoration-color:var(--gold,#b8860b)}.nums .bad{color:var(--paper);background:var(--dot);border-radius:4px;padding:0 4px;margin-right:-4px}.nums .soft{color:var(--ink);border-bottom:2px solid var(--gold,#b8860b)}
+.lint:empty{display:none}.lint,.act .lint{margin:0 0 12px;font-size:.95rem}.probs{list-style:none;margin:0 0 8px;padding:0}.probs li{padding:6px 0 6px 12px;border-left:3px solid var(--dot);margin:0 0 8px;overflow-wrap:anywhere}.probs li.soft{border-color:var(--gold,#b8860b)}.probs .hint{display:block;color:var(--dim)}.jump{font:inherit;font-weight:600;color:var(--lapis);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}.lint .fine{color:var(--good);margin:0}
+@media(max-width:600px){.editor .marks{font-size:16px!important}}
 .webjs{position:absolute;left:-9999px;top:0;width:300px;height:60px;overflow:hidden;margin:0}
 @font-face{font-family:"Nastaliq";src:url(/fonts/nastaliq.woff2) format("woff2");font-display:swap}
 [lang=ur],[lang=ur] select{font-family:"Nastaliq",serif;line-height:2.3}.fl[lang=ur]{font-size:1.15em;line-height:2.3;unicode-bidi:isolate}

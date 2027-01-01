@@ -1,6 +1,6 @@
 // Builds every course written in the plain text format of content/<course>/catNN.txt, then the site-wide course list.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'; import { createHash } from 'node:crypto'; import { execFileSync } from 'node:child_process';
-import { catalog } from '../content/catalog.mjs'; import { RULES } from '../public/js/rules.js';
+import { catalog } from '../content/catalog.mjs'; import { RULES } from '../public/js/rules.js'; import { solveJava } from './solve_java.mjs';
 const at = p => new URL('../' + p, import.meta.url), id8 = x => createHash('md5').update(JSON.stringify(x)).digest('hex').slice(0, 8);
 const cut = s => s.split(/\s*(?<![\\|])\|(?!\|)\s*/).map(x => x.replace(/\\\|/g, '|').trim());
 const uniq = a => [...new Set(a)];
@@ -37,10 +37,10 @@ export function parse(text, file, skills) {
   return { ...head, lessons };
 }
 // Each activity becomes a block on the page and also feeds the question pool, so tests cover what was practiced.
-const pairs = (b, bad) => b.lines.map(x => { const i = coding ? x.lastIndexOf(' = ') : x.indexOf(' = '); if (i < 0) bad('needs "term = meaning"'); return [x.slice(0, i), x.slice(i + 3)]; });
+const pairs = (b, bad) => b.lines.map(x => { const out = k => x.slice(0, k).split('`').length % 2; let i = coding ? x.lastIndexOf(' = ') : x.indexOf(' = '); if (coding && x.includes('`')) for (let k = x.indexOf(' = '); k >= 0; k = x.indexOf(' = ', k + 1)) if (out(k)) { i = k; break; } if (i < 0) bad('needs "term = meaning"'); return [x.slice(0, i), x.slice(i + 3)]; });
 let coding = false, lang = 'py'; // in a programming course, items that are code are shown as code
 const isWeb = x => !x.includes('`') && /^<\/?[a-z!]|^[.#][a-z][\w-]*$|^&#?\w+;$|^[a-z-]+: [^ ]+( [^ ]+)*;$|^[\w.]+\([^ ]*\)$|^[a-z-]+="/.test(x);
-const isCode = x => lang === 'web' ? coding && isWeb(x) : coding && !x.includes('`') && (/^(-?[\d.]+|True|False|None|'.*'|".*"|_?[a-z]+\d*|\d+[a-z]+|\w+_\w+)$/.test(x) ? !/^[a-z]{2,}$/.test(x) || /^(class|break|continue|pass|return)$/.test(x) : /^[a-zA-Z_]\w*[.([]|^[[{("']| [=<>!+*%]=? |^(if|for|while|else|elif|def|with|import|from|return|raise|try|except) ?.*[:(]?$|^else:/.test(x) && !/^[A-Z][a-z]+ [a-z]/.test(x) && !/^(for|if|from|with|while|return|import) (?!.*[:=.(])[a-z ]+$/.test(x));
+const isCode = x => lang === 'java' ? coding && /^(-?[\d.]+[LfF]?|"[^"]*"|'[^']*')$/.test(x) : lang === 'web' ? coding && isWeb(x) : coding && !x.includes('`') && (/^(-?[\d.]+|True|False|None|'.*'|".*"|_?[a-z]+\d*|\d+[a-z]+|\w+_\w+)$/.test(x) ? !/^[a-z]{2,}$/.test(x) || /^(class|break|continue|pass|return)$/.test(x) : /^[a-zA-Z_]\w*[.([]|^[[{("']| [=<>!+*%]=? |^(if|for|while|else|elif|def|with|import|from|return|raise|try|except) ?.*[:(]?$|^else:/.test(x) && !/^[A-Z][a-z]+ [a-z]/.test(x) && !/^(for|if|from|with|while|return|import) (?!.*[:=.(])[a-z ]+$/.test(x));
 const code = x => isCode(x) ? `\`${x}\`` : x;
 const activity = {
   sort(b, l, bad) { // "  Bucket: item ; item"
@@ -69,11 +69,11 @@ Object.assign(activity, {
     const [code, rest] = parts(b), w = rest?.split('\n') ?? [], why = w.find(x => x.startsWith('why: '))?.slice(5), wrong = w.filter(x => x && !x.startsWith('why: ')).map(x => x.replaceAll('⏎', '\n')); if (wrong.length < 2) bad('out needs two wrong answers');
     const r = { t: 'out', ask: b.ask, code, why }, q = { f: 'out', q: b.ask || 'What does this program print?', code, o: null, why }; l.qs.push(q);
     jobs.push([{ out: code }, v => { if (wrong.includes(v)) bad(`it really prints ${v}`); r.o = shuffle([v, ...wrong]); r.a = r.o.indexOf(v); q.o = [v, ...wrong].map(x => `\`${x}\``); }]); return r; },
-  play(b, l, bad) { const [c, setup = ''] = parts(b), [inputs, code] = typed(c), r = { t: 'play', ask: b.ask, code, inputs, setup }; jobs.push([{ src: code, inputs: inputs ?? [], setup }, e => { if (e && !/error|break|crash|fix/i.test(b.ask)) bad(`the example stops with ${e}`); }]); return r; },
+  play(b, l, bad) { const [c, setup = ''] = parts(b), [inputs, code] = typed(c), r = { t: 'play', ask: b.ask, code, inputs, setup, web: lang === 'java' ? 'java' : undefined }; jobs.push([{ src: code, inputs: inputs ?? [], setup }, e => { if (e && !/error|break|crash|fix|mistake|wrong/i.test(b.ask)) bad(`the example stops with ${e}`); }]); return r; },
   py(b, l, bad) { // starter --- solution --- tests --- setup
-    const [c, sol, tests, setup = ''] = parts(b); if (!tests) bad('py needs starter, solution and tests'); const [inputs, code] = typed(c), r = { t: 'py', ask: b.ask, code, sol, tests: tests.split('\n'), setup, inputs };
+    const [c, sol, tests, setup = ''] = parts(b); if (!tests) bad('py needs starter, solution and tests'); const [inputs, code] = typed(c), r = { t: 'py', ask: b.ask, code, sol, tests: tests.split('\n'), setup, inputs, web: lang === 'java' ? 'java' : undefined };
     if (r.tests.some(x => !x.startsWith('in: ') && !x.includes(' :: '))) bad('a test needs "expression :: message"');
-    l.qs.push({ k: 'py', f: 'py', q: b.ask, b: { code, sol, tests: r.tests, setup, inputs } });
+    l.qs.push({ k: 'py', f: 'py', q: b.ask, b: { code, sol, tests: r.tests, setup, inputs, web: r.web } });
     jobs.push([{ src: code, sol, tests: r.tests, setup }, v => { if (v.sol) bad(`the solution fails: ${v.sol}`); if (v.start) bad('the starter already passes'); }]); return r; },
 });
 // Web pages: the learner's code is a whole page, run in a sandboxed frame. The exercises share the shape of the Python ones.
@@ -132,7 +132,7 @@ activity.letters = (b, l, bad) => {
 activity.read = activity.talk;
 const MODULES = 'collections copy dataclasses datetime decimal fractions functools hashlib heapq http itertools json math operator os pathlib random re shlex statistics string sqlite3 urllib.parse hmac secrets html'.split(' ');
 function importsOf(c) { if (lang !== 'py') return ''; return [...MODULES.filter(m => new RegExp(`(?<![\\w."'])${m}\\.\\w`).test(c)).map(m => `import ${m}`), ...(/\bnp\./.test(c) ? ['import numpy as np'] : []), ...(/\bpd\./.test(c) ? ['import pandas as pd'] : [])].join(', ').replace(/, import (?=\w+(,|$))/g, ', '); }
-function solve() { if (!jobs.length) return; const r = JSON.parse(execFileSync('python3', [new URL(lang === 'web' ? 'solve_web.py' : 'solve.py', import.meta.url).pathname], { input: JSON.stringify(jobs.map(x => x[0])), maxBuffer: 1e8 })), errs = []; r.forEach((v, i) => { try { jobs[i][1](v); } catch (e) { errs.push(e.message); } }); jobs.length = 0; if (errs.length) throw new Error('\n' + errs.join('\n')); }
+function solve() { if (!jobs.length) return; const r = lang === 'java' ? solveJava(jobs.map(x => x[0])) : JSON.parse(execFileSync('python3', [new URL(lang === 'web' ? 'solve_web.py' : 'solve.py', import.meta.url).pathname], { input: JSON.stringify(jobs.map(x => x[0])), maxBuffer: 1e8 })), errs = []; r.forEach((v, i) => { try { jobs[i][1](v); } catch (e) { errs.push(e.message); } }); jobs.length = 0; if (errs.length) throw new Error('\n' + errs.join('\n')); }
 const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play', 'voc', 'build', 'spell', 'gap']);
 
 // ONLY=turkish npm run build:courses builds one course and keeps the rest of the list as it is

@@ -36,6 +36,16 @@ In this course, nothing after category 3 opens until the reading fluency gate is
 | Stage 3, How models learn (categories 8–10): 60 lessons, 312 activities on math, classic machine learning and neural networks, all in the browser with NumPy. Needs the Python course, Stage 1 | Ready |
 | Stage 4, Your own model (categories 11–12): 40 lessons, 218 activities. Learners build and train a small transformer in the browser. Needs Stage 3 | Ready |
 
+### Java
+
+| Part | Status |
+|---|---|
+| Category 1, First programs: 20 lessons on printing, values, text, input and decisions | Ready |
+| Category 2, Loops and arrays: 20 lessons | Ready |
+| Category 3, Methods and classes, and Stages 2 to 4 (categories 4–12) | Planned |
+
+Learners write and run real Java on the page. `public/js/java/` holds a checker and runner written for this site: it reads Java, checks the types, names and every way through a method, underlines mistakes while the learner types, and turns a correct program into JavaScript that runs in a background thread. It covers the language up to Java 21 and the common parts of the library, not every package. Nothing is downloaded from elsewhere, and no code leaves the browser. When a JDK is installed, the build also runs every program of the course with the real Java and stops if the results differ.
+
 ### Python
 
 | Part | Status |
@@ -127,7 +137,7 @@ Language lessons use `voc`, `glyphs`, `build`, `spell`, `gap`, `talk`, `read` an
 
 ### Next, in this order
 
-Java is on hold until there is a way to run it on the page. The list with prerequisites is in `content/catalog.mjs`.
+The list of courses with prerequisites is in `content/catalog.mjs`.
 
 ### Writing a course
 

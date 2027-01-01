@@ -1,0 +1,1243 @@
+= Your first program | Run a Java program and change what it prints.
+A program is a list of instructions. Java carries them out from top to bottom. `System.out.println` prints a line on the screen. The text goes inside double quotes, and every instruction ends with a semicolon.
+play: Press Run. Then change the words between the quotes and run it again. You cannot break anything.
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println("Hello!");
+          System.out.println("I am learning Java.");
+      }
+  }
+The lines around your instructions are the frame of every Java program. `public class Main` gives the program a name. `main` is the place where it starts. For now, leave the frame as it is and write between the inner `{` and `}`. Later lessons explain each word of it.
+> The editor checks your code while you type. A red wave marks a mistake, and the message below says what is wrong. A message while you are in the middle of a line is normal: finish the line first.
+match: What is each part for?
+  `System.out.println` = prints a line on the screen
+  `"Hello!"` = the text that is printed
+  `;` = ends the instruction
+  `main` = the place where the program starts
+py: Print two lines: first `Good morning`, then `Have a nice day`.
+  public class Main {
+      public static void main(String[] args) {
+          // Write your two lines here
+
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println("Good morning");
+          System.out.println("Have a nice day");
+      }
+  }
+  ---
+  out.contains("Good morning") :: Prints `Good morning`
+  out.equals("Good morning\nHave a nice day\n") :: Prints exactly those two lines, in that order
+out: What does this print?
+  System.out.println("one");
+  System.out.println("two");
+  ---
+  two⏎one
+  one two
+  "one"⏎"two"
+  why: Each println prints one line, from top to bottom. The quotes are not printed.
+? Which line is correct? | `System.out.println("Tea");` | `System.out.println("Tea")` | `system.out.println("Tea");` | `System.out.println(Tea);` | It needs the capital S, both quotes and the semicolon.
+? In what order does Java run the instructions in `main`? | From top to bottom | From bottom to top | All at the same time | The shortest line first | Later you will learn to skip and repeat lines.
+? What does the red wave in the editor mean? | Java cannot read this place as it stands | The program has run and failed | The line is too long for the screen | The word is not in the English dictionary | Read the message below the editor. It names the line.
+? Where does a Java program start? | At the method `main` | At the last line of the file | At the longest method in the class | At the first comment | Java looks for `public static void main(String[] args)`.
+
+= Mistakes are normal | Read an error message and fix the line.
+Everyone who programs makes mistakes all day. What matters is reading the message. It names a line, and says what Java expected there. Sometimes the cause is at the end of the line **before**.
+play: This program has one mistake. Run it, read the message, and fix it.
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println("The sky is blue")
+          System.out.println("The grass is green");
+      }
+  }
+|What you forgot|What Java says
+|The semicolon|`';' expected`
+|A quote|`unclosed string literal`
+|A closing `}`|`reached end of file while parsing`
+|The right capital letters|`cannot find symbol`
+match: Which message belongs to which mistake?
+  `';' expected` = a semicolon is missing at the end of a line
+  `unclosed string literal` = a text has only one of its two quotes
+  `reached end of file while parsing` = a closing brace is missing
+  `cannot find symbol` = a name is unknown, often because of its spelling
+spot: Find the lines with a mistake.
+  `System.out.println("one");`
+  * `System.out.println("two);` :: The second quote is missing.
+  * `System.out.printn("three");` :: It is println, with an l before the n.
+  `System.out.println("four");`
+  * `system.out.println("five");` :: System starts with a capital S.
+py: Three mistakes are hidden here. Fix them so that the program prints `red`, `green` and `blue`.
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println("red);
+          System.out.println("green")
+          System.out.Println("blue");
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println("red");
+          System.out.println("green");
+          System.out.println("blue");
+      }
+  }
+  ---
+  out.equals("red\ngreen\nblue\n") :: Prints the three colors, each on its own line
+? Java reports `';' expected` on line 5. Where do you look? | At line 5, and at the end of the line before it | Only at the last line of the file | At the name of the class | At every line that holds a quote | The gap is often at the end of the line above.
+? Your program has six errors. What is a good first step? | Fix the first one and run again | Fix the last one and run again | Delete the whole program and start over | Fix all six before you run it again | One mistake often causes several messages.
+? Does Java care about capital letters? | Yes, `String` and `string` are different names | No, both are read in the same way | Only inside quotes | Only in the name of a class | `cannot find symbol` is often a wrong capital letter.
+? A program has one missing semicolon. What does Java run? | Nothing at all, until it is fixed | The lines above the mistake only | Everything except the wrong line | The lines below the mistake only | Java checks the whole program before it starts.
+? What does `unclosed string literal` ask you to do? | Add the missing quote | Add a missing semicolon | Remove the text | Close the program window | A text needs a double quote at both ends, on the same line.
+
+= Variables | Store a value under a name and use it later.
+A **variable** is a name for a value. In Java you first say what **type** of value it holds. `int` is a whole number. `String` is text.
+```java
+int age = 30;
+String city = "Lima";
+```
+Read `=` as “gets the value”. After that, the name stands for the value. To change it, write the name without the type.
+play: Run it. Then change the numbers and the name.
+  public class Main {
+      public static void main(String[] args) {
+          String name = "Sara";
+          int apples = 5;
+          System.out.println(name);
+          System.out.println(apples);
+          apples = 7;
+          System.out.println(apples);
+      }
+  }
+match: What does each line do?
+  `int count = 3;` = creates a variable for a whole number
+  `count = 4;` = changes the value of a variable that exists
+  `String word = "hi";` = creates a variable for text
+  `System.out.println(count);` = prints the value of a variable
+out: What does this print?
+  int x = 2;
+  int y = x;
+  x = 9;
+  System.out.println(y);
+  ---
+  9
+  x
+  y
+  why: y got the value that x had at that moment. Changing x later does not change y.
+py: Create an `int` variable `year` with the value 2026 and a `String` variable `course` with the value `Java`. Print `course` first, then `year`.
+  public class Main {
+      public static void main(String[] args) {
+
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          int year = 2026;
+          String course = "Java";
+          System.out.println(course);
+          System.out.println(year);
+      }
+  }
+  ---
+  code.contains("int year") :: Creates an `int` named `year`
+  code.contains("String course") :: Creates a `String` named `course`
+  out.equals("Java\n2026\n") :: Prints `Java`, then `2026`
+out: And this?
+  int a = 1;
+  a = 5;
+  a = 3;
+  System.out.println(a);
+  ---
+  1
+  5
+  1⏎5⏎3
+  why: A variable holds one value at a time, the last one it was given.
+? What is wrong with `int age = 30; int age = 31;`? | The variable is created twice | The second number is too big | A name may not be used for a number | Nothing, it prints 31 | To change it, write `age = 31;` without the type.
+? Which names are allowed? | `firstName` and `total2` | `first name` and `total2` | `2total` and `firstName` | `class` and `total2` | No spaces, no digit at the start, and none of Java’s own words.
+? What does `System.out.println("age");` print? | The word age | The value of the variable age | An error message | An empty line | Inside quotes it is text, not the name of a variable.
+? Which type fits the text `"Lima"`? | `String` | `string` | `int` | `text` | The capital S matters.
+
+= Types of values | Choose the right type for a value.
+Java checks types before the program runs. That catches many mistakes early.
+|Type|Holds|Example
+|`int`|whole numbers|`42`
+|`double`|numbers with digits after the point|`3.75`
+|`boolean`|`true` or `false`|`true`
+|`char`|one character, in single quotes|`'A'`
+|`String`|text, in double quotes|`"Java"`
+play: Run it. Then try to put `2.5` into `seats` and read the message.
+  public class Main {
+      public static void main(String[] args) {
+          int seats = 4;
+          double price = 19.99;
+          boolean open = true;
+          char grade = 'B';
+          String title = "Ticket";
+          System.out.println(title);
+          System.out.println(price);
+          System.out.println(open);
+          System.out.println(grade);
+          System.out.println(seats);
+      }
+  }
+sort: Which type fits?
+  `int`: the number of chairs in a room ; the year a house was built
+  `double`: the weight of a parcel in kilograms ; the price of bread
+  `boolean`: whether the door is locked ; whether a bill is paid
+  `String`: a street name ; a phone number with spaces
+blank: Choose the type.
+  [double] temperature = 36.6; | int | boolean
+  [boolean] ready = false; | String | char
+  [char] letter = 'x'; | String | int
+  [String] letters = "x"; | char | boolean
+spot: Which lines will Java refuse?
+  `double d = 5;`
+  * `int n = 5.5;` :: An int cannot hold the digits after the point.
+  * `String s = 'hello';` :: Text needs double quotes.
+  * `boolean b = "true";` :: true is written without quotes.
+  `char c = 'z';`
+out: What does this print?
+  double d = 5;
+  System.out.println(d);
+  ---
+  5
+  5.00
+  5,0
+  why: A double always shows its point. A whole number may go into a double, because nothing is lost.
+? Why does Java refuse `int n = 5.5;`? | The .5 would be lost | 5.5 is not a number | The name n is too short | An int may not change | Java does not throw digits away without asking.
+? What is the difference between `'a'` and `"a"`? | A char and a String | None, they are the same | A String and a variable | A number and a char | Single quotes hold exactly one character.
+
+= Look back: first programs | Use printing, variables and types together.
+Here is everything so far in one place. Comments start with `//`. Java skips them, so they are notes for people.
+play: A small program with all the types. Change it into a card about something you like.
+  public class Main {
+      public static void main(String[] args) {
+          // A card for a book
+          String title = "The Blue River";
+          int pages = 212;
+          double price = 12.5;
+          boolean read = false;
+          System.out.println(title);
+          System.out.println(pages);
+          System.out.println(price);
+          System.out.println(read);
+      }
+  }
+order: You want to print a stored number. Put the lines in order.
+  `public class Main {`
+  `public static void main(String[] args) {`
+  `int score = 10;`
+  `score = 12;`
+  `System.out.println(score);`
+  `}` for `main`, then `}` for the class
+match: Name the part.
+  `// note` = a comment that Java skips
+  `{` and `}` = mark where a block begins and ends
+  `boolean` = a type with only two values
+  `score = 12;` = gives a new value to a variable
+py: Write a card for a plant: a `String` `plant` with `Basil`, an `int` `days` with 21 and a `double` `height` with 14.5. Print the three in this order.
+  public class Main {
+      public static void main(String[] args) {
+
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          String plant = "Basil";
+          int days = 21;
+          double height = 14.5;
+          System.out.println(plant);
+          System.out.println(days);
+          System.out.println(height);
+      }
+  }
+  ---
+  out.equals("Basil\n21\n14.5\n") :: Prints the three values, each on its own line
+  code.contains("double height") :: Stores the height in a `double`
+  code.contains("int days") :: Stores the days in an `int`
+out: What does this print?
+  // System.out.println("A");
+  System.out.println("B"); // C
+  ---
+  A⏎B
+  B // C
+  A⏎B⏎C
+  why: Everything after // is skipped.
+? Which line stores the word yes? | `String answer = "yes";` | `String answer = yes;` | `string answer = "yes";` | `answer String = "yes";` | Type, name, equals sign, value, semicolon.
+
+= Calculating | Work with + - * / and %.
+Java calculates with `+`, `-`, `*` for times and `/` for divided by. `%` gives the **remainder**. Times and divided by come before plus and minus. Parentheses come first.
+play: Run it and compare each result with your own.
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(2 + 3 * 4);
+          System.out.println((2 + 3) * 4);
+          System.out.println(17 / 5);
+          System.out.println(17 % 5);
+          System.out.println(17 / 5.0);
+      }
+  }
+> When both numbers are whole, `/` gives a whole number. The rest is cut off, not rounded: `17 / 5` is 3. Write one number with a point to get the exact result.
+eval: What is the value?
+  7 / 2 | 3.5 | 4 | 1
+  7 % 2 | 3 | 0 | 3.5
+  7 / 2.0 | 3 | 3.0 | 4.0
+  10 - 2 * 3 | 24 | 16 | 6
+  1 / 2 | 0.5 | 1 | 2
+  20 % 5 | 4 | 5 | 1
+py: 500 minutes are `hours` full hours and `rest` minutes. Calculate both from `minutes` and print `hours`, then `rest`.
+  public class Main {
+      public static void main(String[] args) {
+          int minutes = 500;
+          int hours = 0;
+          int rest = 0;
+          System.out.println(hours);
+          System.out.println(rest);
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          int minutes = 500;
+          int hours = minutes / 60;
+          int rest = minutes % 60;
+          System.out.println(hours);
+          System.out.println(rest);
+      }
+  }
+  ---
+  out.equals("8\n20\n") :: Prints 8 and 20
+  code.contains("%") :: Uses `%` for the rest
+match: What is each one good for?
+  `n % 2` = tells whether a number is even
+  `n / 10` = removes the last digit of a whole number
+  `n % 10` = gives the last digit of a whole number
+  `n / 2.0` = gives the exact half
+out: What does this print?
+  double half = 1 / 2;
+  System.out.println(half);
+  ---
+  0.5
+  1
+  0
+  why: 1 / 2 is worked out first, with whole numbers, and gives 0. Then 0 becomes 0.0.
+? How do you get the exact average of 3 and 4? | `(3 + 4) / 2.0` | `(3 + 4) / 2` | `3 + 4 / 2.0` | `3 + 4 / 2` | The parentheses go first, and 2.0 keeps the digits after the point.
+? A box holds 12 eggs. How many are left over from `eggs` eggs? | `eggs % 12` | `eggs / 12` | `eggs - 12` | `12 % eggs` | The remainder is what does not fill a box.
+
+= Joining text | Build sentences with +.
+Between texts, `+` joins them. If one side is text, the other side is turned into text too. Spaces are not added for you.
+play: Run it. Then add your own sentence with both variables.
+  public class Main {
+      public static void main(String[] args) {
+          String name = "Omar";
+          int age = 41;
+          System.out.println("My name is " + name + ".");
+          System.out.println(name + " is " + age + " years old.");
+          System.out.println("Next year: " + (age + 1));
+      }
+  }
+eval: What is the value?
+  "4" + "2" | 42 | "6" | 6
+  "n" + 1 + 2 | "n3" | 3 | "n 1 2"
+  1 + 2 + "n" | "12n" | "n3" | 15
+  "n" + (1 + 2) | "n12" | 3 | "n 3"
+  "a" + "b" + "" | "a b" | "ab " | "a+b"
+Java works from left to right. `1 + 2 + "n"` first adds the numbers. `"n" + 1 + 2` starts with text, so everything after it is joined as text. Parentheses make the calculation go first.
+py: Use the variables to print exactly this line: `3 pens cost 4.5 dollars.`
+  public class Main {
+      public static void main(String[] args) {
+          int pens = 3;
+          double price = 1.5;
+
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          int pens = 3;
+          double price = 1.5;
+          System.out.println(pens + " pens cost " + pens * price + " dollars.");
+      }
+  }
+  ---
+  out.equals("3 pens cost 4.5 dollars.\n") :: Prints the whole sentence
+  !code.contains("4.5") :: Calculates 4.5 instead of writing it down
+out: What does this print?
+  int a = 5;
+  int b = 6;
+  System.out.println("Sum: " + a + b);
+  ---
+  Sum: 11
+  Sum: 5 6
+  Sum:56
+  why: The text comes first, so 5 and 6 are joined one after the other. Write (a + b).
+sort: Is it calculated or joined?
+  Calculated: `2 + 3` ; `1.5 + 2` ; `n + 1` with `int n`
+  Joined: `"2" + 3` ; `"a" + "b"` ; `s + 1` with `String s`
+? How do you print the sum of a and b after a text? | `"Sum: " + (a + b)` | `"Sum: " + a + b` | `"Sum: " a + b` | `"Sum: + a + b"` | The parentheses are worked out first.
+? Where does the space come from in `"Hi " + name`? | From inside the quotes, after Hi | Java puts one between two texts | From the plus sign | From the variable name | Without it you get HiOmar.
+
+= Asking a text for things | Use length, charAt, toUpperCase and friends.
+A `String` can do things. Write a dot after it, then the name of what it should do, and parentheses. These abilities are called **methods**. Positions start at **0**.
+|Method|Gives
+|`s.length()`|the number of characters
+|`s.charAt(0)`|the first character
+|`s.toUpperCase()`|the text in capitals
+|`s.contains("a")`|`true` or `false`
+|`s.substring(0, 3)`|the characters 0, 1 and 2
+|`s.indexOf("a")`|the first position, or -1
+|`s.replace("a", "o")`|a text with other letters
+play: Run it, then try the methods on your own name.
+  public class Main {
+      public static void main(String[] args) {
+          String word = "Garden";
+          System.out.println(word.length());
+          System.out.println(word.charAt(0));
+          System.out.println(word.toUpperCase());
+          System.out.println(word.substring(0, 3));
+          System.out.println(word.contains("den"));
+          System.out.println(word);
+      }
+  }
+eval: What is the value?
+  "river".length() | 4 | 6 | "river"
+  "river".charAt(1) | 'r' | 'v' | 'e'
+  "river".substring(0, 2) | "riv" | "iv" | "r"
+  "river".indexOf("v") | 3 | 1 | -1
+  "river".contains("x") | true | -1 | 0
+  "river".replace("r", "l") | "liver" | "rivel" | "iive"
+> A String never changes. `word.toUpperCase()` gives you a **new** text. To keep it, store it: `word = word.toUpperCase();`
+py: Print the first letter of `name`, then its last letter, then its length. It must also work for another name.
+  public class Main {
+      public static void main(String[] args) {
+          String name = "Yusuf";
+
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          String name = "Yusuf";
+          System.out.println(name.charAt(0));
+          System.out.println(name.charAt(name.length() - 1));
+          System.out.println(name.length());
+      }
+  }
+  ---
+  out.equals("Y\nf\n5\n") :: Prints Y, f and 5
+  code.contains("length()") :: Uses `length()`
+out: What does this print?
+  String s = "tea";
+  s.toUpperCase();
+  System.out.println(s);
+  ---
+  TEA
+  Tea
+  nothing
+  why: The new text was made but not stored, so s is still tea.
+? What is the position of the last character of `s`? | `s.length() - 1` | `s.length()` | `s.length() + 1` | `s.charAt(0)` | Counting starts at 0, so the last one is one less than the length.
+? What does `"book".charAt(4)` do? | It stops the program with an error | It gives `'k'` | It gives an empty text | It gives `null` | The positions are 0 to 3. Java says: index 4 out of bounds for length 4.
+match: Which method answers the question?
+  How many characters? = `length()`
+  Which character is at this place? = `charAt(i)`
+  Where does this piece begin? = `indexOf(...)`
+  Is this piece in the text? = `contains(...)`
+
+= Changing a variable | Count, add up and shorten.
+`count = count + 1;` takes the old value, adds one, and stores the result. Java has short forms for this.
+|Long|Short
+|`n = n + 5;`|`n += 5;`
+|`n = n - 2;`|`n -= 2;`
+|`n = n * 3;`|`n *= 3;`
+|`n = n + 1;`|`n++;`
+|`n = n - 1;`|`n--;`
+play: Follow the value of `n` line by line before you run it.
+  public class Main {
+      public static void main(String[] args) {
+          int n = 10;
+          n += 5;
+          n *= 2;
+          n--;
+          System.out.println(n);
+          final int MAX = 100;
+          System.out.println(MAX - n);
+      }
+  }
+`final` makes a **constant**: a variable that never changes. Constants are written in capitals. If a line tries to change one, Java refuses the program.
+eval: What is the value at the end?
+  int n = 4; n++; n | 4 | 3 | 1
+  int n = 4; n += 4; n | 4 | 44 | 16
+  int n = 9; n /= 2; n | 4.5 | 5 | 2
+  int n = 7; n %= 4; n | 1 | 4 | 28
+match: Match the long and the short form.
+  `n += 2;` = `n = n + 2;`
+  `n -= 2;` = `n = n - 2;`
+  `n--;` = `n = n - 1;`
+  `n *= n;` = `n = n * n;`
+py: `steps` starts at 0. Add 2500, then 1800, then take away 300. Use the short forms, and print the result.
+  public class Main {
+      public static void main(String[] args) {
+          int steps = 0;
+
+          System.out.println(steps);
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          int steps = 0;
+          steps += 2500;
+          steps += 1800;
+          steps -= 300;
+          System.out.println(steps);
+      }
+  }
+  ---
+  out.equals("4000\n") :: Prints 4000
+  code.contains("+=") && code.contains("-=") :: Uses `+=` and `-=`
+out: What does this print?
+  String s = "a";
+  s += "b";
+  s += s;
+  System.out.println(s);
+  ---
+  ab
+  aabb
+  aab
+  why: After the first step s is ab. Then ab is joined to ab.
+? What does `final` do? | The variable keeps its first value | The program stops at this line | The variable is printed at the end | The value is rounded | A second assignment is a mistake that Java reports before the program runs.
+
+= Look back: numbers and text | Calculate, join and ask.
+This lesson adds one tool: `Math`. It holds ready-made calculations. `Math.max(3, 8)` is 8, `Math.abs(-5)` is 5, `Math.round(2.6)` is 3 and `Math.pow(2, 3)` is 8.0.
+play: A receipt. Change the prices and the number of items.
+  public class Main {
+      public static void main(String[] args) {
+          String item = "notebook";
+          int count = 3;
+          double price = 2.35;
+          double total = count * price;
+          System.out.println(count + " x " + item.toUpperCase());
+          System.out.println("Total: " + Math.round(total * 100) / 100.0);
+          System.out.println("Full dollars: " + (int) total);
+      }
+  }
+`(int)` in front of a value is a **cast**: it cuts off the digits after the point. It does not round.
+eval: What is the value?
+  (int) 3.9 | 4 | 3.9 | 3.0
+  Math.round(3.5) | 3 | 3.5 | 4.0
+  Math.max(2, 9) | 2 | 11 | 29
+  (double) 7 / 2 | 3 | 3.0 | 4.0
+  "ab".length() + 1 | "ab1" | 2 | 21
+  Math.abs(4 - 10) | -6 | 14 | 4
+py: A recipe for 4 people needs 300 grams of rice. Calculate how much `people` need, as a whole number, and print for example `6 people need 450 grams.`
+  public class Main {
+      public static void main(String[] args) {
+          int people = 6;
+
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          int people = 6;
+          int grams = 300 * people / 4;
+          System.out.println(people + " people need " + grams + " grams.");
+      }
+  }
+  ---
+  out.equals("6 people need 450 grams.\n") :: Prints the sentence with 450
+  !code.contains("450") :: Calculates the amount
+out: What does this print?
+  int a = 300 / 4 * 6;
+  int b = 7 / 4 * 4;
+  System.out.println(a + " " + b);
+  ---
+  450 7
+  450 1
+  12 4
+  why: 7 / 4 is 1 with whole numbers, and 1 times 4 is 4. The order of the steps matters.
+match: Match the need with the code.
+  cut off the digits after the point = `(int) x`
+  round to the nearest whole number = `Math.round(x)`
+  the larger of two = `Math.max(a, b)`
+  the distance between two numbers = `Math.abs(a - b)`
+? `int a = 5, b = 2;` Which one gives 2.5? | `(double) a / b` | `(double) (a / b)` | `a / b` | `a / b * 1.0` | The cast must come before the division, not after it.
+
+= Reading what the user types | Use Scanner and nextLine.
+A program becomes useful when it can ask. `Scanner` reads what the user types. It lives in the package `java.util`, so the file needs an **import** line at the top.
+play: The box below the code holds what the user types. Change the name and run it.
+  in: Leila
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          System.out.print("Your name: ");
+          String name = in.nextLine();
+          System.out.println("Hello, " + name + "!");
+      }
+  }
+`System.out.print` without `ln` stays on the same line. `in.nextLine()` waits for a line and gives it to you as text.
+order: Put the steps of a small question in order.
+  Import `Scanner` at the top of the file
+  Create a Scanner for `System.in`
+  Print the question
+  Read the answer with `nextLine()`
+  Use the answer
+match: What does each part do?
+  `import java.util.Scanner;` = tells Java where to find Scanner
+  `new Scanner(System.in)` = creates a reader for what is typed
+  `in.nextLine()` = gives the next typed line as text
+  `System.out.print` = prints without starting a new line
+py: Ask for a first name and then for a city, one line each. Then print `Mona lives in Cairo.` with the real answers.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          String name = in.nextLine();
+          String city = in.nextLine();
+          System.out.println(name + " lives in " + city + ".");
+      }
+  }
+  ---
+  in: Mona ; Cairo
+  out.contains("Mona lives in Cairo.") :: Works for Mona and Cairo
+  in: Jan ; New York
+  out.contains("Jan lives in New York.") :: Works when the city has two words
+? You forget the import. What does Java say? | `cannot find symbol: class Scanner` | `';' expected` | `missing return statement` | Nothing, it runs as before | The editor here also tells you which line to add.
+? Where does the import line go? | At the top, above the class | Inside `main`, before the Scanner | After the last closing brace | Directly after `System.in` | Imports are for the whole file.
+? What type does `nextLine()` give? | `String` | `int` | `char` | `Scanner` | Even when the user types 42, it is the text "42".
+
+= Numbers from the user | Read and convert numbers.
+Typed numbers arrive as text. `in.nextInt()` and `in.nextDouble()` read a number directly. Or read a whole line and convert it: `Integer.parseInt(line)` and `Double.parseDouble(line)`.
+play: Run it with the age below. Then type a word instead of a number and read the error message.
+  in: 34
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          System.out.print("Your age: ");
+          int age = in.nextInt();
+          System.out.println("In ten years you will be " + (age + 10) + ".");
+      }
+  }
+> `nextInt()` reads the number but leaves the rest of the line, the Enter key, behind. A `nextLine()` right after it then gives an empty text. To stay out of trouble, read every line with `nextLine()` and convert it.
+eval: What is the value?
+  Integer.parseInt("12") + 3 | 123 | "123" | "15"
+  "12" + 3 | 15 | "15" | 123
+  Double.parseDouble("2.5") * 2 | 5 | "2.52" | 2.52
+  Integer.parseInt("7") / 2 | 3.5 | 4 | 72
+py: Read a length and a width, one number per line, both with a possible point. Print the area as in `Area: 7.5`.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          double length = Double.parseDouble(in.nextLine());
+          double width = Double.parseDouble(in.nextLine());
+          System.out.println("Area: " + length * width);
+      }
+  }
+  ---
+  in: 3 ; 2.5
+  out.contains("Area: 7.5") :: 3 by 2.5 gives 7.5
+  in: 1.5 ; 4
+  out.contains("Area: 6.0") :: 1.5 by 4 gives 6.0
+match: Match the code with what it does.
+  `Integer.parseInt(s)` = turns text into a whole number
+  `Double.parseDouble(s)` = turns text into a number with a point
+  `String.valueOf(n)` = turns a number into text
+  `in.nextInt()` = reads the next typed whole number
+spot: Which of these stop the program with an error?
+  `Integer.parseInt("15")`
+  * `Integer.parseInt("15.5")` :: An int has no point.
+  * `Integer.parseInt("fifteen")` :: Words are not numbers for Java.
+  `Double.parseDouble("15")`
+  * `Integer.parseInt(" 15")` :: A space is not allowed.
+? Why does `int n = in.nextLine();` not work? | The line is text, and n holds a number | nextLine reads only one letter | The name n is taken already | A Scanner can only be used once | Use `Integer.parseInt(in.nextLine())`.
+? The user types `7` and presses Enter. What does `nextLine()` give after `nextInt()`? | An empty text | The text 7 | The number 7 | The next line that is typed | Only the Enter key was still waiting.
+
+= Neat output | Use printf to control spaces and digits.
+`System.out.printf` prints a pattern. Each `%` is a hole that is filled with the next value. `%n` starts a new line.
+|Code|For|Example|Result
+|`%s`|text, or anything|`printf("%s", "tea")`|`tea`
+|`%d`|whole numbers|`printf("%d", 42)`|`42`
+|`%.2f`|a double with 2 digits|`printf("%.2f", 3.14159)`|`3.14`
+|`%5d`|at least 5 places wide|`printf("%5d", 42)`|`   42`
+|`%-8s`|8 places, text on the left|`printf("%-8s", "tea")`|`tea     `
+play: A small table. Add a third line.
+  public class Main {
+      public static void main(String[] args) {
+          System.out.printf("%-10s %8.2f%n", "Rice", 12.5);
+          System.out.printf("%-10s %8.2f%n", "Olive oil", 104.999);
+          System.out.printf("%d of %d done%n", 2, 5);
+      }
+  }
+eval: What is the value? `String.format` works like `printf`, and gives you the text.
+  String.format("%.1f", 2.345) | "2.345" | "2.35" | "2"
+  String.format("%d%%", 50) | "50%%" | "%50" | "50"
+  String.format("%s-%s", "a", 1) | "a1" | "%s-%s" | "a-%s"
+  String.format("%03d", 7) | "7" | "  7" | "73"
+  String.format("%.2f", 1.0) | "1.0" | "1" | "1.000"
+py: Print the price with exactly two digits, in this form: `Tea: $3.50`
+  public class Main {
+      public static void main(String[] args) {
+          String item = "Tea";
+          double price = 3.5;
+
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          String item = "Tea";
+          double price = 3.5;
+          System.out.printf("%s: $%.2f%n", item, price);
+      }
+  }
+  ---
+  out.contains("Tea: $3.50") :: Prints `Tea: $3.50`
+  code.contains("%.2f") :: Uses `%.2f`
+match: Match the code with its meaning.
+  `%n` = a new line
+  `%d` = a whole number
+  `%.3f` = three digits after the point
+  `%-6s` = text in a column of six, on the left
+? What happens with `printf("%d", 2.5)`? | The program stops with an error | It prints 2 | It prints 2.5 | It prints %d | `%d` is only for whole numbers. Use `%f` for a double.
+? Does `%.2f` change the variable? | No, only the printed text is rounded | Yes, the value is rounded for good | Yes, it becomes an int | Only if the value is below 1 | The variable keeps all its digits.
+
+= Text and numbers mixed | Trim, convert and check what was typed.
+People type extra spaces and mix capitals. Clean the text first, then use it. `trim()` removes spaces at both ends, and `toLowerCase()` makes the letters small. You can write one after the other: `line.trim().toLowerCase()`.
+play: Try the answer ` YES ` with spaces, then `no`.
+  in:   YES 
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          String answer = in.nextLine().trim().toLowerCase();
+          System.out.println("[" + answer + "]");
+          System.out.println(answer.equals("yes"));
+      }
+  }
+> Compare texts with `equals`, never with `==`. The sign `==` asks whether two Strings are the same object in memory. That can be `false` even when the letters are the same. The editor warns you about it.
+eval: What is the value?
+  "  hi ".trim().length() | 5 | 4 | 3
+  "Yes".equals("yes") | true | "yes" | 0
+  "Yes".equalsIgnoreCase("YES") | false | "YES" | 0
+  "a,b,c".split(",").length | 5 | 2 | 1
+  "  x".isBlank() | true | 3 | "x"
+py: The user types a full name such as `  ada lovelace `. Print it without the outer spaces and in capitals, and below it the number of letters, without counting the space in the middle.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          String name = in.nextLine().trim().toUpperCase();
+          System.out.println(name);
+          System.out.println(name.replace(" ", "").length());
+      }
+  }
+  ---
+  in:   ada lovelace 
+  out.contains("ADA LOVELACE\n11") :: Works for Ada Lovelace
+  in: Li Wei
+  out.contains("LI WEI\n5") :: Works for Li Wei
+match: Which method do you need?
+  remove spaces at both ends = `trim()`
+  compare two texts exactly = `equals(...)`
+  compare and ignore capitals = `equalsIgnoreCase(...)`
+  cut a text into pieces = `split(...)`
+? Why is `answer == "yes"` a bad test? | It compares the objects, not the letters | It changes the variable answer | It works only for single letters | It is slower than equals | Use `answer.equals("yes")`.
+? The user may type `Yes`, `YES` or `yes `. What is a good first step? | `answer.trim().toLowerCase()` | `answer.length()` | `answer.charAt(0)` | `answer + "yes"` | After this step there is only one form to compare with.
+
+= Look back: a program that asks | Put input, calculation and output together.
+Most small programs have the same three parts: read, calculate, print.
+play: A tip calculator. Try other amounts.
+  in: 48.50 ; 15
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          double bill = Double.parseDouble(in.nextLine());
+          int percent = Integer.parseInt(in.nextLine());
+          double tip = bill * percent / 100;
+          System.out.printf("Tip: %.2f%n", tip);
+          System.out.printf("Total: %.2f%n", bill + tip);
+      }
+  }
+order: Put the parts of the tip calculator in order.
+  Read the bill as text
+  Turn the text into a number
+  Calculate the tip
+  Add the tip to the bill
+  Print the total with two digits
+sort: Which part is it?
+  Read: `in.nextLine()` ; `in.nextDouble()`
+  Calculate: `bill * percent / 100` ; `(f - 32) * 5 / 9`
+  Print: `System.out.printf(...)` ; `System.out.println(total)`
+py: Read a temperature in Fahrenheit and print it in Celsius with one digit, as in `25.0 C`. The rule: take away 32, then times 5, divided by 9.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          double f = Double.parseDouble(in.nextLine());
+          double c = (f - 32) * 5 / 9;
+          System.out.printf("%.1f C%n", c);
+      }
+  }
+  ---
+  in: 77
+  out.contains("25.0 C") :: 77 gives 25.0 C
+  in: 32
+  out.contains("0.0 C") :: 32 gives 0.0 C
+  in: 98.6
+  out.contains("37.0 C") :: 98.6 gives 37.0 C
+out: What does this print?
+  int f = 50;
+  System.out.println(5 / 9 * (f - 32));
+  ---
+  10
+  10.0
+  18
+  why: 5 / 9 with whole numbers is 0, and 0 times anything is 0. Multiply first, or write 5.0 / 9.
+? A calculation gives 0, and you expected 0.55. What is the likely cause? | Two whole numbers were divided | The variable has the wrong name | printf was used in place of println | The Scanner was created twice | Make one of them a double.
+? Which line reads a price safely? | `Double.parseDouble(in.nextLine().trim())` | `Integer.parseInt(in.nextLine())` | `in.nextLine() * 1.0` | `(double) in.nextLine()` | Prices have digits after the point, and a cast cannot read text.
+? What is the order in most small programs? | Read, calculate, print | Print, read, calculate | Calculate, print, read | Read, print, calculate | You can only calculate with what you have read.
+
+= Comparing | Ask questions that are true or false.
+A comparison gives a `boolean`: `true` or `false`.
+|Sign|Question
+|`==`|equal?
+|`!=`|not equal?
+|`<` and `>`|less? greater?
+|`<=` and `>=`|less or equal? greater or equal?
+play: Change `age` and watch the answers.
+  public class Main {
+      public static void main(String[] args) {
+          int age = 17;
+          System.out.println(age >= 18);
+          System.out.println(age == 17);
+          System.out.println(age != 20);
+          boolean adult = age >= 18;
+          System.out.println("Adult: " + adult);
+      }
+  }
+eval: What is the value?
+  5 > 5 | true | 5 | 0
+  5 >= 5 | false | 5 | 0
+  7 % 2 == 1 | false | 1 | 3
+  3 != 4 | false | -1 | 1
+  "abc".length() == 3 | false | 3 | "abc"
+  'a' < 'b' | false | -1 | 'a'
+> One `=` stores a value. Two `==` compare. `x = 5` makes x five, and `x == 5` asks whether it is five.
+match: Put the sentence into Java.
+  n is even = `n % 2 == 0`
+  n is at most 10 = `n <= 10`
+  n is not zero = `n != 0`
+  n is more than 10 = `n > 10`
+py: Read a number. Print `true` if it can be divided by 3 without a rest, and `false` otherwise. You need no `if`.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int n = in.nextInt();
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int n = in.nextInt();
+          System.out.println(n % 3 == 0);
+      }
+  }
+  ---
+  in: 9
+  out.contains("true") :: 9 gives true
+  in: 10
+  out.contains("false") :: 10 gives false
+? You write `if (x = 5)`. What happens? | Java refuses the program | The test is always true | x is compared with 5 | The program stops while it runs | In Java, a condition must be a boolean, so this common slip is caught early.
+? How do you ask whether two Strings hold the same text? | `a.equals(b)` | `a == b` | `a = b` | `a.length() == b.length()` | The sign == compares objects.
+
+= if and else | Run lines only when a condition is true.
+`if` runs a block when its condition is true. `else` runs when it is not. The condition stands in parentheses, and the blocks in braces.
+play: Try other temperatures.
+  public class Main {
+      public static void main(String[] args) {
+          int degrees = 31;
+          if (degrees > 30) {
+              System.out.println("It is hot. Drink water.");
+          } else {
+              System.out.println("The weather is fine.");
+          }
+          System.out.println("End.");
+      }
+  }
+out: What does this print?
+  int n = 4;
+  if (n > 5) {
+      System.out.println("big");
+  }
+  System.out.println("done");
+  ---
+  big⏎done
+  big
+  nothing
+  why: The block is skipped. The line after it always runs.
+py: Read an age. Print `Child ticket` for ages under 12 and `Full ticket` for all others.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int age = in.nextInt();
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int age = in.nextInt();
+          if (age < 12) {
+              System.out.println("Child ticket");
+          } else {
+              System.out.println("Full ticket");
+          }
+      }
+  }
+  ---
+  in: 8
+  out.contains("Child ticket") && !out.contains("Full") :: Age 8 gets a child ticket
+  in: 12
+  out.contains("Full ticket") && !out.contains("Child") :: Age 12 pays in full
+  in: 40
+  out.contains("Full ticket") :: Age 40 pays in full
+spot: Find the lines with a mistake.
+  `if (x > 3) {`
+  * `if x > 3 {` :: The condition needs parentheses.
+  * `if (x > 3); {` :: The semicolon ends the if, so the block always runs.
+  `} else {`
+  * `else (x <= 3) {` :: else has no condition. Use else if, or nothing.
+match: What is each part for?
+  the parentheses after `if` = hold the condition
+  the first block = runs when the condition is true
+  the block after `else` = runs when the condition is false
+  the line after both blocks = runs in every case
+out: What does this print?
+  int x = 10;
+  if (x > 5)
+      System.out.println("A");
+      System.out.println("B");
+  ---
+  A
+  B
+  nothing
+  why: It prints A and B. Without braces only one line belongs to the if. B is printed in every case, whatever the spaces suggest.
+? Should you always write the braces? | Yes, they prevent a common mistake | No, they slow the program down | Only if the block has more than three lines | Only after `else` | Later someone adds a second line, and without braces it is outside the if.
+? The age limit is “12 and older pay in full”. Which test is right for paying in full? | `age >= 12` | `age > 12` | `age == 12` | `age <= 12` | Check the exact edge: 12 itself must pay.
+? How many of the two blocks of an if with else run? | Exactly one | Both of them | None or both | It depends on the braces | The condition is either true or false.
+
+= Several cases | Use else if and switch.
+With `else if` you go through several conditions. The **first** true one wins, and the rest are skipped. So the order matters.
+play: Try the values 95, 80, 79 and 12.
+  public class Main {
+      public static void main(String[] args) {
+          int points = 80;
+          if (points >= 90) {
+              System.out.println("Excellent");
+          } else if (points >= 80) {
+              System.out.println("Good");
+          } else if (points >= 50) {
+              System.out.println("Passed");
+          } else {
+              System.out.println("Try again");
+          }
+      }
+  }
+When you compare one value with fixed values, `switch` is shorter. This form, with arrows, gives a value back:
+play: Change the day.
+  public class Main {
+      public static void main(String[] args) {
+          String day = "Sat";
+          String plan = switch (day) {
+              case "Sat", "Sun" -> "rest";
+              case "Fri" -> "half day";
+              default -> "work";
+          };
+          System.out.println(plan);
+      }
+  }
+out: What does this print?
+  int n = 15;
+  if (n > 5) {
+      System.out.println("A");
+  } else if (n > 10) {
+      System.out.println("B");
+  } else {
+      System.out.println("C");
+  }
+  ---
+  B
+  A⏎B
+  C
+  why: 15 is greater than 5, so the first block runs and the others are skipped. Put the stricter test first.
+py: Read a month number from 1 to 12 and print the number of days, for a year that is not a leap year. Use a `switch`.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int month = in.nextInt();
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int month = in.nextInt();
+          int days = switch (month) {
+              case 2 -> 28;
+              case 4, 6, 9, 11 -> 30;
+              default -> 31;
+          };
+          System.out.println(days);
+      }
+  }
+  ---
+  in: 2
+  out.trim().equals("28") :: February has 28
+  in: 4
+  out.trim().equals("30") :: April has 30
+  in: 12
+  out.trim().equals("31") :: December has 31
+  in: 11
+  out.trim().equals("30") :: November has 30
+  code.contains("switch") :: Uses a `switch`
+sort: Which tool fits better?
+  `switch`: the name of a weekday ; a menu choice from 1 to 4 ; a letter that stands for a command
+  `else if`: a price in one of three ranges ; an age under 6, under 18, or older ; whether a text is empty, short or long
+match: What does each part of a switch do?
+  `case 1 ->` = says what happens for the value 1
+  `case 6, 7 ->` = handles two values in the same way
+  `default ->` = catches every other value
+  the `;` after the last `}` = ends the line that stores the result
+? When does `default` run? | When no other case fits | Before all the cases | After each case | Only when the value is 0 | A switch that gives a value needs an answer for every value.
+
+= And, or, not | Combine conditions.
+`&&` means **and**: both sides must be true. `||` means **or**: at least one side. `!` means **not**.
+play: Change the values until the door opens.
+  public class Main {
+      public static void main(String[] args) {
+          int hour = 20;
+          boolean hasKey = false;
+          boolean open = hour >= 9 && hour < 18;
+          if (open || hasKey) {
+              System.out.println("Come in.");
+          }
+          if (!open && !hasKey) {
+              System.out.println("We are closed.");
+          }
+      }
+  }
+eval: What is the value?
+  true && false | true | 1 | 0
+  true || false | false | 1 | 0
+  !(3 > 5) | false | 3 | 5
+  5 > 3 && 5 < 4 | true | 5 | 3
+  1 > 2 || 2 > 1 | false | 2 | 1
+  !true || true | false | 0 | 1
+match: Put the sentence into Java.
+  x is between 1 and 10 = `x >= 1 && x <= 10`
+  x is outside 1 to 10 = `x < 1 || x > 10`
+  x is 3 or 5 = `x == 3 || x == 5`
+  x is neither 3 nor 5 = `x != 3 && x != 5`
+> Write the variable on both sides. `1 < x < 10` and `x == 3 || 5` look natural, but Java refuses them.
+py: Read a year and print `leap year` or `normal year`. A year is a leap year if it can be divided by 4 but not by 100, or if it can be divided by 400.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int year = in.nextInt();
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int year = in.nextInt();
+          if (year % 4 == 0 && year % 100 != 0 || year % 400 == 0) {
+              System.out.println("leap year");
+          } else {
+              System.out.println("normal year");
+          }
+      }
+  }
+  ---
+  in: 2024
+  out.contains("leap year") :: 2024 is a leap year
+  in: 2026
+  out.contains("normal year") :: 2026 is not
+  in: 1900
+  out.contains("normal year") :: 1900 is not
+  in: 2000
+  out.contains("leap year") :: 2000 is one
+`&&` stops as soon as the left side is false, and `||` as soon as it is true. So `n != 0 && 10 / n > 2` never divides by zero.
+? `n` is 0. What does `n != 0 && 10 / n > 2` do? | It gives false and never divides | It stops with an error | It gives true | It divides and gives 0 | The left side is false, so the right side is not looked at.
+? Which test is right for “the user typed y or yes”? | `s.equals("y") || s.equals("yes")` | `s.equals("y" || "yes")` | `s.equals("y") && s.equals("yes")` | `s == "y" || "yes"` | No text can be both at once, so && would never be true.
+
+= Look back: decisions | Build a small program that decides.
+Before you write a decision, list the cases and the edges. Then test exactly those edges.
+play: A parcel service. Find the edges in the code and try the values on both sides of them.
+  in: 5 ; yes
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          double kg = Double.parseDouble(in.nextLine());
+          boolean fast = in.nextLine().trim().equalsIgnoreCase("yes");
+          double price;
+          if (kg <= 2) {
+              price = 4.5;
+          } else if (kg <= 10) {
+              price = 8;
+          } else {
+              price = 15;
+          }
+          if (fast) {
+              price += 5;
+          }
+          System.out.printf("Price: %.2f%n", price);
+      }
+  }
+> `double price;` has no value yet. Java follows every way through the program, and makes sure that `price` has a value before you use it. If one branch forgets it, you get: variable price might not have been initialized.
+order: How do you build a decision?
+  Write down the cases in words
+  Find the exact edges between them
+  Put the strictest condition first
+  Write the if, else if and else
+  Test one value on each side of every edge
+py: A swimming pool: under 6 is free, 6 to 17 pays 3, 18 to 64 pays 6, and from 65 it is 4. Read the age and print only the number. Free is `0`. For an age below 0 print `wrong age`.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int age = in.nextInt();
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int age = in.nextInt();
+          if (age < 0) {
+              System.out.println("wrong age");
+          } else if (age < 6) {
+              System.out.println(0);
+          } else if (age < 18) {
+              System.out.println(3);
+          } else if (age < 65) {
+              System.out.println(6);
+          } else {
+              System.out.println(4);
+          }
+      }
+  }
+  ---
+  in: -1
+  out.contains("wrong age") :: -1 is a wrong age
+  in: 5
+  out.trim().equals("0") :: 5 is free
+  in: 6
+  out.trim().equals("3") :: 6 pays 3
+  in: 17
+  out.trim().equals("3") :: 17 pays 3
+  in: 18
+  out.trim().equals("6") :: 18 pays 6
+  in: 64
+  out.trim().equals("6") :: 64 pays 6
+  in: 65
+  out.trim().equals("4") :: 65 pays 4
+match: Which message fits which mistake?
+  `if (a = b)` with two ints = int cannot be converted to boolean
+  `int x; System.out.println(x);` = x might not have been initialized
+  `if (a > 1) { ... ` and the file ends = reached end of file while parsing
+  `if (name > "B")` = bad operand types for binary operator
+out: What does this print?
+  int a = 3;
+  int b = 8;
+  if (a > 5 || b > 5) {
+      System.out.println("one");
+  }
+  if (a > 5 && b > 5) {
+      System.out.println("both");
+  }
+  ---
+  one⏎both
+  both
+  nothing
+  why: Only b is greater than 5. That is enough for or, but not for and.
+? Which values test the edge of `age < 18` best? | 17 and 18 | 5 and 60 | 0 and 100 | 18 and 19 | Mistakes sit at the edge, so try the last value on each side.

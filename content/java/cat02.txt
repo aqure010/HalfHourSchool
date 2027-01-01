@@ -1,0 +1,1514 @@
+= Counting with for | Repeat lines a known number of times.
+A `for` loop repeats a block. Its head has three parts, separated by semicolons: where to **start**, how long to **go on**, and what to do **after each round**.
+```java
+for (int i = 1; i <= 5; i++) { ... }
+```
+Read it as: start with i at 1; go on while i is at most 5; after each round add 1.
+play: Change the 5 to 10. Then change `i++` to `i += 2`.
+  public class Main {
+      public static void main(String[] args) {
+          for (int i = 1; i <= 5; i++) {
+              System.out.println("Round " + i);
+          }
+          System.out.println("Done");
+      }
+  }
+match: What does each part of `for (int i = 0; i < 4; i++)` do?
+  `int i = 0` = creates the counter and sets its first value
+  `i < 4` = decides before each round whether to go on
+  `i++` = changes the counter after each round
+  the block in braces = holds the lines that are repeated
+out: What does this print?
+  for (int i = 0; i < 3; i++) {
+      System.out.print(i + " ");
+  }
+  ---
+  1 2 3
+  0 1 2 3
+  0 1
+  why: It starts at 0 and stops before 3. That makes three rounds.
+out: And this one, which counts down?
+  for (int i = 6; i > 0; i -= 2) {
+      System.out.print(i + " ");
+  }
+  ---
+  6 4 2 0
+  6 5 4 3 2 1
+  4 2 0
+  why: After 2 comes 0, and 0 > 0 is false.
+py: Print the numbers from 10 down to 1, each on its own line, and then `Start!`
+  public class Main {
+      public static void main(String[] args) {
+
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          for (int i = 10; i >= 1; i--) {
+              System.out.println(i);
+          }
+          System.out.println("Start!");
+      }
+  }
+  ---
+  lines.length == 11 :: Prints eleven lines
+  out.startsWith("10\n9\n8\n") :: Begins with 10, 9, 8
+  out.endsWith("2\n1\nStart!\n") :: Ends with 2, 1 and `Start!`
+  code.contains("for") :: Uses a `for` loop
+? How many rounds does `for (int i = 0; i < 10; i++)` make? | 10 | 9 | 11 | 1 | i takes the values 0 to 9.
+? After the loop you write `System.out.println(i);`. Why does Java refuse? | i exists only inside the loop | i has become too large | A loop may be the last thing only | i can only be printed once | The counter was created in the head of the loop, so it ends with the loop.
+? What happens if the condition is false at the very start? | The block never runs | The block runs once | The program stops with an error | The loop runs without end | The condition is checked before the first round too.
+
+= Adding up | Collect a result over many rounds.
+To add up, create a variable **before** the loop and change it **inside** the loop. Print it **after** the loop.
+play: Follow `sum` in your head for the first three rounds.
+  public class Main {
+      public static void main(String[] args) {
+          int sum = 0;
+          for (int i = 1; i <= 100; i++) {
+              sum += i;
+          }
+          System.out.println("Sum: " + sum);
+      }
+  }
+order: Put the steps of adding up in order.
+  Create the sum with the value 0
+  Start the loop
+  Add the current value to the sum
+  End the loop
+  Print the sum
+out: What does this print?
+  int product = 1;
+  for (int i = 1; i <= 4; i++) {
+      product *= i;
+  }
+  System.out.println(product);
+  ---
+  10
+  4
+  0
+  why: 1 times 1 times 2 times 3 times 4 is 24. For a product, start with 1. With 0 the result would stay 0.
+py: Read a number `n` and print how many of the numbers from 1 to `n` can be divided by 7 without a rest.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int n = in.nextInt();
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int n = in.nextInt();
+          int count = 0;
+          for (int i = 1; i <= n; i++) {
+              if (i % 7 == 0) {
+                  count++;
+              }
+          }
+          System.out.println(count);
+      }
+  }
+  ---
+  in: 20
+  out.trim().equals("2") :: Up to 20 there are 2
+  in: 21
+  out.trim().equals("3") :: Up to 21 there are 3
+  in: 6
+  out.trim().equals("0") :: Up to 6 there are none
+match: What is the right start value?
+  a sum = `0`
+  a product = `1`
+  a text that grows = `""`
+  a count of hits = `int count = 0;`
+spot: The sum comes out wrong. Which lines are the cause?
+  `for (int i = 1; i <= 3; i++) {`
+  * `int sum = 0;` inside the loop :: The sum starts again at 0 in every round. Create it before the loop.
+  `sum += i;`
+  * `System.out.println(sum);` after the loop, with `sum` created inside :: The variable no longer exists there, so Java refuses.
+out: A text can grow too. What does this print?
+  String s = "";
+  for (char c = 'a'; c <= 'd'; c++) {
+      s = c + s;
+  }
+  System.out.println(s);
+  ---
+  abcd
+  d
+  aaaa
+  why: Each new letter is put in front, so the text ends up backwards.
+? Why must `sum` be created before the loop? | So that it keeps its value between the rounds | So that the loop has less to do and runs faster | Because int is not allowed in a loop | Because the loop counts from 0 | A variable created inside the block is new in every round.
+? What is the sum of `i` for `i` from 1 to 4? | 10 | 4 | 24 | 6 | 1 + 2 + 3 + 4.
+
+= Loops with while | Repeat as long as something is true.
+Use `while` when you do not know beforehand how many rounds it takes. It checks the condition, runs the block, and checks again. `do ... while` runs the block first and checks afterwards, so it runs at least once.
+play: How many years until the money has doubled? Change the rate.
+  public class Main {
+      public static void main(String[] args) {
+          double money = 1000;
+          int years = 0;
+          while (money < 2000) {
+              money = money * 1.05;
+              years++;
+          }
+          System.out.println(years + " years");
+      }
+  }
+> Something in the block must change the condition. If nothing does, the loop never ends. This page stops a program after ten seconds.
+play: Make the mistake once on purpose: this loop never ends. Run it, wait for the stop, then fix it.
+  public class Main {
+      public static void main(String[] args) {
+          int n = 3;
+          while (n > 0) {
+              System.out.println(n);
+          }
+      }
+  }
+out: What does this print?
+  int n = 100;
+  int steps = 0;
+  while (n > 1) {
+      n /= 2;
+      steps++;
+  }
+  System.out.println(steps);
+  ---
+  50
+  7
+  2
+  why: 100, 50, 25, 12, 6, 3, 1 are six halvings.
+py: Read whole numbers until the user types `0`. Then print their sum.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int sum = 0;
+          int n = in.nextInt();
+          while (n != 0) {
+              sum += n;
+              n = in.nextInt();
+          }
+          System.out.println(sum);
+      }
+  }
+  ---
+  in: 4 ; 6 ; 0
+  out.trim().equals("10") :: 4, 6, 0 gives 10
+  in: 0
+  out.trim().equals("0") :: Only 0 gives 0
+  in: 5 ; -2 ; 7 ; 0
+  out.trim().equals("10") :: Negative numbers count too
+sort: Which loop fits better?
+  `for`: print the numbers 1 to 50 ; go through the letters of a word ; repeat something 12 times
+  `while`: read lines until the user types stop ; halve a number until it is below 1 ; save money until it is enough
+match: What is true for each loop?
+  `for` = the counting is all in the head
+  `while` = may run zero times, and has only a condition in the head
+  `do ... while` = runs the block at least once
+  an endless loop = has a condition that never becomes false
+out: What does this print?
+  int x = 9;
+  do {
+      System.out.print(x + " ");
+      x++;
+  } while (x < 5);
+  ---
+  nothing
+  9 10
+  5
+  why: The block runs once before the condition is checked.
+? A while loop never ends. What do you check first? | Whether the block changes the condition | Whether the block has enough lines | Whether there is a for loop above it | Whether the variable is a double | Most often an `n++` or a new input is missing.
+
+= Leaving early | Use break and continue.
+`break` leaves the loop at once. `continue` skips the rest of this round and goes on with the next.
+play: Searching: stop as soon as the answer is found.
+  public class Main {
+      public static void main(String[] args) {
+          int n = 91;
+          int divisor = 0;
+          for (int i = 2; i < n; i++) {
+              if (n % i == 0) {
+                  divisor = i;
+                  break;
+              }
+          }
+          System.out.println("First divisor of " + n + ": " + divisor);
+      }
+  }
+out: What does this print?
+  for (int i = 1; i <= 6; i++) {
+      if (i == 3) {
+          continue;
+      }
+      if (i == 5) {
+          break;
+      }
+      System.out.print(i + " ");
+  }
+  ---
+  1 2 3 4 5 6
+  1 2
+  1 2 4 6
+  why: 3 is skipped, and at 5 the loop ends.
+py: Read a number greater than 1 and print `prime` if only 1 and the number itself divide it. Otherwise print `not prime`.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int n = in.nextInt();
+          boolean prime = true;
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int n = in.nextInt();
+          boolean prime = true;
+          for (int i = 2; i * i <= n; i++) {
+              if (n % i == 0) {
+                  prime = false;
+                  break;
+              }
+          }
+          if (prime) {
+              System.out.println("prime");
+          } else {
+              System.out.println("not prime");
+          }
+      }
+  }
+  ---
+  in: 7
+  out.trim().equals("prime") :: 7 is prime
+  in: 2
+  out.trim().equals("prime") :: 2 is prime
+  in: 9
+  out.trim().equals("not prime") :: 9 is not
+  in: 91
+  out.trim().equals("not prime") :: 91 is not, it is 7 times 13
+match: What does each one do?
+  `break` = ends the loop at once
+  `continue` = goes straight to the next round
+  a `boolean` such as `found` = remembers after the loop how it ended
+  `while (true)` with a `break` = repeats until a line in the middle decides to stop
+order: Search for a value in a loop.
+  Set `found` to false
+  Start the loop over all values
+  Compare the current value with the one you look for
+  If it is the one, set `found` to true and leave the loop
+  After the loop, look at `found`
+? Why is `break` useful when you search? | The remaining rounds would be wasted work | Java requires a break in every kind of loop | It prints the result for you | It makes the variable final | Once you have the answer, there is nothing left to do.
+? A `continue` in a while loop stands above the line `i++`. What can go wrong? | The loop may never end | The block runs only once | i is counted twice | Java refuses the program | The line that changes the condition is skipped.
+
+= Look back: loops | Choose the loop and get its edges right.
+Most loop mistakes are at the edges: one round too many, or one too few. Check the first and the last value by hand.
+play: A guessing game against a fixed number. Change the guesses in the box.
+  in: 50 ; 25 ; 37
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int secret = 37;
+          int tries = 0;
+          while (true) {
+              int guess = in.nextInt();
+              tries++;
+              if (guess == secret) {
+                  System.out.println("Right, after " + tries + " tries!");
+                  break;
+              } else if (guess < secret) {
+                  System.out.println("Higher");
+              } else {
+                  System.out.println("Lower");
+              }
+          }
+      }
+  }
+match: How many rounds?
+  `for (int i = 0; i < 5; i++)` = 5 rounds
+  `for (int i = 0; i <= 5; i++)` = 6 rounds
+  `for (int i = 1; i < 5; i++)` = 4 rounds
+  `for (int i = 5; i < 5; i++)` = no round at all
+py: Print a times table: read `n` and print ten lines, such as `3 x 1 = 3` up to `3 x 10 = 30`.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int n = in.nextInt();
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int n = in.nextInt();
+          for (int i = 1; i <= 10; i++) {
+              System.out.println(n + " x " + i + " = " + n * i);
+          }
+      }
+  }
+  ---
+  in: 3
+  out.startsWith("3 x 1 = 3\n3 x 2 = 6\n") :: Begins with 3 x 1 and 3 x 2
+  out.endsWith("3 x 10 = 30\n") && lines.length == 10 :: Ends with 3 x 10, after ten lines
+  in: 7
+  out.contains("7 x 8 = 56") :: Works for 7
+out: What does this print?
+  int a = 0;
+  int b = 1;
+  for (int i = 0; i < 6; i++) {
+      System.out.print(a + " ");
+      int next = a + b;
+      a = b;
+      b = next;
+  }
+  ---
+  0 1 2 3 4 5
+  1 1 2 3 5 8
+  0 1 1 2 4 8
+  why: Each number is the sum of the two before it. These are the Fibonacci numbers.
+spot: Which loops never end?
+  `for (int i = 0; i < 9; i += 3) { }`
+  * `for (int i = 0; i < 9; i--) { }` :: i moves away from 9. Strictly speaking it ends after two billion rounds, when the int runs over.
+  * `while (true) { }` :: The condition is always true, and there is no break.
+  `while (false == true) { }`
+eval: What is the value at the end?
+  int n = 0; for (int i = 0; i < 3; i++) { n += i; } n | 6 | 2 | 4
+  int n = 1; while (n < 50) { n *= 3; } n | 27 | 50 | 54
+  String s = ""; for (int i = 3; i > 0; i--) { s += i; } s | "123" | "3210" | 6
+? You want to go through the positions of the text `s`. Which head is right? | `for (int i = 0; i < s.length(); i++)` | `for (int i = 1; i <= s.length(); i++)` | `for (int i = 0; i <= s.length(); i++)` | `for (int i = 1; i < s.length(); i++)` | The positions are 0 to length minus 1.
+
+= Rows and columns | Put a loop inside a loop.
+A loop can stand inside another one. For every round of the outer loop, the inner loop runs completely. That is how you print rows and columns.
+play: Change the numbers of rows and columns.
+  public class Main {
+      public static void main(String[] args) {
+          for (int row = 1; row <= 3; row++) {
+              for (int col = 1; col <= 5; col++) {
+                  System.out.print(row * col + "\t");
+              }
+              System.out.println();
+          }
+      }
+  }
+`"\t"` is a tab, which lines up the columns. `System.out.println()` with nothing inside ends the row.
+out: What does this print?
+  for (int i = 1; i <= 2; i++) {
+      for (int j = 1; j <= 3; j++) {
+          System.out.print(i + "" + j + " ");
+      }
+  }
+  ---
+  11 22
+  11 21 12 22 13 23
+  12 13 23
+  why: While i is 1, j runs through 1, 2 and 3. Then i becomes 2 and j starts again.
+py: Read `n` and print a staircase of stars with `n` rows: one star in the first row, `n` in the last.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int n = in.nextInt();
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int n = in.nextInt();
+          for (int row = 1; row <= n; row++) {
+              for (int i = 0; i < row; i++) {
+                  System.out.print("*");
+              }
+              System.out.println();
+          }
+      }
+  }
+  ---
+  in: 3
+  out.equals("*\n**\n***\n") :: 3 gives three rows
+  in: 1
+  out.equals("*\n") :: 1 gives a single star
+match: How often does the inner block run?
+  5 outer rounds, 4 inner rounds = 20 times
+  10 outer, 10 inner = 100 times
+  3 outer, and the inner one runs to the outer counter: 1, 2, 3 = 6 times
+  7 outer, and the inner condition is false at once = 0 times
+order: What happens in `for (row...) { for (col...) { A } B }` with 1 row and 2 columns?
+  The outer loop starts
+  A runs for column 1
+  A runs for column 2
+  B runs once
+  The outer loop ends
+? Why does `System.out.println()` stand after the inner loop? | It ends a row once the row is complete | It prints an empty table | It starts the inner loop once more from 1 | It clears the screen | Inside the inner loop, each value would get its own line.
+? The outer loop makes 1000 rounds and the inner loop 1000. How many rounds in all? | 1,000,000 | 2,000 | 1,000 | 10,000 | Nested loops multiply. That is worth remembering when a program is slow.
+
+= Patterns and grids | Decide inside nested loops.
+An `if` inside two loops can treat each place of a grid differently: the edge, the diagonal, every second place.
+play: A frame. Change the size, then make it a filled square.
+  public class Main {
+      public static void main(String[] args) {
+          int size = 6;
+          for (int r = 0; r < size; r++) {
+              for (int c = 0; c < size; c++) {
+                  boolean edge = r == 0 || r == size - 1 || c == 0 || c == size - 1;
+                  System.out.print(edge ? "# " : ". ");
+              }
+              System.out.println();
+          }
+      }
+  }
+`condition ? a : b` is a short choice: it gives `a` if the condition is true, and `b` if not.
+match: Which places does the condition pick?
+  `r == c` = the diagonal from the top left
+  `r == 0` = the first row
+  `c == size - 1` = the last column
+  `(r + c) % 2 == 0` = every second place, like a chess board
+py: Print a chess board of 4 rows and 4 columns with `X` and `.`, without spaces. The top left place is `X`.
+  public class Main {
+      public static void main(String[] args) {
+
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          for (int r = 0; r < 4; r++) {
+              for (int c = 0; c < 4; c++) {
+                  System.out.print((r + c) % 2 == 0 ? "X" : ".");
+              }
+              System.out.println();
+          }
+      }
+  }
+  ---
+  out.equals("X.X.\n.X.X\nX.X.\n.X.X\n") :: Prints the board
+  code.contains("for") && code.contains("%") :: Uses loops and `%`, not four fixed lines
+eval: What is the value?
+  5 > 3 ? "yes" : "no" | "no" | true | 5
+  (2 + 3) % 2 == 0 ? 'X' : '.' | 'X' | 1 | true
+  7 % 2 == 0 ? 7 / 2 : 7 * 3 + 1 | 3 | 21 | 8
+out: What does this print?
+  for (int r = 0; r < 3; r++) {
+      for (int c = 0; c < 3; c++) {
+          System.out.print(c <= r ? "o" : "-");
+      }
+      System.out.print(" ");
+  }
+  ---
+  ooo ooo ooo
+  --o -oo ooo
+  o-- o-- o--
+  why: In row 0 only column 0 fits, in row 1 columns 0 and 1, in row 2 all three.
+? What does `a > b ? a : b` give? | The larger of the two | The smaller of the two | true or false | The sum of both | It reads: if a is greater than b, then a, otherwise b.
+? When is a normal `if` better than `? :`? | When each side needs several lines | When the values are numbers | When there are only two cases to choose from | When it stands in a loop | The short form is for choosing between two values.
+
+= Leaving nested loops | Stop a search in two dimensions.
+`break` leaves only the **inner** loop. To leave both at once, give the outer loop a **label**, and name it in the break.
+play: Which two numbers from 1 to 20 multiply to 91?
+  public class Main {
+      public static void main(String[] args) {
+          search:
+          for (int a = 2; a <= 20; a++) {
+              for (int b = a; b <= 20; b++) {
+                  if (a * b == 91) {
+                      System.out.println(a + " x " + b);
+                      break search;
+                  }
+              }
+          }
+          System.out.println("Finished");
+      }
+  }
+out: What does this print?
+  for (int i = 0; i < 3; i++) {
+      for (int j = 0; j < 3; j++) {
+          if (j == 1) {
+              break;
+          }
+          System.out.print(i + "" + j + " ");
+      }
+  }
+  ---
+  00
+  00 01 02
+  00 02 10 12 20 22
+  why: break ends only the loop over j. The loop over i goes on.
+py: Find the first three whole numbers a < b < c, each at most 20, with a + b + c = 24 and a * a + b * b = c * c. Print them as `6 8 10`. Let the program search, and stop after the first hit.
+  public class Main {
+      public static void main(String[] args) {
+
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          search:
+          for (int a = 1; a <= 20; a++) {
+              for (int b = a + 1; b <= 20; b++) {
+                  int c = 24 - a - b;
+                  if (c > b && a * a + b * b == c * c) {
+                      System.out.println(a + " " + b + " " + c);
+                      break search;
+                  }
+              }
+          }
+      }
+  }
+  ---
+  out.trim().equals("6 8 10") :: Prints 6 8 10
+  code.contains("for") :: Searches with loops
+match: What does it leave?
+  `break;` in the inner loop = only the inner loop
+  `break search;` = the loop with the label search
+  `continue;` = the rest of this round
+  `return;` = the whole method
+sort: Where does the program go on after each line, if it stands in the inner loop?
+  Inside the outer loop: `break;` ; the normal end of the inner loop
+  After both loops: `break outer;` with the label on the outer loop
+  In the inner loop: `continue;`
+? How often are labels needed in good programs? | Rarely, a method with return is often clearer | In each loop | Whenever there is an if inside of a for loop | Never, they are not part of Java | You will learn methods in the next category. `return` leaves everything at once.
+? Why does the inner loop start with `b = a`? | To avoid testing each pair twice | Because b must be a copy of a | To make the loop endless | Because 1 is not allowed | 7 x 13 and 13 x 7 are the same pair.
+
+= Counting in text | Go through a text letter by letter.
+With `length()` and `charAt(i)`, a loop can look at each character. `Character` has helpers: `Character.isDigit(c)`, `Character.isLetter(c)` and `Character.isUpperCase(c)`.
+play: Count the vowels. Try another sentence.
+  public class Main {
+      public static void main(String[] args) {
+          String text = "The quick brown fox";
+          int vowels = 0;
+          for (int i = 0; i < text.length(); i++) {
+              char c = Character.toLowerCase(text.charAt(i));
+              if ("aeiou".indexOf(c) >= 0) {
+                  vowels++;
+              }
+          }
+          System.out.println(vowels);
+      }
+  }
+eval: What is the value?
+  Character.isDigit('7') | false | 7 | '7'
+  Character.isLetter('!') | true | '!' | 0
+  Character.toUpperCase('b') | "B" | 'b' | 66
+  "aeiou".indexOf('e') | 2 | -1 | true
+  (char) ('a' + 2) | 99 | "ac" | 'b'
+  '7' - '0' | '7' | 70 | 55
+A `char` is a number underneath: `'a'` is 97, `'b'` is 98. That is why `'a' + 2` can be calculated, and why `'7' - '0'` gives the number 7.
+py: Read a line and print it backwards.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          String line = in.nextLine();
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          String line = in.nextLine();
+          String back = "";
+          for (int i = line.length() - 1; i >= 0; i--) {
+              back += line.charAt(i);
+          }
+          System.out.println(back);
+      }
+  }
+  ---
+  in: stone
+  out.trim().equals("enots") :: stone becomes enots
+  in: a b
+  out.trim().equals("b a") :: Works with a space
+py: Read a password and print `strong` if it has at least 10 characters, a digit and a capital letter. Otherwise print `weak`.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          String s = in.nextLine();
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          String s = in.nextLine();
+          boolean digit = false;
+          boolean capital = false;
+          for (int i = 0; i < s.length(); i++) {
+              char c = s.charAt(i);
+              if (Character.isDigit(c)) {
+                  digit = true;
+              }
+              if (Character.isUpperCase(c)) {
+                  capital = true;
+              }
+          }
+          System.out.println(s.length() >= 10 && digit && capital ? "strong" : "weak");
+      }
+  }
+  ---
+  in: BlueRiver27
+  out.trim().equals("strong") :: BlueRiver27 is strong
+  in: Short1
+  out.trim().equals("weak") :: Short1 is too short
+  in: nocapitals123
+  out.trim().equals("weak") :: No capital letter
+  in: NoDigitsInside
+  out.trim().equals("weak") :: No digit
+match: Match the code and its use.
+  `text.charAt(i)` = the character at position i
+  `Character.isLetter(c)` = asks whether c is a letter
+  `c - '0'` = turns a digit character into its number
+  `text.length() - 1` = the last position
+? Why does the loop run to `i < text.length()` and not `<=`? | The last position is length minus 1 | The first letter of a text does not count | It would be slower | charAt starts at 1 | With `<=` the program stops with StringIndexOutOfBoundsException.
+
+= Look back: loops inside loops | Combine text, loops and decisions.
+> A useful habit: build it in two steps. First write the inner part for one case and test it. Then put the outer loop around it.
+play: A histogram of letters. Change the word.
+  public class Main {
+      public static void main(String[] args) {
+          String word = "banana";
+          for (char c = 'a'; c <= 'z'; c++) {
+              int count = 0;
+              for (int i = 0; i < word.length(); i++) {
+                  if (word.charAt(i) == c) {
+                      count++;
+                  }
+              }
+              if (count > 0) {
+                  System.out.println(c + " " + "*".repeat(count));
+              }
+          }
+      }
+  }
+order: How do you build a nested loop safely?
+  Write the work for one single case
+  Test it with a fixed value
+  Put the outer loop around it
+  Replace the fixed value with the counter
+  Check the first and the last round
+py: Read a whole number and print the sum of its digits. Do it with `%` and `/` in a while loop.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int n = in.nextInt();
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int n = in.nextInt();
+          int sum = 0;
+          while (n > 0) {
+              sum += n % 10;
+              n /= 10;
+          }
+          System.out.println(sum);
+      }
+  }
+  ---
+  in: 472
+  out.trim().equals("13") :: 472 gives 13
+  in: 5
+  out.trim().equals("5") :: 5 gives 5
+  in: 1000
+  out.trim().equals("1") :: 1000 gives 1
+out: What does this print?
+  int count = 0;
+  for (int i = 1; i <= 4; i++) {
+      for (int j = i; j <= 4; j++) {
+          count++;
+      }
+  }
+  System.out.println(count);
+  ---
+  16
+  4
+  8
+  why: 4 + 3 + 2 + 1 rounds.
+match: Match the idea with the code.
+  the last digit of n = `n % 10`
+  n without its last digit = `n / 10`
+  a line of 20 dashes = `"-".repeat(20)`
+  the letter after c = `(char) (c + 1)`
+sort: Does it take one loop or two nested ones?
+  One loop: the sum of the numbers 1 to 100 ; a text backwards ; the digits of a number
+  Two loops: a times table with rows and columns ; all pairs of two numbers ; how often each letter occurs
+? In the histogram, where is `count` created, and why? | In the outer loop, so each letter starts at 0 | Before both loops, so that it is never lost again | In the inner loop, so it is always new | After both loops, to print it | Each letter needs its own fresh count.
+
+= Arrays | Keep many values of one kind together.
+An **array** is a row of values of the same type. Each place has a number, the **index**, and the first index is 0.
+```java
+int[] marks = {7, 9, 4};      // three values
+double[] prices = new double[5]; // five places, all 0.0
+```
+play: Read and change single places. Then ask for `marks[3]` and read the message.
+  public class Main {
+      public static void main(String[] args) {
+          int[] marks = {7, 9, 4};
+          System.out.println(marks[0]);
+          System.out.println(marks[2]);
+          marks[1] = 10;
+          System.out.println(marks[1]);
+          System.out.println("Places: " + marks.length);
+      }
+  }
+match: What does each one mean?
+  `int[] a` = a variable for a row of whole numbers
+  `new int[10]` = creates ten places, each with 0
+  `a[0]` = the first value
+  `a.length` = the number of places
+eval: What is the value?
+  int[] a = {5, 8, 2}; a[1] | 5 | 2 | 3
+  int[] a = {5, 8, 2}; a.length | 2 | 15 | 4
+  int[] a = {5, 8, 2}; a[a.length - 1] | 8 | 3 | 5
+  int[] a = new int[4]; a[3] | 4 | 3 | null
+  int[] a = {5, 8, 2}; a[0] + a[2] | 52 | 13 | 2
+py: Create an array `days` with the texts `Mon`, `Tue`, `Wed`. Change `Wed` to `Wednesday`. Then print the last value and the number of places.
+  public class Main {
+      public static void main(String[] args) {
+
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          String[] days = {"Mon", "Tue", "Wed"};
+          days[2] = "Wednesday";
+          System.out.println(days[days.length - 1]);
+          System.out.println(days.length);
+      }
+  }
+  ---
+  out.equals("Wednesday\n3\n") :: Prints Wednesday and 3
+  code.contains("String[] days") :: Creates the array `days`
+> The size of an array never changes. An index outside the array stops the program with `ArrayIndexOutOfBoundsException`.
+? An array has 6 places. What is the last index? | 5 | 6 | 7 | 0 | The indexes are 0 to 5.
+? What is in the places of `new boolean[3]`? | `false` | `true` | `0` | nothing, they cannot be read | Numbers start at 0, booleans at false, and objects such as String at null.
+? `String[] names = new String[2];` What does `names[0].length()` do? | It stops with a NullPointerException | It gives 0 | It gives 2 | Java refuses it before the program runs | The place holds null, so there is no text that could be asked.
+
+= Going through an array | Visit every value with for and for-each.
+With an index you reach every place. When you only need the values, the **for-each** loop is shorter: `for (int m : marks)` reads “for each m in marks”.
+play: Both loops print the same values.
+  public class Main {
+      public static void main(String[] args) {
+          int[] marks = {7, 9, 4, 10};
+          for (int i = 0; i < marks.length; i++) {
+              System.out.println("Place " + i + ": " + marks[i]);
+          }
+          int sum = 0;
+          for (int m : marks) {
+              sum += m;
+          }
+          System.out.println("Average: " + (double) sum / marks.length);
+      }
+  }
+sort: Which loop do you need?
+  for-each: add up all values ; print every name ; count the values above 10
+  for with an index: change the values in the array ; print each value with its place ; compare each value with the next one
+out: What does this print?
+  int[] a = {1, 2, 3};
+  for (int x : a) {
+      x = x * 10;
+  }
+  System.out.println(a[0] + " " + a[2]);
+  ---
+  10 30
+  1 30
+  10 3
+  why: It prints 1 3. In a for-each loop x is a copy of the value. To change the array, write a[i] = ...
+py: The array `temps` holds temperatures. Print the highest one. It must also work when all values are below zero.
+  public class Main {
+      public static void main(String[] args) {
+          int[] temps = {-8, -3, -12, -5};
+
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          int[] temps = {-8, -3, -12, -5};
+          int max = temps[0];
+          for (int t : temps) {
+              if (t > max) {
+                  max = t;
+              }
+          }
+          System.out.println(max);
+      }
+  }
+  ---
+  out.trim().equals("-3") :: Prints -3
+  code.contains("for") :: Uses a loop
+order: Find the largest value of an array.
+  Take the first value as the largest so far
+  Go through all the values
+  Compare each value with the largest so far
+  If it is larger, remember it
+  After the loop, print what you remembered
+match: Match the code and its meaning.
+  `for (String s : names)` = visits every text in names
+  `i < a.length` = stops before the index leaves the array
+  `a[i] = a[i] + 1` = changes the value in the array itself
+  `int max = a[0];` = a safe start for the largest value
+? Why is `int max = 0;` a bad start for the search? | If all values are below 0, the answer is wrong | max may not be 0 | 0 is not an int | The loop would not start, because max is not set yet | Start with a value that is really in the array.
+? What does `a.length` give for an empty array? | 0 | -1 | 1 | null | The loop then makes no rounds, and a[0] would stop the program.
+
+= Filling arrays | Read and calculate the values of an array.
+Often you know the size first and the values later. Create the array with `new`, then fill it in a loop.
+play: The square numbers. Change the formula.
+  import java.util.Arrays;
+
+  public class Main {
+      public static void main(String[] args) {
+          int[] squares = new int[8];
+          for (int i = 0; i < squares.length; i++) {
+              squares[i] = i * i;
+          }
+          System.out.println(Arrays.toString(squares));
+      }
+  }
+> Printing an array directly gives something like `[I@1b2c3d`. Use `Arrays.toString(a)` to see the values.
+py: First read how many numbers follow, then read that many whole numbers into an array. Print the array with `Arrays.toString`, and below it the values in reverse order, separated by spaces.
+  import java.util.Arrays;
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int n = in.nextInt();
+
+      }
+  }
+  ---
+  import java.util.Arrays;
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int n = in.nextInt();
+          int[] a = new int[n];
+          for (int i = 0; i < n; i++) {
+              a[i] = in.nextInt();
+          }
+          System.out.println(Arrays.toString(a));
+          for (int i = n - 1; i >= 0; i--) {
+              System.out.print(a[i] + " ");
+          }
+          System.out.println();
+      }
+  }
+  ---
+  in: 3 ; 4 ; 8 ; 15
+  lines[0].equals("[4, 8, 15]") :: Prints the array
+  lines[1].trim().equals("15 8 4") :: Prints it backwards
+  in: 1 ; 9
+  lines[0].equals("[9]") && lines[1].trim().equals("9") :: Works for a single number
+match: What does each call do?
+  `Arrays.toString(a)` = gives the values as text
+  `Arrays.sort(a)` = puts the values in order
+  `Arrays.fill(a, 7)` = writes 7 into every place
+  `Arrays.copyOf(a, 5)` = makes a new array with 5 places
+eval: What is the value?
+  int[] a = {3, 1, 2}; Arrays.sort(a); a[0] | 3 | 2 | 0
+  int[] a = new int[3]; Arrays.fill(a, 4); a[0] + a[2] | 4 | 12 | 0
+  Arrays.toString(new int[]{1, 2}) | "1, 2" | "[1,2]" | 12
+  Arrays.copyOf(new int[]{1, 2}, 4).length | 2 | 6 | 1
+out: What does this print?
+  int[] a = new int[5];
+  a[0] = 1;
+  for (int i = 1; i < a.length; i++) {
+      a[i] = a[i - 1] * 2;
+  }
+  System.out.println(a[4]);
+  ---
+  8
+  32
+  10
+  why: The values are 1, 2, 4, 8, 16.
+? Why does this last loop start at `i = 1`? | `a[i - 1]` needs a place before it | The array has no place 0 | Loops may not start at 0 | The first value is not a number | At i = 0 it would ask for a[-1].
+? What does `Arrays.sort(a)` give back? | Nothing, it changes `a` itself | A new sorted array | The smallest value | The number of changes it made | The method is void. `int[] b = Arrays.sort(a);` is refused.
+
+= Arrays are shared | Know when two names mean the same array.
+A variable does not hold the array itself. It holds a **reference**, which says where the array is. After `int[] b = a;` both names lead to the **same** array.
+play: Change `b` and look at `a`.
+  import java.util.Arrays;
+
+  public class Main {
+      public static void main(String[] args) {
+          int[] a = {1, 2, 3};
+          int[] b = a;
+          int[] c = a.clone();
+          b[0] = 99;
+          System.out.println(Arrays.toString(a));
+          System.out.println(Arrays.toString(b));
+          System.out.println(Arrays.toString(c));
+          System.out.println(a == b);
+          System.out.println(a == c);
+      }
+  }
+out: What does this print?
+  int[] x = {5, 6};
+  int[] y = x;
+  y[1] = 0;
+  System.out.println(x[1]);
+  ---
+  6
+  5
+  null
+  why: x and y are two names for one array.
+out: With plain numbers it is different. What does this print?
+  int x = 5;
+  int y = x;
+  y = 0;
+  System.out.println(x);
+  ---
+  0
+  null
+  50
+  why: An int variable holds the value itself. y got a copy.
+match: What does each comparison or call do?
+  `a == b` = asks whether both names lead to the same array
+  `Arrays.equals(a, b)` = asks whether the values are equal
+  `a.clone()` = makes a copy with the same values
+  `b = a` = gives the same array a second name
+sort: Is it shared or copied?
+  Shared, both names see a change: `int[] b = a;`
+  Copied, a change stays separate: `int[] b = a.clone();` ; `int y = x;` ; `int[] b = Arrays.copyOf(a, a.length);`
+py: `old` must stay as it is. Make a copy named `fresh`, put it in order from small to large, and print first `old`, then `fresh`.
+  import java.util.Arrays;
+
+  public class Main {
+      public static void main(String[] args) {
+          int[] old = {4, 1, 3};
+
+      }
+  }
+  ---
+  import java.util.Arrays;
+
+  public class Main {
+      public static void main(String[] args) {
+          int[] old = {4, 1, 3};
+          int[] fresh = old.clone();
+          Arrays.sort(fresh);
+          System.out.println(Arrays.toString(old));
+          System.out.println(Arrays.toString(fresh));
+      }
+  }
+  ---
+  out.equals("[4, 1, 3]\n[1, 3, 4]\n") :: `old` is unchanged, and `fresh` is in order
+  code.contains("fresh") :: The copy is named `fresh`
+? Two arrays hold the same three numbers, but were created separately. What is `a == b`? | `false` | `true` | 3 | an error | It compares the references. Use `Arrays.equals`.
+? You sort an array, and another part of the program is surprised. Why? | Both use the same array | Sorting deletes the values | The array became longer | Arrays cannot be sorted twice | Make a copy first if others still need the old order.
+
+= Look back: arrays | Create, fill, search and copy.
+play: Results of a race. Add a runner to both arrays.
+  public class Main {
+      public static void main(String[] args) {
+          String[] names = {"Aya", "Bo", "Cleo"};
+          double[] times = {13.2, 12.8, 14.1};
+          int best = 0;
+          for (int i = 1; i < times.length; i++) {
+              if (times[i] < times[best]) {
+                  best = i;
+              }
+          }
+          System.out.println("Winner: " + names[best] + " with " + times[best]);
+      }
+  }
+> Here the **index** of the best value is remembered, not the value. So you can look up the name in the other array. Two arrays that belong together are a sign that a class is missing. You will write one in the next category.
+match: Which mistake causes which message?
+  `a[a.length]` = Index 3 out of bounds for length 3
+  `int[] a; a[0] = 1;` = variable a might not have been initialized
+  `int[] a = {1, 2.5};` = possible lossy conversion from double to int
+  `a.length()` = cannot find symbol: method length()
+py: `marks` holds points from 0 to 20. Print three lines: the average with one digit, how many marks are above 10, and the index of the first 20, or -1 if there is none.
+  public class Main {
+      public static void main(String[] args) {
+          int[] marks = {8, 15, 20, 11, 20, 4};
+
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          int[] marks = {8, 15, 20, 11, 20, 4};
+          int sum = 0;
+          int above = 0;
+          int first = -1;
+          for (int i = 0; i < marks.length; i++) {
+              sum += marks[i];
+              if (marks[i] > 10) {
+                  above++;
+              }
+              if (marks[i] == 20 && first < 0) {
+                  first = i;
+              }
+          }
+          System.out.printf("%.1f%n", (double) sum / marks.length);
+          System.out.println(above);
+          System.out.println(first);
+      }
+  }
+  ---
+  lines[0].equals("13.0") :: The average is 13.0
+  lines[1].equals("4") :: Four marks are above 10
+  lines[2].equals("2") :: The first 20 is at index 2
+order: Look up something in two arrays that belong together.
+  Create both arrays with the same order
+  Search the right index in the first one
+  Remember this index
+  Use the same index in the second array
+out: What does this print?
+  int[] a = {1, 2, 3, 4};
+  int t = a[0];
+  for (int i = 0; i < a.length - 1; i++) {
+      a[i] = a[i + 1];
+  }
+  a[a.length - 1] = t;
+  System.out.println(a[0] + "" + a[1] + a[2] + a[3]);
+  ---
+  1234
+  4123
+  2344
+  why: It prints 2341. Every value moves one place to the left, and the first goes to the end.
+? Why does this loop run only to `a.length - 1`? | It reads `a[i + 1]`, which must still exist | The last value is always 0 | Otherwise the loop would start again at index 0 | Arrays end one place early | At the last index there is no next place.
+? Which is the safest way to compare the content of two arrays? | `Arrays.equals(a, b)` | `a == b` | `a.equals(b)` | `a.length == b.length` | For arrays, `a.equals(b)` only compares the references, just like ==.
+
+= Tables | Use arrays with two dimensions.
+An array can hold arrays. `int[][] grid = new int[3][4];` is a table with 3 rows and 4 columns. `grid[1][2]` is row 1, column 2, both counted from 0.
+play: The seats of a small hall. Book another seat.
+  public class Main {
+      public static void main(String[] args) {
+          char[][] seats = new char[3][6];
+          for (int r = 0; r < seats.length; r++) {
+              for (int c = 0; c < seats[r].length; c++) {
+                  seats[r][c] = '.';
+              }
+          }
+          seats[1][2] = 'X';
+          seats[1][3] = 'X';
+          for (char[] row : seats) {
+              System.out.println(new String(row));
+          }
+      }
+  }
+eval: What is the value? Here `int[][] g = {{1, 2, 3}, {4, 5, 6}};`
+  int[][] g = {{1, 2, 3}, {4, 5, 6}}; g[1][0] | 2 | 5 | 1
+  int[][] g = {{1, 2, 3}, {4, 5, 6}}; g.length | 3 | 6 | 5
+  int[][] g = {{1, 2, 3}, {4, 5, 6}}; g[0].length | 2 | 6 | 1
+  int[][] g = {{1, 2, 3}, {4, 5, 6}}; g[1][2] - g[0][2] | 6 | 1 | 9
+match: Match the code and its meaning.
+  `g.length` = the number of rows
+  `g[0].length` = the number of columns in the first row
+  `g[2]` = the whole third row
+  `Arrays.deepToString(g)` = the whole table as text
+py: Print the sum of each row of `sales`, one per line, and then the sum of everything.
+  public class Main {
+      public static void main(String[] args) {
+          int[][] sales = {{3, 5, 2}, {1, 1, 9}, {4, 0, 6}};
+
+      }
+  }
+  ---
+  public class Main {
+      public static void main(String[] args) {
+          int[][] sales = {{3, 5, 2}, {1, 1, 9}, {4, 0, 6}};
+          int all = 0;
+          for (int[] row : sales) {
+              int sum = 0;
+              for (int x : row) {
+                  sum += x;
+              }
+              System.out.println(sum);
+              all += sum;
+          }
+          System.out.println(all);
+      }
+  }
+  ---
+  out.equals("10\n11\n10\n31\n") :: Prints 10, 11, 10 and 31
+  code.contains("for") :: Calculates with loops
+out: The rows may have different lengths. What does this print?
+  int[][] t = {{1}, {2, 3}, {4, 5, 6}};
+  int n = 0;
+  for (int[] row : t) {
+      n += row.length;
+  }
+  System.out.println(n + " " + t[2][0]);
+  ---
+  3 4
+  6 5
+  9 4
+  why: 1 + 2 + 3 places. Row 2 starts with 4.
+? How do you visit one **column** c of a table? | Keep c fixed and loop over the rows | Keep the row fixed and loop over c | Use a for-each loop over `g[c]` | Write `g[][c]` | `for (int r = 0; r < g.length; r++) ... g[r][c]`
+? Why write `seats[r].length` and not 6? | It stays right when the size changes | 6 is not an int | It is shorter | Java refuses fixed numbers in loops | One place to change instead of many.
+
+= Sorting by hand | Understand how values get into order.
+In real programs you call `Arrays.sort`. Doing it once yourself trains loops and indexes. **Selection sort**: find the smallest value, put it first, then repeat with the rest.
+play: Print the array inside the outer loop to watch it work.
+  import java.util.Arrays;
+
+  public class Main {
+      public static void main(String[] args) {
+          int[] a = {5, 2, 8, 1, 9};
+          for (int i = 0; i < a.length - 1; i++) {
+              int min = i;
+              for (int j = i + 1; j < a.length; j++) {
+                  if (a[j] < a[min]) {
+                      min = j;
+                  }
+              }
+              int t = a[i];
+              a[i] = a[min];
+              a[min] = t;
+              System.out.println(Arrays.toString(a));
+          }
+      }
+  }
+order: Swap the values of `a[i]` and `a[k]`.
+  Keep `a[i]` in a helper variable `t`
+  Copy `a[k]` into `a[i]`
+  Copy `t` into `a[k]`
+  Both places now hold the value of the other
+out: What goes wrong without the helper variable?
+  int a = 1;
+  int b = 2;
+  a = b;
+  b = a;
+  System.out.println(a + " " + b);
+  ---
+  2 1
+  1 2
+  1 1
+  why: After a = b the old value of a is lost, so both are 2.
+match: What is each variable for in the selection sort?
+  `i` = the place that is being filled
+  `j` = looks at each value after i
+  `min` = the index of the smallest value so far
+  `t` = keeps one value safe during the swap
+py: Put the values of `a` in order from **large to small**, without `Arrays.sort`. Print the result with `Arrays.toString`.
+  import java.util.Arrays;
+
+  public class Main {
+      public static void main(String[] args) {
+          int[] a = {3, 9, 1, 7};
+
+          System.out.println(Arrays.toString(a));
+      }
+  }
+  ---
+  import java.util.Arrays;
+
+  public class Main {
+      public static void main(String[] args) {
+          int[] a = {3, 9, 1, 7};
+          for (int i = 0; i < a.length - 1; i++) {
+              for (int j = i + 1; j < a.length; j++) {
+                  if (a[j] > a[i]) {
+                      int t = a[i];
+                      a[i] = a[j];
+                      a[j] = t;
+                  }
+              }
+          }
+          System.out.println(Arrays.toString(a));
+      }
+  }
+  ---
+  out.trim().equals("[9, 7, 3, 1]") :: Prints [9, 7, 3, 1]
+  !code.contains("Arrays.sort(") :: Does not call `Arrays.sort`
+? After the first round of selection sort, what is sure? | The smallest value is in the first place | The whole array is in order | The largest value is in the last place | The first two values are in order | Each round puts one more value in its final place.
+? An array has 1000 values. Roughly how many comparisons does selection sort make? | 500,000 | 1,000 | 2,000 | 10 | 999 + 998 + ... + 1. That is why real programs use better methods.
+? Why call `Arrays.sort` in real programs? | It is tested and much faster for large arrays | It sorts only numbers | It is the only way to put values in order in Java | It leaves the array unchanged | Later in the course you will learn how the fast methods work.
+
+= Counting with arrays | Use values as indexes.
+When values are small whole numbers, they can be indexes themselves. One array of counters replaces many `if` lines.
+play: How often did each number of a die come up?
+  public class Main {
+      public static void main(String[] args) {
+          int[] rolls = {3, 6, 1, 3, 2, 6, 6, 5};
+          int[] count = new int[7];
+          for (int r : rolls) {
+              count[r]++;
+          }
+          for (int i = 1; i <= 6; i++) {
+              System.out.println(i + ": " + "#".repeat(count[i]));
+          }
+      }
+  }
+> `new int[7]` has the indexes 0 to 6. Place 0 stays unused, so that roll 6 has a place of its own.
+out: What does this print?
+  int[] count = new int[3];
+  for (int v : new int[]{2, 0, 2, 2}) {
+      count[v]++;
+  }
+  System.out.println(count[0] + " " + count[1] + " " + count[2]);
+  ---
+  2 0 2
+  1 1 3
+  0 2 2
+  why: 0 occurs once, 1 never and 2 three times.
+py: Read a word in small letters. Print the letter that occurs most often. If several are equally frequent, print the one that comes first in the alphabet. Hint: `c - 'a'` is 0 for a, 1 for b and so on.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          String word = in.nextLine();
+          int[] count = new int[26];
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          String word = in.nextLine();
+          int[] count = new int[26];
+          for (char c : word.toCharArray()) {
+              count[c - 'a']++;
+          }
+          int best = 0;
+          for (int i = 1; i < 26; i++) {
+              if (count[i] > count[best]) {
+                  best = i;
+              }
+          }
+          System.out.println((char) ('a' + best));
+      }
+  }
+  ---
+  in: banana
+  out.trim().equals("a") :: banana gives a
+  in: letter
+  out.trim().equals("e") :: letter gives e, because e comes before t
+  in: zoo
+  out.trim().equals("o") :: zoo gives o
+match: Which size does the counter array need?
+  the numbers of a die, 1 to 6 = `new int[7]`
+  the letters a to z = `new int[26]`
+  the digits 0 to 9 = `new int[10]`
+  the months 1 to 12 = `new int[13]`
+eval: What is the value?
+  'c' - 'a' | 3 | 'c' | 99
+  (char) ('a' + 25) | 'y' | 122 | "a25"
+  "hello".toCharArray().length | 4 | 1 | 6
+? A value is 7 and the counter array has 7 places. What happens at `count[7]++`? | The program stops: index 7 is outside | Place 0 is counted | The array grows by one place and counts it | Nothing, the line is skipped | The indexes end at 6.
+? When does this trick not work? | When the values are texts or very large numbers | When there are more than ten values in the whole array | When a value occurs twice | When the array is sorted | For texts you will use a Map, in Stage 2.
+
+= Searching | Find values, also in a sorted array.
+In an unsorted array you must look at every place. In a **sorted** array you can halve: look at the middle, and then only at the half where the value must be. This is **binary search**.
+play: Count the steps for other targets.
+  public class Main {
+      public static void main(String[] args) {
+          int[] a = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+          int target = 23;
+          int low = 0;
+          int high = a.length - 1;
+          int steps = 0;
+          while (low <= high) {
+              steps++;
+              int mid = (low + high) / 2;
+              if (a[mid] == target) {
+                  System.out.println("Found at " + mid + " after " + steps + " steps");
+                  break;
+              } else if (a[mid] < target) {
+                  low = mid + 1;
+              } else {
+                  high = mid - 1;
+              }
+          }
+      }
+  }
+order: One round of the binary search, when the target is larger than the middle.
+  Calculate the middle index
+  Look at the value there
+  See that it is too small
+  Move `low` to the place after the middle
+  Start the next round with the upper half
+match: How many steps at most?
+  binary search in 1,000 values = about 10
+  binary search in 1,000,000 values = about 20
+  looking at each of 1,000 values = 1,000
+  binary search in 1 value = 1
+py: Read a number and print its index in `a`, or `-1` if it is not there. Look at every place, with a for loop.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int target = in.nextInt();
+          int[] a = {40, 10, 30, 10};
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int target = in.nextInt();
+          int[] a = {40, 10, 30, 10};
+          int found = -1;
+          for (int i = 0; i < a.length; i++) {
+              if (a[i] == target) {
+                  found = i;
+                  break;
+              }
+          }
+          System.out.println(found);
+      }
+  }
+  ---
+  in: 30
+  out.trim().equals("2") :: 30 is at index 2
+  in: 10
+  out.trim().equals("1") :: 10 is first at index 1
+  in: 7
+  out.trim().equals("-1") :: 7 is not there
+sort: Which search is right?
+  Binary search: a sorted array with a million values ; a printed dictionary
+  Looking at every place: an unsorted array ; five values in any order
+? Binary search is used on an unsorted array. What can happen? | It may miss a value that is there | It sorts the array first | It finds everything, only slower | Java refuses the program | The search throws away a half in which the value may be.
+? Why is `-1` used for “not found”? | No index can be -1 | -1 is easier to type | The array has a place -1 | It means the value is negative | `indexOf` of String does the same.
+
+= Look back: working through arrays | Solve a complete task with arrays.
+A larger task becomes easy when you cut it into steps. Write the steps as comments first. Then fill in the code under each comment.
+play: Read the comments first, then the code.
+  public class Main {
+      public static void main(String[] args) {
+          // the points of four players in three rounds
+          String[] names = {"Ana", "Ben", "Cem", "Dua"};
+          int[][] points = {{5, 7, 3}, {9, 2, 6}, {4, 4, 9}, {8, 8, 1}};
+          // add up each player
+          int[] total = new int[names.length];
+          for (int p = 0; p < names.length; p++) {
+              for (int x : points[p]) {
+                  total[p] += x;
+              }
+          }
+          // find the highest total
+          int max = total[0];
+          for (int t : total) {
+              max = Math.max(max, t);
+          }
+          // print all who reached it
+          for (int p = 0; p < names.length; p++) {
+              if (total[p] == max) {
+                  System.out.println(names[p] + " " + total[p]);
+              }
+          }
+      }
+  }
+order: How do you solve a larger task?
+  Say in your own words what goes in and what comes out
+  Work through a small example by hand
+  Write the steps as comments
+  Write the code for one step and test it
+  Go on with the next step
+py: Read a line with whole numbers, separated by spaces. Print the numbers without repetitions, in the order in which they first appear, separated by spaces.
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          String[] parts = in.nextLine().split(" ");
+
+      }
+  }
+  ---
+  import java.util.Scanner;
+
+  public class Main {
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          String[] parts = in.nextLine().split(" ");
+          String result = "";
+          for (int i = 0; i < parts.length; i++) {
+              boolean seen = false;
+              for (int j = 0; j < i; j++) {
+                  if (parts[j].equals(parts[i])) {
+                      seen = true;
+                  }
+              }
+              if (!seen) {
+                  result += parts[i] + " ";
+              }
+          }
+          System.out.println(result.trim());
+      }
+  }
+  ---
+  in: 3 5 3 8 5
+  out.trim().equals("3 5 8") :: 3 5 3 8 5 gives 3 5 8
+  in: 7
+  out.trim().equals("7") :: A single number
+  in: 1 1 1
+  out.trim().equals("1") :: The same number three times
+match: Which tool fits the task?
+  all values in order = `Arrays.sort`
+  how often each digit occurs = an array of ten counters
+  a table of points = an array of arrays
+  is it in a large sorted array? = binary search
+out: What does this print?
+  int[] a = {4, 4, 2};
+  int[] b = a;
+  Arrays.sort(b);
+  System.out.println(Arrays.toString(a) + " " + (a == b));
+  ---
+  [4, 4, 2] true
+  [4, 4, 2] false
+  [2, 4, 4] false
+  why: It prints [2, 4, 4] true. Both names lead to one array, so sorting b sorts a as well.
+? Your result is wrong, and you do not see why. What helps most? | Print the values in between and compare them with your example | Write the whole program again from the start, without looking | Add more loops | Change lines until it works | A small example that you worked out by hand shows the step that goes wrong.
+? What was the sign that two arrays belong in a class? | The same index always means the same player | One of them has two dimensions, the other one | Both hold numbers | They have different lengths | The next category shows how to keep things together that belong together.

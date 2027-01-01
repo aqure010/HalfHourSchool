@@ -2,7 +2,7 @@
 import { $, $$, esc, rich, shuffle, bare, tongueAttr } from './ui.js';
 import { drills } from './words.js';
 import { labs } from './labs.js';
-import { editorHtml, bindEditor, runInto, outputHtml, testsHtml, webOut, warm } from './python.js';
+import { editorHtml, bindEditor, runInto, outputHtml, testsHtml, webOut, warm } from './python.js'; import { warmJava } from './java.js';
 const say = (el, ok, msg) => { const f = $('.afb', el); f.className = `afb fb ${ok ? 'ok' : 'no'}`; f.innerHTML = msg; f.hidden = false; };
 const shell = (kind, ask, inner) => `<section class="card act" data-act><p class="kind">${kind}</p><h3>${rich(ask)}</h3>${inner}<div class="afb fb" role="status" hidden></div></section>`;
 export const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play', 'voc', 'build', 'spell', 'gap']);
@@ -25,14 +25,14 @@ export const html = {
   lab: b => shell('Lab', labs[b.name].title, `<div class="labbox"></div>`),
 };
 
-const code = (el, b) => { const t = bindEditor(el, b.web), d = drafts(b), box = $('.pybox', el), inp = $('.inp', el), saved = d.get(); if (saved) { t.value = saved; t.dispatchEvent(new Event('input')); } t.addEventListener('input', () => d.set(t.value)); if (!b.web) t.addEventListener('focus', warm, { once: true }); let width = b.widths?.[0]; $$('.widths .chip', el).forEach(c => c.onclick = () => { width = +c.dataset.w; $$('.widths .chip', el).forEach(x => x.setAttribute('aria-pressed', x === c)); $('.run', el).click(); }); $('.reset', el).onclick = () => { t.value = b.code; t.dispatchEvent(new Event('input')); d.drop(); box.hidden = true; $('.webview', el)?.remove(); }; const run = async () => { const r = await runInto(box, { src: t.value, inputs: inp ? inp.value.split('\n') : [], setup: b.setup, web: b.web, width }, $('.run', el)); if (r) box.innerHTML = outputHtml(r); return r; }; $('.run', el).onclick = run; return { t, box, run }; };
+const code = (el, b) => { const t = bindEditor(el, b.web), d = drafts(b), box = $('.pybox', el), inp = $('.inp', el), saved = d.get(); if (saved) { t.value = saved; t.dispatchEvent(new Event('input')); } t.addEventListener('input', () => d.set(t.value)); if (!b.web) t.addEventListener('focus', warm, { once: true }); let width = b.widths?.[0]; $$('.widths .chip', el).forEach(c => c.onclick = () => { width = +c.dataset.w; $$('.widths .chip', el).forEach(x => x.setAttribute('aria-pressed', x === c)); $('.run', el).click(); }); $('.reset', el).onclick = () => { t.value = b.code; t.dispatchEvent(new Event('input')); d.drop(); box.hidden = true; $('.webview', el)?.remove(); t.$java?.clear(); }; const run = async () => { const r = await runInto(box, { src: t.value, inputs: inp ? inp.value.split('\n') : [], setup: b.setup, web: b.web, width }, $('.run', el)); if (r) box.innerHTML = outputHtml(r); return r; }; $('.run', el).onclick = run; return { t, box, run }; };
 export const bind = {
   eval(el, b, done) { bind.blank(el, { x: b.x.map(([c, a]) => ['', a]) }, done); },
-  out(el, b, done) { $$('.chip', el).forEach(c => c.onclick = () => { const ok = +c.dataset.i === b.a; $$('.chip', el).forEach(x => x.setAttribute('aria-pressed', x === c)); say(el, ok, ok ? `<strong>Right.</strong>${b.why ? ` ${rich(b.why)}` : ''}` : 'Not that. Go through it line by line, as Python does.'); if (ok) done(); }); },
+  out(el, b, done) { $$('.chip', el).forEach(c => c.onclick = () => { const ok = +c.dataset.i === b.a; $$('.chip', el).forEach(x => x.setAttribute('aria-pressed', x === c)); say(el, ok, ok ? `<strong>Right.</strong>${b.why ? ` ${rich(b.why)}` : ''}` : 'Not that. Go through it line by line, as the computer does.'); if (ok) done(); }); },
   play(el, b, done) { const c = code(el, b), go = $('.run', el).onclick; $('.run', el).onclick = async () => { const r = await go(); if (r && !r.err) done(); }; },
   py(el, b, done) {
     const { t, box } = code(el, b); $('.model', el).onclick = () => { box.hidden = false; box.innerHTML = `<p class="small">One way to do it. Close it and write your own.</p><pre class="code"><code>${esc(b.sol)}</code></pre>`; };
-    $('.check', el).onclick = async () => { const r = await runInto(box, { src: t.value, tests: b.tests, setup: b.setup, web: b.web }, $('.check', el)); if (!r) return; const ok = r.tests.every(x => x.ok); box.innerHTML = `<p><strong>${ok ? 'It works.' : 'Not yet.'}</strong></p>${testsHtml(r.tests, r.pics)}${r.web ? `<div class="webout">${webOut(r)}</div>` : ''}`; if (ok) done(); };
+    $('.check', el).onclick = async () => { const r = await runInto(box, { src: t.value, tests: b.tests, setup: b.setup, web: b.web }, $('.check', el)); if (!r) return; if (r.java && r.errors.length) { box.innerHTML = outputHtml(r); return; } const ok = r.tests.every(x => x.ok); box.innerHTML = `<p><strong>${ok ? 'It works.' : 'Not yet.'}</strong></p>${testsHtml(r.tests, r.pics)}${r.web ? `<div class="webout">${webOut(r)}</div>` : ''}`; if (ok) done(); };
   },
   sort(el, b, done) {
     const ans = Array(b.x.length).fill(-1);

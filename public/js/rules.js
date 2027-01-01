@@ -4,7 +4,7 @@ export const TERMS_VERSION = '2026-12-29';
 // last: the newest category with lessons. gate: nothing after this category opens until its exam is passed (0 = no gate).
 export const RULES = {
   'quranic-arabic': { last: 64, gate: 3 },
-  ai: { last: 12, gate: 0 }, python: { last: 12, gate: 0 }, html: { last: 8, gate: 0 }, urdu: { last: 24, gate: 0 }, turkish: { last: 16, gate: 0 }, spanish: { last: 16, gate: 0 }, japanese: { last: 17, gate: 0 }, italian: { last: 16, gate: 0 }, chinese: { last: 16, gate: 0 }, korean: { last: 16, gate: 0 }, french: { last: 16, gate: 0 }, german: { last: 16, gate: 0 }, russian: { last: 16, gate: 0 },
+  ai: { last: 12, gate: 0 }, python: { last: 12, gate: 0 }, html: { last: 8, gate: 0 }, urdu: { last: 24, gate: 0 }, turkish: { last: 16, gate: 0 }, spanish: { last: 16, gate: 0 }, japanese: { last: 17, gate: 0 }, italian: { last: 16, gate: 0 }, chinese: { last: 16, gate: 0 }, korean: { last: 16, gate: 0 }, french: { last: 16, gate: 0 }, german: { last: 16, gate: 0 }, russian: { last: 16, gate: 0 }, java: { last: 2, gate: 0 },
 };
 const Q = RULES['quranic-arabic'];
 export const ALOUD_NEEDED = 3;        // read-aloud passages in the fluency gate
