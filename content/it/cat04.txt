@@ -1,0 +1,682 @@
+= What a help desk is for | Understand the work, and the people who call.
+The **help desk** (or service desk) is the one place to which everybody can turn with an IT problem. The goal is not to repair computers. The goal is that **people can work again**. Sometimes that means a repair, and sometimes a loaned laptop and a repair later.
+Most help desks have **levels**. The first takes every call and solves what is frequent. The second knows more about certain systems. The third are specialists or the maker.
+match: Which level solves it?
+  Unlock an account after too many attempts = first level
+  A program crashes for all since the update = second level, with the responsible team
+  A fault in the maker's program itself = third level, the maker
+  “How do I turn on subtitles?” = first level, or a guide to help oneself
+sort: Is it an incident or a request?
+  Incident, something is broken: “The mail has not come since ten.” ; “My screen is black.”
+  Request, something is wanted: “I need a second screen.” ; “Please create an account for Ms. Cole.”
+order: What happens to a call?
+  Receive it, and write down who and what
+  Judge how urgent it is
+  Solve it, or hand it on with good notes
+  Check with the user that it works
+  Close it
+spot: Which sentences belong on a help desk?
+  * “That sounds annoying, right before your meeting. Let us see what gets you going first.” :: He understands the situation, and the goal.
+  “Well, what did you do this time?”
+  * “I will give this to the network team, with everything that we have tested. You will hear from us by two.” :: The user knows how it goes on.
+  “That is not my department.”
+? A laptop is broken, and its owner has to give a talk in ten minutes. What do you do? | Lend him a device, and repair his afterward | Begin with a complete check of his laptop | Ask him to postpone the talk by one day | Show him in the manual how he can do it himself | The goal is that he can work.
+? Why should everybody report to one place, and not to “the nice colleague in IT”? | So that nothing gets lost, and patterns are seen | So that the nice colleague may go home earlier | So that the reports are longer than before | So that only the boss knows about the faults | Ten people with the same fault are only noticed if they report in one place.
+
+= Talking with people under stress | Listen, ask, and explain without jargon.
+Whoever calls has a problem, and often feels stupid as well. Let them finish. Repeat in your own words what you understood. Ask **open** questions first (“What happens when ...?”) and then **closed** ones (“Is the light on?”). Say what you are going to do, and how long it will take.
+match: Translate it for the user.
+  “The DHCP lease has expired.” = “Your computer lost its place in the network. I am getting it a new one.”
+  “Flush the cache.” = “The computer remembers something old. I am making it forget.”
+  “It is a known bug.” = “It is not your fault. The maker is repairing it. Until then, do it like this.”
+  “We have an outage.” = “Mail is down for everybody. We are working on it.”
+sort: Open or closed question?
+  Open: “What do you see on the screen?” ; “What did you do before that?”
+  Closed: “Is the cable plugged in?” ; “Does it happen in other programs too?”
+order: An angry caller.
+  Let him finish speaking
+  Show that you understood what it means for him
+  Ask for the facts
+  Say what you will do now, and by when
+  Keep this promise, even if there is nothing new yet
+spot: Which sentences make it worse?
+  * “Calm down.” :: This has never calmed anybody down.
+  “I can see why this is urgent.”
+  * “Nobody else has this problem.” :: It sounds like: it is your fault.
+  * “That cannot be.” :: It is so for him. Ask to see it.
+? A user says: “I did not change anything.” Later you find a new program. How do you react? | Say what you found, without blaming him | Ask him why he did not tell the truth | Write in the ticket that he cannot be trusted | Say nothing, and remove it without a word | Many do not know that this is a change. Next time he will tell you sooner.
+? You do not know the answer. What do you say? | “I will find out, and call you by three.” | “That cannot be solved, unfortunately.” | “You must have done something wrong.” | “Try again tomorrow, it may be gone.” | And then really call at three.
+
+= Writing a good ticket | Write so that somebody else can go on at once.
+A **ticket** holds the story of one problem: who, what, since when, what was tested, what helped. Write for a colleague who has never heard of it, and for yourself in three months.
+match: Which part of the ticket is it?
+  “Ms. Cole, room 214, PC-31” = who and where
+  “Excel closes when she saves to drive F:” = what exactly happens
+  “Since this morning, after the update” = since when
+  “Saving to C: works. Same with her colleague.” = what was tested
+  “Drive F: was full. 40 GB freed.” = cause and solution
+sort: A good title or a bad one?
+  Good: “Excel closes when saving to F:” ; “Wi-Fi drops in room 3, all devices”
+  Bad: “Problem!!!” ; “Computer broken” ; “Urgent, please help”
+spot: What is missing in this ticket: “Printer does not work. Please repair.”?
+  * Which printer, and where it is :: There are 30.
+  * What happens: message, nothing, or a bad picture? :: Each leads to another cause.
+  How much the paper costs
+  * One person or all of them? :: This tells you where to look.
+order: Bring the sentences into the order of a good note.
+  “User cannot open the folder Projects, message: access denied.”
+  “Her colleague can open it. She has been in the department since Monday.”
+  “She was missing in the group Projects-Read.”
+  “Added to the group, logged in again, works. Confirmed by the user.”
+term: Attach the facts to a ticket. Write the name of the computer, and the output of `ping files`, into the file `ticket.txt`.
+  node: files = 192.168.1.10, down
+  do: hostname > ticket.txt
+  do: ping files >> ticket.txt
+  do: type ticket.txt
+  goal: has C:\Users\mona\ticket.txt ~ PC-07 :: The name of the computer is in it
+  goal: has C:\Users\mona\ticket.txt ~ unreachable :: The result of the test is in it
+? What must never be in a ticket? | Passwords and private remarks about people | The exact words of the error message | The name of the computer in question | The steps that did not help with it | Many can read tickets, often for years.
+? Why write down also what did **not** help? | The next person need not test it again | The ticket should look like a lot of work | The user wants to read it in the evening | The system demands a certain number of words | Ruled out is ruled out.
+
+= Priority | Decide what comes first.
+Not the loudest call comes first. Two questions decide: how many are affected, and how bad it is (**impact**), and how long it can wait (**urgency**). Together they give the **priority**. Often, a time by which one has to react is promised for it in an **SLA** (service level agreement).
+|  |Urgent|Can wait
+|Many affected, or something vital|P1, at once|P2
+|One person cannot work|P2|P3
+|Small nuisance|P3|P4
+sort: Which priority?
+  P1: nobody in the company can receive mail ; the cash desks of all the shops are down
+  P2: one accountant cannot log in, and the payroll is due today
+  P4: one desktop background is the wrong color
+order: Four calls at the same moment. In which order?
+  The server with all the files does not answer
+  A nurse cannot open the patient plan on the ward
+  A salesman's second screen flickers
+  A user would like another mouse
+match: What does the word mean?
+  Impact = how many, and how badly
+  Urgency = how long it can wait
+  SLA = what has been promised, with times
+  Escalation = handing on, or up, when it takes too long or needs more
+spot: What distorts the priority?
+  * The caller is the boss's brother-in-law. :: It is the work that counts.
+  The payroll has to be finished today.
+  * “I like this kind of task.” :: The pleasant ones get done, and the others lie there.
+  * Ten tickets about the same fault are treated as ten small ones. :: Together, they are one large one.
+? The boss calls: his tablet does not play music. At the same time, the warehouse cannot print labels. What do you do? | Warehouse first, and give the boss a time | The boss first, since he pays all the salaries | Both at once, half an hour with each of them | Nothing, until somebody calls for the second time | Say kindly what you are doing right now, and why.
+? You promised an answer in four hours, and you will not make it. What do you do? | Report before the time is up, with a new time | Close the ticket, and open a new one for it | Wait until the user calls and asks about it | Answer quickly with something that may not be true | A broken promise is less bad if it is announced.
+
+= Look back: the help desk | Handle a whole morning of calls.
+match: What is it?
+  “I need access to the folder Sales.” = a request that the owner of the folder must approve
+  “Nobody on floor 2 has internet.” = an incident for many: one ticket, high priority
+  “How do I make a table?” = a question for which there should be a guide
+  “I clicked on a strange link.” = a security incident: at once
+sort: Solve it yourself, or hand it on?
+  Yourself: printer queue is stuck ; account is locked
+  Hand on: the database server is down ; the same fault in all the branches
+order: Hand a ticket on to the second level.
+  Check whether everything simple has been tested
+  Write down the steps and results
+  Say what you suspect, and what you do not know
+  Hand it to the right team
+  Tell the user who will get in touch, and when
+spot: What is good in this note: “PC-12, room 3. No sound since the update last night. Headphones at PC-13 work. Driver from March reinstalled, sound works, user confirmed.”?
+  * It names the device and the place. :: One can find it.
+  * It separates the fault from the cause. :: The headphones were fine, and it was the driver.
+  It is written in capital letters.
+  * It says how it ended. :: And that the user confirmed it.
+blank: Choose the right word.
+  Something is broken: an [incident]. | request | budget
+  Somebody wants something new: a [request]. | disaster | driver
+  The promised time is in the [SLA]. | SSID | BIOS
+  Passing on to somebody with more knowledge is an [escalation]. | installation | encryption
+term: The caller says: “My computer no longer finds the server.” While you are talking, test name and connection. Then hand in which one is broken: `name` or `connection`.
+  net: dns = 192.168.1.200, mode = dhcp
+  do: ping files
+  do: ping 192.168.1.10
+  do: answer name
+  goal: ran ^(ping|nslookup) files :: You tested the name
+  goal: ran ^ping 192\.168\.1\.10 :: You tested the address
+  goal: answer name :: The name is the problem
+? Seven people report slow mail within ten minutes. What do you do first? | Open one main ticket, and inform everybody | Repair the seven computers one after another | Ask each of the seven to restart twice | Answer only the first, since he came first | Then nobody else has to call, and you have time for the cause.
+? After the repair, you close the ticket without asking. What is the risk? | The user may still have the problem | The ticket may be deleted by the system | The next ticket may get the same number | The repair may be undone automatically | It takes one sentence: “Does it work again for you?”
+
+= Six steps | Find causes with a method, and not by luck.
+Many exams and many companies use the same six steps. They look simple. Most people skip step 1 and step 6.
+order: The six steps.
+  Identify the problem: ask, look, what has changed?
+  Form a theory of the probable cause, the simplest first
+  Test the theory
+  Make a plan, and carry out the repair
+  Check that everything works, and prevent it from coming back
+  Document it
+match: Which step is this?
+  “When did it last work?” = identify the problem
+  “I think the cable is loose.” = form a theory
+  “With another cable it works.” = test the theory
+  “The cables now run under the floor, so that nobody trips over them.” = prevent it from coming back
+  “Cable in room 3 replaced on March 2.” = document
+sort: A theory that one can test, or only an opinion?
+  Can be tested: “The printer has lost its address.” ; “The disk is full.”
+  Only an opinion: “The computer does not like me.” ; “It is probably the internet, somehow.”
+spot: In which step did something go wrong?
+  * “I installed Windows again. Afterward the sound still did not work.” :: No theory was tested. The loudspeaker was switched off.
+  “With a second pair of headphones there is sound. So it is the headphones.”
+  * “It works again. I do not know why.” :: Then it will come back. Write down at least what you did.
+  * “I changed three settings, and then it worked.” :: Which one was it?
+? Your theory was wrong. What have you gained? | One cause fewer, and a step forward | Nothing, so one begins again at the start | Proof that the computer cannot be repaired | A reason to hand it on right away | Each test that says no makes the circle smaller.
+? Why the simplest cause first? | It is the most frequent, and is tested quickly | It is always the right one in the end | The user would be offended by the difficult one | The difficult causes need an approval in writing | Is it plugged in? Is it on? Is it the right one?
+
+= What has changed? | Use the strongest question of all.
+A thing that worked yesterday and does not today has a reason in between: an **update**, a new device, a password that ran out, a full disk, a cable, a move. Ask the user, and look for yourself: the Event Viewer, the list of installed updates, and the notes of changes know more than people remember.
+match: What could have changed?
+  Since Monday after the weekend = an update, or work on the building
+  Since the office was rearranged = cables, sockets, Wi-Fi reception
+  Exactly after 90 days = a password or a certificate ran out
+  It became slower little by little = a disk filling up, or a growing file
+  Every night at 2 a.m. = a planned task
+sort: Where do you look?
+  On the computer: installed updates ; Event Viewer
+  With people: “Was somebody here yesterday?” ; “Did you get a new device?”
+term: The program on this computer has not started since yesterday. In `C:\App\changes.txt` somebody noted the changes, and in `C:\App\app.log` is the error. Hand in the name of the file that is missing.
+  file: C:\App\changes.txt = Feb 27 new printer\nMar 1 folder cleaned up, old files deleted
+  file: C:\App\app.log = Mar 1 08:00 INFO started\nMar 2 08:00 ERROR cannot open settings.ini: file not found\nMar 2 08:01 ERROR stopped
+  file: C:\App\app.exe = @400000
+  do: type C:\App\changes.txt
+  do: type C:\App\app.log
+  do: answer settings.ini
+  goal: ran (type|more) .*changes\.txt :: You looked at what was changed
+  goal: answer settings.ini|C:\App\settings.ini :: You found the missing file
+term: There is a backup in `D:\Backup\App`. Copy `settings.ini` from there to `C:\App`.
+  file: C:\App\app.exe = @400000
+  file: D:\Backup\App\settings.ini = server=files
+  do: dir D:\Backup\App
+  do: copy D:\Backup\App\settings.ini C:\App
+  goal: has C:\App\settings.ini ~ server=files :: The file is back in its place
+  goal: file D:\Backup\App\settings.ini :: The backup is still there
+order: Trace a change.
+  Ask when it last worked for certain
+  Ask when it was first broken
+  Collect what happened in between
+  Take back the most likely change, as a test
+  If it then works, look for a proper solution
+spot: Which clues are strong?
+  * “It concerns exactly the five people who got new laptops.” :: They have something in common.
+  “Computers are simply like that.”
+  * “It began at 14:03, and the update ran at 14:00.” :: Close in time. Test it.
+  “It was raining yesterday.”
+? A fault began shortly after an update. Is the update the cause? | It is a good theory that must be tested | Yes, for the time proves it without a doubt | No, updates do not cause any faults at all | Yes, and so updates should be switched off | Take it back on **one** computer, and see.
+? “Nothing was changed.” What do you do? | Look in the logs and lists for yourself | Close the ticket, since nothing can be found | Ask again, this time a good deal louder | Change something, so that there is a change | Many changes happen by themselves, such as updates and passwords that run out.
+
+= Narrowing it down | Cut the search in half with every test.
+Good technicians do not try everything. They choose the test that **rules out the most**. Another user on the same computer. The same user on another computer. Another program. Another cable. Each answer leaves only half.
+match: What does the result tell you?
+  She has the same fault on another computer = it is her account or her profile
+  Her colleague has no fault on her computer = it is her account or her profile as well, and not the device
+  Everybody has it on this computer = it is the computer
+  Everybody has it everywhere = the server, the network or the service
+  Only with this one file = the file
+order: “I cannot print the report.” Cut it in half each time.
+  Can she print another document?
+  Can she print the report on another printer?
+  Can her colleague print the report?
+  Save the report as a PDF, and print that
+sort: Does this test rule out much, or little?
+  Much: log in on another computer ; connect the laptop by cable in place of Wi-Fi
+  Little: restart the same program for the fifth time ; change the wallpaper
+term: A program cannot reach `mail.example.com`. Test from near to far, and hand in where it fails: `computer`, `router`, `internet` or `name`.
+  net: internet = down
+  do: ping 127.0.0.1
+  do: ping 192.168.1.1
+  do: ping 8.8.8.8
+  do: answer internet
+  goal: ran ^ping (192\.168\.1\.1|router) :: You tested the router
+  goal: ran ^(ping|tracert) 8\.8\.8\.8 :: You tested an address on the internet
+  goal: answer internet :: It fails behind the router
+spot: Which thoughts save time?
+  * “Before I open the computer: does the lamp work at this socket?” :: One second, and half of the causes are gone.
+  “I begin with the letter A.”
+  * “All five are connected to the same switch.” :: Look for what they have in common.
+  * “It happens only with files on drive F:.” :: So not with the program.
+? 16 computers in a row are connected to each other, and somewhere the line is broken. How many tests do you need at most if you halve each time? | 4 | 16 | 8 | 15 | 16, 8, 4, 2, 1: four times in half.
+? The fault comes only now and then. What helps? | Note exactly when, and look for a pattern | Wait until it does not come any more | Exchange everything that can be exchanged | Tell the user that he must be mistaken | Time, place, program, people. The pattern shows the cause.
+
+= Research | Find a solution from others, and judge it.
+Nobody solves everything from memory. Search for the **exact text** of the message, with the name and version of the program. Look first at the maker, then at well-kept knowledge bases, and only then at forums. An AI assistant can help with ideas. It can also invent commands that do not exist. Check everything before you run it.
+order: Search well.
+  Copy the exact message or its number
+  Add program and version
+  Leave out names of computers and users
+  Read the maker's page first
+  Look at the date, and whether it fits your version
+  Try it on a test computer
+sort: How far do you trust it?
+  More: the maker's knowledge base ; the handbook for your version ; your own tickets
+  Less: a video with “CLICK HERE!!!” ; a forum entry from 2011 without an answer
+spot: Which advice do you not follow?
+  * “Switch off the antivirus and the firewall, then it works.” :: It tells you where to look. It is not the solution.
+  “Look in the Event Viewer under Application.”
+  * “Download this tool from my drive, it repairs everything.” :: From a stranger: no.
+  * “Paste this line into PowerShell as administrator.” :: Only if you understand every part of it.
+match: Which search is better, and why?
+  `0x80070035 network path was not found` = number and text lead to exact hits
+  `printer broken help` = a million pages, and none of them fits
+  `outlook crashes after update KB` with the number of the update = finds others with the same update
+  `PC-31 Cole room 214 error` = names help nobody, and do not belong on the internet
+? An AI assistant gives you a command with an option that you do not know. What do you do? | Look it up in the help before running it | Run it, since the assistant knows better | Run it on the server, where there is room | Leave it, since AI is never right | `command /?` or the maker's page shows whether it exists, and what it does.
+? You found the solution after two hours. What do you do now? | Write it into the team's knowledge base | Keep it to yourself as an advantage | Delete the history of the browser | Send it to all users by e-mail | Then it takes your colleague two minutes.
+
+= Look back: the method | Solve cases from beginning to end.
+term: Case 1. “The shop program no longer starts.” Its log is in `C:\Shop\shop.log`. Find the cause, and repair it.
+  file: C:\Shop\shop.log = 08:00 INFO checking service\n08:00 ERROR service CashSync is not running\n08:00 ERROR stopped
+  service: CashSync = stopped, auto, Cash Desk Sync
+  do: type C:\Shop\shop.log
+  do: sc query CashSync
+  do: net start CashSync
+  goal: ran (type|more|find|findstr) .*shop\.log :: You read the log
+  goal: service CashSync running :: The service is running
+term: Case 2. “Saving is no longer possible. There is not enough space.” Look in `C:\Logs`, delete only the file that is far too large, and keep the others.
+  free: 0
+  file: C:\Logs\today.log = @20000
+  file: C:\Logs\debug-2025.log = @61000000000
+  file: C:\Logs\readme.txt = Keep today.log for the auditor
+  do: dir C:\Logs
+  do: type C:\Logs\readme.txt
+  do: del C:\Logs\debug-2025.log
+  goal: gone C:\Logs\debug-2025.log :: The huge file is gone
+  goal: file C:\Logs\today.log :: The file for the auditor is still there
+  goal: free 50 :: There is room again
+term: Case 3. “The website of our supplier does not open, and all the others do.” Test `www.example.com` and `www.example.org`, and hand in which one is down.
+  node: www.example.org = 203.0.113.81, down
+  do: ping www.example.com
+  do: ping www.example.org
+  do: answer www.example.org
+  goal: ran ^(ping|tracert) www\.example\.com :: You tested a site for comparison
+  goal: ran ^(ping|tracert) www\.example\.org :: You tested the supplier's site
+  goal: answer www.example.org|example.org :: You named the right one
+match: Which step was decisive?
+  Case 1 = reading the log
+  Case 2 = finding out what may be deleted
+  Case 3 = comparing with something that works
+  All three = testing one theory at a time
+order: The short form for your notebook.
+  What exactly, since when, for whom?
+  What has changed?
+  The simplest cause first
+  One test at a time
+  Repair, check, prevent
+  Write it down
+sort: Is the case really finished?
+  Yes: the user confirms, the cause is known, the note is written
+  Not yet: it works again, and nobody knows why ; repaired, but the log file will be full again in a week
+spot: Case 2 could come back. What prevents it?
+  * Logs are deleted or packed automatically after a fixed time. :: This is called log rotation.
+  * A warning at 80 percent :: Then there is time to act.
+  A larger screen for the user
+  * Switching off the debug mode that writes so much :: Find out who switched it on, and why.
+? In case 3, only the supplier's site is down. What do you tell the user? | That it is not our fault, and how one can reach the supplier | That he must get a new computer in the next few days | That the internet has been switched off for everybody | That he typed the address in wrongly three times | And offer to look again in an hour.
+? What distinguishes an expert from a beginner most? | He tests less, and learns more from each test | He types faster, and with more fingers | He never has to look anything up again | He always knows the cause before he looks | The method is the same. The choice of tests is better.
+
+= Printers | Know how a page gets onto paper.
+A print job goes from the program to the **queue** (spooler), through the **driver** to the printer. Laser printers burn toner onto the paper with heat. Inkjets spray ink. Most faults are: paper, toner, wrong printer chosen, the queue is stuck, or the address of the printer has changed.
+order: The way of a print job.
+  The program sends the document
+  The print service puts it into the queue
+  The driver translates it for the printer
+  The printer receives it over the network or the cable
+  Toner or ink gets onto the paper
+match: What is the cause of this picture?
+  Vertical stripe on every page = a damaged drum, or dirt on the glass
+  Gray, faint pages = toner is running out
+  Toner can be wiped off = the fuser does not get hot enough
+  Strange signs on a hundred pages = wrong driver
+  Paper gets stuck at the same place each time = worn rollers, or a scrap of paper
+term: Print jobs are stuck for everybody who prints from this computer. Stop the print service, delete the stuck files in `C:\Windows\System32\spool\PRINTERS`, and start the service again.
+  file: C:\Windows\System32\spool\PRINTERS\00012.SPL = @900000
+  file: C:\Windows\System32\spool\PRINTERS\00012.SHD = @2000
+  do: net stop Spooler
+  do: del C:\Windows\System32\spool\PRINTERS\*.*
+  do: net start Spooler
+  goal: gone C:\Windows\System32\spool\PRINTERS\00012.SPL :: The stuck job is gone
+  goal: gone C:\Windows\System32\spool\PRINTERS\00012.SHD :: The file that belongs to it is gone as well
+  goal: ran ^net stop .*spool :: The service was stopped first
+  goal: service Spooler running :: The service is running again
+term: The printer does not answer at its old address `192.168.1.50`. Look with `ping printer` at which address it has now, and hand it in.
+  node: printer = 192.168.1.61, up, 80 631 9100
+  do: ping 192.168.1.50
+  do: ping printer
+  do: answer 192.168.1.61
+  goal: ran ^(ping|nslookup) printer :: You asked for the name
+  goal: answer 192.168.1.61 :: You found the new address
+sort: One user or all?
+  Only one: wrong printer set as the default ; his driver is damaged
+  All: no paper ; the printer has a new address ; the print server is down
+spot: What prevents trouble with printers?
+  * A fixed address, or a reservation :: Then nobody searches for it.
+  * One spare toner in the cupboard :: Order when you put in the last one.
+  A different model in each room
+  * Printing confidential things only after entering a code at the device :: Otherwise they lie in the tray.
+? Why stop the service before deleting the stuck files? | It holds them open while it is running | It would print them all once more on paper | The printer must cool down before it | The files are only visible without it | After starting, the queue is empty.
+? A printer on the network prints, but one laptop in the home office cannot. What do you check first? | Whether the VPN is connected | Whether the printer has toner | Whether the paper is the right size | Whether the spooler is running at the office | From outside, the printer can only be reached through the tunnel.
+
+= E-mail | Know how mail travels, and why it sometimes does not arrive.
+Your program hands a mail to your mail server (**SMTP**). This one asks the DNS for the **MX** entry of the recipient, and hands it over there. The recipient fetches or views it with **IMAP**, or in the browser. Today, servers also check whether the sender is genuine: **SPF, DKIM and DMARC**.
+order: The way of a mail.
+  You press Send
+  Your mail server accepts it
+  It asks the DNS for the recipient's mail server
+  That one checks the sender, and looks for spam
+  It lies in the recipient's mailbox
+match: What is it?
+  SMTP = sending
+  IMAP = reading, and the mail stays on the server
+  MX = says which server takes the mail of a domain
+  SPF = a list of who may send for a domain
+  Shared mailbox = several people read `info@`
+sort: Who is the cause?
+  The sender: a typing error in the address ; the attachment is too large
+  The recipient's side: the mailbox is full ; their spam filter has held it back
+match: What does the returned message say?
+  “User unknown” = this address does not exist
+  “Mailbox full” = the recipient must make room
+  “Message too large” = send a link in place of the attachment
+  “Rejected by policy” = the sender failed a check such as SPF or DMARC
+order: “My mail did not arrive.”
+  Is it in Sent, or still in the outbox?
+  Did a message come back?
+  Is the address written correctly?
+  Ask the recipient to look in the spam folder
+  Look in the log of the mail server
+spot: Which settings would you look at with suspicion?
+  * A rule forwards all mail to a strange address. :: Often the sign of a hijacked mailbox. Report it at once.
+  The signature contains a telephone number.
+  * A rule deletes all mail with the word “invoice”. :: Attackers hide their traces in this way.
+  A folder is called “Vacation”.
+? The contents of a mailbox are gone on the phone, and there on the laptop. What do you suspect? | The phone is no longer synchronizing | The mails were only on the phone | The laptop has deleted the phone's mails | The provider has closed down the mailbox | Mostly a changed password, or flight mode.
+? A customer's mails always land in your spam. What is the clean solution? | His IT sets up SPF, DKIM and DMARC correctly | Your spam filter is switched off for everybody | He writes each of his mails in capital letters | You fetch his mails from the spam every day | You can allow him for the moment. The cause lies with him.
+
+= Logins and passwords | Help without becoming the gap yourself.
+A large part of all calls is: “I cannot get in.” It may be Caps Lock, an account locked after too many attempts, a password that ran out, or a lost phone with the second factor. This is also the favorite trick of attackers: they call and pretend to be an employee. So first **check who is calling**, and only then help.
+order: Reset a password by telephone.
+  Ask for name and department
+  Check the identity by the agreed method, for example calling back at the number on file
+  Set a temporary password
+  Hand it over by a safe way
+  He must change it at the first login
+  Write down who, when, and how it was checked
+match: What is the matter?
+  “The password is wrong”, and capital letters appear = Caps Lock
+  “The account is locked” = too many wrong attempts, perhaps an old phone with the old password
+  “The password has expired” = set a new one
+  “The code from the app is wrong” = the clock on the phone is off
+  “I have a new phone, and no codes” = set up the second factor again, after checking the identity
+sort: How would you check a caller?
+  Good: call back at the number in the directory ; the supervisor confirms it ; he comes in person with his badge
+  Bad: date of birth ; “He sounded nice.” ; the number shown on the telephone display
+term: `sara` has returned after a long vacation, and her account is locked. You have checked that it is really her. Switch it on again, and check it with `net user sara`.
+  account: sara = Users, off
+  do: net user sara
+  do: net user sara /active:yes
+  do: net user sara
+  goal: account sara on :: The account is active
+  goal: ran ^net user sara$ :: You checked it
+spot: Which calls are suspicious?
+  * “I am the director. I am at the airport, and need a new password right now!” :: High rank, hurry, and no way to check: the classic pattern.
+  “I have forgotten my password. I am coming over to you.”
+  * “Please send the code to my private number, mine is broken.” :: This is how attackers get the second factor.
+  * “I am calling from IT, please give me your password.” :: Real IT never asks for it.
+? The caller is really the director, and is annoyed about the check. What do you say? | “I check this with everybody, to protect you.” | “All right then, just this once, as an exception.” | “Then I am going to end this call right now.” | “I have recognized your voice, so it is fine.” | A good director praises you for it afterward.
+? An account is locked again every morning. What do you look for? | A device that still uses the old password | A user who cannot spell his own name | A keyboard with a broken Enter key | A fault in the power supply of the office | Phone, tablet, a mapped drive, a service, or somebody who is guessing.
+
+= Shared files and office programs | Solve what comes up every day.
+Most work happens in a few programs: writing, spreadsheets, mail, chat, video calls. Files lie on a **server** or in the **cloud**. Typical questions: Where is my file? Why is it locked? Which version is the right one?
+match: What helps?
+  Overwrote the file by accident = version history
+  “The file is locked by another user” = somebody has it open: ask, or open it read-only
+  Program crashes when opening one file = “Open and Repair”, or an older version
+  Drive F: has disappeared = connect the network drive again
+  Nobody hears me in the meeting = the wrong microphone is chosen, or it is muted
+term: The network drive has disappeared. Check that the server `files` answers, and connect it again: `net use F: \\files\projects`.
+  do: ping files
+  do: net use F: \\files\projects
+  do: net use
+  goal: ran ^ping files :: The server answers
+  goal: ran ^net use F: \\\\files\\projects :: The drive is connected
+  goal: ran ^net use$ :: You checked the list
+sort: Cloud folder or attachment by mail?
+  Cloud folder: six people work on the same plan ; a film of 2 GB for the customer
+  Attachment: the signed contract, which should no longer change
+order: “My document is gone.”
+  What is it called, and when was it last there?
+  Look under recent files in the program
+  Search the computer and the cloud by name
+  Look in the recycle bin, also in that of the cloud
+  Look for an automatic copy
+  Restore from the backup
+spot: What causes chaos with files?
+  * `plan_final_NEW2_really_final.docx` :: Use the version history, and one single file.
+  One folder for each project, with the same structure
+  * Important files only on the desktop of one laptop :: If it is stolen, they are gone.
+  * A link that “anyone” can open, for the list of salaries :: Share only with named people.
+? The synchronization to the cloud has a red cross. Why is this urgent? | New work is stored only on this computer | The cloud will delete all files tonight | The computer will soon run out of memory | The colleagues can see all of his private files | Typical reasons: storage is full, login expired, or a name with forbidden signs.
+? Ten versions of a price list are in circulation. What do you suggest? | One file in one place, and everybody gets the link | An eleventh version, which has all the corrections in it | A rule that nobody may change the prices any more | Printing it out, and hanging it up in the kitchen | Solve the way of working, and not only the one file.
+
+= Look back: printers, mail and office | Work through five calls in a row.
+term: Call 1. “Nobody can print.” Find out what is wrong on the print server, and make sure that it also works after the next restart.
+  host: PRINT01
+  service: Spooler = stopped, manual
+  do: sc query Spooler
+  do: sc config Spooler start= auto
+  do: net start Spooler
+  goal: service Spooler running auto :: The service runs, and starts by itself
+term: Call 2. “I need access for the trainee `noor`, and only as a normal user.” Create the account, and check her groups.
+  do: net user noor /add
+  do: net user noor
+  goal: account noor on :: The account exists
+  goal: notmember noor Administrators :: She is not an administrator
+  goal: ran ^net user noor$ :: You checked it
+term: Call 3. “Mail does not open.” Test `mail.example.com`, and compare with `www.example.com`. Hand in: is it the `name`, the `server` or the `internet`?
+  node: mail.example.com = 203.0.113.25, down
+  do: ping mail.example.com
+  do: ping www.example.com
+  do: answer server
+  goal: ran ^(ping|tracert) mail\.example\.com :: You tested the mail server
+  goal: ran ^(ping|tracert) www\.example\.com :: You compared
+  goal: answer server|the server :: Name and internet work, and the server does not answer
+match: Call 4 and others: what do you answer?
+  “My file is locked by Ms. Cole” = ask Ms. Cole to close it
+  “I overwrote the budget” = get the version from an hour ago
+  “The printer prints strange signs” = install the right driver
+  “I get a message that my mail was rejected” = read the reason in the message
+sort: Call 5: “Urgent, this is the auditor, I need a list of all employees with addresses.” What do you do?
+  Right: ask for his name and call back through the official number ; ask the person responsible for the data
+  Wrong: send it, because he sounds important ; refuse without telling anybody
+order: After the five calls.
+  Close what is confirmed as solved
+  Inform everybody about the mail server
+  Report the strange call from the “auditor”
+  Write a short guide for the most frequent question
+spot: Which of the five calls should be looked at again next week?
+  * Call 1 :: Why was the service on manual? Who changed it?
+  Call 2
+  * Call 5 :: Perhaps others were called as well.
+  None, since everything is done.
+? Why does the trainee get a normal account, although “administrator would be simpler”? | Fewer rights mean smaller damage | Trainees are not allowed to have accounts | Administrator accounts cost extra money | Windows allows only one administrator | More can be added at any time, when it is needed.
+? Three of five calls could have been avoided by a guide or a warning. What do you do with this? | Propose exactly this to the team | Nothing, since calls are the job | Ask the users to call less often | Count them, and keep the number secret | The best help desk makes itself needed less often.
+
+= Working safely with security | Recognize an attack early, and do the right thing.
+The help desk is often the first to hear of an attack: “My files have strange names”, “I clicked on something”. In the first minutes, a calm person with a clear plan is worth a great deal.
+> More about this in Stage 4, and in depth in the course **Ethical Hacking and Security Risk** on this site.
+order: “I clicked on the link, and entered my password.”
+  Thank the user for reporting it at once
+  Change the password, and end all sessions
+  Check the second factor and the rules for forwarding mail
+  Report it to those responsible for security
+  Look for others who got the same mail
+  Write down the times
+match: What could it be?
+  All files end in `.locked`, and there is a note = ransomware
+  A mail in the name of the boss asks for gift cards = fraud by mail
+  The browser shows a new start page everywhere = an unwanted extension
+  Accounts are locked in alphabetical order = somebody is trying out passwords
+sort: Ransomware on one computer. What do you do at once, and what not?
+  At once: pull the network cable, and switch off the Wi-Fi ; call those responsible for security
+  Not: delete everything quickly ; pay ; connect the backup disk to it
+spot: What protects every company the most?
+  * A second factor for all accounts :: Stolen passwords are then not enough.
+  * Updates without delay :: Most attacks use known holes.
+  * Backups that cannot be changed from the network :: The last rescue.
+  A sign with “No entry for hackers”
+? Why must a user who clicked never be scolded? | Next time he would keep quiet about it | He could delete the mail in his anger | He could ask for a new computer | The law forbids it in most countries | One hour earlier makes the difference between one computer and all.
+? Why disconnect an infected computer from the network, but not switch it off right away? | In its memory there may be traces that help | It would otherwise never start up again at all | The screen shows how high the damage is | The ransomware deletes itself after a while | Follow the plan of your company. If files are just being encrypted and there is no other way, switching off is better than watching.
+
+= Healthy, safe, and tidy | Protect people, devices and the environment.
+IT work also means: carrying, climbing, cables, chemicals and electricity. And devices contain materials that do not belong in the trash.
+sort: Where does it go?
+  Collection point for electronics: old laptops ; broken chargers ; monitors
+  Battery collection, with the contacts taped: lithium batteries ; battery packs of laptops
+  Back to the maker or a dealer: empty toner cartridges
+match: How do you protect yourself?
+  Carry a server = with two people, or with a lifting device
+  Cables on the floor = tape them down, or lay them in a channel
+  Work on the ceiling = a proper ladder, and somebody who holds it
+  Toner has spilled = wipe with a cold, damp cloth, and no ordinary vacuum cleaner
+  A cable smells burnt = cut off the power first
+order: A battery is smoking.
+  Warn the people, and get them out
+  Cut the power, if this is possible without danger
+  Call the fire department
+  Do not breathe in the smoke
+  Report it, and block the room
+spot: What do you see in the server room that is not right?
+  * Cardboard boxes are piled up behind the cabinet. :: They burn, and block the air.
+  A thermometer with an alarm
+  * The door is kept open with a wedge. :: Anyone can get in, and the cooling does not work.
+  * A multiple socket is plugged into another one. :: Overload, and danger of fire.
+? Old computers are to be given to a school. What must happen before that? | The drives are deleted safely, and this is noted | The stickers of the company are taken off the cases | The batteries are charged to one hundred percent | The school pays the price of the year of purchase | Check also whether they still get updates.
+? Why no ordinary vacuum cleaner for spilled toner? | The fine dust goes through the filter, and can ignite | The toner would otherwise stick to the carpet for ever | The vacuum cleaner disturbs the wireless network | Toner is expensive, and ought to be used again | And warm water makes it stick.
+
+= Working as a professional | Be somebody one likes to trust.
+Technicians see salaries, private mail and medical data. Trust is the most important thing that you have. And nobody in IT is ever finished learning.
+sort: Is it all right?
+  Yes: closing a private window without reading it ; saying that you have made a mistake
+  No: telling a colleague what was in the boss's mail ; using a user's account “only to test”
+match: What do you do?
+  You see illegal content on a device = stop, change nothing, and report it to the person responsible
+  You deleted the wrong folder = say so at once, and restore it
+  A friend asks you to look at his neighbor's account = refuse
+  The user offers you his old private laptop as a thank-you = ask what the rules of the company say
+order: You made a mistake, and a service is down.
+  Stop, and do not change anything else
+  Say so at once to those concerned
+  Take back the change, or restore
+  Explain what happened, without excuses
+  Write down what prevents it next time
+spot: Which habits bring you forward?
+  * Building a small lab at home, with an old computer or virtual machines :: There you may break things.
+  * Explaining something to somebody :: Only then do you notice what you have not yet understood.
+  Learning all the commands by heart before you begin
+  * Keeping your own notes of solved cases :: After a year, they are worth gold.
+blank: Which entry-level certificate is about what? (Ask the publisher for the current state.)
+  CompTIA [A+] covers hardware, operating systems and support. | Security+ | Project+
+  CompTIA [Network+] covers networks. | A+ | Linux+
+  Cisco [CCNA] covers switches and routers in depth. | ITIL | A+
+  [ITIL] covers how services and tickets are organized. | CCNA | Network+
+? Do you need a certificate in order to work in IT? | It helps, and proof of what you can do helps as well | Yes, without one nobody may touch a computer | No, they are worthless for everybody in all cases | Only if you work for a company with one office | Projects, notes and a good trial day also convince.
+? A user has private photos on the work laptop that you are to delete. What do you do? | Tell him beforehand, and agree on a time | Delete them at once, without a word about it | Look through them, and keep the best ones | Copy them to your own stick, to be safe | Only then follow the rules of the company.
+
+= A day at the desk, part 1 | Solve cases alone.
+Now there is no explanation beforehand. Read, think, test. If you are stuck, go back to the order: link, address, gateway, internet, name, service.
+term: 8:10. PC-07: “I get no websites and no server.”
+  net: lease = none
+  do: ipconfig
+  do: ipconfig /renew
+  do: ping files
+  do: ping www.example.com
+  goal: ping files :: The server answers
+  goal: ping www.example.com :: The websites answer
+term: 8:35. “My computer is terribly slow.” Find the program that should not be there, and end it. End nothing else.
+  proc: outlook.exe = 6120, 2, 410000
+  proc: coinrun.exe = 9981, 97, 5800000
+  do: tasklist
+  do: taskkill /IM coinrun.exe
+  goal: ended coinrun.exe :: The unwanted program is ended
+  goal: ran ^tasklist :: You looked first
+term: 9:00. “The folder with our templates is gone!” It is called `Templates`, and somebody has moved it by accident somewhere below `C:\Data`. Find it, and move it back to `C:\Data\Office`.
+  file: C:\Data\Office\list.txt = a
+  file: C:\Data\Archive\2024\Templates\letter.docx = @12000
+  do: tree C:\Data
+  do: move C:\Data\Archive\2024\Templates C:\Data\Office
+  goal: file C:\Data\Office\Templates\letter.docx :: The folder is back, with its contents
+  goal: gone C:\Data\Archive\2024\Templates :: It is no longer in the archive
+match: What do you note as the cause?
+  8:10 = no address from DHCP
+  8:35 = an unwanted program with 97 percent of the processor
+  9:00 = a folder moved by accident
+  And for 8:35 as well = report it to security, since nobody installed it knowingly
+sort: Is anything left to do after the repair?
+  Yes: 8:35, how did the program get onto the computer? ; 8:10, do others have it as well?
+  No: 9:00, the folder is back and the user knows where
+order: The 8:35 case goes on.
+  Disconnect the computer from the network
+  Inform security
+  Give the user another device
+  Check the computer, and install it anew
+  Find out how it got in
+? How do you check whether the 8:10 case concerns only one person? | Ask a colleague in the same room | Wait until ten more have called | Restart the router, just in case | Look at the age of the computer | One question, and you know whether it is large or small.
+? Why end `coinrun.exe`, and not simply restart the computer? | It would probably start again with the computer | A restart deletes all the files of the user | The computer would become even slower by it | A program can only be ended once each day | And you see whether it was really the cause.
+
+= Look back: Stage 1 complete | Work through the final cases, and see what you can do.
+> You now know computers from the inside, three operating systems, networks up to the router, and the work with people. In Stage 2, you go to the other side: to the servers on which all of this depends.
+term: Final case 1. “I cannot open the supplier's website `www.example.org`, and I cannot print.” Two faults at the same time. Repair both.
+  net: dns = 10.0.0.53, mode = dhcp
+  service: Spooler = stopped
+  do: ipconfig /all
+  do: netsh interface ip set dns "Ethernet" dhcp
+  do: ping www.example.org
+  do: net start Spooler
+  goal: ping www.example.org :: The website can be reached
+  goal: service Spooler running :: Printing works
+term: Final case 2. An employee has left. Lock the account `viktor`, take him out of `Administrators`, and copy his file `C:\Users\viktor\handover.docx` to `C:\Share`.
+  account: viktor = Administrators
+  file: C:\Users\viktor\handover.docx = @30000
+  dir: C:\Share
+  do: net user viktor /active:no
+  do: net localgroup Administrators viktor /delete
+  do: copy C:\Users\viktor\handover.docx C:\Share
+  goal: account viktor off :: The account is locked
+  goal: notmember viktor Administrators :: He is no longer an administrator
+  goal: file C:\Share\handover.docx :: The file is there for his successor
+  goal: file C:\Users\viktor\handover.docx :: The original is untouched
+term: Final case 3. On the Linux server `web01`, the website is down. Look at the service `nginx`, start it with `sudo systemctl start nginx`, and check it with `curl http://localhost`.
+  os: linux
+  service: nginx = stopped
+  do: systemctl status nginx
+  do: sudo systemctl start nginx
+  do: curl http://localhost
+  goal: ran systemctl (status|is-active) nginx :: You looked at the service
+  goal: service nginx running :: The web server is running
+  goal: ran curl :: You checked the website
+match: Which knowledge did you need?
+  Two faults at the same time = separate them, and test each by itself
+  An employee leaves = accounts, rights and files
+  A server with a system you hardly know = the same questions as always
+  A caller under pressure = listen, give a time, keep it
+sort: What can you do alone, and where do you ask for help?
+  Alone: a computer without an address ; a stuck printer queue ; a new account
+  With help: ransomware ; a broken disk without a backup ; work on the electrical installation
+order: What you do with every new problem, for the rest of your career.
+  Understand what the person wanted to do
+  See it for yourself
+  Think of the simplest cause
+  Test it
+  Repair, and check
+  Write it down, and prevent it
+spot: Which goals fit for the coming weeks?
+  * Set up a virtual machine with Linux on your own computer :: You will need it in Stage 2.
+  * Help three people with a real problem, and write a note about each :: Practice with real people.
+  Know everything about all devices by Sunday
+  * Draw the network at your home :: With addresses, devices and cables.
+? Two faults at the same time: why is this so difficult? | After repairing one, it still does not work, and one doubts the right step | Computers are not built for more than one fault in a single day | The second fault only appears if one repairs the first one wrongly | Two faults always have one and the same cause behind them | Test each thing by itself, and not only “does everything work”.
+? What is the most important thing that you take from this stage? | A calm order in which to look for causes | A list of all commands with their switches | The name of the best maker of computers | The certainty that one never makes mistakes | Everything else can be looked up.

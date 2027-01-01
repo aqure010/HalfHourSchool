@@ -1,0 +1,716 @@
+= From one computer to another | Say what a network needs, and which device does what.
+A **network** connects devices so that they can exchange data. In an office it mostly looks like this: cables run from each desk to a **switch**, the switch connects the devices with each other, an **access point** brings in those without a cable, and a **router** leads out to the internet. At home, one box does all of this.
+match: Which device does it?
+  Connects the devices of an office by cable = switch
+  Connects the own network with others, such as the internet = router
+  Brings phones and laptops in by radio = access point
+  Decides which connections are allowed = firewall
+  Turns the signal of the line into data for the network = modem
+order: The way of a message from your laptop to a website.
+  The laptop sends it by radio to the access point
+  The access point passes it on to the switch
+  The switch passes it on to the router
+  The router sends it to the internet provider
+  Through several more routers, it reaches the server
+sort: Own network or internet?
+  Own network (LAN): printing on the printer in the corridor ; opening a file on the office server
+  Internet (WAN): reading the news ; a video call with a customer
+spot: Which statements are wrong?
+  “The Wi-Fi can work although the internet is down.”
+  * “Wi-Fi and internet are the same.” :: Wi-Fi is only the way to your router. Behind it, the internet begins.
+  * “Without internet, we cannot print in the office.” :: Usually one can, since the printer is in the own network.
+  “One switch can connect 24 or 48 devices.”
+blank: Which word fits?
+  A network in one building is called a [LAN]. | WAN | USB
+  A device with many network sockets in the office is a [switch]. | modem | scanner
+  The way out of the own network leads through the [router]. | printer | keyboard
+? Nobody in the office can open websites, but everybody reaches the office server. Where do you look? | At the router and the line to the provider | At the switch to which all of them are connected | At the network cables under each of the desks | At the server on which the files are stored | The own network is working. The fault lies on the way out.
+? Why does a company take separate devices, and not one box as at home? | Each can be larger, and replaced by itself | The law demands four devices for each office | One box is not allowed to have a cable | Separate devices need no electricity | And access points can hang where the people are.
+
+= Cables and sockets | Connect a workplace, and find a bad cable.
+Network cables of copper are called **twisted pair**, with plugs of the kind RJ45. The **category** says how much they can do: Cat 5e is enough for 1 gigabit per second, Cat 6 for 10 gigabits over short distances, and Cat 6a for 10 gigabits up to 100 meters. One hundred meters is the limit for a copper cable. Farther away one uses **fiber**, in which light runs.
+match: What is it good for?
+  Cat 5e = 1 gigabit per second over 100 meters
+  Cat 6a = 10 gigabits per second over 100 meters
+  Fiber = long distances, and between buildings
+  Patch panel = the place at which all the cables from the rooms arrive
+  PoE = electricity through the network cable, for example for an access point
+sort: Copper or fiber?
+  Copper: from the wall to a desk ; a telephone that gets its power through the cable
+  Fiber: 600 meters to the next building ; between two large switches
+order: A desk has no network. Follow the cable.
+  Is the light at the computer's socket on?
+  Is the plug firm at both ends? The little hook often breaks off
+  Try another cable
+  Try another socket in the wall
+  Look at the patch panel: is this socket connected to the switch at all?
+  Try another port on the switch
+spot: What is a bad idea?
+  * A cable lies loose across the corridor. :: Somebody will trip over it, and the cable breaks.
+  Each cable has a label at both ends.
+  * Both ends of one cable are plugged into the same switch. :: This is a loop, and can paralyze the whole network.
+  * The cable is pinched in the door. :: The wires break inside. The fault then comes and goes.
+? A computer gets only 100 megabits per second, though everything can do 1,000. What do you suspect? | A damaged cable, in which not all wires make contact | A website that is being visited by too many people | A computer in which there is too little memory | A router that has not been restarted for a week | A gigabit needs all eight wires. With four, it falls back to 100.
+? A copper cable is to run 140 meters to the warehouse. What do you recommend? | Fiber, or a switch halfway | A thicker copper cable of Cat 5e | Two cables side by side | A radio mouse with more range | After 100 meters, copper is no longer reliable.
+
+= IP addresses | Recognize which addresses belong together.
+Each device in a network has an **IP address**, for example `192.168.1.23`: four numbers from 0 to 255. The **subnet mask** says which part names the network. With `255.255.255.0`, the first three numbers are the network, and the last is the device. So `192.168.1.23` and `192.168.1.50` are in the same network, and `192.168.2.7` is not.
+Some addresses are **private**: they occur only in own networks, and everybody may use them.
+|Private range|Example
+|`10.0.0.0` to `10.255.255.255`|`10.4.0.17`
+|`172.16.0.0` to `172.31.255.255`|`172.20.1.9`
+|`192.168.0.0` to `192.168.255.255`|`192.168.1.23`
+sort: Private or public?
+  Private: `192.168.0.14` ; `10.20.30.40` ; `172.16.5.1`
+  Public: `8.8.8.8` ; `172.50.1.1` ; `203.0.113.80`
+sort: The mask is `255.255.255.0`. Is it in the same network as `192.168.5.10`?
+  Same network: `192.168.5.200` ; `192.168.5.1`
+  Another network: `192.168.50.10` ; `192.168.6.10` ; `10.168.5.10`
+match: What is special about it?
+  `127.0.0.1` = the computer itself
+  `169.254.x.x` = got no address, so it made one up
+  `192.168.1.255` with mask 255.255.255.0 = reaches all in this network
+  `300.1.1.1` = is no address at all
+term: Look at the network settings of this computer with `ipconfig`. Hand in its IPv4 address.
+  do: ipconfig
+  do: answer 192.168.1.23
+  goal: ran ^ipconfig :: You looked at the settings
+  goal: answer 192.168.1.23 :: The address is right
+order: Two computers by the same switch do not reach each other.
+  Look at both addresses with ipconfig
+  Compare the parts of the network, with the mask
+  Look for an address that exists twice
+  Correct the wrong one
+  Test it with ping
+spot: Which settings do not fit in the network `192.168.1.0` with mask `255.255.255.0`?
+  Address `192.168.1.77`, gateway `192.168.1.1`
+  * Address `192.168.10.77`, gateway `192.168.1.1` :: The address is in another network.
+  * Two computers with `192.168.1.40` :: Both will lose the connection again and again.
+  * Address `192.168.1.0` :: This is the name of the network itself.
+? Why are there private addresses? | There are too few public ones for all devices | They are faster than public addresses | They cost a small fee each month | They can be remembered more easily | The router exchanges them for its public address on the way out. This is called NAT.
+? What is IPv6 for? | It has enough addresses for every device in the world | It is a secret network for banks and public offices | It doubles the speed of each of the older cables | It replaces passwords in the wireless networks | Addresses look like `2001:db8::17`. Both kinds run side by side today.
+
+= Ping, the first question | Ask whether somebody is there.
+`ping` sends a small question to an address. If it answers, the way there and back works. From the answer you can read how long it took.
+|Answer|What it means
+|`Reply from ... time=2ms`|reached, and quickly
+|`Request timed out`|no answer came back
+|`Destination host unreachable`|no way there, or nobody at this address
+|`could not find host`|the **name** is unknown; the address was never asked
+term: Ask step by step, from near to far: first this computer itself (`127.0.0.1`), then the router (`192.168.1.1`), then `8.8.8.8` on the internet.
+  do: ping 127.0.0.1
+  do: ping 192.168.1.1
+  do: ping 8.8.8.8
+  goal: ran ^ping 127\.0\.0\.1|^ping localhost :: You asked yourself
+  goal: ran ^ping 192\.168\.1\.1$|^ping router :: You asked the router
+  goal: ran ^ping 8\.8\.8\.8 :: You asked an address on the internet
+match: What does the result tell you?
+  `127.0.0.1` answers = the network software of this computer works
+  The router answers = the cable or Wi-Fi and the address are fine
+  `8.8.8.8` answers = the way to the internet works
+  `www.example.com` answers = the translation of names works as well
+order: Narrow down a fault with ping.
+  Yourself
+  The router
+  An address on the internet
+  A name on the internet
+term: Is the printer with the address `192.168.1.50` reachable? Test it, and hand in `yes` or `no`.
+  node: printer = 192.168.1.50, down
+  do: ping 192.168.1.50
+  do: answer no
+  goal: ran ^ping (192\.168\.1\.50|printer) :: You asked the printer
+  goal: answer no :: You read the result correctly
+sort: What is a good value in the office?
+  Good: 1 ms to the router ; 15 ms to a server in the same country
+  Suspicious: 400 ms to the router ; every third answer is missing
+spot: Which conclusions are too quick?
+  * “No answer to ping, so the server is off.” :: Some are set so that they do not answer a ping.
+  “The router answers, so the way to it is fine.”
+  * “Ping works, so the website must work too.” :: The computer is there. Its web service may be down all the same.
+  “`could not find host`: I try it with the address.”
+? Ping to `8.8.8.8` works, and ping to `www.example.com` does not. What is broken? | The translation of names into addresses | The cable from the computer to the socket | The line of the provider to the internet | The network card in this computer | The DNS. More about this next week.
+? Every second answer is missing when you ping the router by Wi-Fi. What do you think of? | Weak or disturbed radio reception | A wrong password for the router | A name that is not known | A full drive in the computer | Test it beside the access point, or by cable.
+
+= Look back: how a network works | Draw an office in your head.
+> A small office: one router, one switch with 24 ports, two access points, one server, one printer, 14 people.
+match: Where do you plug it in?
+  Server = at the switch, by cable
+  Access points = at the switch, with power through the cable
+  Line of the provider = at the router
+  Visitors' phones = in a Wi-Fi of their own, apart from the office
+sort: Fixed address, or an automatic one?
+  Fixed: the server ; the printer ; the router
+  Automatic: laptops ; phones of visitors
+order: Set up the network.
+  Draw a plan with rooms and devices
+  Lay and label the cables
+  Connect switch and router
+  Set the addresses
+  Set up the Wi-Fi
+  Test at every socket, and write it down
+term: Check the office from your computer: does the server `192.168.1.10` answer, and does the printer `192.168.1.50`? Hand in the address that does **not** answer.
+  node: files = 192.168.1.10, down
+  do: ping 192.168.1.10
+  do: ping 192.168.1.50
+  do: answer 192.168.1.10
+  goal: ran ^ping (192\.168\.1\.10|files) :: You asked the server
+  goal: ran ^ping (192\.168\.1\.50|printer) :: You asked the printer
+  goal: answer 192.168.1.10 :: You found the one that is silent
+spot: What is missing in this plan: “A router, a switch, done”?
+  * Labels on cables and sockets :: Without them, each fault becomes a search.
+  * A separate Wi-Fi for guests :: They should not see the server.
+  The color of the switch
+  * A lockable place for the devices :: Otherwise anybody can plug something in.
+blank: Calculate.
+  A switch has 24 ports, and 17 are used. [7] are free. | 41 | 24
+  The network 192.168.1.0 with mask 255.255.255.0 has room for [254] devices. | 24 | 1,000
+  From the socket to the switch there may be at most [100] meters of copper cable. | 10 | 1,000
+? Why should printers and servers have addresses that do not change? | The others must find them in the same place | They are connected by cable and not by radio | Their network cards allow nothing else at all | Changing addresses use up the toner faster | One often reserves the address in the router, so that it is always given to this device.
+? A visitor plugs his laptop into a free socket in the meeting room. What is the danger? | He is right inside your own network | His laptop uses up your electricity | The switch has too few free addresses | The socket was not made for visitors | Switch off sockets that are not used, or put them into the guest network.
+
+= Where addresses come from: DHCP | Know why a computer suddenly has 169.254.
+Nobody types in addresses by hand for 200 laptops. A **DHCP server**, often the router, lends one to each device, together with mask, gateway and DNS server. If a device gets no answer, Windows makes up an address that begins with **169.254**. With it, one reaches nothing.
+order: A laptop gets its address.
+  The laptop calls into the network: is there a DHCP server?
+  The server offers an address
+  The laptop asks for exactly this address
+  The server confirms, and notes for how long
+  The laptop can now communicate
+term: This computer has an address with 169.254. Look at it, then ask for a new one with `ipconfig /renew`, and check that the router answers.
+  net: lease = none
+  do: ipconfig
+  do: ipconfig /renew
+  do: ping 192.168.1.1
+  goal: ran ^ipconfig$|^ipconfig /all :: You looked at the address
+  goal: net ip 192.168.1.23 :: The computer has a real address again
+  goal: ping 192.168.1.1 :: The router is reachable
+match: What does the server hand out?
+  IP address = who the device is
+  Subnet mask = which devices are in the same network
+  Default gateway = the way out
+  DNS server = who knows the names
+  Lease time = how long it may keep the address
+sort: One computer has 169.254, or all of them have it. What is likely?
+  Only one: its cable ; its network card
+  All of them: the DHCP server is down ; the list of free addresses is used up
+term: This computer was once set to a fixed address by hand, in the wrong network. Look at it with `ipconfig /all`. Set it back to automatic: `netsh interface ip set address "Ethernet" dhcp`.
+  net: ip = 192.168.0.99, mask = 255.255.255.0, gw = 192.168.0.1, dns = 192.168.1.1
+  do: ipconfig /all
+  do: netsh interface ip set address "Ethernet" dhcp
+  do: ping www.example.com
+  goal: ran ^ipconfig :: You looked at the settings
+  goal: net ip 192.168.1.23 :: The address now comes from the server
+  goal: ping www.example.com :: The internet can be reached
+spot: Which causes fit with “no more free addresses”?
+  * At an event, 300 phones are in the Wi-Fi, and there are 200 addresses. :: Enlarge the range, or shorten the lease time.
+  * The lease time is 30 days, and there are new guests every day. :: The addresses of yesterday's guests are still taken.
+  The printer has run out of paper.
+  Somebody forgot his password.
+? What does an address with `169.254` tell you at once? | No DHCP server has answered | The internet line is overloaded | The computer is in another country | The password of the Wi-Fi is wrong | So look at the cable, the switch and the DHCP server, and not at the browser.
+? Somebody plugs his own router from home into the office network. Suddenly many have wrong addresses. Why? | It hands out addresses as a second DHCP server | It uses up the electricity of the whole switch | It deletes the settings of all the computers | It slows down the processor of each computer | Such a box is called a rogue DHCP server. Find it and unplug it.
+
+= The way out: the gateway | Find out whether a computer knows the exit.
+If the target is in the own network, a computer sends directly. If not, it sends to the **default gateway**, usually the router. If the gateway is missing or wrong, one reaches everything in the house, and nothing outside.
+match: What happens?
+  Target in the same network = direct delivery
+  Target in another network = handed to the gateway
+  Gateway missing = the own network works, and the internet does not
+  Gateway is in a foreign network = it can never be reached
+term: This computer reaches the printer, but no website. Find out why with `ipconfig`, and hand in which line is empty: `gateway`, `address` or `mask`.
+  net: ip = 192.168.1.60, mask = 255.255.255.0, dns = 192.168.1.1, gw = 
+  do: ping 192.168.1.50
+  do: ipconfig
+  do: answer gateway
+  goal: ran ^ipconfig :: You looked at the settings
+  goal: answer gateway|default gateway :: You found the missing line
+term: Repair it. Give the computer the address `192.168.1.60` with the mask `255.255.255.0` and the gateway `192.168.1.1`: `netsh interface ip set address "Ethernet" static ADDRESS MASK GATEWAY`.
+  net: ip = 192.168.1.60, mask = 255.255.255.0, dns = 192.168.1.1, gw = 
+  do: netsh interface ip set address "Ethernet" static 192.168.1.60 255.255.255.0 192.168.1.1
+  do: ping www.example.com
+  goal: net gw 192.168.1.1 :: The gateway is set
+  goal: net ip 192.168.1.60 :: The address is kept
+  goal: ping www.example.com :: Websites can be reached
+sort: Is the gateway needed for it?
+  Yes: open a website ; fetch mail from a provider
+  No: print on the printer in the same network ; open files on the server next door
+order: `tracert` shows each stop on the way. Read its result.
+  First stop: your own router
+  Then: the devices of your provider
+  Then: other networks
+  Last: the server you asked for
+term: Look at the way to `www.example.com` with `tracert`. Hand in the address of the **first** stop.
+  do: tracert www.example.com
+  do: answer 192.168.1.1
+  goal: ran ^tracert :: You followed the way
+  goal: answer 192.168.1.1 :: The first stop is your router
+spot: Which conclusions from a tracert are right?
+  * “It stops after our router. So the fault is probably on the line or at the provider.” :: The own network is fine.
+  * “One stop shows stars, and the ones behind it answer. So it is not broken.” :: Some routers simply do not answer.
+  “Stars at stop 3 always mean a fault at stop 3.”
+  “The website has too many pictures.”
+? A computer has the address 192.168.1.60 and the gateway 192.168.2.1. What is wrong? | The gateway is not in its own network | The address is already used by the router | The mask has to be longer than the address | The gateway must end with the number 255 | The gateway must be reachable directly.
+? You have a fixed address at home, and take the laptop to the office. Nothing works. Why? | Address and gateway do not fit this network | The office blocks all laptops that are not new | The laptop has lost its network card on the way | The battery is too weak for the office network | So laptops are set to automatic.
+
+= Names instead of numbers: DNS | Find out whether the name or the connection is broken.
+People remember `www.example.com`, and computers need `203.0.113.80`. The **DNS** translates. Your computer asks the DNS server that it was given, and remembers the answer for a while in its **cache**. “It is always DNS” is an old joke in IT, and there is something to it.
+term: Ask for the address of `www.example.com` with `nslookup`, and hand it in.
+  do: nslookup www.example.com
+  do: answer 203.0.113.80
+  goal: ran ^nslookup :: You asked the DNS
+  goal: answer 203.0.113.80 :: The address is right
+order: You type a name into the browser.
+  The computer looks in its own cache and in the hosts file
+  It asks the DNS server from its settings
+  If that one does not know it, it asks others, up to the one responsible
+  The answer comes back with a time for how long it is valid
+  The browser connects to the address
+match: What kind of entry is it?
+  A = name to an IPv4 address
+  AAAA = name to an IPv6 address
+  MX = which server takes the mail
+  CNAME = another name for the same thing
+  TXT = text, for example to prove who owns the domain
+term: Websites do not open, though the line is fine. Prove it: ping `8.8.8.8`, and then ping `www.example.com`. Then look at which DNS server is set (`ipconfig /all`), and hand in its address.
+  net: dns = 192.168.1.99, mode = dhcp
+  do: ping 8.8.8.8
+  do: ping www.example.com
+  do: ipconfig /all
+  do: answer 192.168.1.99
+  goal: ran ^ping 8\.8\.8\.8 :: The line is fine
+  goal: ran ^ping www\.example\.com :: The name cannot be found
+  goal: answer 192.168.1.99 :: This is the wrong DNS server
+term: Now repair it: let the computer take the DNS server from the router again, with `netsh interface ip set dns "Ethernet" dhcp`. Check it with a name.
+  net: dns = 192.168.1.99, mode = dhcp
+  do: netsh interface ip set dns "Ethernet" dhcp
+  do: ping www.example.com
+  goal: net dns 192.168.1.1 :: The DNS server is right again
+  goal: ping www.example.com :: The name is found
+sort: Is the fault in the name, or in the connection?
+  Name: the address works, and the name does not ; only this one new website is unknown
+  Connection: not even the router answers ; neither names nor addresses work
+spot: A website has moved to a new server. Why do some still see the old one?
+  * Their DNS server still has the old answer stored. :: Until its time has run out.
+  * Their computer has it in the cache. :: `ipconfig /flushdns` deletes it.
+  Their screen has too few points.
+  * There is a fixed entry in their hosts file. :: It is looked at before DNS.
+? What does `ipconfig /flushdns` do? | It forgets the stored answers about names | It deletes the DNS server from the settings | It fetches a new address from the router | It removes all of the pages from the browser | After that, the computer asks again.
+? Why two DNS servers in the settings? | If one is down, the other one answers | One is for names, the other for numbers | The answers are compared with each other | Each website needs its own DNS server | But both should know the same names, inside and outside.
+
+= Ports and services | Know on which door a program listens.
+An address leads to the computer, and the **port** leads to the program on it. A web server listens on port 443, a mail server on 25. So several services run on one address. If nobody listens there, the connection is **refused**. If a firewall swallows it, there is **silence**.
+match: Which service listens there as a rule?
+  22 = SSH, command line from a distance
+  53 = DNS, names
+  80 = HTTP, web without encryption
+  443 = HTTPS, web with encryption
+  445 = file shares of Windows
+  3389 = Remote Desktop
+sort: TCP or UDP?
+  TCP, with confirmation: websites ; files ; mail
+  UDP, quick and without confirmation: most DNS questions ; voice and video live
+match: What do you conclude?
+  “Connection refused” = the computer is there, and nobody listens on this port
+  Silence until the time is up = a firewall, or the computer is off
+  Connection succeeds, and an error page comes = the service runs, and has a problem of its own
+  “Host not found” = the name is unknown
+term: From this Linux computer, ask the web server of the router and then the file server with `curl http://router` and `curl http://files`. One answers, and the other refuses. Hand in the name of the one that refuses.
+  os: linux
+  do: curl http://router
+  do: curl http://files
+  do: answer files
+  goal: ran curl (http://)?router :: You asked the router
+  goal: ran curl (http://)?files :: You asked the file server
+  goal: answer files :: The file server has no web service
+term: On this Windows computer, see which connections exist with `netstat -ano`. Hand in the number of the process (PID) that is connected to `203.0.113.80:443`.
+  do: netstat -ano
+  do: answer 5208
+  goal: ran ^netstat :: You looked at the connections
+  goal: answer 5208 :: You found the process
+order: A new program cannot reach its server.
+  Does the name lead to an address?
+  Does the address answer?
+  Is the port open?
+  Does the service on the server run?
+  What does the log of the service say?
+? Why may a website use the addresses of ports 80 and 443 without anybody typing them? | The browser adds the usual port by itself | The router guesses which one is meant | DNS sends the port along with each name | Websites do not use any ports at all | `https://www.example.com` means port 443. Others must be written: `:8443`.
+? You find port 3389 open to the whole internet. Why do you report it? | Remote Desktop is attacked there around the clock | The port is reserved for printers and scanners | Two services are not allowed to use one port | The number is too large for a normal router | It belongs behind a VPN.
+
+= Look back: addresses and names | Solve four faults with four commands.
+match: Which command answers the question?
+  Which address, gateway and DNS do I have? = `ipconfig /all`
+  Does it answer? = `ping`
+  Where does the way end? = `tracert`
+  Which address belongs to this name? = `nslookup`
+term: Case 1. “I have no internet.” Find the cause, and repair it, so that `www.example.com` answers.
+  net: lease = none
+  do: ipconfig
+  do: ipconfig /renew
+  do: ping www.example.com
+  goal: ping www.example.com :: The website answers
+  goal: ran ^ping www\.example\.com :: You checked the result yourself
+term: Case 2. “I can open nothing on the internet, but the printer works.” Find the cause, and repair it.
+  net: ip = 192.168.1.71, mask = 255.255.255.0, gw = 192.168.1.254, dns = 192.168.1.1
+  do: ping printer
+  do: ipconfig
+  do: netsh interface ip set address "Ethernet" dhcp
+  do: ping www.example.com
+  goal: net gw 192.168.1.1 :: The gateway is right
+  goal: ping www.example.com :: The website answers
+term: Case 3. “The website has moved, and I still see the old one.” The name `www.example.com` leads to a wrong address on this computer. Empty the cache, and check.
+  cache: www.example.com = 203.0.113.7
+  do: ping www.example.com
+  do: ipconfig /flushdns
+  do: ping www.example.com
+  goal: ran ^ipconfig /flushdns :: The cache was emptied
+  goal: ping www.example.com :: The name leads to the right address
+sort: Which settings does the router give, and which does it not?
+  By DHCP: address ; gateway ; DNS server
+  Not by DHCP: the user's password ; the name of the user
+order: Questions for every network fault, from the inside to the outside.
+  Is there a link: light on, Wi-Fi connected?
+  Is there a proper address?
+  Does the gateway answer?
+  Does an address on the internet answer?
+  Does a name answer?
+  Does the service itself answer?
+spot: Which sentences from a ticket help you?
+  * “`ping 192.168.1.1` works, and `ping 8.8.8.8` does not.” :: The fault lies behind the router.
+  “The internet is broken again!”
+  * “It is only on my computer. My colleague beside me has no problem.” :: So it is not the line.
+  “I need it urgently.”
+? One computer has the right address and gateway, and still finds no names. What do you check next? | The DNS server in its settings | The length of the network cable | The name of the user account | The number of its cores | And then ask another DNS server: `nslookup name 8.8.8.8`.
+? All computers have lost their connection at the same moment. Where do you begin? | At the devices that they share | At the first computer in the list | At the newest computer in the office | At the computer of the boss | Switch, router, DHCP, DNS, line. One fault, many victims.
+
+= How Wi-Fi works | Choose band and channel.
+Wi-Fi is radio. All devices on one **channel** share it: if many talk, each one waits. There are three **bands**. The lower the frequency, the farther it reaches, and the slower it is.
+|Band|Range|Speed|Remark
+|2.4 GHz|far, goes through walls|low|crowded, only channels 1, 6 and 11 do not overlap
+|5 GHz|medium|high|many channels
+|6 GHz|short|very high|only newer devices
+match: What is behind the name?
+  Wi-Fi 5 = 802.11ac, only 5 GHz
+  Wi-Fi 6 = 802.11ax, works better with many devices
+  Wi-Fi 6E = additionally with the 6 GHz band
+  Wi-Fi 7 = 802.11be, can use several bands at the same time
+  SSID = the name of the wireless network
+sort: Which band fits?
+  2.4 GHz: a temperature sensor in the cellar ; an old label printer far away
+  5 or 6 GHz: video calls at the desk ; large files in the same room
+spot: What disturbs the 2.4 GHz band?
+  * A microwave oven :: It works at the same frequency.
+  * Twelve networks of neighbors :: They share the same few channels.
+  * A thick concrete wall with steel :: It weakens every band, and 5 GHz even more.
+  A lamp with a cable
+order: Improve a bad Wi-Fi.
+  Measure the strength where the people sit
+  Move the access point to the middle, high up and free
+  Use 5 GHz where it is possible
+  Choose a channel that few others use
+  Add a second access point, connected by cable
+  Measure again
+blank: Fill the gaps.
+  The name of a wireless network is called [SSID]. | DHCP | URL
+  In the 2.4 GHz band, channels 1, 6 and [11] do not overlap. | 7 | 100
+  Through walls, [2.4] GHz reaches the farthest. | 5 | 6
+? In the meeting room, 40 people have a good signal, and all the same it is slow. Why? | They share the air of one access point | Their laptops are all too new for it | The signal is too strong in the room | The room has too many windows | Several access points on different channels help, and not more transmitting power.
+? Why are repeaters often a disappointment? | They receive and send on the same air, which costs speed | They can only be used in the open and not in any rooms | They need a contract of their own with the provider | They delete the password of the wireless network | An access point with a cable is almost always better.
+
+= Secure wireless networks | Set up Wi-Fi so that no stranger is in it.
+Radio does not stop at the wall. So it must be **encrypted**. Today this means **WPA3**, or WPA2 if old devices need it. WEP and WPA are broken. In companies, each person logs in with her own account (**WPA-Enterprise**), and no common password goes round.
+sort: Use it or switch it off?
+  Use: WPA3 ; WPA2 with a long password ; a guest network of its own
+  Switch off: WEP ; WPS with a PIN ; an open network for the office
+match: Which network for whom?
+  Employees with company devices = WPA-Enterprise with their own account
+  Visitors = guest network, only to the internet
+  Cameras and sensors = a network of their own, apart from the computers
+  At home = WPA3 or WPA2 with a long password
+spot: What makes the Wi-Fi unsafe?
+  * The password has been `office123` since 2018, and former employees know it. :: Change it, and better: accounts for each person.
+  * The access point still has the password from the factory. :: It can be found on the internet.
+  The name of the network is “North-2”.
+  * Guests and the server are in the same network. :: Separate them.
+order: Put a new access point into operation.
+  Change the administrator's password
+  Install the newest firmware
+  Set the name and WPA3 or WPA2
+  Separate the guest network
+  Switch off WPS
+  Write down where it hangs, and who is responsible
+? Does it help to hide the name of the network? | Hardly, since tools show it anyway | Yes, then nobody can get in at all | Yes, and then no password is needed | No, it makes the whole network slower | Encryption protects. Hiding only makes it more inconvenient for your own people.
+? You are working in a café with an open Wi-Fi. What is the best protection? | HTTPS and the company's VPN | Sitting with your back to the wall | Switching the screen brightness down | Using only websites with few pictures | And do not believe a network that is called like your company.
+
+= Inside the router | Know the settings that matter.
+A router for a small office has a page for its settings, often at the address of the gateway. There are only a few things that you need often: the password, updates, DHCP, Wi-Fi, and **port forwarding**, which lets connections from outside in.
+match: Which setting do you need?
+  The printer should always get the same address = DHCP reservation
+  A camera should be visible from outside = better a VPN than port forwarding
+  Guests should not see the office = guest network
+  After a restart, all settings are gone = a saved copy of the configuration
+sort: Open it, or leave it closed?
+  Leave closed: administration of the router from the internet ; file shares to the outside ; UPnP, which opens ports by itself
+  Open on purpose, if it is needed: the port of a VPN
+order: First steps with a new router.
+  Connect it, and open its page
+  Set a new, long password for the administrator
+  Install updates
+  Enter the data of the provider
+  Set DHCP and Wi-Fi
+  Save the configuration, and write it down
+spot: What is the cause of “the internet is slow, but only in the evening”?
+  * Everybody in the house is watching films. :: The line is shared.
+  * The provider's network in the street is busy. :: Measure by cable at different times.
+  The router has the wrong name.
+  * A backup to the cloud begins at 7 p.m. :: It fills the way up, and then the way down suffers as well.
+blank: What is it called?
+  The router exchanges private addresses for its public one by [NAT]. | DNS | SMART
+  A connection from outside is led to a device inside by [port forwarding]. | dual channel | a reservation
+  A tunnel into the company's network is a [VPN]. | SSID | MAC
+? An employee wants to reach his office computer from home. What do you suggest? | A VPN with a second factor | Forwarding port 3389 to his computer | Switching the firewall off in the evening | Giving his password to a colleague | The VPN leads him in safely. Everything else stays closed.
+? Why save the configuration of a router? | After a fault, a new one is ready in minutes | The router becomes faster with a saved copy | The provider asks for it once every month | It contains the files of all the employees | Keep it where only administrators can get at it: it contains passwords.
+
+= Measuring speed | Say where the brake is.
+“The internet is slow” can have ten reasons. Measure **section by section**: by cable at the router, then by Wi-Fi beside it, then at the desk. Three numbers count: **download and upload** in megabits per second, **latency** in milliseconds, and **loss** in percent.
+match: Which number matters most for it?
+  Downloading a large file = download
+  Sending a backup to the cloud = upload
+  Video call without interruptions = latency and little loss
+  Remote Desktop = latency
+order: Find the slow section.
+  Measure by cable directly at the router
+  Compare with the contract
+  Measure by Wi-Fi in the same room
+  Measure at the user's desk
+  Compare with another device there
+  Look at who else is using the line at that moment
+sort: By cable at the router everything is fast. At the desk it is slow. What can it be?
+  Possible: the Wi-Fi ; the cable to the desk ; the user's laptop
+  Ruled out: the provider's line ; the contract
+spot: Which measurements tell you little?
+  * Once, at 8 a.m. on a Sunday :: The complaint was about Monday afternoon.
+  Three times a day for a week, by cable
+  * By phone on the balcony, two walls away :: This measures the Wi-Fi, and not the line.
+  * While a large download is running :: It takes the room away from the measurement.
+blank: Calculate.
+  A line with 100 megabits brings about [12] megabytes per second. | 100 | 800
+  A video call needs about 4 megabits. In a line with 20 megabits upload, there is room for [5] calls. | 20 | 80
+  Of 100 pings, 7 got no answer. The loss is [7] percent. | 93 | 0.7
+? A video call stutters, though the speed test shows 200 megabits. What do you look at? | Latency and loss | The size of the screen | The age of the website | The number of the port | Speech needs little room, but it must arrive evenly.
+? Upload is used up completely by a backup. Why do websites then open slowly too? | The requests and confirmations can no longer get out | The websites are stored in the same backup as well | Downloads are forbidden during each of the backups | The router deletes the pages from its own memory | Limit the backup, or let it run at night.
+
+= Look back: Wi-Fi and router | Improve the network of a dental practice.
+> A practice has one router in the cellar, a Wi-Fi with the password from the sticker, and patients ask for internet in the waiting room. In the treatment room at the end of the corridor, the connection breaks off.
+match: Which measure for which problem?
+  Bad reception in the treatment room = a second access point with a cable
+  Patients want internet = a guest network without access to the practice
+  Password from the sticker = a new long password, and WPA3 or WPA2
+  Router open in the cellar = a lockable cabinet
+order: In which order?
+  Change the passwords and install the updates
+  Separate patients from the practice
+  Lay the cable for the second access point
+  Measure in all the rooms
+  Draw the plan, and hand it over
+sort: May it be in the guest network?
+  Yes: phones of patients ; the sales representative's laptop
+  No: the computer with patient files ; the X-ray device ; the printer for prescriptions
+term: From the computer in the practice, check whether the router answers, whether the internet answers, and how the way there runs. Hand in the number of stops to `www.example.com`.
+  do: ping 192.168.1.1
+  do: tracert www.example.com
+  do: answer 4
+  goal: ran ^ping (192\.168\.1\.1|router) :: The router answers
+  goal: ran ^tracert :: You followed the way
+  goal: answer 4 :: The number of stops is right
+spot: What do you tell the practice as well?
+  * Patient data are specially protected by law. Separate them, and limit access. :: In the USA, for example, by HIPAA.
+  * Who may change the settings, and where the password is kept :: So that they do not depend on one person.
+  The patients should bring their own cables.
+  * When the devices get their updates :: Somebody must be responsible.
+? Why do you put the second access point on a cable, and not simply a repeater? | The full speed then arrives there | A cable is always cheaper than a repeater | Repeaters are forbidden in practices | The corridor is too short for a repeater | And the connection stays stable.
+? After your work, a technician asks for “the plan”. What should be in it? | Devices, addresses, cables and who is responsible | The names and birthdays of all the patients | The password of the router in large letters | Only the invoice of the electrician, with the date | Passwords belong in a password manager, and not in the plan.
+
+= A method for network faults | Go through the layers from the bottom up.
+For each network fault, ask in the same order. Technicians speak of **layers**: first the cable, then the address, then the name, then the program. If one does not work, all above it cannot work either.
+order: The layers, from the bottom up.
+  Physical: cable, light, radio signal
+  Local network: switch, Wi-Fi
+  Addresses: IP, mask, gateway
+  Connection: ports, firewall
+  Names and programs: DNS, website, mail
+sort: At which layer is the fault?
+  Cable and radio: the little light is off ; Wi-Fi shows one bar
+  Address: 169.254 ; the same address twice
+  Name: the address works, and the name does not
+  Program: the server answers with error 500
+match: What is the quickest test?
+  Cable = look at the light, take another cable
+  Address = `ipconfig`
+  Way = `ping` the gateway, then `8.8.8.8`
+  Name = `nslookup`
+  Service = open it from a second computer
+term: “Nothing works!” Go from the bottom up. First look at the state with `netsh interface show interface`. Then switch the connection on again: `netsh interface set interface "Ethernet" enabled`. Check with a ping to a website.
+  net: link = down, lease = none
+  do: ipconfig
+  do: netsh interface show interface
+  do: netsh interface set interface "Ethernet" enabled
+  do: ping www.example.com
+  goal: net link true :: The connection is switched on
+  goal: ping www.example.com :: The website answers
+spot: Which steps leave out a layer?
+  * “The website does not open, so I install the browser again.” :: And the cable, the address, the name?
+  “The light is off. I take another cable.”
+  * “No address? Then I change the DNS server.” :: Without an address, DNS cannot be reached either.
+  “The gateway answers, so I go on to the internet.”
+? You can also begin in the middle, with a ping to the gateway. What is the advantage? | One question cuts the search in half | The gateway repairs the fault by itself | It is the only test without any rights | The lower layers do not matter in offices | If it answers, everything below is fine.
+? Only one website does not open. Which layers are surely fine? | Cable, address, gateway and DNS in general | None of them, one has to test every single one | Only the cable, and nothing that lies above it | The website itself, since it is on the internet | Otherwise the others would not open either.
+
+= Cases from the office | Find the cause yourself.
+Now you get computers with different faults, without being told where. Use `ipconfig /all`, `ping`, `nslookup` and `tracert`. Then repair it.
+term: Computer 1. “I cannot open any website.”
+  net: dns = 10.9.9.9, mode = dhcp
+  do: ping 192.168.1.1
+  do: ping 8.8.8.8
+  do: nslookup www.example.com
+  do: ipconfig /all
+  do: netsh interface ip set dns "Ethernet" dhcp
+  do: ping www.example.com
+  goal: ping www.example.com :: Websites can be reached by name
+  goal: ran ^(ping|nslookup) www\.example\.com :: You checked it
+term: Computer 2. “I can reach neither the server nor the internet.”
+  net: ip = 192.168.11.23, mask = 255.255.255.0, gw = 192.168.1.1, dns = 192.168.1.1
+  do: ipconfig /all
+  do: netsh interface ip set address "Ethernet" dhcp
+  do: ping files
+  do: ping www.example.com
+  goal: ping files :: The server answers
+  goal: ping www.example.com :: The internet answers
+term: Computer 3. “The internet is dead.” Find out where it ends, and hand in who has to act: `user`, `router` or `provider`.
+  net: internet = down
+  do: ipconfig
+  do: ping 192.168.1.1
+  do: tracert 8.8.8.8
+  do: answer provider
+  goal: ran ^ping (192\.168\.1\.1|router) :: You tested the router
+  goal: ran ^(tracert|ping) 8\.8\.8\.8 :: You tested the way out
+  goal: answer provider :: The own network is fine, and the line is not
+match: Which cause did which computer have?
+  Names failed, addresses worked = wrong DNS server
+  Address in a foreign network = wrong setting by hand
+  Ends right after the router = the provider's line
+  169.254 = no answer from DHCP
+sort: Who has to do something?
+  You: a wrong setting on a computer ; a broken cable
+  The provider: no connection behind the router, for everybody
+order: The provider is responsible. What do you do?
+  Restart the router once, and test again
+  Note since when, and what you tested
+  Call, and give your customer number
+  Write down the ticket number and the promised time
+  Tell the people in the office
+? Why tell the provider: “The router answers, and tracert ends after the first stop”? | He need not ask you to test it all again | He will then lower the price of the contract | He cannot open a ticket without this sentence | He is otherwise not allowed to check the line | Clear findings save the first half hour.
+? What do you tell the office meanwhile? | What is down, what works, and when you will report again | That nobody should call you until tomorrow afternoon | The complete output of every command that you used | That it is the fault of the provider, and not yours | “Internet is down, printing and the server work. News at 11.”
+
+= Firewalls and blocked ways | Recognize when something is not broken, but forbidden.
+A **firewall** lets through only what its rules allow. There is one on each computer, and one at the edge of the network. If something does not work **only** from one place, or **only** this one program, think of a rule.
+match: What points to what?
+  Works at home, and not in the office = a rule in the office
+  Ping works, and the program does not = its port is blocked or the service is down
+  Works until the time limit, then silence = a firewall swallows it
+  “Access to this page has been blocked” = a filter for websites
+sort: A good or a bad solution?
+  Good: open exactly this port for exactly this server ; ask who is responsible for the rule
+  Bad: switch off the firewall ; allow everything from everywhere
+order: A new program should talk to a server outside.
+  Ask the maker which address and port it needs
+  Check whether this makes sense, and who is responsible
+  Apply for the rule, with a reason and an end date
+  Set it as narrowly as possible
+  Test, and write it down
+spot: Which rules would you question?
+  * “Allow all from everywhere, temporary”, from 2021 :: Temporary rules like to stay for ever.
+  “Allow port 443 from everywhere to the web server”
+  * “Allow port 3389 from everywhere to the server” :: Remote Desktop, open to the world.
+  * A rule whose purpose nobody knows :: Find out. Then remove it.
+blank: Read the rule.
+  “Allow TCP 443 from any to web01” lets in [encrypted web pages]. | print jobs | names
+  “Deny all” at the end means: what is not allowed is [forbidden]. | allowed | counted
+  Rules are usually read [from top to bottom], and the first that fits counts. | at random | by size
+? A user asks you to switch off the firewall “for a moment”, so that a program works. What do you do? | Find out what it needs, and allow only that | Switch it off, and on again in the evening | Switch it off for this user for ever | Tell him that programs are not allowed | “A moment” is enough for an attack, and is easily forgotten.
+? Why also a firewall on each computer, when there is one at the edge? | It also protects against devices inside | The one at the edge works only by day | Two firewalls double the speed | Each computer has its own internet line | An infected laptop is already inside.
+
+= Documenting a network | Leave behind a plan that others can use.
+A network without a plan is known by one person, until he is on vacation. You need: a **drawing**, a **list of addresses**, a list of devices, and notes of changes.
+match: What belongs where?
+  Which device is connected to what = drawing of the network
+  192.168.1.10 is the file server = list of addresses
+  Model, serial number, guarantee until = list of devices
+  “March 3: new switch in room 2” = notes of changes
+  Passwords of the devices = password manager, not the plan
+term: Write a list of the network. Save the output of `ipconfig /all` in `network.txt`, and add the neighbors that `arp -a` shows.
+  do: ipconfig /all > network.txt
+  do: arp -a >> network.txt
+  do: type network.txt
+  goal: has C:\Users\mona\network.txt ~ Default Gateway :: The own settings are in it
+  goal: has C:\Users\mona\network.txt ~ 192\.168\.1\.50 :: The neighbors are in it
+sort: A good or a bad name for a device?
+  Good: `SW-F2-01` for the first switch on floor 2 ; `PRN-RECEPTION`
+  Bad: `switch new new` ; `Zeus`, and nobody knows what it does
+order: Take over a network without a plan.
+  Walk through the rooms, and take photos
+  Follow the cables from the router
+  Note the addresses, and who answers
+  Draw the first version
+  Let others correct it
+  Agree that each change is entered
+spot: What makes the list of addresses useless?
+  * The last entry is from 2019. :: Nobody trusts it.
+  Each entry says what the device is for.
+  * “192.168.1.44: ???” :: Find out what it is.
+  * It exists in three versions. :: There must be one place that counts.
+? What is the quickest way to keep a plan up to date? | A change is finished only when the plan is changed | One person draws everything again at the end of a year | The plan is made so small that nobody wants to read it | Everybody keeps a private plan of the network at home | So it belongs to the work, and does not come on top of it.
+? How do you recognize a good drawing? | A stranger finds the right device with it | It shows each of the screws in the cabinet | It contains at least five different colors | It was made with an expensive program | Try it with a colleague.
+
+= Look back: home and office networks | Run through a whole morning of network faults.
+term: 8:05. Reception: “I am not in the network.” Find it and repair it.
+  net: link = down, lease = none
+  do: ipconfig
+  do: netsh interface set interface "Ethernet" enabled
+  do: ping files
+  goal: net link true :: The connection is on
+  goal: ping files :: The server answers
+term: 8:40. Accounting: “The server `files` has a new address, but my computer goes to the old one.” Look in the file `C:\Windows\System32\drivers\etc\hosts`. Hand in the wrong address that stands there.
+  file: C:\Windows\System32\drivers\etc\hosts = # entries by hand\n192.168.1.9 files
+  do: ping files
+  do: type C:\Windows\System32\drivers\etc\hosts
+  do: answer 192.168.1.9
+  goal: ran (type|more|find|findstr|ping) :: You looked for the reason
+  goal: answer 192.168.1.9 :: You found the old entry
+term: 9:20. Warehouse: “Only the websites do not work.” Repair it.
+  net: dns = 192.168.1.77, mode = dhcp
+  do: ping 8.8.8.8
+  do: ipconfig /all
+  do: netsh interface ip set dns "Ethernet" dhcp
+  do: ping www.example.org
+  goal: ping www.example.org :: Websites can be reached again
+match: What was the cause in each case?
+  Connection switched off = nothing works at all
+  Old entry in the hosts file = one name leads to the wrong place
+  Wrong DNS server = all names fail, and addresses work
+  Address from DHCP is missing = 169.254
+order: Your order for every case.
+  What exactly does not work, and since when?
+  One person or all?
+  Link, address, gateway, internet, name, service
+  Repair one thing
+  Let the user check
+  Write it down
+sort: Who should you inform at once?
+  Everybody concerned: the line is down ; the Wi-Fi will be switched off at noon
+  Only the one user: her cable was loose
+spot: What did you learn for next time?
+  * Entries in the hosts file are forgotten. Better in the DNS. :: One place for all.
+  * Three times in one month the same socket: the cable in the wall must be checked. :: Look for patterns.
+  Users only call to annoy us.
+  * The DNS address was typed in by hand. Who did this, and why? :: Otherwise it comes back.
+? What is the most valuable question for any network fault? | “Does it work from another place or device?” | “How old is this computer, and who bought it?” | “Have you already bought a new router?” | “Which color does the network cable have?” | The comparison shows at once on which side the fault lies.
+? What do you need for the next stage, in which networks become larger? | The same order, and addresses calculated exactly | A new kind of cable for each of the offices | A different set of commands for every company | Nothing of this, since large networks repair themselves | Subnets, VLANs and routing build directly on this.

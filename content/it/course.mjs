@@ -1,0 +1,30 @@
+const S1 = 'Stage 1 of this course', S2 = 'Stages 1 and 2 of this course';
+export default {
+  headline: 'From your first look inside a computer to running the technology of a whole company',
+  intro: 'Learn what is inside a computer, repair what does not work, and help the people who use it. Then run servers and networks, build in the cloud, and plan and lead the technology of a company. Many lessons have a practice computer, where you type real commands and nothing can break.',
+  skills: { hardware: 'Computers and devices', systems: 'Operating systems', networks: 'Networks', support: 'Support and troubleshooting', servers: 'Servers and administration', automation: 'Scripting and automation', cloud: 'Cloud and platforms', lead: 'Planning and leadership' },
+  stages: [
+    { n: 1, title: 'IT support', about: 'Hardware, operating systems, home and office networks, and the work on a help desk. No prior knowledge.' },
+    { n: 2, title: 'System and network administrator', about: 'Run Linux and Windows servers, accounts for a whole company, and real networks, and let scripts do what repeats.', needs: S1 },
+    { n: 3, title: 'Infrastructure engineer', about: 'Virtual machines and storage, the cloud, containers, automatic deployment, databases and the services that a company lives on.', needs: S2 + '. The Python course, Stage 1, helps' },
+    { n: 4, title: 'IT expert', about: 'Protect it, watch it, recover it, pay for it, and lead it. At the end you plan the complete IT of a model company.', needs: 'Stages 1 to 3. For more depth in security, the course Ethical Hacking and Security Risk' },
+  ],
+  categories: [
+    { stage: 1, skill: 'hardware', title: 'Inside the computer', about: 'The parts, what each one does, how to choose, change and test them.', weeks: ['The parts', 'Storage, ports and screens', 'Building and upgrading', 'Finding hardware faults'] },
+    { stage: 1, skill: 'systems', title: 'Operating systems', about: 'Windows from the inside and from the command line, with macOS, Linux and phones beside it.', weeks: ['What an operating system does', 'Files on the command line', 'Programs, users and services', 'macOS, Linux and phones'] },
+    { stage: 1, skill: 'networks', title: 'Home and office networks', about: 'Addresses, names, Wi-Fi and the router, and a method that finds every broken connection.', weeks: ['How a network works', 'Addresses and names', 'Wi-Fi and the router', 'Repairing a connection'] },
+    { stage: 1, skill: 'support', title: 'Working in support', about: 'Tickets, a method for troubleshooting, printers and office programs, and people who need help now.', weeks: ['The help desk', 'A method for every fault', 'Printers, mail and office', 'Safety, and a day at the desk'] },
+    { stage: 2, skill: 'servers', title: 'Linux servers', about: 'Files, rights, services, storage and logs on the system that most servers run.', weeks: ['Living in the shell', 'Users, rights and software', 'Services and logs', 'Storage and a healthy server'] },
+    { stage: 2, skill: 'servers', title: 'Windows Server and company accounts', about: 'A directory for everyone, group policy, file shares, and accounts in the cloud.', weeks: ['Active Directory', 'Group policy', 'Files, print and updates', 'Cloud identity and devices'] },
+    { stage: 2, skill: 'networks', title: 'Networks in depth', about: 'Subnets, switches, VLANs, routing, firewalls and VPN.', weeks: ['Subnets', 'Switches and VLANs', 'Routing and name services', 'Firewalls, VPN and wireless'] },
+    { stage: 2, skill: 'automation', title: 'Scripting and automation', about: 'Bash, PowerShell and a little Python: never do by hand what a script does better.', weeks: ['Bash scripts', 'PowerShell', 'Python for administrators', 'Automation you can trust'] },
+    { stage: 3, skill: 'servers', title: 'Virtual machines and storage', about: 'One machine becomes many: hypervisors, shared storage, high availability.', weeks: ['Virtual machines', 'Storage and RAID', 'Clusters', 'The data center'] },
+    { stage: 3, skill: 'cloud', title: 'The cloud', about: 'Computing, storage, networks and rights with a cloud provider, and the bill at the end.', weeks: ['Cloud basics', 'Networks and machines', 'Managed services', 'Costs and good design'] },
+    { stage: 3, skill: 'automation', title: 'Containers and automatic delivery', about: 'Containers, Kubernetes, infrastructure as code, and pipelines that deliver safely.', weeks: ['Containers', 'Kubernetes', 'Infrastructure as code', 'Pipelines'] },
+    { stage: 3, skill: 'cloud', title: 'Databases, web and company services', about: 'The services behind the services: SQL, web servers, mail, directories and certificates.', weeks: ['Databases', 'Web servers and certificates', 'Mail and collaboration', 'Connecting systems'] },
+    { stage: 4, skill: 'lead', title: 'Security for IT', about: 'Protect what you run: access, updates, protection, detection, and the first hour of an incident.', weeks: ['Access', 'Protected systems', 'Seeing an attack', 'The first hour'] },
+    { stage: 4, skill: 'lead', title: 'Reliability, backup and recovery', about: 'Measure, warn, restore: systems that stay up, and come back when they do not.', weeks: ['Monitoring', 'Incidents and causes', 'Backup', 'Disaster recovery'] },
+    { stage: 4, skill: 'lead', title: 'Leading IT', about: 'Services, changes, projects, money, suppliers, law and people.', weeks: ['Services and changes', 'Projects', 'Money and suppliers', 'People, law and ethics'] },
+    { stage: 4, skill: 'lead', title: 'Architecture, and capstone', about: 'Design systems that fit, then plan and defend the complete IT of a model company.', weeks: ['Designing systems', 'Capstone: understand', 'Capstone: design', 'Capstone: run and defend'] },
+  ],
+};

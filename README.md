@@ -47,6 +47,17 @@ In this course, nothing after category 3 opens until the reading fluency gate is
 
 Learners write and run real Java on the page. `public/js/java/` holds a checker and runner written for this site: it reads Java, checks the types, names and every way through a method, underlines mistakes while the learner types, and turns a correct program into JavaScript that runs in a background thread. It covers the language up to Java 21 and the common parts of the library, not every package. Files exist only in memory while a program runs, and threads do their work one after the other. Nothing is downloaded from elsewhere, and no code leaves the browser. When a JDK is installed, the build also runs every program of the course with the real Java and stops if the results differ.
 
+### IT Expert
+
+| Part | Status |
+|---|---|
+| Stage 1, IT support (categories 1–4): 80 lessons, 410 activities on hardware, operating systems, home and office networks, and the help desk. No prior knowledge | Ready |
+| Stage 2, System and network administrator (categories 5–8): Linux servers, Windows Server and company accounts, networks in depth, scripting | Planned |
+| Stage 3, Infrastructure engineer (categories 9–12): virtual machines and storage, cloud, containers and automatic delivery, databases and company services | Planned |
+| Stage 4, IT expert (categories 13–16): security, reliability and recovery, leading IT, architecture and a capstone | Planned |
+
+Many lessons have a practice computer: `public/js/term.js` is a small simulated machine with files, users, services and a network, for Windows and Linux. Learners type real commands, and the page checks what they reached. It knows a part of each command line and never touches the learner's own computer. In a `term:` block, the lesson sets up the fault, the goals and one solution, and the build runs the solution.
+
 ### Ethical Hacking and Security Risk
 
 | Part | Status |

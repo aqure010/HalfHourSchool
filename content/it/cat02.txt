@@ -1,0 +1,684 @@
+= The program behind the programs | Say what an operating system does all day.
+The **operating system** (OS) stands between the hardware and the programs. It shares out processor time and memory, keeps files in order, talks to devices through drivers, and decides who may do what. Windows, macOS, Linux, Android and iOS are operating systems.
+match: Which task of the operating system is it?
+  Two programs run at the same time without disturbing each other = sharing processor and memory
+  “Save as” shows folders = managing files
+  The printer prints from every program = talking to devices
+  A guest cannot open the payroll folder = users and rights
+  Connecting to the Wi-Fi of the office = network
+sort: Operating system or program?
+  Operating system: Windows 11 ; Android ; macOS ; Linux
+  Program: Excel ; Firefox ; a calculator
+order: You press Print in a letter. Who does what?
+  The program hands the page to the operating system
+  The print service puts it in the queue
+  The driver translates it for this printer
+  The printer receives it over the network
+  The queue is empty again
+spot: Which sentences are wrong?
+  “The same program often exists in one version for Windows and another for macOS.”
+  * “Without a browser, a computer has no operating system.” :: The browser is one program among many.
+  * “The operating system is stored in the processor.” :: It is on the drive, and is loaded into memory.
+  “A server can have an operating system without windows and icons.”
+blank: Which word fits?
+  The heart of the operating system, which talks to the hardware, is the [kernel]. | desktop | browser
+  A small program that lets the OS talk to one device is a [driver]. | folder | license
+  A program that is running right now is a [process]. | file | socket
+? Why can a program that crashes no longer pull down the whole computer as easily as it once did? | Each program gets its own protected memory | Programs today no longer contain any mistakes | The processor switches each program off at night | The drive keeps a second copy of each program | The OS ends the one, and the others go on.
+? Why does a company want the same operating system on most computers? | One way to set up, update and help | The employees like to see the same picture | Different systems cannot use one network | The law allows only one system for each firm | Fewer kinds mean fewer surprises.
+
+= Finding your way in Windows | Know the tools that a technician opens every day.
+Learn the shortcuts. They work even if the mouse does not. **Windows and X** opens a menu with almost all the tools for technicians. **Windows and R** opens a field into which you type a name, such as `cmd` or `services.msc`.
+match: Which tool shows it?
+  What is using up the processor right now? = Task Manager
+  Which device has no driver? = Device Manager
+  Which partitions are on the drive? = Disk Management
+  What errors were there last night? = Event Viewer
+  Is the print service running? = Services
+match: Which shortcut?
+  Open the Task Manager = Ctrl, Shift and Esc
+  Lock the screen = Windows and L
+  Open the Explorer = Windows and E
+  Open the settings = Windows and I
+  Save a part of the screen as a picture = Windows, Shift and S
+sort: Where do you look?
+  Task Manager: a program does not respond ; something starts by itself at each login
+  Event Viewer: the computer restarted at 3 a.m. ; since when has the service been failing?
+order: A program hangs.
+  Wait a moment, and ask whether something was saved
+  Open the Task Manager
+  Choose the program
+  Press End task
+  Start it again, and look whether it offers a restored file
+spot: What should you leave alone?
+  Ending a browser that does not respond
+  * Ending “System” or “svchost.exe”, because they use memory :: Windows needs them.
+  * Deleting entries in the registry, because a video says so :: One wrong entry, and Windows no longer starts. First a backup, and only with a reason.
+  Turning off a music program that starts at each login
+? A user has locked up his mouse pointer. How do you save his open letter? | With the keyboard: Ctrl and S | By pulling the plug of the computer | By pressing the power button for long | By ending the program in the Task Manager | Most things in Windows also work without a mouse.
+? What is the Event Viewer's greatest use? | It tells you when something happened, and in which order | It repairs the mistakes it lists on its own overnight | It shows which websites the users have visited | It lists the appointments of all the users | Red entries alone mean little. Look at the time of the fault.
+
+= Files, folders and endings | Read a path, and recognize a file.
+A **path** names the place of a file: `C:\Users\mona\Documents\plan.docx`. `C:` is the drive, the backslash `\` separates the folders, and `.docx` is the **extension**, which tells Windows with which program to open it. Windows hides extensions by default. Technicians switch them on.
+match: What does the ending tell you?
+  .docx = a text document
+  .xlsx = a spreadsheet
+  .pdf = a page that looks the same everywhere
+  .exe = a program
+  .zip = several files packed into one
+  .log = a diary of a program, as plain text
+sort: Can it start something when it is opened?
+  Yes, be careful: `invoice.pdf.exe` ; `update.bat` ; `setup.msi`
+  Harmless by itself: `photo.jpg` ; `list.txt`
+match: Where is it?
+  `C:\Windows` = the operating system
+  `C:\Program Files` = installed programs
+  `C:\Users\mona` = the files of one user
+  `C:\Windows\Temp` = temporary files
+order: Read the path `C:\Users\mona\Documents\2027\plan.docx` from left to right.
+  the drive
+  the folder of all users
+  the folder of one user
+  her documents
+  the folder for one year
+  the file
+term: Walk to the folder `Documents`, then to `2027` in it, and look at what is there.
+  file: C:\Users\mona\Documents\2027\plan.docx = @18400
+  file: C:\Users\mona\Documents\2027\budget.xlsx = @22100
+  do: cd Documents\2027
+  do: dir
+  goal: cwd C:\Users\mona\Documents\2027 :: You are in the folder 2027
+  goal: ran ^dir :: You listed its contents
+? An e-mail brings `invoice.pdf`, and Windows shows it with the sign of a program. What is behind it? | Probably `invoice.pdf.exe`, with a hidden ending | The PDF program is missing on this computer | The invoice contains pictures in high resolution | Windows has not finished loading the file | Switch on the extensions, and do not open it.
+? You rename `photo.jpg` to `photo.pdf`. What happens? | The name is different, and the content is the same | The picture is converted into a PDF document | The file becomes smaller by about one half | Windows deletes the picture for safety | Converting needs a program. The ending is only a label.
+
+= Updates and restarts | Keep systems current without annoying people.
+Updates repair weaknesses and faults. Microsoft publishes the large security updates on the **second Tuesday** of each month, and urgent ones at any time. Good practice: first a few test computers, then all the others, with a fixed time for the restart.
+order: Roll out an update in an office.
+  Read what it changes
+  Install it on a few test computers
+  Wait two or three days, and ask the testers
+  Install it on all the others in groups
+  Check which computers were not reached
+sort: How quickly?
+  At once: a weakness that is already being exploited ; the browser
+  In the normal round: an improvement of the calculator ; a new driver for a working printer
+match: What is the best answer?
+  “I have been clicking Later for three weeks” = set a time at which it restarts
+  “Since the update, the printer is silent” = take the update back or renew the driver, and report it
+  “The update stays at 30 percent” = wait, then restart, then the troubleshooter
+  “Do I still need an update if I have antivirus?” = yes, since it closes the hole itself
+spot: What does not belong in a good update plan?
+  * All computers at the same minute on Monday morning :: If it goes wrong, nobody can work.
+  A list of which version runs where
+  * Updates only for Windows, not for browser, Office and PDF reader :: These are attacked just as often.
+  A way back for each update
+? Why does “switch it off and on again” help so often? | The system starts from a clean state | The hardware cools down completely | The updates are deleted by this | The user calms down in the meantime | Programs that hang, full memory, and half-finished updates are gone.
+? Windows 11: why does “Shut down” sometimes help less than “Restart”? | Shutting down saves a part of the system and loads it again | Restarting also deletes all of the temporary user files | Shutting down installs no programs on the computer | Restarting also checks the hardware for dust | This is called fast startup. Restart really begins anew.
+
+= Look back: what an operating system does | Help four users.
+match: Which tool do you open?
+  “My fan is roaring, and I am only writing” = Task Manager
+  “My new scanner is not found” = Device Manager
+  “Last night the computer was suddenly off” = Event Viewer
+  “I want to see where the 200 GB have gone” = the storage view in the settings
+sort: What do you answer: harmless or dangerous?
+  Harmless: “I end the browser, because it hangs.” ; “I switch on the file endings.”
+  Dangerous: “I delete things in C:\Windows to make room.” ; “I found a program that cleans the registry.”
+blank: Fill the gaps.
+  In Windows, folders are separated by a [backslash]. | comma | colon
+  The [extension] says with which program a file is opened. | driver | port
+  Ctrl, Shift and Esc opens the [Task Manager]. | Event Viewer | Explorer
+order: A user says: “Since this morning everything is slow.”
+  Ask what was different yesterday
+  Open the Task Manager, and sort by processor, memory, and disk
+  Find the program that stands out
+  Find out what it is
+  Solve it: update, end, or repair
+  Watch whether it stays quick
+term: Something is using up this computer. List the programs with `tasklist`, find the one with by far the most memory, and end it.
+  proc: photosync.exe = 9140, 78, 9450200
+  do: tasklist
+  do: taskkill /IM photosync.exe
+  goal: ran ^tasklist :: You listed the running programs
+  goal: ended photosync.exe :: The program with the huge memory use is ended
+spot: Which sentences belong in a good answer to a user?
+  * “Please save first. Then I will restart your computer.” :: He loses nothing.
+  “This is normal with Windows.”
+  * “It was the photo program. I have turned off its automatic start.” :: Cause and solution in plain words.
+  “You would not understand it anyway.”
+? After you ended the program, it is back the next morning. What did you forget? | It starts by itself at login | It was stored in the memory | It was the wrong user's computer | It needs a new license key | Look under Startup apps, in Services, and in the Task Scheduler.
+? Where do you begin when a user reports “an error message”? | With its exact words | With a new installation | With the age of the computer | With the name of the maker | Ask for a picture of the screen. The number in it is often the key.
+
+= Why type commands | Use the command line, and know when it is better.
+In a window you click what somebody has prepared. On the command line you say exactly what you want, and you can write it down, send it to a colleague, and repeat it a hundred times. Open it in Windows with **Windows and R**, then `cmd`.
+`C:\Users\mona>` is the **prompt**: it shows where you are. You type after it.
+> In the practice computer on this page, nothing can break. With the arrow up, you get your last command back. With Tab, it completes names.
+term: Try it out. Ask the computer for its name, for the version of Windows, and for your user name (`whoami`).
+  do: hostname
+  do: ver
+  do: whoami
+  goal: ran ^hostname :: You know its name
+  goal: ran ^ver :: You know its version
+  goal: ran ^whoami :: You know who you are
+match: Read the command `dir C:\Data /s`.
+  `dir` = the command: list files
+  `C:\Data` = what it should work on
+  `/s` = a switch: also all folders below
+  the blank spaces = separate the parts
+sort: Window or command line?
+  Command line: rename 400 files by one rule ; the same check on 30 computers ; a server without a screen
+  Window: choose the three best photos ; draw a table
+order: You do not know a command.
+  Type its name and `/?`
+  Read what it does, and which switches there are
+  Try it with a harmless example
+  Use it for your task
+spot: What can go wrong with a path that contains a blank?
+  * `cd C:\Program Files\My App` in some commands is read as several parts. :: Put it in quotation marks.
+  `cd "C:\Program Files"` works.
+  * `del My File.txt` tries to delete `My` and `File.txt`. :: Right: `del "My File.txt"`.
+  Nothing, since blanks are forbidden in names.
+? You see “'ipconfg' is not recognized as an internal or external command”. What is the matter? | You have mistyped the name | The network cable is not plugged in | You need a new version of Windows | The command was deleted by a user | It is called ipconfig. Read the message slowly: it repeats what you typed.
+? What is the advantage of a written command in a manual, as against “click on the left, then below”? | It can be copied, and is always the same | It is understood even without reading it | It is never changed by an update | It works on each of the operating systems | And you can put several of them into a file: a script.
+
+= Moving and looking | Go through folders with cd and dir.
+`cd` changes the folder, `dir` lists it. `..` is the folder above. `cd` without anything tells you where you are. With `tree` you see the folders as a tree.
+|Command|What it does
+|`cd Documents`|goes into the folder Documents
+|`cd ..`|goes up one folder
+|`cd \`|goes to the top of the drive
+|`dir /o-s`|lists, the largest files first
+|`dir *.pdf`|lists only files ending in .pdf
+term: Start in your folder. Go to `C:\Data\Projects`, list it, and go up one folder again.
+  file: C:\Data\Projects\bridge.txt = Bridge over the canal
+  file: C:\Data\Projects\tower.txt = Tower, 40 m
+  file: C:\Data\readme.txt = Shared data
+  do: cd C:\Data\Projects
+  do: dir
+  do: cd ..
+  goal: ran ^dir :: You listed the folder
+  goal: cwd C:\Data :: You are in C:\Data at the end
+match: You are in `C:\Users\mona\Documents`. Where does it take you?
+  `cd ..` = C:\Users\mona
+  `cd ..\Downloads` = C:\Users\mona\Downloads
+  `cd \` = C:\
+  `cd 2027` = C:\Users\mona\Documents\2027
+  `cd \Windows` = C:\Windows
+sort: Absolute or relative path?
+  Absolute: `C:\Data\list.txt` ; `D:\Backup`
+  Relative: `..\Pictures` ; `Projects\bridge.txt` ; `list.txt`
+term: In the folder `C:\Scans` there are many files. How many of them are PDF files? Hand in the number.
+  file: C:\Scans\a1.pdf = @1000
+  file: C:\Scans\a2.pdf = @1000
+  file: C:\Scans\a3.jpg = @1000
+  file: C:\Scans\b1.pdf = @1000
+  file: C:\Scans\b2.txt = @1000
+  file: C:\Scans\c1.pdf = @1000
+  file: C:\Scans\c9.PDF = @1000
+  do: dir C:\Scans\*.pdf
+  do: answer 5
+  goal: ran ^dir .*\*\.pdf|^dir :: You listed the files
+  goal: answer 5 :: The number is right
+? What does the star in `*.log` stand for? | Any characters, also none | Exactly one character | The largest file there | All hidden files | A question mark stands for a single character.
+? “The system cannot find the path specified.” What do you do? | Look with `dir` what the folder is really called | Create the folder in the Windows settings at once | Type the same command again, only more slowly | Restart the computer, and then try it again | Often a letter is missing, or you are in another folder than you think.
+
+= Creating, copying, moving, deleting | Change files with care.
+|Command|What it does
+|`mkdir Plans`|creates a folder
+|`copy a.txt b.txt`|copies a file
+|`move a.txt Plans`|moves a file
+|`ren a.txt c.txt`|renames a file
+|`del a.txt`|deletes a file, **without** the recycle bin
+|`rmdir Plans`|deletes an empty folder
+term: Put your house in order. Create the folder `Archive`, move `old.txt` into it, and rename `notse.txt` to `notes.txt`.
+  file: C:\Users\mona\old.txt = from 2024
+  file: C:\Users\mona\notse.txt = call the supplier
+  do: mkdir Archive
+  do: move old.txt Archive
+  do: ren notse.txt notes.txt
+  goal: file C:\Users\mona\Archive\old.txt :: old.txt is in the folder Archive
+  goal: gone C:\Users\mona\old.txt :: It is no longer in the old place
+  goal: file C:\Users\mona\notes.txt :: The typing error in the name is corrected
+order: Delete many files safely.
+  Go to the right folder, and check it with `cd`
+  List them with `dir` and the same pattern
+  Look at whether only the right ones appear
+  Press the arrow up, and replace `dir` by `del`
+  List again
+sort: Can you take it back easily?
+  Yes: `ren` ; `move` ; `mkdir`
+  No: `del` ; `rmdir /s` ; `copy` over an existing file
+spot: Which lines are dangerous?
+  `dir *.tmp`
+  * `del *.*` without a look at the prompt :: In the wrong folder, everything is gone.
+  * `rmdir /s /q C:\Data` :: Deletes the whole tree, without asking.
+  `copy report.docx report-copy.docx`
+term: Make a copy of `hosts.txt` with the name `hosts.bak` before anything is changed. Then delete all files that end in `.tmp`, and only these.
+  file: C:\Users\mona\hosts.txt = 10.0.0.5 files
+  file: C:\Users\mona\a.tmp = x
+  file: C:\Users\mona\b.tmp = x
+  file: C:\Users\mona\tmp-list.txt = keep me
+  do: copy hosts.txt hosts.bak
+  do: dir *.tmp
+  do: del *.tmp
+  goal: file C:\Users\mona\hosts.bak :: There is a copy
+  goal: gone C:\Users\mona\a.tmp :: a.tmp is deleted
+  goal: gone C:\Users\mona\b.tmp :: b.tmp is deleted
+  goal: file C:\Users\mona\tmp-list.txt :: tmp-list.txt is still there
+match: Which command fits?
+  A new folder for the year 2028 = `mkdir 2028`
+  Correct a typing error in a name = `ren`
+  Keep the original and have a second one = `copy`
+  Bring a file to another place = `move`
+? What is the difference between deleting in the Explorer and with `del`? | `del` does not use the recycle bin | `del` only hides the files at first | The Explorer deletes them more safely | There is none, both do the same thing | So first `dir`, then `del`.
+? `copy` says “1 file(s) copied”, and yet the copy is not there. What is likely? | It was put into another folder | The copy is still being made | Windows has hidden the copy | The original has been deleted | Without a path, the copy lands where you are right now.
+
+= Reading and searching text | Get the important line out of a long file.
+`type` shows a text file. `findstr` shows only the lines that contain a word. With `>` you write the output into a file, with `>>` you add to it, and with the pipe `|` you hand it on to the next command.
+match: What does it do?
+  `type app.log` = shows the whole file
+  `findstr ERROR app.log` = shows only the lines with ERROR
+  `findstr /i error app.log` = the same, capital or small letters
+  `dir > list.txt` = writes the list into a file
+  `tasklist | findstr chrome` = searches in the output of another command
+term: In `app.log` there is exactly one line with an error. Find the number of the order in it, and hand it in.
+  file: C:\Users\mona\app.log = 08:01 INFO start\n08:02 INFO order 4410 saved\n08:04 INFO order 4411 saved\n08:05 ERROR order 4417 no address\n08:07 INFO order 4418 saved\n08:09 INFO order 4421 saved
+  do: findstr ERROR app.log
+  do: answer 4417
+  goal: ran findstr|find :: You searched the file
+  goal: answer 4417|order 4417 :: The order is right
+sort: `>` or `>>`?
+  `>`: a new list each time, the old one may go
+  `>>`: a diary, to which each day adds a line ; the results of ten computers in one file
+spot: What do these lines do that one may not expect?
+  `type a.txt`
+  * `dir > plan.txt`, if `plan.txt` exists :: The old contents are replaced without a question.
+  * `findstr error app.log`, if the file says ERROR :: Nothing is found. Use /i.
+  `findstr /n ERROR app.log`
+term: Make a report: write all lines with `WARN` from `backup.log` into `warnings.txt`. Then count them by looking, and hand in the number.
+  file: C:\Users\mona\backup.log = Mon OK\nTue WARN disk 91%\nWed OK\nThu WARN disk 94%\nFri OK\nSat WARN disk 97%\nSun OK
+  do: findstr WARN backup.log > warnings.txt
+  do: type warnings.txt
+  do: answer 3
+  goal: has C:\Users\mona\warnings.txt ~ 97% :: The file contains the warnings
+  goal: hasnot C:\Users\mona\warnings.txt ~ OK :: It contains only the warnings
+  goal: answer 3 :: The number is right
+? The warnings read 91, 94, 97 percent. What do you do with this? | Act today: in a few days the disk is full | Nothing, since the backup was still made | Delete the log file, so that it is quiet | Set the warning to 99 percent, and wait | A log is only useful if somebody draws a conclusion.
+? Why is the pipe such a strong idea? | Small tools can be combined into new ones | It makes each of the commands much faster | It lets commands run without any rights | It prints the result on paper right away | You will meet it again in Linux and PowerShell.
+
+= Look back: the command line | Solve three jobs without the mouse.
+term: Job 1: A colleague needs a folder `C:\Share\Invoices` with all PDF files from `C:\Inbox`. Create the folder and **copy** the files.
+  file: C:\Inbox\i-101.pdf = @50000
+  file: C:\Inbox\i-102.pdf = @51000
+  file: C:\Inbox\lunch.txt = soup
+  dir: C:\Share
+  do: mkdir C:\Share\Invoices
+  do: copy C:\Inbox\*.pdf C:\Share\Invoices
+  goal: file C:\Share\Invoices\i-101.pdf :: The first invoice is there
+  goal: file C:\Share\Invoices\i-102.pdf :: The second invoice is there
+  goal: gone C:\Share\Invoices\lunch.txt :: The menu is not among them
+  goal: file C:\Inbox\i-101.pdf :: The originals are still in the inbox
+term: Job 2: Find out in which folder below `C:\Data` the file `contract.docx` is. Hand in the name of the folder.
+  file: C:\Data\north\list.txt = a
+  file: C:\Data\south\contract.docx = @9000
+  file: C:\Data\west\plan.txt = b
+  do: dir C:\Data\contract.docx /s
+  do: answer south
+  goal: ran ^(dir|tree) :: You searched
+  goal: answer south|C:\Data\south :: The folder is right
+term: Job 3: Write an inventory. In the file `pc.txt` there should be the name of the computer, and under it the network settings (`ipconfig /all`).
+  do: hostname > pc.txt
+  do: ipconfig /all >> pc.txt
+  goal: has C:\Users\mona\pc.txt ~ ^PC-07 :: The name is in it
+  goal: has C:\Users\mona\pc.txt ~ Default Gateway :: The network settings are in it
+match: Which command would you take?
+  See where I am = `cd`
+  See all folders as a picture = `tree`
+  Show only files from a pattern = `dir *.jpg`
+  Give a file another name = `ren`
+sort: Check first, or simply type?
+  Check first: `del *.log` ; `rmdir /s Old` ; `move *.* D:\`
+  Simply type: `dir` ; `type readme.txt` ; `hostname`
+order: Turn a list of commands into a script.
+  Try each command by hand
+  Write them into a file, one per line
+  Save it with the ending .bat
+  Run it in a test folder
+  Add a line that says what it does, and for whom
+? What is the best protection against a wrong `del`? | The same pattern with `dir` before it | A faster keyboard with larger keys | The command in capital letters | A restart of the computer before it | And a backup, for everything that counts.
+? A colleague sends you a .bat file that “cleans up”. What do you do? | Open it in the editor, and read it | Start it at once as administrator | Send it on to all other colleagues | Rename it to .txt, and start it | A script is only text. So you can read what it is going to do.
+
+= Installing and removing programs | Get software from the right place, and remove it cleanly.
+Good sources: the maker's website, the Microsoft Store, or your company's own catalog. In a company, users should not install anything by themselves. Windows has its own package tool, **winget**: `winget install Mozilla.Firefox` fetches and installs a program with one line.
+sort: Trustworthy source or not?
+  Good: the website of the maker ; the company's software catalog ; winget, with a look at the publisher
+  Not good: the first advertisement above the search results ; a download site with ten green buttons ; a link in an e-mail
+order: A user wants a new program.
+  Ask what he wants to do with it
+  Check whether there is already one for this
+  Check license, price and security
+  Test it on one computer
+  Distribute it, and write it into the list
+match: What does the license allow?
+  Open source = use, read and change, under its conditions
+  Subscription = use for as long as it is paid
+  Free for private use = not simply at work
+  Volume license = a fixed number of devices or users
+spot: What is behind these faults?
+  * “The program does not start since I moved its folder.” :: Programs have entries in many places. Uninstall and install again.
+  “The program starts, and is in English.”
+  * “I deleted the folder, and it is still in the list.” :: It must be uninstalled, and not deleted.
+  * “It asks for the administrator each time.” :: Look at why. Do not simply make the user an administrator.
+? Why do users in companies mostly have no administrator rights? | Harmful programs then also have fewer rights | The computer then starts a good deal faster | Administrators must pass an exam each year | The programs are cheaper without these rights | And nobody installs something by accident.
+? A free program is allowed only for private use. A department uses it. What do you do? | Report it, and look for a proper solution | Keep quiet, since nobody will notice it | Rename the program, so that it is not found | Install it only on computers without internet | Wrong licenses can be expensive for the company.
+
+= Users and groups | Manage accounts on one computer.
+Each person gets an **account** of her own. Rights are given to **groups**, not to single people. On a Windows computer, the group **Administrators** may do everything, and **Users** may work, but not change the system.
+|Command|What it does
+|`net user`|lists the accounts
+|`net user lena /add`|creates the account lena
+|`net user lena /active:no`|locks it
+|`net localgroup Administrators`|shows who is in the group
+|`net localgroup GROUP lena /add`|puts lena into a group
+term: A new colleague begins. Create the account `lena`, and check in the list that it is there.
+  do: net user lena /add
+  do: net user
+  goal: account lena on :: The account lena exists
+  goal: ran ^net user$ :: You looked at the list
+term: Somebody has given too many rights. See who is an administrator. `tom` is a normal user: take him out of the group.
+  account: tom = Administrators
+  do: net localgroup Administrators
+  do: net localgroup Administrators tom /delete
+  goal: notmember tom Administrators :: tom is no longer an administrator
+  goal: account tom on :: His account still exists
+  goal: member mona Administrators :: You are still an administrator yourself
+sort: Which account does she need?
+  Normal account: accounting ; reception ; the boss
+  Administrator, as a second and separate account: the technician, when he repairs something
+order: A colleague leaves the company.
+  Get the date from personnel
+  Lock the account on the last day, at the agreed time
+  Save her files for her successor
+  Take back devices and keys
+  Delete the account after the fixed period
+spot: What would you change?
+  * Five people share the account `office`. :: Nobody can say any more who did what.
+  Each person has an account of her own.
+  * The technician reads his mail with the administrator account. :: One click on a bad attachment then has full rights.
+  * The account of an intern from 2022 is still active. :: Lock it.
+match: Which command do you need?
+  See all the accounts of this computer = `net user`
+  Lock the account of an intern = `net user max /active:no`
+  See who may change the system = `net localgroup Administrators`
+  Create a new account = `net user max /add`
+? Why lock an account first, and not delete it at once? | Its files and rights may still be needed | Deleting is only possible once each year | A locked account saves room on the drive | The user would otherwise get a message | Locking can be taken back. With deleting, the internal number of the account is gone for good.
+? Why give rights to a group, and not to each person? | A change is then made in one place | Groups have shorter names than people | Windows allows only ten people with rights | People could otherwise see their own rights | New in sales? Into the group, and everything fits.
+
+= Rights to files and folders | Find out why somebody cannot open something.
+With NTFS, each folder has a list of who may do what: read, change, full control. Rights are **inherited** by everything below. If someone has the right through several groups, they add up. But an explicit **Deny** usually beats an Allow.
+match: What may she do?
+  Read = open, and nothing more
+  Modify = open, change and delete
+  Full control = also give rights to others
+  List folder contents = see the names, and not open the files
+order: “I cannot open the folder.”
+  Ask for the exact message and the path
+  Ask whether she should have access at all
+  Look which groups have rights to the folder
+  Look which groups she is in
+  Put her into the right group
+  She logs out and in again, and tries it
+sort: Right or wrong?
+  Right: put her into the group “Accounting read” ; ask the owner of the folder before giving rights
+  Wrong: “Everyone: full control”, so that there is peace ; give her an administrator's password
+spot: Why does it still not work, although she is in the group now?
+  * She has not logged out yet. :: The list of groups is read at login.
+  * Another group contains a Deny. :: It usually wins.
+  The folder has a name that is too beautiful.
+  * The network share gives only Read. :: For shares, the stricter of the two sets of rights counts.
+blank: What counts in the end?
+  Group A: Read. Group B: Modify. She is in both, and may [change]. | only read | do nothing
+  Share: Read. Folder: Full control. Over the network she may [only read]. | change | do everything
+  Folder “Plans” inherits from “Projects”. Who may read Projects may [also read Plans]. | not read Plans | delete both
+? Who decides whether a user may see the salaries? | The person responsible for these data | The technician who has the password | The user who asks the most politely | The maker of the operating system | IT carries it out, and does not decide.
+? A file was moved within the same drive into another folder, and the wrong people can read it. Why? | It may have kept its old rights | Moving gives everyone full control | The new folder has no owner at all | NTFS deletes the rights at midnight | Moved within one drive, explicit rights go along. Copied files take on those of the new folder.
+
+= Services and automatic starts | Know what runs without a window.
+A **service** is a program that works in the background, often from the start and without anybody logged in: printing, updates, time. In Windows you see them with `services.msc`, or on the command line with `sc query` and `net start`.
+match: What is the service for?
+  Print Spooler = puts print jobs in a queue
+  DHCP Client = gets a network address
+  DNS Client = remembers names and their addresses
+  Windows Update = fetches updates
+term: Nobody can print from this computer. Look at whether the service `Spooler` is running, and start it if it is not.
+  service: Spooler = stopped
+  do: sc query Spooler
+  do: net start Spooler
+  goal: ran (sc query|net start) :: You looked at the service
+  goal: service Spooler running :: The print service is running
+term: After each restart, the service is off again. Make it start **by itself** (`sc config Spooler start= auto`), and start it now.
+  service: Spooler = stopped, manual
+  do: sc qc Spooler
+  do: sc config Spooler start= auto
+  do: net start Spooler
+  goal: service Spooler auto :: It starts by itself from now on
+  goal: service Spooler running :: It is running now
+sort: Where does a program start by itself from?
+  At the start of the computer: a service set to automatic
+  At the login of a user: the list “Startup apps” ; a shortcut in the startup folder
+  At a fixed time: the Task Scheduler
+order: A service stops again and again.
+  Look in the Event Viewer for the time and the message
+  Ask what was changed before that
+  Repair the cause
+  Start it
+  Watch it for a few days
+? Why not simply write a script that restarts the service every five minutes? | It hides the cause, and the fault goes on | Scripts are not able to start any services | The service would then run five times over | Windows allows a start only once per hour | It can help for one night. Then look for the cause.
+? Which services would you switch off on a server? | Those that it demonstrably does not need | All those whose names you do not know | The ones with the longest names first | None, since each one could be important | Look up what it does. Each running service is also one more door.
+
+= Look back: programs, users and services | Take over a neglected computer.
+> A computer at the reception has been used by many people. You are to bring it into order.
+term: Look around: who is an administrator here? Take `reception` out of the group `Administrators`, and lock the old account `trainee`.
+  account: reception = Administrators
+  account: trainee = Users
+  do: net localgroup Administrators
+  do: net user
+  do: net localgroup Administrators reception /delete
+  do: net user trainee /active:no
+  goal: notmember reception Administrators :: reception is a normal user
+  goal: account trainee off :: trainee is locked
+  goal: account reception on :: reception can still work
+term: The program `toolbar.exe` was never ordered by anybody. End it. Then make sure that Windows Update (`wuauserv`) starts by itself and is running.
+  proc: toolbar.exe = 4411, 12, 88000
+  service: wuauserv = stopped, manual
+  do: taskkill /IM toolbar.exe
+  do: sc config wuauserv start= auto
+  do: net start wuauserv
+  goal: ended toolbar.exe :: The unwanted program is ended
+  goal: service wuauserv auto running :: Updates run again
+match: Which finding, which step?
+  Nobody knows the password of an account = lock it, and ask who needs it
+  Program without a license = report it, and replace or buy it
+  Updates missing for eight months = install them, with a backup before
+  Antivirus has expired = renew it, or use the one built into Windows
+order: The right order for the whole computer.
+  Backup of the files that are still needed
+  Write down accounts and programs
+  Remove rights and accounts that are too many
+  Remove unwanted programs
+  Install updates
+  Show the reception what has changed
+sort: Repair, or install anew?
+  Repair: one program is broken ; one service is off
+  Install anew: harmful software had administrator rights ; nobody knows any more what was changed
+spot: What belongs in the note about this computer?
+  * Date, and what was changed :: So that one can look it up when something no longer works.
+  * Who is responsible for it from now on :: Otherwise it looks the same again in a year.
+  The passwords of all users
+  “Terrible condition!!!”
+? Why install anew after a real infection? | Nobody can be sure that everything was found | It is the quickest way to delete the browser | The user should learn something from it | The old license is no longer valid after it | From a clean source, and with a backup from before.
+? What is the strongest protection against the same disorder? | Normal accounts without administrator rights | A sign with “Please keep it clean” | A longer password for the reception | A larger drive for the computer | What a user may not do cannot go wrong either.
+
+= macOS for Windows people | Help on a Mac without being a Mac expert.
+macOS has the same ideas with other names. Settings are at the top left behind the apple, programs are in the folder **Applications**, and the command key ⌘ does most of what Ctrl does in Windows. Underneath is a Unix system, so the Terminal knows many commands that you will learn for Linux.
+match: What is it called on a Mac?
+  Explorer = Finder
+  Task Manager = Activity Monitor
+  Settings = System Settings
+  Command Prompt = Terminal
+  End a program that hangs = Force Quit, with Option, Command and Esc
+match: What does it do on a Mac?
+  Time Machine = backup to an external drive or the network
+  FileVault = encrypts the drive
+  Spotlight = searches for everything, with Command and the space bar
+  Keychain and Passwords = stores passwords
+sort: Windows or macOS?
+  Windows: `C:\Users` ; the registry ; the Device Manager
+  macOS: the Dock ; `/Applications` ; files ending in `.dmg`
+order: A Mac has become slow.
+  Save, and restart
+  Look at Activity Monitor, sorted by processor
+  Look at how much room is left on the drive
+  Check what opens at login
+  Install updates
+spot: What is different from Windows, and often causes questions?
+  * Closing the red window button does not always end the program. :: Command and Q ends it.
+  The mouse has a pointer.
+  * Programs are often installed by dragging them into Applications. :: And removed by moving them to the Trash.
+  * Delete in Finder needs Command and the delete key. :: Delete alone does nothing.
+? A user with a Mac cannot write on a stick from Windows. Why? | The stick is formatted with NTFS | The stick has too little storage | Macs cannot read any sticks | The Mac has no antivirus installed | macOS reads NTFS, but does not write it. exFAT works for both.
+? “Macs need no updates, since there is no malware for them.” What do you say? | There is, so updates count there as well | That is right, so it needs no protection | That is right, but only with the browser | Macs get updates only once in ten years | They are attacked less often, and not never.
+
+= First steps in Linux | Recognize the same ideas in another form.
+Linux runs on most servers, in routers, and under Android. It is **free software**, and there are many versions, called **distributions**: Ubuntu, Debian, Red Hat and others. There are no drive letters: everything hangs in one tree that begins at `/`. Capital and small letters are **different**.
+|Windows|Linux
+|`dir`|`ls -l`
+|`cd`|`pwd` (where am I?) and `cd`
+|`type a.txt`|`cat a.txt`
+|`copy`, `move`, `del`|`cp`, `mv`, `rm`
+|`findstr`|`grep`
+|administrator|`root`, with `sudo`
+term: Your first Linux computer. See where you are, list the folder, and read the file `welcome.txt`.
+  os: linux
+  file: /home/mona/welcome.txt = Good to have you here.
+  do: pwd
+  do: ls -l
+  do: cat welcome.txt
+  goal: ran ^pwd :: You know where you are
+  goal: ran ^ls :: You listed the folder
+  goal: ran ^(cat|less) welcome\.txt :: You read the file
+term: Create the folder `plans`, copy `welcome.txt` into it, and delete the original.
+  os: linux
+  file: /home/mona/welcome.txt = Good to have you here.
+  do: mkdir plans
+  do: cp welcome.txt plans
+  do: rm welcome.txt
+  goal: file /home/mona/plans/welcome.txt :: The copy is in plans
+  goal: gone /home/mona/welcome.txt :: The original is deleted
+match: Where is it in Linux?
+  Settings of the system = `/etc`
+  Logs = `/var/log`
+  The files of the user mona = `/home/mona`
+  The home of the administrator = `/root`
+sort: Where does the sentence belong?
+  Windows: paths with a backslash ; `Plan.txt` and `plan.txt` are the same file
+  Linux: paths with a slash ; `Plan.txt` and `plan.txt` are two files
+spot: Which habits from Windows do not work?
+  * `cd C:\Users` :: There are no drive letters.
+  `cd ..`
+  * `cat Welcome.txt`, if the file is called `welcome.txt` :: The capital letter matters.
+  * Looking for a recycle bin after `rm` :: There is none.
+? What is a distribution? | Linux with tools and programs, put together by a group | A license that one has to buy for each of the servers | A drive on which Linux has been installed already | A list of all the users of a Linux computer | The core is the same, and the rest differs: package manager, settings, length of support.
+? “Permission denied” appears. You are allowed to do it. What do you type? | `sudo` in front of the command | `please` behind the command | The command in capital letters | `exit`, and then the command | Ask yourself first why the right is missing.
+
+= Phones and tablets | Set up and protect the devices that everybody carries.
+Phones contain mail, photos, and the second factor for logins. In companies they are managed with **MDM** (mobile device management): it sets a screen lock, distributes programs and Wi-Fi, and can delete a lost device from a distance.
+order: Set up a phone for work.
+  Install updates
+  Set a screen lock with a code of six digits or more
+  Enroll the device in the management
+  Set up mail and calendar
+  Switch on the search for a lost device
+  Show the user what the company can see, and what not
+match: What do you do?
+  Phone lost = lock it from a distance, then delete it, and change passwords
+  Battery is empty by noon = look which program uses the most
+  Storage full = remove large videos and programs that are not used
+  Mail no longer comes since the password was changed = enter the new password on the phone as well
+sort: Whose business is it on a private phone that is also used for work?
+  The company's: the work profile with mail ; whether there is a screen lock
+  Only the user's: private photos ; private messages
+spot: Which sentences should make you careful?
+  * “I installed the app from a link in a message.” :: Only from the official stores.
+  “I lock it with my fingerprint.”
+  * “The flashlight app wants to see my contacts.” :: A light needs no contacts. Refuse, or remove it.
+  * “My phone has had no updates for four years.” :: No longer for work.
+blank: Fill the gaps.
+  Managing phones from one central place is called [MDM]. | RAM | HDMI
+  Programs for an iPhone come from the [App Store]. | recycle bin | Device Manager
+  When a phone is lost, one [locks and deletes it from a distance]. | waits for a week | buys a new number at once
+? Why is a screen lock on a phone so important? | The mailbox on it opens the way to other accounts | The phone would otherwise use far more electricity | Calls could otherwise not be received any more | Without a lock, updates are not installed | And the codes for logins arrive there too.
+? A user changes his phone. What must he think of beforehand? | Moving the app with his login codes | Copying the wallpaper of the old phone | Telling the electricity company about it | Printing out all of his text messages | Otherwise he can no longer log in anywhere.
+
+= Help from a distance | Look over somebody's shoulder, with permission.
+With **remote support**, you see and use a distant screen. Tools are, for example, Quick Assist in Windows, Remote Desktop (RDP) for your own computers and servers, and SSH for the command line. Rules: ask first, say what you are doing, and end the connection visibly.
+match: Which tool?
+  The user sits in front of it, and watches = Quick Assist or similar
+  Work on a Windows server in the evening = Remote Desktop
+  Work on a Linux server = SSH
+  Two colleagues look at a plan together = share the screen in a meeting
+order: A good remote session.
+  Introduce yourself, and say what it is about
+  Let the user close private things
+  Ask for permission, and connect
+  Say what you are doing while you do it
+  Let the user check the result
+  End the connection, and say so
+sort: Genuine help desk or a fraud?
+  Genuine: you called, and get a call back with your ticket number
+  Fraud: a stranger calls and says that your computer has a virus ; the helper wants gift cards ; a window with a loud alarm shows a telephone number
+spot: What is not allowed?
+  Asking the user to type in the password herself
+  * Opening private e-mails out of curiosity :: You see only what the task requires.
+  * Staying connected after the work is done :: End it, and say so.
+  * Making Remote Desktop reachable directly from the internet :: It is attacked within hours. Only through a VPN or a gateway.
+? A user wants to tell you her password by telephone, “so that it goes quicker”. What do you say? | “Please do not. I never need your password.” | “All right, but please speak very quietly then.” | “Please send it to me by e-mail afterward.” | “Only the first half, the rest I can guess.” | So she also recognizes the next fraud.
+? Why do you say aloud what you are doing during a remote session? | The user feels safe, and learns something | The tool records only what is spoken | The connection breaks off in silence | The boss listens in on each session | Trust is half of the work in support.
+
+= Look back: operating systems | Move between three systems.
+match: The same task, in Windows and in Linux.
+  `dir` = `ls -l`
+  `type notes.txt` = `cat notes.txt`
+  `del old.txt` = `rm old.txt`
+  `findstr error app.log` = `grep error app.log`
+  `tasklist` = `ps`
+term: On the Linux server, find the line with `ERROR` in the file `shop.log`, and hand in the time at the beginning of the line.
+  os: linux
+  file: /home/mona/shop.log = 07:55 INFO open\n08:12 INFO sale 31\n09:40 ERROR no connection to the cash desk\n09:41 INFO sale 32
+  do: grep ERROR shop.log
+  do: answer 09:40
+  goal: ran grep :: You searched with grep
+  goal: answer 09:40|9:40 :: The time is right
+term: And the same in Windows: in `shop.log`, find the line with `ERROR`, and write it into `report.txt`.
+  file: C:\Users\mona\shop.log = 07:55 INFO open\n08:12 INFO sale 31\n09:40 ERROR no connection to the cash desk\n09:41 INFO sale 32
+  do: findstr ERROR shop.log > report.txt
+  goal: has C:\Users\mona\report.txt ~ 09:40 ERROR :: The line is in the report
+  goal: hasnot C:\Users\mona\report.txt ~ INFO :: Nothing else is in it
+sort: Which device needs which protection most?
+  Laptop for travel: an encrypted drive
+  Phone: screen lock and deleting from a distance
+  Server: few services, updates, access only for administrators
+order: Learn a new operating system.
+  Find out how to see files, processes and the network
+  Find out how to get updates
+  Find out where the logs are
+  Find out how users and rights work
+  Write yourself a small table with what you know already
+spot: Which answers are good?
+  * “I do not know this version, but I know what to look for.” :: The ideas are the same everywhere.
+  “I only do Windows.”
+  * “I will look it up in the maker's manual.” :: The best source.
+  “On a Mac nothing can break.”
+? What do all operating systems have in common? | Processes, files, users, devices and networks | The same buttons in the same places | The same command for each task | The same price for each computer | Whoever knows the ideas learns each further system faster.
+? A user asks which system is the best. What do you answer? | The one that fits your programs and your work | Always the newest one, whatever you do with it | The one with the most beautiful symbols | Always the one that is used on servers | Ask about programs, colleagues, support and budget.

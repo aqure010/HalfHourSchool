@@ -1,6 +1,6 @@
 // Builds every course written in the plain text format of content/<course>/catNN.txt, then the site-wide course list.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'; import { createHash } from 'node:crypto'; import { execFileSync } from 'node:child_process';
-import { catalog } from '../content/catalog.mjs'; import { RULES } from '../public/js/rules.js'; import { solveJava } from './solve_java.mjs';
+import { catalog } from '../content/catalog.mjs'; import { RULES } from '../public/js/rules.js'; import { solveJava } from './solve_java.mjs'; import { Machine, readTerm, reached } from '../public/js/term.js';
 const at = p => new URL('../' + p, import.meta.url), id8 = x => createHash('md5').update(JSON.stringify(x)).digest('hex').slice(0, 8);
 const cut = s => s.split(/\s*(?<![\\|])\|(?!\|)\s*/).map(x => x.replace(/\\\|/g, '|').trim());
 const uniq = a => [...new Set(a)];
@@ -19,7 +19,7 @@ export function parse(text, file, skills) {
     if (s.startsWith('```')) { fence = { lang: s.slice(3), x: [] }; return; }
     let m;
     if (act && /^ {2}/.test(raw)) { act.lines.push(s.trim()); act.raw.push(s.slice(2)); return; }
-    if ((m = /^(sort|match|order|spot|prompt|blank|lab|eval|out|py|play|page|web|js|run|voc|glyphs|build|spell|gap|talk|read|letters):\s*(.*)$/.exec(s))) { act = { t: m[1], ask: m[2], lines: [], raw: [], n }; L.body.push(act); return; }
+    if ((m = /^(sort|match|order|spot|prompt|blank|lab|eval|out|py|play|page|web|js|run|voc|glyphs|build|spell|gap|talk|read|letters|term):\s*(.*)$/.exec(s))) { act = { t: m[1], ask: m[2], lines: [], raw: [], n }; L.body.push(act); return; }
     act = null;
     if (s.startsWith('? ')) { const [q, ok, ...r] = cut(s.slice(2)); if (r.length < 3) bad(n, 'question needs an answer, wrong options and a reason'); L.qs.push({ f: 'concept', q, o: [ok, ...r.slice(0, -1)], why: r.at(-1) }); return; }
     const last = L.body.at(-1), add = (t, x) => last?.t === t && last.n === n - 1 ? (last.x.push(x), last.n = n) : L.body.push({ t, x: [x], n });
@@ -56,6 +56,8 @@ const activity = {
   blank(b, l, bad) { const x = b.lines.map(z => { const [s, ...w] = cut(z), m = /\[(.+?)\]/.exec(s); if (!m || w.length < 2) bad('blank needs [answer] and two wrong words'); l.qs.push({ f: 'blank', q: `Fill the gap: ${s.replace(m[0], '_____')}`, o: [m[1], ...w] }); return [s.slice(0, m.index), m[1], s.slice(m.index + m[0].length), shuffle([m[1], ...w])]; }); return { t: 'blank', ask: b.ask, x }; },
   prompt(b, l, bad) { const c = b.lines.filter(x => x.startsWith('+ ')).map(x => { const [a, r] = x.slice(2).split(' :: '); if (!r) bad('needs "+ label :: pattern"'); new RegExp(r, 'i'); return [a, r]; }), ex = b.lines.filter(x => x.startsWith('= ')).map(x => x.slice(2)).join('\n'); if (!c.length || !ex) bad('prompt needs checks and an example');
     for (const [a, r] of c) if (!new RegExp(r, 'i').test(ex)) bad(`the example fails its own check "${a}"`); return { t: 'prompt', ask: b.ask, x: c, ex }; },
+  // A task on the practice computer. The solution is run here: it must reach every goal, and the start must not.
+  term(b, l, bad) { let t; try { t = readTerm(b.lines); } catch (e) { bad(e.message); } if (!t.goals.length || !t.sol.length) bad('term needs "goal:" and "do:"'); const m = new Machine(t.set); if (reached(m, t.goals).every(Boolean)) bad('every goal is reached before the learner starts'); let out = ''; for (const c of t.sol) { out += m.run(c) + '\n'; if (m.bad) bad(`the practice computer does not understand "${c}": ${m.run(c)}`); } reached(m, t.goals).forEach((ok, i) => { if (!ok) bad(`the solution does not reach "${t.goals[i][0]}"\n${out.slice(-900)}`); }); if (process.env.SHOW) console.log(`\n## ${l.title}: ${b.ask}\n${out}`); return { t: 'term', ask: b.ask, ...t }; },
   lab(b) { const [name, ...a] = cut(b.ask); return { t: 'lab', name, args: a, lines: b.lines }; },
 };
 // ---- code activities. Python works out every answer, so none is typed by hand.
@@ -133,7 +135,7 @@ activity.read = activity.talk;
 const MODULES = 'collections copy dataclasses datetime decimal fractions functools hashlib heapq http itertools json math operator os pathlib random re shlex statistics string sqlite3 urllib.parse hmac secrets html'.split(' ');
 function importsOf(c) { if (lang !== 'py') return ''; return [...MODULES.filter(m => new RegExp(`(?<![\\w."'])${m}\\.\\w`).test(c)).map(m => `import ${m}`), ...(/\bnp\./.test(c) ? ['import numpy as np'] : []), ...(/\bpd\./.test(c) ? ['import pandas as pd'] : [])].join(', ').replace(/, import (?=\w+(,|$))/g, ', '); }
 function solve() { if (!jobs.length) return; const r = lang === 'java' ? solveJava(jobs.map(x => x[0])) : JSON.parse(execFileSync('python3', [new URL(lang === 'web' ? 'solve_web.py' : 'solve.py', import.meta.url).pathname], { input: JSON.stringify(jobs.map(x => x[0])), maxBuffer: 1e8 })), errs = []; r.forEach((v, i) => { try { jobs[i][1](v); } catch (e) { errs.push(e.message); } }); jobs.length = 0; if (errs.length) throw new Error('\n' + errs.join('\n')); }
-const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play', 'voc', 'build', 'spell', 'gap']);
+const PLAY = new Set(['sort', 'match', 'order', 'spot', 'blank', 'prompt', 'lab', 'eval', 'out', 'py', 'play', 'voc', 'build', 'spell', 'gap', 'term']);
 
 // ONLY=turkish npm run build:courses builds one course and keeps the rest of the list as it is
 const list = [], short = [], before = process.env.ONLY ? JSON.parse(readFileSync(at('public/courses/index.json'))) : [];
