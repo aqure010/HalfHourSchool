@@ -5,7 +5,7 @@ export default {
   skills: { law: 'Law and ethics', systems: 'Computers and networks', defense: 'Protecting systems', weakness: 'Recognizing weaknesses', testing: 'Authorized testing', risk: 'Risk analysis', response: 'Detection and response', report: 'Reporting and advice' },
   stages: [
     { n: 1, title: 'Groundwork', about: 'What security is for, what the law allows, how computers and networks work, and how people are protected. No prior knowledge.' },
-    { n: 2, title: 'Weaknesses and defenses', about: 'Encryption and identity, web applications, systems and cloud, and code: how each one fails and how it is repaired.', needs: S1 },
+    { n: 2, title: 'Weaknesses and defenses', about: 'Encryption and identity, web applications, systems and cloud, and code: how each one fails and how it is repaired.', needs: S1 + '. For the short code exercises, the Python course, Stage 1' },
     { n: 3, title: 'Authorized testing', about: 'Plan a test, agree on its limits, map and check systems, confirm findings with care, and report them so that they get fixed.', needs: S2 + '. For the script exercises, the Python course, Stage 1' },
     { n: 4, title: 'Security risk analyst', about: 'Measure risk, work with the known standards, detect and handle incidents, and lead a security program.', needs: 'Stages 1 to 3' },
   ],

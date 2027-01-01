@@ -1,0 +1,774 @@
+= The map of a web application | See where a web application can fail.
+A web application has many parts: the browser, the server with its code, the database, the libraries, the settings. Everything that comes **from outside** is under the control of the sender: addresses, forms, cookies, headers, uploaded files. The place where data cross from outside to inside is called a **trust boundary**.
+sort: Can a visitor change it?
+  Yes: a number in the address ; a cookie ; a hidden field of a form ; the name of an uploaded file
+  No: a check that runs on the server ; an entry that the server reads from its own database by the session
+match: What is the part responsible for?
+  Browser = shows pages, and belongs to the visitor
+  Server = checks, calculates and decides
+  Database = stores what must last
+  Library = finished code by other people, with its own weaknesses
+spot: Where does the design trust the browser too much?
+  The server calculates the price from its own list.
+  * The browser sends the price, and the server takes it from there. :: A visitor can send any number.
+  * Only the browser checks that the quantity is above zero. :: Checks in the browser are a comfort for the user. The server must check again.
+  The server takes the user from the session, and not from a field in the form.
+order: Draw a map of an application before you judge it.
+  List all ways in: pages, forms, interfaces, uploads
+  Note which data come in there
+  Draw which parts handle them
+  Mark where data cross a trust boundary
+  Ask at each mark: who checks here, and what?
+? What is a good sentence to remember for web security? | Never trust the browser, always check on the server | Never check on the server, always trust the browser | Each form needs as many fields as possible | Hidden fields cannot be seen by any visitor | Everybody can change what their own browser sends.
+? Why still check in the browser at all? | Users see a mistake at once, without waiting | It saves the work of checking on the server completely | Attackers are stopped by it in most cases | The database demands it for each new entry | It is helpful for honest people, and no protection.
+
+= The OWASP Top 10 | Know the list that everybody uses.
+**OWASP** is a community that publishes free material on the security of applications. Its **Top 10** names the most important groups of risks. It is updated every few years. It is a good beginning, and no complete checklist. For exact requirements there is the **ASVS**, and for testing the **Web Security Testing Guide**.
+match: Which group does the example belong to?
+  A customer opens the invoice of another one by changing a number = broken access control
+  Passwords are stored with MD5 = cryptographic failures
+  Input becomes part of a database command = injection
+  The administration page still has the password from the factory = security misconfiguration
+sort: Which OWASP document do you need?
+  Top 10: explain the largest risks to a team
+  ASVS: write down exact requirements for a new application ; decide what “done securely” means
+  Testing Guide: plan step by step what is looked at in a test
+spot: Which uses of the Top 10 are wrong?
+  As a topic for a first training
+  * “We have checked the ten points, so our application is secure.” :: There are far more weaknesses than ten.
+  As a common language between developers and testers
+  * “Number 9 is unimportant, because it is near the end.” :: The order is an average of many companies. In yours, it can look different.
+order: A team wants to use OWASP. A sensible way is:
+  Discuss the Top 10 with examples from your own application
+  Choose a level of the ASVS that fits the risk
+  Turn its points into tasks for the team
+  Test with the help of the Testing Guide
+  Repeat it with each large change
+? Who may use OWASP's material? | Everybody, since it is free | Only companies that pay a fee | Only certified testers | Only universities | It is a non-profit foundation with many volunteers.
+? Broken access control has been at the top of the list. Why can tools hardly find it? | A tool does not know who should be allowed to see what | The tools are forbidden in the rules that OWASP has written | It occurs only in applications without a login page | The mistake disappears as soon as a tool looks at it | For this you must understand the meaning of the application. So people are needed.
+
+= Requests under the magnifying glass | Read what really goes back and forth.
+Every browser has **developer tools** that show each request. In a test, a program between browser and server is often used as well, a **proxy**. In both cases, you see what the page hides: all fields, all headers, all answers.
+```text
+POST /order HTTP/1.1
+Host: shop.example
+Cookie: session=8f3a...
+Content-Type: application/json
+
+{"item": 17, "count": 2, "price": 4.50, "role": "customer"}
+```
+spot: Which parts of this request deserve a question?
+  `"item": 17`
+  * `"price": 4.50` :: Why does the browser say what it costs? The server must know that.
+  * `"role": "customer"` :: The role must come from the server. What happens with a different word?
+  `Host: shop.example`
+match: What does the status of the answer tell you?
+  200 = it worked
+  302 = go to another address
+  403 = understood, but refused
+  500 = something broke on the server
+sort: What do you note as an observation, and what is already a finding?
+  Observation: the request contains a field “role” ; the answer names the version of the server
+  Finding: with another customer's number, the server sends foreign data, seen with two test accounts of your own
+order: Look at a function in a test, calmly and within the order.
+  Use it once as a normal user
+  Look at all requests and answers
+  Ask which field the server should not believe
+  Check this with your own test accounts
+  Write down what you did, and when
+? Why are two test accounts of your own needed for checks of access? | You then never touch the data of real customers | Each test must be carried out at double speed | A single account is locked after the first request | The law requires two witnesses for each test | One account tries to see what belongs to the other. Both are yours.
+? The server answers 500 to an unusual entry. What does this mean? | The entry was not handled properly, so look closer | The server was successfully protected against an attack | The visitor has typed the address of the page wrongly | The page has been moved to another address for good | It is a hint, and not yet a proof of a weakness.
+
+= Ways to think about weaknesses | Use a fixed set of questions.
+You cannot know all weaknesses. But you can ask the same questions about each function. What goes in? Who may do it? What if the order of the steps is changed? What if it is done a thousand times? What does the answer give away?
+match: Which question leads to this weakness?
+  What if the number is negative? = a refund in place of a payment
+  What if step 3 is called without step 2? = an order without payment
+  What if it is done 10,000 times? = all discount codes are tried out
+  What does the error message say? = names of tables and versions
+sort: Technical mistake, or mistake in the logic?
+  Technical: input ends up in a database command ; the encryption is switched off
+  Logic: a voucher can be used any number of times ; a booking can be canceled after the trip, with a full refund
+spot: Which rules of a shop can be abused?
+  * New customers get 10 dollars, and an e-mail address is enough. :: One person creates a hundred accounts.
+  The voucher is marked as used in the same step in which it is accepted.
+  * The quantity may be any whole number. :: Also –3. The sum then becomes smaller.
+  Returns are refunded to the card that paid.
+order: Look for mistakes in the logic.
+  Write down the normal course of events
+  Write down the rules that must always hold
+  For each rule, think of a way to break it
+  Try it with test accounts and test money
+  Describe the damage that would be possible
+? Why does a scanner hardly ever find a mistake in the logic? | Each single request looks completely normal | The scanner works only on weekends and at night | Logic is not part of the security of an application | Such mistakes occur only in very old programs | Only somebody who knows the rules notices that something is wrong.
+? Which tester finds most here? | One who understands the client's business | One who has the most expensive scanner | One who types particularly fast and works at night | One who knows nothing about the order | So talk to the people who use the application each day.
+
+= Look back: how web apps fail | Plan where to look first.
+> A sports club has an application: members log in, book courts, pay a fee, and upload a photo. Trainers see the lists of their groups. An administrator sees everything.
+match: Which question fits this function?
+  Booking a court = can I cancel a booking that belongs to others?
+  Paying the fee = who tells the server the amount?
+  Uploading a photo = what happens to a file that is not a photo?
+  Lists of the trainers = does a trainer see only the trainer's own groups?
+sort: Trust it, or check it?
+  Check it: the number of the booking in the address ; the amount in the form ; the file name of the photo
+  Trust it: the user from a valid session ; the price from the club's own table
+order: Which areas do you look at first? Judge by possible damage.
+  Access to the personal data of all members
+  Paying the fee
+  Uploading files
+  Color and layout settings of one's own page
+spot: Which notes are ready for the report?
+  * “With test account A, we could cancel a booking of test account B.” :: Clear, checked, and without touching strangers' data.
+  “The application is insecure.”
+  “Maybe something can be done with the photos.”
+  * “The server accepted an amount of 1 dollar in place of 40.” :: A checked fact with a clear consequence.
+? The order covers the application, but not the payment provider. What do you do at the payment page? | Stop there, and test only the club's own side | Go on, since the provider belongs to the process | Test it at night, when nobody is paying a fee | Ask the club's treasurer for the provider's password | The provider has not given permission. Often it offers a test environment.
+? What is a trust boundary in this application? | The point where the member's entries reach the server | The fence around the courts of the sports club | The difference between the members and the trainers of the club | The day on which the yearly fee has to be paid | There, and only there, can you check before damage is done.
+
+= When data become commands | Understand the idea of injection.
+Many programs build a command out of fixed text and input. If the input contains characters with a special meaning, it can **change the command**. This is called **injection**. The cause is always the same: data and command are mixed. So the repair is always the same too: keep them **apart**.
+match: Which command can be changed?
+  SQL injection = a question to the database
+  Command injection = a command of the operating system
+  Cross-site scripting = the code of a web page in somebody else's browser
+  Prompt injection = the instructions for an AI system
+spot: In which lines are data and command mixed?
+  `db.execute("SELECT * FROM users WHERE name = ?", [name])`
+  * `db.execute("SELECT * FROM users WHERE name = '" + name + "'")` :: The name becomes part of the command.
+  * `system("convert " + filename + " out.png")` :: The file name becomes part of a command line.
+  `run(["convert", filename, "out.png"])`
+sort: Does it repair the cause, or only make an attack harder?
+  Repairs the cause: parameters in place of joined text ; a function that receives a list of arguments
+  Only makes it harder: a list of forbidden words ; a firewall in front of the application
+order: You find a joined command in a review. How do you go on?
+  Find out where the value comes from
+  Check whether a visitor can influence it
+  Describe what the command could do in the worst case
+  Recommend parameters, with an example for this code
+  Look for the same pattern in the rest of the code
+? Why is a list of forbidden words a poor protection? | There is always another way to write the same thing | It makes the program slower with each new word on it | Visitors are offended if their words are forbidden | The list may contain at most a hundred words | It also refuses honest entries, such as the name O'Brien.
+? What is the common repair for all kinds of injection? | Keep data apart from the command | Allow only short entries | Encrypt each entry of a visitor twice | Run the program more slowly | Each technique has its own means for that: parameters, lists of arguments, escaping.
+
+= SQL and parameters | Repair database access.
+A **parameterized query** sends the command and the values separately. The database knows from the beginning what is command, and what is only a value. Then a quotation mark in a name is just a quotation mark.
+```python
+# weak: the input is glued into the command
+db.execute("SELECT id, total FROM orders WHERE customer = '" + name + "'")
+
+# repaired: the value travels separately
+db.execute("SELECT id, total FROM orders WHERE customer = ?", (name,))
+```
+spot: Which lines need repair?
+  `cur.execute("SELECT * FROM books WHERE id = ?", (book_id,))`
+  * `cur.execute(f"SELECT * FROM books WHERE id = {book_id}")` :: The f-string puts the value into the command.
+  * `cur.execute("SELECT * FROM books ORDER BY " + column)` :: Names of columns cannot be parameters. Choose from a fixed list of allowed names.
+  `cur.execute("INSERT INTO log(text) VALUES (?)", (text,))`
+match: What does each layer contribute?
+  Parameters = the input can no longer change the command
+  A database account with few rights = less damage if something is still overlooked
+  Error messages without details = no hints for strangers
+  A log of unusual queries = somebody notices it
+py: `find(db, name)` glues the name into the command. So a customer named O'Brien already breaks it. Repair it with a parameter.
+  import sqlite3
+
+  def shop():
+      db = sqlite3.connect(":memory:")
+      db.execute("CREATE TABLE orders(customer TEXT, total INTEGER)")
+      db.executemany("INSERT INTO orders VALUES (?, ?)", [("Ana", 40), ("O'Brien", 25), ("Ana", 15)])
+      return db
+
+  def find(db, name):
+      return db.execute("SELECT total FROM orders WHERE customer = '" + name + "' ORDER BY total").fetchall()
+
+  print(find(shop(), "Ana"))
+  ---
+  import sqlite3
+
+  def shop():
+      db = sqlite3.connect(":memory:")
+      db.execute("CREATE TABLE orders(customer TEXT, total INTEGER)")
+      db.executemany("INSERT INTO orders VALUES (?, ?)", [("Ana", 40), ("O'Brien", 25), ("Ana", 15)])
+      return db
+
+  def find(db, name):
+      return db.execute("SELECT total FROM orders WHERE customer = ? ORDER BY total", (name,)).fetchall()
+
+  print(find(shop(), "Ana"))
+  ---
+  find(shop(), "Ana") == [(15,), (40,)] :: Ana's orders are found
+  find(shop(), "O'Brien") == [(25,)] :: A name with an apostrophe works
+  find(shop(), "nobody") == [] :: An unknown name finds nothing
+sort: Which finding is more urgent?
+  Very urgent: a search field for everybody with a glued command ; a login form with a glued command
+  Less urgent: a glued command with a fixed value from the program itself
+order: Repair a large old program.
+  Search the code for all database commands
+  Mark those that contain joined text
+  Repair first what strangers can reach without a login
+  Add a test with an apostrophe in the name
+  Let a tool refuse new joined commands in the future
+? How can you show in a test, without harm, that a field is weak? | A single apostrophe in your own test entry causes an error | Delete one of the tables, and then restore it from the backup | Copy the data of all customers as evidence for the report | Change the prices in the shop for a few minutes only | The sign is enough. Confirm the cause in the code, or together with the developers.
+? The developers use a library that builds queries (an ORM). Is the topic settled? | Mostly, but look for places with handwritten SQL | Yes, because such libraries cannot contain mistakes | No, because those libraries are always weaker | Yes, if the library has been paid for | Every such library also offers a way to write raw commands.
+
+= Output and cross-site scripting | Keep foreign text from becoming code.
+If a page shows text from a visitor without treating it, the browser may read parts of it as **code**. This is called **cross-site scripting** (XSS). The code then runs in the browsers of other visitors, with their rights. The repair: **escape** text when it is put out, so that `<` is shown as a character.
+```js
+// weak: the comment becomes part of the page's code
+box.innerHTML = comment;
+
+// repaired: the comment stays text
+box.textContent = comment;
+```
+match: Where does the foreign text come from?
+  Stored = it was saved as a comment, and is shown to everybody
+  Reflected = it is in the link, and the page repeats it at once
+  In the browser = a script of the page itself puts it in the wrong place
+  No XSS at all = the text is shown with its characters escaped
+spot: Which lines are risky?
+  `title.textContent = name;`
+  * `list.innerHTML += "<li>" + name + "</li>";` :: The name is read as HTML.
+  `<p>{{ name }}</p>` in a template that escapes by itself
+  * `<p>{{ name | safe }}</p>` :: “safe” switches the escaping off. Only right for text that you have cleaned.
+py: Write `render(name, text)`. It returns `<p><b>NAME</b>: TEXT</p>`, with both values escaped. Python's `html.escape` does that.
+  import html
+
+  def render(name, text):
+      return "<p><b>" + name + "</b>: " + text + "</p>"
+
+  print(render("Ana", "2 < 3 & 4 > 1"))
+  ---
+  import html
+
+  def render(name, text):
+      return "<p><b>" + html.escape(name) + "</b>: " + html.escape(text) + "</p>"
+
+  print(render("Ana", "2 < 3 & 4 > 1"))
+  ---
+  render("Ana", "hello") == "<p><b>Ana</b>: hello</p>" :: Ordinary text stays as it is
+  render("Ana", "2 < 3") == "<p><b>Ana</b>: 2 &lt; 3</p>" :: The sign < is escaped in the text
+  render("<i>x</i>", "a & b") == "<p><b>&lt;i&gt;x&lt;/i&gt;</b>: a &amp; b</p>" :: The name is escaped too
+sort: Which layer is it?
+  Main protection: escape at the output ; templates that escape by themselves
+  Second layer: a content security policy ; cookies that scripts cannot read (HttpOnly)
+order: Repair a page that shows comments.
+  Find all places where comments are shown
+  Put them out as text, or through a template that escapes
+  If formatting is wanted, clean the HTML with a known library
+  Add a content security policy
+  Test with harmless signs such as `<b>` whether they appear as text
+? Why escape at the output, and not at the input? | The right treatment depends on where the text is shown | At the input nobody knows who has written the text | The database refuses each text that has been escaped before | It saves one line of code in each of the programs | HTML, an address and a script need different escaping.
+? What is the harm if foreign code runs in a visitor's browser? | It can act on this site with the visitor's rights | It can change only the colors of the displayed page | It destroys the hard disk of the web server | It is stopped by the browser after one second | For an administrator as the visitor, this is very serious.
+
+= Checking input, and files from outside | Accept only what fits.
+Besides separating data and commands, check input: type, length, range, form. Better describe what is **allowed** than what is forbidden. Uploaded files and addresses that the server is to fetch need particular care.
+sort: A good check?
+  Good: the quantity is a whole number from 1 to 99 ; the country is one from our list ; the date lies in the future
+  Weak: the text does not contain the word “script” ; the file name does not end in `.exe`
+match: Which danger belongs to which function?
+  Uploading a picture = a file that is not a picture, and is carried out on the server
+  “Fetch a picture from this address” = the server is sent to internal addresses (SSRF)
+  Choosing a file by its name = going up to other folders with `../`
+  Importing XML = external entities read files of the server (XXE)
+py: Write `safe_path(base, name)`. It returns the full path of a file inside the folder `base`. If the path leads out of the folder, it raises a `ValueError`. Use `os.path.realpath` and compare with the folder.
+  import os
+
+  def safe_path(base, name):
+      return os.path.join(base, name)
+
+  print(safe_path("/srv/docs", "plan.txt"))
+  ---
+  import os
+
+  def safe_path(base, name):
+      root = os.path.realpath(base)
+      path = os.path.realpath(os.path.join(root, name))
+      if os.path.commonpath([root, path]) != root:
+          raise ValueError("outside the folder")
+      return path
+
+  print(safe_path("/srv/docs", "plan.txt"))
+  ---
+  safe_path("/srv/docs", "plan.txt") == "/srv/docs/plan.txt" :: A normal name works
+  safe_path("/srv/docs", "a/b.txt") == "/srv/docs/a/b.txt" :: A subfolder is allowed
+  refuses("../secret.txt") and refuses("/etc/hosts") :: Paths that lead out are refused
+  refuses("../docs2/x.txt") :: A neighbor folder with a similar name is refused as well
+  ---
+  def refuses(n):
+      try:
+          safe_path("/srv/docs", n)
+          return False
+      except ValueError:
+          return True
+order: Accept an uploaded photo safely.
+  Check the size before reading everything
+  Check that the content really is a picture
+  Create a new picture from it, without additional data
+  Store it under a name chosen by the server
+  Store it in a place where nothing is carried out
+spot: What is wrong with this upload?
+  * The file keeps its name from the visitor. :: It can contain paths, or overwrite other files.
+  The file is stored in a separate storage area.
+  * Only the ending `.jpg` is checked. :: The name says nothing about the content.
+  * There is no limit to the size. :: A few huge files fill the disk.
+? Why “allowed” in place of “forbidden”? | You know what you need, but never all that is harmful | Lists of allowed things are always longer and more exact | Forbidden things must not be written down in the code | The visitor can then choose freely from both of the lists | The unknown is refused by itself.
+? Your server should fetch a picture from an address that the visitor types. What is the danger? | The server can reach internal addresses that the visitor cannot | The picture may be larger than the window of the visitor's browser | The visitor sees the picture a little later than without the server | The address could be typed in capital letters only | This is called SSRF. Allow only certain targets, and refuse internal addresses.
+
+= Look back: input and output | Repair a small guest book.
+> A guest book stores a name and a text, and shows all entries. The code is ten lines long, and contains three weak places.
+```python
+name = form["name"]
+text = form["text"]
+db.execute("INSERT INTO book VALUES ('" + name + "', '" + text + "')")
+for n, t in db.execute("SELECT name, text FROM book"):
+    page += "<p><b>" + n + "</b>: " + t + "</p>"
+```
+spot: Click the weak lines.
+  `name = form["name"]`
+  * `db.execute("INSERT INTO book VALUES ('" + name + ...` :: Injection. Use parameters.
+  `for n, t in db.execute("SELECT name, text FROM book"):`
+  * `page += "<p><b>" + n + "</b>: " + t + "</p>"` :: Stored XSS. Escape both values.
+py: Repair both functions. `add` stores an entry, and refuses a name that is empty or longer than 40 characters with a `ValueError`. `page` shows all entries, escaped.
+  import sqlite3, html
+
+  def open_book():
+      db = sqlite3.connect(":memory:")
+      db.execute("CREATE TABLE book(name TEXT, text TEXT)")
+      return db
+
+  def add(db, name, text):
+      db.execute("INSERT INTO book VALUES ('" + name + "', '" + text + "')")
+
+  def page(db):
+      out = ""
+      for n, t in db.execute("SELECT name, text FROM book"):
+          out += "<p><b>" + n + "</b>: " + t + "</p>"
+      return out
+
+  db = open_book()
+  add(db, "Ana", "A fine place")
+  print(page(db))
+  ---
+  import sqlite3, html
+
+  def open_book():
+      db = sqlite3.connect(":memory:")
+      db.execute("CREATE TABLE book(name TEXT, text TEXT)")
+      return db
+
+  def add(db, name, text):
+      if not 1 <= len(name) <= 40:
+          raise ValueError("name: 1 to 40 characters")
+      db.execute("INSERT INTO book VALUES (?, ?)", (name, text))
+
+  def page(db):
+      out = ""
+      for n, t in db.execute("SELECT name, text FROM book"):
+          out += "<p><b>" + html.escape(n) + "</b>: " + html.escape(t) + "</p>"
+      return out
+
+  db = open_book()
+  add(db, "Ana", "A fine place")
+  print(page(db))
+  ---
+  shown("Ana", "hi") == "<p><b>Ana</b>: hi</p>" :: Normal entries look as before
+  shown("O'Brien", "it's good") == "<p><b>O&#x27;Brien</b>: it&#x27;s good</p>" :: Apostrophes are stored and shown
+  shown("x", "1 < 2") == "<p><b>x</b>: 1 &lt; 2</p>" :: The sign < is escaped
+  refused("") and refused("a" * 41) and not refused("a" * 40) :: Names have 1 to 40 characters
+  ---
+  def shown(n, t):
+      d = open_book()
+      add(d, n, t)
+      return page(d)
+  def refused(n):
+      try:
+          add(open_book(), n, "x")
+          return False
+      except ValueError:
+          return True
+match: Which repair belongs to which weakness?
+  SQL injection = parameters
+  XSS = escape at the output
+  Path out of the folder = compare the real path with the folder
+  SSRF = a list of allowed targets
+order: The life of an entry, with the protection at each point.
+  The visitor sends the text
+  The server checks length and form
+  The database receives it as a parameter
+  The page puts it out escaped
+  The browser shows it as plain text
+sort: Before or after the repair?
+  Before: an apostrophe causes an error ; `<b>` makes the text bold
+  After: an apostrophe appears as an apostrophe ; the characters `<b>` can be seen in the text
+? Which test should stay in the project after the repair? | One with an apostrophe and one with `<` in the text | One that deletes the whole guest book every night | One that counts how many visitors write something | One that checks whether the page is displayed in blue | So nobody can bring the old mistake back unnoticed.
+? A developer says: “Nobody would do that in a guest book.” What do you answer? | Programs search the whole web for exactly such places | Then we can save ourselves the repair of this page | That is right, as long as the guest book is not famous | Visitors of guest books are always honest people | Attacks are mostly automatic, and choose whatever is weak.
+
+= Access control | Check at every door.
+The most frequent serious weakness: the server does not check whether **this** user may do **this** with **this** thing. If one only has to change a number in the address to see foreign data, it is called **IDOR** (insecure direct object reference).
+```python
+# weak: every logged-in user gets every invoice
+def invoice(user, number):
+    return INVOICES[number]
+
+# repaired: the owner is checked
+def invoice(user, number):
+    i = INVOICES.get(number)
+    if i is None or i["owner"] != user:
+        raise NotFound()
+    return i
+```
+match: In which direction does the access go too far?
+  Ana sees Ben's invoice = horizontal, to another user of the same level
+  A customer opens the page for administrators = vertical, to higher rights
+  A former employee still gets in = the account was not ended
+  A file can be reached without a login, if you know the address = no check at all
+spot: Which protections are none?
+  * The address of the admin page is secret. :: Addresses are found in histories, logs and by trying.
+  * The numbers of the invoices are very long. :: It makes guessing harder, but links get passed on. The check is still missing.
+  The server compares the owner with the user of the session.
+  * The button is not shown. :: The request can be sent without the button.
+py: Repair `read_note`. The owner may read, and so may everybody in `shared`. Others, and requests for notes that do not exist, get the same `PermissionError`.
+  NOTES = {
+      1: {"owner": "ana", "shared": ["ben"], "text": "garden plan"},
+      2: {"owner": "ben", "shared": [], "text": "salary talk"},
+  }
+
+  def read_note(user, number):
+      return NOTES[number]["text"]
+
+  print(read_note("ana", 1))
+  ---
+  NOTES = {
+      1: {"owner": "ana", "shared": ["ben"], "text": "garden plan"},
+      2: {"owner": "ben", "shared": [], "text": "salary talk"},
+  }
+
+  def read_note(user, number):
+      note = NOTES.get(number)
+      if note is None or (user != note["owner"] and user not in note["shared"]):
+          raise PermissionError("no such note")
+      return note["text"]
+
+  print(read_note("ana", 1))
+  ---
+  read_note("ana", 1) == "garden plan" and read_note("ben", 2) == "salary talk" :: Owners may read
+  read_note("ben", 1) == "garden plan" :: A shared note may be read
+  answer("ana", 2) == answer("ana", 99) != "" :: Foreign and missing notes give the same answer
+  ---
+  def answer(u, n):
+      try:
+          read_note(u, n)
+          return ""
+      except PermissionError as e:
+          return "refused " + str(e)
+      except Exception:
+          return ""
+order: Test access in an authorized test.
+  List all roles, and get two test accounts for each
+  List all functions and things with a number
+  Write a table: who should be allowed to do what?
+  Try each field of the table with your test accounts
+  Report each difference between table and reality
+sort: Where should the check be?
+  Right: in one central place on the server ; at each request, including interfaces for apps
+  Wrong: only in the menu ; only at the login
+? Why give the same answer for “foreign” and “does not exist”? | Otherwise one could find out which numbers exist | The server saves one comparison with each request | Visitors should not notice that they have typed wrongly | The law demands the same answer in all cases | Small differences in answers give a lot away.
+? What is the best way to keep developers from forgetting the check? | A central function that refuses whenever no rule is given | A poster in the office that reminds them each morning | An extra payment for each function that has no mistake in it | A second password for each of the pages | Secure by default: forgetting leads to refusal, and not to an open door.
+
+= Sessions | Protect the state between two requests.
+After the login, the browser receives a random **session ID** in a cookie. Whoever has it is logged in. So it must be unguessable, travel only encrypted, be invisible to scripts, and come to an end.
+match: What does each setting of the cookie do?
+  `Secure` = it is sent only over https
+  `HttpOnly` = scripts of the page cannot read it
+  `SameSite` = it is not sent along with requests started by foreign pages
+  Expiry = it loses its value after some time
+spot: What is wrong with this handling of sessions?
+  The ID consists of 128 random bits.
+  * The ID is the user's number: `session=1042`. :: Everybody can write 1043.
+  * After logging out, the old ID still works. :: The server must end it, and not only delete the cookie.
+  * The ID is part of the address. :: It ends up in histories, logs and links that are passed on.
+py: Look at the cookies of an answer. Write `missing(cookie)`, which returns a sorted list of the settings that are missing out of `HttpOnly`, `SameSite` and `Secure`. Upper and lower case do not matter.
+  def missing(cookie):
+      return []
+
+  print(missing("session=8f3a; Path=/; Secure"))
+  ---
+  def missing(cookie):
+      parts = [p.strip().split("=")[0].lower() for p in cookie.split(";")[1:]]
+      return [s for s in ["HttpOnly", "SameSite", "Secure"] if s.lower() not in parts]
+
+  print(missing("session=8f3a; Path=/; Secure"))
+  ---
+  missing("session=8f3a; Path=/; Secure") == ["HttpOnly", "SameSite"] :: Two settings are missing
+  missing("s=1; secure; httponly; samesite=Lax") == [] :: All are there, in small letters
+  missing("secure=1") == ["HttpOnly", "SameSite", "Secure"] :: The name of the cookie does not count as a setting
+order: The life of a session.
+  The user logs in successfully
+  The server creates a new random ID
+  The browser sends it with each request
+  The server ends it after a time without activity
+  A new login begins with a new ID
+sort: When should the server create a new ID or end the old one?
+  Yes: after the login ; after a change of password ; after logging out
+  No: when loading a picture ; when scrolling
+? Why a new ID right after the login? | An ID that was known before the login becomes worthless | The old ID has become too long because of the password | The browser demands a new cookie for each of the new pages | So that the user can be logged in twice at a time | Otherwise somebody could plant an ID on the victim and wait (session fixation).
+? An employee loses her phone. What should the application offer? | A list of active sessions that she can end | A map showing where the phone is at the moment | A new telephone, paid by the company | An e-mail to all customers of the company | Together with a change of password, this closes the door.
+
+= Requests that you did not want | Understand cross-site request forgery.
+Your browser sends the cookie of a site along, whoever started the request. So a foreign page could start an action in your name on a site where you are logged in. This is **CSRF** (cross-site request forgery). Protection: `SameSite` cookies, and a random **token** in each form that a foreign page cannot know.
+order: What happens without protection?
+  You are logged in to a site
+  In another tab you open a foreign page
+  The foreign page makes your browser send a request to the site
+  Your browser adds the cookie by itself
+  The site believes that you wanted it
+match: What is each protection based on?
+  `SameSite=Lax` = the browser does not send the cookie with foreign forms
+  CSRF token = the foreign page does not know the random value
+  Check of the origin = the server sees which page started the request
+  Password again for important things = the action needs the person, and not only the browser
+sort: Does this request need protection against CSRF?
+  Yes: change the e-mail address ; transfer money ; delete a post
+  No: show the weather ; open the home page
+spot: Which designs are weak?
+  * `GET /delete?id=7` deletes at once. :: A GET request must change nothing. Even a picture in a page could start it.
+  Each form contains a token that belongs to the session.
+  * The token is the same for all users. :: Then the attacker knows it from his own account.
+  Changing the password asks for the old password.
+? Why can the foreign page not simply read the token? | The browser does not let pages read answers of foreign sites | The token is written in very small letters on the page | The token is changed by the browser to a wrong value on the way | The foreign page is always switched off before | This rule is called the same-origin policy.
+? XSS and CSRF: what is the difference? | XSS runs foreign code in the site, CSRF only sends requests from outside | XSS is a weakness of the browser, CSRF one of the operating system below | XSS exists only in old programs, CSRF only in the newest of them | There is none, both names stand for exactly the same weakness | With XSS in the site, the protection against CSRF is broken as well.
+
+= Interfaces for programs | Check APIs as carefully as pages.
+Apps and other programs talk to the server over an **API**. There is no page that hides anything. Typical weaknesses: too many data in the answer, no check of the owner, no limit, old versions that nobody remembers. OWASP has a separate Top 10 for APIs.
+```text
+GET /api/v2/users/17
+{"name": "Ana", "city": "Lima", "birthday": "1990-04-02", "password_hash": "$argon2id$..."}
+```
+spot: What is wrong with the answer above, if the app shows only name and city?
+  `"name": "Ana"`
+  * `"birthday": "1990-04-02"` :: The app does not need it. Send only what is needed.
+  * `"password_hash": "$argon2id$..."` :: It must never leave the server.
+  `"city": "Lima"`
+match: Which weakness is it?
+  The app hides the field, but the answer contains it = too much data
+  A request with `"role": "admin"` is stored as it is = unchecked fields are taken over (mass assignment)
+  A million requests per hour are answered = no limit
+  `/api/v1/` still runs, without the new checks = forgotten old version
+py: Write two functions. `public(user)` returns a new dictionary with only `name` and `city`. `update(user, changes)` returns a copy in which only `name` and `city` may be changed. Other fields in `changes` are ignored.
+  def public(user):
+      return user
+
+  def update(user, changes):
+      return {**user, **changes}
+
+  ana = {"name": "Ana", "city": "Lima", "role": "customer", "hash": "x"}
+  print(public(ana))
+  ---
+  ALLOWED = ("name", "city")
+
+  def public(user):
+      return {k: user[k] for k in ALLOWED}
+
+  def update(user, changes):
+      return {**user, **{k: v for k, v in changes.items() if k in ALLOWED}}
+
+  ana = {"name": "Ana", "city": "Lima", "role": "customer", "hash": "x"}
+  print(public(ana))
+  ---
+  public(ana) == {"name": "Ana", "city": "Lima"} :: Only two fields go out
+  update(ana, {"city": "Cusco"})["city"] == "Cusco" :: The city can be changed
+  update(ana, {"role": "admin"})["role"] == "customer" :: The role cannot
+  update(ana, {"vip": True}) == ana :: New fields are not taken over
+  ana["city"] == "Lima" :: The original stays unchanged
+sort: Is the limit sensible?
+  Sensible: 5 logins per minute for each account ; 100 searches per minute for each customer
+  Not sensible: no limit, because “nobody knows the API” ; the same single limit for all customers of the world together
+order: Look after the APIs of a company.
+  Make a list of all interfaces and their versions
+  Name somebody responsible for each
+  Check login, owner and limits
+  Switch off what nobody uses
+  Watch who calls what, and how often
+? “Our API is not documented, so nobody finds it.” What do you think? | Every app shows its requests to whoever looks | That is the best protection against strangers there is | The documentation should then be deleted for the employees too | It is true as long as the address contains no real word | Hiding is not protection.
+? Where must the check be whether a user may see record 17? | In the server's function that reads the record | In the app, before it sends the request | In the documentation of the interface | In the address of the interface itself, as a number | The app belongs to the user, and can be replaced by any other program.
+
+= Look back: access and sessions | Judge an application as a tester does.
+> You are testing a program for booking appointments, with written permission and four test accounts: two patients, a doctor, an administrator.
+sort: What did the test show?
+  In order: patient A gets “not found” for an appointment of patient B ; after logging out, the old session is invalid
+  Finding: patient A can move an appointment of patient B ; the doctor's list can be loaded with a patient's session
+  To be clarified: the doctor sees the appointments of all doctors, and nobody knows whether that is wanted
+match: Describe each finding in the report.
+  Title = Patients can move appointments of other patients
+  Condition = any logged-in account, and the number of an appointment
+  Effect = disturbed treatment, and loss of trust
+  Repair = the server compares the owner of the appointment with the session
+order: Put the findings in the order of their urgency.
+  Patients can read the lists of the doctors
+  Patients can move appointments of others
+  The session cookie has no SameSite setting
+  The version of the server is visible in the header
+spot: Which evidence belongs in the report?
+  * Request and answer with the two test accounts, and the time :: The developers can repeat it.
+  The complete list of patients that you were able to download
+  * A screenshot in which real names have been covered :: It proves the point and protects people.
+  Your opinion of the developer
+? During the test you accidentally see data of a real patient. What do you do? | Stop, save nothing, and inform the contact person | Save it as evidence, and show it in the presentation | Say nothing, because it was only an accident | Look for more, to find out how large the problem is | The rules for this case are in the plan of the test. Document the time and what you saw, without the data.
+? The doctor sees the appointments of all doctors. Is that a weakness? | Only the client can say what is intended | Yes, since each doctor may see only one patient | No, since doctors are allowed to see everything | Yes, as soon as more than two doctors work there | So the table “who may do what” comes first.
+
+= Settings and headers | Recognize a careless setup.
+Much damage comes not from clever attacks, but from settings: passwords from the factory, test pages, detailed error messages, open administration. In addition, the server can give the browser protective instructions in **headers**.
+match: What does the header do?
+  `Content-Security-Policy` = says from where scripts and pictures may come
+  `Strict-Transport-Security` = allows only https from now on
+  `X-Content-Type-Options: nosniff` = the browser does not guess the kind of a file
+  `frame-ancestors` in the policy = says which pages may embed this one
+py: Write `missing_headers(headers)`. It gets a dictionary and returns a sorted list of those of the three headers below that are missing. Upper and lower case of the names do not matter.
+  WANTED = ["content-security-policy", "strict-transport-security", "x-content-type-options"]
+
+  def missing_headers(headers):
+      return []
+
+  print(missing_headers({"Content-Type": "text/html"}))
+  ---
+  WANTED = ["content-security-policy", "strict-transport-security", "x-content-type-options"]
+
+  def missing_headers(headers):
+      there = {name.lower() for name in headers}
+      return sorted(w for w in WANTED if w not in there)
+
+  print(missing_headers({"Content-Type": "text/html"}))
+  ---
+  missing_headers({}) == ["content-security-policy", "strict-transport-security", "x-content-type-options"] :: Nothing is there, so all three are missing
+  missing_headers({"X-Content-Type-Options": "nosniff", "STRICT-TRANSPORT-SECURITY": "max-age=1"}) == ["content-security-policy"] :: The case does not matter
+  missing_headers({"Content-Security-Policy": "x", "Strict-Transport-Security": "x", "x-content-type-options": "x"}) == [] :: Nothing is missing
+spot: What do you find in this setup?
+  * The administration can be reached from the whole internet, with the password from the factory. :: Serious, and quickly repaired.
+  * An error message shows the path, the version and part of the code. :: Visitors see a friendly text, and details go to the log.
+  Unused functions are switched off.
+  * A copy of the site from 2023 still runs under `old.`. :: Nobody updates it. It often has access to the same data.
+sort: Serious or a small matter?
+  Serious: an open administration ; a backup that can be downloaded from the web folder
+  Small matter: a missing header on a page with only text ; the version of the server is visible
+order: So that settings stay good.
+  Describe the wanted setup in a file
+  Set up each server from this file
+  Compare reality and file automatically
+  Report and repair differences
+? A scanner reports 40 missing headers. How do you present them? | As one finding, with a sensible rating | As 40 findings, each rated as critical | Not at all, since headers are never important | As proof that the developers are careless | A long list hides what is really important.
+? What does a strict content security policy achieve? | Foreign scripts do not run even if XSS was overlooked | The pages are loaded from the server in half of the time | Visitors can no longer copy pictures from the page | Passwords are encrypted once more in the browser | It is the second layer, behind correct escaping.
+
+= Components with known weaknesses | Know what your application is made of.
+A modern application consists mostly of libraries by other people. If a weakness becomes known in one of them, it receives a number, a **CVE**, and programs look for it within hours. So you must know **what** you use, in **which** version, and **who** updates it.
+order: A serious weakness in a library becomes known. What does a prepared company do?
+  Learn of it through a message from a tool or a mailing list
+  Look up in the inventory where the library is used
+  Judge whether the weak function can be reached
+  Update, or switch the function off for the time being
+  Check in the logs whether it was already used
+match: Name the word.
+  CVE = the number of a publicly known weakness
+  SBOM = a list of the parts of a program
+  Transitive dependency = a library that your library brings along
+  End of life = there are no more repairs
+py: Versions such as `2.10.1` must be compared as numbers, and not as text. Write `is_affected(version, fixed)`, which is `True` if `version` is older than `fixed`.
+  def is_affected(version, fixed):
+      return version < fixed
+
+  print(is_affected("2.9.0", "2.10.0"))
+  ---
+  def is_affected(version, fixed):
+      def parts(v):
+          return [int(x) for x in v.split(".")]
+      return parts(version) < parts(fixed)
+
+  print(is_affected("2.9.0", "2.10.0"))
+  ---
+  is_affected("2.9.0", "2.10.0") :: 2.9.0 is older than 2.10.0
+  not is_affected("2.10.0", "2.10.0") :: The repaired version itself is not affected
+  not is_affected("10.0.0", "9.9.9") :: 10 is newer than 9
+  is_affected("1.2.3", "1.2.4") :: The last number counts too
+sort: What is urgent?
+  At once: a weakness that is already being used, in a part that is open to the internet
+  Soon: a serious weakness in an internal program with few users
+  With the next ordinary update: a weakness in a function that your application never calls
+spot: Which statements do you question?
+  * “We update once a year, then we have peace.” :: Attackers often need only days.
+  “We receive a message when one of our libraries has a CVE.”
+  * “We do not know which version is running.” :: Then you cannot react either. Begin with an inventory.
+  * “The library has had no update for six years, so it is finished and secure.” :: Perhaps nobody is looking after it any more.
+? A library is affected, but the developers say that the weak function is not used. What do you do? | Have it shown to you, and plan the update all the same | Strike it from the list, and never look at it again | Insist that the whole application is switched off at once | Report the developers to the authorities for it | The urgency falls. But the next change could call the function.
+? Why is a short list of dependencies better? | Each part can have weaknesses and must be looked after | Libraries are paid for by the number of the lines in them | The browser can load only ten libraries at a time | Long lists cannot be stored in the program's code | Ask at each new library: do we really need it?
+
+= Applications with AI | Know the new weak places.
+Many applications now send text to a language model. The model does not clearly separate instructions from data. If it reads an e-mail or a page that contains instructions, it may follow them. This is **prompt injection**. There is no perfect repair so far. So limit what can happen.
+match: What limits the damage?
+  The model may only read, and not send = no data leave by this way
+  A person confirms each payment = no action without a human being
+  The model gets only data of this user = it cannot give away foreign data
+  The model's answer is escaped like any foreign text = no XSS by way of the model
+sort: Which function is risky, in your judgment?
+  High risk: an assistant that reads foreign e-mails and can send e-mails by itself ; a model whose output is carried out as a database command
+  Low risk: a summary of a public text, without access to anything
+spot: Where is the thinking wrong?
+  * “We wrote into the prompt that it must not give anything away.” :: An instruction is no access control.
+  The model calls the interface with the rights of the logged-in user.
+  * “The key is in the system prompt, nobody sees that.” :: Such texts can often be drawn out. Secrets do not belong there.
+  Each action of the assistant is written into a log.
+order: Examine an assistant before it goes live.
+  List what it can read
+  List what it can do
+  Ask whose text reaches it
+  Cut rights that it does not need
+  Test with texts that contain instructions of your own, in a test environment
+? Why is prompt injection harder to repair than SQL injection? | There is no reliable separation of instruction and data | Language models are written in a secret programming language | The makers of the models refuse to talk about the topic | It occurs only if the user knows how to write programs | So safety must come from rights and confirmations around the model.
+? An assistant reads web pages and has access to the company's files. What is the worst combination? | Foreign text, private data, and a way to send something out | A slow connection, a long text, and many of its users | An old model, a new browser, and a large screen | Two languages, three users, and one shared calendar | If you remove one of the three, much of the danger disappears.
+
+= Protection around the application | Know what a firewall for applications can do.
+A **web application firewall** (WAF) stands in front of the application and refuses requests that look suspicious. It helps against automatic attacks, and wins time until a repair is ready. It does not replace the repair. Other layers are limits, protection against overload, and monitoring.
+sort: Can a WAF help here?
+  Rather yes: known patterns of automatic attacks ; a wave of requests from a few addresses
+  Rather no: a customer opens foreign invoices with normal requests ; a voucher that works any number of times
+match: Which layer does what?
+  Secure code = removes the weakness
+  WAF = stops known patterns, and wins time
+  Monitoring = notices what slipped through
+  Backup and plan = helps when it has happened all the same
+order: A weakness is known, and the repair needs five days.
+  Judge the danger together with those responsible
+  Limit or switch off the affected function
+  Add a rule to the WAF
+  Watch the logs for attempts
+  Put the repair in place, test it, and take the emergency rule away
+spot: Which statements about a WAF are wrong?
+  * “With a WAF, we can save ourselves the repair.” :: It can be bypassed, and does not know the logic.
+  “The rules must be looked after.”
+  * “It has reported nothing for months, so all is well.” :: Perhaps it is set up wrongly. Test it.
+  “It can also refuse honest customers by mistake.”
+? During an authorized test, the WAF stops your requests. What is sensible? | Agree with the client whether the test should run with or without it | Attack the WAF until it gives up, and say nothing about it | End the test and report that the application is secure | Switch to another client's network to get around the block | Both can be useful: with it you see the whole protection, without it the application itself.
+? What does “defense in depth” mean? | Several layers, so that one mistake is not enough | One layer that is as thick and as expensive as possible | Servers that stand deep below the ground | A protection that only the management knows about | Each layer expects that the one before it has failed.
+
+= Look back: web application security | Examine a shop from front to back.
+> An online shop: search, shopping cart, customer accounts, an API for the app, and an assistant that answers questions. You have read the code and looked at the setup.
+spot: Which lines from the notes are findings?
+  * The search builds its SQL command by joining text. :: Injection, reachable without a login.
+  Names of customers are put out by a template that escapes.
+  * `GET /api/orders/{id}` checks only whether somebody is logged in. :: Access control is missing.
+  * The assistant can trigger refunds without confirmation. :: Foreign text could cause payments.
+order: Order the findings by urgency.
+  Injection in the public search
+  Foreign orders can be read through the API
+  Refunds by the assistant without confirmation
+  Two cookies without SameSite
+  The server's version is visible
+match: Which repair do you recommend?
+  Search = parameters, and a database account with few rights
+  Orders = compare the owner with the session, in one central function
+  Assistant = a person confirms each refund
+  Cookies = Secure, HttpOnly and SameSite by default
+sort: Who can carry out the repair?
+  Developers: parameters ; check of the owner
+  Operations: headers ; closing the administration to the outside
+  Management: the limit from which a person must confirm a refund
+? The client asks: “Is the shop secure after the repairs?” What is an honest answer? | The known weaknesses are closed, and the risk is much smaller | Yes, the shop can no longer be attacked from now on | No, shops on the internet can never be operated | That depends on how much the next test will cost | A test shows a certain state on certain days.
+? Which single habit would have prevented most of these findings? | Look at each change with a second person and a short checklist | Change all passwords of the customers every month | Show the server's version on each of the pages | Test the shop once, shortly before it is opened | It costs little, and works before the damage is done.

@@ -1,0 +1,484 @@
+= What a hash is | Recognize a file by its fingerprint.
+A **hash function** turns any amount of data into a short value of fixed length. The same data always give the same value. The smallest change gives a completely different one. And there is no way back from the value to the data.
+```text
+SHA-256("tea")  = a 64-character value
+SHA-256("teA")  = 64 completely different characters
+SHA-256(a film) = also exactly 64 characters
+```
+match: What does each property mean?
+  Fixed length = a letter and a film give values of the same size
+  Repeatable = the same data give the same value on every computer
+  One-way = the data cannot be calculated from the value
+  Free of collisions in practice = nobody can find two different files with the same value
+sort: Is a hash the right tool here?
+  Yes: check whether a file was changed ; recognize a known harmful file ; compare two large files quickly
+  No: send a secret message that the other side can read ; make a file smaller and unpack it later
+order: Check a program that you have downloaded.
+  Read the hash on the official page of the maker
+  Download the file
+  Calculate the hash of the file on your computer
+  Compare all the characters
+  Start it only if they are the same
+spot: Where is the reasoning wrong?
+  Both hashes are equal, so the files are equal.
+  * The file is hashed, so nobody can read it. :: The hash is only a fingerprint. The file itself is still readable next to it.
+  * The hashes differ only in the last character, so the files are almost equal. :: One bit of difference changes the whole value. Nearly equal does not exist.
+  The hash changed, so something in the file changed.
+? Why does a hash from the same page as the download protect only a little? | Whoever can change the file can often change the hash as well | The hash becomes invalid after the first time it is downloaded | Hashes on web pages are always shortened and cannot be compared | The browser changes the hash while it is loading the page | It helps against errors in transfer. Against an attacker you need a signature.
+? Two files have the same SHA-256 value. What do you conclude? | They have the same content | They have the same name | They were created on the same day | They have the same size, but different content | Names and dates are not part of the value.
+
+= Old and new hash functions | Tell which ones are still safe.
+Hash functions age. For MD5 and SHA-1, people have created different files with the same value. So they no longer prove that a file is genuine. Today SHA-256 and SHA-3 are the usual choice.
+sort: Which is which?
+  Still sound: SHA-256 ; SHA-512 ; SHA-3
+  Broken for signatures and proof: MD5 ; SHA-1
+match: What do you find in a review, and what do you write?
+  MD5 for checking a software update = replace it with a signature that uses SHA-256
+  MD5 to find duplicate holiday photos = no security problem
+  SHA-1 in old certificates = replace the certificates
+  A hash function of the company's own invention = replace it with a known and tested one
+spot: Which statements are sound?
+  * “We do not invent our own hash function.” :: Known functions have been attacked by experts for years, and they held.
+  “MD5 is broken, so each use of it is an emergency.”
+  * “We write down which functions we use, so that we can replace them later.” :: This is called crypto agility.
+  “SHA-256 is old, so it must be unsafe by now.”
+order: How does a hash function usually leave service?
+  Researchers find a first weakness in theory
+  The attack becomes practical for a few
+  Standards bodies advise against it
+  Programs refuse it
+  The last old systems are replaced
+? What does “collision” mean? | Two different inputs with the same hash | Two users with the same password | Two programs that use one file together | Two hashes of different lengths | For a good function, nobody can produce one on purpose.
+? Why is a secret algorithm of your own worse than a public one? | Nobody has tested it seriously | It runs more slowly on most computers | It is forbidden by law in most countries | Its values are always too long | Security should rest on the key, and not on hiding the method. This is called Kerckhoffs's principle.
+
+= Storing passwords | Know how a website should keep passwords.
+A website must **never** keep the password itself. It keeps a hash, and compares at the login. But an ordinary hash is too fast: a program can try billions per second. So there are **slow** functions made for passwords: Argon2id, scrypt, bcrypt and PBKDF2. Each password also gets a random **salt**.
+match: What does each part do?
+  Salt = equal passwords get different values
+  High cost = each guess takes the attacker a long time
+  Pepper, kept outside the database = the stolen table alone is not enough
+  Comparing hashes = the site need not know the password
+sort: How do you judge the way of storing?
+  Good: Argon2id with a salt for each user ; bcrypt with a sensible cost
+  Not good enough: SHA-256 without a salt ; MD5 with one salt for all
+  A serious finding: readable text ; encrypted, with the key in the same database
+order: What happens at a login that is built well?
+  The user sends the password over an encrypted connection
+  The site reads the salt and the cost from the stored entry
+  It calculates the slow hash of what was typed
+  It compares the two values
+  It lets the user in, or gives the same answer for each kind of failure
+spot: Which signs tell you that a site stores passwords badly?
+  You can only set a new password, and never see the old one.
+  * “Forgot your password? We will send it to you by e-mail.” :: If they can send it, they can read it.
+  * The password may have at most 12 characters. :: A hash has a fixed length, so a limit this low suggests that the text itself is stored.
+  Support asks you for a new password in the app, and not for the old one on the phone.
+? Two users have the same password. With a salt for each, what does a thief see in the table? | Two different values | Two equal values, one below the other | One value for both | The password once | Without a salt, all users with “sunshine” would stand out at once.
+? Why should a password hash be slow? | Guessing millions of passwords then takes very long | The user has time to think about the password again | The server needs less memory for slow functions | Slow functions give longer values, which are safer | For one login, a tenth of a second does not matter. For a billion guesses, it does.
+
+= Proof that a message is genuine | Use a hash with a key.
+Anybody can calculate a hash. So a hash alone does not prove who sent a message. A **MAC** (message authentication code) mixes a **shared key** into it. Only those who have the key can create and check it. The best known one is **HMAC**.
+match: Which question does each tool answer?
+  Hash = was it changed by accident?
+  HMAC = does it come from somebody with our key, unchanged?
+  Digital signature = does it come from this one person or company?
+  Encryption = can others read it?
+order: A payment service informs a shop about a payment.
+  Shop and service agree on a secret key
+  The service writes the message and calculates the HMAC
+  It sends both to the shop
+  The shop calculates the HMAC of the message itself
+  If both are equal, it accepts the payment
+sort: What is it protected from, with an HMAC?
+  Protected: a changed amount ; a message from a stranger without the key
+  Not protected: somebody reads the message ; an old genuine message is sent a second time
+spot: Find the mistakes.
+  The message contains a time and a number, and both are included in the HMAC.
+  * The shop accepts messages without an HMAC “for now”. :: Then an attacker simply leaves it out.
+  * The key is in the code that every browser loads. :: Then anybody can create valid messages.
+  The comparison uses a function of the library made for it.
+? How do you stop an old genuine message from being used again? | Include a time and a unique number, and check both | Use a longer key for the HMAC of each message | Send the message twice, and compare the two copies | Encrypt the message with the HMAC as its key | Sending again is called a replay.
+? Why can an HMAC not prove to a judge who wrote the message? | Both sides have the same key | The value is too short for a court | It can be calculated only once | It contains no name of a person | The receiver could have created it too. For this you need a signature.
+
+= Look back: hashing | Judge how a company uses hashes.
+> A small shop shows you its systems. Downloads are listed with MD5. Customer passwords are stored with SHA-256, without a salt. Messages from the payment service are accepted without a check.
+order: Put the findings in order, the most urgent first.
+  Payment messages are accepted from anybody
+  Passwords are stored with a fast hash without a salt
+  Downloads have only an MD5 value next to them
+  No list says which functions may be used in the next project
+match: What do you advise for each finding?
+  Payment messages = check the HMAC that the service already sends
+  Passwords = move to Argon2id, at each user's next login or by wrapping the old values
+  Downloads = sign them, and publish SHA-256 values
+  The habit behind it = a list of approved functions for the whole company
+sort: True or false?
+  True: a salt does not have to be secret ; the same file gives the same hash everywhere
+  False: a hash can be decrypted with the right key ; a longer file gives a longer hash
+spot: Which sentences belong in your report?
+  * “If the customer table were stolen, many passwords could be found within hours.” :: It names the consequence.
+  “Your developer is obviously a beginner.”
+  * “We recommend Argon2id, with a new hash at the next login.” :: It names a way that can be carried out.
+  “SHA is bad.”
+? The shop says: “But our hashes are secret.” What do you answer? | You plan for the day on which the table is stolen | Then there is no reason at all to change anything | Secret hashes are safer than hashes with a salt | You should publish them to prove that they are safe | Good protection still holds when one layer has failed.
+? How can the shop change the function without asking all customers for new passwords? | At the next login, when the password is there briefly | By decrypting all of the old hashes during one night | By asking customers for their passwords by e-mail | It is impossible, so all accounts must be deleted | It can also hash the old hash with the slow function until then.
+
+= Encryption with one key | Know what symmetric encryption does.
+**Encryption** makes data unreadable for everybody without the key. If the same key closes and opens, it is called **symmetric**. It is fast and suits disks, backups and long messages. The standard is **AES**, with 128 or 256 bits. Another good one is ChaCha20.
+match: Name the word.
+  Plaintext = what you can read
+  Ciphertext = what comes out of encryption
+  Key = the secret that decides about everything
+  Nonce or IV = a value that is different for each message
+sort: Encryption or something else?
+  Encryption: AES-GCM ; ChaCha20-Poly1305
+  Hashing: SHA-256 ; Argon2id
+  Only a notation, no protection: Base64 ; hexadecimal
+spot: Where is no protection, although somebody believes it?
+  The laptop's disk is encrypted, and the laptop is off.
+  * The password is stored in the file as Base64. :: Anybody can turn it back. There is no key.
+  * The laptop is stolen while it is switched on and unlocked. :: The disk is open then. Encryption of the disk protects a computer that is off.
+  * The backup is encrypted, and the key is in a file next to it. :: The thief takes both.
+order: Encrypt a backup so that it helps.
+  Create a random key
+  Encrypt the backup with a known program
+  Keep the key in a different place from the backup
+  Give a second person access to the key
+  Test whether the backup can be opened with it
+? What is the main difficulty with one shared key? | How it gets safely to the other side | It can be used only for short texts | It must be a word from the dictionary | It works only with two computers of the same maker | The answer to this was found in the 1970s: key pairs.
+? A file is encrypted and nobody has the key any more. What now? | The data are lost | The maker of AES can open it | A hash brings the data back | It opens by itself after some time | So looking after keys is as important as encryption.
+
+= Encryption modes | See why “AES” alone says little.
+AES encrypts blocks of 16 bytes. The **mode** says how the blocks are linked. In the old mode **ECB**, equal blocks give equal ciphertext, and patterns stay visible. Modern modes such as **GCM** also notice every change. This is called **authenticated encryption**.
+sort: What do you think of it in a review?
+  Good: AES-256-GCM with a new nonce for each message ; ChaCha20-Poly1305 from a known library
+  A finding: AES in ECB mode ; the same nonce for all messages ; an algorithm of the company's own
+match: What goes wrong?
+  ECB = patterns in the data can be seen
+  The same nonce twice with GCM = the protection of both messages breaks
+  Encryption without a check for changes = an attacker can alter data without being noticed
+  A key made from a short word = the key can be guessed
+order: You read code that encrypts. In which order do you ask?
+  Does it use a known library?
+  Which algorithm and which mode?
+  Where does the key come from, and how random is it?
+  Is the nonce new for each message?
+  What happens if the check fails?
+spot: Which lines of this design are a problem?
+  `mode = "AES-256-GCM"`
+  * `key = "shop-key-2026"` :: A readable word in the code. It is easy to guess, and everybody with the code has it.
+  * `nonce = "000000000000"` :: Always the same nonce. With GCM this is serious.
+  `if the tag is wrong: stop and return nothing`
+? Why do experts say “do not build your own crypto”? | Small mistakes are invisible, and destroy all protection | Only governments may use encryption in programs | Programs that encrypt are much too slow for any real use | The mathematics is different in each country | Code with such a mistake passes all normal tests.
+? What does authenticated encryption add? | It notices when the ciphertext was changed | It tells you the name of the sender | It makes the encrypted file much smaller than before | It needs no key for decryption | Without this check, attackers can play with changed data.
+
+= Key pairs | Understand public and private keys.
+In **asymmetric** encryption there are two keys that belong together. Everybody may have the **public** key. You keep the **private** key for yourself. What one of them locks, only the other opens. Known kinds are RSA and the shorter keys on elliptic curves.
+match: Ana wants to … Which key does she use?
+  send Ben a secret = Ben's public key
+  open a secret sent to her = her own private key
+  sign a contract = her own private key for signing
+  check Ben's signature = Ben's public key for checking
+order: How do a browser and a server use both kinds together?
+  They agree on a fresh shared key, with the help of key pairs
+  The server proves with its private key that it is genuine
+  Both calculate the same fast symmetric key
+  All data now travel with this symmetric key
+  After the connection it is thrown away
+sort: Symmetric or asymmetric?
+  Symmetric: one key for both directions ; very fast ; AES
+  Asymmetric: a pair of keys ; RSA ; solves the problem of handing over a key
+spot: Which of these must never happen?
+  The public key is on the company's website.
+  * The private key was sent by e-mail to a supplier. :: Now it counts as known. Create a new pair.
+  * The private key is in a public code repository. :: Programs search for such keys all the time. Replace it, do not just delete it.
+  Each server has a key pair of its own.
+? Why not encrypt everything with the public key? | It is much slower than a symmetric key | It can be used only once in a lifetime | It would make the data readable to all | It works only for text in English | So key pairs are used to agree on a fast shared key.
+? You have somebody's public key. What can you **not** do with it? | Read messages that were sent to them | Encrypt a message for them | Check their signature | Pass the key on to others | For that, only the private key helps.
+
+= Looking after keys | Manage secrets from their birth to their end.
+Good encryption with a badly kept key is worthless. Each key has a life: it is created, handed out, used, changed, and destroyed. Large companies keep keys in a **key management service** or in special hardware (**HSM**), which uses them but never hands them out.
+order: The life of a key.
+  Create it with a good source of randomness
+  Store it in a place made for it
+  Give access only to those programs that need it
+  Change it regularly, and at once after an incident
+  Destroy it when no data need it any more
+match: Which place suits which secret?
+  The key for the company's whole database = a key management service or an HSM
+  The password of a web program for its database = a secrets manager, read when it starts
+  An employee's password = a password manager
+  The emergency access = sealed in a safe, with a list of who opened it
+spot: Where do secrets not belong?
+  * In the source code :: It is copied to many computers, and old versions keep it forever.
+  * In a chat with the whole team :: It stays there, readable for everybody who joins later.
+  In a secrets manager with a log of each access
+  * In a picture of the whiteboard :: Pictures travel far.
+sort: A key was found in the code. What helps, and what does not?
+  Helps: create a new key and switch the old one off ; check in the logs whether somebody used it ; let a tool search for secrets before each commit
+  Does not help: delete the line and say nothing ; make the repository private and keep the key
+? Why is it not enough to delete a key from the code? | It is still in the history, and may have been copied | The program would otherwise create it again by itself | Deleted keys become longer and can be found more easily | It is stored in the hash of the file as well | The key counts as known. Only a new one helps.
+? What is the advantage of an HSM? | The key never leaves the device | The device costs less than software | Keys are no longer necessary with it | It guesses lost passwords very quickly | Whoever breaks into the server can perhaps use the key, but cannot take it away.
+
+= Look back: encryption | Find weak places in a design.
+> An app for doctors stores notes. The notes are encrypted with AES in ECB mode. The key is the same for all practices and stands in the code. Backups are not encrypted. The laptops of the practices have no encryption of the disk.
+sort: How serious is it?
+  Serious: one key for all practices in the code ; backups with patient data in readable form ; laptops without encryption
+  Less urgent, but to be fixed: ECB mode, once the keys are in order
+match: What do you recommend?
+  One key for all = a key for each practice in a key management service
+  ECB = AES-GCM from a known library
+  Backups = encrypt them, with the key kept elsewhere, and test the restore
+  Laptops = switch on the encryption that the system already has
+order: How does the change take place without losing data?
+  Make a backup and test it
+  Create the new keys
+  Read each note with the old key, and store it with the new one
+  Check that all notes can be read
+  Destroy the old key, and old readable backups
+spot: Which conclusions are correct?
+  * “Whoever has the app's code can read the notes of all practices.” :: The same key is in it for all.
+  “AES is used, so the data are safe.”
+  * “A stolen laptop is a reportable loss of health data.” :: In many places it is. The company should ask its lawyer about the duty to report.
+  “Encryption slows everything down, so leave it out.”
+? What is the first question when somebody says “everything is encrypted”? | Who has the keys, and where are they? | How many bits does the longest key have? | Since when has the company used encryption? | What is the color of the lock in the browser? | The key decides, and not the word AES.
+? Encryption “at rest” and “in transit”: what is missing if only the disk is encrypted? | Protection on the way through the network | Protection against a thief who takes the disk | Protection of the backup against fire and water | Protection for computers that are switched off | You need both. Data in use are then still readable for the program.
+
+= Digital signatures | Check who stands behind a file.
+For a **signature**, the sender calculates the hash of the data and seals it with the private key. Everybody can check it with the public key. It proves two things: the data are unchanged, and they come from the owner of the key.
+order: Sign and check an update.
+  The maker calculates the hash of the update
+  The maker signs the hash with the private key
+  Update and signature are sent out together
+  Your computer checks the signature with the maker's public key
+  Only then is the update installed
+match: Where do signatures protect you?
+  Software updates = nobody can slip in a changed program
+  Certificates = a known office vouches for a website
+  E-mail with DKIM = the mail server of the domain has signed it
+  Git commits = it can be checked who made the change
+sort: What does a valid signature prove?
+  It proves: the file was not changed after signing ; it was signed with this key
+  It does not prove: the program has no mistakes ; the signer is honest
+spot: Where does the protection fail?
+  * The warning “unknown publisher” is always clicked away. :: The check is then useless.
+  * The maker's private key was stolen. :: Attackers can sign harmful programs with it. This has happened to real companies.
+  The public key was built into the system at the factory.
+  * The public key is loaded from the same unprotected page as the file. :: An attacker replaces both.
+? Signature or encryption: a public notice should be readable for all, but genuine. What do you need? | Only a signature | Only encryption | Both of them, one after the other | Neither of them | Secrecy and genuineness are two different goals.
+? What is the difference between a signature and an HMAC? | Only one side can create a signature, but all can check it | A signature is always shorter than an HMAC of the same text | An HMAC can be checked by everybody without any key | There is none, they are two names for the same thing | So a signature also works as evidence toward others.
+
+= Certificates | See how a browser knows whom it is talking to.
+How do you know that a public key really belongs to your bank? A **certificate** says so. It contains the name of the website, its public key, and how long it is valid, and it is signed by a **certificate authority** (CA). Your system brings a list of trusted CAs with it.
+order: The chain of trust, from the top to the website.
+  The root CA, whose key your system already knows
+  The intermediate CA, which the root has signed
+  The certificate of the website, signed by the intermediate CA
+  The connection, proved with the key of the website
+match: What does each warning mean?
+  Expired = nobody renewed the certificate in time
+  Name does not match = the certificate is for a different address
+  Unknown issuer = no trusted CA signed it
+  Revoked = the CA has withdrawn it, perhaps because the key was stolen
+sort: What does the lock in the browser tell you?
+  It tells you: others on the way cannot read along ; you are connected to the address shown above
+  It does not tell you: the shop is honest ; the address is the one you wanted
+spot: Which habits are dangerous?
+  The expiry dates of all certificates are watched by a program.
+  * Employees are told: “Just click the warning away, our internal page always shows it.” :: They learn to ignore the one warning that matters. Use an internal CA.
+  * One certificate with its private key is copied to 40 servers. :: If one of them falls, all are affected.
+  New certificates are fetched automatically, and live only for a short time.
+? An imitation of a bank's website has a valid lock. How is that possible? | It has a genuine certificate for its own, similar address | The lock can be painted into the page by any website | The bank has lent its certificate to the imitation | The browser shows the lock on each page after an update | The CA checks that you control the address, and not that you are honest.
+? Why are certificates valid for a short time only? | A stolen key is then useful only briefly | The CA can sell more of them that way | The browser forgets them after that time | The mathematics works only for a year | And automatic renewal becomes a habit, instead of an emergency every few years.
+
+= TLS | Know the protection on the way, and check its settings.
+**TLS** protects connections: the **s** in https. Today **TLS 1.3** and **1.2** are in use. The older versions, SSL and TLS 1.0 and 1.1, are out of date and should be switched off. TLS gives three things: secrecy, protection against changes, and proof of the server.
+sort: Which versions should a server offer?
+  Yes: TLS 1.3 ; TLS 1.2 with modern settings
+  No: TLS 1.0 ; TLS 1.1 ; SSL 3
+order: The greeting at the beginning, greatly simplified.
+  The browser says which versions it knows
+  Both exchange values for a fresh key
+  The server shows its certificate and proves that it has the key
+  The browser checks the certificate
+  From now on, both speak encrypted
+match: What does the setting do?
+  HSTS = the browser uses only https for this site from now on
+  Redirect to https = visitors of the old http address are sent to the safe one
+  Forward secrecy = a key that is stolen later does not open old recordings
+  mTLS = the client shows a certificate as well
+spot: What do you report after looking at the settings of a server?
+  * TLS 1.0 is still offered. :: Switch it off. Old devices that need it should be replaced or separated.
+  TLS 1.3 is offered.
+  * The login page can also be reached by http. :: Passwords could be read on the way.
+  * The certificate expires in four days, and nobody is responsible. :: Renew it, and then automate it.
+? A public Wi-Fi is run by a stranger. What does https still protect? | The content of what you exchange with the website | The name of each website that you are visiting there | The battery and the memory of your telephone | The Wi-Fi password that is written on the wall | The operator often still sees which sites you visit, but not what you do there.
+? What does forward secrecy protect? | Connections of the past, if the server's key is stolen later | Connections of the future, if the certificate of the server has expired | Passwords in the database, if a backup is stolen | E-mails that were forwarded to the wrong person | For this, each connection uses a fresh key that is thrown away.
+
+= Signed and protected e-mail | Protect your domain against imitation.
+Anybody can write any sender into an e-mail. Three entries in the DNS help the receiver to check: **SPF** lists the servers that may send for your domain. **DKIM** signs each message. **DMARC** says what should happen if the check fails, and asks for reports.
+match: What does each entry do?
+  SPF = which servers may send for this domain
+  DKIM = a signature of the sending mail server
+  DMARC = what to do with messages that fail, and where reports go
+  MTA-STS = mail servers must use TLS between each other
+order: Introduce DMARC without losing genuine mail.
+  Collect all services that send mail in your name
+  Set up SPF and DKIM for all of them
+  Publish DMARC with the policy “none”, and read the reports
+  Repair what the reports show
+  Change to “quarantine”, and later to “reject”
+spot: Read the entries. What is weak?
+  `v=DMARC1; p=reject; rua=mailto:dmarc@example.com`
+  * `v=DMARC1; p=none` for three years, without reports :: It only watches, and nobody looks.
+  * `v=spf1 +all` :: It allows the whole world to send in your name.
+  `v=spf1 include:_spf.example-mail.com -all`
+sort: What is **not** prevented by SPF, DKIM and DMARC?
+  Prevented: a message with exactly your domain from a strange server
+  Not prevented: a domain that looks similar, such as examp1e.com ; a message from a mailbox that was really broken into ; a friendly name with a completely different address
+? Why not begin with “reject” at once? | Genuine messages from forgotten services would be lost | The DNS accepts this word only after a year | Receivers would delete all of your old messages | It costs more than the other two policies | Newsletters, invoices and the ticket system are often forgotten.
+? A company does not send any mail from its second domain. What is right? | Publish entries saying that nobody may send from it | Publish nothing, since nobody uses this domain | Give up the domain, so that others can use it | Use the same mailbox for both domains, and read it every day | Attackers like domains that nobody looks after.
+
+= Look back: certificates and TLS | Check the outside of a small company.
+> You have written permission to look at the public entries and settings of a company. You find: a certificate that expires in six days; TLS 1.0 and 1.2 switched on; no DMARC entry; a second website with a name that does not match its certificate.
+order: What is done first?
+  Renew the certificate before customers see a warning
+  Repair the certificate of the second website
+  Publish DMARC with reports
+  Switch off TLS 1.0 after looking at who still uses it
+match: Explain it to the managing director.
+  Certificate expires = in six days, each customer will see a warning
+  No DMARC = strangers can easily send invoices in your name
+  TLS 1.0 = an old lock is still accepted besides the new one
+  Wrong name = visitors get used to clicking warnings away
+sort: Which measures prevent a repetition?
+  They prevent it: automatic renewal ; a list of all domains with a person responsible ; a check each month
+  They do not: a note on one person's calendar ; waiting for a customer to complain
+spot: Which sentences are true?
+  * “A valid certificate says nothing about whether the company is honest.” :: It only ties a key to an address.
+  “With TLS nobody can break into the server any more.”
+  * “A signature proves where something comes from, and encryption keeps it secret.” :: Two goals, two tools.
+  “DMARC stops all deception by e-mail.”
+? For these checks you only looked at public information. Why did you need permission at all? | The order says what you may do, and protects both sides | Public information may be read only by authorities | Certificates are secret until they have expired | Without an order the entries in the DNS are not visible | Looking at public entries is usually harmless. But a job needs clear limits from the beginning.
+? What was the real cause of most of these findings? | Nobody was responsible for domains and certificates | The company had bought its servers too cheaply | The employees had weak passwords for their mail | The encryption used was not strong enough | Behind many technical findings stands a question of responsibility.
+
+= Who are you, and what may you do? | Keep two questions apart.
+**Authentication** asks: who are you? **Authorization** asks: what may you do? Many weaknesses come from answering only the first one. Somebody is logged in correctly, and then sees data that belong to others.
+sort: Which question is it?
+  Authentication: typing a password ; a fingerprint ; a security key
+  Authorization: only the accountant may approve payments ; you see only your own orders ; guests may read but not write
+order: What should happen at each request?
+  Identify the user from the session
+  Find out what is requested
+  Check whether this user may do exactly this with exactly this thing
+  Carry it out, or refuse
+  Write down important actions
+match: Name the word.
+  Identity = who somebody is in the system
+  Role = a bundle of rights, such as “accountant”
+  Permission = the right to do one thing
+  Accounting, or audit = the record of who did what
+spot: Where is authorization missing?
+  * After logging in, everybody can open `/invoice?id=1042` by changing the number. :: The system checks who you are, but not whether the invoice is yours.
+  Each user sees a list that the server has filtered by user.
+  * The button “Delete” is hidden for guests, but the server carries out the request. :: Hiding is not checking.
+  The server refuses, and writes an entry into the log.
+? An employee is logged in and opens another person's salary. Which check failed? | Authorization | Authentication | Encryption | Availability | The system knew who it was. It did not check what was allowed.
+? What does “deny by default” mean? | What is not expressly allowed is refused | All users are refused on the first day | Each request must be made twice, by two people | Only forbidden things are on the list | If a rule is forgotten, nothing opens by accident.
+
+= Rights that fit | Give as much as needed, and no more.
+**Least privilege**: each person and each program gets only the rights that the work needs. In **role-based** access (RBAC), rights belong to roles, and people get roles. That makes it possible to see who may do what.
+match: Which principle is it?
+  The web program may read the catalog, but not delete it = least privilege
+  One person orders, another one pays = separation of duties
+  The administrator has a second, ordinary account for mail = separate accounts
+  Rights are granted for two hours, and then disappear = access for a limited time
+spot: What do you object to?
+  Each service has an account of its own.
+  * Eleven of fourteen employees are administrators. :: One deceived person is then enough to lose everything.
+  * The intern has the rights of three departments, because he worked in each. :: Rights pile up when nobody takes them away.
+  * The account “admin” is used by four people. :: Nobody can say afterwards who did it.
+order: Tidy up rights that have grown over the years.
+  Export who has which rights today
+  Ask the owners of the data who needs them
+  Define a few clear roles
+  Take away what nobody needs, and watch for problems
+  Repeat the check every few months
+sort: Does it follow least privilege?
+  Yes: a backup account that may only read ; a key that works for one storage folder only
+  No: a printer service that runs as administrator ; a test program with access to real customer data
+? Why should administrators have two accounts? | A deceptive e-mail then meets an account with few rights | So that one account is left when they go on vacation | Because each program may be used by only one account | So that the work can be counted twice for the bill | Mail and web with the ordinary account, administration only with the other one.
+? What does separation of duties prevent? | That one person alone can cause and hide a great loss | That two people do the same piece of work twice | That colleagues talk about their work at lunch | That a department grows much too large over the years | It also protects honest employees from suspicion, and from pressure.
+
+= One login for everything | Understand single sign-on.
+With **single sign-on** (SSO), you log in at one **identity provider**, and it vouches for you to other programs. Technically, this often runs over **SAML** or **OpenID Connect**. **OAuth** is related: it gives a program limited access to your data without your password.
+order: Logging in to a program with SSO.
+  You open the program
+  It sends you to the identity provider
+  There you log in with password and second factor
+  The provider sends a signed confirmation back
+  The program checks the signature and lets you in
+match: Which word fits?
+  Identity provider = the place where you really log in
+  SAML and OpenID Connect = the languages in which it vouches for you
+  OAuth = limited access for a program, without your password
+  Scope = what exactly the program may do
+sort: Advantage or risk of SSO?
+  Advantage: one place to switch off an account ; a second factor for all programs at once ; fewer passwords
+  Risk: if the provider fails, nobody can log in ; a stolen account opens many doors
+spot: Which permission do you refuse, or ask about?
+  A calendar program wants to read your calendar.
+  * A program for wallpapers wants to read and send your e-mails. :: It does not need this. Deceivers use such requests in place of stolen passwords.
+  * “This app wants full access to all files of your company.” :: Only after a check by the administrators.
+  A meeting program wants to know your name and e-mail address.
+? An employee leaves. What is the great advantage of SSO? | One switch closes the access to all connected programs | The employee's mailbox is sent on to the new employer at once | All passwords are changed to a new one by themselves | The programs are removed from the employee's computer | Programs that are not connected are forgotten easily. Keep a list of them.
+? A program has received access by OAuth. You change your password. Is its access gone? | Not necessarily, so check the list of connected programs | Yes, because each password also changes all permissions | Yes, but only if the new password is longer than the old one | No, because access by OAuth can never be taken away | It has a token of its own. Withdraw it in the settings.
+
+= Logins without passwords, and attacks on logins | Use passkeys, and limit guessing.
+A **passkey** is a key pair. The private key stays in your device, and the website has only the public one. So there is no secret that can be stolen from the site, and it works only at the real address. Where passwords remain, the site must slow down guessing.
+match: How is it slowed down or noticed?
+  Many passwords against one account = longer and longer waiting times
+  One common password against many accounts = watch failures across all accounts
+  Pairs from a leak elsewhere = compare new passwords with known leaks, and ask for a second factor
+  A flood of requests to confirm a login = ask for the number shown on the screen
+sort: Does a passkey help?
+  It helps: imitated login pages ; stolen password tables ; passwords used twice
+  It does not help: a harmful program on your unlocked device ; a weak procedure for lost devices
+spot: Which answers of a login page give away too much?
+  “User name or password is wrong.”
+  * “There is no account with this e-mail address.” :: So one can find out who has an account.
+  * “Your password is almost right.” :: It must never say how close you are.
+  “If there is an account with this address, we have sent a message.”
+order: A good procedure for “forgot my password”.
+  The user enters the e-mail address
+  The page gives the same answer in every case
+  The link in the message is random, works once, and only for a short time
+  The user sets a new password
+  Old sessions are closed, and a message informs the user
+? Why not simply lock an account after three mistakes, for good? | Strangers could then lock out all employees on purpose | The employees would then learn their passwords too quickly | Three mistakes are normal for each login of every user | A locked account can be opened by anybody | Waiting times and a second factor are better.
+? Why is a passkey safe against an imitated page? | The device uses it only at the address it was made for | The imitated page cannot load pictures of the original | The passkey is changed by the website every minute | The user has to type it in twice, and compare | It is not the person who checks the address, but the device.
+
+= Look back: encryption and identity | Review the access of a whole company.
+> A company with 60 employees: each program has its own login. Nine former employees still have accounts. All of accounting uses “finance@”. The administrator reads mail with the administrator account. Passwords are stored in a spreadsheet.
+order: In which order do you proceed?
+  Switch off the nine old accounts
+  Protect administrators and mail with a second factor, and separate the accounts
+  Introduce a password manager, and delete the spreadsheet
+  Replace the shared account by personal ones
+  Connect the programs to a single sign-on
+match: Which finding belongs to which principle?
+  Nine old accounts = accounts need an end
+  “finance@” for all = each action must belong to one person
+  Mail with the administrator account = least privilege
+  Spreadsheet with passwords = secrets need a place made for them
+sort: Which tool protects what?
+  Secrecy: AES-GCM ; TLS
+  Genuineness: a signature ; an HMAC
+  Access: roles ; a second factor
+spot: Which sentences could you defend in front of the management?
+  * “With the second factor for mail, we stop the most frequent way in at low cost.” :: Concrete, with a reason.
+  “You need the most expensive product, then you are safe.”
+  * “Nine former employees could still get in today.” :: It shows the urgency without exaggeration.
+  “Encryption is mathematics, you would not understand it.”
+? You can carry out only one measure this week. Which one? | Switch off old accounts and protect mail with a second factor | Write a guideline of forty pages about the right use of encryption | Exchange all certificates for others with longer keys | Order a new firewall, and wait until it is delivered | Little effort, large effect, and it closes doors that are really open.
+? You have finished this category. What do hashes, keys and logins have in common? | They are only as good as the way they are used | They are secure as soon as they are switched on | They are needed only in large companies and banks | They replace the work with people and procedures | Most incidents use a weak place around the cryptography, and not its mathematics.
