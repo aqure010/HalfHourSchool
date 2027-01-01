@@ -1,0 +1,622 @@
+= Three kinds of checking | Tell scan, assessment and penetration test apart.
+Clients often say “hack us, please” and mean very different things. A **vulnerability scan** is a program that looks for known weaknesses. A **vulnerability assessment** adds people, who sort and rate the results. A **penetration test** goes one step further: with permission, a tester checks whether a weakness can really be used, and what that would mean.
+match: Which kind fits the wish?
+  “Show us every month what is out of date.” = vulnerability scan
+  “Tell us which of these 300 findings matter.” = vulnerability assessment
+  “Could somebody really get from the website to the payroll?” = penetration test
+  “Does our security team notice an attack?” = red team exercise
+sort: What does the kind of check give you?
+  Scan: broad, quick and often ; known weaknesses only
+  Penetration test: deep, with a goal ; chains of several small weaknesses
+spot: Which offers should make a client suspicious?
+  * “Full penetration test, finished in one hour, 99 dollars.” :: That is a scan under another name.
+  “We first need to talk about what matters most to you.”
+  * “We guarantee that you will be unhackable afterwards.” :: Nobody can promise this.
+  “The report names the person who tested, the days, and the limits.”
+order: A sensible order for a company that has never been tested.
+  Make a list of what there is
+  Scan, and repair what is well known
+  Have the important systems assessed
+  Order a penetration test with a clear goal
+  Exercise detection and response with a red team
+? Why is a penetration test of a neglected company a waste? | A cheap scan would already have found most of it | The testers are not allowed to enter old buildings there | Neglected companies have nothing that is worth protecting | The law demands that the company be in good order first | First the known, then the hidden.
+? What can a penetration test never prove? | That there are no other weaknesses | That a certain weakness can really be used | That a repair has closed the way | That data could have been reached | It has limited time and a limited scope.
+
+= How much the tester knows | Choose black box, gray box or white box.
+In a **black box** test, the tester gets only a name. In a **gray box** test, also accounts and a short description. In a **white box** test, also code, plans and configuration. The less the tester knows, the more paid time goes into finding out what the client could simply have said.
+match: What does the tester get?
+  Black box = the name of the company or the address
+  Gray box = test accounts and a description
+  White box = source code, network plans and configuration
+  Assumed breach = a place inside, as if somebody had already got in
+sort: Which approach fits better?
+  Black box: “What does a stranger see of us?”
+  Gray box: a web application with several roles
+  White box: a small, critical component such as the login ; encryption in our own product
+spot: Which arguments are right?
+  * “With accounts for each role, the access rules can be tested properly.” :: Without them, half of the application stays invisible.
+  “Black box is the only honest test, everything else is cheating.”
+  * “We have five days. Reading the plan saves us one of them.” :: Time is the scarcest thing in a test.
+  “If the testers know the code, the results do not count.”
+order: Help a client to choose.
+  Ask which question the test should answer
+  Ask how many days there are
+  Ask which documents and accounts can be given
+  Propose an approach, and name what it will miss
+? An attacker has months, a tester has five days. What follows from this? | Giving the tester information makes up for the missing time | The tester must work day and night to keep up with them | Five days are enough, because testers use faster computers | The client should wait until an attacker has finished first | Gray box is therefore the most frequent choice for applications.
+? What is the idea of “assumed breach”? | Start inside, and see how far one could get from there | Assume that the client has done everything wrong so far | Report a break-in to the police before the test begins | Test only the systems that were broken into last year | Sooner or later somebody clicks. Then the inside counts.
+
+= Known methods | Work by a method that others can check.
+Good testers do not simply try things. They follow a published method, so that nothing is forgotten and others can follow. Well known are **PTES** for the course of a test, the **OWASP Web Security Testing Guide** for web applications, and **NIST SP 800-115** for technical tests in general. **MITRE ATT&CK** describes how real attackers behave.
+match: Which source do you open?
+  What steps does a whole test have? = PTES
+  What should I check in a login form? = OWASP Web Security Testing Guide
+  How do attackers stay in a system once they are inside? = MITRE ATT&CK
+  What does a US government guide say about technical tests? = NIST SP 800-115
+order: The phases of a test, as in PTES.
+  Agree on everything beforehand
+  Gather information
+  Model the threats
+  Look for weaknesses
+  Confirm them, within the rules
+  Judge what could follow from them
+  Write the report
+sort: What is the use of a method?
+  Use: nothing important is forgotten ; two testers reach similar results ; the client can see what was checked
+  No use: it replaces thinking ; it finds weaknesses by itself
+spot: Where was a method used badly?
+  * All 90 points were ticked off in an hour. :: A checklist is only as good as the work behind each tick.
+  A point was marked “not applicable: there is no file upload”.
+  * Something odd was noticed, but ignored, because it was not on the list. :: The list is the least, and not the most.
+  The version of the guide used is named in the report.
+? What does ATT&CK describe? | The goals and techniques that attackers have really used | A program that attacks companies automatically at night | The law on computer crime in the United States and Europe | A certificate that testers have to renew every three years | It helps testers and defenders to speak the same language.
+? Why name the method in the report? | The reader then knows what was covered and can repeat it | The report becomes longer, and the client likes to see that | The makers of the method demand a fee for each report | It protects the tester from having to answer any question | A claim without a method is only an opinion.
+
+= What a client wants to know | Find the real question behind the order.
+Behind “please test us” there is always a reason: a contract demands it, an incident happened, something new goes live, or somebody cannot sleep. The reason decides what is tested, and how the report must look.
+match: What is important to this client?
+  A customer demands proof = a clear summary that may be passed on
+  A new app goes live in June = results early enough to repair them
+  There was an incident last month = whether the same way is still open
+  The insurer asks = which basic protections are in place
+spot: Which questions do you ask in the first conversation?
+  * “What would be the worst thing that could happen to you?” :: It leads to what must be protected.
+  “Which brand are your keyboards?”
+  * “What will you do with the report?” :: It decides the form, and who reads it.
+  * “When can you repair things?” :: A test right before the holidays helps nobody.
+sort: Does the goal fit a test?
+  Good goal: can a customer see another customer's data? ; can one get from the office network to production?
+  Too vague: make us secure ; find everything
+order: Turn a wish into a goal.
+  Hear the wish
+  Ask for the reason
+  Ask what must not happen
+  Say the goal in one sentence
+  Let the client confirm the sentence
+? A client wants a test only “so that the auditor is satisfied”. What do you do? | Meet the demand, and show what else would be worth it | Refuse the order, because the reason is not noble enough | Write the report at once, without carrying out the test | Test something else secretly, because it is more useful | The demand is a good opening for more.
+? Who should be at the first conversation? | Somebody from the business, and somebody who runs the systems | Only the lawyers of the two companies, and nobody else | Only the person who pays the bill at the end of the year | All employees, so that everybody knows the exact date | One knows what matters, and the other what exists.
+
+= Look back: kinds of tests | Advise three clients.
+> A bakery with a website and five computers. An online shop that changes its program every week. A bank that has been tested for years.
+match: What do you propose as the next step?
+  The bakery = basic protection and a regular scan
+  The online shop = a gray box test of the application, and checks at each change
+  The bank = a red team exercise that also tests detection
+  All three = a written order with a clear goal
+sort: Say yes, or ask first?
+  Ask first: “Just hack something.” ; “Test our supplier as well, without telling them.”
+  Yes: “Here are two test accounts for each role.” ; “Here is a copy of the system for testing.”
+spot: Which sentences belong in an honest offer?
+  * “In five days we cannot look at everything. We begin with payment and login.” :: It names the limit and the focus.
+  “We find every weakness.”
+  * “We do not test the payment provider. For that we would need its permission.” :: It shows where the scope ends.
+  “Details after the payment.”
+order: From the first call to the first test day.
+  Clear up the reason and the goal
+  Choose the kind and the depth
+  Agree on the scope
+  Sign the permission
+  Hold the opening meeting
+match: Complete the sentence.
+  A scan finds = known weaknesses, broadly
+  A penetration test shows = what can really be done with them
+  A red team shows = whether the defenders notice
+  None of them shows = that nothing else is there
+? The bakery insists on an expensive penetration test. What do you tell it? | That the money would help it more in backups and updates | That it is an excellent idea, and that you start tomorrow | That bakeries are never attacked by anybody anywhere | That it must found a security department beforehand | Honest advice costs an order, and wins a client.
+? What connects all kinds of tests? | They need written permission and a clear question | They always last exactly five working days each | They must be carried out from a foreign country | They end when the first weakness has been found | Without these two, it is not a test.
+
+= Scope | Write down exactly what is tested.
+The **scope** lists what may be tested: addresses, domains, applications, buildings, people. What is not on the list is out. Be exact, because one wrong digit in an address leads to a stranger's system.
+```text
+In scope:      shop.example.com, api.example.com, 203.0.113.16 to 203.0.113.31
+Out of scope:  pay.example.com (belongs to the payment provider)
+               denial of service, tests on people
+Test window:   May 4 to 8, 8 a.m. to 6 p.m.
+```
+spot: Which entries are not exact enough?
+  203.0.113.16 to 203.0.113.31
+  * “all our servers” :: Which ones? Some are rented, and some are forgotten.
+  * “the website and so on” :: “And so on” is no permission.
+  `shop.example.com`, including all pages below it
+py: Write `in_scope(ip, allowed, excluded)`. `allowed` and `excluded` are lists of networks such as `"203.0.113.16/28"`. An address is in scope if it lies in an allowed network and in no excluded one. Python's `ipaddress` does the calculation.
+  import ipaddress
+
+  def in_scope(ip, allowed, excluded):
+      return True
+
+  print(in_scope("203.0.113.20", ["203.0.113.16/28"], []))
+  ---
+  import ipaddress
+
+  def in_scope(ip, allowed, excluded):
+      a = ipaddress.ip_address(ip)
+      def inside(nets):
+          return any(a in ipaddress.ip_network(n) for n in nets)
+      return inside(allowed) and not inside(excluded)
+
+  print(in_scope("203.0.113.20", ["203.0.113.16/28"], []))
+  ---
+  in_scope("203.0.113.20", ["203.0.113.16/28"], []) :: The address lies in the network
+  not in_scope("203.0.113.40", ["203.0.113.16/28"], []) :: Outside of the network
+  not in_scope("203.0.113.20", ["203.0.113.16/28"], ["203.0.113.20/32"]) :: Excluded addresses win
+  not in_scope("203.0.113.20", [], []) :: Without a list, nothing is allowed
+sort: May you test it?
+  Yes: an address from the list, within the time window
+  No: a system of the client that is missing from the list ; the payment provider's page ; an address from the list, one day after the end
+match: What does the word in the scope mean?
+  In scope = may be tested
+  Out of scope = must not be touched, even if it is reachable
+  Test window = the days and hours in which testing is allowed
+  /28 behind an address = a network of 16 addresses
+order: Check a scope before the start.
+  Check each address in the public registers: whose is it?
+  Ask about those that belong to somebody else
+  Have missing permissions obtained
+  Enter the final list into your tools
+  Let a second person compare the lists
+? A domain of the client points to a server of a cloud provider. What do you check? | Whether the provider allows such tests, and under which rules | Whether the server stands in the same town as the client | Whether the provider has ever been attacked before today | Nothing, since the domain belongs to the client after all | Large providers publish rules for this.
+? You discover a forgotten server of the client that is not on the list. What do you do? | Report it, and ask for a written extension | Test it, since it belongs to the client anyway | Ignore it, and never mention it to anybody | Switch it off, because it is obviously forgotten | The find itself is already worth a line in the report.
+
+= Permission that holds | Know who may say yes.
+A yes by phone is not enough, and a yes from the wrong person is not either. You need a **written** permission from somebody who is **entitled** to give it. Testers call the letter that they carry with them the “get out of jail” letter. It names the client, the testers, the scope, the time, and a person who can be reached.
+spot: What is missing in this letter? “Dear testers, go ahead with the test of our systems. Kind regards, Tom”
+  * Who is Tom, and may he decide this? :: Name, function and signature are missing.
+  * Which systems, and when? :: Scope and time are missing.
+  * Who can be reached at night? :: A phone number for emergencies is missing.
+  The color of the company's logo
+match: Who must agree?
+  Systems in the company's own house = the management or somebody it has authorized
+  Servers at a hosting company = the client, and the hoster according to its rules
+  The program of a supplier = the supplier too
+  Test messages to employees = management, and depending on the country the works council or lawyers
+sort: Enough as permission?
+  Enough: a signed contract with scope and dates, from the management
+  Not enough: “My boss surely has nothing against it.” ; a message from an intern ; an order from last year
+order: The police call during the test. What happens?
+  Stay calm, and stop the work
+  Show the letter of permission
+  Name the contact person of the client
+  The contact person confirms the order
+  Write down the incident
+? An employee of a company asks you privately to test it “as a surprise for the boss”. What do you answer? | No, since he cannot give this permission | Yes, if he promises to take the blame himself | Yes, but only at the weekend and very quietly | Yes, provided that he works in the IT department | Without permission from the right person, it is a crime.
+? The contract ends on Friday. On Saturday you have a good idea. What do you do? | Write it down, and ask for an extension | Try it quickly, because it is a good idea | Try it, and date the log back to Friday | Ask a friend to try it in your place | After the end, you are a stranger again.
+
+= The contract | Know the papers and their purpose.
+Usually there are several papers: the **offer** with price and days, the **statement of work** (SOW) with what is done, the **rules of engagement** (RoE) with how it is done, and a **non-disclosure agreement** (NDA). A lawyer should look at them once. Here you learn what belongs inside. This is general information and no legal advice.
+match: Where does it stand?
+  “Five days of testing, one report, one presentation” = statement of work
+  “No tests during the night backup from 1 to 3” = rules of engagement
+  “What we see, we tell nobody” = non-disclosure agreement
+  “6,000 dollars, payable within 30 days” = offer
+sort: Should the contract settle it?
+  Yes: who is liable if something breaks ; how long the tester keeps the data ; what happens with real customer data that are seen
+  No: which keyboard the tester uses
+spot: Which clauses are dangerous for the tester or the client?
+  “The tester deletes all data 30 days after the final report.”
+  * “The tester guarantees that the systems are secure.” :: No honest person can promise that.
+  * “The tester is liable without limit for every failure in the year after the test.” :: Nobody can carry that. Limits and insurance belong in the contract.
+  * No word about what happens with the results :: Who may see the report? Where is it stored?
+order: What do you read first in a contract that is laid before you?
+  Who are the two sides, and who signs?
+  What exactly is to be done?
+  What is excluded?
+  Who is liable for what?
+  What happens with data and report?
+? Why should a tester have professional liability insurance? | Even careful tests can cause a failure | The police ask for it at each of the tests | Without it, no scanner may be installed | It pays the fee if the client is unhappy | One crashed shop on a Saturday can cost a great deal.
+? The client wants to see the findings before the contract is signed. What do you do? | Nothing is tested before the signature | Show him the three most serious findings | Test a little, and keep quiet about it | Lower the price until he signs at last | Findings without a contract would mean that you had already tested.
+
+= Data that you will see | Protect what others trust to you.
+During a test you see addresses, salaries, perhaps illnesses. The rule: see as little as possible, keep even less, encrypt it, and delete it on time. Many countries have data protection laws that also apply to testers.
+sort: How do you handle it?
+  Right: count the records, and do not copy them ; cover names in screenshots ; keep results on an encrypted disk
+  Wrong: take the whole table along “as proof” ; send findings by ordinary e-mail ; keep old reports for ever
+match: What is enough as proof?
+  Foreign invoices can be opened = one invoice of your own second test account
+  A table with customers is readable = the number of rows and the names of the columns
+  A password was found = where it was found, and not the password itself
+  Pictures of ID cards are open = the address, with a note, without a picture
+py: Before a screenshot or a log goes into the report, personal data must be covered. Write `mask(text)`: in each e-mail address, only the first letter and the domain stay visible: `ana.lopez@example.com` becomes `a***@example.com`.
+  import re
+
+  def mask(text):
+      return text
+
+  print(mask("Login of ana.lopez@example.com failed"))
+  ---
+  import re
+
+  def mask(text):
+      return re.sub(r"([\w.+-])[\w.+-]*@([\w-]+(?:\.[\w-]+)+)", r"\1***@\2", text)
+
+  print(mask("Login of ana.lopez@example.com failed"))
+  ---
+  mask("Login of ana.lopez@example.com failed") == "Login of a***@example.com failed" :: The address is covered
+  mask("b@x.org, carl@y.co.uk") == "b***@x.org, c***@y.co.uk" :: Several addresses are covered
+  mask("no address here") == "no address here" :: Other text stays as it is
+spot: Which habits protect the client?
+  * Each client has an encrypted folder of its own. :: So nothing gets mixed up.
+  The report lies openly on the train table.
+  * The tester's laptop can be wiped from a distance. :: It contains more secrets than most.
+  * A deletion is confirmed in writing. :: The client can prove it later.
+order: After the end of an order.
+  Hand over the report in a safe way
+  Answer questions, and carry out the retest
+  Delete raw data and access data
+  Confirm the deletion in writing
+  Have the test accounts closed
+? Which finding do you report at once, and not at the end? | One through which data can be stolen right now | One that concerns only the color of a warning | One that you do not yet understand completely | One that was already in last year's report | Waiting two weeks for the report would help only attackers.
+? Why not write a found password into the report? | The report is read and stored by many people | Passwords are protected by copyright in most countries | It would make the report longer than the contract allows | The client might otherwise find out his own password | The place and the kind are enough to repair it.
+
+= Look back: scope and contract | Check the papers of an order.
+> A letter says: “Please test our website and everything connected with it, next week or so. Our hoster need not know. Signed: L. Brandt, marketing.”
+spot: What do you object to?
+  * “everything connected with it” :: No exact list.
+  * “next week or so” :: No dates and times.
+  * “Our hoster need not know” :: The hoster's rules may demand its knowledge.
+  * “marketing” :: May this person decide about it? Ask for the management.
+match: What do you ask for?
+  In place of “everything” = a list of addresses and applications
+  In place of “or so” = a beginning and an end, with a time zone
+  In place of silence toward the hoster = a look at its rules for tests
+  In place of marketing = the signature of somebody who is entitled
+sort: Which paper is it?
+  Rules of engagement: a number for emergencies ; no tests on people
+  Non-disclosure agreement: findings are told to nobody
+  Statement of work: report by June 12, retest included
+order: What must be finished before the first request is sent?
+  The list of targets has been checked
+  All permissions are signed
+  Emergency contacts have been tried out
+  The backup of the client has been confirmed
+? The client is annoyed by so many questions. How do you explain them? | They protect his business, his partners and both of us | They are needed so that the invoice becomes higher | The questions come from the computer, and not from me | Other clients have to answer twice as many of them | Serious providers all ask such questions.
+? Everything is signed, and one address turns out to be a neighbor's. Who notices it best, and when? | The tester, by looking it up before the test | The neighbor, as soon as his server fails | The client, when he reads the final report | The police, when they look at the logs later | Typing errors in addresses happen more often than you think.
+
+= Rules of engagement | Agree on how you work.
+The **rules of engagement** say what the scope does not: which methods are allowed, when, how loudly, who is informed, and when you stop. They are agreed on **before** the test, in peace, and not on the phone at night.
+match: Which rule answers the question?
+  May a weakness really be used? = yes, up to the first proof, and no further
+  May employees be contacted? = no, tests on people are excluded
+  When may something heavy run? = on weekdays from 8 p.m. to 11 p.m.
+  Who is called if something fails? = Ms. Ortiz, at any time, with a second number
+sort: Allow it, or exclude it, in a first test of a small shop?
+  Allow: looking for known weaknesses ; checking access with test accounts
+  Exclude: overload tests ; changing real orders ; tests on the employees' private phones
+spot: Which rules help in a serious case?
+  * “If a serious weakness is found, we call within two hours.” :: So nobody has to wait for the report.
+  “The tester does whatever seems right to him.”
+  * “If we find signs of a real attacker, we stop and call at once.” :: Two intruders at the same time destroy evidence.
+  “Problems are discussed at the end.”
+order: A rule of engagement comes into being.
+  Describe the situation
+  Ask the client what would be bad for him
+  Agree on a limit
+  Agree on who is informed
+  Write it down, and have it signed
+? During the test you come across traces of a real break-in. What now? | Stop, touch nothing, and call the contact person | Chase the intruder, and follow him to his server | Go on, and mention it on the last page | Delete the traces, so that the system is clean again | The client now needs incident response. Traces are evidence.
+? The security team of the client is not to know about the test. Who must know all the same? | A few people who can stop a false alarm at once | Nobody at all, or else the test would be worthless | The newspapers, so that customers are not surprised | All the employees except the members of this team | Otherwise the police, the provider or the emergency plan goes into action.
+
+= Causing no damage | Work so that the business goes on.
+A test must not become the failure that it is meant to prevent. Before each step, ask: what could break? Can I try it on a copy? How do I undo it? Old devices, machines and medical equipment can already be upset by a harmless scan.
+sort: How careful do you have to be?
+  Very careful: control of a machine ; equipment in a hospital ; an old print server that everything depends on
+  Normally careful: a copy of the shop in the test environment
+match: Which step lowers the danger?
+  Many requests per second = set a limit in the tool
+  A test that writes data = use a test account, and mark the data
+  A weakness that crashes the service = confirm it by the version, and do not try it out
+  A change of a setting = note the old value first
+spot: Which plans do you stop?
+  “We scan the office network slowly, on Tuesday, and the admin is informed.”
+  * “We simply scan the production machines along with it.” :: Old controllers can stop at it. Ask the maker, and use a copy.
+  * “To prove it, we delete one real order.” :: A proof must do no damage.
+  “We try the risky step in the test environment first.”
+order: Something fails during your test.
+  Stop all tools
+  Call the contact person
+  Say exactly what you did, and when
+  Help with the recovery
+  Write down the sequence of events
+  Continue only after approval
+py: Make a tool gentle. Write `schedule(targets, per_second)`. It returns a list of pairs `(second, target)`, so that in each second at most `per_second` requests start. The first ones start at second 0.
+  def schedule(targets, per_second):
+      return [(0, t) for t in targets]
+
+  print(schedule(["a", "b", "c", "d", "e"], 2))
+  ---
+  def schedule(targets, per_second):
+      return [(i // per_second, t) for i, t in enumerate(targets)]
+
+  print(schedule(["a", "b", "c", "d", "e"], 2))
+  ---
+  schedule(["a", "b", "c", "d", "e"], 2) == [(0, "a"), (0, "b"), (1, "c"), (1, "d"), (2, "e")] :: Two per second
+  schedule(["a", "b"], 10) == [(0, "a"), (0, "b")] :: Few targets start at once
+  schedule([], 3) == [] :: No targets, no requests
+? The service failed while you were testing, but probably not because of you. What do you do? | Report it all the same, with exact times of your steps | Keep quiet, since it was probably not your fault at all | Blame the client's administrator before he blames you | Wait for two days to see whether anybody notices it | Only with your times can the cause be found.
+? Why is “it was only a scan” no excuse? | Even a scan can stop sensitive devices | Scans are forbidden by law in all countries | A scan changes all files on the target system | The client has to pay extra for every scan | So the kind of device decides, and not the name of the step.
+
+= Keeping a record | Be able to say later what you did.
+A tester writes down every step: time, source address, target, what was done, and what came back. This protects you (“that was not us”), helps the client (“please filter these entries out”), and makes the report possible.
+```text
+2027-05-04 09:12 UTC  from 198.51.100.7  shop.example.com  login page loaded, test account A
+2027-05-04 09:15 UTC  from 198.51.100.7  shop.example.com  order 4711 (account B) opened with account A: shown!
+2027-05-04 09:16 UTC  stopped, screenshot taken, contact informed
+```
+spot: Which entries are useless?
+  The second entry above
+  * “in the morning: looked around a bit” :: No time, no target, no step.
+  * “Login works” :: Whose? Where? When?
+  The third entry above
+match: Why is this detail recorded?
+  Time in UTC = it can be compared with the client's logs
+  Source address = the client can tell you from others
+  Test account used = the finding can be repeated
+  Hash of an evidence file = it can be shown that it was not changed
+py: The client asks: were you on our system at this time? Write `ours(log, start, end)`. `log` is a list of `(time, target, step)` with times as text such as `"2027-05-04 09:12"`. Return the entries from `start` up to and including `end`, in order of time.
+  def ours(log, start, end):
+      return log
+
+  LOG = [("2027-05-04 09:15", "shop", "order"), ("2027-05-04 09:12", "shop", "login"), ("2027-05-05 08:00", "api", "scan")]
+  print(ours(LOG, "2027-05-04 09:00", "2027-05-04 09:15"))
+  ---
+  def ours(log, start, end):
+      return sorted(e for e in log if start <= e[0] <= end)
+
+  LOG = [("2027-05-04 09:15", "shop", "order"), ("2027-05-04 09:12", "shop", "login"), ("2027-05-05 08:00", "api", "scan")]
+  print(ours(LOG, "2027-05-04 09:00", "2027-05-04 09:15"))
+  ---
+  [e[2] for e in ours(LOG, "2027-05-04 09:00", "2027-05-04 09:15")] == ["login", "order"] :: Two entries, in order of time
+  ours(LOG, "2027-05-06 00:00", "2027-05-07 00:00") == [] :: On this day you were not there
+  len(ours(LOG, "2027-05-04 00:00", "2027-05-05 08:00")) == 3 :: Both ends belong to it
+sort: Does it belong in the record?
+  Yes: a step that led to nothing ; a mistake of your own ; the version of the tool
+  No: the client's passwords in plain text
+order: Secure evidence.
+  Take the screenshot or save the answer
+  Cover personal data in the copy for the report
+  Calculate the hash of the original
+  Store it encrypted in the client's folder
+  Note it in the record
+? Why write down steps without a result? | They show what was checked and found to be in order | The client pays for the number of lines in the record | Empty records are not permitted under the contract | They fill the pages until the real findings follow | The client may also need: “we looked, and it was fine”.
+? You made a typing error, and sent three requests to a stranger's address. What do you do? | Stop, write it down, and inform the client at once | Delete the lines from the record before anyone sees them | Send the stranger an invoice for the additional test | Nothing, because three requests are hardly worth mentioning | Openness limits the damage, and keeps trust.
+
+= Tests with people | Plan exercises that hurt nobody.
+Test messages and calls to employees are allowed only if they are expressly agreed on. People are not servers: they can be hurt, ashamed or afraid for their job. The goal is the **process**: is it reported, and how quickly? It is never to expose individuals.
+sort: A fair exercise, or not?
+  Fair: results only as numbers for whole departments ; a short, friendly explanation right after the click
+  Unfair: a message about an invented bonus before layoffs ; a list of names on the notice board ; a message about a sick child
+match: What is measured?
+  How many reported it? = the most important number
+  How long until the first report? = how quickly the company can react
+  How many clicked? = a side number that depends on the message
+  Was the report answered? = whether reporting is worth it for people
+spot: What must be settled before such an exercise?
+  * The approval of the management :: Without it, nothing happens.
+  * The law on employees and their data in this country :: Depending on the country, the works council has a say.
+  The favorite color of the employees
+  * What is told to the employees afterwards :: An exercise without an explanation only annoys.
+order: The course of a fair exercise.
+  Agree on the goal and the limits
+  Prepare the way in which employees report
+  Carry out the exercise
+  Explain it to everybody
+  Improve the process
+  Repeat it after some months
+? The manager asks for the names of those who clicked. What do you answer? | Names do harm, numbers for each department are enough | Here is the list, sorted by the number of clicks made | You will get the names as soon as you have paid the bill | Only the names of those who have clicked at least twice | Agree on this beforehand, in writing.
+? Why is the number of reports more important than the number of clicks? | One early report can protect all the others | Clicks cannot be counted reliably by any program | Reports are cheaper for the company than clicks are | The one who reports has certainly never clicked | Somebody will always click. What counts is how quickly it is noticed.
+
+= Look back: rules and safety | Decide in the middle of a test.
+> Day 2 of a test, 10:40 a.m. Your tool is running against the shop. Three things happen one after the other.
+match: What do you do?
+  The shop becomes slow = stop the tool, call, and look together
+  A customer's real address appears on your screen = save nothing, note the time, and inform
+  You find a login that is open to the whole world = call within the agreed time
+  An employee asks by e-mail who you are = refer to the contact person
+order: The shop is slow. What is the order?
+  Stop
+  Inform
+  Compare the times
+  Continue more slowly, after approval
+sort: May it go on without asking?
+  Yes: the next planned step on a target from the list
+  No: a step that could stop the service ; a new address that you found along the way ; using a found password on another system
+spot: Which sentences belong in the record?
+  * “10:41 tool stopped, 10:43 called Ms. Ortiz, 10:55 shop normal again.” :: Times and steps, without judgment.
+  “The shop is badly built.”
+  * “11:20 approval to go on with 2 requests per second.” :: Who allowed what is important later.
+  “Nothing special happened today.”
+? A password found in the test fits perhaps for the boss's mailbox as well. May you try it? | No, unless the rules expressly allow it | Yes, because every finding has to be followed up | Yes, but only to read the last three messages | Yes, if the boss is on vacation at the time | A mailbox is full of other people's secrets. Report the danger.
+? What is the most important tool in a serious case? | The telephone | The scanner | The report template | The second laptop | Whoever calls early is forgiven almost everything.
+
+= Estimating effort | Say how long it takes.
+Effort depends on the number of pages, roles, interfaces and addresses, and on the depth. Do not forget preparation, report, presentation and retest: together they often take as long as the testing itself.
+match: What drives the effort?
+  Number of roles = each role is compared with every other one
+  Number of interfaces = each one has to be looked at
+  Old and sensitive devices = everything goes more slowly
+  Missing documents = the tester must find out everything
+py: A rough estimate. Write `days(pages, roles, apis)`: 0.25 days for each page, 0.5 for each role, 0.2 for each interface. Add 40 percent for preparation and report. Round **up** to half days.
+  import math
+
+  def days(pages, roles, apis):
+      return 0
+
+  print(days(8, 3, 10))
+  ---
+  import math
+
+  def days(pages, roles, apis):
+      work = (pages * 0.25 + roles * 0.5 + apis * 0.2) * 1.4
+      return math.ceil(round(work, 6) * 2) / 2
+
+  print(days(8, 3, 10))
+  ---
+  days(8, 3, 10) == 8 :: 5.5 days, plus 40 percent, makes 7.7, rounded up to 8
+  days(0, 0, 0) == 0 :: Nothing to do
+  days(4, 2, 0) == 3 :: 2.8 becomes 3
+  days(1, 0, 0) == 0.5 :: At least half a day
+sort: Does it belong in the offer?
+  Yes: one retest within three months ; assumptions, such as “two test accounts per role are ready”
+  No: a promise of at least ten findings
+spot: Which plans are not realistic?
+  * 40 interfaces in one day :: That is a scan, and no test.
+  Five days for a shop with three roles
+  * The report is written “alongside, in the evening” :: It is the product that the client gets.
+  One day is kept free for surprises.
+order: Calculate an offer.
+  List the targets
+  Estimate each one
+  Add preparation, report and retest
+  Add a reserve
+  Name what was assumed
+? The client has money for only half of it. What do you propose? | Test the most important part thoroughly | Test everything, but only half as carefully | Test everything, and work the rest for free | Leave out the report, since it takes so long | And write down what was not looked at.
+? Why name your assumptions in the offer? | If they turn out to be wrong, the effort changes too | So that the offer looks more scientific to the client | Because the tax office requires them in each of the offers | So that the client has no more questions of any kind | For example missing accounts: a day is lost quickly.
+
+= A team and its tools | Prepare yourself and your equipment.
+Before the test day, everything must be ready: who does what, which tools in which version, a fresh and encrypted system for this client, a fixed source address. Tools are tried out in your **own lab** first, and never for the first time at a client's.
+match: Who does it?
+  Test lead = talks with the client, and decides in a serious case
+  Tester = carries out the plan, and keeps the record
+  Reviewer = reads each finding and the report critically
+  Contact at the client = can be reached, and decides for the company
+spot: What goes wrong here?
+  * A tool from a forum, unknown until yesterday, is used at the client's. :: Nobody knows what it does, or whom it informs.
+  All tools are up to date, and come from their official pages.
+  * The data of the last client are still on the laptop. :: A fresh system for each order prevents mix-ups.
+  The source address was told to the client.
+order: The day before.
+  Check the targets against the signed list
+  Set up a fresh system, and update the tools
+  Try the limits of the tools in the lab
+  Test the accounts that you were given
+  Call the emergency number once
+sort: A good reason for a tool?
+  Good: I know what it does to the target ; its speed can be limited
+  Not good: it is the newest one ; it has the most functions
+py: Write `missing(ready)`. It gets a dictionary: point to `True` or `False`. Return the sorted points that are missing or `False` out of this list: `accounts`, `backup`, `contacts`, `permission`, `scope`.
+  NEEDED = ["accounts", "backup", "contacts", "permission", "scope"]
+
+  def missing(ready):
+      return []
+
+  print(missing({"scope": True, "permission": True}))
+  ---
+  NEEDED = ["accounts", "backup", "contacts", "permission", "scope"]
+
+  def missing(ready):
+      return [n for n in NEEDED if not ready.get(n)]
+
+  print(missing({"scope": True, "permission": True}))
+  ---
+  missing({"scope": True, "permission": True}) == ["accounts", "backup", "contacts"] :: Three points are missing
+  missing({n: True for n in NEEDED}) == [] :: Everything is ready
+  missing({"backup": False, "scope": True, "permission": True, "accounts": True, "contacts": True}) == ["backup"] :: False counts as missing
+? Why two people on each important test? | One notices what the other overlooks | One tests, and the other one keeps watch outside | The law demands two witnesses for each request | So that the invoice can be written twice as high | Four eyes also protect against mistakes under pressure.
+? The test accounts do not work on Monday morning. What does this show? | They should have been tried out before | The client wants to prevent the test | The application is particularly secure | The accounts were broken into last night | And the offer should say who pays for the lost time.
+
+= The test plan | Put everything on two pages.
+The plan brings everything together: goal, scope, method, rules, people, schedule, communication, and what the client receives. It is written so that somebody who was not at the meetings can carry it out.
+order: The parts of the plan in a sensible order.
+  Goal and reason
+  Scope and exclusions
+  Method and depth
+  Rules and emergency contacts
+  Schedule and people
+  What is delivered, and when
+match: Which part contains the sentence?
+  “We want to know whether customers can see foreign orders.” = goal
+  “We follow the OWASP Web Security Testing Guide.” = method
+  “Serious findings by phone within two hours.” = rules
+  “Report by May 20, presentation on May 25.” = delivery
+spot: Which sentences are too vague for a plan?
+  * “We test everything important.” :: What is important, and who says so?
+  “Interfaces 1 to 12 on Tuesday, with the accounts A and B.”
+  * “Soon after that comes the report.” :: A date is needed.
+  “The test environment is a copy of April 30, without real customers.”
+sort: Real system or copy?
+  Better a copy: tests that write or delete data ; steps that could crash the service
+  The real system is needed: which settings and headers does the live server send?
+? The copy differs from the real system. Why must this be in the plan and the report? | A finding could exist in only one of the two | The copy is otherwise counted as a second order | The client might forget that there is a copy at all | It explains why the report is so long this time | Name version and differences, and check important points on both.
+? What is the quickest test of whether a plan is good? | A colleague reads it, and can start without asking | It has more pages than the plan of the last client | It contains at least ten foreign words on each page | The client has signed it without having read it | This is also what you need if somebody falls ill.
+
+= The opening meeting | Begin together.
+In the **kick-off** you go through the plan with the client one last time. It takes half an hour, and prevents most trouble. Everybody hears the same: what happens, what does not, and who calls whom.
+order: The agenda.
+  Introduce everybody
+  Repeat the goal in one sentence
+  Go through targets and exclusions aloud
+  Go through the emergency plan
+  Agree on short daily reports
+  Settle open questions
+spot: Which answers of the client should make you listen closely?
+  “Yes, the addresses are right.”
+  * “We moved that server last week, by the way.” :: The list must be checked anew.
+  * “The backup? It should be running.” :: Have it confirmed before you start.
+  * “We have a big sale on Wednesday.” :: Move the heavy tests.
+match: What do you say about it?
+  “Can you also take a quick look at our app?” = gladly, with an extension in writing
+  “Our hoster is worried.” = we send him the time window and our address
+  “What if you find nothing?” = then you learn what was checked and is in order
+  “Should we block you if we notice you?” = we agree on that now
+sort: What belongs in the short daily report?
+  Yes: what was done today ; what comes tomorrow ; whether there is something urgent
+  No: each single request ; guesses about who is to blame
+? Why repeat the scope aloud, although it is signed? | People notice mistakes sooner when they hear them | The signature becomes valid only when it is read aloud | The testers have usually not read the scope until then | It fills the half hour that was planned for the meeting | “Wait, that address is no longer ours” is worth gold.
+? How much do you tell the whole team of the client? | As much as agreed, for some tests only a few know | Everything, including the passwords of the test accounts | Nothing, and if somebody asks, you deny the whole test | Only the price, because this interests most people | If detection is tested too, the circle is small.
+
+= Look back: a full test plan | Put a plan together for a model company.
+> “Green Basket” delivers vegetables: a shop with customers, drivers and staff, an interface for the drivers' app, a payment provider, a server at a hoster. Reason: a large customer demands proof by the end of June.
+match: Fill in the plan.
+  Goal = can customers or drivers see or change data of others?
+  In scope = the shop, and the interface for drivers
+  Out of scope = the payment provider, overload, tests on people
+  Delivery = a summary that may be passed on, and a detailed report
+spot: What do you still have to clear up?
+  * Does the hoster allow tests? :: Look at its rules, and inform it if they say so.
+  * Is there a copy of the shop for tests that write? :: Real orders must not be touched.
+  * When are most vegetables delivered? :: Not while the drivers need the app.
+  What do tomatoes cost?
+order: The schedule.
+  Week 1: papers, accounts, copy
+  Week 2: kick-off and test
+  Week 3: report and presentation
+  Weeks 4 to 6: the company repairs
+  Week 7: retest, and final confirmation
+sort: What do you ask for before the start?
+  From the company: two accounts for each role ; a contact for emergencies ; confirmation of the backup
+  From yourself: a checked list of targets ; a fresh test system
+py: Write `clashes(windows, blocked)`. Both are lists of pairs `(start, end)` in hours of one day. Return the test windows that overlap with a blocked time. If one ends exactly when the other begins, this is no overlap.
+  def clashes(windows, blocked):
+      return []
+
+  print(clashes([(8, 10), (14, 16)], [(9, 12)]))
+  ---
+  def clashes(windows, blocked):
+      return [w for w in windows if any(w[0] < b[1] and b[0] < w[1] for b in blocked)]
+
+  print(clashes([(8, 10), (14, 16)], [(9, 12)]))
+  ---
+  clashes([(8, 10), (14, 16)], [(9, 12)]) == [(8, 10)] :: The first window overlaps
+  clashes([(12, 13)], [(9, 12)]) == [] :: Touching is no overlap
+  clashes([(8, 18)], [(12, 13)]) == [(8, 18)] :: A blocked time in the middle counts as well
+? The large customer wants to read the whole report. What do you advise? | Give him the summary, and not the exact weaknesses | Give him everything, since he is a very good customer | Refuse any information, and break off the contact | Write a second report for him without any findings | A detailed report is a guide for attackers, as long as not all is repaired.
+? You have finished this category. What can you do now? | Prepare a test so that it is legal, safe and useful | Break into any company without being noticed by it | Carry out a complete test without the client's knowledge | Replace the lawyer of a company in all of its matters | Next you learn to get an overview of what a client has.

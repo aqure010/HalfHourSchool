@@ -1,0 +1,732 @@
+= You can only protect what you know | Begin with a list.
+The first question of every test and every security program is: **what is there?** Companies usually forget a third: old servers, test sites, rented programs, devices of the facility manager. This list is called an **asset inventory**.
+match: Where do you find it?
+  Computers and phones of the employees = the device management
+  Rented programs = the invoices in accounting
+  Domains = the registrar and the DNS
+  Devices in the network that nobody knows = the tables of the switches and a gentle scan
+sort: Which details belong in the inventory?
+  Yes: who is responsible ; what it is used for ; which data are on it
+  No: what the colleague thinks of it ; the color of the case
+spot: Which entries are not complete enough?
+  “srv-07, shop database, customer data, responsible: L. Ortiz, Linux, updated on May 2”
+  * “old server, basement” :: What does it do? Who is responsible? What is on it?
+  * “10.0.4.19, unknown” :: Find out today what it is, or separate it.
+  “printer, 2nd floor, no stored data, responsible: office management”
+order: Build up an inventory.
+  Put together the lists that already exist
+  Compare them with what the network shows
+  Find somebody responsible for each difference
+  Mark what is important
+  Keep it up to date automatically
+? In the network there are 212 devices, and the list names 170. What comes first? | Find out what the 42 others are | Delete the 42 others from the network | Shorten the list, so that it fits | Scan the 170 known devices again | Among the unknown ones is often the weakest.
+? Why does the inventory name somebody responsible? | Otherwise nobody repairs the finding | Otherwise the device may not be insured | So that the tester can send his invoice there | So that somebody can be punished in the end | A finding without an owner stays open.
+
+= What the world can see | Look at public sources.
+Much about a company is public: domains, certificates, job advertisements, documents. Looking at public sources is called **OSINT**. It touches no system of the client. All the same, in an order it is part of the plan, and private matters of the employees are off limits.
+match: What does the source reveal?
+  Public logs of certificates = names of servers, also of forgotten ones
+  A job advertisement = which programs are used
+  Properties inside a published document = names of users and programs
+  DNS entries = which services the company rents
+sort: Is it allowed within an order?
+  Within the order: names of servers out of certificate logs ; technical details in job advertisements
+  Off limits: private photos of the employees' children ; where the boss lives ; buying stolen data
+spot: What do you recommend to the client after looking?
+  * Remove `test-old.example.com`, or protect it :: It is visible, and nobody looks after it.
+  Close the company's website
+  * Clean documents before they are published :: Names of users and paths are inside.
+  * Describe the systems less exactly in job advertisements :: “Firewall X in version 7.1” helps attackers.
+order: Collect the visible names of a company.
+  Ask for the list of its own domains
+  Look up names in the public logs of certificates
+  Look up which address belongs to each name
+  Check whether it is in scope
+  Mark what the client did not know
+py: A log gives a mixture of names. Write `names(raw, domain)`. Return a sorted list without duplicates of all names that are equal to `domain` or end in `.` + `domain`. Small letters, no spaces, and a leading `*.` is removed.
+  def names(raw, domain):
+      return raw
+
+  RAW = ["Shop.example.com", "*.example.com", "example.com ", "example.com.evil.org", "test.example.com", "shop.example.com"]
+  print(names(RAW, "example.com"))
+  ---
+  def names(raw, domain):
+      found = set()
+      for n in raw:
+          n = n.strip().lower().removeprefix("*.")
+          if n == domain or n.endswith("." + domain):
+              found.add(n)
+      return sorted(found)
+
+  RAW = ["Shop.example.com", "*.example.com", "example.com ", "example.com.evil.org", "test.example.com", "shop.example.com"]
+  print(names(RAW, "example.com"))
+  ---
+  names(RAW, "example.com") == ["example.com", "shop.example.com", "test.example.com"] :: Three different names
+  names(["notexample.com"], "example.com") == [] :: A name that only ends alike is a stranger's
+  names([], "example.com") == [] :: Nothing in, nothing out
+? You find employees' passwords in a public leak. What do you do with them? | Tell the client who is affected, and do not try them | Try them on the company's mail to prove the danger | Publish them, so that everybody changes them quickly | Keep them for the next test at the same company | Trying them out is allowed only if the rules expressly say so.
+? Why is OSINT useful for the client as well? | It shows what attackers find without any effort | It replaces the scan of the company's own systems | It removes the data that are found from the internet | It tells the client which employees are disloyal | Much of it can be tidied up in an afternoon.
+
+= Rented, forgotten, connected | Draw the real borders of a company.
+Today a company does not end at its firewall. It has servers in the cloud, programs as a service, suppliers with access, branches, and employees at home. Together all that can be reached is the **attack surface**.
+sort: Who looks after it?
+  The company itself: its own server in the office ; settings of the rented programs
+  Somebody else, with a contract: the hardware of the cloud ; the program of the payment service
+match: Which danger comes from it?
+  A forgotten test site = old weaknesses with real data
+  A supplier with permanent access = his break-in becomes yours
+  A domain that was not renewed = somebody else takes over the name and receives the mail
+  A DNS entry that points to a service you gave up = strangers can put their page there
+spot: Which of these must be on the map?
+  * The computer of the heating firm in the basement, with its own connection to the internet :: A second door past the firewall.
+  The neighbor's Wi-Fi
+  * The marketing agency that may change the website :: Its access is your access.
+  * The old shop that runs “only for looking things up” :: It still has customer data.
+order: Draw the map.
+  Put the company's own systems in the middle
+  Add rented services
+  Add suppliers with access
+  Draw what can be reached from the internet
+  Mark what nobody is responsible for
+? A subdomain points to a cloud service that the company gave up a year ago. What is the repair? | Delete the DNS entry | Rent the service again | Make the name longer | Renew the certificate | And in the future: first delete the entry, then end the service.
+? Why does a tester show this map to the client early? | The client sees what is missing or does not belong to him | The client has to draw the second half of it by himself | It is the last page of the contract and must be signed | Without the map, no scanner can be started technically | Then the scope can still be put right.
+
+= What is important? | Put the list in order of value.
+Not each device is worth the same. Ask for each system: what happens if its data become public, are changed, or are gone? From this comes its **protection need**. It decides where you begin, and how deeply you look.
+match: What is most important here?
+  Customer files of a law firm = confidentiality
+  Account balances = integrity
+  The emergency number of a clinic = availability
+  The menu of the cafeteria = nothing of it is critical
+sort: High or low need for protection?
+  High: payroll ; control of the production ; the server on which all logins depend
+  Low: screen in the lobby ; a test computer without data and without connections
+py: Write `need(c, i, a)`. Each value is 1, 2 or 3 (low, medium, high). The need is the **highest** of the three: `"low"`, `"medium"` or `"high"`. Values outside of 1 to 3 raise a `ValueError`.
+  def need(c, i, a):
+      return "low"
+
+  print(need(1, 3, 2))
+  ---
+  def need(c, i, a):
+      for v in (c, i, a):
+          if v not in (1, 2, 3):
+              raise ValueError("1 to 3")
+      return ["low", "medium", "high"][max(c, i, a) - 1]
+
+  print(need(1, 3, 2))
+  ---
+  need(1, 3, 2) == "high" :: The highest value decides
+  need(1, 1, 1) == "low" and need(2, 1, 1) == "medium" :: Low and medium
+  bad(0, 1, 1) and bad(1, 1, 4) :: Impossible values are refused
+  ---
+  def bad(c, i, a):
+      try:
+          need(c, i, a)
+          return False
+      except ValueError:
+          return True
+spot: Where was the need judged wrongly?
+  * “The login server is unimportant, there are no data on it.” :: Everything else depends on it. The need is inherited.
+  “The backup needs as much protection as the original.”
+  * “The test system is unimportant”, although it holds a copy of the real customers :: The data decide, and not the name.
+  “The screen in the lobby is unimportant, and separated from the network.”
+order: Determine the need together with the department.
+  Explain the three goals in plain words
+  Ask about the worst case for each one
+  Choose a level, and write down why
+  Look at what the system depends on
+  Let the person responsible confirm it
+? Why take the highest value, and not the average? | One serious damage is enough | Averages are harder to calculate | The client likes high values better | The average always gives “medium” | Otherwise a “3” would disappear between two “1”s.
+? Who knows best what a failure would cost? | The department that works with it each day | The maker of the server on which it runs | The tester, from his experience elsewhere | The oldest employee in the IT department | Ask those who stand still when it is gone.
+
+= Look back: inventory | Take stock of a small company.
+> A law firm with 14 employees. Its own list: 14 laptops, a file server, a website. You also find: a video recorder with internet access, an old mail server “for looking things up”, a test page of the website, two cloud programs that only the secretary knows.
+match: What do you do with each find?
+  Video recorder = into a network of its own, without internet access
+  Old mail server = clear up what is still needed, then switch it off
+  Test page = take it down, or put a login in front
+  Two cloud programs = name somebody responsible, and check access and contract
+sort: High or low need for protection?
+  High: file server with the clients' files ; old mail server ; the cloud program with contracts
+  Low: public website without any forms
+order: What do you tell the partners first?
+  The old mail server holds fifteen years of clients' letters, and is open to the internet
+  Two programs with data of clients are used without a contract having been checked
+  The video recorder can be reached from outside
+  The test page shows an old version of the website
+spot: Which sentences are fair and helpful?
+  * “The secretary's programs solve a real problem. Let us make them safe.” :: It wins an ally.
+  “Your secretary has broken the rules.”
+  * “A third of what we found was not on your list. That is normal.” :: It takes away the shame, and names the fact.
+  “Without us you would be lost.”
+? What is the most valuable result of this week? | A list that is right, with names of those responsible | A map that is so beautiful that it hangs in the lobby | The proof that the firm works badly in all respects | A count of how many programs are installed per laptop | Everything else builds upon it.
+? How does the list stay right? | Changes get into it by themselves, and someone checks it each quarter | It is printed out and put into the safe together with the contracts | A new firm is hired every year to write it again from the beginning | Employees may not get any new devices for the next three years | A list is a process, and not a document.
+
+= What a scanner does | Understand the tool before you use it.
+A scanner asks each address: is somebody there? Which ports are open? What is running there, in which version? Then it compares the answers with a list of known weaknesses. The best known port scanner is **Nmap**; well-known vulnerability scanners are Nessus, Qualys and the free Greenbone. They are used on your own systems, or with written permission only.
+order: The steps of a scanner.
+  Who answers at all?
+  Which ports are open?
+  Which service, and which version?
+  Which weaknesses are known for it?
+  Write the results down
+match: What does the state of a port tell you?
+  open = a program answers there
+  closed = the computer answers, but no program is there
+  filtered = nothing comes back, probably a firewall
+  open, with an old version = look closer
+sort: Can a scanner notice it?
+  Yes: an open database port ; a server program with a known CVE
+  No: customers see foreign orders ; the boss's password is on a note
+spot: Which statements are wrong?
+  * “Scanning is always allowed, one only looks.” :: In many countries and contracts it is not. Without permission, you leave it alone.
+  “A scanner sends real requests, and can disturb sensitive devices.”
+  * “The scanner has found nothing, so there is nothing.” :: Perhaps a firewall was in between.
+  “The list of weaknesses in the scanner must be up to date.”
+? How does a scanner usually recognize the version of a program? | By what the program says and how it answers | By the size of the computer's hard disk | By asking the administrator by e-mail | By the color of the page that is displayed | So it can be mistaken, for example when the maker has repaired an old version.
+? What do you do before the first scan in an order? | Compare the targets in the tool with the signed list | Scan a stranger's address, to see whether it works | Switch off the limit for the speed of the scanner | Inform the newspapers about the planned scan | One wrong digit hits somebody else.
+
+= Scanning gently | Set speed, time and depth.
+A scanner can send thousands of requests per second. That may overload a small firewall. So begin slowly, with a few targets, at an agreed time, and watch. Leave out tests that could crash a service. Most tools have a setting called “safe checks”.
+sort: Gentle or risky?
+  Gentle: one test target first ; a low speed ; only safe checks
+  Risky: all networks at the same time ; tests for overload ; on Monday at 9 a.m.
+match: Which setting helps with this worry?
+  “Our old firewall collapses.” = fewer connections at the same time
+  “The machines must not be disturbed.” = leave these addresses out
+  “At night, the backup runs.” = agree on a different window
+  “Our alarm system will go off.” = tell the team the source address
+order: The first scan at a client's.
+  Inform the contact person that it begins
+  Scan a single, unimportant device
+  Ask whether anything was noticed
+  Go on to a small group
+  Scan the rest at the agreed speed
+  Report that it is finished
+spot: Which settings would you change?
+  Time: Tuesday, 7 p.m. to 11 p.m., agreed on
+  * Targets: 10.0.0.0/8 :: That is 16 million addresses. Name the networks that are really used.
+  * Checks: “all, including dangerous ones” :: Only safe ones, without a special agreement.
+  Limit: 50 requests per second
+py: How long does it take? Write `duration(hosts, ports, per_second)`. It returns the time as text `"H:MM"`, rounded **up** to whole minutes.
+  import math
+
+  def duration(hosts, ports, per_second):
+      return "0:00"
+
+  print(duration(200, 1000, 50))
+  ---
+  import math
+
+  def duration(hosts, ports, per_second):
+      minutes = math.ceil(hosts * ports / per_second / 60)
+      return f"{minutes // 60}:{minutes % 60:02d}"
+
+  print(duration(200, 1000, 50))
+  ---
+  duration(200, 1000, 50) == "1:07" :: 4000 seconds are 67 minutes
+  duration(1, 60, 1) == "0:01" :: One minute exactly
+  duration(1, 61, 1) == "0:02" :: A second more means one more minute
+  duration(254, 65535, 1000) == "4:38" :: A whole network with all ports
+? During the scan, a printer prints hundreds of pages with strange characters. What happened? | The printer took the requests for print jobs | The printer has been taken over by an attacker | The scanner has printed its own report there | The toner of the printer was replaced wrongly | Leave such devices out, or scan only a few ports there.
+? Why should the client's monitoring see your scan? | You learn whether it would notice a real one | The scanner works only if somebody is watching | The client can then stop paying for its firewall | The scan is otherwise not valid in front of a court | If nobody noticed it, that is a finding too.
+
+= From outside and from inside | Choose the point of view.
+The same network looks different from different places. From **outside** you see what strangers see. From **inside** you see what somebody sees who has already got in. **With a login**, the scanner can look into the computers themselves and read the versions of all programs. This gives the best results.
+match: Which point of view answers the question?
+  What can a stranger on the internet reach? = scan from outside
+  What can an infected office computer reach? = scan from inside
+  Which updates are missing on the servers? = scan with a login
+  Do guests get into the company network? = scan from the guest Wi-Fi
+sort: What does a scan with a login do better?
+  Better: it reads the exact versions ; fewer false alarms ; it also finds programs that do not listen on the network
+  Not better: it shows what a stranger sees
+spot: What must be observed with a login for the scanner?
+  * The account gets only the rights that it needs :: It reaches many computers, and so it is valuable.
+  * The account is switched on only during the scans :: So it cannot be misused in between.
+  The password is the name of the scanner.
+  * Its logins are watched :: If it logs in at a different time, something is wrong.
+order: How do you get a full picture?
+  Scan from outside
+  Scan from inside, without a login
+  Scan from inside, with a login
+  Compare the three results
+py: What can be reached only from inside? Write `only_inside(outside, inside)`. Both are sets of pairs `(host, port)`. Return a dictionary: host to a sorted list of the ports that were found inside, but not outside.
+  def only_inside(outside, inside):
+      return {}
+
+  OUT = {("web", 443)}
+  IN = {("web", 443), ("web", 22), ("db", 5432), ("web", 9000)}
+  print(only_inside(OUT, IN))
+  ---
+  def only_inside(outside, inside):
+      result = {}
+      for host, port in sorted(inside - outside):
+          result.setdefault(host, []).append(port)
+      return result
+
+  OUT = {("web", 443)}
+  IN = {("web", 443), ("web", 22), ("db", 5432), ("web", 9000)}
+  print(only_inside(OUT, IN))
+  ---
+  only_inside(OUT, IN) == {"db": [5432], "web": [22, 9000]} :: Three ports only from inside
+  only_inside(IN, IN) == {} :: No difference
+  only_inside(set(), {("a", 2), ("a", 1)}) == {"a": [1, 2]} :: The ports are sorted
+? The scan from outside shows little, and the one from inside a great deal. What does this mean? | The border is good, but whoever gets in has an easy time | The scan from outside was wrong and must be thrown away | The inside is unimportant, since strangers cannot see it | The scanner sees more from inside because it is warmer there | So the next step is to divide the network.
+? Why is a scan only from outside not enough? | Most attacks go on inside, after one click | Scanners from outside are not exact by nature | It costs more than all other scans together | It can be carried out only once in a year | And it does not see missing updates on the laptops.
+
+= Reading configurations | Look, in place of knocking.
+Often you learn more by reading than by scanning: the settings of the firewall, the list of users, the policies in the cloud. That disturbs nothing. Many things, such as rights that are too wide, can be seen only in this way. It is called a **configuration review**.
+sort: Scan it, or read it?
+  Scan: which ports can really be reached
+  Read: who is an administrator ; which rules the firewall has ; whether logs are kept
+match: Which question do you ask of the setting?
+  List of administrators = does each of these people still need this?
+  Rules of the firewall = is any of them wider than necessary?
+  Settings of the logs = are logins recorded, and for how long?
+  Settings of the backup = can somebody delete it with an ordinary account?
+spot: Read this list of accounts. What do you ask about?
+  `m.ortiz, user, last login yesterday`
+  * `admin, administrator, last login yesterday` :: Who was that? An account without a person.
+  * `t.becker, administrator, last login 14 months ago` :: Does he still work here?
+  * `svc-scan, administrator, password never expires` :: Does the scanner need full rights?
+order: Read a configuration without disturbing anything.
+  Ask for an export, in place of a login of your own
+  Note date, system and who made the export
+  Compare it with a benchmark
+  Ask about differences
+  Delete the export after the order
+py: Write `review(accounts, today)`. Each account has `name`, `admin` (True or False) and `last` (day of the last login, or `None`). Return the sorted names of the **administrators** who have not logged in for more than 90 days, or never.
+  def review(accounts, today):
+      return []
+
+  A = [{"name": "tb", "admin": True, "last": 5}, {"name": "mo", "admin": True, "last": 99}, {"name": "old", "admin": False, "last": 1}]
+  print(review(A, 100))
+  ---
+  def review(accounts, today):
+      return sorted(a["name"] for a in accounts
+                    if a["admin"] and (a["last"] is None or today - a["last"] > 90))
+
+  A = [{"name": "tb", "admin": True, "last": 5}, {"name": "mo", "admin": True, "last": 99}, {"name": "old", "admin": False, "last": 1}]
+  print(review(A, 100))
+  ---
+  review(A, 100) == ["tb"] :: Only one administrator is too long without a login
+  review([{"name": "x", "admin": True, "last": None}], 100) == ["x"] :: Never logged in counts too
+  review([{"name": "x", "admin": True, "last": 10}], 100) == [] :: Exactly 90 days is still fine
+? Why ask for an export, and not for a login as administrator? | You need to read, and not to change | Exports are always more up to date | Administrators may not talk to testers | A login would take several weeks | Least privilege applies to testers as well.
+? Scan and configuration contradict each other: by the rules, port 3389 is closed, but the scan reaches it. What now? | Look for the cause, perhaps there is a second way in | Believe the rules, since they were written by people | Believe neither of them, and leave out the topic | Repeat the scan until the port no longer appears | Such contradictions are often the most interesting findings.
+
+= Look back: scanning with care | Plan the scans for a hospital.
+> A clinic orders a check of its networks: administration, a website, laboratory devices, monitors at the beds, and guest Wi-Fi. It works around the clock.
+match: How do you proceed in each area?
+  Administration = scan with a login, in the evening
+  Website = from outside, slowly, on weekdays
+  Monitors at the beds = no scan, only read lists and settings together with the maker
+  Guest Wi-Fi = check whether one gets from there to the inside
+spot: Which reasons against a scan of the monitors are correct?
+  * “A device could restart while it is watching a patient.” :: Human life comes before every finding.
+  “Monitors cannot have any weaknesses.”
+  * “The makers often forbid changes and tests.” :: Look at the contract, and ask.
+  * “The same result can be had by reading and by a spare device.” :: There is a gentler way.
+order: The evening in the administration network.
+  Call the night duty of the IT department
+  Scan one computer
+  Ask whether all is normal
+  Scan the next group
+  Report the end
+sort: Which results do you call about at once?
+  At once: a laboratory device can be reached from the guest Wi-Fi ; the login of the patient files accepts the password from the factory
+  In the report: old versions on two office computers ; the website names its version
+? The clinic asks for a scan “of everything, over the weekend”. What do you say? | We do the administration, and plan the rest with care | Gladly, since fewer doctors are there on the weekend | Gladly, if the clinic signs that it takes the blame | No, because hospitals may never be checked at all | “Everything” includes devices on which lives depend.
+? What is the better proof that the monitors are protected? | The separation of the networks, checked from both sides | A promise by the maker on the first page of its brochure | That none of the monitors has failed during the last year | The high price that the clinic paid for the new monitors | What cannot be updated or tested must be separated.
+
+= Real finding or false alarm | Check before you report.
+Scanners are mistaken. They see “version 2.4.6”, and report 30 weaknesses, although the maker of the system repaired them in this version without changing the number (**backporting**). A tester checks each important finding, or else the developers lose trust.
+match: Name it.
+  True positive = reported, and really there
+  False positive = reported, but not there
+  False negative = there, but not reported
+  True negative = not there, and not reported
+order: Check a finding.
+  Read what exactly the scanner saw
+  Read what the weakness needs in order to work
+  Look up whether the maker has repaired it
+  Compare with a second way, such as the installed package
+  Note the result with its reason
+sort: What counts as confirmation?
+  Counts: the version of the installed package, read on the server ; a harmless sign that appears only if the weakness is there
+  Does not count: the scanner gave it a red color ; the same scanner reports it again
+spot: Which entries in the list were settled badly?
+  “False alarm: the maker repaired it in package 2.4.6-45, installed is 2.4.6-97.”
+  * “False alarm, I guess.” :: A reason is missing.
+  * “Ignored, because there were too many of them.” :: That is no reason.
+  “Real: installed is 2.4.6-12, and the function is switched on.”
+py: Packages have numbers such as `2.4.6-45`. Write `fixed(installed, repaired)`, which is `True` if `installed` is at least as new as `repaired`. Compare all the numbers, also those after the hyphen.
+  import re
+
+  def fixed(installed, repaired):
+      return installed >= repaired
+
+  print(fixed("2.4.6-97", "2.4.6-45"))
+  ---
+  import re
+
+  def fixed(installed, repaired):
+      def parts(v):
+          return [int(x) for x in re.findall(r"\d+", v)]
+      return parts(installed) >= parts(repaired)
+
+  print(fixed("2.4.6-97", "2.4.6-45"))
+  ---
+  fixed("2.4.6-97", "2.4.6-45") :: 97 is newer than 45
+  not fixed("2.4.6-9", "2.4.6-45") :: 9 is older than 45, although the text “9” is larger
+  fixed("2.10.0-1", "2.9.9-50") :: 10 is newer than 9
+  fixed("1.2.3-4", "1.2.3-4") :: The same version is repaired
+? Why is a false alarm in the report so harmful? | The reader begins to doubt the real findings too | It makes the scanner slower in the next test | False alarms have to be reported to the police | The client may then no longer use the system | One wrong “critical” costs more trust than ten right ones win.
+? You cannot confirm a serious finding without endangering the service. What do you write? | “Not confirmed, because testing could stop the service” | “Confirmed”, because it is probably right after all | Nothing, because unconfirmed things do not count at all | “False alarm”, because there is no proof for it | And propose how the client can check it himself.
+
+= CVE, CWE and their sources | Look up what is known.
+A weakness has a number, such as **CVE-2021-44228**. In databases such as the **NVD** you find the description, affected versions, score, and links. The **KEV** catalog of the US agency CISA lists weaknesses that are really being used by attackers. And **EPSS** estimates how likely it is that one will be used in the next 30 days.
+match: Which source answers the question?
+  What exactly is this weakness, and which versions are affected? = NVD, and the maker's notice
+  Is it being used by attackers right now? = KEV
+  How likely is it to be used soon? = EPSS
+  What kind of mistake is behind it? = CWE
+spot: Which conclusions are wrong?
+  “It is in the KEV catalog, so we repair it this week.”
+  * “It is not in the KEV catalog, so it is harmless.” :: Perhaps nobody has noticed it yet.
+  * “EPSS says 2 percent, so the damage would be small.” :: EPSS speaks about likelihood, and not about damage.
+  “The maker's notice is the best source for the repair.”
+order: Read a notice about a weakness.
+  Which product, and which versions?
+  What can an attacker do with it?
+  What does he need: a login, access to the network, a click?
+  Is there an update, or another protection?
+  Does it concern us?
+sort: What is a question for the source, and what for the client?
+  For the source: affected versions ; is there a repair?
+  For the client: is the function switched on with us? ; what hangs on this server?
+py: Write `urgent(findings, kev)`. Each finding has `cve`, `epss` (0 to 1) and `public` (reachable from the internet). Return the sorted CVE numbers that are in the set `kev`, **or** are public with an `epss` of at least 0.1.
+  def urgent(findings, kev):
+      return []
+
+  F = [{"cve": "CVE-1", "epss": 0.9, "public": False}, {"cve": "CVE-2", "epss": 0.2, "public": True}, {"cve": "CVE-3", "epss": 0.01, "public": False}]
+  print(urgent(F, {"CVE-3"}))
+  ---
+  def urgent(findings, kev):
+      return sorted(f["cve"] for f in findings
+                    if f["cve"] in kev or (f["public"] and f["epss"] >= 0.1))
+
+  F = [{"cve": "CVE-1", "epss": 0.9, "public": False}, {"cve": "CVE-2", "epss": 0.2, "public": True}, {"cve": "CVE-3", "epss": 0.01, "public": False}]
+  print(urgent(F, {"CVE-3"}))
+  ---
+  urgent(F, {"CVE-3"}) == ["CVE-2", "CVE-3"] :: One is public, one is already being used
+  urgent(F, set()) == ["CVE-2"] :: Without the catalog, one remains
+  urgent([{"cve": "x", "epss": 0.1, "public": True}], set()) == ["x"] :: Exactly 0.1 is enough
+  urgent([], {"CVE-3"}) == [] :: Only findings of your own count
+? On the web you find a finished program that uses this weakness. May you run it at the client's? | Only if the rules allow it and you understand every line of it | Yes, because whatever can be found on the web is allowed | Yes, if it was written by a well-known person in the field | No, since reading about weaknesses is already forbidden | Such programs often contain something unwanted, or destroy data.
+? A weakness has no CVE number. Is it therefore harmless? | No, mistakes in the client's own programs never have one | Yes, because each real weakness is given a number at once | Yes, as long as the client has not heard about it so far | No, because the number is given out only after an attack | CVE numbers are for widespread products.
+
+= When results contradict each other | Put together several sources.
+Scanner A reports it, scanner B does not. The administrator says: repaired. The inventory says: this server no longer exists. Your job is to find out what is true, and not to paste lists together.
+match: What could explain the contradiction?
+  Scanner A yes, scanner B no = different lists, or one had no login
+  “Repaired”, but the scanner still reports it = the service was not restarted
+  The server “no longer exists”, but it answers = somebody forgot to switch it off
+  Yesterday open, today closed = somebody has reacted to your test
+order: Clear up a contradiction.
+  Write down both statements with their sources
+  Ask how each one came about
+  Look for a third, independent way
+  Decide, and give the reason
+  Improve the source that was wrong
+py: Merge the results of two scanners. Write `merge(a, b)`. Both are lists of pairs `(host, cve)`. Return a sorted list of triples `(host, cve, n)`, where `n` says how many of the two scanners (1 or 2) reported it. Repetitions within one list count once.
+  def merge(a, b):
+      return []
+
+  print(merge([("web", "CVE-1"), ("web", "CVE-1")], [("web", "CVE-1"), ("db", "CVE-2")]))
+  ---
+  def merge(a, b):
+      a, b = set(a), set(b)
+      return sorted((h, c, ((h, c) in a) + ((h, c) in b)) for h, c in a | b)
+
+  print(merge([("web", "CVE-1"), ("web", "CVE-1")], [("web", "CVE-1"), ("db", "CVE-2")]))
+  ---
+  merge([("web", "CVE-1"), ("web", "CVE-1")], [("web", "CVE-1"), ("db", "CVE-2")]) == [("db", "CVE-2", 1), ("web", "CVE-1", 2)] :: One finding was seen by both
+  merge([], []) == [] :: Nothing remains nothing
+  merge([("x", "c")], []) == [("x", "c", 1)] :: One scanner alone
+sort: Whom or what do you believe more?
+  More weight: the version read on the server itself ; a request that you can repeat
+  Less weight: a list from last year ; “that was surely repaired”
+spot: Which notes help others to follow?
+  * “Scanner B had no login on srv-3, so it could not see the package.” :: The difference is explained.
+  “Scanner B is bad.”
+  * “After the restart of the service, the finding has disappeared.” :: Cause and proof in one sentence.
+  “Somehow it is gone now.”
+? Administrator: “I installed the update.” Scanner: “Still weak.” What do you check first? | Whether the service was restarted after the update | Whether the administrator is telling the truth this time | Whether the scanner has been paid for until next year | Whether the update was larger than one gigabyte | The old version keeps running in memory until the restart.
+? Why not simply report everything that either of the scanners says? | The client would have to do the sorting that he pays you for | The report would be too heavy to be carried into the meeting | Scanners may not be named together in one and the same report | The makers of the scanners do not allow such a comparison | Your work begins where the tool ends.
+
+= From finding to cause | Put findings together.
+300 findings are often five causes. “Forty servers with an old version of the same library” is **one** task: update the template. If you group by cause, the client can begin. If you hand over a list, he despairs.
+match: Which cause could be behind it?
+  40 servers lack the same update = no process for updates
+  Each new server has the same wrong setting = the template is wrong
+  Several programs write passwords into the code = there is no place for secrets
+  Former employees have accounts everywhere = nobody informs IT when somebody leaves
+py: Write `groups(findings)`. Each finding is a pair `(host, cause)`. Return a list of `(cause, number of different hosts)`, the largest number first, and by name if equal.
+  def groups(findings):
+      return []
+
+  F = [("a", "no update"), ("b", "no update"), ("b", "no update"), ("a", "weak TLS")]
+  print(groups(F))
+  ---
+  def groups(findings):
+      hosts = {}
+      for host, cause in findings:
+          hosts.setdefault(cause, set()).add(host)
+      return sorted(((c, len(h)) for c, h in hosts.items()), key=lambda x: (-x[1], x[0]))
+
+  F = [("a", "no update"), ("b", "no update"), ("b", "no update"), ("a", "weak TLS")]
+  print(groups(F))
+  ---
+  groups(F) == [("no update", 2), ("weak TLS", 1)] :: Two hosts lack updates
+  groups([("a", "y"), ("a", "x")]) == [("x", 1), ("y", 1)] :: If equal, the name decides
+  groups([]) == [] :: Without findings there are no groups
+sort: Repair the single case, or the cause?
+  Single case: one forgotten test server
+  Cause: all new servers are open ; the same mistake in twelve programs
+order: Ask “why” until you can change something.
+  The server was broken into through an old library
+  The library had not been updated
+  Nobody knew that it was inside
+  There is no list of the parts
+  So: introduce such a list
+spot: Which recommendations treat the cause?
+  * “Renew certificates automatically.” :: It does not happen again.
+  “Renew certificate 17.”
+  * “Put the right setting into the template for servers.” :: It works for all new ones.
+  “Change the setting on server 4.”
+? Should you still name the single findings as well? | Yes, in an appendix, so that they can be worked off | No, since only the causes are of interest to everybody | No, because the client must find them by himself | Yes, all of them on the first page of the report | The cause for the plan, and the list for the work.
+? What does the client gain if he repairs causes? | Many findings disappear, and do not come back | He needs no backups for the next few years | The scanner can be given back to the maker | The next report will be free of charge | Single cases come back next month.
+
+= Look back: reading results | Sort the results of a scan.
+> The scanner reports for the web server: 1. Old version of the web server, 18 CVEs. 2. Certificate expires in 20 days. 3. SSH accepts passwords. 4. “Possible SQL injection” in the search. 5. The server answers to ping.
+match: What do you do with each report?
+  18 CVEs = compare with the installed package and the maker's notices
+  Certificate = confirmed by looking, a task with a date
+  Possible SQL injection = check it in the test environment, and look into the code
+  Ping = no finding, leave it out
+sort: After the check: what did it turn out to be?
+  Real: SSH accepts passwords ; the search glues text into the command
+  False alarm: 16 of the 18 CVEs, repaired by the maker of the system
+order: The order of the check.
+  The possible injection, since it would be the most serious
+  The CVEs of the web server
+  SSH with passwords
+  The certificate
+spot: Which sentences are ready for the report?
+  * “The search field can change the database command. Confirmed in the test environment on May 5.” :: Effect, place, proof.
+  “The scanner says that there is perhaps something wrong with SQL.”
+  * “Two of the 18 reported weaknesses are really there. The others were repaired by the maker.” :: It saves the client a lot of work.
+  “18 critical weaknesses!”
+? Why leave out the ping? | It tells the client nothing he should change | The scanner is not allowed to report it at all | Ping was forbidden on the internet last year | It would have to be rated as a critical finding | A report becomes better by what is left out.
+? The client has seen the raw list, and is frightened by “18”. What do you say? | Two are real, and here is the date for the update | The number is correct, and the situation is hopeless | The scanner is broken and should be thrown away | Do not look at such lists, they are only for experts | Numbers without a check cause fear or indifference. Both are harmful.
+
+= The CVSS score | Understand the number from 0 to 10.
+**CVSS** describes how bad a weakness is **in itself**. The base score follows from a few questions: can it be reached over the network? Is it easy? Does one need a login? Does somebody have to click? What happens to confidentiality, integrity, availability? Version 3.1 is widespread, and version 4.0 is the successor.
+```text
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H   = 9.8, critical
+AV: N network, A neighbor network, L local, P at the device
+PR: N no login, L ordinary user, H administrator
+```
+match: What does the value say?
+  `AV:N` = can be reached over the network
+  `PR:N` = no login needed
+  `UI:R` = a person must do something, such as click
+  `C:H` = all data can be read
+sort: Which side raises the score?
+  Higher: reachable over the internet ; no login needed ; all data are lost
+  Lower: only directly at the device ; only for administrators ; somebody has to click
+py: Write `rating(score)`: 0 is `"none"`, up to 3.9 `"low"`, up to 6.9 `"medium"`, up to 8.9 `"high"`, up to 10 `"critical"`. And `parse(vector)`, which turns `"CVSS:3.1/AV:N/PR:L"` into `{"AV": "N", "PR": "L"}`.
+  def rating(score):
+      return "none"
+
+  def parse(vector):
+      return {}
+
+  print(rating(9.8), parse("CVSS:3.1/AV:N/PR:L"))
+  ---
+  def rating(score):
+      if score == 0:
+          return "none"
+      for limit, name in ((4, "low"), (7, "medium"), (9, "high")):
+          if score < limit:
+              return name
+      return "critical"
+
+  def parse(vector):
+      return dict(p.split(":") for p in vector.split("/")[1:])
+
+  print(rating(9.8), parse("CVSS:3.1/AV:N/PR:L"))
+  ---
+  [rating(x) for x in (0, 0.1, 3.9, 4.0, 6.9, 7.0, 8.9, 9.0, 10)] == ["none", "low", "low", "medium", "medium", "high", "high", "critical", "critical"] :: All limits are right
+  parse("CVSS:3.1/AV:N/PR:L") == {"AV": "N", "PR": "L"} :: The beginning is left out
+  parse("CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H")["C"] == "H" :: A full vector can be read too
+spot: Which weaknesses does CVSS rate too high or too low for this company?
+  * 9.8 on a test computer without data, switched off next week :: The score does not know the situation.
+  7.5 on the public web server of the shop
+  * 5.3 on the server to which all logins go :: In this place even a medium one is serious.
+  4.0 on a screen in the lobby
+order: Rate a weakness by hand.
+  How can it be reached?
+  How difficult is it?
+  Which rights are needed?
+  Must somebody take part?
+  What happens to data and service?
+  Calculate the score with the official calculator
+? What does the base score **not** say? | How great the risk is for this company | How the weakness can be reached | Whether a login is needed for it | Whether data can be read or changed | It describes the weakness, and not the surroundings.
+? Why give the vector, and not only the number? | It shows how the number came about | It is easier to read for the management | The number alone may not be published | It hides the weakness from attackers | So others can check the rating, and adapt it.
+
+= From severity to order | Decide what is repaired first.
+Severity is only one of four questions. Where is the system? How important is it? Is the weakness already being used? From this comes an order that suits the company. A model for this is **SSVC**: it gives no number, but a decision, such as “act at once” or “at the next update”.
+match: What raises the urgency?
+  In the KEV catalog = attackers already use it
+  Reachable from the internet = everybody can try
+  Login server = everything else depends on it
+  No other protection in front = nothing would stop it
+sort: How do you decide?
+  At once: used by attackers, open to the internet, with customer data
+  This month: serious, but reachable only from inside
+  With the next update: small, without important data
+py: Write `decide(used, public, important)` with three truth values. `used` and `public` together give `"now"`. Otherwise, if at least two of the three are true: `"this week"`. With one: `"this month"`. With none: `"next update"`.
+  def decide(used, public, important):
+      return "next update"
+
+  print(decide(True, True, False))
+  ---
+  def decide(used, public, important):
+      if used and public:
+          return "now"
+      n = used + public + important
+      return "this week" if n >= 2 else "this month" if n == 1 else "next update"
+
+  print(decide(True, True, False))
+  ---
+  decide(True, True, False) == "now" and decide(True, True, True) == "now" :: Used and public means: now
+  decide(False, True, True) == "this week" and decide(True, False, True) == "this week" :: Two are true
+  decide(True, False, False) == "this month" and decide(False, False, True) == "this month" :: One is true
+  decide(False, False, False) == "next update" :: None is true
+order: Put these in order.
+  Weakness in the VPN, already being used elsewhere, open to the internet
+  Weakness in the payroll program, reachable only from inside
+  Old version on an office computer without special rights
+  Old version on the test computer, separated from the network
+spot: Which reasons for an order are weak?
+  * “By the alphabet, to be fair.” :: It has nothing to do with the danger.
+  “This one can be reached by everybody and is already being used.”
+  * “The easiest ones first, so that the number falls quickly.” :: The dangerous ones remain. A few quick ones in between are fine.
+  “If this one fails, no one can log in any more.”
+? Two weaknesses have the same score of 8.1. What decides? | Where they are, and what depends on it | Which one was found first by the scanner | Which one has the shorter description | Which one is easier to explain to others | The score is the beginning of the thought, and not the end.
+? The repair of the most urgent one needs two weeks. What do you do until then? | Limit the access, and watch closely | Wait, because nothing else can be done | Repair ten less important ones instead | Lower its score, so that it looks better | A rule in the firewall often goes in today.
+
+= Deadlines and progress | Turn order into a habit.
+Once is not enough. A company needs a **process**: scan, sort, repair, check, again. With deadlines by urgency, an owner for each task, and a few numbers that show whether it is getting better.
+order: The cycle of vulnerability management.
+  Keep the inventory up to date
+  Scan
+  Check and sort
+  Assign, with a deadline
+  Repair
+  Scan again, and close
+match: Which number tells you what?
+  Average time until the repair = how quickly we work
+  Share of overdue tasks = whether the deadlines are realistic
+  Share of the systems that are scanned = how much we do not see
+  The same finding for the third time = the cause was not repaired
+py: Write `mean_days(items)`. Each item has `found` and `closed` (days, `closed` may be `None`). Return the average time until the repair of the closed items, rounded to one digit, or `None` if none is closed.
+  def mean_days(items):
+      return None
+
+  print(mean_days([{"found": 0, "closed": 10}, {"found": 5, "closed": 10}, {"found": 1, "closed": None}]))
+  ---
+  def mean_days(items):
+      times = [i["closed"] - i["found"] for i in items if i["closed"] is not None]
+      return round(sum(times) / len(times), 1) if times else None
+
+  print(mean_days([{"found": 0, "closed": 10}, {"found": 5, "closed": 10}, {"found": 1, "closed": None}]))
+  ---
+  mean_days([{"found": 0, "closed": 10}, {"found": 5, "closed": 10}, {"found": 1, "closed": None}]) == 7.5 :: Two are closed, the average is 7.5
+  mean_days([{"found": 1, "closed": None}]) is None :: Nothing closed, no average
+  mean_days([{"found": 3, "closed": 3}]) == 0 :: Repaired on the same day
+spot: Which numbers deceive?
+  * “Average time until the repair: 3 days”, while the old open ones are left out :: Show the age of the open ones as well.
+  “96 percent of the systems are scanned, and these 11 are not.”
+  * “We have 40 percent fewer findings”, because the scanner no longer has a login :: It sees less, and nothing has become better.
+  “Overdue: 4 of 52, with the reasons.”
+sort: A good deadline or not?
+  Good: 7 days for what is being used and open to the internet ; 90 days for what is small
+  Not good: 24 hours for everything ; “as soon as possible”
+? A task has been overdue for months, because the maker offers no update. What then? | Another protection, and an approved exception with an end date | Extend the deadline each month without telling anybody about it | Close the task, because it cannot be solved by the company | Leave it open, and let the number of overdue tasks grow | Separate the system, watch it, and plan its replacement.
+? What matters more than a low number of findings? | That the dangerous ones are closed quickly | That the number is the same in each month | That nobody from outside knows the number | That the findings are spread evenly | A large number of small ones can be harmless, and one large one can be fatal.
+
+= Exceptions and limits | Deal honestly with what remains.
+Some things cannot be repaired. Then you need an **exception**: what, why, what protects instead, who has approved it, until when. And you need the honesty to say what you did **not** see.
+match: Complete the exception for an old laboratory device.
+  What = a system without updates since 2023
+  Why = the maker is no longer there, and the replacement costs 80,000 dollars
+  Protection in its place = a network of its own, with one allowed connection
+  Until when = the replacement is planned for March, approved by the head of the laboratory
+spot: Which limits belong in the report?
+  * “Nine laptops were not in the house, and could not be scanned.” :: Their state is unknown.
+  * “The scan of the branch stopped after two hours.” :: So the result is incomplete.
+  “The weather was bad on the second day.”
+  * “We had no login for the mail system.” :: Seen only from outside.
+order: An exception through its life.
+  Somebody asks for it, with a reason
+  The danger is judged
+  A protection in its place is set up
+  Somebody entitled approves it, with an end date
+  It is examined again at the end
+sort: Who may approve an exception?
+  May: the person responsible for the process that is concerned
+  May not: the one who would have to do the repair ; the tester
+py: Write `expired(exceptions, today)`. Each one has `id`, `until` (day) and `approved` (name or empty text). Return the ids that have expired (`until` before today) **or** were approved by nobody.
+  def expired(exceptions, today):
+      return []
+
+  print(expired([{"id": 1, "until": 50, "approved": "Roy"}, {"id": 2, "until": 200, "approved": ""}], 100))
+  ---
+  def expired(exceptions, today):
+      return [e["id"] for e in exceptions if e["until"] < today or not e["approved"].strip()]
+
+  print(expired([{"id": 1, "until": 50, "approved": "Roy"}, {"id": 2, "until": 200, "approved": ""}], 100))
+  ---
+  expired([{"id": 1, "until": 50, "approved": "Roy"}, {"id": 2, "until": 200, "approved": ""}], 100) == [1, 2] :: One has expired, one has no approval
+  expired([{"id": 3, "until": 100, "approved": "Roy"}], 100) == [] :: The last day still counts
+  expired([], 1) == [] :: No exceptions
+? Why does each exception need an end date? | Otherwise it becomes the rule without anybody noticing | Because the scanner deletes it after a year anyway | So that the tester gets a new order in each year | The law allows only exceptions of up to thirty days | “Temporary” is the most permanent thing there is.
+? You were able to scan only 80 percent. How do you put it on the first page? | “We saw 80 percent. About the rest we can say nothing.” | “The company is 80 percent secure.” | “The scan was a complete success.” | Not at all, because the client might be disappointed | What was not seen is part of the result.
+
+= Look back: mapping and scanning | From the list to the plan.
+> After two weeks at a wholesaler: 130 systems found, 104 on the list. 900 findings of the scanner. After the check: 210 real ones, with six causes. Two weaknesses are in the KEV catalog, one of them on the VPN device.
+order: What do you recommend?
+  Update the VPN device today
+  Close the second weakness that is being used
+  Find those responsible for the 26 unknown systems
+  Repair the six causes one after the other
+  Introduce the monthly cycle
+match: What does each number mean for the management?
+  26 unknown systems = a fifth of our computers had no owner
+  210 of 900 = most of the scanner's reports could be struck off after a check
+  Six causes = six tasks, and not 210
+  One in the KEV catalog, on the VPN = attackers use exactly this door at the moment
+sort: What goes into the summary, and what into the appendix?
+  Summary: the door that is open right now ; the six causes ; what was not seen
+  Appendix: the list of the 210 findings ; the settings of the scanner
+spot: What should you check before the presentation?
+  * Is the VPN device already repaired? :: Nothing is more embarrassing than an old state.
+  * Are the numbers the same on all pages? :: 210 in front and 214 behind cost trust.
+  Does the background picture suit the season?
+  * Was each serious finding confirmed? :: With place and date.
+? The management asks: “How do we compare with others?” What can you say honestly? | What we saw here, and only carefully about others | That all other wholesalers are far better protected | That this is the best company you have ever visited | The names of your other clients with their numbers | What you see at others is confidential.
+? You have finished this category. What does a good analyst do differently from a scanner? | Asks what it means, and for whom | Finds more CVE numbers in an hour | Works without any breaks at night | Rates everything as critical, to be safe | Next you look more deeply, at applications and access, in a lab of your own.

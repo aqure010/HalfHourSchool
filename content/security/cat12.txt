@@ -1,0 +1,680 @@
+= The parts of a finding | Write findings that get repaired.
+A finding is a small text with fixed parts: **title**, **severity**, **where**, **what** is wrong, **what follows** from it, **proof**, **repair**. Two readers need it: the one who decides, and the one who repairs. Each must find his part at once.
+match: Which part is it?
+  “Customers can read orders of other customers” = title
+  “Names, addresses and purchases of 48,000 people could be read.” = what follows
+  “As customer A, open order 4711 of customer B.” = proof
+  “Compare the owner of the order with the session, in the function `load_order`.” = repair
+order: The parts in the order in which they are read.
+  Title
+  Severity, with the reason
+  Where
+  What follows from it
+  Steps to repeat it
+  Repair
+spot: Which titles say something?
+  * “Anyone can change prices in the shop” :: Who can do what: the reader knows at once.
+  “Security problem in module 4”
+  * “Administrator login accepts the password from the factory” :: Place and danger in one line.
+  “CWE-639”
+sort: For whom is the part?
+  For the one who decides: what follows ; severity ; how much work the repair is
+  For the one who repairs: steps ; place in the code ; example of the repair
+? Why does the title say what can happen, and not the technical name? | The reader sees at once why it matters | Technical names are protected by law in many places | Developers do not know the names | Titles may not contain abbreviations | The CWE number stands below it, for those who look it up.
+? A finding has no proposal for a repair. What is missing for the client? | The way out | The proof | The blame | The price | Whoever shows a problem should show a way.
+
+= What follows from it | Describe the effect honestly.
+The most difficult part: what does it mean for **this** company? Not “an attacker could execute arbitrary code”, but “somebody could read and change all orders of the last five years”. Do not exaggerate, and do not play it down. Name the conditions.
+match: Translate it for the management.
+  “Missing authorization in the API” = every customer can read the invoices of all others
+  “Outdated TLS version” = an old lock is still accepted, with little danger today
+  “Stored XSS in the profile” = a customer can make the employees' browsers do things in their name
+  “No rate limit at the login” = programs can try out passwords without end
+spot: Which sentences exaggerate or play down?
+  “With any customer account, all orders could be read. We saw no sign that this has happened.”
+  * “Your company could be destroyed tomorrow.” :: Fear is no information.
+  * “It is only a small matter: somebody can read along the salaries.” :: That is no small matter.
+  “The attacker would first have to be in the office network.”
+sort: Does the condition raise or lower the danger?
+  Raises it: possible without a login ; possible from the internet ; nobody would notice it
+  Lowers it: only possible for administrators ; only with a click by the victim
+order: Develop the sentence about the effect.
+  What can an attacker do technically?
+  Which data or processes are concerned?
+  How many people or how much money?
+  Which conditions must be met?
+  Write it in two sentences
+? You do not know whether anyone has already used the weakness. What do you write? | That it was not examined, and how one could find out | That it was surely never used by anybody at all until now | That it has probably been used for a long time | Nothing, so that nobody asks about it | The logs of the last months could answer it.
+? Who can best estimate the damage in money? | The client's department, with your description | The tester alone, by a feeling from other orders | The maker of the scanner that was used in the test | The developer who wrote the weak function | You deliver what is possible, and the client says what it would cost.
+
+= Recommendations | Propose repairs that can be carried out.
+A good recommendation is concrete, fits the client, and names the cause. Often there are two steps: what helps **today**, and what solves it **for good**. “Increase security” is no recommendation.
+sort: Today, or for good?
+  Helps today: switch the function off ; block the address range in the firewall ; change the password
+  Solves it for good: check the owner in one central function ; update the template for all servers
+spot: Which recommendations cannot be carried out?
+  * “Use secure programming.” :: How? Where?
+  “In `search.py`, line 88: use a parameter in place of joined text.”
+  * “Buy a new system.” :: Rarely necessary, and no answer to this finding.
+  “Take the group ‘everyone’ from the folder /hr, and add the group ‘hr’.”
+match: What makes this recommendation better?
+  “Strong passwords” = at least 12 characters, and a comparison with leaked ones
+  “Update regularly” = automatically, with a look at it every Tuesday
+  “Train the employees” = ten minutes each month, with the button for reporting
+  “Encrypt” = the backup, with the key in the safe of the management
+order: Write a recommendation.
+  Name the cause
+  Name the repair that removes it
+  Give an example for this system
+  Name a protection until then
+  Say how one sees that it works
+py: Show the repair in code. `price(order, catalog)` believes the price from the browser. Repair it: take the price from `catalog`, and raise a `ValueError` for unknown items and quantities outside of 1 to 99.
+  CATALOG = {"tea": 450, "cup": 700}
+
+  def price(order, catalog):
+      return order["price"] * order["count"]
+
+  print(price({"item": "tea", "count": 2, "price": 1}, CATALOG))
+  ---
+  CATALOG = {"tea": 450, "cup": 700}
+
+  def price(order, catalog):
+      if order["item"] not in catalog or order["count"] not in range(1, 100):
+          raise ValueError("order")
+      return catalog[order["item"]] * order["count"]
+
+  print(price({"item": "tea", "count": 2, "price": 1}, CATALOG))
+  ---
+  price({"item": "tea", "count": 2, "price": 1}, CATALOG) == 900 :: The price of the browser no longer counts
+  refused({"item": "gold", "count": 1, "price": 1}) :: Unknown items are refused
+  refused({"item": "tea", "count": 0, "price": 1}) and refused({"item": "tea", "count": 100, "price": 1}) :: So are impossible quantities
+  ---
+  def refused(o):
+      try:
+          price(o, CATALOG)
+          return False
+      except ValueError:
+          return True
+? The client cannot carry out your recommendation. What do you do? | Look for another way with him that lowers the danger | Repeat the recommendation with more exclamation marks | Leave the client to himself, since you did your part | Delete the finding, because it cannot be repaired | A second-best protection that exists beats the best one that does not.
+? Should you recommend a certain product? | Name the function that is needed, and be open about your interests | Always the product that pays you the highest reward for it | Never say anything about products, not even when you are asked | The most expensive one, because it is probably the best of all | If you earn from it, say so, or stay out of it.
+
+= Rating a finding | Give a severity that stands up to questions.
+Use a fixed scheme and give the reason. Many reports use the CVSS score **and** a rating for this company. If the two differ, explain it. And be consistent: the same thing twice must get the same rating.
+match: How do you explain the deviation?
+  CVSS 9.8, rated “medium” = the computer is separated, and will be switched off next week
+  CVSS 5.4, rated “high” = it concerns the server on which all logins depend
+  CVSS 7.5, rated “high” = nothing speaks against the score
+  No CVSS, rated “high” = a mistake in the logic, rated by damage and effort
+sort: Does it belong in the rating?
+  Yes: how easily it can be done ; what is concerned ; which protection exists
+  No: how long you searched for it ; whether you are proud of it
+spot: Which ratings do you ask about?
+  Foreign invoices readable by every customer: high
+  * Foreign invoices readable by every customer: high, foreign **bills** readable by every customer: low :: The same thing, rated differently.
+  * Everything critical :: Then nothing is critical.
+  Version of the server visible: information
+order: Put these findings of a shop in order, the most serious first.
+  Anyone can change prices without a login
+  Customers can read orders of others
+  The login allows any number of attempts
+  The server names its version
+py: Check a report for consistency. Write `inconsistent(findings)`. Each finding has `cwe` and `severity`. Return the sorted CWE texts that occur with **more than one** severity.
+  def inconsistent(findings):
+      return []
+
+  F = [{"cwe": "CWE-639", "severity": "high"}, {"cwe": "CWE-639", "severity": "low"}, {"cwe": "CWE-79", "severity": "medium"}]
+  print(inconsistent(F))
+  ---
+  def inconsistent(findings):
+      seen = {}
+      for f in findings:
+          seen.setdefault(f["cwe"], set()).add(f["severity"])
+      return sorted(c for c, s in seen.items() if len(s) > 1)
+
+  F = [{"cwe": "CWE-639", "severity": "high"}, {"cwe": "CWE-639", "severity": "low"}, {"cwe": "CWE-79", "severity": "medium"}]
+  print(inconsistent(F))
+  ---
+  inconsistent(F) == ["CWE-639"] :: One kind is rated in two ways
+  inconsistent([]) == [] :: No findings, no contradiction
+  inconsistent([{"cwe": "a", "severity": "x"}, {"cwe": "a", "severity": "x"}]) == [] :: Twice the same is consistent
+? The client asks you to rate “high” as “medium”, so that it looks better. What do you do? | You keep it, and can add what protects already | You change it, because the client pays for the report | You delete the rating, so that nobody can complain | You rate it as “critical”, to show who decides here | New facts can change a rating. Wishes cannot.
+? Two identical mistakes may have different ratings all the same. When? | If they are in places of different importance | If they were found on different days of the test | If two different testers have written them down | If one of them stands further down in the report | Then the report says why.
+
+= Look back: a good finding | Turn notes into a finding.
+> Notes: “API /v1/invoice/{n}, customer A gets B's invoice. Name, address, IBAN. No limit, n counts up. ~60,000 invoices. Old version v1, app uses v2, v2 is ok.”
+match: Fill in the parts.
+  Title = Customers can read all invoices of other customers
+  Where = interface /v1/invoice, old version
+  What follows = names, addresses and bank details of about 60,000 invoices could be read one after the other
+  Repair = switch off v1, and check the owner in the shared function
+spot: Which facts from the notes raise the severity?
+  * “n counts up” :: The numbers can simply be counted through.
+  * “No limit” :: All can be fetched in one night.
+  * “IBAN” :: Bank details are particularly sensitive.
+  “v2 is ok”
+sort: Today, or for good?
+  Today: switch off v1 ; look in the logs for unusual requests
+  For good: one function for both versions ; a list of all interfaces with an end date
+order: What do you do with it?
+  Call the client on the same day
+  Recommend switching off v1
+  Recommend looking at the logs
+  Write the finding completely
+  Put it at the front of the report
+? What is the question that the client's lawyer will ask? | Whether somebody has already fetched the data | Which proxy was used during the test | How many requests per second were possible at the time | Whether v2 was written in the same language | On this depends whether the incident has to be reported.
+? How do you formulate the severity? | “Critical: from the internet, with any account, all invoices” | “Critical, because we are quite sure of it” | “9.1”, without any further explanation of it | “Very, very bad, please react immediately!” | Way, condition and effect, in one line.
+
+= The structure of a report | Write for several readers.
+A report has two halves: in front one or two pages for the management, behind them the details for those who repair. In between the overview. Nobody reads 80 pages from the beginning to the end, so each part must stand on its own.
+order: The structure.
+  Summary for the management
+  Order, scope and method
+  Overview of the findings
+  The findings in detail
+  What was not examined
+  Appendix with lists
+match: Who reads what?
+  Management = the summary
+  Head of IT = the overview, and the order of the repairs
+  Developer = the findings with steps and code
+  Auditor = scope, method and dates
+spot: What is missing in this report? It begins with finding 1, and ends with finding 23.
+  * A summary :: The management does not know what matters.
+  * Scope and dates :: Nobody knows what was tested when.
+  A picture on the cover
+  * What was not examined :: The reader will think that everything was.
+sort: In front or behind?
+  In front: the three most important results ; what should happen next
+  Behind: raw output of a tool ; the list of all tested addresses
+? Why does the report name the limits of the test? | Nobody should believe that more was checked than it was | So that the client soon orders a second and larger test | It is a beautiful conclusion for the last page | So that the tester does not have to work carefully | This protects both sides.
+? How long should the summary be? | One to two pages | As long as all of the findings together | One sentence | At least ten pages | What does not fit in there is not important enough for it.
+
+= The summary for the management | Say what matters on one page.
+The person who reads it has five minutes, and decides about money. So: how do we stand? What are the largest dangers, in the words of the business? What should happen, in what order? What is already good? No abbreviations.
+spot: Which sentences belong in the summary?
+  * “Any customer could read the invoices of all others. This was closed on May 6.” :: The most important thing, with the present state.
+  “CVSS 3.1 AV:N/AC:L/PR:L/UI:N”
+  * “The protection against known weaknesses is good: all servers were up to date.” :: Honest praise belongs to the picture.
+  “nmap -sV returned 14 open ports.”
+match: Replace the technical term.
+  Ransomware = a program that makes your files unusable, and demands money
+  Segmentation = doors between the departments of the network
+  Second factor = in addition to the password, a confirmation on the phone
+  Patch = a repair by the maker
+order: Build the page.
+  One sentence: how do we stand?
+  The two or three largest dangers
+  What was good
+  What should be done first, with effort
+  What we did not look at
+sort: The right tone?
+  Right: “We recommend finishing the first two steps by the end of May.”
+  Wrong: “You have failed completely.” ; “There might possibly be a small matter.” ; “Without us you would be lost.”
+py: How readable is a text? Write `long_sentences(text, limit)`. Return the sentences with more than `limit` words. Sentences end with a period, an exclamation mark or a question mark, followed by a space or the end.
+  import re
+
+  def long_sentences(text, limit):
+      return []
+
+  T = "All is well. This sentence has quite a few more words than the other one has. Good!"
+  print(long_sentences(T, 10))
+  ---
+  import re
+
+  def long_sentences(text, limit):
+      parts = re.split(r"(?<=[.!?])\s+", text.strip())
+      return [p for p in parts if len(p.split()) > limit]
+
+  T = "All is well. This sentence has quite a few more words than the other one has. Good!"
+  print(long_sentences(T, 10))
+  ---
+  long_sentences(T, 10) == ["This sentence has quite a few more words than the other one has."] :: One sentence is too long
+  long_sentences("One two three.", 3) == [] :: Exactly the limit is still fine
+  long_sentences("Version 2.4 is old. Ok.", 3) == ["Version 2.4 is old."] :: A point inside a number ends no sentence
+? Why does praise belong in there as well? | The management should know what works and must stay | So that the client pays the invoice sooner and with pleasure | Because each report must have a friendly ending | It hides the number of findings a little | Otherwise somebody will save in the very place that protects.
+? The summary is ready. Who should read it before it goes out? | Somebody without technical knowledge | Only the person who has written it | The developer with the most findings | Nobody, because of the secrecy | If he can say what has to be done, it is good.
+
+= Clear language | Write so that nobody has to guess.
+Short sentences. One thought for each sentence. Say **who** does **what**. Explain abbreviations once, or leave them out. Avoid blame: “the function does not check”, and not “the developer forgot”.
+match: Say it more clearly.
+  “An evaluation of the implementation of measures should be considered.” = Decide by June 1 which of the measures you will carry out.
+  “It was not checked by the developer.” = The function does not check the owner.
+  “Various systems are partly outdated.” = Seven of 30 servers lack updates.
+  “ASAP” = by Friday, May 8
+spot: Which sentences must be changed?
+  “The backup was last tested two years ago.”
+  * “As everybody knows, one must never do that.” :: It shames the reader, and explains nothing.
+  * “Possible potential risks might arise under certain circumstances.” :: Four maybes. Which risk, and when?
+  “We could not log in to srv-3, so we cannot say anything about it.”
+sort: Fact or guess?
+  Fact: “On May 5 at 2 p.m., port 3389 was reachable.”
+  Guess, to be marked as such: “Probably the rule dates from the move.” ; “The password is presumably the same elsewhere.”
+order: Revise a text.
+  Strike out what nobody needs
+  Cut long sentences in two
+  Replace abbreviations
+  Replace “several” and “soon” by numbers
+  Read it aloud
+? Why “the function does not check”, and not “your developer forgot”? | It is about the repair, and not about the person | Developers must not be mentioned in contracts | The function can defend itself against the blame | Otherwise the report would become too short | Whoever feels attacked defends himself, and does not repair.
+? You are not sure about something. How do you write it? | Say what you know, and mark the guess as a guess | Leave it out, so that nobody can ask about it | Write it as a fact, and hope that it will turn out right | Put it into the appendix in very small letters | The reader can then find out himself.
+
+= Evidence and appendices | Show as much as needed.
+Evidence makes a report believable: the request, the answer, a screenshot with an arrow. Personal data and secrets are covered. Long lists go into the appendix, or better into a separate table with which the client can work.
+sort: In the text, or in the appendix?
+  In the text: the request that shows the weakness ; a screenshot with the important place marked
+  In the appendix: all 130 tested addresses ; the versions of the tools
+spot: What is wrong with this screenshot?
+  * The names of real customers can be read. :: Cover them, in the file itself, and not only with a movable box on top.
+  The address and the time can be seen.
+  * In the corner, a chat of the tester with another client is open. :: Cut it, or take it again.
+  * A password can be read. :: Cover it.
+match: What is the best form for it?
+  210 findings to work off = a table with a filter
+  A chain of five steps = a simple drawing
+  A change in the code = before and after, side by side
+  Progress since the last year = two numbers, or a small chart
+py: Write `redact(text, secrets)`. It replaces each secret in the text by `[removed]`. Longer secrets come first, so that nothing remains if one contains the other. Empty texts in `secrets` are ignored.
+  def redact(text, secrets):
+      return text
+
+  print(redact("key=abc123 and abc", ["abc", "abc123"]))
+  ---
+  def redact(text, secrets):
+      for s in sorted((s for s in secrets if s), key=len, reverse=True):
+          text = text.replace(s, "[removed]")
+      return text
+
+  print(redact("key=abc123 and abc", ["abc", "abc123"]))
+  ---
+  redact("key=abc123 and abc", ["abc", "abc123"]) == "key=[removed] and [removed]" :: Both are removed completely
+  redact("nothing here", ["xyz"]) == "nothing here" :: Other text stays
+  redact("abc", ["", "b"]) == "a[removed]c" :: Empty secrets do no harm
+order: Prepare a screenshot.
+  Take it with time and address
+  Cut it to what matters
+  Cover personal data for good
+  Mark the important place
+  Write a sentence below it that says what one sees
+? Why is a black box that can be moved not enough? | The text below can still be read or copied | It uses too much black color in the printer | The reader could find it impolite | It makes the file too large for an e-mail | This has happened to authorities and courts. Change the picture itself.
+? How does the report get to the client? | Encrypted, and only to the persons named | By ordinary e-mail to everybody in the company | Printed out, in an open tray at the reception | Over a public link, so that it goes quickly | It is a guide to all weak places.
+
+= Look back: the report | Check a draft.
+> A draft: 64 pages. Page 1: table of contents. Page 2: output of the scanner. The words “critical” (41 times) and “unfortunately” (17 times). No dates. At the end: “We thank you for your trust.”
+spot: What do you send back?
+  * No summary :: It belongs on the first page.
+  * Raw output of the scanner in front :: Into the appendix, if at all.
+  * 41 times “critical” :: The rating has lost its meaning.
+  The thanks at the end
+order: How do you save the draft?
+  Group the findings by cause
+  Rate them anew, with reasons
+  Write the summary
+  Add scope, dates and limits
+  Move the raw data to the appendix
+match: What does each reader ask for?
+  Management = is this dangerous for the business, and what does it cost?
+  Head of IT = where do I begin on Monday?
+  Developer = in which line, and how do I repair it?
+  Auditor = what was tested, by whom, and when?
+sort: Which sentence gets through?
+  Yes: “Seven of 30 servers lack updates. The cause: there is nobody responsible.”
+  No: “Unfortunately we had to find out that unfortunately much is unfortunate.” ; “See appendix C, D and F.”
+? What is the best test of a report? | Everybody knows after reading what he has to do | It is at least as long as the last one | It contains all the findings of the scanner, one by one | The client has no more questions of any kind | A report is a tool, and not a proof of hard work.
+? How many people should check a report before it goes out? | At least one second person, for content and language | Nobody, because of the secrecy toward the client | All of the employees of the tester's company | Only a program for spelling | Wrong numbers and names of other clients are noticed by others sooner.
+
+= Preparing a presentation | Decide what stays in people's heads.
+After the report comes the conversation. For the management: 20 minutes, three messages, one decision. For the technicians: an hour, with examples and questions. Ask beforehand who will be there, and what has to be decided.
+match: What does this audience need?
+  Management = three messages, costs, a decision
+  Technicians = causes, examples, order of the repairs
+  Everybody in the company = what changes for me?
+  A large customer = what was tested, and that it has been repaired
+order: 20 minutes for the management.
+  The result in one sentence
+  The largest danger, as a short story
+  What already works well
+  Three steps, with effort and date
+  The decision that is needed today
+  Questions
+spot: What do you leave out in front of the management?
+  * The list of the 23 findings :: It is in the report.
+  The step that costs money
+  * The output of the tool, in small letters :: Nobody can read it.
+  * The history of cryptography :: Nobody has asked.
+sort: A good message for a slide?
+  Good: “One account is enough to read all invoices” ; “Two days of work close the largest gap”
+  Weak: “Overview of results” ; “Miscellaneous”
+? What do you clear up before the presentation? | Whether the head of IT knows the findings already | Whether the management has read all 64 pages | Whether there is a better presentation on the web | Whether the room has a window toward the street | Nobody should be surprised in front of his boss. Speak with the person beforehand.
+? How do you show the largest danger? | As a short story: this is how it would go | With a loud video of a breaking window | With the full name of the responsible developer | With a table of all the CVSS values | People remember stories, and not tables.
+
+= Dealing with questions and resistance | Stay calm and concrete.
+Not everybody is glad about findings. Some are afraid for their money, their time, their reputation. Listen, take the worry seriously, and come back to the matter. And say “I do not know, I will find out” when it is so.
+match: What do you answer?
+  “That would never happen with us.” = here is how it would go, in four steps
+  “We have no money for that.” = these two steps cost only time
+  “Is that my fault?” = the process lacked a check, and we can add it
+  “Are we secure now?” = safer than before, and here is what remains
+spot: Which answers make it worse?
+  * “You would not understand that.” :: Then you have not explained it well.
+  “Good question. I will send you the answer by tomorrow.”
+  * “Every beginner knows that.” :: It shames, and ends the conversation.
+  “Let us look at it together.”
+sort: Worry or attack? How do you hear it?
+  A worry that you can take up: “What does this mean for our launch in June?” ; “How do I explain this to our customers?”
+  An attack that you let pass calmly: “You only want to sell something.”
+order: Somebody becomes loud in the meeting.
+  Let him finish
+  Repeat his worry in your words
+  Name what you agree on
+  Come back to the fact
+  Propose the next step
+? Somebody finds a mistake in your report, in front of everybody. What do you do? | Thank him, correct it, and send the new version | Defend it until the end of the meeting | Say that your colleague wrote this part | Change the topic quickly to something else | One admitted mistake makes the other 22 findings more believable.
+? Somebody asks about other clients. What do you say? | “I do not speak about others, and not about you either.” | “I can tell you the names after the meeting.” | “They are all much worse than you are.” | “Look it up on our website.” | Secrecy is your best advertisement.
+
+= From recommendation to decision | Get results from the conversation.
+A presentation without a decision was only entertainment. At the end it must be clear: what is done, by whom, by when, and what is deliberately accepted. Write it down and send it round on the same day.
+match: What is missing in this agreement?
+  “We take care of the login.” = who, and by when?
+  “Lena does it by May 20.” = what exactly?
+  “The old system stays.” = who accepts the risk, and until when?
+  “We buy something.” = what should it achieve, and how much may it cost?
+order: The last ten minutes.
+  Repeat the proposals
+  Ask for a decision on each one
+  Name somebody responsible, and a date
+  Write down what is accepted, and by whom
+  Agree on the retest
+spot: Which decisions are complete?
+  * “Switch off v1: Omar, by Friday. Check: Lena.” :: What, who, when, check.
+  “Security is important to us.”
+  * “The old laboratory device stays until March, accepted by Dr. Kim, separated from the network.” :: An honest acceptance.
+  “We will see.”
+py: Write `todo(items, today)`. Each item has `what`, `who`, `due` and `done`. Return lines `WHO: WHAT (day DUE)` for everything open, sorted by `due`, with ` OVERDUE` at the end if `due` is before today.
+  def todo(items, today):
+      return []
+
+  I = [{"what": "switch off v1", "who": "Omar", "due": 8, "done": False}, {"what": "logs", "who": "Lena", "due": 5, "done": False}, {"what": "x", "who": "Y", "due": 1, "done": True}]
+  print(todo(I, 6))
+  ---
+  def todo(items, today):
+      return [f"{i['who']}: {i['what']} (day {i['due']})" + (" OVERDUE" if i["due"] < today else "")
+              for i in sorted(items, key=lambda i: i["due"]) if not i["done"]]
+
+  I = [{"what": "switch off v1", "who": "Omar", "due": 8, "done": False}, {"what": "logs", "who": "Lena", "due": 5, "done": False}, {"what": "x", "who": "Y", "due": 1, "done": True}]
+  print(todo(I, 6))
+  ---
+  todo(I, 6) == ["Lena: logs (day 5) OVERDUE", "Omar: switch off v1 (day 8)"] :: Open items, the earliest first
+  todo(I, 5)[0] == "Lena: logs (day 5)" :: On the day itself it is not overdue
+  todo([], 1) == [] :: Nothing to do
+sort: Who decides it?
+  Management: accept a risk ; money for a new system
+  Head of IT: the order of the updates ; who does the work
+? The management does not want to repair anything. What is your task? | Make sure that it knows what it accepts, in writing | Repair it secretly yourself during the next night | Inform the newspapers, to increase the pressure on them | Refuse to hand over the report until it gives in | The decision is theirs. The clarity is yours. Duties set by law are for its lawyer.
+? Why send the minutes round on the same day? | Everybody still remembers it, and mistakes are noticed | Tomorrow the minutes of the meeting are no longer valid by law | Then nobody has to read the report any more | So that the tester can go on vacation earlier | Three lines are enough.
+
+= Explaining to developers | Win over those who repair.
+Developers are your most important partners. Bring examples that they can run, explain the cause, listen to how the system really works. Often they know more weak places than you have found. But nobody has ever asked them.
+sort: How do you win them over?
+  It helps: a test that shows the weakness, ready to be taken over ; asking “where else is it done like this?” ; offering help with the repair
+  It does harm: the report on the desk without a word ; counting mistakes per person
+spot: Which sentences open doors?
+  * “Show me how this is meant to work.” :: You learn something, and they feel respected.
+  “How could this happen?”
+  * “What would you repair, if you had two days?” :: They often know it exactly.
+  “It is all in the report.”
+order: An hour with the developers.
+  Show one finding live in the test environment
+  Look for the cause together in the code
+  Try out the repair
+  Look for siblings
+  Collect what else worries them
+match: What can you leave with them?
+  A failing test = they see when the repair works
+  A short list of safe functions = they need not look for them
+  The rule for the analysis tool = the pattern does not come back
+  Your phone number = questions are asked, and not guessed at
+py: Hand over a test. `slug(title)` should turn a title into a safe file name: small letters, each group of other characters than `a-z0-9` becomes one `-`, none at the beginning or the end, and `"untitled"` if nothing remains. Repair the function.
+  def slug(title):
+      return title.lower().replace(" ", "-")
+
+  print(slug("My Plan: 2027!"))
+  ---
+  import re
+
+  def slug(title):
+      return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") or "untitled"
+
+  print(slug("My Plan: 2027!"))
+  ---
+  slug("My Plan: 2027!") == "my-plan-2027" :: A usual title
+  slug("../../secret") == "secret" :: Points and slashes disappear
+  slug("!!!") == "untitled" :: Nothing remains
+  slug("a  b") == "a-b" :: Several spaces become one hyphen
+? A developer knows of ten further weak places. What do you do? | Take them into the list, with thanks to him | Report him, since he knew about them | Ignore them, because you did not find them | Rate them as low, so that yours stay on top | In the next test you can begin there.
+? Why look for the cause together, and not only give the solution? | Then the next mistake of this kind is avoided too | Because the tester does not know the solution himself either | So that the hour passes more quickly for both | The solution may not be given for legal reasons | Understanding lasts longer than an instruction.
+
+= Look back: presenting | Carry out the conversation at “Green Basket”.
+> The three most important results: every customer can read the invoices of others (closed since yesterday), drivers see addresses of former customers, the backup was never tested. In front of you: the owner, the head of IT, and the developer.
+match: For whom is the sentence?
+  “Nobody could restore the shop today, if the server failed.” = owner
+  “The test of the backup needs half a day, in the week of May 18.” = head of IT
+  “The check is missing in `load_address`, and here is a test for it.” = developer
+  “What questions do you have?” = all three
+order: How do you go about it?
+  Speak with the head of IT the day before
+  Begin with the result in one sentence
+  Praise the quick repair of yesterday
+  Explain the two open points
+  Ask for a decision, and for names
+sort: Which decision belongs to whom?
+  Owner: how long addresses are kept ; how long the shop may be down
+  Head of IT: when the backup is tested
+  Developer: how the check is built in
+spot: Which sentences do you keep to yourself?
+  * “At your competitor's it looks worse.” :: Secrecy.
+  “The quick repair shows that your team reacts well.”
+  * “I have known such shops to go bankrupt.” :: Fear in place of facts.
+  “We have not looked at the payment provider.”
+? The owner asks: “What would you do in my place?” What do you answer? | First the backup, and this is why | That you are not allowed to answer that | Sell the shop, and do something quieter | Everything at once, by tomorrow morning | One clear recommendation with a reason is what he is paying for.
+? What do you send on the same evening? | The decisions, with names and dates | A long letter about the history of the shop | The complete raw data of all your tools | A new offer over three times the amount | Short, and while everybody still remembers.
+
+= What a retest is | Check whether the repair works.
+In a **retest** you repeat exactly the steps of the findings, nothing more. For each finding there is a result: repaired, partly repaired, not repaired, or not testable. It is a small order with a scope and permission of its own.
+match: Which result is it?
+  The old steps now give “not found”, and other ways do too = repaired
+  The page is protected, but the interface is not = partly repaired
+  Everything as before = not repaired
+  The system is switched off = not testable, or settled by switching it off
+order: A retest.
+  Have the permission confirmed
+  Ask what was changed
+  Repeat the steps of each finding
+  Look for ways around the repair
+  Write down the result with the date
+  Update the report
+spot: Which results are written badly?
+  “Finding 3: repaired. On June 12, order 4711 gave ‘not found’ for customer A, in the shop and in the interface.”
+  * “Finding 4: should be fine.” :: Was it tested or not?
+  * “Finding 5: repaired, said the developer.” :: A statement, and no test.
+  “Finding 6: not testable, since srv-9 was switched off.”
+sort: Does it belong to the retest?
+  Yes: the steps from the report ; the same weakness by another way in the same function
+  No, that would be a new order: a new function that was added last week
+? Is “the error message is different now” a proof of the repair? | No, check whether the cause is gone | Yes, since something has changed there | Yes, if the message is friendlier | No, because messages never change | Perhaps only the sign has been hidden.
+? Why should a repair not be checked only by the one who made it? | He checks what he has thought of | He has no right to use the test environment | He is usually on vacation after the repair | It is forbidden by the programming language | Others also try what he did not think of.
+
+= Proof of the repair | Turn findings into lasting tests.
+The best retest is one that runs by itself every night. Turn each finding into an automatic test. Then an old weakness cannot come back unnoticed, for example when somebody copies old code.
+py: A finding: orders could be read by strangers. The repaired function is there. Write `check(load)`, which tests **any** version of it, and returns a list of the mistakes: `"owner refused"` if the owner (`"ana"`, order 1) does not get `"tea"`, and `"stranger allowed"` if `"ben"` gets something for order 1. `load` raises `PermissionError` when it refuses.
+  def fixed(user, n):
+      if user != "ana" or n != 1:
+          raise PermissionError
+      return "tea"
+
+  def weak(user, n):
+      return "tea"
+
+  def check(load):
+      return []
+
+  print(check(fixed), check(weak))
+  ---
+  def fixed(user, n):
+      if user != "ana" or n != 1:
+          raise PermissionError
+      return "tea"
+
+  def weak(user, n):
+      return "tea"
+
+  def check(load):
+      found = []
+      try:
+          if load("ana", 1) != "tea":
+              found.append("owner refused")
+      except PermissionError:
+          found.append("owner refused")
+      try:
+          load("ben", 1)
+          found.append("stranger allowed")
+      except PermissionError:
+          pass
+      return found
+
+  print(check(fixed), check(weak))
+  ---
+  check(fixed) == [] :: The repaired version passes
+  check(weak) == ["stranger allowed"] :: The weak version is noticed
+  check(closed) == ["owner refused"] :: Whoever refuses everybody has not repaired it either
+  ---
+  def closed(user, n):
+      raise PermissionError
+match: Which test belongs to which finding?
+  Foreign orders = customer B is refused, and customer A is not
+  Injection in the search = a name with an apostrophe is found
+  Session after logging out = the old session gets no answer
+  Open storage area = a request without a login is refused
+sort: By itself every night, or by a person?
+  By itself: old TLS versions are refused ; foreign orders are refused
+  By a person: does the new process for leaving employees work in daily life?
+spot: Which tests are not enough?
+  * Only whether strangers are refused :: Perhaps now everybody is refused. Test the permitted way too.
+  Owner allowed, stranger refused, without a login refused
+  * Only whether the page loads :: This says nothing about the weakness.
+  The test failed before the repair, and passes after it.
+order: From the finding to the lasting test.
+  Write the steps down as code
+  See it fail with the weak version
+  See it pass with the repaired one
+  Put it with the other tests
+  Let it stop each change that brings the mistake back
+? What does a test protect against that a retest does not? | Against the return of the mistake in later changes | Against new weaknesses that nobody in the world knows of yet | Against the loss of the report by the client | Against questions from the auditor next year | The retest looks at one day, and the test at each day.
+? Why also test that the owner still gets his order? | A repair must not break the function | Otherwise the test would be too short | Owners often forget their own orders | The report demands two tests each time | Otherwise “refuse everything” would count as a repair.
+
+= Progress over the years | Show whether it is getting better.
+One test is a photo, and several are a film. Compare carefully: the scope and the method must be similar. Ask: do the same causes come back? Does the repair go faster? Do employees report sooner? That shows more than the number of findings.
+match: What does this development tell you?
+  The same cause for the third time = single cases were repaired, and not the process
+  More findings, but a larger scope = not comparable without an explanation
+  Repair in 9 days in place of 60 = the process works
+  Fewer findings by the testers, more by the employees = the company sees by itself
+py: Write `compare(old, new)`. Both are sets of causes. Return a dictionary with sorted lists: `gone`, `back` (in both), `fresh` (only in the new one).
+  def compare(old, new):
+      return {}
+
+  print(compare({"no updates", "weak login"}, {"weak login", "open storage"}))
+  ---
+  def compare(old, new):
+      return {"gone": sorted(old - new), "back": sorted(old & new), "fresh": sorted(new - old)}
+
+  print(compare({"no updates", "weak login"}, {"weak login", "open storage"}))
+  ---
+  compare({"no updates", "weak login"}, {"weak login", "open storage"}) == {"gone": ["no updates"], "back": ["weak login"], "fresh": ["open storage"]} :: Each cause in its place
+  compare(set(), set()) == {"gone": [], "back": [], "fresh": []} :: Nothing in, nothing out
+  compare({"a", "b"}, set())["gone"] == ["a", "b"] :: Everything was repaired
+spot: Which comparisons deceive?
+  * “2026: 40 findings, 2027: 15. We are almost three times as good.” In 2027, only half of the systems were tested. :: The scope has changed.
+  “The same scope and method: the access mistakes have disappeared.”
+  * “No findings, so nothing to do.” :: Perhaps the test was too small, or the questions were the same as last year.
+  “The average repair now takes 9 days, without the two open exceptions.”
+sort: What should change from one test to the next?
+  Change: the focus ; now and then the tester, for a fresh look
+  Keep: the way of rating ; the list of the old findings for the retest
+order: Prepare the test of the next year.
+  Read the last report
+  Look at what was repaired, and what was accepted
+  Ask what is new
+  Choose a focus
+  Agree on the comparison
+? Why change the testing company now and then? | Others look in different places | The old one automatically becomes worse | The law forbids a second order | New companies always work for less | But then make sure that the rating stays comparable.
+? Which number shows progress best? | How quickly dangerous findings are repaired | How many pages the last report had | How many tools the company has bought since then | How many findings there were altogether | Findings will always exist. What counts is what happens then.
+
+= Responsibility after the order | Close an order properly.
+An order does not end with the invoice. Data are deleted, questions answered, experience is recorded without names. And if you later learn of a new weakness that concerns the client, you tell him.
+order: Closing an order.
+  Hand over the final report
+  Carry out the retest
+  Delete data and access
+  Confirm the deletion
+  Look back with the team
+  Improve templates and tools
+sort: What may you keep?
+  May: what you learned, without names ; the contract, as long as the law demands it ; an improved checklist
+  May not: a copy of the customer table ; the passwords ; screenshots with real names
+spot: What are good questions for looking back in the team?
+  * “What did we notice only on the last day?” :: Next time earlier.
+  “Who was the slowest?”
+  * “Which part of the report was asked about?” :: There it was unclear.
+  * “Which tool gave many false alarms?” :: Adjust it, or leave it out.
+match: What do you do?
+  The client asks for a reference on your website = only with written consent, without details
+  You want to give a talk about the finding = ask, change it so that nobody recognizes it, and wait until it is repaired
+  A journalist asks about the client = say nothing, and inform the client
+  Half a year later, a new weakness in the client's VPN device appears = send a short hint
+py: When must data be deleted? Write `to_delete(orders, today)`. Each order has `client`, `end` (day), `keep` (number of days) and `deleted`. Return the sorted clients whose period has **passed** and whose data are not yet deleted.
+  def to_delete(orders, today):
+      return []
+
+  print(to_delete([{"client": "B", "end": 10, "keep": 30, "deleted": False}], 41))
+  ---
+  def to_delete(orders, today):
+      return sorted(o["client"] for o in orders if not o["deleted"] and today > o["end"] + o["keep"])
+
+  print(to_delete([{"client": "B", "end": 10, "keep": 30, "deleted": False}], 41))
+  ---
+  to_delete([{"client": "B", "end": 10, "keep": 30, "deleted": False}], 41) == ["B"] :: The period has passed
+  to_delete([{"client": "B", "end": 10, "keep": 30, "deleted": False}], 40) == [] :: On the last day it is still permitted
+  to_delete([{"client": "B", "end": 1, "keep": 1, "deleted": True}], 99) == [] :: What is deleted need not be deleted
+? May you report about an interesting finding in a blog? | Only with consent, and so that nobody can recognize the client | Yes, because findings belong to the one who has found them | Yes, as soon as the invoice has been paid by the client | No, since nobody may ever write about weaknesses in public | If in doubt, leave it.
+? A year later, a former client has an incident. What may you not do? | Tell others what you saw there | Offer your help | Look up what your contract says | Ask how it is going | The secrecy does not end with the order.
+
+= Look back: the whole of Stage 3 | Carry an order through from beginning to end.
+> A cooperative housing society: a website where tenants report damage, with names, addresses and photos of apartments. An office with 20 computers. Reason: a tenant has complained that he saw the report of a neighbor.
+order: The whole order.
+  Clear up reason and goal
+  Scope, permission and rules
+  Inventory, and a gentle scan
+  Test access with two tenant accounts
+  Report the urgent finding at once
+  Write the report, and present it
+  Retest, and delete the data
+match: Which category of this stage helps?
+  “May we also look at the hoster's server?” = planning an authorized test
+  “What belongs to the society at all?” = mapping and scanning
+  “Can tenant A see the report of tenant B?” = testing applications and access
+  “How do I explain it to the board?” = reporting and retesting
+spot: What do you have to observe here in particular?
+  * Photos of apartments are very private. :: Look at as few as possible, and keep none.
+  * The complaining tenant may not be named. :: He trusted the society.
+  The color of the front doors
+  * It may be that the incident must be reported to an authority. :: The society should ask its lawyer quickly.
+sort: Finding, or not?
+  Finding: tenant A sees tenant B's report by changing the number ; photos can be opened without a login
+  No finding: the board sees all reports, as intended
+match: Write the report.
+  Title = Tenants can read damage reports of other tenants
+  What follows = names, addresses and photos of 1,200 apartments could be seen
+  Today = switch off the display of single reports
+  For good = check the owner in one place, also for the photos
+? The board asks whether it can tell the tenants that everything is secure now. What do you propose? | “This mistake has been repaired and checked by others.” | “Our website can no longer be attacked from now on.” | Say nothing, and hope that nobody else asks about it | “The mistake was made by the company that built the website.” | True, understandable, and without a promise that nobody can keep.
+? You have finished Stage 3. What comes now? | Learning to weigh risks and to advise a company as a whole | Learning how to test companies without their permission | Learning by heart all of the weaknesses published in the last year | Nothing more, since the technical side is all there is | Stage 4: from findings to decisions.

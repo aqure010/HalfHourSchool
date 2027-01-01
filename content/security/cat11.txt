@@ -1,0 +1,788 @@
+= Why a lab | Practice where you can break nothing.
+You learn testing by testing. But never on strangers' systems, and not “just quickly” on those of your employer either. So you build a **lab**: a few virtual computers on your own machine, separated from everything else. There, everything belongs to you, and after a mistake you go back to the beginning.
+match: What is the part for?
+  Virtual machine = a computer inside your computer
+  Snapshot = a saved state to which you can go back
+  Internal network = the machines see only each other
+  Practice application = a program with weaknesses built in on purpose
+sort: Where may you practice?
+  Yes: in your own lab ; on training sites whose rules expressly allow it
+  No: on the website of your school ; at your employer's without an order ; on a neighbor's router
+order: Build a lab.
+  Check memory and disk space of your computer
+  Install a program for virtual machines from its official page
+  Create a network that has no way to the outside
+  Set up a system for testing, and one as the target
+  Take a snapshot of both
+  Check that the target cannot be reached from your home network
+spot: Which setups are dangerous?
+  * The practice application hangs directly on the internet. :: It is weak on purpose. Strangers will take it over.
+  The target has only the internal network.
+  * The lab shares a folder with private photos and passwords. :: Separate it from everything that matters to you.
+  Snapshots are made before each exercise.
+? Why an application that is weak on purpose, and not a real one? | You may do everything, and can compare with the solution | Real applications are always free of any weaknesses | It runs faster than all of the real applications | The law demands a weak application in each course | Well known are OWASP Juice Shop and OWASP WebGoat.
+? What is the use of a snapshot? | After a mistake, you are back at the beginning in seconds | It makes the virtual machine invisible for other computers | It hides your steps from the administrator of the network | It speeds the machine up by leaving out the unused parts | So you dare to try something.
+
+= Practice applications | Choose targets that teach you something.
+**OWASP Juice Shop** is a modern shop with about a hundred tasks. **OWASP WebGoat** explains each weakness in a lesson. Both are free, and run on your own computer, for example in a container. Besides that, there are training platforms on the web with their own rules, which you should read first.
+match: What suits whom?
+  I want explanations with each step = WebGoat
+  I want to explore a whole shop = Juice Shop
+  I want to practice reading and repairing code = the source code of both, which is public
+  I want to compare myself with others = training platforms and contests (CTF)
+order: Work through a task so that it stays with you.
+  Describe what the function is supposed to do
+  Guess where it could fail
+  Check the guess
+  Find the place in the source code
+  Write down how you would repair it
+  Write the finding as in a report
+sort: Does it help you to learn?
+  Yes: explain the cause in your own words ; write a short report on each task
+  No: copy the solution without understanding it ; collect points only
+spot: Which rules of a training platform must you know?
+  * Which addresses belong to the exercise? :: Everything else is off limits, including other participants.
+  * May solutions be published? :: Often not, or only later.
+  Which browser do most of the participants use?
+  * Is overloading the service forbidden? :: Almost always yes.
+? You have solved a task after looking at the solution. What is the best next step? | Go back to the beginning, and do it without the solution | Tick it off, and begin with the next and harder one | Publish the solution under your own name on the web | Delete the application, since you know it by now | What counts is whether you can do it alone tomorrow.
+? Contests (CTF) are fun. What do they teach less well? | Talking with clients, limits, and writing reports | Thinking about a technical puzzle for a long time | Working with tools that are new to you so far | Finding hidden things under the pressure of time | In real orders, this is half of the work.
+
+= Tools for web tests | See what your browser sends.
+The most important tool is a **proxy** between browser and application. It shows each request, lets you change it and send it again. Widespread are **ZAP**, which is free, and **Burp Suite**. The browser's own developer tools are enough for the beginning.
+match: What do you use it for?
+  Proxy history = see all requests that the page sends
+  Send again = change one value, and compare the answer
+  Limit to the scope = the tool touches only permitted addresses
+  Notes on a request = find it again for the report
+order: The first look at an application with a proxy.
+  Set the scope in the tool
+  Use the application normally, with all functions
+  Look at the list of the requests
+  Mark those with numbers, roles or prices
+  Form guesses, and check them one by one
+spot: What do you have to look out for?
+  * The proxy also records your private logins if you use the same browser. :: Use a separate browser profile for testing.
+  The tool saves the time of each request.
+  * The automatic scanner of the tool submits every form. :: It could send a hundred orders or e-mails. Switch it on only deliberately.
+  * Recordings contain passwords and personal data. :: Encrypt them, and delete them after the order.
+py: A proxy gives a list of addresses. Write `patterns(urls)`. Replace each part of the path that consists only of digits by `{id}`, leave out everything from `?` on, and return the different patterns, sorted.
+  def patterns(urls):
+      return urls
+
+  print(patterns(["/order/17", "/order/18?x=1", "/help"]))
+  ---
+  def patterns(urls):
+      found = set()
+      for u in urls:
+          path = u.split("?")[0]
+          found.add("/".join("{id}" if p.isdigit() else p for p in path.split("/")))
+      return sorted(found)
+
+  print(patterns(["/order/17", "/order/18?x=1", "/help"]))
+  ---
+  patterns(["/order/17", "/order/18?x=1", "/help"]) == ["/help", "/order/{id}"] :: Two patterns remain
+  patterns(["/user/5/photo/9"]) == ["/user/{id}/photo/{id}"] :: Several numbers in one path
+  patterns(["/v2/items"]) == ["/v2/items"] :: v2 is not a number
+sort: Which request deserves a closer look?
+  Yes: `/order/{id}` ; a request with `role=` ; an upload
+  No: the logo of the company ; the file with the fonts
+? Why go through the application as a normal user first? | You have to know what is intended, to notice what is not | The proxy works only after an hour of normal use by someone | The application gets used to you, and then lets you pass | Normal users have more rights than testers in most cases | Many weaknesses are deviations from the intention.
+? The application uses https. Why can your proxy read along all the same? | You installed the proxy's own certificate in your test browser | The encryption of https can be switched off by every program | The application notices that you are an honest tester | Proxies may read everything because the law allows it | Nobody else can do this with your connection. Remove the certificate afterwards.
+
+= Small tools of your own | Repeat checks with a script.
+Much of testing is repetition: the same question for 200 pages. A short script does it more exactly than you. It keeps to the scope, limits its speed, and writes everything down. In these exercises, the application is a function on this page, so nothing leaves your browser.
+order: A good test script.
+  Read the list of targets
+  Compare each target with the scope
+  Send one harmless request
+  Write down time, target and answer
+  Wait a moment
+  Sum up at the end
+py: `app(path)` plays an application: it returns a pair `(status, text)`. Write `open_pages(app, paths)`. It returns the paths that answer with the status 200 **without a login**, although they begin with `/admin`.
+  def app(path):
+      pages = {"/": (200, "Welcome"), "/admin": (302, "login"), "/admin/report": (200, "All orders"), "/admin/users": (403, "no"), "/help": (200, "Help")}
+      return pages.get(path, (404, "not found"))
+
+  def open_pages(app, paths):
+      return []
+
+  print(open_pages(app, ["/", "/admin", "/admin/report", "/admin/users", "/help"]))
+  ---
+  def app(path):
+      pages = {"/": (200, "Welcome"), "/admin": (302, "login"), "/admin/report": (200, "All orders"), "/admin/users": (403, "no"), "/help": (200, "Help")}
+      return pages.get(path, (404, "not found"))
+
+  def open_pages(app, paths):
+      return [p for p in paths if p.startswith("/admin") and app(p)[0] == 200]
+
+  print(open_pages(app, ["/", "/admin", "/admin/report", "/admin/users", "/help"]))
+  ---
+  open_pages(app, ["/", "/admin", "/admin/report", "/admin/users", "/help"]) == ["/admin/report"] :: One page was forgotten
+  open_pages(app, ["/help"]) == [] :: The help may be public
+  open_pages(lambda p: (200, ""), ["/admin/x", "/a"]) == ["/admin/x"] :: It works with another application too
+match: What does the answer mean for your check?
+  200 on an internal page = anybody can see it, a finding
+  302 to the login = protected, as intended
+  403 = refused, as intended
+  404 = nothing there, or well hidden
+sort: What belongs into the script, and what does not?
+  Into it: a pause between requests ; a stop when errors pile up ; the check of the scope
+  Not into it: real passwords of the client ; an endless loop
+spot: Which results need a second look?
+  * Page `/admin/help` answers with 200. :: Perhaps it is only a harmless help page. Look before you report it.
+  Page `/admin/users` answers with 403.
+  * All pages answer with 200, even invented ones. :: The application shows its error page with status 200. Compare the text.
+  The script stopped at the end of the time window.
+? Why build in a stop when errors pile up? | Perhaps the application is suffering because of you | Errors are always a proof of a weakness | The script would otherwise use up too much paper | Errors may not be written down in the record | Then stop, and ask.
+? Why does the script compare each target with the scope itself? | A link could lead out of the scope without your noticing | The scope changes by itself during the run of the script | Python allows requests only to addresses from a list | So that the script takes longer and looks more thorough | Trust in tools ends at the border of the scope.
+
+= Look back: a lab of your own | Set up your practice for the next months.
+> You have a laptop with 16 GB of memory, two evenings a week, and the wish to become good.
+order: A plan for the first weeks.
+  Set up the lab, and separate it
+  Work through WebGoat, one lesson per evening
+  Explore the Juice Shop without a solution
+  Write a report on five findings
+  Let somebody else read it
+match: What do you practice with it?
+  Repairing the weak place in the source code = understanding causes
+  Writing a report on a practice finding = being understood
+  Keeping a record of each step = working so that others can follow
+  Setting the lab back = working in an orderly way
+sort: What is permitted without asking anyone?
+  Permitted: everything inside your own lab ; reading public documentation
+  Not permitted: testing a shop because it “surely has nothing against it” ; trying found passwords anywhere
+spot: Which sentences show a good attitude?
+  * “I understand a weakness only when I can repair it.” :: That is the goal of this course.
+  “I do not need to know the law, I am one of the good ones.”
+  * “I write down what did not work as well.” :: You learn the most from it.
+  “The more tools, the better the tester.”
+? What do you show in a job interview? | A report about a practice application, with cause and repair | Screenshots of a company that you tested without asking | A list of all the tools that are installed on your laptop | The passwords that you have been able to find on the web | The first shows your skill, and the second would be a confession.
+? What is the surest way to stay out of trouble? | Touch only what belongs to you or what you may test in writing | Use a different name on the internet and a foreign address | Test only at night, when the administrators are asleep | Delete all records at once after each of the exercises | Hiding your traces is no protection. Permission is.
+
+= First look at a login | Check how an application recognizes its users.
+The login is the front door. You check it with your own test accounts: which rules for passwords are there? What happens after many wrong attempts? Do the answers give something away? Does the second factor hold? What about “forgot my password”?
+match: Which point do you check with this step?
+  Ten wrong passwords in a row for your own test account = is guessing slowed down?
+  Invented name and real name, compared = does the answer reveal who has an account?
+  The same link for a new password, used twice = is it valid only once?
+  Log out, then the back button and a reload = does the session really end?
+order: Check “forgot my password”.
+  Ask for a link for test account A
+  Look at whether the answer gives anything away
+  Use the link, and set a new password
+  Use the same link a second time
+  Check whether old sessions of A were closed
+spot: Which observations are findings?
+  After five mistakes, one has to wait 30 seconds.
+  * “This e-mail address is not known to us.” :: Strangers can find out who is a customer.
+  * The link for a new password is still valid after three days. :: Minutes to an hour are enough.
+  The second factor is asked for on each new device.
+py: `login(name, password)` plays an application. Write `reveals(login, known, unknown)`. It returns `True` if the answer to a wrong password is **different** for a known and an unknown name.
+  def bad(name, password):
+      return "wrong password" if name == "ana" else "unknown user"
+
+  def good(name, password):
+      return "name or password is wrong"
+
+  def reveals(login, known, unknown):
+      return False
+
+  print(reveals(bad, "ana", "zzz"))
+  ---
+  def bad(name, password):
+      return "wrong password" if name == "ana" else "unknown user"
+
+  def good(name, password):
+      return "name or password is wrong"
+
+  def reveals(login, known, unknown):
+      return login(known, "not-the-password") != login(unknown, "not-the-password")
+
+  print(reveals(bad, "ana", "zzz"))
+  ---
+  reveals(bad, "ana", "zzz") is True :: This login gives names away
+  reveals(good, "ana", "zzz") is False :: This one does not
+sort: Within a normal order, or only by special agreement?
+  Normal: ten attempts on your own test account
+  Special agreement: many attempts on real accounts ; locking accounts of real customers
+? The texts are the same, but the answer for known names takes longer. Is that a finding? | Yes, a small one, since the time gives the same away | No, because only texts can give something away | Yes, a critical one, and the client is called at once | No, as long as the difference is smaller than a minute | The repair: calculate the slow hash in both cases.
+? Why never test guessing on real accounts without an agreement? | Customers could be locked out | It would use up too much electricity | Real accounts cannot be tested technically | The result would be the same each time | Two of your own test accounts show the same.
+
+= Who may do what: a table | Test access systematically.
+The most important table of a web test: on the left the functions, on top the roles, in the fields “yes” or “no”, as the **client** says it should be. Then you check each field with your test accounts. Each difference is a finding, in one direction or the other.
+```text
+                     visitor  customer  staff  admin
+see own orders         no       yes      yes    yes
+see foreign orders     no       no       yes    yes
+change prices          no       no       no     yes
+```
+order: From the table to the result.
+  Collect functions and roles
+  Have the client fill in what is intended
+  Get two accounts for each role
+  Try each field
+  Mark the differences
+  Talk about doubtful cases
+py: Write `violations(intended, actual)`. Both are dictionaries `(role, function) -> True/False`. Return the sorted pairs that are **possible although they should not be**. What is missing in `intended` counts as forbidden.
+  def violations(intended, actual):
+      return []
+
+  INTENDED = {("customer", "own orders"): True, ("customer", "foreign orders"): False, ("staff", "foreign orders"): True}
+  ACTUAL = {("customer", "own orders"): True, ("customer", "foreign orders"): True, ("staff", "foreign orders"): True, ("customer", "prices"): True}
+  print(violations(INTENDED, ACTUAL))
+  ---
+  def violations(intended, actual):
+      return sorted(k for k, possible in actual.items() if possible and not intended.get(k, False))
+
+  INTENDED = {("customer", "own orders"): True, ("customer", "foreign orders"): False, ("staff", "foreign orders"): True}
+  ACTUAL = {("customer", "own orders"): True, ("customer", "foreign orders"): True, ("staff", "foreign orders"): True, ("customer", "prices"): True}
+  print(violations(INTENDED, ACTUAL))
+  ---
+  violations(INTENDED, ACTUAL) == [("customer", "foreign orders"), ("customer", "prices")] :: Two things are possible that should not be
+  violations({("a", "x"): True}, {("a", "x"): False}) == [] :: Too little is no violation of protection
+  violations({}, {}) == [] :: An empty table
+match: What did you find?
+  Customer A sees an order of customer B = access to somebody of the same level
+  A customer can change prices = access to higher rights
+  A visitor sees internal reports = no login is checked
+  Staff cannot see orders, although they should = a mistake, but no weakness
+spot: What do you take into account when filling in the table?
+  * Also the interface for the app, and not only the pages :: The checks are often missing there.
+  * Also export, print and search :: They often show the same data in another way.
+  Only the functions in the menu
+  * Also the moment after a role was taken away :: Old sessions sometimes keep the rights.
+sort: Who decides what is intended?
+  The client: may staff see all orders? ; may a customer delete his account?
+  Nobody needs to ask: strangers may not read passwords
+? Why two accounts for each role, and not one? | With two, you can check whether one reaches the data of the other | The second one is for the case that you forget the first password | One is for the morning, and the other one for the afternoon | So that the client has to pay for twice as many accounts | One and the same account never sees anything foreign.
+? The client cannot say what staff may see. What does this tell you? | A rule is missing, and that is a result in itself | The application cannot be tested and the order ends | Staff may then see everything, by general custom | You should fill in the table as you think best | Without a rule there can be no check in the code either.
+
+= Testing how input is treated | Look for mixing of data and commands, with harmless signs.
+You know the cause from Stage 2: input becomes part of a command or a page. To find such places, **harmless signs** are enough: an apostrophe, a `<b>`, a very long text, a negative number. If the application reacts strangely, you look for the cause in the code, or with the developers.
+match: What does the reaction point to?
+  An apostrophe causes an error 500 = the input may end up in a database command
+  `<b>test</b>` appears in bold = the output is not escaped
+  A quantity of –1 is accepted = the range is not checked
+  A text of 100,000 characters is stored = there is no limit
+sort: Is the step within a normal order?
+  Yes: an apostrophe in a name in your own test account ; `<b>` in your own profile
+  No: reading out the customer table as proof ; a text that disturbs other visitors
+order: From the strange reaction to the finding.
+  Notice the reaction
+  Repeat it, and change only one thing
+  Ask for the place in the code
+  Confirm the cause
+  Describe effect and repair
+spot: Which proofs are excessive?
+  “The name O'Brien leads to an error, and the code at line 88 joins text.”
+  * “Here are all 48,000 customers, as proof.” :: One sentence and the line of code would have been enough.
+  * “We changed the home page so that everybody sees the weakness.” :: That harms the client.
+  “In the profile of our test account, `<b>` is shown in bold.”
+py: Three functions play the output of an application. Write `escapes(show)`, which is `True` if `show` puts out a harmless sign such as `<b>x</b>` as text: the characters `<b>` must not appear unchanged in the result.
+  import html
+
+  def page1(t):
+      return "<p>" + t + "</p>"
+
+  def page2(t):
+      return "<p>" + html.escape(t) + "</p>"
+
+  def page3(t):
+      return "<p>" + t.replace("script", "") + "</p>"
+
+  def escapes(show):
+      return True
+
+  print([escapes(p) for p in (page1, page2, page3)])
+  ---
+  import html
+
+  def page1(t):
+      return "<p>" + t + "</p>"
+
+  def page2(t):
+      return "<p>" + html.escape(t) + "</p>"
+
+  def page3(t):
+      return "<p>" + t.replace("script", "") + "</p>"
+
+  def escapes(show):
+      return "<b>" not in show("<b>x</b>")
+
+  print([escapes(p) for p in (page1, page2, page3)])
+  ---
+  [escapes(p) for p in (page1, page2, page3)] == [False, True, False] :: Only the second page escapes
+  escapes(lambda t: "") :: What puts out nothing shows no sign
+? Why are harmless signs enough? | They show the cause, and more is not needed for the repair | They are the only ones that an application can receive | Dangerous signs would be removed by every browser | The client can read only harmless signs in the report | Ask yourself: does a further step change the recommendation?
+? An error message shows a part of the database command. What are the findings? | Probably mixed data and commands, and messages with too much detail | None, because errors are quite normal during a test | Only that the server should be restarted more often | That the database is too small for the application | Two causes, two repairs.
+
+= Testing the logic | Try what nobody intended.
+Here no tool helps, only thinking. What if I skip a step? Do it twice? At the same time? With a zero, or a negative number? After the deadline? You use test accounts and test payments.
+match: Which trial uncovers the mistake?
+  Use a voucher in two windows at the same moment = is it marked as used in one step?
+  Open the last page of the order directly = are the steps before it checked?
+  Order –1 pieces = does the sum become smaller?
+  Cancel after the delivery = does the state of the order count?
+py: This till has three mistakes in its logic. Repair it: the quantity must be a whole number from 1 to 99, a voucher may be used only once, and the total never falls below 0. Mistakes raise a `ValueError`.
+  class Till:
+      def __init__(self, vouchers):
+          self.vouchers = dict(vouchers)
+          self.total = 0
+
+      def add(self, price, quantity):
+          self.total += price * quantity
+
+      def voucher(self, code):
+          self.total -= self.vouchers[code]
+
+  t = Till({"HELLO": 5})
+  t.add(20, 1)
+  t.voucher("HELLO")
+  print(t.total)
+  ---
+  class Till:
+      def __init__(self, vouchers):
+          self.vouchers = dict(vouchers)
+          self.total = 0
+
+      def add(self, price, quantity):
+          if type(quantity) is not int or not 1 <= quantity <= 99:
+              raise ValueError("quantity")
+          self.total += price * quantity
+
+      def voucher(self, code):
+          if code not in self.vouchers:
+              raise ValueError("voucher")
+          self.total = max(0, self.total - self.vouchers.pop(code))
+
+  t = Till({"HELLO": 5})
+  t.add(20, 1)
+  t.voucher("HELLO")
+  print(t.total)
+  ---
+  run([("add", 20, 1), ("voucher", "HELLO")]) == 15 :: An honest purchase works
+  run([("add", 20, -1)]) == "error" and run([("add", 20, 0)]) == "error" and run([("add", 20, 100)]) == "error" :: Impossible quantities are refused
+  run([("add", 20, 1), ("voucher", "HELLO"), ("voucher", "HELLO")]) == "error" :: A voucher works only once
+  run([("add", 2, 1), ("voucher", "HELLO")]) == 0 :: The total does not fall below 0
+  run([("voucher", "NONE")]) == "error" :: Unknown vouchers are refused
+  ---
+  def run(steps):
+      t = Till({"HELLO": 5})
+      try:
+          for name, *args in steps:
+              getattr(t, name)(*args)
+          return t.total
+      except ValueError:
+          return "error"
+sort: Technology or logic?
+  Logic: the discount for pupils can be chosen by anybody ; the trial month can be started again and again
+  Technology: the certificate has expired ; an old library
+order: Find rules that can be broken.
+  Ask the department how it should work
+  Write down each rule
+  Invert it: “What if not?”
+  Try it with test data
+  Estimate the damage with the department
+spot: Which sentences describe a mistake in the logic well?
+  * “With two windows, a voucher for 50 dollars can be used twice. In one hour this would be possible any number of times.” :: Way and effect are clear.
+  “Something is wrong with the vouchers.”
+  * “The order can be completed without a payment if page 4 is opened directly.” :: Anyone can repeat it.
+  “The shop was programmed without love.”
+? Why ask the department, and not only the developers? | It knows which rules should hold in the business | It knows the source code better than the developers | Developers may not talk to testers during a test | The department always has the most time for it | Developers build what they have understood.
+? You find that returns are refunded twice if one clicks quickly. How do you prove it? | With one test order, and a screenshot of both bookings | With a hundred real orders in the course of one night | By having the money paid out to your own account | With a video that you publish on the internet | Once is enough. Then tell the department.
+
+= Look back: testing a web application | Carry out a test on paper.
+> The application of a music school: pupils see their lessons, teachers write notes about pupils, the office manages bills. You have two accounts for each role.
+match: Which check has the highest value here?
+  Notes about pupils = can a pupil read the notes about another one?
+  Bills = can the amount be changed in the browser?
+  Changing a lesson = can one cancel somebody else's lesson?
+  Uploading sheet music = does the server check the kind of file?
+order: Put the checks in the order of the possible damage.
+  Notes about children can be read by strangers
+  Bills can be changed
+  Foreign lessons can be canceled
+  The order of the instruments in the list is wrong
+sort: How do you prove it gently?
+  Fine: a note that you wrote yourself, with test teacher A, about test pupil B
+  Too much: the notes about all children ; a changed real bill
+spot: What belongs in the record on the same evening?
+  * Which fields of the table were tried, and with what result :: Also those that were in order.
+  * Times and accounts used :: So the school can find your steps in its logs.
+  The names of the pupils
+  * What is still open for tomorrow :: So nothing gets forgotten.
+? You find nothing in two days. Is that a bad result? | No, if you can show what was checked and how | Yes, since a tester must always find something | Yes, and so you should invent something small | No, and therefore no report is needed either | “Checked and in order” has a value for the client too.
+? Something that you notice belongs to the program of another company, which the school only uses. What do you do? | Describe it to the school, and let it contact the maker | Test the program of the other company more exactly | Publish it at once, so that all schools are warned | Keep it to yourself, because it is not in the scope | The program is not the school's, so its permission does not cover it.
+
+= Access inside a company | Check what one account can reach.
+After the web application comes the inside: file servers, shared folders, accounts, rights. In many companies, **Active Directory** manages all accounts. You check with an ordinary test account: what does it see? What does it not need? Mostly reading is enough, no breaking of anything.
+match: What do you find frequently?
+  Shared folder “everyone” with payroll lists = rights that are too wide
+  Password in a text file “important.txt” = there is no place for secrets
+  The same local administrator password on all computers = one computer opens all of them
+  Forty members in the group of the highest administrators = nobody has tidied up
+sort: Which step is gentle?
+  Gentle: list which folders the test account can open ; export the members of the groups
+  Needs a special agreement: trying found passwords on other computers ; changing rights
+order: Check the shared folders.
+  Take an ordinary test account
+  List what it can open
+  Mark what looks sensitive by its name
+  Ask those responsible whether this is intended
+  Report it, with the path and the group
+py: Write `exposed(shares)`. Each folder has `path`, `groups` (who may read) and `sensitive`. Return the sorted paths of the sensitive folders that `"everyone"` **or** `"all staff"` may read.
+  def exposed(shares):
+      return []
+
+  S = [{"path": "/hr", "groups": ["hr", "all staff"], "sensitive": True}, {"path": "/menu", "groups": ["everyone"], "sensitive": False}, {"path": "/board", "groups": ["board"], "sensitive": True}]
+  print(exposed(S))
+  ---
+  def exposed(shares):
+      return sorted(s["path"] for s in shares
+                    if s["sensitive"] and {"everyone", "all staff"} & set(s["groups"]))
+
+  S = [{"path": "/hr", "groups": ["hr", "all staff"], "sensitive": True}, {"path": "/menu", "groups": ["everyone"], "sensitive": False}, {"path": "/board", "groups": ["board"], "sensitive": True}]
+  print(exposed(S))
+  ---
+  exposed(S) == ["/hr"] :: Only the personnel folder is open and sensitive
+  exposed([{"path": "/x", "groups": ["everyone"], "sensitive": True}]) == ["/x"] :: “everyone” counts too
+  exposed([]) == [] :: No folders
+spot: What do you not do when you see a file with salaries?
+  Note the path and the group
+  * Open it, and look up what the boss earns :: The name of the file and the rights are proof enough.
+  * Copy it as evidence :: A screenshot of the folder is enough.
+  Inform the contact person
+? Why do rights grow over the years? | They are given quickly, and hardly ever taken away | Computers give themselves more rights with time | Each update doubles the rights of all accounts | The law demands that old employees get more rights | So reviews at regular intervals are needed.
+? What is the benefit of a different local password on each computer? | One that was stolen opens only this one computer | The employees can remember their passwords more easily | The computers can be updated without a restart | Administrators need no second factor any more | There are tools that manage this by themselves.
+
+= Ways through a network | See chains, and not only links.
+Attackers rarely find one large hole. They connect small ones: a click, a password in a file, an account with too many rights, a server without updates. Testers draw such **attack paths**. Defenders love them, because it is enough to cut **one** link.
+order: A chain, as it often happens.
+  An employee's computer is infected
+  In a folder lies a file with a password
+  The password opens a server
+  On it, an administrator has been logged in
+  With his rights, everything is open
+match: Which measure cuts which link?
+  Infected computer = mail filter, updates, fewer rights
+  Password in a file = a password manager
+  Password opens a server = a second factor, and a jump host
+  Administrator logged in there = separate accounts for administration
+py: Rights and logins as a map: `G[a]` is the list of what can be reached from `a`. Write `path(G, start, goal)`, which returns the **shortest** way as a list, or `None`.
+  from collections import deque
+
+  G = {"laptop": ["files", "printer"], "files": ["server1"], "printer": [], "server1": ["admin"], "admin": ["everything"]}
+
+  def path(G, start, goal):
+      return None
+
+  print(path(G, "laptop", "everything"))
+  ---
+  from collections import deque
+
+  G = {"laptop": ["files", "printer"], "files": ["server1"], "printer": [], "server1": ["admin"], "admin": ["everything"]}
+
+  def path(G, start, goal):
+      queue, seen = deque([[start]]), {start}
+      while queue:
+          way = queue.popleft()
+          if way[-1] == goal:
+              return way
+          for n in G.get(way[-1], []):
+              if n not in seen:
+                  seen.add(n)
+                  queue.append(way + [n])
+      return None
+
+  print(path(G, "laptop", "everything"))
+  ---
+  path(G, "laptop", "everything") == ["laptop", "files", "server1", "admin", "everything"] :: The chain is found
+  path(G, "printer", "admin") is None :: From the printer there is no way
+  path({"a": ["b", "c"], "b": ["d"], "c": ["b"], "d": []}, "a", "d") == ["a", "b", "d"] :: The shortest way counts
+  path({"a": ["a"]}, "a", "b") is None :: A circle does not lead to an endless loop
+spot: Which links would you cut first?
+  * The one through which several chains run :: One repair stops many ways.
+  The one that sounds most interesting
+  * The one that can be cut quickly and without trouble :: Every cut counts.
+  The one that only one chain uses, and that costs a year of work
+sort: What does a path show better than a list of findings?
+  Better: why three “medium” findings together are critical ; where one repair has the greatest effect
+  Not better: how many systems lack an update
+? Three findings rated “medium” together lead to control of everything. How do you report them? | As a chain, rated by its end | As three separate medium findings | As one low finding, for the sake of calm | Only the last one of the three | And each link also on its own, so that it can be repaired.
+? How far do you go along such a chain in a test? | As far as the rules allow, and no further than the proof needs | Always to the end, because otherwise it does not count | Never beyond the first link, whatever has been agreed on | Until somebody from the client notices it and calls you | Often the plan on paper, confirmed by the administrators, is enough.
+
+= Passwords in a company | Judge the strength without harming people.
+Weak passwords are still among the most frequent ways in. How do you check them? With care: the client can compare the stored hashes with lists of known passwords **itself**, or you do it under special agreement, without connecting names and passwords. You report numbers, and not people.
+sort: Allowed by itself, or only by special agreement?
+  By itself: reading the rules for passwords ; checking whether a second factor is switched on
+  Special agreement: comparing the company's hashes with lists ; trying a few common passwords
+match: Which result says what?
+  14 percent are on public lists = new passwords are not compared with leaks
+  Many have the form Month+Year = the forced change teaches bad habits
+  One password is used by 30 accounts = probably the start password from the first day
+  Administrators have 8 characters = the most important accounts have the weakest rule
+py: Write `report(passwords, common)`. `passwords` are texts without names, `common` is a set in small letters. Return a dictionary with `total`, `common` (how many are on the list, ignoring upper and lower case), `short` (fewer than 12 characters) and `reused` (how many entries have a text that occurs more than once).
+  def report(passwords, common):
+      return {}
+
+  P = ["Sunshine", "sunshine", "correct horse battery", "Welcome1", "Welcome1"]
+  print(report(P, {"sunshine"}))
+  ---
+  from collections import Counter
+
+  def report(passwords, common):
+      n = Counter(passwords)
+      return {"total": len(passwords),
+              "common": sum(p.lower() in common for p in passwords),
+              "short": sum(len(p) < 12 for p in passwords),
+              "reused": sum(n[p] > 1 for p in passwords)}
+
+  P = ["Sunshine", "sunshine", "correct horse battery", "Welcome1", "Welcome1"]
+  print(report(P, {"sunshine"}))
+  ---
+  report(P, {"sunshine"}) == {"total": 5, "common": 2, "short": 4, "reused": 2} :: Four numbers for five passwords
+  report([], {"x"}) == {"total": 0, "common": 0, "short": 0, "reused": 0} :: An empty list
+  report(["a" * 12], set())["short"] == 0 :: Twelve characters are enough
+order: A check of passwords with special agreement.
+  Agree on purpose, method and deletion in writing
+  Separate names and hashes
+  Compare on a computer without a network connection
+  Count the results
+  Delete the data, and confirm it
+spot: Which recommendations are up to date?
+  * Compare new passwords with lists of leaked ones :: NIST recommends it.
+  * A second factor for all, first of all for administrators :: Then a guessed password is not enough.
+  Change all passwords every 30 days
+  * Long pass phrases are allowed, with all characters :: Length helps most.
+? The boss wants to know which employees have weak passwords. What do you propose? | All of them set a new one, and nobody is named | A list, sorted by the weakness of the password | Only the names of those who have been there longest | An e-mail to all with the weak passwords as examples | Numbers show the problem. Names only bring fear.
+? What is better than all rules for passwords? | Logins without passwords, such as passkeys | Passwords that only the computer may choose | Rules with at least seven kinds of characters | One password for all that is changed each day | What does not exist cannot be guessed.
+
+= Testing access in the cloud | Look at roles, keys and sharing.
+In the cloud, the question “who may do what?” is even more important than in the office, because there is no door in front. You get a role that may only **read** the settings. With it you look for rights that are too wide, for old keys, and for data that are shared with the whole world.
+match: Which question do you ask about the setting?
+  A role with `*` = which of these rights were used in the last 90 days?
+  A permanent key of a build server = why not short-lived access?
+  Storage shared with a strange account = who is this, and is there a contract?
+  A role that may give itself more rights = is that not already an administrator?
+sort: What do you need for the check?
+  Needed: a role that may read settings ; the rules of the provider for tests ; the list of the accounts
+  Not needed: the access data of the owner ; the right to delete
+py: Some rights look small, but lead to everything. Write `can_become_admin(role, grants)`. `grants[r]` is a list of roles that `r` may take on. Return `True` if `role` can reach `"admin"` directly or by way of others. Circles must not be a problem.
+  GRANTS = {"intern": ["reader"], "deploy": ["builder"], "builder": ["deploy", "admin"], "reader": []}
+
+  def can_become_admin(role, grants):
+      return False
+
+  print(can_become_admin("deploy", GRANTS))
+  ---
+  GRANTS = {"intern": ["reader"], "deploy": ["builder"], "builder": ["deploy", "admin"], "reader": []}
+
+  def can_become_admin(role, grants):
+      todo, seen = [role], set()
+      while todo:
+          r = todo.pop()
+          if r == "admin":
+              return True
+          if r not in seen:
+              seen.add(r)
+              todo.extend(grants.get(r, []))
+      return False
+
+  print(can_become_admin("deploy", GRANTS))
+  ---
+  can_become_admin("deploy", GRANTS) is True :: By way of builder to admin
+  can_become_admin("intern", GRANTS) is False :: The reader gets no further
+  can_become_admin("a", {"a": ["b"], "b": ["a"]}) is False :: A circle ends
+  can_become_admin("admin", {}) is True :: The administrator already is one
+spot: Which findings do you put at the top?
+  * Everybody in the company can take on the role “deploy”, and it leads to administrator. :: A hidden way to everything.
+  Two roles have almost the same name.
+  * A storage area with contracts is shared with “anyone on the internet”. :: Close it today.
+  A key is 20 days old, and is used daily.
+order: A check of cloud rights.
+  Get a role that may only read
+  List people, roles and keys
+  Look for ways to administrator
+  Look for sharing with the outside
+  Compare rights with real use
+  Recommend what to take away
+? What is the danger of a role that may change roles? | It can give itself every other right | It is switched off at the end of the month | It costs more than all the other roles | It can be used by only one person at a time | It is an administrator under another name.
+? Does a test in the cloud need more than the client's permission? | Yes, a look at the provider's rules for tests | No, since the client has paid for the service | Yes, a permission by the police of the country | No, because nobody is harmed by it in any case | Ordinary tests are often allowed, overload tests almost never.
+
+= Look back: testing access | Put the inside of a company together.
+> A test with an ordinary account at a publisher: the folder “projects” contains a file with access data for the server of the authors. This server lacks updates. The backup runs there with an administrator account of the whole network.
+order: The chain, from the beginning.
+  Ordinary account of an employee
+  Open folder with access data
+  Server of the authors
+  Account of the backup
+  Administration of the whole network
+match: Where do you cut it?
+  Open folder = adjust the rights, and change the access data
+  Server without updates = update it, and into the regular cycle
+  Account of the backup = only the rights that a backup needs
+  The cause behind it = a place for secrets, and a regular review of rights
+sort: What did you have to do to show it?
+  Necessary: open the folder with the test account ; read the version of the server ; ask for the rights of the backup account
+  Not necessary: log in as administrator of the whole network ; open manuscripts of authors
+spot: Which sentences explain it to the management?
+  * “From any office computer, one could take over the whole network in four steps.” :: One picture, one sentence.
+  “We found CWE-732 and CWE-250.”
+  * “One change to the backup account cuts the chain today.” :: The way out follows at once.
+  “Your administrator should be ashamed.”
+? You have confirmed the first three steps. The last one would mean logging in as administrator. What do you do? | Ask the client to confirm the rights, and stop there | Log in, because the chain is otherwise incomplete | Log in, and leave a friendly message on the desktop | Leave out the chain, since it was not fully proved | The list of rights proves it without any danger.
+? What was the smallest mistake with the largest effect? | The backup account with too many rights | The name of the folder with the projects | The number of the employees of the publisher | The age of the office computers in general | Look for such places. They are a tester's best gift.
+
+= Enough proof | Stop when the point has been made.
+A proof has one purpose: the client believes it and can repeat it. More is not better. Each further step raises the danger of damage, and the amount of foreign data that you see. Ask: **does another step change the recommendation?** If not, stop.
+match: What proof is enough?
+  Foreign orders are visible = one order of your second test account
+  A file can be uploaded and is carried out = a file that only puts out a harmless word, agreed on beforehand
+  The database can be changed by the search = the error, and the line of code
+  Administration without a password = a screenshot of the start page
+sort: Stop, or is one more step needed?
+  Stop: you see the first foreign record ; the developer confirms the cause
+  One more step: you are not yet sure whether it is a false alarm
+spot: Which proofs could bring you before a court, in spite of the order?
+  * You downloaded the whole customer table. :: More than necessary, and outside of the agreement.
+  A screenshot with covered names
+  * You left behind an account for yourself, “in case of a retest”. :: That is a back door.
+  * You changed the data of a real customer. :: Damage, and not proof.
+order: Confirm a serious weakness.
+  Look up in the rules what is allowed
+  Think about what could break
+  Choose the smallest step that proves it
+  Carry it out, and record it
+  Undo it
+  Inform the contact person
+? A developer says: “That does not work in practice.” How do you react? | Show it together in the test environment, step by step | Show him the data of ten thousand of his real customers | Strike the finding, because the developer should know it | Write in the report that the developer is being difficult | Seeing it oneself convinces better than any argument.
+? Why remove everything that you left behind? | What you forget becomes a weakness itself | The client would otherwise have to pay for it | It looks untidy in the folders of the server | Other testers could otherwise use your ideas | Test files, accounts and rules belong on a list from the beginning.
+
+= Describing so that others can repeat it | Write down the steps exactly.
+A finding that nobody can repeat does not get repaired. Write the starting point, the numbered steps, what one expects, and what one sees instead. Somebody who was not there must come to the same result in five minutes.
+order: Put the description in order.
+  Starting point: logged in as test customer A
+  Open the list of your own orders
+  Change the number in the address to an order of test customer B
+  Expected: “not found”
+  Seen: the complete order of B, with the address
+spot: Which descriptions cannot be repeated?
+  * “If you play around with the numbers a bit, things appear.” :: Which ones, where, with which account?
+  “As customer A: open `/order/4711`, which belongs to customer B. The order is displayed.”
+  * “It happened yesterday evening, today it works no more.” :: Time, state and what was changed are missing.
+  “Version 3.2 of the test environment, May 5, 2 p.m., browser Firefox.”
+match: Which part is missing?
+  “Click on save, then it crashes.” = the starting point: which page, which account?
+  “Log in as A, and open order 4711.” = what is expected, and what happens
+  “Order 4711 is displayed.” = whose order this is
+  “It can be repeated.” = the steps
+sort: Good evidence?
+  Good: request and answer as text ; a screenshot with time and address
+  Weak: a photo of the screen, at an angle ; “a colleague saw it too”
+py: Write `steps(log)`. It gets pairs `(number, text)` in any order, and returns one text with the lines `1. ...`, `2. ...`, sorted by number and **renumbered** without gaps.
+  def steps(log):
+      return ""
+
+  print(steps([(5, "Open order 4711"), (2, "Log in as A")]))
+  ---
+  def steps(log):
+      return "\n".join(f"{i}. {t}" for i, (_, t) in enumerate(sorted(log), 1))
+
+  print(steps([(5, "Open order 4711"), (2, "Log in as A")]))
+  ---
+  steps([(5, "Open order 4711"), (2, "Log in as A")]) == "1. Log in as A\n2. Open order 4711" :: Sorted and without gaps
+  steps([]) == "" :: Nothing gives an empty text
+  steps([(1, "x")]) == "1. x" :: A single step
+? Who should try out your description before you hand it over? | A colleague who was not there | You yourself, right after writing | The client, on the day of the presentation | Nobody, since it is surely right | What is clear to you can be unclear to others.
+? Why name what was expected as well? | Only the difference shows that it is a mistake | The report otherwise has too few lines | Developers like to read what they already know | It is the part that the client pays for | Perhaps it was intended, and then the client can say so.
+
+= Tidying up after the test | Leave the place as you found it.
+At the end you go through your list: test accounts, uploaded files, changed settings, entries in databases. All of it disappears, or is handed over to the client. And you tell it what it can find in its logs.
+order: The last day.
+  Go through the list of everything that was left behind
+  Remove it, or hand it over
+  Undo changed settings
+  Let the client confirm that the systems run normally
+  Report the end of the test
+match: Who takes care of it?
+  Test accounts = the client locks them, and you remind it
+  Entries that you made in the database = removed together, by the list
+  Rule in the firewall that let you in = the client takes it back
+  Raw data on your laptop = you delete them after the agreed time
+py: Write `leftovers(created, removed)`. Both are lists of pairs `(kind, name)`. Return what was created but not removed, in the order of creation.
+  def leftovers(created, removed):
+      return []
+
+  C = [("account", "test-a"), ("file", "t.txt"), ("account", "test-b")]
+  print(leftovers(C, [("file", "t.txt")]))
+  ---
+  def leftovers(created, removed):
+      gone = set(removed)
+      return [c for c in created if c not in gone]
+
+  C = [("account", "test-a"), ("file", "t.txt"), ("account", "test-b")]
+  print(leftovers(C, [("file", "t.txt")]))
+  ---
+  leftovers(C, [("file", "t.txt")]) == [("account", "test-a"), ("account", "test-b")] :: Two accounts are left
+  leftovers(C, C) == [] :: Everything has been tidied up
+  leftovers(C, [("file", "test-a")]) == C :: The kind counts as well
+spot: What was forgotten here?
+  The test accounts are locked.
+  * The exception in the firewall for the tester's address is still there. :: A door that stays open.
+  * In the shop there are 14 orders by “Test Test”. :: They disturb accounting and the warehouse.
+  The client knows the times of the tests.
+sort: May it stay?
+  May stay: entries in the logs
+  Must go: a test file on the server ; an account “pentest” ; the certificate of the proxy in the test browser
+? Should you remove the traces in the logs as well? | No, never, logs belong to the client | Yes, so that everything is clean again | Yes, but only the entries of the last day | Only if the client does not notice it | Whoever deletes logs looks like an attacker, and destroys evidence.
+? Why keep the list from the first day on? | On the last day, nobody remembers everything | The list replaces the report for the client | It has to be published together with the findings | So that the client sees how much work you had | One line at each step, and the end becomes easy.
+
+= When the finding is urgent | Report out of turn.
+Some findings cannot wait for the report: data are openly visible right now, somebody else is already inside, or human life could be in danger. Then you call, describe it briefly, and send the details over a safe way.
+sort: Call at once, or does the report suffice?
+  Call: customer data are open on the internet ; traces of a stranger on the server ; a control can be reached from outside
+  Report: an old TLS version ; a missing header
+order: The call.
+  Say who you are, and that it is urgent
+  Say in one sentence what is open
+  Say what you recommend for the next hour
+  Agree on how the details will be sent
+  Write a short note with the time
+match: What do you send over which way?
+  “Please call me, it is urgent” = e-mail or text message
+  The address of the open storage area = phone, or an encrypted message
+  Screenshots with data = encrypted file, with the password over a different way
+  The complete description = the agreed safe exchange
+spot: Which messages are a mistake?
+  * An e-mail to forty people with the subject “Customer data open at this address” :: Now the way in is known to forty people.
+  “Urgent finding, please call back. Tester, phone number.”
+  * A message on a public network :: Never, as long as it is open.
+  “As discussed: details in the encrypted folder, file 3.”
+? Nobody answers the emergency number. What do you do? | Use the second contact, and keep on trying | Repair it yourself with the access that you have | Wait until the report is presented in two weeks | Publish it, so that somebody finally reacts | That is why you agree on two numbers and try them out beforehand.
+? The client asks you on the phone to repair it quickly yourself. May you? | Only if it is agreed on in writing, and you know how to undo it | Yes, because whoever finds something must also repair it | Yes, since a word on the phone is enough in every case | No, because testers are forbidden to touch a keyboard | Better: the client's administrator does it, and you help on the phone.
+
+= Look back: testing with care | Judge the work of a tester.
+> A colleague shows you his notes: “Shop tested. As customer A I could see all orders, downloaded 3,000 as proof. Created account `test99` with administrator rights. In the evening the shop was briefly down. Report follows.”
+spot: What do you criticize?
+  * “downloaded 3,000 as proof” :: One would have been enough, of a test account.
+  * “Created account test99 with administrator rights” :: Was this agreed on? Was it removed?
+  * “the shop was briefly down” :: Who was informed, and when?
+  “As customer A I could see all orders”
+match: How would it have been right?
+  Proof = open one order of test customer B
+  Administrator account = only by agreement, on the list, and removed the same day
+  Failure = stop at once, call, write down the times
+  “Report follows” = this finding by phone, on the same day
+order: What does he have to do now?
+  Inform the client about the downloaded data and the failure
+  Have the account removed
+  Delete the data, and confirm it
+  Write down the finding properly
+  Agree within the team how it goes better
+sort: What was good, and what was not?
+  Good: he found a serious weakness ; he wrote something down
+  Not good: too much data ; an unannounced account ; no times
+? The colleague says: “But it is a great finding!” What do you answer? | It is, and the way there must be just as good | Then the rest does not matter in this case | Great findings excuse every kind of damage | It is worthless and must be struck out | Clients come back because of trust, and not because of findings.
+? You have finished this category. What distinguishes a tester from an intruder? | Permission, care, and the wish that it gets better | The programs that he has installed on his laptop | The time of the day at which he carries out his work | The fact that he works for more than one client at once | Next: reports that get something repaired.

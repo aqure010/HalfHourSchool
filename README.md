@@ -52,7 +52,8 @@ Learners write and run real Java on the page. `public/js/java/` holds a checker 
 |---|---|
 | Stage 1, Groundwork (categories 1–4): 80 lessons on security, law and ethics, computers and networks, Linux, and everyday protection | Ready |
 | Stage 2, Weaknesses and defenses (categories 5–8): 80 lessons, 353 activities on encryption and identity, web applications, systems and cloud, secure code and the supply chain. Learners repair weak code on the page. Needs Stage 1, and Python Stage 1 for the code exercises | Ready |
-| Stages 3 and 4 (categories 9–16) | Planned |
+| Stage 3, Authorized testing (categories 9–12): 80 lessons, 363 activities on planning and permission, scanning with care, testing in a lab of your own, reports and retests. Needs Stage 2 | Ready |
+| Stage 4 (categories 13–16) | Planned |
 
 The course teaches defense, risk analysis and testing with written permission. It contains no working attacks.
 
