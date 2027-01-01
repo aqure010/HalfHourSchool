@@ -113,23 +113,21 @@ Learners write real pages and see them in a sandboxed frame (`public/frame.html`
 
 | Part | Status |
 |---|---|
-| Stages 1 to 3 (categories 1-12), from the Cyrillic letters to all six cases, aspect, verbs of motion, participles, news, opinion and writing: 240 lessons, 1,324 activities | Ready |
-| Stage 4 (categories 13-16) | Being written |
+| All 4 stages (categories 1-16), from the Cyrillic letters to cases, aspect and verbs of motion, participles, news and opinion, proverbs, Krylov, Gogol, Tolstoy and Chekhov, verse from Pushkin to Yesenin, translation and a work of your own: 320 lessons, 1,791 activities | Ready |
 
-Every Russian word carries a line in Latin letters with the stressed vowel marked. The stress was set with the `silero-stress` tool and corrected where it was wrong; no native speaker has checked it yet.
+Every Russian word carries a line in Latin letters with the stressed vowel marked. The stress was set with the `silero-stress` tool and corrected where it was seen to be wrong; no native speaker has checked it yet.
 
 ### German
 
 | Part | Status |
 |---|---|
-| Stages 1 to 3 (categories 1-12), from the first sounds to the genitive, the passive, the unreal, reported speech, news, opinion and writing: 240 lessons, 1,323 activities | Ready |
-| Stage 4 (categories 13-16) | Being written |
+| All 4 stages (categories 1-16), from the first sounds to the passive, the unreal and reported speech, news and opinion, particles and idioms, Grimm, Hebel, Kleist and Kafka, verse from Claudius to Rilke, translation and a work of your own: 320 lessons, 1,790 activities | Ready |
 
 Language lessons use `voc`, `glyphs`, `build`, `spell`, `gap`, `talk`, `read` and `letters` blocks (see `scripts/courses.mjs`). `WORDS=1 npm run build:courses` lists words that are used before a lesson teaches them. Speech comes from a voice on the learner's device.
 
 ### Next, in this order
 
-The last stage of Russian and German. Java is on hold until there is a way to run it on the page. The list with prerequisites is in `content/catalog.mjs`.
+Java is on hold until there is a way to run it on the page. The list with prerequisites is in `content/catalog.mjs`.
 
 ### Writing a course
 

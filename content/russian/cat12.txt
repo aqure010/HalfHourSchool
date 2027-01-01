@@ -135,7 +135,7 @@ build: Put the words in order.
   Цены выросли на десять процентов. | Tsény výrasli na dyésit’ pratséntaf | Prices rose by ten percent.
 ? What is wrong with this survey? | the place chose the answer | tea is not a drink | there were too many questions | nobody answered | Ask people with a teapot in hand…
 talk: On average
-  Viktor: В среднем мы с Сашей съели по пирожку. | F sryédnim my s Sáshyy s’yéli pa pirashkú | On average Sasha and I ate one pie each.
+  Viktor: В среднем мы с Сашей съели по пирожку. | F sryédnim my s Sáshey s’yéli pa pirashkú | On average Sasha and I ate one pie each.
   Lena: А сколько съел Саша? | A skól’ka s’yel Sásha? | And how many did Sasha eat?
   Viktor: Ни одного. | Ni adnavó | None.
 order: From few to all.

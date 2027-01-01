@@ -90,7 +90,7 @@ build: Put the words in order.
   Я помню всё, что ты сказал. | Ya pómnyu fsyo, shto ty skazál | I remember all that you said.
 ? «Кто рано встаёт, тому Бог подаёт.» The English cousin: | The early bird catches the worm | Early to school, early home | Sleep is gold | No pain, no gain | To him who rises early God gives.
 talk: The proverb
-  Babushka: Кто рано встаёт, тому Бог подаёт. | Kto rána fstayót, tamú Bok padayót | God gives to him who rises early.
+  Babushka: Кто рано встаёт, тому Бог подаёт. | Kto rána fstayót, tamú Bokh padayót | God gives to him who rises early.
   Dima: А кто поздно встаёт? | A kto pózna fstayót? | And he who rises late?
   Babushka: Тому подаёт бабушка. Садись, каша стынет. | Tamú padayót bábushka. Sadís’, kásha stýnit | To him Grandma gives. Sit down, the porridge is getting cold.
 

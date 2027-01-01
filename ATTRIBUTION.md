@@ -31,3 +31,11 @@ Quoted Korean works are in the public domain: the preface of the Hunminjeongeum 
 ## French texts
 
 Quoted French works are in the public domain, all first published before 1929: Charles d'Orléans, Villon, Du Bellay, La Fontaine, Perrault, Voltaire, Hugo, Baudelaire, Daudet, Verlaine, Rimbaud, Maupassant, Jules Renard, Nelligan, Apollinaire and Proust. Later writers are only described. Scenes marked "retold", stories marked "made for this lesson" and all translations were written for this course.
+
+## Russian texts
+
+Quoted Russian works are in the public domain, all first published before 1929: folk tales in the tradition of Afanasyev, Krylov, Pushkin, Gogol, Lermontov, Tyutchev, Fet, Nekrasov, Turgenev, Tolstoy, Chekhov, Bunin, Blok and Yesenin. Later writers are only described. Scenes marked "retold", stories marked "made for this lesson" and all translations were written for this course. Stress marks were prepared with the `silero-stress` tool; no part of the tool is included here.
+
+## German texts
+
+Quoted German works are in the public domain, all first published before 1929: Lichtenberg, Lessing, Kant, Claudius, Goethe, Schiller, Hebel, Kleist, the brothers Grimm, Uhland, Eichendorff, Heine, Mörike, Hebbel, Storm, Meyer, Fontane, Busch, Ebner-Eschenbach, Rilke, Morgenstern, Ringelnatz and Kafka. Old spelling has been modernized in places. Scenes marked "retold", stories marked "made for this lesson" and all translations were written for this course.

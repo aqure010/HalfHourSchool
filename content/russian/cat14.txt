@@ -1,0 +1,773 @@
+= Once upon a time: жил-был | How Russian tales begin and end. | texts
+Alexander **Afanasyev** collected about six hundred folk tales (1855 to 1863). They were told aloud, with fixed doors at both ends.
+voc: Doors of the tale
+  жили-были | zhýli-býli | once upon a time there lived
+  в некотором царстве | v nyékataram tsárstvye | in a certain kingdom
+  за тридевять земель | za trídivit’ zimyél’ | beyond thrice nine lands, far away
+  скоро сказка сказывается | skóra skáska skázyvayitsa | a tale is quickly told
+  да не скоро дело делается | da ni skóra dyéla dyélayitsa | but the deed is not quickly done
+  и я там был, мёд-пиво пил | i ya tam byl, myot-píva pil | and I was there, drank mead and beer
+match: Match the formula and its place.
+  Жили-были = the very beginning
+  за тридевять земель = the long road
+  Скоро сказка сказывается = a pause in the middle
+  И я там был = the very end
+gap: Choose the word.
+  Жили-[были] старик со старухой. | есть | будут = Once upon a time there lived an old man and an old woman.
+  В некотором [царстве], в некотором государстве. | лесе | доме = In a certain kingdom, in a certain state.
+sort: Who is who in Russian tales?
+  Helpers: Серый Волк ; Конёк-Горбунок
+  Villains: Кощей Бессмертный ; Змей Горыныч
+  Both: Баба-Яга
+build: Put the words in order.
+  Жили-были старик со старухой. | Zhýli-býli starík sa starúkhay | Once upon a time there lived an old man and an old woman.
+talk: The end
+  Babushka: И я там был, мёд-пиво пил, по усам текло, а в рот не попало. | I ya tam byl, myot-píva pil, pa usám tikló, a v rot ni papála | And I was there, drank mead and beer; it ran down my whiskers and never got into my mouth.
+  Dima: У тебя нет усов! | U tibyá nyet usóf! | You have no whiskers!
+  Babushka: Потому и не попало. | Patamú i ni papála | That is just why.
+? Why does the teller say that nothing got into his mouth? | a wink: none of this is quite true | he was not invited to the feast at all | he does not like beer | the glass was broken | The door back into the kitchen.
+order: The path of a tale.
+  Жили-были
+  дорога за тридевять земель
+  три испытания
+  возвращение домой
+  и я там был
+
+= The turnip | Репка. | texts
+voc: In the tale
+  репка | ryépka | turnip
+  тянуть | tinút’ | to pull
+  вытянуть | výtinut’ | to pull out
+  внучка | vnúchka | granddaughter
+  Жучка | Zhúchka | Zhuchka (a dog's name)
+  звать | zvat’ | to call
+  за | za | behind; holding on to
+read: The turnip
+  Посадил дед репку. Выросла репка большая-пребольшая. | Pasadíl dyet ryépku. Výrasla ryépka bal’sháya-pribal’sháya | Grandpa planted a turnip. The turnip grew big, ever so big.
+  Стал дед репку тянуть: тянет-потянет, вытянуть не может. | Stal dyet ryépku tinút’: tyánit-patyánit, výtinut’ ni mózhyt | Grandpa began to pull the turnip: he pulls and pulls, he cannot pull it out.
+  Позвал дед бабку. Бабка за дедку, дедка за репку: тянут-потянут, вытянуть не могут. | Pazvál dyet bápku. Bápka za dyétku, dyétka za ryépku: tyánut-patyánut, výtinut’ ni mógut | Grandpa called Grandma. Grandma behind Grandpa, Grandpa behind the turnip: they pull and pull, they cannot pull it out.
+  Пришли внучка, Жучка и кошка. Не могут! | Prishlí vnúchka, Zhúchka i kóshka. Ni mógut! | Along came the granddaughter, Zhuchka and the cat. They can't!
+  Позвала кошка мышку. Тянут-потянут — и вытянули репку! | Pazvalá kóshka mýshku. Tyánut-patyánut — i výtinuli ryépku! | The cat called the mouse. They pull and pull, and out came the turnip!
+order: Who holds whom, from the turnip on.
+  дедка
+  бабка
+  внучка
+  Жучка
+  кошка
+  мышка
+match: Match the form and its work.
+  тянет-потянет = long, hard pulling
+  большая-пребольшая = bigger than big
+  дедка, бабка = warm little forms
+  вытянули = done at last
+gap: Choose the verb.
+  Тянут-потянут, [вытянуть] не могут. | тянул | вытянули бы = They pull and pull, they cannot pull it out.
+  [Позвала] кошка мышку. | Позвал | Позвали = The cat called the mouse.
+sort: Aspect?
+  Doing: тянет ; тянут-потянут
+  Done: посадил ; выросла ; вытянули
+? Was the mouse so strong? | no, but the last little help was needed | yes, she was a giant among the mice of her land | no, the turnip jumped | yes, she ate it | A small one may tip the scale; and the cat had to ask her.
+build: Put the words in order.
+  Посадил дед репку. | Pasadíl dyet ryépku | Grandpa planted a turnip.
+talk: The sofa
+  Ivan: Не могу сдвинуть диван! | Ni magú zdvínut’ diván! | I can't move the sofa!
+  Masha: Зови мышку. | Zaví mýshku | Call the mouse.
+
+= Kolobok | Я от дедушки ушёл. | texts
+voc: In the tale
+  колобок | kalabók | little round loaf
+  катиться | katítsa | to roll
+  заяц | záyats | hare
+  волк | volk | wolf
+  медведь | midvyét’ | bear
+  лиса | lisá | fox
+  хитрый | khítryy | sly
+  проглотить | praglatít’ | to swallow
+read: The round loaf, retold
+  Старуха испекла колобок и положила на окно. Он полежал, полежал — и покатился. | Starúkha ispiklá kalabók i palazhýla na aknó. On palizhál, palizhál — i pakatílsya | The old woman baked a round loaf and laid it on the window sill. It lay and lay, and rolled away.
+  Навстречу заяц: «Колобок, я тебя съем!» — «Не ешь меня, я тебе песенку спою». | Nafstryéchu záyats: “Kalabók, ya tibyá s’yom!” — “Ni yesh minyá, ya tibyé pyésinku spayú” | A hare comes toward it: “Round loaf, I'll eat you!” “Don't eat me, I'll sing you a little song.”
+  «Я от дедушки ушёл, я от бабушки ушёл, а от тебя, заяц, и подавно уйду!» | “Ya at dyédushki ushól, ya at bábushki ushól, a at tibyá, záyats, i padávna uydú!” | “I got away from Grandpa, I got away from Grandma, and from you, hare, I'll surely get away!”
+  Так он ушёл и от волка, и от медведя. | Tak on ushól i at vólka, i at midvyédya | So it got away from the wolf, too, and from the bear.
+  А лиса сказала: «Какая славная песенка! Сядь мне на нос и спой ещё разок». Колобок прыгнул лисе на нос... | A lisá skazála: “Kakáya slávnaya pyésinka! Syat’ mnye na nos i spoy yishchó razók”. Kalabók prýgnul lísye na nos | But the fox said: “What a fine little song! Sit on my nose and sing it once more.” The round loaf jumped onto the fox's nose...
+order: Whom does it meet?
+  заяц
+  волк
+  медведь
+  лиса
+match: Match the animal and its way.
+  заяц = says at once: I'll eat you
+  волк = says the same, in a deeper voice
+  лиса = praises first
+  колобок = boasts
+gap: Choose the word.
+  Я от [дедушки] ушёл. | дедушке | дедушка = I got away from Grandpa.
+  Сядь мне на [нос] и спой. | носу | носом = Sit on my nose and sing.
+sort: Strength or flattery?
+  Strength: волк ; медведь
+  Flattery: лиса
+? What is the undoing of the round loaf? | praise of its song | the speed of the hare | the weight of the bear | Grandma's window | He who is praised comes closer.
+build: Put the words in order.
+  Я от бабушки ушёл. | Ya at bábushki ushól | I got away from Grandma.
+talk: At the gate
+  Mama: Куда ты? | Kudá ty? | Where are you going?
+  Dima: Я от бабушки ушёл, я от дедушки ушёл... | Ya at bábushki ushól, ya at dyédushki ushól | I got away from Grandma, I got away from Grandpa...
+  Mama: Ужинать, Колобок! | Úzhynat’, Kalabók! | Supper, Kolobok!
+
+= Morozko | The kind and the greedy. | texts
+voc: In the tale
+  мачеха | máchikha | stepmother
+  падчерица | pátchiritsa | stepdaughter
+  ёлка | yólka | fir tree
+  вежливо | vyézhliva | politely
+  шуба | shúba | fur coat
+  сундук | sundúk | chest
+  замёрзнуть | zamyórznut’ | to freeze
+read: Father Frost of the forest, retold
+  Мачеха велела отвезти падчерицу в лес, в мороз. | Máchikha vilyéla atvistí pátchiritsu v lyes, v marós | A stepmother ordered her stepdaughter to be taken to the forest in the frost.
+  Девушка сидит под ёлкой, дрожит. По веткам прыгает Морозко: «Тепло ли тебе, девица? Тепло ли тебе, красная?» | Dyévushka sidít pad yólkay, drazhýt. Pa vyétkam prýgayit Maróska: “Tipló li tibyé, dyévitsa? Tipló li tibyé, krásnaya?” | The girl sits under a fir, shivering. In the branches leaps Morozko: “Are you warm, maiden? Are you warm, fair one?”
+  «Тепло, батюшка», — отвечает она, чуть дыша. | “Tipló, bátyushka”, — atvicháyit aná, chut’ dyshá | “Warm, little father,” she answers, hardly breathing.
+  Морозко пожалел её и подарил шубу и сундук с подарками. | Maróska pazhalyél yiyó i padaríl shúbu i sundúk s padárkami | Morozko took pity on her and gave her a fur coat and a chest of gifts.
+  Мачеха послала свою дочь. Та отвечала грубо — и вернулась ни с чем. | Máchikha paslála svayú doch’. Ta atvichála grúba — i virnúlas’ ni s chem | The stepmother sent her own daughter. She answered rudely, and came back with nothing.
+order: Put the tale in order.
+  Падчерица в лесу.
+  Морозко спрашивает.
+  Она отвечает вежливо.
+  Она получает подарки.
+  Мачеха посылает дочь.
+match: Match person and trait.
+  падчерица = терпеливая
+  мачеха = злая
+  дочь мачехи = грубая
+  Морозко = строгий, но справедливый
+gap: Choose the word.
+  [Тепло] ли тебе, девица? | Тёплый | Теплее всех = Are you warm, maiden?
+  Она вернулась ни с [чем]. | что | кем = She came back with nothing.
+sort: красная in old language: beautiful or red?
+  Beautiful: красная девица ; Красная площадь
+  Red: красная шапка ; красное яблоко
+? Red Square was at first | Beautiful Square | the square of bricks | the Square of Fire | a market for apples | красный once meant beautiful.
+build: Put the words in order.
+  Тепло ли тебе, девица? | Tipló li tibyé, dyévitsa? | Are you warm, maiden?
+talk: At the bus stop
+  Viktor: Тепло ли тебе? | Tipló li tibyé? | Are you warm?
+  Lena: Тепло, батюшка. Где автобус? | Tipló, bátyushka. Gdye aftóbus? | Warm, little father. Where is the bus?
+
+= Look back: how tales are built | Three times, and then. | texts
+voc: How tales work
+  повтор | paftór | repetition
+  испытание | ispytániye | trial, test
+  награда | nagráda | reward
+  герой | giróy | hero
+  обман | abmán | trick, deceit
+  мораль | marál’ | moral
+match: Match tale and idea.
+  Репка = together we can
+  Колобок = beware of praise
+  Морозко = politeness in hardship is rewarded
+  Курочка Ряба = what is broken can be comforted
+order: The rule of three.
+  первый брат пробует
+  второй брат пробует
+  третий брат, дурак, пробует
+  и ему везёт
+gap: Choose the word.
+  В сказках всё происходит [три] раза. | пять | два = In tales everything happens three times.
+  Третий сын был [дурак]. | дурака | дураком = The third son was a fool.
+sort: Would a tale say it?
+  Yes: за синими морями ; Иван-царевич ; избушка на курьих ножках
+  No: 14 сентября ; гражданин Петров
+read: A beginning in the old tone, made here
+  Жил-был портной, и была у него одна игла. | Zhyl-byl partnóy, i bylá u nivó adná iglá | Once upon a time there was a tailor, and he had one needle.
+  Днём она шила, а ночью рассказывала сказки. | Dnyom aná shýla, a nóch’yu rasskázyvala skáski | By day it sewed, and at night it told tales.
+build: Put the words in order.
+  Избушка стоит на курьих ножках. | Izbúshka staít na kúr’ikh nóshkakh | The hut stands on chicken legs.
+? Ivan the Fool wins because he | is kind and not afraid of work nor of being laughed at | is the strongest, richest and oldest of the three brothers | reads many books | has a horse | His brothers count; he shares his bread.
+talk: The three brothers
+  Masha: Почему третий всегда дурак? | Pachimú tryétiy fsigdá durák? | Why is the third always a fool?
+  Dedushka: Потому что рассказывают первые два. | Patamú shto rasskázyvayut pyérvyye dva | Because the first two do the telling.
+
+= Krylov: crow and fox | Ворона и Лисица. | texts
+Ivan **Krylov** (1769–1844), a stout, lazy and very wise librarian in Petersburg, wrote some two hundred fables in verse. Many lines became proverbs.
+voc: In the fable
+  лесть | lyest’ | flattery
+  вредный | vryédnyy | harmful
+  кусочек сыру | kusóchik sýru | a little piece of cheese
+  каркнуть | kárknut’ | to caw
+  плутовка | plutófka | trickster (she)
+  выпасть | výpast’ | to fall out
+read: The Crow and the Fox (1808), lines
+  Уж сколько раз твердили миру, / что лесть гнусна, вредна; но только всё не впрок, | Ush skól’ka ras tvirdíli míru, / shto lyest’ gnusná, vridná; no tól’ka fsyo ni fprok, | How many times has the world been told that flattery is vile and harmful; but all to no use,
+  и в сердце льстец всегда отыщет уголок. | i f syértse l’styets fsigdá atýshchit ugalók | and in the heart the flatterer will always find a little corner.
+  Вороне где-то бог послал кусочек сыру... | Varónye gdye-to bokh paslál kusóchik sýru | God sent a crow, somewhere, a little piece of cheese...
+  Лисица хвалит её перья и просит спеть. Ворона каркнула во всё воронье горло — сыр выпал. (retold) | Lisítsa khválit yiyó pyér’ya i prósit spyet’. Varóna kárknula va fsyo varón’yó górla — syr výpal. (retold) | The fox praises her feathers and asks her to sing. The crow cawed with all her crow's throat, and the cheese fell out.
+order: Put the fable in order.
+  Ворона сидит с сыром.
+  Лисица её хвалит.
+  Ворона каркает.
+  Сыр падает.
+  Лисица убегает.
+match: Match the word and its picture.
+  льстец = one who praises to get something
+  уголок = a little corner in the heart
+  плутовка = the fox
+  сыр = what it was all about
+gap: Choose the word.
+  И в сердце льстец всегда отыщет [уголок]. | потолок | угол бы = And in the heart the flatterer will always find a little corner.
+  Вороне где-то бог послал кусочек [сыру]. | сыр | сыром = God sent a crow, somewhere, a little piece of cheese.
+sort: Kolobok and the crow: what do they share?
+  Shared: любят похвалу ; поют не вовремя
+  Only the crow: теряет сыр
+? The moral stands at the beginning, and says | people know it, and fall for it all the same | cheese is dangerous for birds and for foxes alike | never sing | foxes are bad | That is why the fable is never out of date.
+build: Put the words in order.
+  Лесть всегда находит уголок в сердце. | Lyest’ fsigdá nakhódit ugalók f syértse | Flattery always finds a little corner in the heart.
+talk: The pie
+  Dima: Бабушка, какие у тебя красивые очки! | Bábushka, kakíye u tibyá krasívyye achkí! | Grandma, what beautiful glasses you have!
+  Babushka: Пирог в кухне, лисица. | Pirók f kúkhnye, lisítsa | The pie is in the kitchen, you fox.
+
+= Krylov: dragonfly and ant | Стрекоза и Муравей. | texts
+voc: In the fable
+  стрекоза | strikazá | dragonfly
+  муравей | muravyéy | ant
+  попрыгунья | paprygún’ya | jumper, flighty one (she)
+  оглянуться | aglinútsa | to look around
+  плясать | plisát’ | to dance
+  кума | kumá | dear neighbor, godmother
+read: The Dragonfly and the Ant (1808), lines
+  Попрыгунья Стрекоза / лето красное пропела; | Paprygún’ya Strikazá / lyéta krásnaye prapyéla; | The flighty Dragonfly sang the whole fair summer away;
+  оглянуться не успела, / как зима катит в глаза. | aglinútsa ni uspyéla, / kak zimá kátit v glazá | before she could look around, winter was rolling into her face.
+  Она просит у Муравья еды и тепла до весны. «А что ты делала летом?» (retold) | Aná prósit u Murav’yá yidý i tiplá da visný. “A shto ty dyélala lyétam?” (retold) | She asks the Ant for food and warmth until spring. “And what did you do in summer?”
+  «Ты всё пела? это дело: / так поди же, попляши!» | “Ty fsyo pyéla? éta dyéla: / tak padí zhe, paplishý!” | “You sang all the time? A fine thing: now go and dance!”
+order: Put the fable in order.
+  Стрекоза поёт всё лето.
+  Приходит зима.
+  Она просит помощи.
+  Муравей отказывает.
+match: Match animal and word.
+  Стрекоза = пела
+  Муравей = работал
+  зима = катит в глаза
+  лето = красное
+gap: Choose the verb.
+  Лето красное [пропела]. | пропел | пела бы = She sang the whole fair summer away.
+  Так поди же, [попляши]! | плясал | пляска = Now go and dance!
+sort: Whom do you pity, whom do you call right?
+  Right, by the rules: Муравей
+  Cold and hungry: Стрекоза
+? пропела with про- says that the summer was | sung away to the last day | short of songs and of sunshine | too hot | begun with a song | про-: through and through.
+build: Put the words in order.
+  Попрыгунья Стрекоза лето красное пропела. | Paprygún’ya Strikazá lyéta krásnaye prapyéla | The flighty Dragonfly sang the whole fair summer away.
+talk: September
+  Uchitel: Что ты делал летом? | Shto ty dyélal lyétam? | What did you do in summer?
+  Dima: Пел. | Pyel | I sang.
+  Uchitel: А теперь попляши у доски. | A tipyér’ paplishý u daskí | And now dance at the blackboard.
+
+= Krylov: swan, crayfish and pike | А воз и ныне там. | texts
+voc: In the fable
+  лебедь | lyébit’ | swan
+  рак | rak | crayfish
+  щука | shchúka | pike
+  воз | vos | cartload
+  товарищ | tavárishch | comrade
+  согласье | saglás’ye | agreement, harmony
+  пятиться | pyátitsa | to back up
+read: Swan, Pike and Crayfish (1814), lines
+  Когда в товарищах согласья нет, / на лад их дело не пойдёт... | Kagdá f tavárishchakh saglás’ya nyet, / na lat ikh dyéla ni paydyót | When comrades do not agree, their work will not go well...
+  Лебедь рвётся в облака, Рак пятится назад, а Щука тянет в воду. | Lyébit’ rvyótsa v ablaká, Rak pyátitsa nazát, a Shchúka tyánit v vódu | The Swan strains toward the clouds, the Crayfish backs up, and the Pike pulls into the water.
+  Кто виноват из них, кто прав — судить не нам; / да только воз и ныне там. | Kto vinavát is nikh, kto praf — sudít’ ni nam; / da tól’ka vos i nýnye tam | Who of them is to blame, who is right is not for us to judge; only, the cart is still there today.
+match: Match animal and direction.
+  Лебедь = вверх, в облака
+  Рак = назад
+  Щука = в воду
+  воз = никуда
+order: Put the fable in order.
+  Трое берутся за дело.
+  Каждый тянет в свою сторону.
+  Воз стоит.
+  Мораль знают все.
+gap: Choose the word.
+  Когда в товарищах [согласья] нет, на лад их дело не пойдёт. | согласие | согласен = When comrades do not agree, their work will not go well.
+  Да только [воз] и ныне там. | вёз | лес = Only, the cart is still there today.
+sort: Репка or this fable?
+  Репка: тянут вместе
+  Fable: тянут в разные стороны
+? Is any of the three lazy? | no, all pull with all their might | yes, the crayfish, who only goes backward | yes, the swan | all three | Effort is not the trouble; direction is.
+build: Put the words in order.
+  Рак пятится назад, а Щука тянет в воду. | Rak pyátitsa nazát, a Shchúka tyánit v vódu | The Crayfish backs up, and the Pike pulls into the water.
+talk: The meeting
+  Viktor: Ну что, решили? | Nu shto, rishýli? | Well, have we decided?
+  Olga: Я — лебедь, вы — рак. | Ya — lyébit’, vy — rak | I am a swan, you are a crayfish.
+  Viktor: А щука? | A shchúka? | And the pike?
+  Olga: Щука на обеде. | Shchúka na abyédye | The pike is at lunch.
+
+= Pushkin: fisherman and fish | Сказка о рыбаке и рыбке. | texts
+Alexander **Pushkin** (1799–1837) heard tales from his nurse, Arina Rodionovna. This one he wrote in verse in 1833.
+voc: In the tale
+  рыбак | rybák | fisherman
+  золотая рыбка | zalatáya rýpka | golden fish
+  корыто | karýta | trough, washtub
+  разбитый | razbítyy | broken
+  невод | nyévat | fishing net
+  ворчать | varchát’ | to grumble
+  царица | tsarítsa | tsaritsa, queen
+read: The beginning
+  Жил старик со своею старухой / у самого синего моря... | Zhyl starík sa svayéyu starúkhay / u sámava síniva mórya | There lived an old man with his old woman by the very blue sea...
+  Поймал он золотую рыбку и отпустил её без выкупа. (retold) | Paymál on zalatúyu rýpku i atpustíl yiyó biz výkupa. (retold) | He caught a golden fish and let it go without ransom.
+read: The wishes, retold
+  Старуха захотела новое корыто. Потом избу. Потом стать дворянкой. Потом царицей. | Starúkha zakhatyéla nóvaye karýta. Patóm izbú. Patóm stat’ dvaryánkay. Patóm tsarítsey | The old woman wanted a new trough. Then a house. Then to become a noblewoman. Then a queen.
+  Каждый раз старик шёл к морю, и каждый раз море было темнее. | Kázhdyy ras starík shol k móryu, i kázhdyy ras mórye býla timnyéye | Each time the old man went to the sea, and each time the sea was darker.
+  Наконец она захотела быть владычицей морскою, чтобы рыбка ей служила. | Nakanyéts aná zakhatyéla byt’ vladýchitsey marskóyu, shtóby rýpka yey sluzhýla | In the end she wanted to be mistress of the sea, and the fish to serve her.
+  Рыбка ничего не сказала и ушла в глубокое море. | Rýpka nichivó ni skazála i ushlá v glubókaye mórye | The fish said nothing and went into the deep sea.
+  Старик вернулся: на пороге сидит его старуха, / а пред нею разбитое корыто. | Starík virnúlsya: na parógye sidít yivó starúkha, / a prid nyéyu razbítaye karýta | The old man came back: on the threshold sits his old woman, and before her a broken trough.
+order: The wishes.
+  новое корыто
+  изба
+  дворянка
+  царица
+  владычица морская
+match: Match wish and sea.
+  корыто = море слегка разыгралось
+  изба = помутилось синее море
+  царица = почернело синее море
+  владычица морская = чёрная буря
+gap: Choose the word.
+  Жил старик со своею [старухой]. | старуха | старуху = There lived an old man with his old woman.
+  А пред нею разбитое [корыто]. | корыта | корытом = And before her a broken trough.
+sort: When does one say «остаться у разбитого корыта»?
+  Fits: потерял всё из-за жадности
+  Does not fit: выиграл приз ; купил новое корыто
+? Who is really punished? | greed: it ends where it began | the old man, who was too kind | the fish | the sea | Back to the broken trough.
+build: Put the words in order.
+  Жил старик у самого синего моря. | Zhyl starík u sámava síniva mórya | There lived an old man by the very blue sea.
+talk: Three wishes
+  Masha: Что бы ты попросил у рыбки? | Shto by ty paprasíl u rýpki? | What would you ask the fish for?
+  Sasha: Целое корыто. И всё. | Tsélaye karýta. I fsyo | A whole trough. And that's all.
+
+= Look back: the fable workshop | Write your own moral. | texts
+voc: In the workshop
+  басня | básnya | fable
+  намёк | namyók | hint
+  порок | parók | vice
+  хвастаться | khvástatsa | to boast
+  осёл | asyól | donkey
+  остроумный | astraúmnyy | witty
+read: A fable made for this lesson
+  Чайник хвалился перед Ложкой: «Без меня нет чая!» | Cháynik khvalílsya pyérit Lóshkay: “Biz minyá nyet cháya!” | The Teapot boasted to the Spoon: “Without me there is no tea!”
+  «Без меня он не сладкий», — сказала Ложка. | “Biz minyá on ni slátkiy”, — skazála Lóshka | “Without me it is not sweet,” said the Spoon.
+  Пока они спорили, Хозяин выпил воды и ушёл на работу. | Paká aní spórili, Khazyáin výpil vódy i ushól na rabótu | While they argued, the Master drank some water and went to work.
+match: Match animal and its role in fables.
+  лиса = хитрость
+  осёл = упрямство
+  волк = сила
+  муравей = труд
+order: Making a fable.
+  выбрать слабость людей
+  дать её зверю или вещи
+  устроить встречу
+  закончить одной строкой
+gap: Choose the word.
+  «Сказка ложь, да в ней [намёк]!» | замок | носок = “The tale is a lie, but in it there is a hint!” (Pushkin)
+  Он любит [хвастаться]. | хвастает | хвастался бы = He likes to boast.
+sort: Moral said aloud or left to the reader?
+  Aloud: Когда в товарищах согласья нет…
+  Left: Хозяин выпил воды и ушёл на работу. ; Воз и ныне там.
+build: Put the words in order.
+  Сказка ложь, да в ней намёк. | Skáska losh, da v nyey namyók | The tale is a lie, but in it there is a hint.
+? What is the moral of Teapot and Spoon? | while the proud argue, life goes on without them | tea needs sugar, a spoon and a good strong pot | water is healthy | go to work early | Let the reader say it.
+talk: The moral
+  Dima: А какая тут мораль? | A kakáya tut marál’? | And what is the moral here?
+  Babushka: Мойте посуду вовремя. | Móytye pasúdu vóvrimya | Wash your dishes on time.
+
+= Gogol: a shocking piece of news | К нам едет ревизор. | texts
+Nikolai **Gogol** (1809–1852), born in Ukraine, looks at small towns and small people until they become huge and strange. *The Government Inspector* was first played in 1836.
+voc: In the play
+  ревизор | rivizór | government inspector
+  городничий | garadníchiy | mayor (old)
+  пренеприятный | prinipriyátnyy | most unpleasant
+  известие | izvyéstiye | piece of news
+  чиновник | chinóvnik | official
+  взятка | vzyátka | bribe
+  принимать за | prinimát’ za | to take for
+read: The first line
+  «Я пригласил вас, господа, с тем чтобы сообщить вам пренеприятное известие: к нам едет ревизор». | “Ya priglasíl vas, gaspadá, s tyem shtóby saapshchít’ vam prinipriyátnaye izvyéstiye: k nam yédit rivizór” | “I have invited you, gentlemen, in order to tell you a most unpleasant piece of news: an inspector is on his way to us.”
+read: What happens, retold
+  В гостинице живёт молодой человек без денег, Хлестаков. Чиновники принимают его за ревизора. | V gastínitse zhyvyót maladóy chilavyék biz dyénik, Khlistakóf. Chinóvniki prinimáyut yivó za rivizóra | At the inn lives a young man without money, Khlestakov. The officials take him for the inspector.
+  Все дают ему деньги «взаймы», и он врёт всё больше и больше. | Fsye dayút yimú dyén’gi “vzaymý”, i on vryot fsyo ból’she i ból’she | Everybody “lends” him money, and he lies more and more.
+  Он уезжает. И тут приходит жандарм: настоящий ревизор приехал. | On uyizzháyit. I tut prikhódit zhandárm: nastayáshchiy rivizór priyékhal | He leaves. And then a gendarme comes: the real inspector has arrived.
+order: Put the play in order.
+  Городничий сообщает известие.
+  Хлестакова принимают за ревизора.
+  Он берёт деньги и уезжает.
+  Приехал настоящий ревизор.
+match: Match person and trait.
+  Хлестаков = врёт и сам себе верит
+  городничий = боится и берёт взятки
+  чиновники = дают деньги
+  настоящий ревизор = его мы не видим
+gap: Choose the word.
+  К нам едет [ревизор]. | ревизора | ревизором = An inspector is on his way to us.
+  Его приняли [за] ревизора. | на | от = They took him for the inspector.
+sort: Who deceives?
+  By plan: чиновники
+  By accident: Хлестаков
+? Why do they see an inspector in an empty young man? | fear and a bad conscience see what they expect | he has a good uniform and the papers of an inspector | he shows papers | he is their friend | At the end the mayor cries to the audience: what are you laughing at? At yourselves!
+build: Put the words in order.
+  К нам едет ревизор. | K nam yédit rivizór | An inspector is on his way to us.
+talk: At the office
+  Lena: К нам едет ревизор! | K nam yédit rivizór! | An inspector is on his way to us!
+  Ivan: Кто? | Kto? | Who?
+  Lena: Твоя мама. Убери носки. | Tvayá máma. Ubirí naskí | Your mother. Pick up your socks.
+
+= Gogol: the overcoat | Шинель. | texts
+voc: In the story
+  шинель | shynyél’ | overcoat (of officials, soldiers)
+  переписывать | piripísyvat’ | to copy
+  портной | partnóy | tailor
+  насмехаться | nasmikhátsa | to mock
+  обидеть | abídit’ | to hurt, to offend
+  украсть | ukrást’ | to steal
+  призрак | prízrak | ghost
+read: The Overcoat (1842), retold
+  Маленький чиновник Акакий Акакиевич всю жизнь переписывает бумаги и любит буквы. | Málin’kiy chinóvnik Akákiy Akakíyivich fsyu zhyzn’ piripísyvayit bumági i lyúbit búkvy | The little official Akaky Akakievich has copied papers all his life, and he loves the letters.
+  Его старая шинель просвечивает, как сетка. Портной говорит: только новая! | Yivó stáraya shynyél’ prasvyéchivayit, kak syétka. Partnóy gavarít: tól’ka nóvaya! | His old overcoat is as thin as a net. The tailor says: only a new one will do!
+  Он не пьёт вечером чаю, ходит на цыпочках, чтобы беречь подошвы, и собирает деньги. | On ni p’yot vyéchiram cháyu, khódit na tsýpachkakh, shtóby biryéch’ padóshvy, i sabiráyit dyén’gi | He drinks no tea in the evening, walks on tiptoe to spare his soles, and saves the money.
+  Один день он счастлив. В ту же ночь шинель отнимают. | Adín dyen’ on shchástlif. F tu zhe noch’ shynyél’ atnimáyut | For one day he is happy. That very night the coat is taken from him.
+  Никто не помогает ему. Он умирает, а по ночам призрак ищет шинель. | Niktó ni pamagáyit yimú. On umiráyit, a pa nachám prízrak íshchit shynyél’ | Nobody helps him. He dies, and at night a ghost looks for an overcoat.
+read: His only defense
+  «Оставьте меня, зачем вы меня обижаете?» | “Astáf’tye minyá, zachém vy minyá abizháyitye?” | “Leave me alone, why do you hurt me?”
+order: Put the story in order.
+  старая шинель
+  портной
+  новая шинель
+  ограбление
+  призрак
+match: Match thing and weight.
+  буквы = his quiet joy
+  шинель = warmth, dignity, a friend
+  «зачем вы меня обижаете?» = “I am your brother” sounds in it
+  призрак = justice too late
+gap: Choose the word.
+  Зачем вы меня [обижаете]? | обидел | обижаюсь = Why do you hurt me?
+  У него украли [шинель]. | шинели | шинелью = His overcoat was stolen.
+sort: Comic or sad?
+  Comic: имя Акакий Акакиевич ; любимые буквы
+  Sad: один счастливый день ; никто не помог
+? What did a young clerk hear in those few words, and never forget? | I am your brother | I am cold | I am poor | I am your boss | Gogol says so himself.
+build: Put the words in order.
+  Оставьте меня, зачем вы меня обижаете? | Astáf’tye minyá, zachém vy minyá abizháyitye? | Leave me alone, why do you hurt me?
+talk: The joke
+  Sasha: Смешной он, этот Иван. | Smishnóy on, état Iván | He is funny, that Ivan.
+  Masha: Прочитай «Шинель». | Prachitáy “Shynyél’” | Read The Overcoat.
+
+= Gogol: what Russian does not love | Птица-тройка. | texts
+voc: On the road
+  быстрая езда | býstraya yizdá | fast driving
+  тройка | tróyka | troika, carriage with three horses
+  степь | styep’ | steppe
+  ямщик | yimshchík | coachman
+  колокольчик | kalakól’chik | little bell
+  простор | prastór | wide open space
+read: From Dead Souls (1842)
+  И какой же русский не любит быстрой езды? | I kakóy zhe rússkiy ni lyúbit býstray yizdý? | And what Russian does not love fast driving?
+  Эх, тройка! птица тройка, кто тебя выдумал? | Ekh, tróyka! ptítsa tróyka, kto tibyá výdumal? | Ah, troika, bird-troika, who invented you?
+  Русь, куда ж несёшься ты? дай ответ. Не даёт ответа. | Rus’, kudá sh nisyósh’sya ty? day atvyét. Ni dayót atvyéta | Rus, where are you rushing to? Give an answer. She gives no answer.
+order: How the picture grows.
+  коляска на дороге
+  быстрая езда
+  птица-тройка
+  вся страна летит
+match: Match the means and the line.
+  a question to all = И какой же русский не любит…
+  a cry = Эх, тройка!
+  a country spoken to = Русь, куда ж несёшься ты?
+  silence = Не даёт ответа.
+gap: Choose the form.
+  И какой же русский не любит быстрой [езды]? | езду | ездой = And what Russian does not love fast driving?
+  Не даёт [ответа]. | ответу | ответом = She gives no answer.
+sort: After не, which case here?
+  Genitive: не любит езды ; не даёт ответа
+  Accusative without не: любит езду
+? Who sits in the flying carriage? | Chichikov, a swindler | the tsar, on his way to war | Gogol | a prince | That is why the question is so uneasy.
+build: Put the words in order.
+  Кто тебя выдумал, птица-тройка? | Kto tibyá výdumal, ptítsa-tróyka? | Who invented you, bird-troika?
+talk: In the taxi
+  Tom: Потише, пожалуйста! | Patíshe, pazhálsta! | A bit slower, please!
+  Taksist: И какой же русский... | I kakóy zhe rússkiy | And what Russian...
+  Tom: Я американец! | Ya amirikánits! | I am an American!
+
+= Turgenev: the sparrow | Воробей. | texts
+Ivan **Turgenev** (1818–1883) ended his life with *Poems in Prose*: one page, one moment.
+voc: In the piece
+  воробей | varabyéy | sparrow
+  гнездо | gnizdó | nest
+  охота | akhóta | hunt
+  собака | sabáka | dog
+  жертвовать собой | zhértvavat’ sabóy | to sacrifice oneself
+  сила | síla | force, strength
+  птенец | ptinyéts | fledgling
+read: The Sparrow (1878), retold
+  Я возвращался с охоты и шёл по аллее сада. Собака бежала впереди. | Ya vazvrashchálsya s akhóty i shol pa allyéye sáda. Sabáka bizhála fpiridí | I was returning from the hunt and walking along a garden avenue. The dog was running ahead.
+  Вдруг она остановилась: на дорожке сидел молодой воробей, упавший из гнезда. | Vdruk aná astanavílas’: na daróshkye sidyél maladóy varabyéy, upáfshyy is gnizdá | Suddenly it stopped: on the path sat a young sparrow fallen from the nest.
+  Собака медленно подходила к нему, когда с дерева камнем упал перед ней старый воробей. | Sabáka myédlinna patkhadíla k nimú, kagdá z dyériva kámnim upál pyérit nyey stáryy varabyéy | The dog was slowly going up to him when from a tree, like a stone, an old sparrow dropped in front of her.
+  Он дрожал от ужаса, но заслонял собой своё дитя. | On drazhál at úzhasa, no zaslanyál sabóy svayó dityá | He was trembling with terror, but he shielded his child with himself.
+  Мой Трезор остановился и отступил. Я ушёл, благоговея. | Moy Trizór astanavílsya i atstupíl. Ya ushól, blagagavyéya | My Trezor stopped and backed away. I went off, in reverence.
+order: Put the scene in order.
+  Собака находит птенца.
+  Старый воробей падает с дерева.
+  Он заслоняет птенца.
+  Собака отступает.
+match: Match who and how.
+  птенец = сидел неподвижно
+  старый воробей = дрожал, но не улетел
+  Трезор = отступил
+  охотник = снял бы шляпу
+gap: Choose the form.
+  Молодой воробей, [упавший] из гнезда. | упавшая | падать = A young sparrow fallen from the nest.
+  Он [заслонял] собой птенца. | заслонял ли | заслонить = He shielded the fledgling with himself.
+sort: Small or great?
+  Small: воробей ; гнездо
+  Great: смелость ; сила
+? What was stronger than the old bird's fear? | the force that threw him down from the safe branch | hunger | anger at the dog | the wish to sing | A page about parents.
+build: Put the words in order.
+  Старый воробей камнем упал с дерева. | Stáryy varabyéy kámnim upál z dyériva | The old sparrow dropped from the tree like a stone.
+talk: In the park
+  Dima: Смотри, воробьи! | Smatrí, varab’í! | Look, sparrows!
+  Babushka: Тише. Это родители. | Tíshe. Éta radítili | Hush. Those are parents.
+
+= Look back: the great, mighty language | Великий, могучий. | texts
+Turgenev lived long in France and Germany. In 1882, ill and far from home, he wrote this to his language.
+voc: In the piece
+  сомнение | samnyéniye | doubt
+  раздумье | razdúm’ye | thought, brooding
+  опора | apóra | support
+  великий | vilíkiy | great
+  могучий | magúchiy | mighty
+  правдивый | pravdívyy | truthful
+  свободный | svabódnyy | free
+read: The Russian Language (1882)
+  Во дни сомнений, во дни тягостных раздумий о судьбах моей родины, — | Va dni samnyéniy, va dni tyágastnykh razdúmiy a súd’bakh mayéy ródiny, — | In days of doubt, in days of heavy thoughts about the fate of my homeland,
+  ты один мне поддержка и опора, о великий, могучий, правдивый и свободный русский язык! | ty adín mnye paddyérshka i apóra, a vilíkiy, magúchiy, pravdívyy i svabódnyy rússkiy yizýk! | you alone are my stay and support, O great, mighty, truthful and free Russian language!
+order: The four words, in his order.
+  великий
+  могучий
+  правдивый
+  свободный
+match: Match author and mark.
+  Гоголь = laughter through tears
+  Тургенев = clear quiet pictures
+  Крылов = beasts who speak like neighbors
+  Афанасьев = gathers what the people tell
+gap: Choose the word.
+  Ты один мне поддержка и [опора]. | опера | пора = You alone are my stay and support.
+  О великий, могучий, [правдивый] и свободный русский язык! | правый | красивый = O great, mighty, truthful and free Russian language!
+sort: Which animals did we meet, and where?
+  Krylov: ворона ; муравей
+  Turgenev: воробей
+  Folk tale: колобок и лиса
+build: Put the words in order.
+  Ты один мне поддержка и опора. | Ty adín mnye paddyérshka i apóra | You alone are my stay and support.
+? People use «великий и могучий» today | for the Russian language, often with a smile | for the tsar only | for the Volga | for a football team | A learner may sigh it after a list of endings.
+talk: After the lesson
+  Tom: Шесть падежей, два вида... Великий и могучий! | Shest’ padizhéy, dva vída... Vilíkiy i magúchiy! | Six cases, two aspects... Great and mighty!
+  Nina: И свободный. | I svabódnyy | And free.
+  Tom: Это порядок слов. | Éta paryádak slof | That's the word order.
+
+= Tolstoy for children | Старик сажал яблони. | texts
+Leo **Tolstoy** (1828–1910), before and after his great novels, ran a school for peasant children and wrote reading books for them (1872 to 1875). Short words, no ornament.
+voc: In the pieces
+  сажать | sazhát’ | to plant
+  яблоня | yáblanya | apple tree
+  плод | plot | fruit
+  сливы | slívy | plums
+  косточка | kóstachka | pit, stone (of a fruit)
+  пересчитать | pirishchitát’ | to count over
+  покраснеть | pakrasnyét’ | to blush
+read: The old man and the apple trees
+  Старик сажал яблони. Ему сказали: «Зачем тебе эти яблони? Долго ждать с этих яблонь плода, и ты не съешь с них яблочка». | Starík sazhál yáblani. Yimú skazáli: “Zachém tibyé éti yáblani? Dólga zhdat’ s étikh yáblan’ pladá, i ty ni s’yesh s nikh yáblachka” | An old man was planting apple trees. They said to him: “What are these apple trees to you? It is long to wait for fruit from them, and you will not eat a single apple of them.”
+  Старик сказал: «Я не съем, другие съедят, мне спасибо скажут». | Starík skazál: “Ya ni s’yom, drugíye s’yidyát, mnye spasíba skázhut” | The old man said: “I won't eat them, others will, and they will thank me.”
+read: The pit, retold
+  Мать купила сливы и хотела дать их детям после обеда. Ваня никогда не ел слив и всё нюхал их. | Mat’ kupíla slívy i khatyéla dat’ ikh dyétim póslye abyéda. Ványa nikagdá ni yel slif i fsyo nyúkhal ikh | Mother bought plums and wanted to give them to the children after dinner. Vanya had never eaten plums and kept sniffing them.
+  Он не удержался и съел одну. За обедом отец спросил: «Не съел ли кто-нибудь одну сливу?» Все сказали: «Нет». Ваня покраснел и тоже сказал: «Нет». | On ni udirzhálsya i s’yel adnú. Za abyédam atyéts sprasíl: “Ni s’yel li kto-nibút’ adnú slívu?” Fsye skazáli: “Nyet”. Ványa pakrasnyél i tózhe skazál: “Nyet” | He could not resist and ate one. At dinner Father asked: “Has anyone eaten a plum?” All said: “No.” Vanya blushed and said no, too.
+  Отец сказал: «Беда в том, что в сливах есть косточки, и кто проглотит косточку, тот умрёт». | Atyéts skazál: “Bidá f tom, shto f slívakh yest’ kóstachki, i kto praglótit kóstachku, tot umryót” | Father said: “The trouble is that plums have pits, and he who swallows a pit will die.”
+  Ваня побледнел: «Нет, я косточку бросил за окошко». Все засмеялись, а Ваня заплакал. | Ványa pablidnyél: “Nyet, ya kóstachku brósil za akóshka”. Fsye zasmiyális’, a Ványa zaplákal | Vanya turned pale: “No, I threw the pit out of the window.” Everyone laughed, but Vanya began to cry.
+order: Put The Pit in order.
+  Мать купила сливы.
+  Ваня съел одну.
+  Отец спросил.
+  Отец рассказал о косточках.
+  Ваня сказал правду.
+match: Match face and moment.
+  покраснел = when he lied
+  побледнел = when he was afraid
+  заплакал = when all laughed
+  всё нюхал = before he took it
+gap: Choose the verb.
+  Я не съем, другие [съедят]. | съели | едят часто = I won't eat them, others will.
+  Ваня [покраснел] и сказал: «Нет». | краснел всегда | покраснеет = Vanya blushed and said: “No.”
+sort: For whom?
+  For oneself: съесть сливу
+  For others: посадить яблоню
+? Does Tolstoy tell us what to think of the father's trick? | no, he stops at the tears | yes, in the last line of all | yes, he praises it | no, he forgot | Everyone laughed, and Vanya cried: judge for yourself.
+build: Put the words in order.
+  Старик сажал яблони для других. | Starík sazhál yáblani dlya drugíkh | The old man planted apple trees for others.
+talk: In the garden
+  Dima: Дедушка, зачем ты сажаешь дуб? | Dyédushka, zachém ty sazháyish dup? | Grandpa, why are you planting an oak?
+  Dedushka: Чтобы ты спросил. | Shtóby ty sprasíl | So that you would ask.
+
+= Tolstoy: how much land? | Много ли человеку земли нужно. | texts
+voc: In the story
+  земля | zimlyá | land, earth
+  крестьянин | krist’yánin | peasant
+  жадность | zhádnast’ | greed
+  обойти | abaytí | to walk around
+  закат | zakát | sunset
+  холм | kholm | hill
+  могила | magíla | grave
+read: How Much Land Does a Man Need? (1886), retold
+  Крестьянин Пахом думает: «Было бы у меня земли вволю, я бы и самого чёрта не боялся». | Krist’yánin Pakhóm dúmayit: “Býla by u minyá zimlí vvólyu, ya by i sámava chórta ni bayálsya” | The peasant Pakhom thinks: “If I had enough land, I would not fear the devil himself.”
+  Башкиры говорят ему: сколько обойдёшь за день, столько и твоё. Но вернись до заката! | Bashkíry gavaryát yimú: skól’ka abaydyósh za dyen’, stól’ka i tvayó. No virnís’ da zakáta! | The Bashkirs tell him: as much as you walk around in a day is yours. But be back before sunset!
+  Он идёт и идёт: вот ещё лужок, вот ещё овражек. | On idyót i idyót: vot yishchó luzhók, vot yishchó avrázhyk | He walks and walks: one more meadow, one more hollow.
+  Солнце садится. Он бежит изо всех сил, падает у цели — и умирает. | Sóntse sadítsa. On bizhýt izó fsyekh sil, pádayit u tséli — i umiráyit | The sun is setting. He runs with all his strength, falls at the goal, and dies.
+  Работник выкопал ему могилу: три аршина земли. | Rabótnik výkapal yimú magílu: tri arshýna zimlí | His workman dug him a grave: three arshins of earth.
+order: Pakhom's day.
+  Он выходит на рассвете.
+  Он идёт всё дальше.
+  Солнце садится.
+  Он бежит.
+  Он падает у цели.
+match: Match word and weight.
+  вволю = enough, as much as one likes
+  ещё лужок = the little more
+  до заката = the limit
+  три аршина = the answer to the title
+gap: Choose the word.
+  Сколько [обойдёшь] за день, столько и твоё. | обошёл бы | обходить = As much as you walk around in a day is yours.
+  Много ли [человеку] земли нужно? | человек | человеком = How much land does a man need?
+sort: When could he have turned back?
+  In time: у первого холма ; в полдень
+  Too late: когда солнце село
+? Which earlier tale has the same bones? | the fisherman's wife and the golden fish | the turnip | Kolobok | The Sparrow | More, more, and the broken trough.
+build: Put the words in order.
+  Много ли человеку земли нужно? | Mnóga li chilavyéku zimlí núzhna? | How much land does a man need?
+talk: The apartment
+  Lena: Нам нужна ещё одна комната. | Nam nuzhná yishchó adná kómnata | We need one more room.
+  Ivan: И ещё лужок? | I yishchó luzhók? | And one more meadow?
+  Lena: Ты опять читал Толстого. | Ty apyát’ chitál Tólstava | You have been reading Tolstoy again.
+
+= Chekhov: thick and thin | Толстый и тонкий. | texts
+Anton **Chekhov** (1860–1904), a doctor, wrote hundreds of tiny stories before he was thirty. Nobody explains less.
+voc: In the story
+  толстый | tólstyy | fat, thick
+  тонкий | tónkiy | thin
+  приятель | priyátil’ | friend, pal
+  вокзал | vagzál | train station
+  чин | chin | rank
+  побледнеть | pablidnyét’ | to turn pale
+  ваше превосходительство | váshe privaskhadítil’stva | Your Excellency
+read: Fat and Thin (1883), retold
+  На вокзале встретились два приятеля: один толстый, другой тонкий. | Na vagzálye fstryétilis’ dva priyátilya: adín tólstyy, drugóy tónkiy | At the station two friends met: one fat, the other thin.
+  «Порфирий! Ты ли это? Голубчик мой!» — «Батюшки! Миша! Друг детства!» | “Parfíriy! Ty li éta? Galúpchik moy!” — “Bátyushki! Mísha! Druk dyétstva!” | “Porfiry! Is it you? My dear fellow!” “Goodness! Misha! Friend of my childhood!”
+  Они обнялись. Тонкий хвалился: он уже коллежский асессор. | Aní abnyális’. Tónkiy khvalílsya: on uzhé kallyéshskiy asyéssar | They embraced. The thin one boasted: he was already a collegiate assessor.
+  «А я уже до тайного дослужился... Две звезды имею», — сказал толстый. | “A ya uzhé da táynava dasluzhýlsya... Dvye zvizdý imyéyu”, — skazál tólstyy | “And I have already got to privy councilor... I have two stars,” said the fat one.
+  Тонкий вдруг побледнел, окаменел, сузился: «Я, ваше превосходительство... Очень приятно-с!» | Tónkiy vdruk pablidnyél, akaminyél, súzilsya: “Ya, váshe privaskhadítil’stva... Óchin’ priyátna-s!” | The thin one suddenly turned pale, turned to stone, shrank: “I, Your Excellency... most pleased, sir!”
+  Толстому стало тошно. Он отвернулся и подал на прощанье руку. | Tólstamu stála tóshna. On atvirnúlsya i padál na prashchán’ye rúku | The fat one felt sick. He turned away and gave his hand in farewell.
+order: Put the story in order.
+  Они встречаются.
+  Они обнимаются.
+  Толстый называет свой чин.
+  Тонкий кланяется.
+  Толстый отворачивается.
+match: Match words and distance.
+  Миша! Друг детства! = no distance
+  ты = friends
+  ваше превосходительство = a wall
+  приятно-с = the little -с of servants
+gap: Choose the word.
+  Тонкий вдруг [побледнел]. | побледнела | бледный был бы = The thin one suddenly turned pale.
+  На [вокзале] встретились два приятеля. | вокзал | вокзалом = At the station two friends met.
+sort: Before or after the word тайный?
+  Before: «Голубчик мой!» ; объятия
+  After: поклоны ; «ваше превосходительство»
+? Who destroys the friendship? | the thin one, by bowing | the fat one, by pride | the train, which comes too early | the wives | The fat one wanted his friend back.
+build: Put the words in order.
+  На вокзале встретились два приятеля. | Na vagzálye fstryétilis’ dva priyátilya | At the station two friends met.
+talk: The new boss
+  Ivan: Мы же учились вместе, Саша! | My zhe uchílis’ vmyéstye, Sásha! | But we went to school together, Sasha!
+  Sasha: Так точно, Иван Петрович. | Tak tóchna, Iván Pitróvich | Yes, sir, Ivan Petrovich.
+  Ivan: Опять Чехов... | Apyát’ Chékhaf | Chekhov again...
+
+= Chekhov: Vanka's letter | На деревню дедушке. | texts
+voc: In the story
+  сапожник | sapózhnik | shoemaker
+  письмо | pis’mó | letter
+  конверт | kanvyért | envelope
+  сирота | siratá | orphan
+  почтовый ящик | pashtóvyy yáshchik | mailbox
+  надежда | nadyézhda | hope
+  Рождество | Razhdistvó | Christmas
+read: Vanka (1886), retold
+  Девятилетний Ванька Жуков живёт в Москве у сапожника. Его бьют и плохо кормят. | Divitilyétniy Ván’ka Zhukóf zhyvyót v Maskvyé u sapózhnika. Yivó b’yut i plókha kórmit | Nine-year-old Vanka Zhukov lives in Moscow at a shoemaker's. He is beaten and badly fed.
+  В ночь под Рождество он пишет письмо: «Милый дедушка, Константин Макарыч! Возьми меня отсюда домой, на деревню!» | V noch’ pad Razhdistvó on píshyt pis’mó: “Mílyy dyédushka, Kanstantín Makárych! Vaz’mí minyá atsyúda damóy, na diryévnyu!” | On Christmas Eve he writes a letter: “Dear Grandfather, Konstantin Makarych! Take me away from here, home to the village!”
+  Он вспоминает, как они с дедом ходили в лес за ёлкой и как трещал мороз. | On fspamináyit, kak aní z dyédam khadíli v lyes za yólkay i kak trishchál marós | He remembers how he and his grandfather used to go to the forest for the New Year tree and how the frost crackled.
+  Ванька свернул письмо, положил в конверт и написал адрес: «На деревню дедушке». Подумал и прибавил: «Константину Макарычу». | Ván’ka svirnúl pis’mó, palazhýl f kanvyért i napisál ádris: “Na diryévnyu dyédushkye”. Padúmal i pribávil: “Kanstantínu Makárychu” | Vanka folded the letter, put it in an envelope and wrote the address: “To Grandfather in the village.” He thought and added: “To Konstantin Makarych.”
+  Он бросил письмо в ящик и заснул, убаюканный сладкими надеждами. | On brósil pis’mó v yáshchik i zasnúl, ubayúkannyy slátkimi nadyézhdami | He dropped the letter in the box and fell asleep, lulled by sweet hopes.
+order: Put the night in order.
+  Он достаёт бумагу.
+  Он пишет письмо.
+  Он пишет адрес.
+  Он бежит к ящику.
+  Он засыпает с надеждой.
+match: Match what Vanka knows and what we know.
+  Ванька = письмо дойдёт
+  читатель = адреса нет
+  дедушка = ничего не узнает
+  сон = единственный дом
+gap: Choose the form.
+  «На деревню [дедушке]». | дедушка | дедушкой = “To Grandfather in the village.”
+  Возьми меня [отсюда] домой! | сюда | здесь = Take me away from here, home!
+sort: Said or left unsaid by Chekhov?
+  Said: Он написал адрес. ; Он заснул.
+  Unsaid: Письмо не дойдёт.
+? Why is the ending sadder than any tears? | he is happy, and only we know better | he loses the letter | the dog barks | grandfather comes | Chekhov says nothing. He need not.
+build: Put the words in order.
+  Возьми меня отсюда домой! | Vaz’mí minyá atsyúda damóy! | Take me away from here, home!
+talk: At the post office
+  Tom: Какой адрес? | Kakóy ádris? | What address?
+  Dima: «На деревню дедушке». | “Na diryévnyu dyédushkye” | “To Grandfather in the village.”
+  Tom: Так не дойдёт. | Tak ni daydyót | It won't get there like that.
+  Dima: Знаю. Поэтому я поеду сам. | Znáyu. Paétamu ya payédu sam | I know. That's why I'll go myself.
+
+= Look back: the night train | Everyone from this month. | texts
+> A story made for this lesson.
+voc: In the story
+  купе | kupyé | compartment
+  проводница | pravadnítsa | conductor (woman)
+  попутчик | papútchik | fellow traveler
+  полка | pólka | berth; shelf
+  сойти | saytí | to get off
+read: Compartment number five
+  В пятом купе ночного поезда ехали четверо. | F pyátam kupyé nachnóva póyizda yékhali chétvira | In compartment five of the night train four people were traveling.
+  Худой чиновник в новой шинели держал её обеими руками. | Khudóy chinóvnik v nóvay shynyéli dirzhál yiyó abyéimi rukámi | A thin official in a new overcoat held on to it with both hands.
+  Старик вёз маленькие яблони. Лиса в платке хвалила песни круглого попутчика. | Starík vyos málin’kiye yáblani. Lisá f platkyé khvalíla pyésni krúglava papútchika | An old man was taking along little apple trees. A fox in a headscarf was praising the songs of a round fellow traveler.
+  «Не садитесь ей на нос», — тихо сказал старик. | “Ni sadítis’ yey na nos”, — tíkha skazál starík | “Don't sit on her nose,” said the old man quietly.
+  Ночью мальчик в коридоре спросил проводницу, далеко ли до деревни. «До какой?» — «До дедушкиной». | Nóch’yu mál’chik f karidórye sprasíl pravadnítsu, dalikó li da diryévni. “Da kakóy?” — “Da dyédushkinay” | In the night a boy in the corridor asked the conductor if it was far to the village. “Which one?” “Grandfather's.”
+  Она посмотрела на него, остановила поезд в поле и сказала: «Вот она. Беги, он ждёт». | Aná pasmatryéla na nivó, astanavíla póyist f pólye i skazála: “Vot aná. Bigí, on zhdyot” | She looked at him, stopped the train in the middle of a field and said: “This is it. Run, he is waiting.”
+match: Match passenger and author.
+  чиновник в шинели = Гоголь
+  старик с яблонями = Толстой
+  круглый попутчик = народная сказка
+  мальчик = Чехов
+order: The night.
+  Они садятся в купе.
+  Лиса хвалит песни.
+  Старик предупреждает.
+  Мальчик спрашивает дорогу.
+  Поезд останавливается в поле.
+gap: Choose the form.
+  Он держал шинель обеими [руками]. | руки | рукам = He held the coat with both hands.
+  Далеко ли до [деревни]? | деревня | деревню = Is it far to the village?
+sort: Saved in this story or not?
+  Saved: мальчик ; колобок
+  Keeps his coat: чиновник
+? What does this story do that Chekhov would not? | it gives Vanka his grandfather | it has a train | it uses short sentences | it takes place at night | A reader may wish. An author may refuse.
+build: Put the words in order.
+  Беги, он ждёт тебя. | Bigí, on zhdyot tibyá | Run, he is waiting for you.
