@@ -1,0 +1,502 @@
+= Why the command line | Meet the shell.
+Most servers in the world run **Linux**, and most of them have no screen and no mouse. You work with them by typing commands into a **shell**. A command has a name, often some options that begin with `-`, and the things it should work on. In `ls -l /var/log`, `ls` is the command, `-l` the option and `/var/log` the place.
+match: Name the parts.
+  `ls` = the command: list what is in a folder
+  `-l` = an option: show details
+  `/var/log` = the folder that is meant
+  `$` at the start of the line = the shell waits for a command from a normal user
+sort: What is better for the task?
+  Command line: change the same setting on 50 servers ; search a log with a million lines ; work on a server far away
+  Windows and mouse: draw a plan of a network ; lay out a report
+> How can you practice? On Windows, install the Windows Subsystem for Linux. On a Mac, open the Terminal. Or install a Linux system in a virtual machine, where nothing can break.
+order: You meet a command that you do not know.
+  Do not run it yet
+  Read its manual with `man` or its help with `--help`
+  Find out whether it only reads, or changes something
+  Try it on a practice system
+  Then use it where you need it
+? A prompt ends with `#` and not with `$`. What does that mean? | You are the administrator, called root | The command that you typed has failed | The computer is waiting for a comment | The disk of the computer is nearly full | Be careful: root may do everything, and nobody asks “Are you sure?”
+? You find a command on a website that “fixes everything”. What do you do? | Understand each part before running it | Run it as root, so that it surely works | Run it twice to be certain of the result | Send it on to a colleague for a first try | Commands from strangers can delete files or open doors.
+
+= Moving around | Find your way through folders.
+All files hang in one tree that begins at `/`. A path that starts with `/` is **absolute**: it is the same from everywhere. Other paths are **relative** to the place where you are now. `..` is the folder above, `.` is this folder, and `~` is your home folder.
+|Folder|What is in it?
+|`/etc`|settings
+|`/var/log`|log files
+|`/home`|the users' own folders
+|`/tmp`|temporary files of everybody
+|`/usr/bin`|programs
+match: What does each command do?
+  `pwd` = tells you where you are
+  `cd /etc` = goes to the folder with the settings
+  `cd ..` = goes up one folder
+  `ls -la` = lists everything, hidden files too
+sort: Absolute or relative?
+  Absolute: `/var/log/auth.log` ; `/etc/ssh`
+  Relative: `logs/today.txt` ; `../reports` ; `./check.sh`
+order: You are in `/home/mona` and want to see yesterday's file in `/home/mona/work/logs`.
+  `pwd` to see where you are
+  `cd work`
+  `cd logs`
+  `ls -l` to see the files with their dates
+  `less` and the name of the file to read it
+? Where do you look first when a service behaves strangely? | In `/var/log` | In `/usr/bin`, among the programs | In `/home`, in the folders of the users | In `/tmp`, among the temporary files | That is where most services write what they do.
+? Why is `/tmp` interesting for an investigator? | Everyone may write there, harmful programs too | The passwords of all users are kept there | It is the only folder that is never deleted | The system itself is started from there | Attackers often put their files where any process may write.
+
+= Reading and creating files | Look into files without changing them.
+An analyst mostly **reads**. Some commands cannot change anything, so they are safe. Others overwrite without asking.
+|Command|What it does
+|`cat file`|shows the whole file
+|`less file`|shows it page by page, `q` ends it
+|`head -n 20 file`|the first 20 lines
+|`tail -f file`|the end, and new lines as they come
+|`cp a b`|copies
+|`mv a b`|moves or renames
+|`rm a`|deletes, without a wastebasket
+sort: Does it only read, or can it destroy something?
+  Only reads: `cat notes.txt` ; `less /var/log/syslog` ; `tail -f access.log`
+  Can destroy: `rm report.txt` ; `mv new.txt report.txt` if `report.txt` exists ; `echo hi > report.txt`
+match: Which command fits?
+  Watch a log while somebody logs in = `tail -f`
+  Read a long file in peace = `less`
+  See only the beginning = `head`
+  Make a copy before you change something = `cp`
+> `>` writes the output of a command into a file and replaces what was there. `>>` adds it to the end.
+spot: Which steps are wrong when you secure a log as evidence?
+  Copy the file to another place first.
+  * Open the original in an editor and save it. :: That changes the file and its time.
+  Write down when and from where you copied it.
+  * Delete the original, since you have a copy. :: The original may be needed as evidence.
+? What is the difference between `>` and `>>`? | The first replaces, the second adds | The first adds, the second replaces | The first is for text, the second for numbers | The second is only allowed for the administrator | One character decides whether yesterday's results survive.
+? You deleted a file with `rm`. Where is it now? | Gone, and only a backup helps | In the wastebasket of the desktop | In `/tmp` for the next 30 days | In the folder above, with another name | So first `ls`, then `rm`.
+
+= Searching | Find files and lines.
+`grep` searches **inside** files, `find` searches **for** files. With the pipe `|`, the output of one command becomes the input of the next. So small tools become a large one.
+match: What does each command find?
+  `grep "Failed" auth.log` = lines that contain the word Failed
+  `grep -i error app.log` = lines with error, in capital or small letters
+  `grep -c "Failed" auth.log` = how many lines contain it
+  `find /etc -name "*.conf"` = files whose names end in .conf
+order: `cat auth.log | grep Failed | sort | uniq -c`. What happens?
+  The log is read
+  Only the lines with Failed go on
+  Equal lines are put next to each other
+  Equal lines are counted and shown once
+sort: `grep` or `find`?
+  `grep`: which file contains the word “password”? ; on how many lines does this address occur?
+  `find`: which files were changed today? ; where is the file `sshd_config`?
+? Why must `sort` come before `uniq -c`? | `uniq` only notices equal lines that follow each other | `uniq` cannot read a file that is larger than one page | `sort` removes the lines that contain mistakes | `uniq` would otherwise delete the original log | So the equal lines must be brought together first.
+? You search a whole server for files with passwords in plain text. When is that allowed? | When it is part of your task and agreed | Always, since searching does not change a thing | When you are logged in as the administrator | When you delete the results afterwards | Technically possible does not mean permitted.
+
+= Look back: first commands | Solve small tasks on the command line.
+match: Which command answers the question?
+  Where am I? = `pwd`
+  What is in this folder, with details? = `ls -l`
+  What were the last 50 entries? = `tail -n 50 app.log`
+  Which files end in .bak? = `find . -name "*.bak"`
+order: You want to know which address failed most often to log in.
+  Copy the log to your work folder
+  Filter the lines with failed logins
+  Take only the address from each line
+  Sort and count the addresses
+  Put the largest number at the top
+sort: How careful must you be?
+  Harmless: `ls` ; `cat` ; `grep`
+  Think first: `rm` ; `mv` ; `>` into an existing file
+spot: Which habits are risky?
+  * Always working as root, because it is easier. :: Each typing mistake then has full power.
+  Reading the manual of an unknown command.
+  * Pasting commands from a forum without reading them. :: You do not know what they do.
+  Making a copy before changing a setting.
+? What makes the pipe so useful? | Simple commands can be combined | Commands run as administrator with it | It encrypts the output of a command | It repeats a command until it succeeds | You build exactly the tool that you need.
+? Files whose names begin with a dot are hidden. How do you see them? | With `ls -a` | With `ls`, as the administrator | Only after a restart of the computer | With `cat` and the name of the folder | Hidden only means: not shown by default. It protects nothing.
+
+= Users and groups | Know who is who on a system.
+Each person and each service has a **user**. Users can belong to **groups**, and groups make rights easier to manage. The list of users is in `/etc/passwd`. Despite its name, it no longer holds passwords. Their hashes are in `/etc/shadow`, which only root can read.
+match: What does each one do?
+  `whoami` = tells which user you are
+  `id` = shows your user number and your groups
+  `sudo command` = runs one command as administrator, and records it
+  `passwd` = changes your password
+sort: What kind of account is it?
+  A person: `mona` ; `j.smith`
+  A service: `www-data` ; `postgres` ; `backup`
+spot: What would you ask about in a list of accounts?
+  `mona` logs in every day.
+  * `test` exists, can log in, and nobody knows who uses it. :: Test accounts often have weak passwords and are forgotten.
+  * Two accounts have the user number 0. :: Number 0 is root. A second one is a serious warning sign.
+  `www-data` cannot log in.
+order: An employee leaves the company. What happens to the account?
+  Block the login on the last day
+  End the open sessions and change shared keys
+  Pass on the files that are still needed
+  Delete the account after the agreed time
+? Why is `sudo` better than a login as root? | It is recorded who did what | The commands run faster with it | No password is ever needed for it | It works only on weekdays during office hours | If everybody is “root”, nobody can be told apart in the log.
+? Why should a service user such as `www-data` have no login? | It never needs one, and attackers could use it | Services would otherwise start twice | The system allows only ten logins in all | Its password would have to be changed daily | Least privilege for services as well.
+
+= Reading permissions | Understand rwx.
+Each file has an **owner**, a **group** and rights for three parties: the owner, the group, and all others. There are three rights: **r** for read, **w** for write, **x** for execute.
+```text
+-rw-r-----  1 mona  sales  2048  Mar 3 09:12  offers.txt
+```
+The first character is `-` for a file or `d` for a folder. Then come three groups of three: `rw-` for the owner, `r--` for the group, `---` for all others.
+match: What does it allow?
+  `rw-------` = only the owner may read and write
+  `rw-r--r--` = all may read, only the owner may write
+  `rwxr-xr-x` = all may run it, only the owner may change it
+  `rwxrwxrwx` = everybody may do everything
+Rights are also written as numbers: read is 4, write is 2, execute is 1, and you add them. So `rw-` is 6, `r-x` is 5, and `rw-r-----` is 640.
+sort: Which number fits?
+  `600`: a private key ; a file with a password for a program
+  `644`: a public web page ; a help text for all users
+  `755`: a program that everybody may run
+spot: Which rights would you report?
+  `/etc/shadow` with `640`, owner root
+  * `/etc/passwd` with `666` :: Everybody could write new users into it.
+  * `backup.sh` with `777`, run by root each night :: Anyone could add commands that then run as root.
+  `index.html` with `644`
+? What does `640` mean? | The owner reads and writes, the group reads, others nothing | The owner reads, the group reads and writes, others nothing | All may read, but only 640 bytes | The owner runs it, and all the others may read it | 6 is 4 + 2, 4 is read, 0 is nothing.
+? A script that root runs every night can be changed by everybody. Why is that serious? | Anyone can have commands run as root | The script will soon become too large to run | Root loses the right to read its own script | The backup would take much longer than before | This is a classic way from a normal user to administrator.
+
+= Changing permissions | Repair rights without breaking things.
+`chmod` changes the rights, and `chown` changes the owner. If something does not work, people like to write `chmod 777`. Then it works, and the door is open to everybody. The right question is: **who needs which right, and why?**
+match: What does the command do?
+  `chmod 600 key` = only the owner can still read and write the key
+  `chmod u+x check.sh` = the owner may now run the script
+  `chmod o-r plan.txt` = all others can no longer read it
+  `chown mona:sales a.txt` = mona becomes the owner, and sales the group
+order: A web server cannot read a file. Repair it with care.
+  Read the error message in the log
+  Find out as which user the web server runs
+  Look at the rights of the file and of the folders above it
+  Give exactly this user or its group the right to read
+  Check that it works, and that others still cannot
+sort: A good repair or a bad one?
+  Good: put the web server's user into the right group ; give the group the right to read
+  Bad: `chmod 777` on the whole folder ; let the web server run as root
+spot: Which lines in a handbook should be corrected?
+  “The key file gets the rights 600.”
+  * “If in doubt: chmod -R 777 /var/www” :: This opens all files to everybody, including for writing.
+  “New files belong to the group web.”
+  * “Put all colleagues into the group of administrators, then there are fewer questions.” :: Each of these accounts becomes a way to full control.
+? SSH refuses your private key, because its rights are “too open”. Why is that good? | Others could have read and used it | The key is too short to be used safely | SSH wants to ask for your password first | The server has already blocked your account | SSH makes you do what is right: `chmod 600`.
+? What does the `-R` in `chmod -R` do? | It includes all folders and files below | It restores the rights that were set before | It reads the rights without changing them | It removes the rights from the administrator | So one line can change thousands of files.
+
+= Special rights and secrets | Find the places that attackers look for first.
+Some programs run with the rights of their **owner**, not of the person who starts them. In `ls -l` you see an `s` instead of `x`. This is called **SUID**. `passwd` needs it, since each user must be able to change a protected file. But each such program is also a possible way to root, so there should be few of them.
+match: What is the risk?
+  A SUID program that is not needed = a mistake in it can give root rights
+  A password in a script = everyone who can read the script knows it
+  A private key without a passphrase = a copied file is enough to log in
+  A backup with open rights = the protected data can be read in the copy
+sort: Where does a secret belong?
+  Right: in a store for secrets with its own access control ; in a file that only the service can read
+  Wrong: in the source code ; in a file on the desktop called `passwords.txt` ; in the description of a user account
+order: You find a password in a public source code archive of your company.
+  Report it at once
+  Change the password, or withdraw the key
+  Look in the logs for uses by strangers
+  Remove it from the code and its history
+  Move secrets to a proper store
+? Why is deleting the line from the code not enough? | It is still in the history, and others may have copied it | The code will no longer start without this line | The password was encrypted by the archive anyway | Deleted lines come back after the next restart | Once published, a secret counts as known. Change it.
+? What should a regular check list? | New programs with SUID, and files that all may write | All files that are larger than one megabyte | All programs that begin with the letter s | The number of files in each user's home folder | What matters is what has changed since the last check.
+
+= Look back: files and rights | Review a server's permissions.
+Here is part of a server of an association. You are allowed to review it.
+```text
+-rw-r--r--  root   root   /etc/passwd
+-rw-rw-rw-  root   root   /etc/cron.d/backup
+-rwsr-xr-x  root   root   /usr/bin/passwd
+-rwsr-xr-x  root   root   /opt/tools/viewer
+-rw-r--r--  mona   users  /home/mona/.ssh/id_ed25519
+```
+spot: Which lines do you report?
+  `/etc/passwd`, readable by all
+  * `/etc/cron.d/backup`, writable by all :: This file decides what root runs at fixed times.
+  `/usr/bin/passwd` with SUID
+  * `/opt/tools/viewer` with SUID :: A program for viewing files does not need root rights. Ask what it is for.
+  * the private key of mona, readable by all :: A private key must have the rights 600.
+match: Which repair fits?
+  The cron file = `chmod 644`
+  The private key = `chmod 600`, and replace the key
+  The viewer = remove the SUID bit if nobody can explain it
+  `/etc/passwd` = leave it as it is
+sort: How urgent is it?
+  Now: the cron file ; the private key
+  Soon: clarify the viewer
+  Not at all: `/usr/bin/passwd`
+order: How do you report it?
+  Name the file and its rights
+  Say what somebody could do with it
+  Suggest the exact repair
+  Say how to check that it worked
+? Why should mona's key be replaced, and not only protected? | Nobody knows who has copied it | Keys are valid only for a single month | The rights of a key cannot be changed | Keys with this name are no longer allowed | What was open may have been read.
+? Who should carry out the repair? | The responsible administrator, unless it was agreed otherwise | The tester, at once and without any delay | Mona, since one of the files belongs to her | Nobody, until the next yearly review | A reviewer who changes things outside the agreement creates new problems.
+
+= Processes | See what is running.
+`ps aux` lists all processes, `top` shows them live, and `kill` ends one. For each process you see the user, the number (PID), the program and how long it has run. The question is always: **do I know this, and does it belong here?**
+match: What does each column tell you?
+  USER = with whose rights it runs
+  PID = the number of the process
+  %CPU = how much of the processor it uses
+  COMMAND = the program and its options
+sort: Normal or strange on a web server?
+  Normal: `nginx`, running as `www-data` ; `sshd`, running as root
+  Strange: a program in `/tmp` that uses 98% of the processor ; a shell that was started by the web server
+order: You see an unknown process with a high load.
+  Note the number, the user, the path and the time
+  Look at which program started it
+  Look at its network connections
+  Inform those responsible
+  Decide together whether to isolate the server before you end the process
+? A web server process has started a shell. Why is that alarming? | Web servers do not normally need one, attackers do | Shells use up all the memory of the server | The web server will be slower for its visitors | It means that the administrator has gone home | It often shows that somebody can run commands through the website.
+? Why not end a suspicious process immediately? | Evidence in memory would be lost | It could damage the processor of the server | Processes can only be ended by their maker | The process would be paid for twice | Sometimes stopping the damage comes first. This is a decision for the team.
+
+= Services | Know what starts by itself.
+Services start with the system and wait for work. On most Linux systems, `systemctl` manages them. Each service that is not needed should be off: what does not run cannot be attacked.
+match: What does the command do?
+  `systemctl status ssh` = shows whether the service is running, with its last messages
+  `systemctl stop telnet` = ends the service until the next start
+  `systemctl disable telnet` = prevents it from starting by itself
+  `ss -tlnp` = shows which programs are waiting at which port
+sort: What do you do with the service on a pure web server?
+  Keep it: `nginx` ; `ssh`, limited to administrators
+  Switch it off: `cups` for printers ; `telnet` ; a forgotten test database
+order: Reduce what a server offers.
+  List the open ports and the programs behind them
+  Ask for each one what it is for
+  Stop those that nobody needs
+  Make sure that they do not start again
+  Check the ports once more from another computer
+spot: Which findings need an explanation?
+  Port 443, program `nginx`
+  * Port 8080, program `python3` in the folder of a former trainee :: Somebody is running a test service that nobody looks after.
+  * Port 23, program `telnetd` :: Remote control without encryption.
+  Port 22, program `sshd`
+? You only `stop` a service. What happens after a restart? | It may be running again | It is removed from the disk of the computer | It asks the administrator for permission | It starts, but without its network connection | `disable` prevents the automatic start.
+? Why check the ports from another computer too? | You see what really gets through the firewall | The own computer can show only ten open ports | The commands are forbidden on the server itself | The results are always the same in any case | Inside view and outside view answer different questions.
+
+= Scheduled tasks | Find what runs at night.
+`cron` runs commands at fixed times. This is useful for backups, and attackers like it too: a small entry brings them back after every restart. This is called **persistence**. So a check includes all places from which something can start by itself.
+|Part|Example|Meaning
+|minute|`30`|at half past
+|hour|`2`|at two in the morning
+|day, month, weekday|`* * *`|every day
+|command|`/usr/local/bin/backup.sh`|what is run
+match: When does it run?
+  `0 * * * *` = each full hour
+  `30 2 * * *` = each night at 2:30
+  `0 8 * * 1` = each Monday at 8
+  `*/5 * * * *` = every five minutes
+sort: Expected or suspicious?
+  Expected: the backup at 2:30 ; the renewal of a certificate twice a day
+  Suspicious: every minute, a program from `/tmp` ; a command that fetches something from an unknown address and runs it directly
+spot: Where can something start by itself?
+  * in the cron tables of all users :: Not only root has one.
+  * in the services of systemd :: A new service can have a harmless name.
+  * in the files that the shell reads at login :: They run each time that the user logs in.
+  in a text file on the desktop
+order: How do you check for unwanted starts?
+  Collect all entries from all these places
+  Compare them with the list from the last check
+  Ask about each new entry
+  Remove what nobody can explain, after securing the evidence
+  Store the new list
+? Why is a list from an earlier, healthy state so valuable? | What is new stands out at once | The system can be started from this list | It proves that there has never been an attack | It makes the scheduled tasks run on time | Without a comparison, everything looks equally normal or strange.
+? What does “persistence” mean in an attack? | The attacker can come back, even after a restart | The attacker tries the same password many times | The attack lasts longer than a whole day | The data remain on the disk forever | Cleaning up means finding all of these ways back.
+
+= Updates and packages | Keep software current without chaos.
+On Linux, software comes as **packages** from trusted sources, with a signature. `apt update` fetches the list of news, and `apt upgrade` installs them. Most break-ins through weaknesses use holes for which an update existed for weeks.
+order: A careful update of an important server.
+  Read what the update changes
+  Make a backup or a snapshot
+  Install it on a test system first
+  Install it in the agreed time window
+  Check that all services work
+  Write down the new version
+sort: When should it be installed?
+  Within days: a weakness that is already being used, on a server that faces the internet
+  In the normal rhythm: an update that improves the speed ; a weakness that can only be used on the spot, in a locked room
+match: Why is it a problem?
+  Software without any more support = there will be no updates for new holes
+  A program from an unknown website = nobody knows what is in it
+  An update without a backup = no way back if it fails
+  No list of installed software = nobody knows whether a warning concerns you
+spot: Which excuses lead to trouble?
+  * “It works, so we do not touch it.” :: The holes become known to everybody, and the software stays as it is.
+  “We test for two days, and then we install.”
+  * “The server is only internal.” :: One infected laptop is enough to reach it.
+  * “We will update when things are quieter.” :: That time never comes. Set a fixed date.
+? How does the system know that a package is genuine? | It checks a digital signature | It compares the size with the price of the package | It asks the user before each installation | It trusts each file whose name ends in .deb | If the signature does not fit, the installation stops.
+? A device can no longer be updated, but the company needs it. What is sensible? | Isolate it, limit access, and plan its replacement | Leave it as it is, since nothing can be done about it | Install the update of a similar device on it | Remove it from the list, so that nobody asks | An accepted risk also needs an owner and an end date.
+
+= Look back: processes and services | Examine a slow server.
+An association reports: “Our web server has been slow since Sunday.” You are allowed to look at it. This is what you find.
+```text
+USER      PID   %CPU  START  COMMAND
+root      812   0.1   Jan12  /usr/sbin/sshd
+www-data  901   1.2   Jan12  nginx: worker process
+www-data  4410  97.5  Sun    /tmp/.x/kworker
+```
+```text
+*/5 * * * * www-data /tmp/.x/start.sh
+```
+spot: Which signs speak for an attack?
+  * The program lies in a hidden folder in `/tmp`. :: Regular programs are not installed there.
+  * It is called like a part of the system, but runs as `www-data`. :: The name is meant to deceive.
+  * A cron entry starts it again every five minutes. :: That is persistence.
+  `sshd` runs as root.
+match: What does each finding suggest?
+  The user `www-data` = the way in was probably the website
+  The start on Sunday = look at the web server's log of Sunday
+  97.5% of the processor = perhaps someone is mining digital money
+  The cron entry = ending the process alone will not help
+order: What should be done?
+  Secure the evidence: process list, files, logs
+  Cut the server off from the network
+  Find the way in, with the help of the logs
+  Set up the server again from clean sources
+  Close the hole before it goes back online
+  Change all passwords and keys that were on it
+sort: A good idea or a bad one?
+  Good: set the server up again from scratch ; check other servers for the same signs
+  Bad: only delete the file in `/tmp` ; only add more computing power ; say nothing about it to the members whose data were on it
+? Why is setting it up again better than cleaning it? | You can hardly be sure that you have found everything | It takes less time than deleting a single file | The old system is no longer allowed by law | The attacker will help with the new system | Attackers often leave more than one way back.
+? Which question do you still have to answer? | Could personal data have been read? | Which program did the attacker write first? | How old is the web server in days? | Who was the last visitor to the website? | It decides whether people and authorities must be informed.
+
+= What logs tell | Read an entry.
+A **log** is a diary that programs write by themselves. Each entry has a time, a source and an event. One line says little. Its meaning comes from the question: what came before, what came after, and is this normal here?
+```text
+Mar 03 02:14:07 web1 sshd[2210]: Failed password for root from 198.51.100.23 port 51122
+```
+match: Read the entry above.
+  `Mar 03 02:14:07` = when it happened
+  `web1` = on which computer
+  `sshd` = which program wrote it
+  `198.51.100.23` = where the attempt came from
+sort: Which log would you read?
+  The login log: who logged in at night? ; how many failed attempts were there?
+  The web server's log: which pages did an address open? ; who received error 500?
+  The firewall's log: which connections were refused?
+order: From a question to an answer.
+  Write down the question
+  Find the log that can answer it
+  Limit the time
+  Filter for what matters
+  Compare with a normal day
+spot: Which conclusions go too far?
+  There was a failed login for root from 198.51.100.23.
+  * “The attacker lives in the country to which the address belongs.” :: He may be using someone else's computer.
+  * “The server was broken into.” :: This line shows a failed attempt, no success.
+  The attempt was at 2:14 in the morning.
+? What else do you need to know about the time in a log? | The time zone, and whether the clock is right | The weather and the day of the week at that place | How long the program needed to write the entry | The name of the person who was on duty | Otherwise events from two systems end up in the wrong order.
+? Why should logs also be sent to another computer? | An attacker could delete them on the first one | They can be read more quickly over the network | The first computer would otherwise be too quiet | Logs may be stored for one hour only | Evidence belongs where the attacker cannot reach it.
+
+= Failed logins | Recognize guessing in a log.
+Each server on the internet sees failed logins every day. That is background noise. What matters is the **pattern**, and whether a **success** follows.
+```text
+02:14:07 Failed password for root from 198.51.100.23
+02:14:09 Failed password for admin from 198.51.100.23
+02:14:11 Failed password for mona from 198.51.100.23
+02:14:13 Accepted password for mona from 198.51.100.23
+```
+match: Which pattern is it?
+  One address tries many passwords for one user = brute force
+  One address tries one password for many users = password spraying
+  Many addresses try pairs from a stolen list = credential stuffing
+  One user, two mistakes, then success from the usual place = someone mistyped
+spot: Which lines make the example serious?
+  * `mona` is accepted right after the failed attempts :: The guessing seems to have succeeded.
+  * all from the same address, two seconds apart :: That is a program, not a person.
+  The log has four lines.
+  * three different user names :: Somebody is trying out names.
+order: What do you do now?
+  Block the account of mona and end its sessions
+  Ask mona whether it was her
+  Look at what happened after the login
+  Block the address
+  Introduce a second factor, or keys in place of passwords
+sort: Does it help against guessing?
+  Helps: a second factor ; login only with keys ; a pause after several mistakes ; access only through a VPN
+  Hardly helps: a new password on the first day of each month ; a friendly text before the login
+? Which single line do you look for first after hundreds of failed attempts? | An accepted login from the same address | The very first failed attempt in the log | The attempt with the longest user name | The last line before the log was closed | Attempts are noise. Success is an incident.
+? Why may a strict block after three mistakes be a problem? | Anyone could lock out staff on purpose | It makes the passwords of the staff weaker | The server must be restarted after each block | The law forbids blocking a user account | A growing pause, or blocking the address, is often better.
+
+= Counting and comparing | Turn many lines into a few numbers.
+Nobody reads a million lines. You count: which addresses, which users, which hours, which codes? Then you look at the top of the list, and at what does not fit.
+|Address|Requests|Errors 404
+|203.0.113.8|412|3
+|198.51.100.77|9,830|9,511
+|192.0.2.15|388|2
+match: What does the table show?
+  203.0.113.8 = looks like a normal visitor
+  198.51.100.77 = looks for pages that do not exist, probably with a program
+  9,511 errors = it is guessing names
+  192.0.2.15 = nothing special
+sort: Normal or worth a closer look?
+  Normal: more visitors at noon than at night ; a search engine reads all pages slowly
+  A closer look: 20 gigabytes leave the file server at 3 a.m. ; an account logs in from two continents within an hour ; errors 500 begin at once after strange input
+order: Find the loudest addresses in a web log.
+  Take the address from each line
+  Sort the addresses
+  Count equal ones
+  Sort by the number, largest first
+  Look at the first ten
+? What is a “baseline”? | How things look on a normal day | The lowest number that a tool can show | The first line in each log file | The limit at which an alarm is switched off | Without it you cannot say what is unusual.
+? 198.51.100.77 had 319 requests without an error. Why are these the interesting ones? | They show what the search has found | They prove that the visitor is honest | They were counted twice by the web server | They took the longest time to answer | Look at which pages these were.
+
+= Writing down what you found | Keep notes that others can follow.
+An investigation is worth only as much as its notes. Somebody else must be able to do the same steps and get the same result. Separate clearly what you **saw** from what you **conclude**.
+sort: Observation or conclusion?
+  Observation: “At 02:14:13 mona was accepted from 198.51.100.23.” ; “The file has the size 48,112 bytes.”
+  Conclusion: “The password was probably guessed.” ; “The attacker was looking for invoices.”
+match: Why does it belong in the notes?
+  The exact command = others can repeat the step
+  The time of your step = your own traces can be told apart from the attacker's
+  The hash of a file = shows that the copy was not changed
+  Who had the evidence and when = the chain has no gap
+order: Secure a file as evidence.
+  Note where it lies and who has had access
+  Calculate its hash
+  Make a copy
+  Calculate the hash of the copy and compare
+  Work only with the copy
+spot: Which notes are of little use?
+  “14:05, copied auth.log from web1, SHA-256 begins with 9f2c…”
+  * “Looked at some logs, something is odd.” :: Which logs, when, and what exactly?
+  * “It was definitely the former administrator.” :: This is a suspicion without evidence, and it can harm a person.
+  “14:20, 212 failed logins from one address between 02:10 and 02:14.”
+? Two copies of a file have the same SHA-256 hash. What does that show? | They have the same content | They were made by the same person | They are both free of malware | They were copied at the same time | One changed character would give a completely different hash.
+? You were wrong in an earlier note. What do you do? | Add a correction, and leave the old note readable | Delete the old note, so that nobody is confused | Write the whole report again from the beginning | Say nothing and hope that nobody will notice | Honest notes stay believable, also in court.
+
+= Look back: Linux and logs | Solve a case from start to finish.
+The library of a town calls. Its catalog has shown strange advertising since this morning. You have written permission to examine the server. The log of the web server says:
+```text
+08:01:12 198.51.100.50 GET /admin/login            200
+08:01:15 198.51.100.50 POST /admin/login           401
+08:01:16 198.51.100.50 POST /admin/login           401
+08:01:17 198.51.100.50 POST /admin/login           302
+08:03:40 198.51.100.50 POST /admin/upload          200
+08:04:02 198.51.100.50 GET /files/banner.php       200
+```
+order: What happened?
+  Someone opened the login page for administrators
+  Two attempts failed
+  The third attempt succeeded
+  A file was uploaded
+  The uploaded file was opened in the browser
+match: What does each line suggest?
+  401 = the password was wrong
+  302 after the login = it worked, and the browser was sent on
+  POST /admin/upload = a file reached the server
+  GET /files/banner.php = a program was run on the server, not a picture
+spot: Which weaknesses made this possible?
+  * The login for administrators can be reached by everybody. :: It could be limited to the library's own addresses.
+  * A password that was right at the third attempt :: It was weak, or already known. A second factor is missing.
+  * The server accepts and runs uploaded programs. :: Only pictures should be accepted, and never be run.
+  The catalog is public.
+sort: What comes now, and what later?
+  Now: take the server off the network ; secure logs and files ; block the administrator's account
+  Later: introduce a second factor ; repair the upload ; train the staff
+? What do you tell the library first? | What is known, what is not, and what happens next | That everything will be fine again by tomorrow | Who is to blame for the weak password | All technical details of the log in full | Calm and honest information helps more than promises.
+? The catalog also holds the addresses of readers. What follows from that? | It must be checked whether they were read, and who must be told | Nothing, since the advertising was only annoying | The readers must all choose a new library card | The log must be deleted to protect the readers | This question belongs to every incident with personal data.

@@ -1,0 +1,472 @@
+= What makes a password strong | Judge passwords as an attacker's program would.
+Programs do not guess like people. They try lists of known passwords first, then words with typical changes, such as `P@ssw0rd1`. **Length** and **randomness** help most. Four random words are easier to remember, and harder to guess, than a short word with special characters.
+sort: How long would it hold?
+  Weak: `Summer2026!` ; `qwerty123` ; the name of a pet with the year of birth
+  Strong: four words drawn at random from a long list ; 16 random characters from a password manager
+match: What does the attacker's program try?
+  Dictionary = words and names from lists
+  Rules = typical changes such as a becoming @
+  Leaked lists = passwords that were really used somewhere
+  Brute force = every combination, one after the other
+spot: Which old rules are outdated?
+  Use a different password for each account.
+  * Everybody must change their password every 30 days. :: This leads to Summer1, Summer2, Summer3. Change it when there is a sign that it leaked. NIST advises this as well.
+  * Eight characters are enough if one of them is a special character. :: Length matters more.
+  New passwords are compared with lists of leaked ones.
+order: How does a stolen list of passwords become dangerous elsewhere?
+  A small forum is broken into
+  Its list of addresses and passwords is published
+  Programs try the same pairs at shops and mail services
+  They get in wherever somebody used the same password
+? What is the greatest danger in using the same password twice? | One leak opens several accounts | The browser mixes the two accounts up | Both passwords must be changed on one day | The password will become weaker with each login | The strongest password is worthless once it has leaked elsewhere.
+? Why does a good rule ask for length and not for symbols? | Each further character multiplies the work of guessing | Symbols are not allowed in the systems of most companies | Long passwords can be typed more quickly by hand | Programs are not able to guess any symbols at all | People also put symbols in the same predictable places.
+
+= Password managers | Help people to do the right thing easily.
+Nobody can remember 100 different random passwords. A **password manager** can. It creates them, stores them encrypted, and fills them in. You remember one strong main password. There is a second advantage: it fills in the password only on the **right** address, and so it does not fall for an imitation.
+match: What does each function protect against?
+  Random passwords for each account = a leak elsewhere
+  Filling in only on the right address = imitated login pages
+  Shared folders for a team = passwords in chats and e-mails
+  A list of weak and repeated passwords = old habits
+order: Introduce a password manager in a small company.
+  Choose one together with those responsible
+  Set up the emergency access
+  Begin with a small group
+  Move the most important accounts first
+  Replace weak and repeated passwords
+  Show new employees on their first day
+sort: Where may a password be kept?
+  Fine: in the password manager ; the main password on paper in a safe
+  Not fine: in a spreadsheet on the shared drive ; on a note under the keyboard ; in an e-mail to yourself
+? “If the manager is broken into, everything is lost.” What do you answer? | The store is encrypted, and repeated passwords are the greater risk | That is right, so it is better to write all of the passwords into a file | That cannot ever happen with any of the products | Then just use the same password again for all accounts | So the main password must be strong, with a second factor.
+? The manager does not offer the password on a page that looks right. What should you think? | The address may be an imitation | The password has probably expired | The manager needs a new license | The page was not fully loaded yet | Check the address before you copy a password by hand.
+
+= A second factor | Understand why one secret is not enough.
+There are three kinds of proof: something you **know** (a password), something you **have** (a phone, a key), something you **are** (a fingerprint). If a login needs two different kinds, a stolen password alone is useless. This is called **MFA**, multi-factor authentication.
+sort: Which kind of proof is it?
+  Know: a password ; a PIN
+  Have: a security key ; an app on your phone that shows codes
+  Are: a fingerprint ; a face
+match: How strong is each second factor?
+  Security key or passkey = very strong, since it works only on the real website
+  Code from an app = strong, but it can be tricked out of someone
+  Code by text message = better than nothing, but messages can be redirected
+  A second password = no second factor, since it is the same kind of proof
+spot: Where is something wrong?
+  The mail system asks for a password and a security key.
+  * “Nine messages asked me to confirm a login, and then I pressed Yes to have peace.” :: The attacker already had the password. Say no and report it.
+  * The bosses do not need a second factor, because it bothers them. :: Their accounts are the most valuable ones.
+  There are backup codes on paper in a locked drawer.
+order: Where do you begin with MFA in a company?
+  Administrators and the domain provider
+  E-mail of all employees
+  Remote access
+  Accounting and banking
+  All the rest
+? Why is e-mail so high on the list? | Through it, other passwords can be reset | It is used by all of the employees each day | It contains the largest files in the company | It is the oldest of the systems in use | Whoever has your mailbox can open most of your other accounts.
+? What makes passkeys safe against imitated pages? | They are tied to the address of the real website | They consist of more characters than a password | They are changed each hour by the phone itself | They are shown only once on the screen | On a false address the key simply does not answer.
+
+= Accounts from beginning to end | Manage who has access.
+People come, change their jobs and leave. Their rights should follow. Often only the first step works, and rights pile up over the years. Three moments count: **joining, moving, leaving**.
+match: What must happen when?
+  Somebody joins = an account with the rights of the role
+  Somebody moves = new rights are added and old ones are taken away
+  Somebody leaves = access ends on the last day
+  Once a year = those responsible confirm who still needs what
+sort: Good or bad practice?
+  Good: each person has an account of their own ; rights belong to roles, not to persons
+  Bad: the whole team uses one account ; “Copy the rights of Mr. Lee, he can do everything” ; the trainee keeps the rights of each department
+spot: What stands out in this list of rights?
+  Ana, accounting: accounts
+  * Ben, marketing since May, before that accounting: marketing, accounts, payments :: The old rights were never taken away.
+  * “frontdesk”, used by five people: customers, cash :: Nobody can say who did something.
+  * Cem, left in January: everything :: The account must be closed.
+order: A review of rights, once a year.
+  Get the list of all accounts and rights
+  Give each manager the list of their team
+  They mark what is no longer needed
+  The rights are removed
+  The result is recorded
+? One person may enter a new supplier **and** pay invoices. What is missing? | The separation of duties | The encryption of the invoices | A backup of the supplier list | The second screen for the work | With two people, one dishonest or deceived person is not enough.
+? Who should decide about access to the customer data? | The person responsible for these data | The administrator who sets up the access | Each employee on their own | The oldest employee in the department | IT carries it out, but the business decides.
+
+= Look back: accounts and passwords | Improve the accounts of a small company.
+A company with twelve people: three share the login for the shop, the boss uses the same password everywhere, and nobody has a second factor. A former employee still gets the company's mail on his phone.
+order: What do you suggest, and in which order?
+  Close the access of the former employee
+  Introduce a second factor for e-mail
+  Give each person a login of their own for the shop
+  Introduce a password manager
+  Agree on a fixed procedure for people who leave
+match: Explain the reason to the boss.
+  The former employee = he can read confidential mail today
+  The second factor = one stolen password no longer opens the mailbox
+  Separate logins = mistakes can be explained, and access can be taken away one by one
+  The password manager = a leak elsewhere no longer hits the company
+spot: Which answers of the boss need a reply?
+  “Good, let us begin this week.”
+  * “My password is so clever that I can use it everywhere.” :: One leak on any website is enough.
+  * “We are like a family, we need no separate logins.” :: It is not about distrust. It protects everybody when something goes wrong.
+  “What does it cost in time?”
+sort: How much work is it?
+  An hour: close the old account ; switch on the second factor for the boss
+  Some weeks: move all passwords into the manager ; define roles and rights
+? What is the best way to win over a skeptical boss? | Show one likely event and what it would cost | Show a film about famous criminals | Use as many technical terms as possible | Say that the law punishes each and every mistake | Concrete and honest, in the language of the business.
+? The sum of these steps costs almost nothing. What does that show? | Good basics are often a matter of habits | Security is never expensive, in no company at all | The company does not need an analyst | Expensive products do not work at all | Much can be improved before anything is bought.
+
+= How deception works | Recognize the levers.
+Many attacks are aimed at people. This is called **social engineering**. It uses good qualities: helpfulness, respect, a sense of duty. So it is not a question of intelligence. Everybody can be caught at the wrong moment.
+match: Which lever is used?
+  “Only until 5 p.m., or the account will be deleted!” = time pressure
+  “This is the director. Do it at once and tell nobody.” = authority
+  “Hi, I am the new one in IT. Can you help me quickly?” = helpfulness
+  “You have won a voucher!” = curiosity and greed
+sort: A normal request or a warning sign?
+  Warning sign: you are asked for a code that you just received ; you must not tell anyone about it ; the way of payment suddenly changes
+  Normal: a colleague asks for the minutes of a meeting ; the bank sends its yearly statement to your account there
+order: What do you do when something feels wrong?
+  Stop, and do nothing at first
+  Ask: who wants what from me, and why now?
+  Check through a channel you already know
+  Report it, even if it turned out to be harmless
+? What is the simplest protection against false instructions to pay? | A call back on the number that is already known | A longer password for the bank account | A question to the sender by replying to the e-mail | A firewall that stops all the e-mails from banks | A reply would go to the attacker. Use the number from your own records.
+? Somebody fell for a message and reports it after two minutes. What is the right reaction? | Thank them, and act quickly | Take away their access for a month | Tell everybody about it as a warning | Explain how stupid the mistake was | If you punish people, next time nobody reports it.
+
+= Reading a message with care | Check sender, address and request.
+Look at three things: who really sent it, where the link really leads, and what it wants you to do. The name that is shown can be invented. What counts is the address behind it.
+spot: Mark the signs of deception in this message.
+  * From: “Parcel Service” <info@parcel-tracking-now.example> :: The name is known, but the address does not belong to the company.
+  * “Dear customer,” :: The real service knows your name.
+  * “Your parcel will be sent back TODAY.” :: Time pressure.
+  * “Pay the fee of 1.99 here: parcel-pay.example/login” :: The link leads to another domain. The small sum makes you careless, but your card data are what they want.
+  The message is written in good English.
+match: To whom does the address belong?
+  `https://accounts.shop.example/login` = shop.example
+  `https://shop.example.login-check.example/` = login-check.example
+  `https://shop-example.help/` = shop-example.help
+  `https://www.garden.example/help?from=shop.example` = garden.example
+sort: How do you check safely?
+  Safe: type the known address yourself ; open the company's app ; ask a colleague
+  Not safe: follow the link “only to have a look” ; reply and ask whether the message is real ; call the number given in the message
+? The message contains no mistakes and even a logo. What follows from that? | Nothing, since good texts are easy to make today | It is real, as criminals cannot write properly | It was written by a person, not by a program | It can be opened if the logo is sharp enough | With AI, faultless messages in each language are cheap. So check the request and the address.
+? What is different about “spear phishing”? | It is aimed at a certain person, with fitting details | It is sent to as many people as possible at once | It works only by telephone, and it is never done by e-mail | It is carried out by the police as an exercise | The details come from websites, networks and earlier leaks.
+
+= More than e-mail | Know deception by phone, text message and in person.
+The channel changes, the pattern stays the same. Voices can be imitated by AI, and a known number on the display can be faked. So a **voice is no proof** any more. Agree on ways of checking that do not depend on voice or number.
+match: What is it called, or what is it?
+  Smishing = deception by text message
+  Vishing = deception by phone
+  Tailgating = someone slips through the door behind you
+  Baiting = a prepared USB stick lies in the car park
+sort: How do you react?
+  Friendly, but firm: “Whom are you visiting? I will take you there.” ; “I will call you back on the number that we have.”
+  Wrong: hold the door open for everybody who carries a box ; plug in the USB stick to find its owner
+order: The “director” calls and wants a secret payment. Her voice sounds real.
+  Stay friendly and promise nothing
+  Say that you will call back
+  Call the director on the number you know
+  Ask for the second person who must approve
+  Report the call
+spot: Which rules help, even if a voice is imitated perfectly?
+  * Payments above 5,000 always need two people. :: The rule holds for everybody, for the director as well.
+  * A new account number is confirmed by calling the known number. :: The attacker does not control this way.
+  “You can tell by the voice whether it is really her.”
+  * Nobody is ever asked for a password or a code by phone. :: So each such request is a deception.
+? Why should such rules apply to the director too? | Attackers pretend to be exactly this person | Directors make more mistakes than other people do | The rules would be against the law if not | Otherwise, employees could earn less than she does | An exception for the boss is an invitation.
+? A man with a ladder wants to go to the server room. “The boss knows about it.” What do you do? | Ask the boss or the office before he goes in | Let him in, since nobody carries a ladder for fun | Show him the way and then go back to work | Tell him to come back with a smaller ladder | Work clothes and confidence are easy to buy.
+
+= Training people | Plan exercises that help and do not humiliate.
+Companies train with harmless imitation messages. Done well, this strengthens attention and the habit of **reporting**. Done badly, it makes people feel tricked. Such exercises need the approval of the management, and in many countries the works council must agree.
+sort: A good exercise or a bad one?
+  Good: everyone knows that exercises take place ; those who click get a short, friendly explanation ; results are shown only for groups
+  Bad: a false message about a bonus before the holidays ; names of those who clicked on the notice board ; a punishment for a click
+match: What does the number tell you?
+  Share of people who click = how convincing this message was
+  Share of people who report = how well the company notices real attacks
+  Time until the first report = how much time defenders gain
+  No reports at all = people do not know how, or are afraid
+order: Plan an exercise.
+  Get the approval of the management and the staff's representatives
+  Set the goal and what will be measured
+  Tell everybody that exercises will take place this year
+  Send the exercise
+  Explain the signs right after that
+  Show the results without names, and improve the way of reporting
+spot: Which ways of measuring are misleading?
+  * “Only 2% clicked this time, so we are twice as good.” :: Perhaps the message was simply easier to recognize. Compare similar levels of difficulty.
+  “The first report came after 4 minutes, last year after 50.”
+  * “Nobody reported anything, so everything is fine.” :: Silence is not a sign of safety.
+  “70% reported it. Our goal was 60%.”
+? Which number should a company try hardest to improve? | The share and the speed of reports | The number of exercises in each month | The number of people who are punished | The length of the training in hours | Someone always clicks. What counts is how soon it is noticed.
+? Why should training be short and regular? | A little every month stays in the memory better | Long courses are forbidden during working hours | People can forget nothing that they learned in a day | Short courses need no preparation by anybody | And the tricks change during the year.
+
+= Look back: deception | Handle a case of false invoices.
+A carpentry paid 18,400 dollars to a wrong account. The supplier's e-mail said: “Please note our new bank details.” The message came from the supplier's real mailbox, which had been taken over.
+order: What does the company do in the first hour?
+  Call the bank and ask it to recall the payment
+  Inform the supplier by phone
+  Save the e-mail with all its details
+  Report it to the police
+  Check whether other payments are affected
+match: Which control fits?
+  The change of bank details = confirm it by calling the known number
+  One person paid alone = two people for large sums
+  The supplier's mailbox was taken over = the supplier needs a second factor
+  The mistake was noticed after nine days = compare the open invoices each week
+sort: Would it have helped in this case?
+  Yes: a call to the supplier ; a rule for changed account numbers
+  No, or hardly: checking the sender's address, since it was the real one ; a filter for advertising
+spot: Which sentences do harm after such an incident?
+  * “Mrs. Diaz paid, so she must replace the money.” :: The procedure was missing. Fear stops people from reporting.
+  “From today on, each new account number is confirmed by phone.”
+  * “Let us tell nobody, it is embarrassing.” :: The bank, the police and the supplier must know. Speed saves money.
+  “Thank you for telling us at once.”
+? Why is time so important here? | The bank can only stop the money for a short while | The supplier will otherwise send a second invoice | The e-mail deletes itself after a few days | The police work only during the first hour | After that, it has usually been passed on.
+? What is this kind of fraud called? | Business email compromise | Denial of service | Ransomware in the cloud | Password spraying | It causes some of the largest losses of all, without any malware.
+
+= Secure devices | Set up a computer and a phone well.
+A device is well protected with a few settings. The goal is that a lost device is annoying, but not a catastrophe.
+match: What does the setting protect against?
+  Encrypted disk = a thief reads the files
+  Automatic lock = somebody uses the open computer
+  Automatic updates = known weaknesses
+  Remote wipe = the data stay on a lost phone
+sort: For which device is it most urgent?
+  Laptop and phone: encryption ; remote wipe
+  Every computer: updates ; a lock after a few minutes ; no work as administrator
+spot: What would you change on this office computer?
+  The disk is encrypted.
+  * The screen never locks. :: Anybody who passes by can use it.
+  * All three users work as administrators. :: A harmful program would have full rights.
+  * The protection against malware was switched off “because it was slow”. :: Find the reason for the slowness, and switch it on again.
+order: A laptop is stolen from a car. What is done?
+  Report the loss to the company at once
+  Block the accounts and end all sessions
+  Trigger the remote wipe
+  Check which data were on it, and whether it was encrypted
+  Report it to the police, and to the data protection authority if it is necessary
+? The stolen laptop was encrypted and switched off. Why is this good news? | The data are very probably unreadable for the thief | The laptop can no longer be switched on by anyone | The insurance will surely pay for a better one | The thief can be found with the help of the key | In many cases, this also decides whether those affected must be informed.
+? Employees use their private phones for company mail. What is a fair solution? | A separate, protected area for work on the phone | Full control of the company over the whole phone | No rules, since the phones are private property | A ban on all phones in the building | The company can delete its area without touching private photos.
+
+= Protection against malware | Understand what protection software can do.
+Protection programs look for known patterns and for suspicious **behavior**, such as a text program that suddenly encrypts hundreds of files. Modern systems for companies are called **EDR**: they record what happens on each device, raise an alarm and can isolate it.
+match: How is it detected?
+  By signature = the file is already known
+  By behavior = it does things that normal programs do not do
+  In a sandbox = it is started in a closed test environment and watched
+  By reputation = nobody has ever seen this file before
+sort: What does a good program notice, and what does it miss?
+  It probably notices: a well-known trojan ; a program that locks many files at once
+  It may miss: a completely new program that behaves quietly ; a login with a stolen password
+order: The protection software raises an alarm on a computer in accounting.
+  Read which file and which action caused the alarm
+  Separate the computer from the network
+  Ask the user what happened before
+  Look whether other computers show the same
+  Decide whether it was a real case or a false alarm
+  Write down the result
+spot: Which reactions are wrong?
+  * “It says it was removed, so we need not do anything.” :: How did it get there, and was anything else done?
+  * “There are so many alarms that we switched them off.” :: Adjust the rules, so that the important ones stand out.
+  “We look for the same file on all devices.”
+  * “It was only a false alarm”, without having looked :: This must be the result of a check.
+? What is a false positive? | An alarm although nothing harmful happened | A harmful program that was not detected | A test that the company passed by mistake | A file that was deleted twice by the program | Too many of them make people blind to the real ones.
+? Why is protection software alone not enough? | Many attacks use no malware at all | It works only on computers older than two years | It is replaced by the firewall in companies | It protects only against attacks by e-mail | Stolen logins and deceived people leave no harmful file.
+
+= Updates in a company | Organize what nobody likes to do.
+In a company, updates are a process: know what you have, learn what is new, decide how urgent it is, install it, check it. This is called **patch management**. The first step is the hardest: a **complete list** of all devices and programs.
+order: The cycle of updates.
+  Keep a list of all devices and programs
+  Receive warnings from the makers
+  Judge how urgent each one is for you
+  Test and install the update
+  Check that it is really installed everywhere
+match: How fast should it be?
+  Already used in attacks and reachable from the internet = within a day or two
+  Serious, but only reachable from inside = within one or two weeks
+  Minor = in the monthly round
+  No update available = limit the access, and watch the system
+sort: Is it on the list? Often forgotten or usually known?
+  Often forgotten: the router at the branch office ; the camera at the gate ; an add-on for the website
+  Usually known: the computers in the office ; the mail server
+spot: Which sentences show a gap?
+  “98% of the computers are up to date.”
+  * “We do not know what the other 2% are.” :: Perhaps these are exactly the ones that matter.
+  * “The maker of the door system no longer exists.” :: There will be no more updates. Isolate it or replace it.
+  “We install updates on the second Tuesday evening of each month.”
+? A weakness has a very high score, but the program is not installed in your company. What do you do? | Write down that you checked it, and nothing more | Install the program, so that it can be updated | Switch off all servers until the update is ready | Inform all customers about the danger at once | The list of your systems gives you the answer in minutes.
+? What does CISA's list of known exploited vulnerabilities tell you? | Which weaknesses are really used in attacks | Which companies were attacked in the last week | Which updates make a computer faster | Which products are forbidden in the United States | It is a good help in deciding what comes first.
+
+= Working away from the office | Protect home, travel and the cloud.
+Work happens at home, in trains and in the cloud. The old idea of a safe inside and a dangerous outside no longer fits. **Zero trust** means: each access is checked, no matter where it comes from. Who is it, with which device, and may this person do this now?
+match: What solves the problem?
+  Access to the file server from home = a VPN, or an access service with a second factor
+  Conversations about clients in the train = wait, or find a quiet place
+  A curious neighbor in the plane = a privacy filter for the screen
+  A public charging station = your own charger
+sort: At home, useful or unnecessary?
+  Useful: a new password for the router ; updates for the router ; a separate guest network for the devices of others
+  Unnecessary: hiding the name of the Wi-Fi ; switching the router off each time you go to the kitchen
+spot: Which ideas about zero trust are wrong?
+  Each access is checked anew.
+  * “Zero trust means that we do not trust our employees.” :: It is about connections and devices, not about the character of people.
+  * “We bought a product, so now we have zero trust.” :: It is a way of building systems, in many small steps.
+  A healthy device is part of the check.
+order: An employee wants to open the customer data from a hotel.
+  She logs in with password and security key
+  The system checks whether her device is encrypted and up to date
+  It checks whether her role may see these data
+  It gives access to exactly this application, not to the whole network
+  The access is recorded
+? What is the weakness of a classic VPN? | Once inside, one often reaches the whole network | It does not encrypt the data on their way | It can be used only inside the office building | It works only with computers of the same maker | So limit what can be reached through it.
+? Employees send files to their private e-mail “because it is easier”. What is the best reaction? | Find out what makes the official way difficult, and improve it | Block all private e-mail for everybody and then tell nobody about it | Ignore it, since the files will come back sometime | Dismiss the first person who is caught doing it | People go around rules that stop them from working.
+
+= Look back: devices and updates | Write down simple basic rules.
+An accounting office with eight people asks for “one page that everybody understands”. Short rules that are followed are better than a long document that nobody reads.
+sort: Does it belong on the one page?
+  Yes: “Lock your screen when you leave your desk.” ; “Report strange messages to Kim. Better once too often.” ; “Install updates on the day they appear.”
+  No, it belongs in the technical documents: the settings of the firewall ; the list of open ports
+match: Make the rule clear and friendly.
+  “Mobile devices must be handled adequately.” = “Lost your phone? Call Kim at once, day or night.”
+  “Unauthorized software is prohibited.” = “Need a program? Ask Kim. You will have an answer within a day.”
+  “Passwords must be complex.” = “Let the password manager create your passwords.”
+  “Anomalies are to be escalated.” = “Something odd? Tell us. Nobody will be angry.”
+order: How do rules come to life?
+  Ask people how they really work
+  Write few, clear rules
+  Have the management support and follow them
+  Explain the reasons in a short meeting
+  Look after three months at what works and what does not
+spot: Which rules will fail?
+  * “Passwords are changed each week.” :: Too much effort, and it makes passwords worse.
+  “Two people for payments above 2,000.”
+  * “Security is the duty of everybody.” :: Nobody knows what to do. Name a person and an action.
+  “Kim is responsible, and Jo stands in for her.”
+? Who must follow the rules first, so that they are taken seriously? | The management | The new employees | The external cleaners | The people in IT | Exceptions at the top are noticed by everybody.
+? What does the sentence “Nobody will be angry” achieve? | Problems are reported early | Fewer rules are needed in the office | Mistakes will no longer happen at all | The rules are valid only for some people | An early report is often the difference between an hour and a week.
+
+= Backups that work | Use the rule 3-2-1.
+A backup protects against broken disks, mistakes, theft, fire and ransomware. The old rule says: **three** copies, on **two** different kinds of storage, **one** of them in another place. Today one more is added: one copy that **cannot be changed or reached** by an attacker.
+match: Which copy helps?
+  Somebody deleted a file by mistake = last night's copy in the office
+  The office has burned down = the copy in another place
+  Ransomware has locked everything that was connected = the copy that is offline or cannot be changed
+  The mistake happened three weeks ago and was noticed today = an older version that was kept
+sort: A backup or not?
+  A backup: a copy each night, kept for 30 days in another place ; a disk that is connected only for copying and then locked away
+  Not a backup: a second disk that copies every change at once ; a synchronized cloud folder without older versions
+> Mirroring and synchronizing also copy mistakes, and ransomware, within seconds.
+order: Set up a backup for a small company.
+  List the data without which the work stops
+  Decide how much work may be lost at most
+  Choose the places for the copies
+  Automate it and watch for error messages
+  Test the restoring, and repeat the test regularly
+? What is the most important test of a backup? | To restore data from it | To check its size every morning | To read its log of the last night | To make a second backup of it | Many companies notice only in an emergency that their backup is empty or incomplete.
+? Why does the backup need an account of its own? | So that a stolen administrator login cannot delete it | So that it can run faster than the other programs | So that each employee can change the copies | So that it will be shown in the yearly report | Attackers look for the backups first.
+
+= How much may be lost | Use the terms RPO and RTO.
+Two questions decide about the effort. **RPO**, recovery point objective: how much work may be lost, counted in time? **RTO**, recovery time objective: how soon must it work again? The shorter the times, the more expensive the solution.
+match: What does it mean?
+  RPO of 24 hours = one day of work may be lost
+  RPO of 15 minutes = a copy is needed at least each quarter of an hour
+  RTO of 4 hours = after four hours it must work again
+  RTO of 5 days = the company can manage for a week without it
+sort: Short or long times?
+  Short: the cash system of a supermarket ; the emergency calls of a city
+  Long: the archive of old photos ; the page with the history of the company
+order: Find the right goals with a department.
+  Ask what stops when the system fails
+  Ask how the work goes on without it, on paper perhaps
+  Ask after how long it becomes serious
+  Show what each solution costs
+  Agree on RPO and RTO, and write them down
+spot: Which plans do not fit together?
+  * RPO of 1 hour, with one backup each night :: Up to 24 hours could be lost.
+  RPO of 24 hours, with one backup each night
+  * RTO of 2 hours, and restoring took 9 hours in the test :: The goal cannot be reached. Change the solution or the goal.
+  RTO of 3 days, and a spare server is delivered within 2 days
+? The backup runs at 1 a.m., and the disk breaks at 4 p.m. How much is lost? | 15 hours of work | 9 hours of work | 1 hour of work | Nothing at all | From 1 a.m. to 4 p.m. That is why the time between backups matters.
+? Who should set the RTO? | The department that needs the system, together with IT | The maker of the backup software, as written in its manual | The analyst alone, after a look at the server | The customer who complains the loudest | The business knows the damage, IT knows the cost.
+
+= A plan for a bad day | Prepare for an incident.
+In an emergency nobody reads 80 pages. One page with names, numbers and first steps helps. It must also be available on **paper**, because the computers may be off.
+sort: Does it belong on the emergency page?
+  Yes: who decides, with a private phone number ; the number of the hoster and of the insurance ; “Disconnect from the network, but do not switch off”
+  No: the history of the company's IT ; the complete list of all user accounts
+order: The first steps, when all files suddenly have strange names.
+  Disconnect the affected devices from the network
+  Inform the person in charge
+  Write down what was seen, and when
+  Check that the backups are safe, and keep them separate
+  Get help from experts, the insurance and the authorities
+  Plan the recovery, beginning with what is most important
+match: Who has which task?
+  Lead = decides and keeps an overview
+  Technology = contains the damage and secures the traces
+  Communication = informs staff, customers and the press
+  Law and data protection = checks whether the incident must be reported
+spot: Which mistakes make it worse?
+  * Discussing the next steps in the company's e-mail :: The attacker may be reading along. Use another channel.
+  * Connecting the backup disk at once to restore everything :: It would be locked too, as long as the attacker is inside.
+  Writing a short log of every decision.
+  * Deleting all suspicious files immediately :: Traces that explain the way in are then gone.
+? Why practice the plan once a year at a table? | Gaps are found while nothing is burning | The plan becomes invalid after twelve months | The insurance pays nothing back without an exercise | The computers need to rest for a day anyway | Often a phone number is wrong, or everybody thinks that someone else decides.
+? What is a “tabletop exercise”? | A team talks through an invented incident step by step | A test of how many computers fit on a table | A training with real malware in the office | A competition between two teams of hackers | It costs two hours, and finds astonishingly much.
+
+= Basic protection for a small company | Put the first steps in order.
+You now know enough for a first check. Organizations such as the CIS recommend beginning with a small group of basic measures. They cover a large part of common attacks.
+order: The first ten hours for a small company, in a sensible order.
+  Make a list of accounts, devices and services
+  Switch on the second factor for mail and remote access
+  Set up a backup out of reach, and test it
+  Switch on automatic updates
+  Take away administrator rights
+  Agree on how strange messages and losses are reported
+match: Which measure covers which danger?
+  Second factor = stolen passwords
+  Backup out of reach = ransomware and broken disks
+  Updates = known weaknesses
+  A call before payments = false invoices
+sort: Great or small effect for a company with ten people?
+  Great effect: a second factor everywhere ; a tested backup ; closed remote access from the internet
+  Small effect: a certificate for the wall ; a system that recognizes attacks by foreign states
+spot: Which answers in the first conversation are warning signs?
+  * “Our IT is done by a friend, he has all the passwords.” :: What happens if he is ill, or angry?
+  * “Backups? They run by themselves, I think.” :: “I think” means that nobody has tested it.
+  “We have a list of all devices, from March.”
+  * “There is a computer for the machine, it still runs Windows 7.” :: No more updates. Separate it from the network.
+? How do you explain in one sentence why you start with a list? | You can only protect what you know you have | The list must be sent to the authorities each year | A list is the cheapest of all the measures | Without a list, the computers cannot be insured | Almost each large standard begins with it too.
+? When is the work finished? | Never completely, so plan a fixed date for the next check | After the first ten hours, if all of it was done | When there has been no incident for a month | As soon as the analyst has sent the invoice | Companies, people and attacks change.
+
+= Look back: Stage 1 complete | Carry out your first small assessment.
+A veterinary practice with nine people asks for your first assessment. You spoke with them and, with written permission, looked at the settings. This is your list.
+|Finding|Detail
+|A|Remote screen (port 3389) of the reception computer is open to the internet
+|B|The backup disk is always connected
+|C|No second factor for e-mail
+|D|The website's text is from 2022
+|E|Everybody uses the login “practice”
+order: In which order do you recommend the work?
+  A: close the remote screen from outside today
+  C: switch on the second factor for e-mail
+  B: change the backup, so that one copy is out of reach
+  E: give everyone a login of their own
+  D: renew the text when there is time
+match: What could happen?
+  A = strangers try passwords until they are in
+  B = ransomware locks the backup as well
+  C = one stolen password opens all letters to clients
+  E = nobody can say who changed a record
+spot: Which sentences belong in your short report?
+  * “Port 3389 can be reached from the internet. We recommend closing it today.” :: Clear, with a next step.
+  “The practice is a playground for hackers.”
+  * “We did not examine the website of the hosting company.” :: It is honest to name the limits.
+  * “With points A, B and C, a failure of several days is realistic.” :: It explains why the three belong together.
+sort: What did you learn in which category?
+  Law and ethics: get permission in writing first ; name the limits of the check
+  Networks: what an open port means
+  Linux: how rights and logs are read
+  People and protection: how a second factor and backups help
+? D is a finding too. Why is it last? | It is hardly a question of security | It would cost more than all the others | The practice did not ask about its website | Texts on the internet may not be changed | An analyst also says what can wait.
+? What is the most valuable thing that the practice receives from you? | A short list in the right order, in plain words | A long list with all possible dangers | A table of all the ports that were closed | The firm promise that nothing at all can happen now | That is risk analysis on a small scale. Stage 4 makes it precise.

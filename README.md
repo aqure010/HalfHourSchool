@@ -49,8 +49,8 @@ Learners write and run real Java on the page. `public/js/java/` holds a checker 
 
 | Part | Status |
 |---|---|
-| Stage 1, Groundwork: categories 1–2, 40 lessons on security, law and ethics, and on how computers and networks work | Ready |
-| Stage 1, categories 3–4, and Stages 2 to 4 (categories 5–16) | Planned |
+| Stage 1, Groundwork (categories 1–4): 80 lessons on security, law and ethics, computers and networks, Linux, and everyday protection | Ready |
+| Stages 2 to 4 (categories 5–16) | Planned |
 
 The course teaches defense, risk analysis and testing with written permission. It contains no working attacks.
 
