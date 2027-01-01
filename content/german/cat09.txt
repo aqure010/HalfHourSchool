@@ -373,7 +373,7 @@ voc: Works and makers
 match: Match the work and the maker.
   der Buchdruck mit beweglichen Lettern in Europa = von Johannes Gutenberg
   die Relativitätstheorie = von Albert Einstein
-  „Faust“ = von Goethe
+  „Der Zauberlehrling“ = von Goethe
   das Weihnachtsoratorium = von Bach
 gap: Choose the word.
   Das Lied wurde [von] Bach geschrieben. | durch dem | bei = The song was written by Bach.

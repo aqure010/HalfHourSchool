@@ -1,0 +1,693 @@
+= Reading a headline | Short, no articles. | texts
+Headlines drop articles and forms of *sein* and *werden*: *Brücke gesperrt* = *Die Brücke ist gesperrt.*
+voc: In headlines
+  gesperrt | closed (road, bridge)
+  der Unfall | accident
+  die Regierung | government
+  steigen | to rise
+  sinken | to sink, to fall
+  fordern | to demand
+  warnen vor | to warn of
+match: Match headline and full sentence.
+  Brücke gesperrt = Die Brücke ist gesperrt.
+  Preise gestiegen = Die Preise sind gestiegen.
+  Löwe aus Zoo entlaufen = Ein Löwe ist aus dem Zoo entlaufen.
+  Minister vor Rücktritt? = Tritt der Minister bald zurück?
+gap: Choose the word.
+  Ärzte [warnen] vor Hitze. | warten | wandern = Doctors warn of heat.
+  Benzinpreise [sinken]. | singen | sitzen = Gasoline prices are falling.
+sort: Up or down?
+  Up: steigen ; wachsen ; zunehmen
+  Down: sinken ; fallen ; abnehmen
+read: Four headlines
+  Schnee in den Alpen: Pässe gesperrt | Snow in the Alps: passes closed
+  Mehr Störche in Brandenburg | More storks in Brandenburg
+  Kuh bremst Schnellzug | Cow slows down express train
+  Rathaus: Uhr geht wieder, aber falsch | City hall: clock running again, but wrong
+build: Put the words in order.
+  Die Brücke ist wegen Bauarbeiten gesperrt. | The bridge is closed because of construction.
+? What does a question mark in a headline often mean? | nobody knows it for sure | it is proved | the reader must answer by mail | the article is a joke | Minister vor Rücktritt? A guess sells, too.
+order: Reading a paper.
+  Man sieht die Schlagzeile.
+  Man liest den ersten Satz.
+  Man liest den ganzen Artikel.
+  Man fragt nach der Quelle.
+
+= The first sentence tells all | Wer, was, wann, wo, warum. | texts
+A news report answers the five w-questions at once.
+voc: In a report
+  ereignen sich | to happen, to occur
+  verletzt | injured
+  die Feuerwehr | fire department
+  gegen (zehn Uhr) | around (ten o’clock)
+  der Schaden | damage
+  der Anwohner | local resident
+read: Fire in a bakery
+  In einer Bäckerei in der Altstadt ist am Montag gegen fünf Uhr früh ein Feuer ausgebrochen. | In a bakery in the old town a fire broke out on Monday around five in the morning.
+  Verletzt wurde niemand. Der Schaden beträgt etwa zwanzigtausend Euro. | Nobody was injured. The damage amounts to about twenty thousand euros.
+  Ursache war ein vergessenes Blech Brötchen. | The cause was a forgotten tray of rolls.
+  Ein Anwohner sagte, er habe zuerst an ein gutes Frühstück gedacht. | A resident said he had at first thought of a good breakfast.
+match: Match question and answer.
+  Was? = ein Feuer
+  Wo? = in einer Bäckerei
+  Wann? = am Montag gegen fünf Uhr
+  Warum? = ein vergessenes Blech
+  Wer ist verletzt? = niemand
+gap: Choose the word.
+  Das Feuer ist gegen fünf Uhr [ausgebrochen]. | ausgegangen | eingebrochen = The fire broke out around five.
+  Der Schaden [beträgt] etwa tausend Euro. | bezahlt | bekommt = The damage amounts to about a thousand euros.
+sort: Fact or someone’s word?
+  Fact: Verletzt wurde niemand. ; Die Feuerwehr kam um 5.10 Uhr.
+  Someone’s word: Er habe an ein Frühstück gedacht.
+build: Put the words in order.
+  Verletzt wurde niemand. | Nobody was injured.
+? Why does verletzt stand in front? | it is what readers ask first | it is the subject | it is a mistake | all news begins with a participle | Place one: the most important.
+
+= Weather and traffic | Vorhersage, Stau. | texts
+voc: In the forecast
+  die Vorhersage | forecast
+  bewölkt | cloudy
+  das Gewitter | thunderstorm
+  der Stau | traffic jam
+  die Umleitung | detour
+  zeitweise | at times
+  örtlich | in places, locally
+match: Match the phrase and the sky.
+  heiter = mostly blue
+  bedeckt = gray all over
+  örtlich Schauer = rain here and there
+  Glatteis = roads like mirrors
+read: On the radio
+  Am Vormittag heiter, später von Westen her Gewitter. Höchstwerte um 28 Grad. | In the morning fair, later thunderstorms from the west. Highs around 28 degrees.
+  Auf der A 9 zehn Kilometer Stau zwischen Nürnberg und Ingolstadt. | On the A 9 ten kilometers of traffic jam between Nuremberg and Ingolstadt.
+  Vorsicht: Auf der B 5 läuft eine Schafherde. | Caution: a flock of sheep is running on the B 5.
+  Die Schafe fahren nicht mit. | The sheep are not driving along.
+gap: Choose the word.
+  [Zeitweise] kann es regnen. | Zeitung | Zeitlos = At times it may rain.
+  Es gibt eine [Umleitung] über das Dorf. | Einleitung | Anleitung = There is a detour through the village.
+sort: Weather or traffic?
+  Weather: Gewitter ; bewölkt
+  Traffic: Stau ; Umleitung ; Baustelle
+talk: In the car
+  Radio: Achtung, auf der A 3 kommt Ihnen ein Fahrzeug entgegen. | Attention, on the A 3 a vehicle is coming toward you.
+  Opa: Eins? Hunderte! | One? Hundreds!
+build: Put the words in order.
+  Am Nachmittag kommen Gewitter auf. | In the afternoon thunderstorms come up.
+? Opa’s “Hunderte!” shows that | he is the one driving the wrong way | the radio is wrong, as it always is | there is much traffic behind him | he is counting sheep | An old joke with a wise core.
+order: From calm to wild.
+  heiter
+  bewölkt
+  Regen
+  Gewitter
+  Sturm
+
+= Numbers in the news | Prozent, Hälfte, Drittel. | words
+voc: Numbers
+  das Prozent | percent
+  die Hälfte | half
+  ein Drittel | a third
+  verdoppeln | to double
+  durchschnittlich | on average
+  rund | around, about
+  die Umfrage | survey
+match: Match the share.
+  50 % = die Hälfte
+  25 % = ein Viertel
+  33 % = ein Drittel
+  100 % = alle
+gap: Choose the word.
+  Die Preise sind [um] zwei Prozent gestiegen. | auf | mit = Prices have risen by two percent.
+  Der Preis stieg [auf] zehn Euro. | um | an = The price rose to ten euros.
+sort: More, less or same?
+  More: hat sich verdoppelt ; ist gestiegen
+  Less: hat sich halbiert ; ist gesunken
+  Same: ist gleich geblieben
+read: A survey
+  Laut einer Umfrage frühstückt rund ein Drittel der Befragten im Stehen. | According to a survey about a third of those asked have breakfast standing up.
+  Die Hälfte trinkt dabei Kaffee, jeder Zehnte aus der Kanne. | Half drink coffee with it, every tenth one from the pot.
+  Befragt wurden dreißig Personen in einer Bahnhofshalle. | Thirty persons in a station hall were asked.
+build: Put the words in order.
+  Die Preise sind um zwei Prozent gestiegen. | Prices have risen by two percent.
+? What is weak about this survey? | few people, all in a hurry at a station | too many people from different towns | nobody drank tea | it was too long | Always ask who was asked.
+talk: Statistics
+  Paul: Im Durchschnitt schlafe ich acht Stunden. | On average I sleep eight hours.
+  Klara: Du schläfst doch nur vier! | But you sleep only four!
+  Paul: Und die Katze zwölf. | And the cat twelve.
+
+= Look back: a whole report | Headline to source. | read
+> A report made for this lesson.
+voc: In the report
+  entlaufen | to run away, to escape
+  der Zoo | zoo
+  einfangen | to catch
+  der Tierpfleger | zookeeper
+  harmlos | harmless
+read: Penguin on the tram
+  Pinguin fährt Straßenbahn | Penguin rides the tram
+  Ein Pinguin aus dem Zoo ist am Dienstag gegen neun Uhr in die Linie 4 eingestiegen. | On Tuesday around nine a penguin from the zoo got on line 4.
+  Fahrgäste berichteten, das Tier habe sich vorbildlich benommen und am Fenster gesessen. | Passengers reported that the animal had behaved in an exemplary way and sat by the window.
+  Am Fischmarkt sei es ausgestiegen. Dort konnte ein Tierpfleger es einfangen. | At the fish market it had got off, they said. There a zookeeper was able to catch it.
+  Einen Fahrschein hatte der Pinguin nicht. | The penguin did not have a ticket.
+order: The trip.
+  Er verlässt den Zoo.
+  Er steigt in die Linie 4.
+  Er sitzt am Fenster.
+  Er steigt am Fischmarkt aus.
+  Man fängt ihn ein.
+match: Match question and answer.
+  Wer? = ein Pinguin
+  Wann? = am Dienstag gegen neun
+  Wo? = in der Linie 4
+  Wohin? = zum Fischmarkt
+gap: Choose the form.
+  Das Tier [habe] sich gut benommen, sagten sie. | sei | wäre haben = The animal had behaved well, they said.
+  Es [sei] am Fischmarkt ausgestiegen. | habe | wurde = It had got off at the fish market.
+sort: Reported or plain?
+  Reported: es sei ausgestiegen ; es habe gesessen
+  Plain: ist eingestiegen ; hatte keinen Fahrschein
+? Why the fish market? | the penguin was hungry | the line ends there | the zoo is there | it was raining | It knew its stop.
+build: Put the words in order.
+  Der Pinguin hatte keinen Fahrschein. | The penguin had no ticket.
+
+= Politics in plain words | Bundestag, Wahl, Kanzler. | words
+Germany is a federal republic of sixteen **Länder**. Its parliament, the **Bundestag**, elects the **Bundeskanzler**; the **Bundespräsident** is head of state. Austria has nine Länder, Switzerland twenty-six **Kantone** and many votes of the people.
+voc: The state
+  der Staat | state
+  die Wahl | election; choice
+  wählen | to vote; to choose
+  das Gesetz | law
+  der Bundestag | German parliament
+  die Partei | party
+  der Bürger | citizen
+  das Bundesland | federal state
+match: Match the word and its job.
+  der Bundestag = beschließt Gesetze
+  der Kanzler = führt die Regierung
+  das Gericht = spricht Recht
+  die Bürger = wählen
+gap: Choose the word.
+  In Deutschland gibt es sechzehn [Bundesländer]. | Bundestage | Kantone = In Germany there are sixteen federal states.
+  Der Bundestag beschließt [Gesetze]. | Gerichte | Gespräche = The Bundestag passes laws.
+sort: Which country?
+  Germany: Bundestag ; 16 Länder
+  Austria: 9 Länder ; Nationalrat
+  Switzerland: 26 Kantone ; Bundesrat mit sieben Mitgliedern
+order: How a law is made.
+  Jemand macht einen Vorschlag.
+  Das Parlament diskutiert.
+  Das Parlament stimmt ab.
+  Der Bundespräsident unterschreibt.
+build: Put the words in order.
+  Die Bürger wählen das Parlament. | The citizens elect the parliament.
+? die Wahl and die Qual der Wahl: the second means | it is hard to choose | the election is lost | one must not vote | the choice is easy | The torment of choice: so many cakes!
+talk: At the baker’s
+  Verkäuferin: Mohn, Sesam oder Kürbis? | Poppy, sesame or pumpkin?
+  Tom: Die Qual der Wahl! | The torment of choice!
+
+= Environment and technology | Klima, Strom, Netz. | words
+voc: Themes
+  die Umwelt | environment
+  das Klima | climate
+  der Strom | electricity; stream
+  erneuerbar | renewable
+  der Abfall | waste
+  das Netz | net, network
+  die Daten | data
+  schützen | to protect
+match: Match the source and the word.
+  Wind = das Windrad
+  Sonne = das Solardach
+  Wasser = der Staudamm
+  Kohle = das Kohlekraftwerk
+gap: Choose the word.
+  Wir müssen die Umwelt [schützen]. | schätzen dass | sitzen = We must protect the environment.
+  Wind ist eine [erneuerbare] Energie. | neue erst | erneuern = Wind is a renewable energy.
+sort: Renewable or not?
+  Renewable: Wind ; Sonne ; Wasser
+  Not: Kohle ; Erdöl
+read: A small step
+  In unserer Straße teilen sich acht Familien zwei Autos und eine Bohrmaschine. | In our street eight families share two cars and one drill.
+  Das spart Geld, Platz und Abfall. | That saves money, space and waste.
+  Nur um die Bohrmaschine gibt es sonntags Streit. | Only about the drill there is a quarrel on Sundays.
+build: Put the words in order.
+  Acht Familien teilen sich zwei Autos. | Eight families share two cars.
+? Why a quarrel on Sundays? | drilling is loud and Sunday is quiet time | the cars are gone when one needs them | the drill is too heavy | nobody pays | Sonntagsruhe is a serious matter in Germany.
+order: From waste to nothing wasted.
+  wegwerfen
+  recyceln
+  reparieren
+  gar nicht erst kaufen
+talk: Off
+  Nadia: Wer hat das Licht ausgemacht? | Who turned off the light?
+  Jonas: Ich. Ich schütze das Klima. | I did. I am protecting the climate.
+  Nadia: Ich operiere gerade! | I am performing an operation!
+
+= Science for everyone | Studie, Versuch, Ergebnis. | texts
+voc: Research
+  der Forscher | researcher
+  die Studie | study
+  der Versuch | attempt; experiment
+  das Ergebnis | result
+  herausfinden | to find out
+  der Zusammenhang | connection
+  die Ursache | cause
+read: The clever crow, retold
+  In der Fabel wirft eine durstige Krähe Steine in einen Krug, bis das Wasser steigt. | In the fable a thirsty crow throws stones into a jug until the water rises.
+  Forscher wollten wissen, ob Krähen das wirklich können. | Researchers wanted to know if crows can really do that.
+  Sie stellten ein Rohr mit Wasser auf, in dem ein Leckerbissen schwamm. | They set up a tube of water in which a treat was floating.
+  Mehrere Vögel ließen Steine hineinfallen und wählten sogar die schweren statt der leichten. | Several birds dropped stones in and even chose the heavy ones instead of the light ones.
+order: How research goes.
+  eine Frage stellen
+  einen Versuch planen
+  beobachten
+  das Ergebnis aufschreiben
+  andere prüfen lassen
+match: Match word and sense.
+  Ursache = why it happens
+  Ergebnis = what came out
+  Vermutung = what one thinks before
+  Beweis = what leaves no doubt
+gap: Choose the word.
+  Die Forscher haben [herausgefunden], dass Krähen planen. | herausgegeben | hereingefunden = The researchers have found out that crows plan.
+  Es gibt einen [Zusammenhang] zwischen Schlaf und Gedächtnis. | Zusammenbruch | Umhang = There is a connection between sleep and memory.
+sort: Careful or careless?
+  Careful: Die Daten deuten darauf hin, dass … ; möglicherweise
+  Careless: Es ist bewiesen, dass alle … ; immer und überall
+build: Put the words in order.
+  Die Vögel wählten die schweren Steine. | The birds chose the heavy stones.
+? Two things happen together. This proves | only a connection, not yet a cause | that one causes the other | nothing can be known | that both are false | In summer both ice cream sales and sunburn rise.
+
+= Culture and sport | Ausstellung, Spiel, Bühne. | texts
+voc: Culture and sport
+  die Ausstellung | exhibition
+  die Bühne | stage
+  das Publikum | audience
+  der Eintritt | admission
+  das Spiel | game, match
+  unentschieden | tied, a draw
+  das Tor | goal; gate
+read: Two short notices
+  Das Stadttheater zeigt ab Freitag „Wilhelm Tell“ von Schiller. Eintritt für Schüler frei. | From Friday the city theater is showing Schiller’s “William Tell”. Admission free for pupils.
+  Der FC Altdorf und der SV Neudorf trennten sich 0:0. Das schönste Tor stand am Eingang. | FC Altdorf and SV Neudorf drew 0–0. The finest “Tor” stood at the entrance.
+gap: Choose the word.
+  Das Spiel endete [unentschieden]. | entschieden nicht | unterschieden = The match ended in a draw.
+  Das [Publikum] klatschte lange. | Präsidium | Publikation = The audience clapped for a long time.
+match: Match place and person.
+  die Bühne = der Schauspieler
+  das Stadion = der Spieler
+  das Museum = der Maler
+  der Konzertsaal = die Geigerin
+sort: Culture or sport?
+  Culture: Lesung ; Konzert ; Ausstellung
+  Sport: Tor ; Mannschaft ; Schiedsrichter
+? The joke of the second notice plays with Tor, which is | a goal and a gate | a door and a fool only | a ticket and a tie | a game and a stage | (Der Tor is also a fool!)
+build: Put the words in order.
+  Der Eintritt ist für Schüler frei. | Admission is free for pupils.
+talk: After the concert
+  Emma: Wie fandest du die Geigerin? | How did you like the violinist?
+  Karim: Großartig! Leider hat sie zu früh aufgehört. | Great! Unfortunately she stopped too early.
+  Emma: Sie hat drei Stunden gespielt. | She played for three hours.
+
+= Look back: the morning radio | Listening for what matters. | read
+voc: On the radio
+  die Nachrichten | news
+  der Sprecher | speaker
+  die Störung | disturbance, interference
+  die Durchsage | announcement
+  das Mikrofon | microphone
+read: Seven o’clock
+  Sieben Uhr, die Nachrichten. Das Parlament hat gestern über das neue Schulgesetz beraten. | Seven o’clock, the news. Yesterday the parliament debated the new school law.
+  Die Bahn meldet Störungen im Norden: Es liegt Laub auf den Gleisen. | The railway reports disruptions in the north: there are leaves on the tracks.
+  Eine Studie zeigt: Wer regelmäßig vorliest, hat Kinder mit größerem Wortschatz. | A study shows: those who read aloud regularly have children with a larger vocabulary.
+  Und nun das Wetter ... Frau Krause, wo ist das Blatt mit dem Wetter? ... Es wird Wetter geben. | And now the weather ... Mrs. Krause, where is the sheet with the weather? ... There will be weather.
+match: Match topic and item.
+  Politik = das Schulgesetz
+  Verkehr = Laub auf den Gleisen
+  Forschung = Vorlesen und Wortschatz
+  Panne = das verlorene Blatt
+gap: Choose the word.
+  Die Bahn [meldet] Störungen. | meint | mietet = The railway reports disruptions.
+  Das Parlament hat über das Gesetz [beraten]. | geraten | verraten = The parliament debated the law.
+sort: Useful for a traveler or for a parent?
+  Traveler: Störungen im Norden ; das Wetter
+  Parent: Vorlesen hilft ; das Schulgesetz
+order: Items as heard.
+  Politik
+  Verkehr
+  Forschung
+  Wetter
+? “Es wird Wetter geben” is a forecast that | is always right | is false | is exact | was printed on the sheet | The speaker saves himself.
+build: Put the words in order.
+  Es liegt Laub auf den Gleisen. | There are leaves on the tracks.
+
+= My opinion | Ich finde, meiner Meinung nach. | talk
+voc: Opinion
+  Ich finde, … | I think, I find …
+  meiner Meinung nach | in my opinion
+  ich bin der Ansicht, dass | I am of the opinion that
+  überzeugen | to convince
+  der Standpunkt | point of view
+  einverstanden | agreed, in agreement
+build: Put the words in order.
+  Meiner Meinung nach ist das falsch. | In my opinion that is wrong.
+  Ich bin der Ansicht, dass Kinder mehr spielen sollten. | I am of the opinion that children should play more.
+gap: Choose the word.
+  Ich [finde], das Buch ist zu lang. | suche | weiß nicht = I think the book is too long.
+  Ich bin damit [einverstanden]. | verstanden | verständlich = I agree with that.
+order: From sure to unsure.
+  Ich bin fest davon überzeugt.
+  Ich bin der Ansicht, dass …
+  Ich glaube schon.
+  Da bin ich mir nicht sicher.
+match: Match phrase and use.
+  Ich bin dafür. = yes
+  Ich bin dagegen. = no
+  Es kommt darauf an. = it depends
+  Dazu kann ich nichts sagen. = no opinion
+sort: Opinion or fact?
+  Opinion: Hunde sind besser als Katzen. ; Der Film ist langweilig.
+  Fact: Der Film dauert drei Stunden.
+? „Meiner Meinung nach“: the verb comes | right after | at the end | before it | nowhere | The phrase fills place one: … **ist** das falsch.
+talk: The film
+  Lena: Ich finde den Film großartig. | I think the film is great.
+  Felix: Ich fand ihn erholsam. | I found it restful.
+  Lena: Du hast geschlafen! | You slept!
+  Felix: Eben. | Exactly.
+
+= Agreeing and disagreeing | Stimmt! Das sehe ich anders. | talk
+voc: Yes and no
+  Das stimmt. | that is right
+  Da haben Sie recht. | you are right there
+  Das sehe ich anders. | I see that differently
+  Da bin ich nicht so sicher. | I am not so sure
+  widersprechen | to contradict
+  der Einwand | objection
+  im Gegenteil | on the contrary
+order: From full agreement to a clear no.
+  Ganz genau!
+  Da haben Sie recht, aber …
+  Da bin ich nicht so sicher.
+  Das sehe ich ganz anders.
+gap: Choose the word.
+  Das [sehe] ich anders. | mache | gehe = I see that differently.
+  Darf ich kurz [widersprechen]? | versprechen | entsprechen = May I briefly contradict?
+match: Match claim and soft objection.
+  Alle Jugendlichen sind faul. = Alle? Meine Tochter arbeitet jeden Samstag.
+  Früher war alles besser. = Auch die Zahnärzte?
+  Bücher sind tot. = Warum ist die Bibliothek dann voll?
+  Autos gehören aus der Stadt. = Und wie kommt der Arzt zu den Kranken?
+sort: Polite or not?
+  Polite: Da möchte ich widersprechen. ; Ich verstehe Sie, aber …
+  Not: So ein Unsinn! ; Sie haben ja keine Ahnung!
+talk: Cats and dogs
+  Karim: Hunde sind klüger als Katzen. | Dogs are cleverer than cats.
+  Nadia: Das sehe ich anders. | I see that differently.
+  Karim: Mein Hund bringt mir die Zeitung. | My dog brings me the newspaper.
+  Nadia: Eben. Die Katze lässt dich selbst gehen. | Exactly. The cat has you go yourself.
+? The strongest politeness in an argument is to | repeat the other’s point fairly first | speak louder than all the others | change the subject | say sorry ten times | Wenn ich Sie richtig verstehe, meinen Sie …
+build: Put the words in order.
+  Da bin ich ganz anderer Meinung. | I am of a quite different opinion.
+
+= Arguments and examples | Begründen und belegen. | texts
+voc: Arguing
+  das Argument | argument
+  begründen | to give reasons for
+  das Beispiel | example
+  dafür spricht, dass | in favor is the fact that
+  dagegen spricht, dass | against it is the fact that
+  abwägen | to weigh
+read: School uniforms?
+  Für Schuluniformen spricht, dass niemand wegen seiner Kleidung ausgelacht wird. | In favor of school uniforms is the fact that nobody is laughed at because of his clothes.
+  Außerdem spart man morgens Zeit. | Besides, one saves time in the morning.
+  Dagegen spricht, dass Kleidung ein Teil der Persönlichkeit ist. | Against them is the fact that clothing is a part of one’s personality.
+  Und wer andere auslachen will, findet auch andere Gründe, zum Beispiel die Schuhe. | And he who wants to laugh at others finds other reasons, too, for example the shoes.
+sort: For or against?
+  For: Niemand wird ausgelacht. ; Man spart Zeit.
+  Against: Kleidung zeigt, wer man ist. ; Man lacht dann über die Schuhe.
+gap: Choose the word.
+  [Dafür] spricht, dass es billiger ist. | Davon | Darin = In favor is the fact that it is cheaper.
+  Er kann seine Meinung gut [begründen]. | gründen | befinden = He can give good reasons for his opinion.
+order: One strong argument.
+  Behauptung
+  Begründung
+  Beispiel
+  Folgerung
+match: Match part and sentence.
+  Behauptung = Lesen macht klug.
+  Begründung = Denn man lernt fremde Gedanken kennen.
+  Beispiel = Meine Oma liest jeden Tag und weiß alles.
+  Folgerung = Deshalb sollte jede Schule eine Bibliothek haben.
+build: Put the words in order.
+  Dagegen spricht, dass es zu teuer ist. | Against it is the fact that it is too expensive.
+? “My uncle smokes and is ninety.” As proof that smoking is healthy this is | weak: one case proves nothing | strong: he is alive and well, after all | a law | a survey | An example shows, it does not prove.
+talk: Weighing
+  Mama: Was spricht für einen Hund? | What speaks for a dog?
+  Mia: Man geht jeden Tag spazieren. | One goes for a walk every day.
+  Mama: Und was dagegen? | And what against?
+  Mia: Man geht jeden Tag spazieren. | One goes for a walk every day.
+
+= Leading a discussion | Moderieren. | talk
+voc: In a discussion
+  das Wort haben | to have the floor
+  unterbrechen | to interrupt
+  auf den Punkt kommen | to come to the point
+  zusammenfassen | to sum up
+  der Kompromiss | compromise
+  sich einigen auf | to agree on
+match: Match the moment and the sentence.
+  You open. = Herzlich willkommen! Unser Thema heute ist …
+  Someone talks too long. = Darf ich Sie bitten, zum Schluss zu kommen?
+  Two talk at once. = Bitte einer nach dem anderen!
+  You close. = Ich fasse kurz zusammen.
+gap: Choose the word.
+  Lassen Sie mich bitte [ausreden]! | reden aus | Ausrede = Let me finish speaking, please!
+  Wir haben uns [auf] einen Kompromiss geeinigt. | an | für = We have agreed on a compromise.
+order: The discussion.
+  begrüßen
+  das Thema nennen
+  jedem das Wort geben
+  zusammenfassen
+  danken
+talk: The house meeting
+  Frau Schmidt: Unser Thema ist die Farbe der Haustür. | Our topic is the color of the front door.
+  Paul: Blau! | Blue!
+  Klara: Rot! | Red!
+  Frau Schmidt: Wir können uns auf Lila einigen. | We can agree on purple.
+  Alle: Auf keinen Fall! | No way!
+  Frau Schmidt: Sehen Sie, Sie sind sich schon einig. | You see, you agree already.
+sort: Helps or hurts a talk?
+  Helps: nachfragen ; ausreden lassen
+  Hurts: unterbrechen ; auslachen
+build: Put the words in order.
+  Darf ich kurz zusammenfassen? | May I briefly sum up?
+? What had they agreed on? | against purple | on purple | on blue | on nothing at all, ever | A shared no is a beginning.
+
+= Look back: the bench | A debate in the town. | texts
+voc: In the text
+  aufstellen | to put up
+  die Steuer | tax; (das Steuer) wheel
+  der Rentner | retired man
+  der Skater | skater
+  gemeinsam nutzen | to use together
+read: One bench, three opinions
+  Die Stadt will am Brunnen eine Bank aufstellen. Kostenpunkt: 900 Euro. | The town wants to put up a bench at the fountain. Cost: 900 euros.
+  „Reine Verschwendung unserer Steuern“, meint Herr Lange. „Man kann doch stehen.“ | “A pure waste of our taxes,” thinks Mr. Lange. “One can stand, after all.”
+  „Wer das sagt, hat keine siebzigjährigen Knie“, entgegnet Frau Schmidt. | “Whoever says that does not have seventy-year-old knees,” replies Mrs. Schmidt.
+  Die Skater sind auch dafür, allerdings aus anderen Gründen. | The skaters are in favor, too, though for other reasons.
+  Am Ende einigte man sich: Vormittags wird gesessen, nachmittags gesprungen. | In the end they agreed: in the morning there is sitting, in the afternoon jumping.
+match: Match person and view.
+  Herr Lange = dagegen, wegen der Kosten
+  Frau Schmidt = dafür, wegen der Knie
+  die Skater = dafür, zum Springen
+  die Stadt = sucht einen Kompromiss
+gap: Choose the word.
+  Man [einigte] sich auf einen Kompromiss. | eignete | einte bald = They agreed on a compromise.
+  Er ist [dagegen]. | dahin | darin = He is against it.
+sort: Reason or opinion?
+  Opinion: Das ist Verschwendung.
+  Reason: Es kostet 900 Euro. ; Meine Knie tun weh.
+order: The debate.
+  Vorschlag der Stadt
+  Einwand von Herrn Lange
+  Antwort von Frau Schmidt
+  Kompromiss
+? What makes the end good? | each side gets a time | one side wins | the bench is sold | nobody comes | Vormittags sitzen, nachmittags springen.
+build: Put the words in order.
+  Am Ende einigte man sich auf einen Kompromiss. | In the end they agreed on a compromise.
+
+= A formal letter | Beschwerde und Bitte. | texts
+voc: A complaint in writing
+  die Beschwerde | complaint
+  hiermit | hereby
+  die Lieferung | delivery
+  beschädigt | damaged
+  die Rückerstattung | refund
+  umgehend | promptly
+  ich bitte Sie um | I ask you for
+read: A lamp without light
+  Sehr geehrte Damen und Herren, | Dear Sir or Madam,
+  am 3. März habe ich bei Ihnen eine Lampe bestellt (Nr. 4711). | on March 3 I ordered a lamp from you (No. 4711).
+  Leider kam sie beschädigt an: Der Schirm ist zerbrochen. | Unfortunately it arrived damaged: the shade is broken.
+  Ich bitte Sie daher, mir umgehend Ersatz zu schicken. Fotos finden Sie im Anhang. | I therefore ask you to send me a replacement promptly. You will find photos attached.
+  Mit freundlichen Grüßen, Klara Weber | Yours sincerely, Klara Weber
+order: A complaint letter.
+  Anrede
+  Was ich wann bestellt habe
+  Was nicht stimmt
+  Was ich möchte
+  Gruß
+gap: Choose the word.
+  Leider kam die Ware [beschädigt] an. | geschädigt schon | beschäftigt = Unfortunately the goods arrived damaged.
+  Ich bitte Sie [um] eine schnelle Antwort. | für | nach = I ask you for a quick answer.
+sort: Good tone or bad?
+  Good: Ich bitte Sie um Ersatz. ; Vielen Dank im Voraus.
+  Bad: Das ist ja das Letzte! ; Sie hören von mir!
+match: Match aim and sentence.
+  give facts = Am 3. März habe ich … bestellt.
+  name the fault = Leider ist … beschädigt.
+  state the wish = Ich bitte Sie um …
+  set a date = bis zum 20. März
+? Why is a calm letter stronger? | the reader can help at once | it is shorter to write than an angry one | nobody reads it | it saves paper | Facts, wish, date: the rest is noise.
+build: Put the words in order.
+  Ich bitte Sie um eine schnelle Antwort. | I ask you for a quick answer.
+
+= Describing a chart | Die Grafik zeigt. | texts
+voc: Charts
+  die Grafik | chart
+  zeigen | to show
+  zunehmen | to increase
+  abnehmen | to decrease
+  im Vergleich zu | in comparison with
+  deutlich | clear(ly), marked
+  der Höhepunkt | peak
+order: Describing a chart.
+  Die Grafik zeigt, wie viele Bücher Kinder lesen.
+  Im Jahr 2000 waren es zehn im Jahr.
+  Bis 2010 nahm die Zahl deutlich ab.
+  Seitdem steigt sie wieder leicht.
+  Insgesamt lesen Kinder heute weniger als früher.
+gap: Choose the word.
+  Die Zahl hat deutlich [zugenommen]. | zunahm | genommen zu = The number has clearly increased.
+  Im Vergleich [zu] 2010 ist das wenig. | mit dem | von = Compared with 2010 that is little.
+match: Match line and verb.
+  line goes up = steigen
+  line goes down = sinken
+  line is flat = gleich bleiben
+  line jumps about = schwanken
+sort: Slightly or strongly?
+  Slightly: leicht ; geringfügig
+  Strongly: deutlich ; stark ; erheblich
+read: A chart in words
+  Die Grafik zeigt den Verbrauch von Kaffee in unserem Büro. | The chart shows the consumption of coffee in our office.
+  Montags erreicht er seinen Höhepunkt, bis Freitag nimmt er stetig ab. | On Mondays it reaches its peak; until Friday it steadily decreases.
+  Am Mittwoch fehlt der Wert: Die Maschine war kaputt, und niemand konnte schreiben. | Wednesday’s value is missing: the machine was broken, and nobody was able to write.
+build: Put the words in order.
+  Die Zahl der Leser nimmt langsam zu. | The number of readers is slowly increasing.
+? “um 5 % gestiegen”, “auf 5 % gestiegen”: | by five; to five | to five; by five | both by five | both to five | One small word, a very different story.
+talk: Reading a chart
+  Chef: Was zeigt diese Linie? | What does this line show?
+  Jonas: Unseren Gewinn. | Our profit.
+  Chef: Aber sie geht nach unten! | But it is going down!
+  Jonas: Drehen Sie das Blatt um. | Turn the sheet around.
+
+= The essay | Einleitung, Hauptteil, Schluss. | texts
+voc: The essay
+  die Einleitung | introduction
+  der Hauptteil | main part
+  der Schluss | conclusion
+  die Gliederung | outline
+  der Absatz | paragraph
+  abschließend | in conclusion
+order: The essay.
+  Einleitung: Worum geht es?
+  Argumente dagegen
+  Argumente dafür
+  Schluss: meine Meinung
+match: Match part and sentence.
+  Einleitung = Immer mehr Kinder haben ein Handy.
+  Gegenargument = Kritiker sagen, es lenke vom Lernen ab.
+  Argument = Andererseits können Kinder damit Hilfe rufen.
+  Schluss = Abschließend lässt sich sagen: Auf das Maß kommt es an.
+gap: Choose the word.
+  [Abschließend] möchte ich sagen, dass beide Seiten recht haben. | Anfangs | Zunächst einmal = In conclusion I would like to say that both sides are right.
+  Im ersten [Absatz] steht das Thema. | Absender | Umsatz = The topic stands in the first paragraph.
+sort: Introduction or conclusion?
+  Introduction: In letzter Zeit hört man oft, dass … ; Stellen Sie sich vor, …
+  Conclusion: Zusammenfassend … ; Alles in allem …
+read: A short essay
+  Soll man beim Essen fernsehen? Viele Familien tun es. | Should one watch TV while eating? Many families do.
+  Dafür spricht, dass alle beisammen sind. | In favor is the fact that everybody is together.
+  Allerdings redet dann niemand, und die Suppe wird kalt. | However, nobody talks then, and the soup gets cold.
+  Meiner Meinung nach schmeckt ein Gespräch besser als jeder Film. | In my opinion a conversation tastes better than any film.
+build: Put the words in order.
+  Alles in allem überwiegen die Vorteile. | All in all the advantages prevail.
+? Why put the strongest argument last? | the reader keeps the end in mind | it is the rule of the comma and the colon | then it can be left out | the teacher is tired | Climb, do not slide.
+
+= Editing your own text | Kürzer und klarer. | texts
+voc: Editing
+  streichen | to cross out; to paint
+  überflüssig | superfluous
+  der Entwurf | draft
+  verbessern | to improve
+  die Wiederholung | repetition
+  laut vorlesen | to read aloud
+match: Match the weak and the strong.
+  eine Entscheidung treffen = entscheiden
+  zum jetzigen Zeitpunkt = jetzt
+  in der heutigen Zeit = heute
+  Es ist so, dass ich müde bin. = Ich bin müde.
+sort: Keep or cross out?
+  Cross out: irgendwie ; sozusagen ; eigentlich
+  Keep: das genaue Verb ; das Beispiel
+gap: Choose the word.
+  Dieses Wort ist [überflüssig]. Streich es! | flüssig | überfällig = This word is superfluous. Cross it out!
+  Lies den Text [laut] vor! | Laut | lauten = Read the text aloud!
+order: From draft to text.
+  schreiben
+  eine Nacht liegen lassen
+  laut vorlesen
+  streichen
+  abschicken
+read: Before and after
+  Es ist in der heutigen Zeit so, dass eigentlich sehr viele Menschen irgendwie zu wenig Schlaf haben. | It is the case in today’s times that actually very many people somehow have too little sleep.
+  Viele Menschen schlafen zu wenig. | Many people sleep too little.
+? What was lost from the first version to the second? | nothing but air | the main idea | the subject | the verb | Sixteen words into five.
+build: Put the words in order.
+  Lies deinen Text einmal laut vor. | Read your text aloud once.
+talk: The editor
+  Redakteurin: Ihr Text ist gut, aber zu lang. | Your text is good, but too long.
+  Paul: Was soll ich streichen? | What shall I cross out?
+  Redakteurin: Seite zwei bis neun. | Pages two to nine.
+
+= Look back: the letter to the editor | News, opinion, style. | texts
+voc: In the letter
+  der Leserbrief | letter to the editor
+  sich wundern über | to wonder at, to be surprised at
+  der Leser | reader
+  der Vorschlag | suggestion
+  die Ampel | traffic light
+read: To the paper
+  Zu Ihrem Artikel „Kinder können nicht mehr warten“ (12. Mai): | On your article “Children can no longer wait” (May 12):
+  Ich habe mich über den Artikel gewundert. Laut Text fehlt Kindern die Geduld. | I was surprised at the article. According to the text, children lack patience.
+  Neulich stand ich an einer Ampel. Es war Rot, kein Auto kam. | The other day I stood at a traffic light. It was red, no car was coming.
+  Drei Erwachsene gingen hinüber, ein kleines Mädchen blieb stehen. | Three adults walked across; a little girl stayed.
+  Vielleicht sollten wir den Artikel umdrehen. Peter Lange, Fulda | Perhaps we should turn the article around. Peter Lange, Fulda
+order: How the letter works.
+  der Artikel wird genannt
+  seine These wird wiedergegeben
+  eine Beobachtung folgt
+  ein überraschender Schluss
+match: Match part and tool.
+  „Laut Text …“ = fair report
+  „Neulich stand ich …“ = example
+  „Vielleicht sollten wir …“ = polite opinion
+  „Zu Ihrem Artikel …“ = reference
+gap: Choose the word.
+  Ich habe mich [über] den Artikel gewundert. | auf | von = I was surprised at the article.
+  Laut Text [fehlt] Kindern die Geduld. | fällt | fehlen = According to the text children lack patience.
+sort: Who has patience at the light?
+  Patience: das Mädchen
+  None: drei Erwachsene
+? What does “den Artikel umdrehen” mean here? | it is adults who cannot wait | print it upside down in the next issue | read it from the end | throw it away | One small scene against a big claim.
+build: Put the words in order.
+  Ein kleines Mädchen blieb stehen. | A little girl stayed standing.
