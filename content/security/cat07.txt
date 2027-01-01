@@ -1,0 +1,721 @@
+= Less is safer | Reduce what can be attacked.
+To **harden** a system means: remove what is not needed, close what is open without a reason, and set what remains carefully. Everything that is reachable from outside is called the **attack surface**. A service that does not run cannot be broken into.
+order: Harden a new server.
+  Install only the minimum
+  Apply all updates
+  Set up personal accounts, and close the login as root
+  Switch off services that nobody needs
+  Allow only the needed connections in the firewall
+  Send the logs to another computer
+match: What does each step take away from an attacker?
+  Remove unused programs = tools and weaknesses that are already there
+  Close ports = ways in from outside
+  Keys in place of passwords for SSH = guessing
+  Logs on another computer = wiping out the traces
+spot: What stands out on this web server?
+  Port 443 is open to everybody.
+  * The database listens on port 3306 for the whole internet. :: Only the web program needs it. Bind it to the inside.
+  * A printer service is running. :: A web server has nothing to print.
+  * There is a test account with the password “test”. :: Remove it.
+sort: Does it make the attack surface smaller?
+  Yes: remove a program that nobody uses ; allow administration only from the internal network
+  No: change the color of the login page ; buy a faster processor
+? A server “only for testing” is open to the internet. Why is it often the weakest place? | Nobody updates or watches it, though it can often reach real data | Test servers are always built from the cheapest parts of all | The law forbids protecting test systems with a password | Test servers have shorter addresses, and so they are found sooner | For an attacker, there is no “only for testing”.
+? How do you find out what is really open? | Compare a list of the open ports with the list of what is needed | Ask the youngest member of the team what he can remember | Look at the invoice for the electricity of the server room | Count the cables at the back of the server | What is open and not on the list gets questioned.
+
+= Baselines | Use tested templates for settings.
+You do not have to invent all settings. The **CIS Benchmarks** describe step by step how systems are set up securely. Makers and authorities publish templates too. From them you build your own **baseline**: the state that every server of a kind should have.
+match: Name the word.
+  Benchmark = a published, tested list of recommended settings
+  Baseline = what you have decided on for your own systems
+  Drift = reality has moved away from the baseline over time
+  Exception = a deviation that somebody has approved, with a reason and an end date
+order: From a template to daily practice.
+  Choose the benchmark for your system
+  Decide with operations which points fit
+  Try it on a test server
+  Roll it out step by step
+  Check regularly for drift
+spot: Which exceptions are badly recorded?
+  “Port 8080 is open for the scales in the warehouse until June 30, approved by M. Rossi.”
+  * “Has always been like that.” :: No reason, no name, no end.
+  * “Temporary, since 2021.” :: Every exception needs a date on which it is examined again.
+  “Old TLS for device 7, separated in a network of its own, replacement ordered.”
+py: Compare the actual settings with the baseline. Write `drift(baseline, actual)`. It returns a sorted list of the names whose value is different or missing in `actual`.
+  def drift(baseline, actual):
+      return []
+
+  baseline = {"root_login": "no", "password_login": "no", "max_tries": 3}
+  print(drift(baseline, {"root_login": "yes", "max_tries": 3}))
+  ---
+  def drift(baseline, actual):
+      return sorted(k for k, v in baseline.items() if actual.get(k) != v)
+
+  baseline = {"root_login": "no", "password_login": "no", "max_tries": 3}
+  print(drift(baseline, {"root_login": "yes", "max_tries": 3}))
+  ---
+  drift({"a": 1, "b": 2}, {"a": 1, "b": 2}) == [] :: No difference
+  drift({"b": 1, "a": 1}, {}) == ["a", "b"] :: Missing settings count, sorted
+  drift({"a": 1}, {"a": 2, "x": 5}) == ["a"] :: Only names of the baseline count
+sort: Carry out the recommendation as it is, or think first?
+  Almost always right: close the login as root over the network ; remove accounts from the factory
+  Think first: a setting that stops an old but important program ; a very short time until the screen locks in the operating room
+? Why not simply switch on all points of a benchmark at once? | Some settings can stop programs that the company needs | The points of a benchmark are meant only for universities | Each point costs a fee that is paid to the publisher | Servers can store only ten settings at the same time | So: test first, then roll out.
+? What makes a baseline valuable in an audit? | You can show what is wanted, and what is real | It replaces the audit for the next five years | The auditor may not ask any further questions | It proves that there has never been an incident | Target, reality, and the reasons for differences: that is what auditors ask about.
+
+= Remote access | Open the door for administrators, and only for them.
+Administrators work from a distance: by SSH on Linux, by RDP on Windows. These ways in are guessed at around the clock. So do not put them openly on the internet. Put a **VPN** or a **jump host** in front, and ask for a second factor.
+match: What is it good for?
+  VPN = an encrypted way into the internal network
+  Jump host = the only computer from which servers may be administered
+  SSH key = login without a password that could be guessed
+  Session recording = you can look up later what was done
+spot: Read the SSH settings. What do you change?
+  * `PermitRootLogin yes` :: Set it to no. Administrators log in by name, and then use sudo.
+  * `PasswordAuthentication yes` :: Set it to no, as soon as everybody has a key.
+  `MaxAuthTries 3`
+  `AllowGroups admins`
+order: Switch to keys without locking yourself out.
+  Each administrator creates a key pair with a passphrase
+  The public keys are put on the server
+  Everybody tests the login with the key
+  One session stays open as a safety line
+  Only now is the login with a password switched off
+sort: How risky is the way in?
+  High risk: RDP open to the internet, with a password only ; remote maintenance software that always runs
+  Lower risk: VPN with a second factor and a jump host ; maintenance access that is opened for two hours on request
+? A maker of machines wants permanent remote access for maintenance. What do you propose? | Open it on request, limited in time, and recorded | Permanent access, since the maker knows the machine best | No maintenance any more, because each access is a risk | The password of the managing director, for emergencies | Suppliers are a frequent way in. So control the door yourself.
+? Why does moving SSH to another port help only a little? | Scans find the service on any port | Port numbers are changed back at night | SSH works only on port 22 in practice | Other ports are not encrypted | It makes the log quieter, but it does not replace protection.
+
+= Rights and secrets on a server | Limit what one broken service can reach.
+Assume that one service is broken into. What can the attacker reach from there? If the service runs with an account of its own and few rights, the damage stays small. That is the purpose of **containment**: separate accounts, containers, read-only folders.
+match: What does the measure limit?
+  An account of its own for each service = access to the files of other services
+  Read-only program folder = changing the program itself
+  No connection to the outside = loading further tools, and sending data away
+  A limit for memory and processor = one service paralyzing the whole server
+spot: Which findings on a Linux server are serious?
+  The web server runs as the user `www-data`.
+  * The web program runs as root. :: A mistake in the program is then a mistake with full power.
+  * `-rw-r--r-- app app /srv/app/.env` with the password of the database :: Everybody on the server can read it. 600 would be right.
+  * `/etc/cron.d/cleanup` runs a script that everybody may change. :: Whoever changes it gets the rights of the task.
+py: Write `world_writable(listing)`. It gets lines like those from `ls -l`, and returns the names of the files that **everybody** may change. The ninth character of the rights (`w` in the last group) decides.
+  LISTING = """-rw-r--r-- 1 root root 120 a.conf
+  -rwxrwxrwx 1 root root 300 clean.sh
+  -rw-rw-r-- 1 app  app   80 b.txt
+  -rw-rw-rw- 1 app  app   10 open.log"""
+
+  def world_writable(listing):
+      return []
+
+  print(world_writable(LISTING))
+  ---
+  LISTING = """-rw-r--r-- 1 root root 120 a.conf
+  -rwxrwxrwx 1 root root 300 clean.sh
+  -rw-rw-r-- 1 app  app   80 b.txt
+  -rw-rw-rw- 1 app  app   10 open.log"""
+
+  def world_writable(listing):
+      result = []
+      for line in listing.splitlines():
+          parts = line.split()
+          if parts and parts[0][8] == "w":
+              result.append(parts[-1])
+      return result
+
+  print(world_writable(LISTING))
+  ---
+  world_writable(LISTING) == ["clean.sh", "open.log"] :: Two files are open to everybody
+  world_writable("-rw-rw-r-- 1 a a 1 x") == [] :: Rights of the group do not count
+  world_writable("") == [] :: An empty list is no problem
+sort: Who may read the file with the password of the database?
+  May: the account of the web program ; root
+  May not: all accounts on the server ; the account of the printer service
+order: “What would be possible from here?” Think it through for a service.
+  With which account does it run?
+  Which files can this account read and change?
+  Which other computers can it reach?
+  Which secrets does it find there?
+  What would an attacker do next with them?
+? What is the basic idea of containment? | A break-in into one part must not become a break-in everywhere | A break-in can be ruled out completely if you plan it well | All services should run on a single large server together | The attacker should be kept inside the server until the police arrive | You plan for the day on which one layer fails.
+? Do containers replace hardening? | No, they separate, but have to be set up carefully themselves | Yes, since nothing that runs in a container can be attacked | Yes, if at least ten containers are running at the same time | No, containers are always weaker than programs without them | A container with full rights on the host separates hardly anything.
+
+= Look back: hardening | Examine a server with a list.
+> Notes from a check, with permission: SSH is open to the internet with passwords. Eleven services are running, and four are needed. The web program runs as root. Updates: eight months ago. The logs are only on the server itself.
+order: What do you recommend first?
+  Put SSH behind the VPN, with keys
+  Apply the updates
+  Give the web program an account of its own
+  Switch off the seven unneeded services
+  Send the logs to another computer
+match: Which question does each measure answer?
+  SSH behind the VPN = who can knock at all?
+  Updates = are known weaknesses closed?
+  An account of its own = how far does a break-in reach?
+  Logs on another computer = can we understand later what happened?
+sort: What belongs where?
+  In the baseline: no login as root ; automatic security updates
+  In the record of exceptions: the old service for the warehouse until June
+  In the log: who logged in, and when
+spot: Which reasons are good in front of the operations team?
+  * “This service was needed for the old shop. Who still uses it today?” :: It asks, and does not accuse.
+  “You have no idea of security.”
+  * “We try it on the test server first, on Tuesday.” :: It takes away the fear of failures.
+  “The benchmark says so, and that is the end of it.”
+? What is the best sign that the hardening lasts? | The comparison with the baseline runs automatically each week | The server was set up by an expert a few years ago | The report of the check lies signed in a folder | Nobody has complained about the server so far | Without repetition, every system drifts.
+? One server is hardened well, and nineteen are not. What does an attacker do? | Takes the weakest, and goes on from there | Gives up, because of the one good server | Attacks only the server that is hardened | Waits until all twenty are set up alike | So a simple baseline for all is worth more than perfection for one.
+
+= Flat and divided networks | Stop an intruder at the next door.
+In a **flat** network, every computer can talk to every other one. After one click on a harmful attachment, the whole company is open. If the network is **segmented**, doors stand between the areas, and only the needed connections pass through.
+match: Which area does it belong to?
+  The web server for customers = DMZ, between internet and inside
+  The accounting database = a server network that few may reach
+  The visitors' phones = guest network, with access to the internet only
+  The control of a machine = production network, strictly separated
+order: Divide a network that has grown over the years.
+  Find out which devices there are
+  Find out who really talks to whom
+  Form groups with similar needs for protection
+  Define the few permitted connections
+  Watch first, and only then block
+sort: Should this connection be allowed?
+  Yes: web server to its database, on one port ; employees to the mail server
+  No: guest Wi-Fi to the file server ; camera in the parking lot to the payroll ; database directly to the internet
+spot: Where does the separation exist only on paper?
+  Guests have a Wi-Fi of their own, without a way to the inside.
+  * The rule between office and production says “all to all, allowed”. :: There is a door, but it stands open.
+  * One laptop hangs in both networks at once. :: It is a bridge past the firewall.
+  The camera network reaches only the recorder.
+? Why does segmentation help against ransomware? | It spreads to fewer computers | The encryption is undone by it | The attackers cannot write e-mails | It makes a backup unnecessary | The damage stays in one area, and the others go on working.
+? What is a DMZ? | An area for services that must be reachable from the internet | A list of all the computers that are blocked in the company | A second internet connection that is used only in emergencies | The room in which the servers of the company are standing | If a server there falls, the way to the inside is still closed.
+
+= Firewall rules | Read and tidy up rules.
+A firewall goes through its rules from top to bottom. The **first** one that fits decides. At the end stands “deny everything”. Each rule should be as narrow as possible: from where, to where, which port, why, until when.
+```text
+1  allow  office      -> web-dmz   443
+2  allow  web-dmz     -> db        5432
+3  allow  any         -> db        5432   # test, remove!
+4  deny   any         -> any       any
+```
+spot: Which rules do you object to?
+  Rule 1
+  Rule 2
+  * Rule 3 :: Everybody may reach the database. A test rule that was forgotten, and the most frequent finding of all.
+  Rule 4
+py: Write `decide(rules, src, dst, port)`. The rules are tuples `(action, src, dst, port)`, and `"any"` fits everything. The first fitting rule decides. If none fits, the answer is `"deny"`.
+  RULES = [
+      ("allow", "office", "web", 443),
+      ("allow", "web", "db", 5432),
+      ("deny", "any", "db", "any"),
+      ("allow", "office", "any", 22),
+  ]
+
+  def decide(rules, src, dst, port):
+      return "deny"
+
+  print(decide(RULES, "office", "web", 443))
+  ---
+  RULES = [
+      ("allow", "office", "web", 443),
+      ("allow", "web", "db", 5432),
+      ("deny", "any", "db", "any"),
+      ("allow", "office", "any", 22),
+  ]
+
+  def decide(rules, src, dst, port):
+      for action, s, d, p in rules:
+          if s in (src, "any") and d in (dst, "any") and p in (port, "any"):
+              return action
+      return "deny"
+
+  print(decide(RULES, "office", "web", 443))
+  ---
+  decide(RULES, "office", "web", 443) == "allow" :: The office may reach the website
+  decide(RULES, "web", "db", 5432) == "allow" :: The website may reach the database
+  decide(RULES, "office", "db", 22) == "deny" :: The earlier rule wins
+  decide(RULES, "guest", "web", 443) == "deny" :: What fits no rule is refused
+match: What is wrong with the rule?
+  any to any, allowed = it makes all other rules pointless
+  A rule below “deny everything” = it is never reached
+  A rule for a server that no longer exists = the next computer with this address inherits it
+  A rule without a comment = nobody dares to delete it
+order: Tidy up a set of 800 rules.
+  Save a copy of the rules
+  Look at which rules were not used for months
+  Ask those responsible about them
+  Switch the rule off, and watch
+  Delete it after a few weeks
+sort: Incoming or outgoing: why filter?
+  Incoming: strangers must not reach internal services
+  Outgoing: harmful programs cannot call their operator ; stolen data find no way out
+? Why are rules for outgoing connections so often missing? | People think of intruders, and not of what leaves the house | Firewalls are not able to check outgoing connections at all | Outgoing connections are always harmless for a company | The law forbids looking at connections from the inside | Yet they are what stops an attacker who is already inside.
+? Two rules contradict each other. Which one is valid? | The one that comes first | The one that allows | The one that is longer | The newer one | So the order is part of the meaning. Some cloud firewalls work differently, so read the documentation.
+
+= Noticing what happens in the network | See strange connections.
+Besides blocking, you must be able to **see**. An **IDS** reports suspicious traffic, and an **IPS** also stops it. Even without the contents, connection data show a lot: who talks to whom, when, how much.
+match: What could be behind it?
+  A computer contacts hundreds of others within a minute = somebody is searching the network
+  A small request to a foreign server, exactly every 60 seconds = a harmful program reports to its operator
+  At night, 40 GB go to an unknown address = data are being taken out
+  Many names that do not exist are looked up in the DNS = a program is trying out addresses
+sort: Alarm, or ordinary business?
+  Look at it: the printer connects to a server abroad ; an accounting computer logs in to 30 others
+  Probably ordinary: the backup server moves many data each night ; all computers fetch updates on Tuesday
+py: Find computers that contact many others. Write `scanners(flows, limit)`. `flows` is a list of pairs `(source, target)`. Return a sorted list of the sources with **more than** `limit` **different** targets.
+  def scanners(flows, limit):
+      return []
+
+  flows = [("pc1", "srv1"), ("pc1", "srv1"), ("pc2", "a"), ("pc2", "b"), ("pc2", "c")]
+  print(scanners(flows, 2))
+  ---
+  def scanners(flows, limit):
+      targets = {}
+      for source, target in flows:
+          targets.setdefault(source, set()).add(target)
+      return sorted(s for s, t in targets.items() if len(t) > limit)
+
+  flows = [("pc1", "srv1"), ("pc1", "srv1"), ("pc2", "a"), ("pc2", "b"), ("pc2", "c")]
+  print(scanners(flows, 2))
+  ---
+  scanners(flows, 2) == ["pc2"] :: pc2 contacts three different targets
+  scanners(flows, 3) == [] :: Three is not more than three
+  scanners([("x", "a")] * 50, 1) == [] :: Repetitions of the same target count once
+  scanners([("b", "1"), ("b", "2"), ("a", "1"), ("a", "2")], 1) == ["a", "b"] :: The result is sorted
+order: You receive an alarm. What do you do?
+  Look at which computer it is, and who uses it
+  Ask whether there is an ordinary explanation
+  Look for other signs at the same time
+  If it stays suspicious, separate the computer from the network
+  Write down everything, with times
+spot: Which statements about alarms are right?
+  * “First we need to know what is normal.” :: Without this, everything looks suspicious, or nothing.
+  “The more alarms, the safer we are.”
+  * “An alarm that nobody looks at is worthless.” :: Too many false alarms make people tired.
+  “If the traffic is encrypted, we can see nothing at all.”
+? What is the difference between an IDS and an IPS? | The IDS reports, and the IPS also blocks | The IDS is for Linux, and the IPS for Windows | The IDS is paid for, and the IPS is always free | The IDS works by day, and the IPS works at night | A blocking system can also stop honest traffic by mistake.
+? Why are exact clocks important in all systems? | Only then can events from several logs be put in order | The logs take up less room if all the clocks are exact | The firewall opens the doors at exactly nine o'clock | Attackers look for computers on which the time is wrong | This is done by a service called NTP.
+
+= Zero trust | Check each access, wherever it comes from.
+It used to be: outside is evil, inside is good. But employees work from everywhere, and attackers also get inside. **Zero trust** means: no connection is trusted only because of its place. At each access, person, device and purpose are checked.
+sort: Old thinking or zero trust?
+  Old thinking: whoever is in the office network may reach everything ; the VPN opens the whole network
+  Zero trust: each program checks the login by itself ; a device without updates is refused
+match: What is checked?
+  Person = login with a second factor
+  Device = managed, encrypted, up to date
+  Purpose = this role may use this program
+  Situation = unusual place or unusual hour
+order: A realistic way for a medium-sized company.
+  Second factor and single sign-on for all programs
+  Know all devices, and manage them
+  Put the most important programs behind a check of person and device
+  Reduce what is reachable without this check
+  Go on step by step, program by program
+spot: Where is the word only advertising?
+  * “Buy our box, and you have zero trust.” :: It is a way of building, and no product.
+  “We no longer let access depend on the network.”
+  * “Zero trust means that we do not trust our employees.” :: It is about connections, and not about people.
+  “Each access is given for one program, and not for the whole network.”
+? What does a VPN do badly, compared with zero trust? | After the login, it often opens far more than necessary | It transfers all the data without any encryption | It works only if you are sitting in the office | It cannot be combined with a second factor | One stolen VPN login then opens the whole inside.
+? Does zero trust make segmentation unnecessary? | No, both limit how far an attacker can get | Yes, a network is no longer needed for anything | Yes, as soon as all employees have new laptops | No, because zero trust exists only in the cloud | Segmentation is even one of its building blocks.
+
+= Look back: networks | Plan the network of a model company.
+> A company with 80 employees: offices, a small production with two machines, guests, cameras, a website with a database. Everything is in one network. The machines run with an old system that can no longer be updated.
+match: Into which area do you put it?
+  Website = DMZ
+  Database of the website = server network, reachable only from the website
+  The two machines = production network
+  Cameras = a network of their own, without internet access
+order: In which order do you separate?
+  Guests, because it is quick and disturbs nobody
+  The two machines, since they can no longer be updated
+  The servers with important data
+  Cameras and other small devices
+sort: Which connection do you allow?
+  Allow: website to the database on one port ; planning computer to the machines on one port
+  Refuse: guests to the offices ; cameras to the internet ; machines to the internet
+spot: Which measures help the old machines?
+  * Separate them, and allow only one computer to talk to them :: The weakness remains, but is hardly reachable.
+  Hope that nobody notices them
+  * Plan and budget a replacement :: The separation wins time.
+  * Watch the few allowed connections :: With so few, everything unusual stands out.
+? Management asks why a working network should be changed. What do you answer? | One infected laptop could stop the production today | The cables in the building are already quite old | All other companies did it a long time ago | The present network is simply badly drawn | Name the damage that would hit the business, and then the price of the change.
+? How do you find out before the change what might break? | Record the connections for some weeks, and ask those responsible | Switch everything over on a Friday evening, and wait for calls | Read the manual of the firewall from the first to the last page | Forbid all the connections, and allow them one by one on request | Nobody knows all connections by heart. The record does.
+
+= What the cloud changes | Know who is responsible for what.
+In the **cloud**, you rent computers, storage or complete programs. The provider protects the building, the hardware and the basis. **You** protect your accounts, your settings and your data. This is called **shared responsibility**. Most incidents happen on the customer's side.
+sort: Who is responsible, if you rent virtual servers?
+  The provider: the building and the electricity ; the hardware ; the separation between customers
+  You: the updates of your server ; who has access ; your data
+match: Name the model.
+  IaaS = you rent computers and networks, and look after the systems yourself
+  PaaS = you bring your program, and the provider looks after the system
+  SaaS = you use a finished program, and look after accounts and data
+  On premises = everything stands in your own house
+spot: Which sentences rest on a misunderstanding?
+  * “The provider is certified, so our data are safe.” :: The certificate covers the provider's part, and not your settings.
+  “Even with a finished program, we decide who has access.”
+  * “In the cloud we do not need a backup.” :: Deleted is deleted, and a stolen account can delete a lot.
+  “With rented servers, we have to apply updates ourselves.”
+order: Before the first program moves to the cloud:
+  Decide which data may go there at all
+  Set up the accounts and the second factor
+  Lay down who pays, and who is responsible
+  Set the basic rules and the logging
+  Move a small, unimportant program as a test
+? With which model do you have the least to look after? | SaaS | IaaS | PaaS | On premises | But accounts, rights, sharing and data always remain yours.
+? What is the most frequent cause of incidents in the cloud? | Wrong settings and stolen access on the customer's side | Break-ins into the buildings in which the servers stand | Mistakes in the cables between the different continents | Providers that sell the data of their own customers | That is why the next lessons are about settings and access.
+
+= Access in the cloud | Protect the most powerful account.
+In the cloud, a login is the key to the whole data center. The first account, often called **root** or owner, may do everything. Protect it with a strong second factor, and do not use it in daily work. People and programs get roles with few rights, and short-lived access in place of permanent keys.
+order: The first hour with a new cloud account.
+  Protect the owner's account with a security key
+  Create personal accounts through the company's login
+  Give out roles with few rights
+  Switch on the record of all actions
+  Set a warning for unusual costs
+  Lock away the access data of the owner
+```json
+{"who": "backup-job", "action": ["storage:Read"], "on": "shop-data"}
+{"who": "web-app",    "action": ["*"],            "on": "*"}
+{"who": "everyone",   "action": ["storage:Read"], "on": "customer-files"}
+```
+spot: Read the three rules above. Which ones go too far?
+  The rule for `backup-job`
+  * The rule for `web-app` :: The star means: every action on everything. A weakness in the web program then opens the whole cloud account.
+  * The rule for `everyone` :: Strangers may read customer files.
+match: Which kind of access fits?
+  An employee who works every day = company login with a second factor and a role
+  A program in the cloud = a role of its own, without a stored key
+  A build server outside = short-lived access by a confirmed identity
+  An emergency = a sealed account whose use triggers an alarm
+py: Write `too_wide(policies)`. It returns a list of the names (`who`) that either may do everything (`"*"` in `action`) or are `"everyone"`. Each name only once, in the original order.
+  POLICIES = [
+      {"who": "backup", "action": ["storage:Read"], "on": "shop"},
+      {"who": "web", "action": ["*"], "on": "*"},
+      {"who": "everyone", "action": ["storage:Read"], "on": "files"},
+      {"who": "web", "action": ["mail:Send", "*"], "on": "x"},
+  ]
+
+  def too_wide(policies):
+      return []
+
+  print(too_wide(POLICIES))
+  ---
+  POLICIES = [
+      {"who": "backup", "action": ["storage:Read"], "on": "shop"},
+      {"who": "web", "action": ["*"], "on": "*"},
+      {"who": "everyone", "action": ["storage:Read"], "on": "files"},
+      {"who": "web", "action": ["mail:Send", "*"], "on": "x"},
+  ]
+
+  def too_wide(policies):
+      result = []
+      for p in policies:
+          if ("*" in p["action"] or p["who"] == "everyone") and p["who"] not in result:
+              result.append(p["who"])
+      return result
+
+  print(too_wide(POLICIES))
+  ---
+  too_wide(POLICIES) == ["web", "everyone"] :: Two names, each once
+  too_wide([]) == [] :: No policies, no findings
+  too_wide([{"who": "a", "action": ["x:Read"], "on": "*"}]) == [] :: Reading alone is not counted here
+sort: Is it a good kind of access?
+  Good: a role that expires after an hour ; a key that works for one folder only
+  Bad: a permanent key with full rights in the code ; one login for the whole team
+? An access key for the cloud was found in public code. What comes first? | Switch the key off, and look at what was done with it | Delete the code, and hope that nobody has seen it | Ask the provider politely to delete the internet page | Change the password of the person who wrote the code | Programs find such keys within minutes, and start expensive computers.
+? Why is a warning about costs also a security measure? | Strangers who use your account often cause sudden costs | Security is always the most expensive item on the bill | The provider otherwise switches off the encryption | Cheap servers are broken into more often than others | It is a simple alarm that even small companies can set up.
+
+= Storage and networks in the cloud | Keep data from being public by mistake.
+Storage in the cloud can be opened to the whole internet with one setting. Many well-known leaks came about exactly like this. Virtual networks and **security groups** work like firewalls. Here too: closed first, then open narrowly.
+spot: Which settings do you change at once?
+  Storage “logs”: private, encrypted
+  * Storage “customer-export”: public read access :: Anybody with the address can load it.
+  Storage “website-pictures”: public read access, pictures only
+  * Security group “db”: port 5432 from 0.0.0.0/0 :: 0.0.0.0/0 means the whole internet.
+match: What does the setting protect?
+  Block public access for the whole account = nobody opens a storage area by mistake
+  Versioning = overwritten and deleted files can be brought back
+  Encryption with a key of your own = without the key, the files are worthless
+  Record of accesses = you can see who loaded what
+sort: Who should reach it?
+  Everybody: pictures of the public website
+  Only certain programs: database ; backup ; files of customers
+  Nobody from outside: interface for administration of the cluster
+py: Security groups: write `open_to_world(rules)`. Each rule is a dictionary with `port` and `from`. Return the sorted ports that are open to `0.0.0.0/0` or `::/0`, except 80 and 443, which a website needs.
+  def open_to_world(rules):
+      return []
+
+  rules = [{"port": 443, "from": "0.0.0.0/0"}, {"port": 22, "from": "0.0.0.0/0"}, {"port": 5432, "from": "10.0.0.0/8"}]
+  print(open_to_world(rules))
+  ---
+  def open_to_world(rules):
+      return sorted(r["port"] for r in rules
+                    if r["from"] in ("0.0.0.0/0", "::/0") and r["port"] not in (80, 443))
+
+  rules = [{"port": 443, "from": "0.0.0.0/0"}, {"port": 22, "from": "0.0.0.0/0"}, {"port": 5432, "from": "10.0.0.0/8"}]
+  print(open_to_world(rules))
+  ---
+  open_to_world(rules) == [22] :: SSH is open to the world
+  open_to_world([{"port": 3389, "from": "::/0"}, {"port": 21, "from": "0.0.0.0/0"}]) == [21, 3389] :: IPv6 counts too, and the result is sorted
+  open_to_world([{"port": 80, "from": "0.0.0.0/0"}]) == [] :: A website may be public
+order: A storage area with customer data was public. What do you do?
+  Close the access
+  Save the records of who loaded what
+  Find out which data were inside, and since when
+  Inform management, data protection and lawyers
+  Inform the people concerned, if this is required
+  Block public access for the whole account
+? “Nobody knows the address of our storage.” Why is that no protection? | Names are guessed by programs, and links are passed on | The address is printed on each invoice of the provider | The provider publishes all addresses once a year | Addresses in the cloud consist of four digits only | Private must mean: only with permission.
+? What does `0.0.0.0/0` mean? | All addresses of the internet | Only the computer itself | No address at all | Only addresses inside the company | In a rule for SSH or a database, it is almost always a finding.
+
+= Infrastructure as code | Check settings before they become real.
+In the cloud, you can describe the whole setup in files, for example with Terraform: **infrastructure as code**. Then a change can be read, checked, and undone, like a program. And a tool can look for dangerous settings **before** something is created.
+order: The way of a change.
+  Somebody changes the file in a branch of its own
+  A tool checks the file for dangerous settings
+  A second person reads the change
+  The plan shows what will be created, changed or deleted
+  After the approval, the change is carried out
+match: Which advantage is it?
+  Everything stands in files = you can see what should exist
+  History of the changes = you know who changed what, and why
+  Automatic check = a public storage area is noticed before it exists
+  Build it again = after an incident, a clean environment stands within hours
+```text
+resource "storage" "invoices" {
+  public     = true
+  encrypted  = true
+}
+resource "database" "main" {
+  password   = "Summer2026"
+  public_ip  = false
+}
+```
+spot: Read the file above. Which lines must the check report?
+  * `public = true` for the invoices :: Invoices do not belong in public storage.
+  `encrypted = true`
+  * `password = "Summer2026"` :: A password in the file, and a weak one too. It belongs in a secrets manager.
+  `public_ip = false`
+py: A small checker. Write `check(resources)`. Each resource is a dictionary with `name` and settings. Return a list of texts: `NAME: public` if `public` is `True`, `NAME: not encrypted` if `encrypted` is not `True`, `NAME: password in code` if there is a key `password`. In this order for each resource.
+  def check(resources):
+      return []
+
+  print(check([{"name": "invoices", "public": True, "encrypted": True}]))
+  ---
+  def check(resources):
+      found = []
+      for r in resources:
+          if r.get("public") is True:
+              found.append(r["name"] + ": public")
+          if r.get("encrypted") is not True:
+              found.append(r["name"] + ": not encrypted")
+          if "password" in r:
+              found.append(r["name"] + ": password in code")
+      return found
+
+  print(check([{"name": "invoices", "public": True, "encrypted": True}]))
+  ---
+  check([{"name": "invoices", "public": True, "encrypted": True}]) == ["invoices: public"] :: The public storage is found
+  check([{"name": "db", "password": "x"}]) == ["db: not encrypted", "db: password in code"] :: Missing encryption counts too
+  check([{"name": "ok", "public": False, "encrypted": True}]) == [] :: A good resource gives no finding
+  len(check([{"name": "a", "public": True, "password": "x"}, {"name": "b"}])) == 4 :: Several resources are checked
+sort: Does it belong in the file?
+  Yes: size of the server ; rules of the firewall ; names of the roles
+  No: passwords ; private keys
+? Somebody changes a setting by hand in the web interface. What is the problem? | The file no longer describes reality | The web interface shows wrong values | The provider demands a fee for it | The setting works only until midnight | This is drift. The next run may even undo the change.
+? What is the greatest danger of this method? | A single wrong line can open or delete a great deal | The files take up too much room on the computers | It can be used only by providers of cloud services | Nobody may read the files except for the person who wrote them | So a second person reads the plan, above all where it says “destroy”.
+
+= Look back: cloud basics | Judge a small cloud environment.
+> A start-up with nine people: all use the owner's account. The database is reachable from everywhere. A storage area called “backup” is public. The record of actions is switched off. The settings were clicked together by hand.
+order: What do you do in the first hours?
+  Close the public storage area
+  Limit the database to the program
+  Protect the owner's account, and create personal ones
+  Switch on the record of actions
+  Write the setup down as code, step by step
+match: What could already have happened?
+  Public backup = strangers have copied all data
+  Open database = passwords were guessed
+  One account for all = nobody can say who changed something
+  Record switched off = you will perhaps never find out
+sort: Whose task is it?
+  Provider: replace broken hardware ; protect the building
+  Start-up: second factor ; rights for the storage area ; backup
+spot: Which sentences belong in the conversation with the founders?
+  * “The backup was public for five months. We need your lawyer today.” :: There may be duties to report with short deadlines.
+  “That happens to beginners.”
+  * “Three changes this afternoon close the largest gaps.” :: It gives them something to do.
+  “You should go back to paper.”
+? What can be said about the past, if the record was switched off? | Little, so you must assume that data were copied | That nothing happened, since nothing was recorded | That only the founders have loaded the backup | That the provider is responsible for the incident | The provider may have a few records of its own. Ask quickly.
+? Which single setting prevents the next public storage area? | Block public access for the whole account | Give the storage area a much longer name | Load the storage area only at night | Use a different provider every year | A rule for the whole account beats the care of each individual.
+
+= Common mistakes, and how to find them | Read the setup of a cloud environment.
+Cloud incidents resemble each other: public storage, keys in code, too many rights, no second factor, forgotten test environments, no record. Tools for **cloud security posture management** (CSPM) compare your settings with known rules. But somebody must also read and repair.
+match: Which question uncovers the mistake?
+  Forgotten test environment = who owns this, and what is it for?
+  Keys that are too old = when was it last changed, and last used?
+  Too many rights = which of them were used in the last 90 days?
+  Missing record = where can I see who did what yesterday?
+py: Old keys: write `stale(keys, today)`. Each key has `name`, `created` and `last_used` (days as numbers, `last_used` may be `None`). Return the names of keys that are older than 90 days, **or** were never used and are older than 7 days.
+  def stale(keys, today):
+      return []
+
+  keys = [{"name": "a", "created": 0, "last_used": 99}, {"name": "b", "created": 80, "last_used": None}]
+  print(stale(keys, 100))
+  ---
+  def stale(keys, today):
+      result = []
+      for k in keys:
+          age = today - k["created"]
+          if age > 90 or (k["last_used"] is None and age > 7):
+              result.append(k["name"])
+      return result
+
+  keys = [{"name": "a", "created": 0, "last_used": 99}, {"name": "b", "created": 80, "last_used": None}]
+  print(stale(keys, 100))
+  ---
+  stale(keys, 100) == ["a", "b"] :: a is too old, b was never used
+  stale([{"name": "c", "created": 10, "last_used": 50}], 100) == [] :: Exactly 90 days is still fine
+  stale([{"name": "d", "created": 95, "last_used": None}], 100) == [] :: A new key may still be unused
+spot: Which results of the tool come first?
+  * Administrator account without a second factor :: Whoever guesses the password owns everything.
+  A storage area without a label for the department
+  * Key with full rights, unused for 400 days :: Nobody will miss it. Switch it off.
+  A server whose name does not follow the convention
+order: Deal with 600 findings of a tool.
+  Strike what is wrong or does not matter for you
+  Put together what has the same cause
+  Repair first what is open to the internet or has full rights
+  Set a rule so that it cannot come back
+  Agree on deadlines for the rest
+sort: What does a tool notice by itself?
+  Yes: public storage ; missing encryption ; account without a second factor
+  No: whether an employee still needs this right ; whether this data should be in the cloud at all
+? A tool gives your setup “92 of 100 points”. What is that worth? | Look at what the missing points are | It means that an attack fails in 92 cases | It is enough, since 90 is the usual limit | It proves that all data are encrypted | One of the missing points could be the open door.
+? Why put 600 findings together by cause? | One template or rule often produces a hundred of them | The tool can show only a few of the findings at a time | Findings with the same cause are always harmless | The client pays by the number of the causes found | Repair the template, and a hundred findings disappear.
+
+= Containers and functions | Secure small, short-lived parts.
+**Containers** pack a program together with what it needs. **Kubernetes** runs many of them. **Functions** (serverless) run only for a moment when they are called. Here hardening means: small images, no root, no secrets inside, few rights for each part.
+```text
+FROM ubuntu:latest
+COPY . /app
+ENV DB_PASSWORD=sunshine7
+RUN apt-get install -y curl vim gcc
+USER root
+CMD ["python", "/app/main.py"]
+```
+spot: Read the description of the image above. What do you object to?
+  * `FROM ubuntu:latest` :: “latest” is something different tomorrow, and the base is large.
+  * `ENV DB_PASSWORD=sunshine7` :: Everybody who gets the image can read the password.
+  * `USER root` :: The program does not need full rights.
+  `CMD ["python", "/app/main.py"]`
+match: What is the better way?
+  `ubuntu:latest` = a small image with a fixed version
+  Password in the image = hand it over at the start, from a secrets manager
+  `USER root` = an account of its own, with few rights
+  Extra tools inside = leave out what the program does not need
+order: The safe way of an image into operation.
+  Build it from a small, known base
+  Check it for known weaknesses and secrets
+  Sign it
+  Store it in a registry of your own
+  Operate only signed images
+  Build it again when the base has updates
+sort: Which setting in the cluster is dangerous?
+  Dangerous: a container with full access to the host (privileged) ; the management interface is open to the internet ; each part may read all secrets
+  Sensible: a limit for memory ; network rules between the parts ; a read-only file system
+? A container has been running for a year without a change. Why is that bad? | Weaknesses found since then are still inside | Containers lose speed with each of the months | The license of a container ends after a year | Its data are deleted automatically after a year | Containers are not updated in operation, but replaced by newly built ones.
+? What is special about functions that run only for a moment? | Rights and input count all the more, since there is no server to harden | They can never be attacked, because they are far too short for this | They need no rights, since they do not access anything at all | They must be protected with a virus scanner of their own each time | The provider looks after the system. Code, rights and secrets remain yours.
+
+= Finished programs from the cloud | Look after programs that you only rent.
+Most companies do not run servers any more, but rent finished programs: mail, files, customer data, chat. You cannot harden their servers. But four things are in your hands: **accounts**, **sharing**, **connected apps**, and a **copy** of your data.
+match: Which setting helps against this?
+  Links to files that everybody can open = links for named persons, with an end date
+  A rule that secretly forwards all mail to the outside = forbid automatic forwarding to other companies
+  Unknown apps with access to all files = only approved apps may be connected
+  A deleted customer list = a separate backup of the data
+spot: What do you look at more closely in this list?
+  Shared with: accounting team
+  * Shared with: anyone with the link, since 2022 :: Nobody knows where the link has gone.
+  * Mail rule: move messages with “invoice” into the folder “RSS”, and mark them as read :: Attackers hide answers in this way after they have taken over a mailbox.
+  * Connected app: “PDF Converter Free”, may read all files :: Who approved it? Withdraw the access until this is clear.
+order: Gain an overview of rented programs.
+  Ask accounting which programs are paid for
+  Look in the login service to see what is connected
+  Ask the departments what they really use
+  Name somebody responsible for each program
+  End what nobody needs, and have your data deleted there
+py: Shared files: write `risky(shares, today)`. Each share has `file`, `who` and `until` (day as a number, or `None` for no end). Return the files that are shared with `"anyone"` and have no end, or whose end is more than 30 days away.
+  def risky(shares, today):
+      return []
+
+  shares = [{"file": "plan", "who": "anyone", "until": None}, {"file": "menu", "who": "anyone", "until": 110}]
+  print(risky(shares, 100))
+  ---
+  def risky(shares, today):
+      return [s["file"] for s in shares
+              if s["who"] == "anyone" and (s["until"] is None or s["until"] - today > 30)]
+
+  shares = [{"file": "plan", "who": "anyone", "until": None}, {"file": "menu", "who": "anyone", "until": 110}]
+  print(risky(shares, 100))
+  ---
+  risky(shares, 100) == ["plan"] :: No end is risky, ten days are not
+  risky([{"file": "x", "who": "anyone", "until": 131}], 100) == ["x"] :: 31 days are too long
+  risky([{"file": "x", "who": "anyone", "until": 130}], 100) == [] :: Exactly 30 days are allowed
+  risky([{"file": "x", "who": "ben", "until": None}], 100) == [] :: Named persons are not counted
+sort: Who looks after it, with a rented program?
+  The provider: updates of the program ; operation of the servers
+  You: who has an account ; what is shared ; which apps are connected
+? Departments buy programs without telling anyone. What helps best? | A quick, friendly way to have programs approved | A ban on all programs, with heavy penalties for each | Blocking the internet in all departments but one | Waiting until the contracts of the programs expire | This is called shadow IT. It mostly arises because the official way is too slow.
+? Does a provider's recycle bin replace a backup? | No, its time is limited, and a stolen account can empty it | Yes, since the provider keeps everything there for good | Yes, if the files in it are smaller than one gigabyte | No, because files in it can be read by everybody | Ask each provider how long and from what the data can be restored.
+
+= Repairing without breaking | Plan a change to running systems.
+The best recommendation is worthless if it stops the business. Good changes are announced, tested, reversible, and watched. For an emergency there is a shorter way, but not one without a record.
+order: A planned change.
+  Describe what is changed, and why
+  Consider who is affected
+  Test it outside of daily operation
+  Prepare the way back
+  Carry it out at an agreed time
+  Watch, and report that it is done
+match: What is the answer to the objection?
+  “That stops the shop.” = we test it on a copy first
+  “We have no time.” = here are the two steps with the greatest effect
+  “It has always worked.” = here is what happened to a company like ours
+  “What if something goes wrong?” = we can go back within ten minutes
+sort: Emergency way or normal way?
+  Emergency way: a weakness that is being used right now, on an open server
+  Normal way: switch off an old TLS version ; give names to rules ; move a server to a new network
+spot: What is missing in this request for a change? “Tonight we close port 8443 on the main firewall.”
+  * Who uses this port today? :: Nobody seems to have asked.
+  * How do we go back? :: No plan for the way back.
+  The name of the firewall's maker
+  * Who checks afterwards that everything works? :: Somebody must watch.
+? After an emergency repair at night, what must follow the next day? | Write down what was changed, and examine it in peace | Nothing, if the system is running again in the morning | Undo the repair, because it was not approved in advance | Give all those involved a day off, and forget about it | Otherwise emergency changes remain, and nobody knows of them.
+? A repair is not possible before next year. What then? | Reduce the danger in another way, and have the remainder approved | Strike the finding out, since it cannot be repaired anyway | Repeat the same recommendation every week in an e-mail | Publish the finding, so that the pressure becomes greater | Separate, watch, limit. This is called a compensating control.
+
+= Look back: systems, networks and cloud | Examine a company as a whole.
+> You are allowed to look at the setup of a company: an office with 40 computers in one network, a web server of its own with SSH open to everybody, customer files in cloud storage with public access, one cloud account for all, and a firewall with 300 rules, of which one says “any to any”.
+order: Choose the order of the work.
+  Close the public storage area
+  Protect the cloud account, and create personal ones
+  Put SSH behind the VPN
+  Remove the rule “any to any” after recording what uses it
+  Divide the office network
+match: Which principle is violated?
+  Public storage = closed first, then open narrowly
+  One account for all = each action must belong to one person
+  “any to any” = each rule as narrow as possible
+  One network = a break-in must not spread
+sort: What do you check again in three months?
+  Automatically: public storage ; open ports ; drift from the baseline
+  With people: who still needs which right ; whether the exceptions still have a reason
+spot: Which sentences belong in the summary for the management?
+  * “Today, customer files can be read by anybody who knows the address.” :: The most serious finding, in plain words.
+  “We have deviations from CIS 5.2.7 and from control A.8.20.”
+  * “We need two days of work and no new devices for the first three steps.” :: Effort and benefit are clear.
+  “The situation is hopeless.”
+? What connects hardening, segmentation and cloud rights? | Give as little as necessary, and expect one layer to fail | Buy the newest devices, and replace them every other year | Forbid the employees to use the internet during working hours | Leave everything to the provider, who has the most experience | You will meet this idea in every standard, and in every good report.
+? The company asks for “a tool that solves all this”. What do you say? | A tool finds such things, but responsibilities and rules solve them | There is such a tool, but it is far too expensive for the company | Tools are useless, since attackers know all of them much better | The tool is the firewall with the 300 rules that you already have | First responsibility and a baseline, then the tool that watches over them.

@@ -1,0 +1,822 @@
+= Thinking about threats early | Ask four questions before anything is built.
+**Threat modeling** means: think about what could go wrong while the system is still a drawing. A line on paper is quickly moved. Four questions are enough to begin:
+> What are we building? What can go wrong? What do we do about it? Did we do it well enough?
+order: One session with the team.
+  Draw the system together on one page
+  Mark the trust boundaries
+  Collect what could go wrong at each place
+  Decide for each threat what will be done
+  Enter the decisions as tasks
+  Look at it again after the next large change
+match: Who contributes what?
+  Developers = how it is really built
+  Operations = where it runs, and what is connected to it
+  Department = what would hurt the business most
+  Security = typical threats, and questions nobody else asks
+sort: When is a threat model worth it?
+  Yes: before building a payment function ; before a new supplier gets access to data
+  Hardly: a change of the color of a button ; a typing error in a help text
+spot: Which sentences show a misunderstanding?
+  * “That is the job of the security department, we only build.” :: The best ideas come from those who know the system.
+  “We do it with a pencil and a sheet of paper.”
+  * “We did it once, three years ago. So it is done.” :: The system has changed since then.
+  “We also write down which threats we accept, and who decided it.”
+? Why is a mistake in the design more expensive than one in the code? | A great deal is built upon it, and must be changed as well | Designers are paid better than programmers in most countries | Mistakes in the design can be found only by the customers | The design may be changed only once in a year by contract | A missing check is one line. A missing separation is a rebuild.
+? What is the result of a good session? | A list of decisions and tasks | A thick document for the archive | A ban on the new function | A grade for the development team | If nothing changes, it was only a conversation.
+
+= Data flow diagrams | Draw how data move.
+Four shapes are enough: **external entity** (a person or foreign system), **process** (it does something), **data store** (it keeps something), **data flow** (an arrow). Dashed lines show the **trust boundaries**.
+```text
+[Customer] --order--> (Web app) --SQL--> [= Database =]
+                         |
+                         +--payment--> [Payment service]
+- - - trust boundary between customer and web app
+- - - trust boundary between web app and payment service
+```
+match: Which shape is it?
+  The customer = external entity
+  The web app = process
+  The database = data store
+  “Order with address” = data flow
+spot: What is missing or wrong in this drawing of a hospital app?
+  The patient sends a request to the app.
+  * An arrow leads from the patient straight to the database. :: Nobody can check anything in between.
+  * The backup is not in the drawing. :: It contains the same data, and is often protected less.
+  * No trust boundaries are marked. :: Then the places where you must check are missing.
+sort: Does data cross a trust boundary here?
+  Yes: a customer sends a form ; the app calls a foreign weather service ; an employee plugs in a USB stick
+  No: two functions of the same program call each other
+order: Draw a system that you do not know yet.
+  Who uses it from outside?
+  Which programs do the work?
+  Where are data kept?
+  Which data move along which arrow?
+  Where do they pass from less trust to more?
+? How detailed should the first drawing be? | So that it fits on one page, and everybody understands it | So that each single function of the whole program can be seen | So that it contains all the settings of the servers | So that no question from the team is possible any more | Where it becomes interesting, draw a second, more exact page.
+? At which places in the drawing do you look for threats first? | Where arrows cross a trust boundary | Where the most boxes stand side by side | In the top left corner of the drawing | Where the drawing looks best | There, data come from somebody whom you trust less.
+
+= STRIDE | Find threats with six letters.
+**STRIDE** is a memory aid with six kinds of threats. For each part of your drawing, go through the letters. Each one is the opposite of a property that you want.
+match: What does the letter stand for?
+  S, spoofing = somebody pretends to be somebody else
+  T, tampering = data are changed
+  R, repudiation = somebody denies having done it, and nothing proves it
+  I, information disclosure = data reach the wrong people
+  D, denial of service = nobody can use it any more
+  E, elevation of privilege = somebody gets more rights than intended
+sort: Which property is damaged?
+  Authenticity: spoofing
+  Integrity: tampering
+  Confidentiality: information disclosure
+  Availability: denial of service
+match: Name the threat for an online bank.
+  A forged login page = spoofing
+  The amount is changed on the way = tampering
+  “I never gave this order” = repudiation
+  A flood of requests stops the login = denial of service
+  A customer reaches the function for employees = elevation of privilege
+order: Go through a data store with STRIDE. A sensible order for a customer database:
+  Who could read it without being allowed to?
+  Who could change something in it unnoticed?
+  Could somebody later deny the change?
+  What happens if it fails or is full?
+spot: Which countermeasures fit the threat?
+  * Repudiation: a log that the administrators cannot change :: Then it can be proved who did what.
+  Spoofing: a faster server
+  * Tampering: signature or HMAC :: Changes are noticed.
+  * Denial of service: limits and a second location :: The service stays reachable.
+? Why use a fixed list, and not simply collect ideas? | You also think of what does not come to mind by itself | The list contains all threats that can ever exist anywhere | Without a list, the session may not last longer than an hour | Ideas of one's own are forbidden when modeling threats | The list is a beginning. Good ideas beyond it are welcome.
+? In a threat model for a diary app, “repudiation” brings nothing. What do you do? | Note it briefly, and go on | Invent a threat, so that the field is filled | Stop the modeling | Change the app, so that it fits the list | The method serves you, and not the other way round.
+
+= From threat to decision | Choose what is done.
+Not each threat needs a measure. For each one there are four answers: **reduce** it, **avoid** it, **transfer** it, or **accept** it. Who accepts, signs. Put the threats in order roughly by likelihood and damage. You will learn to do this more exactly in Stage 4.
+match: Which answer is it?
+  Add a second factor = reduce
+  Leave out the function “store the card number” = avoid
+  Let a payment service handle the cards, and take out insurance = transfer
+  Live with it, because the damage would be small = accept
+sort: Who may accept a risk?
+  May: the person responsible for the business, with a signature and a date
+  May not: the tester ; a developer, quietly in the code ; the supplier whose product it concerns
+py: A first order. Write `rank(threats)`. Each threat has `name`, `likely` and `damage` from 1 to 5. Return the names, the highest product first. With equal products, the one with the greater damage comes first, then by name.
+  def rank(threats):
+      return []
+
+  T = [{"name": "flood", "likely": 4, "damage": 2},
+       {"name": "leak", "likely": 2, "damage": 5},
+       {"name": "typo", "likely": 5, "damage": 1}]
+  print(rank(T))
+  ---
+  def rank(threats):
+      order = sorted(threats, key=lambda t: (-t["likely"] * t["damage"], -t["damage"], t["name"]))
+      return [t["name"] for t in order]
+
+  T = [{"name": "flood", "likely": 4, "damage": 2},
+       {"name": "leak", "likely": 2, "damage": 5},
+       {"name": "typo", "likely": 5, "damage": 1}]
+  print(rank(T))
+  ---
+  rank(T) == ["leak", "flood", "typo"] :: 10, 8, 5
+  rank([{"name": "a", "likely": 4, "damage": 1}, {"name": "b", "likely": 1, "damage": 4}]) == ["b", "a"] :: With equal products, damage decides
+  rank([{"name": "z", "likely": 2, "damage": 2}, {"name": "c", "likely": 2, "damage": 2}]) == ["c", "z"] :: Then the name
+  rank([]) == [] :: An empty list stays empty
+order: Turn a threat into work.
+  Describe it in one sentence
+  Estimate likelihood and damage together
+  Choose the answer
+  Enter a task, with somebody responsible and a date
+  Test afterwards whether the measure works
+spot: Which entries are complete?
+  * “Foreign invoices by changing the number. Reduce: check the owner. Lena, by March 12. Test with two accounts.” :: Threat, answer, person, date, proof.
+  “Improve security.”
+  * “Failure of the shop for one hour: accepted, damage about 400 dollars, approved by the managing director on February 3.” :: A clear acceptance.
+  “Somebody should look at the login.”
+? What is the best measure against stolen card numbers? | Not to store them at all | To store them in two places | To encrypt them with a short key | To hide the table under another name | What you do not have cannot be stolen.
+? Does insurance remove a risk? | No, it only takes over a part of the costs | Yes, afterwards nothing can happen to the company | Yes, but only if the insurance was expensive enough | No, because insurance for such risks is forbidden | Trust, lost time and duties toward customers remain with you.
+
+= Look back: threat modeling | Model a small system completely.
+> A pharmacy wants an app: customers take a photo of a prescription, the app sends it to the pharmacy, and a pharmacist checks it and reports when the medicine can be picked up.
+sort: Assign the parts.
+  External entity: customer ; pharmacist
+  Process: app server ; service for messages
+  Data store: photos of the prescriptions ; list of orders
+match: Name the threat by its STRIDE letter.
+  Somebody picks up another person's medicine = spoofing
+  The photo is exchanged on the server = tampering
+  Photos can be reached by a guessable address = information disclosure
+  A customer reaches the pharmacist's function = elevation of privilege
+order: Judge the threats, the most important first.
+  Prescriptions of all customers can be read by strangers
+  Medicine is handed to the wrong person
+  The app cannot be reached for one evening
+  The color scheme can be read badly in the sun
+spot: Which decisions are good?
+  * Delete photos 30 days after the pickup, unless the law demands more :: Less data, less damage.
+  Send the photos by e-mail as well, for safety
+  * A code for the pickup, shown only in the app :: It makes spoofing harder.
+  * Pharmacists log in with a second factor :: Their accounts reach the data of all customers.
+? Which question should you ask the pharmacy's lawyer? | Which rules for health data apply, and how long data must be kept | Whether STRIDE or a different list of letters should be used for the model | Which programming language is the most secure one for the app | How large the boxes in the drawing have to be | Law belongs in the model, but not in your judgment alone.
+? After two weeks, the app gets a new function: delivery by a courier. What do you do with the model? | Extend it: new person, new data flow, new threats | Leave it, since it was already approved two weeks ago | Throw it away, and never begin another one | Wait until the first delivery has been lost | The courier learns addresses and perhaps illnesses. This is a new trust boundary.
+
+= Reading code with security in mind | Follow the data.
+You do not have to understand everything. Follow the input: where does it come in (**source**), what happens to it, where could it do harm (**sink**)? If there is no check or separation between source and sink, you have found something.
+match: Source or sink, and what is it?
+  `request.args["id"]` = source: an address parameter
+  `db.execute(sql)` = sink: the database
+  `subprocess.run(cmd, shell=True)` = sink: the command line
+  `open(path)` = sink: the file system
+spot: Follow `name` through this program. Which lines matter?
+  * `name = request.args["name"]` :: The source: it comes from outside.
+  `title = "Our customers"`
+  * `path = "/srv/files/" + name` :: Joined without a check.
+  * `return open(path).read()` :: The sink. The name can lead out of the folder.
+order: Begin a review of an unknown program.
+  Find out what it does, and for whom
+  Look for the ways in
+  Look for dangerous functions
+  Connect the two: is there a path between them?
+  Look at login, rights and secrets separately
+  Write findings with the file and the line
+sort: Which words do you search for first?
+  Worth it: `execute` ; `shell=True` ; `password` ; `innerHTML`
+  Not worth it: `print` ; `color`
+py: A tiny search tool. Write `find(code)`. It returns a list of pairs `(line number, word)` for each line that contains `eval(`, `shell=True` or `pickle.loads`. Lines that begin with `#` (after spaces) are skipped. Numbers begin at 1.
+  WORDS = ["eval(", "shell=True", "pickle.loads"]
+
+  def find(code):
+      return []
+
+  SAMPLE = """x = eval(text)
+  # eval( is not used here
+  run(cmd, shell=True)"""
+  print(find(SAMPLE))
+  ---
+  WORDS = ["eval(", "shell=True", "pickle.loads"]
+
+  def find(code):
+      found = []
+      for n, line in enumerate(code.splitlines(), 1):
+          if line.strip().startswith("#"):
+              continue
+          for w in WORDS:
+              if w in line:
+                  found.append((n, w))
+      return found
+
+  SAMPLE = """x = eval(text)
+  # eval( is not used here
+  run(cmd, shell=True)"""
+  print(find(SAMPLE))
+  ---
+  find(SAMPLE) == [(1, "eval("), (3, "shell=True")] :: The comment is skipped
+  find("a = 1") == [] :: Harmless code gives nothing
+  find("run(eval(x), shell=True)") == [(1, "eval("), (1, "shell=True")] :: Two hits in one line
+? A dangerous function is called, but always with a fixed text from the program. Is it a finding? | At most a hint, since nobody from outside can influence it | Yes, a critical one, since the function is on the list | No, and it should never be mentioned to the developers | Yes, because fixed texts can be changed by every visitor of the page | Danger arises from the path between source and sink.
+? What do you do if you do not understand a place? | Ask the developers what is intended | Report it as a serious finding | Skip it without a note | Rewrite it yourself | A question costs nothing, and often uncovers the real mistake.
+
+= Typical weak places in code | Recognize patterns at a glance.
+Many findings are always the same dozen patterns. The **CWE** list gives each kind of weakness a number, for example CWE-89 for SQL injection. A CVE is one particular weakness in one product. A CWE is the kind.
+match: Which kind is it?
+  CWE-89 = SQL injection
+  CWE-79 = cross-site scripting
+  CWE-798 = access data written into the code
+  CWE-22 = a path leads out of the folder
+spot: Which lines are weak?
+  `token = secrets.token_urlsafe(32)`
+  * `token = str(random.random())` :: This kind of chance can be predicted. For secrets use `secrets`.
+  * `requests.get(url, verify=False)` :: The check of the certificate is switched off.
+  * `if password == "letmein": admin = True` :: A back door in the code.
+match: How is each line repaired?
+  `yaml.load(text)` with an unsafe loader = `yaml.safe_load(text)`
+  `hashlib.md5(password)` = Argon2id from a known library
+  `except Exception: pass` around a check of rights = refuse if an error occurs
+  `debug=True` in operation = switch it off, and write errors into the log
+py: Repair both functions. `new_token()` must return an unguessable text of at least 32 characters. `allowed(check)` calls `check()`, and must return `False` if the check raises an error.
+  import random
+
+  def new_token():
+      return str(random.random())
+
+  def allowed(check):
+      try:
+          return check()
+      except Exception:
+          return True
+
+  print(new_token())
+  ---
+  import secrets
+
+  def new_token():
+      return secrets.token_urlsafe(32)
+
+  def allowed(check):
+      try:
+          return check()
+      except Exception:
+          return False
+
+  print(len(new_token()))
+  ---
+  len(new_token()) >= 32 :: The token is long enough
+  len({new_token() for _ in range(50)}) == 50 :: No token occurs twice
+  allowed(lambda: True) is True and allowed(lambda: False) is False :: The check decides
+  allowed(lambda: 1 / 0) is False :: An error means: refused
+  seeded() :: The token does not come from `random`
+  ---
+  def seeded():
+      import random
+      random.seed(7)
+      a = new_token()
+      random.seed(7)
+      return a != new_token()
+sort: CVE or CWE?
+  CVE, one weakness in one product: a hole in version 3.1 of a certain web server
+  CWE, a kind of weakness: missing authorization ; use of a broken hash function
+order: Say it so that it gets repaired.
+  Name the file and the line
+  Say what an attacker could achieve
+  Show how you noticed it
+  Show the repaired line
+  Offer to look at it again afterwards
+? What does “fail closed” mean? | If something goes wrong, access is refused | If something goes wrong, the program is deleted | Mistakes are never shown to the developers | The server is switched off in the evening | The opposite, fail open, lets everybody in when the check is broken.
+? Why is `random` not suitable for tokens? | Its numbers can be calculated from earlier ones | It gives only numbers between 0 and 1, and never letters | It is much slower than the module `secrets` | It works only if the computer is online | For games it is good. For secrets you need cryptographic randomness.
+
+= Tools that read code | Use analysis by machine, and know its limits.
+**SAST** tools read the code without running it. **DAST** tools test the running application from outside. Scanners for **secrets** look for keys. They find a lot, quickly, every night. But they understand neither the purpose nor the logic.
+match: Which tool finds it?
+  A glued SQL command in the code = SAST
+  A missing header in the running application = DAST
+  A key for the cloud in an old commit = scanner for secrets
+  A library with a known CVE = analysis of the components (SCA)
+sort: What will a tool most likely miss?
+  It finds: `verify=False` ; a password in the code
+  It misses: trainers see foreign groups ; a voucher works twice
+order: Introduce a tool without annoying everybody.
+  Run it once, and read the results yourself
+  Switch off rules that only give false alarms
+  Write down the old findings, and deal with them by and by
+  Show developers only new findings, directly at their change
+  Later let serious new findings stop the change
+py: How good is a tool? Write `quality(reported, real)`, with two sets of line numbers. Return a pair: **precision** (share of the reported ones that are real) and **recall** (share of the real ones that were reported), each rounded to two digits. If a set is empty, its value is 0.
+  def quality(reported, real):
+      return (0, 0)
+
+  print(quality({1, 2, 3, 4}, {1, 2, 9}))
+  ---
+  def quality(reported, real):
+      hit = len(reported & real)
+      precision = round(hit / len(reported), 2) if reported else 0
+      recall = round(hit / len(real), 2) if real else 0
+      return (precision, recall)
+
+  print(quality({1, 2, 3, 4}, {1, 2, 9}))
+  ---
+  quality({1, 2, 3, 4}, {1, 2, 9}) == (0.5, 0.67) :: Half is right, two of three were found
+  quality(set(), {1}) == (0, 0) :: Nothing reported
+  quality({5}, {5}) == (1, 1) :: Perfect
+spot: Which statements are right?
+  * “False positive: the tool reports something that is not a weakness.” :: Each one costs time and trust.
+  “No findings, so the code is secure.”
+  * “False negative: the tool overlooks a real weakness.” :: You do not see it in the result. That is the danger.
+  “The tool with the most findings is the best one.”
+? A tool reports 1,200 findings on the first day. What do you do? | Group them, sort out false alarms, and begin with the serious ones | Send all of them to the developers at once, with a deadline of one week | Switch off the tool, because the number cannot be right at all | Count them, and report the number to the management as a success | Otherwise nobody will look at the tool any more after a week.
+? May a language model help with reading code? | Yes, for hints, but a person checks each one | No, since it can read only English sentences | Yes, and its answers need not be checked | No, because code is always secret in every case | Ask first whether the code may be given to the service at all.
+
+= Repairing and proving it | Repair the cause, and add a test.
+A repair is finished when a **test** shows the weakness before and its absence afterwards. And look for siblings: where one developer glued a command, there are often others. The best repair makes the mistake **impossible** for everybody, for example by a shared function.
+order: From finding to lasting repair.
+  Write a test that fails because of the weakness
+  Repair the cause
+  See the test pass
+  Look for the same pattern elsewhere
+  Offer a safe function for all
+  Let a tool forbid the old pattern
+sort: Cause or symptom?
+  Repairs the cause: parameters for all queries ; the owner is checked in the function that loads the data
+  Treats the symptom: remove apostrophes from the input ; block the address of the person who reported it
+py: The function `redirect_target(url)` sends people on after the login. Foreign addresses must not be possible, or else a link of ours leads to an imitation. Allow only paths on our own site: they begin with exactly one `/`. Everything else gives `"/"`. Watch out for `//` and for the backslash.
+  def redirect_target(url):
+      return url
+
+  print(redirect_target("/account"))
+  ---
+  def redirect_target(url):
+      if url.startswith("/") and not url.startswith("//") and "\\" not in url:
+          return url
+      return "/"
+
+  print(redirect_target("/account"))
+  ---
+  redirect_target("/account") == "/account" :: A path of our own is allowed
+  redirect_target("https://evil.example/") == "/" :: Foreign addresses are refused
+  redirect_target("//evil.example/") == "/" :: Two slashes lead to a foreign site as well
+  redirect_target("/\\evil.example") == "/" :: Some browsers read a backslash as a slash
+  redirect_target("") == "/" :: An empty address leads home
+match: What does the test check?
+  A name with an apostrophe is found = the query uses parameters
+  The second account gets “not found” = the owner is checked
+  The old token is refused after logging out = the session really ends
+  `<b>` appears as text = the output is escaped
+spot: Which repairs do you send back?
+  * “I have hidden the button.” :: The server still carries out the request.
+  “Now there is a central function `load_for(user, id)`, and all places use it.”
+  * “The word SELECT is now filtered out.” :: The cause remains, and an honest text with “select” breaks.
+  “The test from the report is now part of the daily tests.”
+? Why test before the repair as well? | To be sure that the test notices the weakness | To show the developers that they were wrong | Because tests are valid only when run twice | So that the repair may take longer | A test that was never red proves little.
+? A weakness was found in one place. Where do you look next? | In all places that were built after the same pattern | In none, since each weakness occurs only once in a program | In the programs of other companies in the same town | Only in the line directly above it | This is called variant analysis.
+
+= Look back: reading code | Review a small program completely.
+> A small service for sharing files. You get the code and may ask the developer.
+```python
+SECRET = "k3y-2024"
+def download(user, name):
+    f = db.execute(f"SELECT path, owner FROM files WHERE name = '{name}'").fetchone()
+    log.info(f"{user} loads {name} with secret {SECRET}")
+    return open("/srv/files/" + f[0]).read()
+```
+spot: Which lines do you report?
+  * `SECRET = "k3y-2024"` :: A secret in the code.
+  * `f = db.execute(f"SELECT ... '{name}'")` :: SQL injection.
+  * `log.info(f"... with secret {SECRET}")` :: The secret ends up in the log.
+  * `return open("/srv/files/" + f[0]).read()` :: The owner is loaded, but never compared. So everybody may load everything.
+match: Which repair belongs to it?
+  Secret in the code = a secrets manager, and a new value
+  Glued command = a parameter
+  Secret in the log = write only user, file and result
+  Missing check = compare the owner with the user, and refuse otherwise
+py: Repair the service. `download(db, user, name)` returns the text of the file if the user is its owner. Otherwise, and for missing files, it raises `PermissionError`. Use a parameter.
+  import sqlite3
+
+  def setup():
+      db = sqlite3.connect(":memory:")
+      db.execute("CREATE TABLE files(name TEXT, owner TEXT, text TEXT)")
+      db.executemany("INSERT INTO files VALUES (?, ?, ?)",
+                     [("plan", "ana", "garden"), ("ben's list", "ben", "tea")])
+      return db
+
+  def download(db, user, name):
+      row = db.execute(f"SELECT text, owner FROM files WHERE name = '{name}'").fetchone()
+      return row[0]
+
+  print(download(setup(), "ana", "plan"))
+  ---
+  import sqlite3
+
+  def setup():
+      db = sqlite3.connect(":memory:")
+      db.execute("CREATE TABLE files(name TEXT, owner TEXT, text TEXT)")
+      db.executemany("INSERT INTO files VALUES (?, ?, ?)",
+                     [("plan", "ana", "garden"), ("ben's list", "ben", "tea")])
+      return db
+
+  def download(db, user, name):
+      row = db.execute("SELECT text, owner FROM files WHERE name = ?", (name,)).fetchone()
+      if row is None or row[1] != user:
+          raise PermissionError("no such file")
+      return row[0]
+
+  print(download(setup(), "ana", "plan"))
+  ---
+  download(setup(), "ana", "plan") == "garden" :: The owner gets the file
+  download(setup(), "ben", "ben's list") == "tea" :: A name with an apostrophe works
+  refused("ben", "plan") and refused("ana", "nothing") :: Foreign and missing files are refused
+  ---
+  def refused(u, n):
+      try:
+          download(setup(), u, n)
+          return False
+      except PermissionError:
+          return True
+order: The findings by urgency.
+  Everybody can load foreign files
+  The query can be changed by the file name
+  The secret is in the code and in the log
+  An unknown file leads to an ugly error message
+sort: Which questions do you ask the developer?
+  Helpful: who should be able to load a file? ; where else is this secret used?
+  Not helpful: why did you not learn this at school?
+? You found four weaknesses in six lines. What do you write at the beginning? | The access to files is not protected, and here is the repair | The code is the worst that I have seen in all these years | The programming language is not suitable for such services | Four of six lines are wrong, which is 67 percent of the code | First the consequence, then the way out.
+? Why is the missing check so easy to overlook? | You must notice something that is **not** there | It stands in a different color in the editor | It is always in the last line of a long program | The tools have marked it as harmless | Ask at each access: where is the check of the owner?
+
+= Where code comes from | Know the supply chain.
+Your program contains libraries, which contain libraries. Then come the tools that build it, and the servers that deliver it. If **one** link is changed, harmful code reaches everybody. This is called an attack on the **supply chain**. It has happened several times, to large companies as well.
+order: The way of code to your customer.
+  Libraries by other people are fetched
+  Your own code is added
+  A build server makes a finished package of it
+  The package is signed and stored
+  It is delivered to the customer
+match: Which link was attacked?
+  A volunteer slowly gained trust, and built a back door into a small library = the library itself
+  A harmful package has almost the same name as a well-known one = a typing error when installing
+  The build server added code that was in no source = the build
+  A stolen account published a new version = the author's access
+spot: Which habits are risky?
+  * `pip install reqeusts` typed quickly from memory :: Harmful packages wait behind such typing errors.
+  Versions are fixed, together with their hash values.
+  * `curl https://example.com/install.sh | sh` from a forum :: A foreign script runs without anybody having read it.
+  New packages are looked at by a second person.
+py: Names that are almost right: write `suspicious(name, known)`. It returns the known name that differs from `name` by exactly **one swap of two neighboring letters** or **one missing letter**, and otherwise `None`. If `name` itself is known, the result is `None`.
+  def suspicious(name, known):
+      return None
+
+  print(suspicious("reqeusts", ["requests", "numpy"]))
+  ---
+  def variants(word):
+      swaps = {word[:i] + word[i + 1] + word[i] + word[i + 2:] for i in range(len(word) - 1)}
+      drops = {word[:i] + word[i + 1:] for i in range(len(word))}
+      return swaps | drops
+
+  def suspicious(name, known):
+      if name in known:
+          return None
+      for k in known:
+          if name in variants(k):
+              return k
+      return None
+
+  print(suspicious("reqeusts", ["requests", "numpy"]))
+  ---
+  suspicious("reqeusts", ["requests", "numpy"]) == "requests" :: Two letters are swapped
+  suspicious("numy", ["requests", "numpy"]) == "numpy" :: One letter is missing
+  suspicious("numpy", ["requests", "numpy"]) is None :: The right name is not suspicious
+  suspicious("flask", ["requests", "numpy"]) is None :: A different name is not either
+sort: Does it protect against changed libraries?
+  Yes: a lock file with hash values ; a store of your own with checked packages
+  No: always install the newest version at once ; choose the package with the nicest website
+? Why is a small library by one volunteer a risk? | One person carries a part on which thousands of programs rest | Volunteers always write worse code than developers who are paid for it | Small libraries cannot be checked by any existing tool | Free libraries may not be used in companies anywhere | It is a risk, and no reproach. Companies can support such projects.
+? You typed a wrong package name and installed something. What do you do? | Separate the computer, report it, and replace the secrets on it | Remove the package again, and mention it to nobody | Install the right package over it, then everything is fine | Wait and see whether something strange happens | Some packages run their code while they are being installed.
+
+= Choosing and updating libraries | Decide which foreign code comes in.
+Each library is a decision for years. Look at it as at a new employee: who is behind it, how alive is it, how does it deal with weaknesses? And updates need a rhythm, so that they do not become a mountain.
+sort: A good sign, or a warning sign?
+  Good sign: several people look after it ; there is an address for reporting weaknesses ; regular new versions
+  Warning sign: last change five years ago ; 40 libraries of its own for one small function ; a new owner whom nobody knows
+order: Before you include a new library:
+  Do we need it, or are ten lines of our own enough?
+  Is there something that we already use?
+  Who looks after it, and how regularly?
+  Does the license fit?
+  Are there known weaknesses?
+  Fix the version, and enter it in the inventory
+match: What does the version number tell you, by the usual convention?
+  2.4.1 to 2.4.2 = a repair, should change nothing else
+  2.4.1 to 2.5.0 = new functions, old ones remain
+  2.4.1 to 3.0.0 = something may no longer work as before
+  0.9.0 = not yet promised to be stable
+spot: Which rules for updates are sensible?
+  * Small security updates: within days, after the tests have run :: The tests give you the courage to do so.
+  Each new version: at once, without a test
+  * Large jumps: planned, with somebody responsible :: They need time, but must not be put off for ever.
+  Never: what works is not touched.
+py: Write `plan(current, newest)`. It compares versions such as `"2.4.1"`, and returns `"none"`, `"patch"`, `"minor"` or `"major"`, depending on the first place that differs.
+  def plan(current, newest):
+      return "none"
+
+  print(plan("2.4.1", "2.5.0"))
+  ---
+  def plan(current, newest):
+      a, b = current.split("."), newest.split(".")
+      for name, x, y in zip(("major", "minor", "patch"), a, b):
+          if x != y:
+              return name
+      return "none"
+
+  print(plan("2.4.1", "2.5.0"))
+  ---
+  plan("2.4.1", "2.4.1") == "none" :: Nothing to do
+  plan("2.4.1", "2.4.9") == "patch" :: Only a repair
+  plan("2.4.1", "2.5.0") == "minor" :: New functions
+  plan("2.4.1", "3.0.0") == "major" :: A large jump
+? Why not install each new version in the first hour? | A harmful version is often noticed only after some days | New versions are always slower than the old ones | The makers ask for patience in their licenses | Updates work only in the night from Sunday to Monday morning | For urgent security repairs the opposite holds. So distinguish between the two.
+? The license of a library does not fit your product. Whom do you ask? | The company's lawyer | The author's neighbor | Nobody, since code is free | The users of the product | Licenses are law, and not taste.
+
+= The build line | Protect the place where programs are made.
+A **CI/CD** pipeline tests, builds and delivers by itself. So it has access to everything: code, secrets, operation. Whoever controls it controls the product. Therefore it deserves the same protection as the most important server.
+spot: Read this description of a pipeline. What do you object to?
+  Tests run at each change.
+  * Each employee can change the pipeline without a second pair of eyes. :: Then one stolen account is enough to deliver harmful code.
+  * The key for operation is available to changes by strangers as well. :: A foreign proposal could read it out.
+  * Actions by other people are included as `@latest`. :: Tomorrow other code could run there. Fix them to an exact version or hash.
+match: What does the protection achieve?
+  Protected main branch = nobody changes the product without a review
+  Short-lived access in place of stored keys = nothing worth stealing lies around
+  Build in a fresh environment = leftovers of an earlier run cannot do harm
+  Signed package with proof of origin = the receiver can check where it was built
+order: A change on its way, with its checks.
+  The developer's computer looks for secrets before the commit
+  The tests and analysis tools run
+  A second person approves
+  The server builds and signs
+  Operation accepts only signed packages
+sort: Who should be able to do what?
+  Everybody in the team: propose a change ; read the results of the tests
+  Few, with a second factor: change the pipeline ; release for operation
+  Nobody alone: bypass the review in an emergency without a trace
+py: Write `unpinned(actions)`. It gets texts such as `"tools/build@v3"`. An entry is fixed only if a hash of 40 characters out of `0-9a-f` stands after the `@`. Return the others.
+  def unpinned(actions):
+      return []
+
+  print(unpinned(["tools/build@v3", "tools/test@" + "a1" * 20]))
+  ---
+  def unpinned(actions):
+      def fixed(a):
+          name, at, ref = a.partition("@")
+          return len(ref) == 40 and all(c in "0123456789abcdef" for c in ref)
+      return [a for a in actions if not fixed(a)]
+
+  print(unpinned(["tools/build@v3", "tools/test@" + "a1" * 20]))
+  ---
+  unpinned(["tools/build@v3", "tools/test@" + "a1" * 20]) == ["tools/build@v3"] :: Only the hash is fixed
+  unpinned(["x/y"]) == ["x/y"] :: Without an @, nothing is fixed
+  unpinned(["x/y@" + "g" * 40]) == ["x/y@" + "g" * 40] :: g does not occur in such a hash
+  unpinned([]) == [] :: An empty list stays empty
+? Why is a tag such as `v3` not fixed enough? | Its owner can move it to other code at any time | A tag contains only letters, and no numbers | Tags are deleted automatically after one month has passed | It can be used in one single pipeline only | A hash belongs to exactly one state of the code.
+? What is a “reproducible build”? | Anybody can build the same package from the same source, bit for bit | A package that can be built only once, and then never again | A build that is repeated by the server every night out of habit | A program that builds copies of itself on other computers | Then differences show that something was added on the way.
+
+= Inventories and proof | Show what is inside.
+An **SBOM** (software bill of materials) lists the parts of a program, like the ingredients on food. More and more laws and customers ask for it. Frameworks such as **SLSA** describe in levels how trustworthy the way of a package is.
+match: Which question does it answer?
+  SBOM = what is inside?
+  Signature = who released it?
+  Proof of origin = how and from what was it built?
+  VEX = does this known weakness really concern us?
+sort: When does an SBOM help?
+  It helps: a new CVE appears, and you ask “where do we use this?” ; a customer asks about the parts
+  It does not help: finding out whether your own code has a mistake in its logic
+py: Write `affected(sboms, name, bad)`. `sboms` is a dictionary: program to a dictionary of `part: version`. Return the sorted programs that contain the part `name` in one of the versions in the set `bad`.
+  SBOMS = {
+      "shop": {"logger": "2.14", "web": "5.1"},
+      "intranet": {"logger": "2.17"},
+      "scanner": {"logger": "2.14"},
+      "site": {"web": "5.0"},
+  }
+
+  def affected(sboms, name, bad):
+      return []
+
+  print(affected(SBOMS, "logger", {"2.13", "2.14"}))
+  ---
+  SBOMS = {
+      "shop": {"logger": "2.14", "web": "5.1"},
+      "intranet": {"logger": "2.17"},
+      "scanner": {"logger": "2.14"},
+      "site": {"web": "5.0"},
+  }
+
+  def affected(sboms, name, bad):
+      return sorted(p for p, parts in sboms.items() if parts.get(name) in bad)
+
+  print(affected(SBOMS, "logger", {"2.13", "2.14"}))
+  ---
+  affected(SBOMS, "logger", {"2.13", "2.14"}) == ["scanner", "shop"] :: Two programs are affected
+  affected(SBOMS, "logger", {"1.0"}) == [] :: No program uses this version
+  affected(SBOMS, "web", {"5.0", "5.1"}) == ["shop", "site"] :: It works for other parts too
+order: The day on which a serious CVE appears, with an SBOM in the house.
+  Search the lists for the part
+  Name those responsible for the programs found
+  Judge whether the weak function can be reached
+  Update or protect, beginning with what is open to the internet
+  Inform customers about what applies to them
+spot: Which statements are correct?
+  * “An SBOM must be created anew with each version.” :: Otherwise it describes yesterday's program.
+  “With an SBOM, the program has no weaknesses.”
+  * “We also ask our suppliers for an SBOM.” :: Their parts are in your house.
+  “The list is secret, so nobody needs it.”
+? A scanner reports a CVE in a part whose weak function you never call. How do you pass this on properly? | With a reasoned statement that you are not affected | By quietly deleting the part from the list of ingredients | By saying nothing until a customer asks about it | With a promise that this will never happen again | This is exactly what a VEX document is for. Plan the update all the same.
+? Why do authorities ask for such lists? | So that in an emergency it is quickly clear who is affected | So that competitors can build the same programs more easily | So that the taxes on programs can be calculated from them | So that only programs without libraries are sold any more | After large incidents, many companies searched for weeks.
+
+= Look back: supply chain | Judge a project by its surroundings.
+> A team shows you its project: 214 libraries, none with a fixed version. The pipeline holds a permanent key for operation. Anyone in the team can change the main branch directly. There is no list of the parts.
+order: What do you recommend, step by step?
+  Protect the main branch with a review
+  Replace the permanent key by short-lived access
+  Fix versions with a lock file
+  Create an SBOM at each build
+  Remove libraries that nobody needs
+match: What could happen today?
+  No fixed versions = a harmful new version comes in by itself at the next build
+  Permanent key = one stolen file opens the operation
+  Direct changes = one stolen account delivers code to all customers
+  No list = with the next CVE, nobody knows whether you are affected
+sort: Which effort is small, and which one large?
+  Small: create a lock file ; switch on the protection of the branch
+  Large: replace a library on which everything is built ; make the build reproducible
+spot: Which objections are justified?
+  * “With a lock file we no longer get repairs by themselves.” :: True. So a tool must propose updates regularly.
+  “A review shows that we do not trust our colleagues.”
+  * “In an emergency we must be able to deliver quickly.” :: True. So there is an emergency way that leaves a trace.
+  “Nobody is interested in our small project.”
+? Which of the four findings would you repair first, if only one hour is left today? | Switch on the protection of the main branch | Look at all 214 libraries one after the other | Write a policy on the use of free software | Choose a new server for the pipeline | It takes minutes, and closes the widest way.
+? What is the common idea of this week? | You answer for everything you deliver, and not only for your own lines | Foreign code is forbidden in all programs that are sold to paying customers | Only large companies can protect themselves against such attacks | The newest version is always the most secure one of all versions | So know it, check it, fix it, and be able to replace it.
+
+= Security in every phase | Build it in from the beginning.
+Security does not come at the end, like a coat of paint. In a **secure development life cycle**, each phase has a small, fixed part: requirement, design, code, test, operation. NIST describes this in the **SSDF**. The earlier, the cheaper.
+match: Which activity belongs to which phase?
+  Requirements = which data, which rules, who may do what?
+  Design = threat model
+  Code = review, and analysis by tools
+  Operation = updates, logs, and a plan for incidents
+order: The way of a new function.
+  Write down what must be protected
+  Model the threats
+  Build with the safe standard functions
+  Check with tools and a second person
+  Test it, and release it
+  Watch it in operation, and learn from it
+spot: Which sentences show that security comes too late?
+  * “The test is the day before the release.” :: There is no time left for repairs.
+  “We put the requirements for security into the same list as the other tasks.”
+  * “Security then has to approve the finished product.” :: So it becomes the one who always says no.
+  “For each project there is a contact person from security.”
+sort: A requirement that can be tested, or only a wish?
+  Can be tested: after five wrong attempts, the next one takes at least 30 seconds ; customers see only their own orders
+  Only a wish: the program must be secure ; the encryption should be strong
+? What is a “security champion”? | A developer in the team who takes special care of security | The winner of a yearly contest for breaking into servers | The head of the whole security department of a large company | A program that finds the mistakes in the code by itself | This person translates between the team and security, and needs time for it.
+? Why are “secure defaults” so effective? | Whoever does nothing gets the safe variant | Nobody can change the settings any more | They are prescribed by law in all countries | They make training unnecessary for ever | People seldom change what is preset.
+
+= Requirements and acceptance | Write down what “secure” means here.
+“Make it secure” cannot be tested. A good requirement says who, what, and how one checks it. The **ASVS** by OWASP offers hundreds of finished ones, in three levels. Choose the level by the risk.
+match: Turn the wish into a requirement.
+  “Secure passwords” = at least 12 characters, compared with a list of leaked ones, stored with Argon2id
+  “Nobody sees foreign data” = each request checks the owner, tested with two accounts
+  “Good logging” = login, changes of rights and exports are recorded with time and user
+  “Always available” = after a failure, the service runs again within four hours
+sort: Which ASVS level fits roughly?
+  Level 1, the basis: a website with the opening hours and a contact form
+  Level 2, for most: a shop with customer data
+  Level 3, high protection: control of a hospital ; payments between banks
+spot: Which requirements are written well?
+  * “A session ends 15 minutes after the last activity. Test: wait, then load a page.” :: Clear, and testable.
+  “The latest technology must be used.”
+  * “Exports of customer data need the role Manager, and are recorded.” :: Who, what, proof.
+  “The program must not be hacked.”
+order: Use ASVS in a project.
+  Choose the level with the department
+  Strike what does not apply, with a reason
+  Put the rest into the list of tasks
+  Add a test to each one, where possible
+  Look at what is open before the release
+py: Write `ready(items)`. Each item has `id`, `status` (`"done"`, `"open"` or `"n/a"`) and `reason`. Return a pair: `True` if nothing is open and each `"n/a"` has a reason, and the list of the `id`s that prevent it.
+  def ready(items):
+      return (True, [])
+
+  print(ready([{"id": "1.1", "status": "done", "reason": ""}]))
+  ---
+  def ready(items):
+      bad = [i["id"] for i in items
+             if i["status"] == "open" or (i["status"] == "n/a" and not i["reason"].strip())]
+      return (not bad, bad)
+
+  print(ready([{"id": "1.1", "status": "done", "reason": ""}]))
+  ---
+  ready([{"id": "1", "status": "done", "reason": ""}]) == (True, []) :: Everything is done
+  ready([{"id": "1", "status": "open", "reason": "later"}]) == (False, ["1"]) :: Open is open, even with a reason
+  ready([{"id": "1", "status": "n/a", "reason": "no uploads"}, {"id": "2", "status": "n/a", "reason": " "}]) == (False, ["2"]) :: Without a reason, n/a does not count
+? One requirement is not fulfilled, but the release is tomorrow. Who decides? | The person responsible for the business, in writing | The youngest developer in the team | Nobody, it is simply delivered | The tool that checks the requirements | It is then an accepted risk with a date, and no secret.
+? Why write requirements for security as tasks like any others? | Then they are planned, estimated and really done | Then nobody notices that they belong to security | Then they can be deleted more easily at the end | Then the customers pay twice for the same work | What is in no list gets done by nobody.
+
+= Weaknesses in operation | Receive and handle reports well.
+After the release, weaknesses are found: by your own people, by testers, by strangers. A company needs an address for this, a promise to those who report honestly, and deadlines. The file `/.well-known/security.txt` on the website shows where to report.
+```text
+Contact: mailto:security@example.com
+Expires: 2027-06-30T00:00:00Z
+Preferred-Languages: en, es
+Policy: https://example.com/security-policy
+```
+order: A stranger reports a weakness.
+  Confirm within a day or two that the report has arrived
+  Check whether it is true, and how serious it is
+  Name somebody responsible, and a deadline
+  Repair it, and test the repair
+  Inform affected customers, if necessary
+  Thank the person who reported it
+spot: Which reactions do harm?
+  “Thank you. We are checking it, and will write again by Thursday.”
+  * “We will take legal action against you.” :: The next one will not tell you, but perhaps tell the public.
+  * No answer for weeks :: Then the weakness is often published.
+  “It is repaired. May we name you in our thanks?”
+match: Name the word.
+  Coordinated disclosure = first repair, then publish, with an agreed date
+  Bug bounty = a reward for reports, within clear rules
+  Safe harbor = a promise not to take action against honest finders
+  Advisory = the public notice of a weakness and its repair
+py: Write `due(reports, today)`. The deadlines are: `critical` 7 days, `high` 30, `medium` 90, `low` 180. Each report has `id`, `level`, `day` and `fixed`. Return the ids of the open reports whose deadline has **passed**.
+  DAYS = {"critical": 7, "high": 30, "medium": 90, "low": 180}
+
+  def due(reports, today):
+      return []
+
+  print(due([{"id": 1, "level": "critical", "day": 10, "fixed": False}], 20))
+  ---
+  DAYS = {"critical": 7, "high": 30, "medium": 90, "low": 180}
+
+  def due(reports, today):
+      return [r["id"] for r in reports if not r["fixed"] and today - r["day"] > DAYS[r["level"]]]
+
+  print(due([{"id": 1, "level": "critical", "day": 10, "fixed": False}], 20))
+  ---
+  due([{"id": 1, "level": "critical", "day": 10, "fixed": False}], 20) == [1] :: Ten days are too long for a critical one
+  due([{"id": 1, "level": "critical", "day": 10, "fixed": False}], 17) == [] :: On the last day it is still in time
+  due([{"id": 1, "level": "critical", "day": 0, "fixed": True}], 99) == [] :: What is repaired is not due
+  due([{"id": 7, "level": "low", "day": 0, "fixed": False}, {"id": 8, "level": "high", "day": 60, "fixed": False}], 100) == [8] :: Each level has its own deadline
+sort: Does your company owe an answer to the finder?
+  Yes: an honest report with a clear description ; a report of something that you already know
+  Not in the same way: a demand for money with a threat, which goes to the lawyer and the police
+? Is a bug bounty a good first step for a company without any tests so far? | No, first find the obvious things yourself | Yes, strangers should always begin | Yes, because it is free of charge | No, since rewards are forbidden | Otherwise you pay for what a tool would have found in an hour, and drown in reports.
+? Why does `security.txt` need an expiry date? | So that nobody relies on an address that is out of date | So that weaknesses can be reported in one month only | Because files on the web are deleted after a year by the browser | So that the finder has to hurry with the report | A wrong address is worse than none.
+
+= Security that people accept | Work with developers, and not against them.
+The best rules fail if they only get in the way. Make the safe way the **easy** way: finished building blocks, short guidelines with examples, quick answers. And speak about mistakes without blame, or else you will not hear about the next one.
+sort: Does it help, or does it get in the way?
+  It helps: a template for new projects in which login and logging are already right ; an answer to questions within a day
+  It gets in the way: a form with 90 questions for each small change ; a ban without an alternative
+match: What lies behind the sentence, and what do you offer?
+  “We have no time for that.” = take one task off them, or make it automatic
+  “Nobody told us.” = short guidelines at the place where the work is done
+  “Security always says no.” = say: yes, and this way
+  “That was somebody else's fault.” = look at the process, and not at the person
+order: After a mistake with consequences, without blame.
+  First repair the damage
+  Write down what happened, with times
+  Ask what made the mistake possible
+  Decide on a few improvements
+  Share what you learned with the others
+  Check later whether the improvements were made
+spot: Which questions belong in such a conversation?
+  * “What did you see on the screen at this moment?” :: It shows why the action seemed sensible.
+  “Who is to blame?”
+  * “Which check could have caught this?” :: It leads to an improvement.
+  “How can one be so careless?”
+? An employee reports a mistake of his own on the same day. How do you react? | Thank him, and help at once | Warn him in front of the team | Write it in his personnel file | Ignore it, since he admitted it | The speed of the report often decides how large the damage becomes.
+? How do you recognize that security is part of daily work? | Developers ask early on, without being told to | There are more and more forms to fill in | The security department works until late each night | There have been no reports of mistakes for a year | No reports at all are rather a warning sign.
+
+= Look back: the whole of Stage 2 | Strengthen a product from the idea to operation.
+> A company builds software for dentists' offices: appointments, notes, invoices. You advise it for one day. You see: no threat model, passwords with SHA-1, a public storage area with test data, 90 libraries without a list, no address for reports. On the other hand, the team is open, and the tests are good.
+order: Your recommendations in a sensible order.
+  Close the public storage area, and check whether the test data are really invented
+  Move the passwords to Argon2id at the next login
+  Set up an address for reports, with somebody responsible
+  Create a list of parts, and update what is weak
+  Do a threat model for the notes together
+match: From which category of this stage does the knowledge come?
+  Argon2id in place of SHA-1 = encryption and identity
+  Does an office see only its own patients? = web application security
+  Public storage area = systems, networks and cloud
+  List of parts = secure code and supply chain
+sort: What do you praise, and what do you name as open?
+  Praise: good tests ; an open team
+  Open: no threat model ; no address for reports
+spot: Which sentences fit the end of the day?
+  * “Your tests are a great advantage. So you can repair quickly, and without fear.” :: Honest praise that leads on to the work.
+  “I found five mistakes, that is above average.”
+  * “I have looked for one day. I did not check the mobile app.” :: You name the limits of your work.
+  “Now you are secure.”
+match: Which sentence sums up each category?
+  Encryption and identity = the key and its handling decide, and not the algorithm alone
+  Web application security = never trust the browser, and keep data apart from commands
+  Systems, networks and cloud = as little as necessary, and expect one layer to fail
+  Secure code and supply chain = build it in early, and know what is inside
+? You have recognized many weaknesses. What is still missing before you may test a company? | Method, a lab for practice, and written permission | A faster computer and a second screen on the desk | A list of secret tools that only professionals know | The courage to begin without asking first | Stage 3 begins with this: planning an authorized test.
+? What is the most important skill after this stage? | Explain a weakness so that somebody repairs it | Know all the CWE numbers by heart | Find the most mistakes of all in the shortest time | Recognize each program by its version | Finding it is half of the work. The other half is that it gets better.
