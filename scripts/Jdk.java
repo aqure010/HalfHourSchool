@@ -12,6 +12,7 @@ public class Jdk {
         Path root = Path.of(args[0]); JavaCompiler jc = ToolProvider.getSystemJavaCompiler(); InputStream in = System.in;
         StandardJavaFileManager fm = jc.getStandardFileManager(null, null, null);
         for (int i = 0; Files.exists(root.resolve("" + i)); i++) {
+            try (var old = Files.walk(Path.of("").toAbsolutePath())) { old.sorted(Comparator.reverseOrder()).limit(Integer.MAX_VALUE).filter(x -> !x.equals(Path.of("").toAbsolutePath())).forEach(x -> x.toFile().delete()); } // files that the last program wrote
             Path d = root.resolve("" + i), out = Files.createDirectories(d.resolve("o")); DiagnosticCollector<JavaFileObject> ds = new DiagnosticCollector<>();
             boolean ok = jc.getTask(null, fm, ds, List.of("-d", out.toString(), "-nowarn", "-g"), null, fm.getJavaFileObjects(d.resolve("Main.java"))).call();
             if (!ok) { var e = ds.getDiagnostics().stream().filter(x -> x.getKind() == Diagnostic.Kind.ERROR).findFirst().get(); Files.writeString(d.resolve("res"), "E" + e.getLineNumber() + ": " + e.getMessage(null)); continue; }

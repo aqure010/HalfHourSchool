@@ -1,0 +1,1533 @@
+= Behavior as a value | Pass a method to another method.
+So far you have passed numbers, texts and objects. Java can also pass **what should be done**. A **lambda** is a small method without a name: `x -> x * 2` means “take x and give back x times 2”.
+play: Change the rules in the two calls. Then add a third call that prints all texts beginning with `A`.
+  import java.util.*;
+  import java.util.function.*;
+
+  public class Main {
+      static void show(List<String> all, Predicate<String> rule) {
+          for (String s : all) {
+              if (rule.test(s)) {
+                  System.out.print(s + " ");
+              }
+          }
+          System.out.println();
+      }
+
+      public static void main(String[] args) {
+          List<String> names = List.of("Ana", "Benjamin", "Omar", "Amira");
+          show(names, s -> s.length() > 4);
+          show(names, s -> s.contains("a"));
+      }
+  }
+match: How is the lambda read?
+  `x -> x * 2` = takes one value, gives back its double
+  `(a, b) -> a + b` = takes two values, gives back the sum
+  `() -> 42` = takes nothing, gives back 42
+  `s -> System.out.println(s)` = takes a value, prints it, gives back nothing
+spot: Which lambdas are written incorrectly?
+  `x -> { return x + 1; }`
+  * `x -> return x + 1` :: The word return needs braces around it.
+  * `a, b -> a * b` :: Two parameters need parentheses.
+  `(int a, int b) -> a * b`
+eval: What is the value?
+  IntUnaryOperator f = x -> x * x; f.applyAsInt(7) | 14 | 77 | 7
+  Predicate<String> p = s -> s.isEmpty(); p.test("") | false | "" | 0
+  Supplier<Integer> s = () -> 3 + 4; s.get() | 34 | 3 | 0
+py: Write `static int count(int[] a, IntPredicate rule)`, which counts the numbers that fulfill the rule. `rule.test(x)` asks it.
+  import java.util.function.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          int[] a = {3, 8, 12, 5};
+          System.out.println(count(a, x -> x > 4));
+          System.out.println(count(a, x -> x % 2 == 0));
+      }
+  }
+  ---
+  import java.util.function.*;
+
+  public class Main {
+      static int count(int[] a, IntPredicate rule) {
+          int n = 0;
+          for (int x : a) {
+              if (rule.test(x)) {
+                  n++;
+              }
+          }
+          return n;
+      }
+
+      public static void main(String[] args) {
+          int[] a = {3, 8, 12, 5};
+          System.out.println(count(a, x -> x > 4));
+          System.out.println(count(a, x -> x % 2 == 0));
+      }
+  }
+  ---
+  count(new int[]{3, 8, 12, 5}, x -> x > 4) == 3 :: Three numbers are larger than 4
+  count(new int[]{3, 8, 12, 5}, x -> x % 2 == 0) == 2 :: Two numbers are even
+  count(new int[0], x -> true) == 0 :: An empty array gives 0
+? What is a lambda? | A method without a name that can be passed on | A class with a very short name that you choose yourself | A loop that runs only one single time | A variable that can never be changed | You write it at the place where it is needed.
+? Why is `count` better than two methods `countLarge` and `countEven`? | The loop is written once, and only the rule changes | Lambdas are always faster than methods with a name | Java allows only one method with a loop in each class | The array is changed less often that way | The part that differs is passed in.
+
+= Functional interfaces | Know the types of lambdas.
+Each lambda has a type: an interface with **exactly one** abstract method. Java brings the most important ones in `java.util.function`. You can also write your own.
+```java
+Function<String, Integer>   String in, Integer out    .apply(s)
+Predicate<String>           String in, yes or no out  .test(s)
+Consumer<String>            String in, nothing out    .accept(s)
+Supplier<String>            nothing in, String out    .get()
+```
+match: Which type fits the lambda?
+  `s -> s.length()` = `Function<String, Integer>`
+  `s -> s.isBlank()` = `Predicate<String>`
+  `s -> System.out.println(s)` = `Consumer<String>`
+  `() -> "hello"` = `Supplier<String>`
+match: And with two parameters, or with the same type?
+  `(a, b) -> a + b` for a String and an int, with a String as the result = `BiFunction<String, Integer, String>`
+  `s -> s.trim()` with String in and out = `UnaryOperator<String>`
+  `(a, b) -> a * b` with three Integers = `BinaryOperator<Integer>`
+  `(a, b) -> a - b` with three `int` = `IntBinaryOperator`
+play: An interface of your own works in the same way. Add a third operation.
+  @FunctionalInterface
+  interface Operation {
+      double run(double a, double b);
+  }
+
+  public class Main {
+      static void print(String name, double a, double b, Operation o) {
+          System.out.println(name + ": " + o.run(a, b));
+      }
+
+      public static void main(String[] args) {
+          print("sum", 6, 1.5, (a, b) -> a + b);
+          print("quotient", 6, 1.5, (a, b) -> a / b);
+      }
+  }
+spot: Which interfaces can **not** be written as a lambda?
+  `interface A { int f(int x); }`
+  * `interface B { int f(int x); int g(int x); }` :: Two abstract methods: Java would not know which one is meant.
+  `interface C { int f(int x); default int twice(int x) { return 2 * f(x); } }`
+  * `interface D { }` :: No method at all.
+py: Write `static List<Integer> lengths(List<String> l, ...)` more generally: `static <A, B> List<B> convert(List<A> all, Function<A, B> f)` applies `f` to each element, and returns the results in a new list.
+  import java.util.*;
+  import java.util.function.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(convert(List.of("tea", "coffee"), s -> s.length()));
+          System.out.println(convert(List.of(1, 2, 3), n -> "#" + n));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.function.*;
+
+  public class Main {
+      static <A, B> List<B> convert(List<A> all, Function<A, B> f) {
+          List<B> result = new ArrayList<>();
+          for (A a : all) {
+              result.add(f.apply(a));
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(convert(List.of("tea", "coffee"), s -> s.length()));
+          System.out.println(convert(List.of(1, 2, 3), n -> "#" + n));
+      }
+  }
+  ---
+  convert(List.of("tea", "coffee"), s -> s.length()).equals(List.of(3, 6)) :: Texts become lengths
+  convert(List.of(1, 2, 3), n -> "#" + n).equals(List.of("#1", "#2", "#3")) :: Numbers become texts
+  convert(new ArrayList<Integer>(), n -> n).isEmpty() :: An empty list stays empty
+? What does `@FunctionalInterface` do? | The compiler checks that there is exactly one abstract method | It makes each of the methods in the interface run a little faster | It is necessary before a lambda may be used at all | It hides the interface from the other classes | Without it, the lambda works too. It protects against a second method by mistake.
+? Why are there `IntPredicate` and `IntBinaryOperator` as well? | They work with `int` directly, without wrapping it | They are older than all the other interfaces | They can handle larger numbers than the other interfaces | They are needed for negative numbers only | Wrapping a million numbers into Integer objects costs time and memory.
+
+= Method references | Point to a method that already exists.
+If a lambda only calls a method, a **method reference** is shorter: `String::length` in place of `s -> s.length()`. The two colons mean: “this method, do not call it yet”.
+match: Which lambda is the same?
+  `String::length` = `s -> s.length()`
+  `Integer::parseInt` = `s -> Integer.parseInt(s)`
+  `System.out::println` = `x -> System.out.println(x)`
+  `ArrayList::new` = `() -> new ArrayList<>()`
+play: Replace the two lambdas by method references.
+  import java.util.*;
+  import java.util.function.*;
+
+  public class Main {
+      static boolean isShort(String s) {
+          return s.length() < 5;
+      }
+
+      public static void main(String[] args) {
+          List<String> words = new ArrayList<>(List.of("river", "sea", "lake"));
+          words.removeIf(s -> isShort(s));
+          words.replaceAll(s -> s.toUpperCase());
+          words.forEach(System.out::println);
+      }
+  }
+sort: Can it become a method reference?
+  Yes: `s -> s.trim()` ; `x -> Math.abs(x)` ; `n -> new int[n]`
+  No: `s -> s.length() + 1` ; `x -> x * x`
+spot: Which ones are wrong?
+  `names.forEach(System.out::println)`
+  * `names.forEach(System.out::println())` :: No parentheses: the method is not called here, only named.
+  * `names.removeIf(s::isBlank)` :: There is no variable s. It is String::isBlank.
+  `names.replaceAll(String::trim)`
+out: What does this print?
+  List<String> l = new ArrayList<>(List.of("bb", "a", "ccc"));
+  l.sort(Comparator.comparing(String::length));
+  System.out.println(l);
+  Function<String, Integer> f = Integer::parseInt;
+  System.out.println(f.apply("20") + 1);
+  ---
+  [bb, a, ccc]
+  21
+  ---
+  [ccc, bb, a]
+  21
+  why: Sorted by length, the shortest first. And f turns the text into a number.
+py: `Product` is a record. Write `static List<String> names(List<Product> l)`: sorted by price, and for the same price by name. Use `Comparator.comparing` and `thenComparing` with method references.
+  import java.util.*;
+
+  record Product(String name, int cents) { }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(names(List.of(new Product("tea", 300), new Product("cup", 700), new Product("oat", 300))));
+      }
+  }
+  ---
+  import java.util.*;
+
+  record Product(String name, int cents) { }
+
+  public class Main {
+      static List<String> names(List<Product> l) {
+          List<Product> sorted = new ArrayList<>(l);
+          sorted.sort(Comparator.comparing(Product::cents).thenComparing(Product::name));
+          List<String> result = new ArrayList<>();
+          for (Product p : sorted) {
+              result.add(p.name());
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(names(List.of(new Product("tea", 300), new Product("cup", 700), new Product("oat", 300))));
+      }
+  }
+  ---
+  names(List.of(new Product("tea", 300), new Product("cup", 700), new Product("oat", 300))).equals(List.of("oat", "tea", "cup")) :: By price, then by name
+  names(List.of()).isEmpty() :: An empty list
+  code.contains("::") :: Uses a method reference
+? `String::compareTo` is used as a `Comparator<String>`. What does it stand for? | `(a, b) -> a.compareTo(b)` | `a -> a.compareTo(a)` | `(a, b) -> String.compareTo()` | `() -> compareTo` | The first parameter becomes the object before the dot.
+? When is a lambda better than a method reference? | When more happens than one single call | When the program should run faster | Always, since a lambda is easier to type | Never, in modern Java | And whenever it is easier to read.
+
+= Combining functions | Build larger behavior from small parts.
+Functions can be connected. `f.andThen(g)` means first f, then g. Conditions are connected with `and`, `or` and `negate`. And a method can **return** a function as well.
+play: Write a third rule, and connect it with the others.
+  import java.util.*;
+  import java.util.function.*;
+
+  public class Main {
+      static Predicate<String> longerThan(int n) {
+          return s -> s.length() > n;
+      }
+
+      public static void main(String[] args) {
+          Predicate<String> hasDigit = s -> s.chars().anyMatch(Character::isDigit);
+          Predicate<String> good = longerThan(7).and(hasDigit);
+          for (String s : List.of("sun", "sunflower", "sunflower7")) {
+              System.out.println(s + " " + good.test(s));
+          }
+          Function<String, String> clean = String::trim;
+          System.out.println(clean.andThen(String::toUpperCase).apply("  tea "));
+      }
+  }
+eval: What is the value?
+  Function<Integer, Integer> f = x -> x + 1, g = x -> x * 10; f.andThen(g).apply(2) | 21 | 12 | 30.0
+  Function<Integer, Integer> f = x -> x + 1, g = x -> x * 10; f.compose(g).apply(2) | 30 | 12 | 3
+  Predicate<Integer> p = x -> x > 3; p.negate().test(5) | true | 5 | 2
+  Predicate<Integer> p = x -> x > 3; p.or(x -> x == 1).test(1) | false | 1 | 3
+match: Say it in words.
+  `a.and(b)` = both must hold
+  `a.or(b)` = at least one must hold
+  `a.negate()` = the opposite
+  `f.andThen(g)` = first f, then g with its result
+> A lambda may use variables from outside, but only if they **never change** (they are “effectively final”). Otherwise Java refuses.
+spot: Which pieces does Java refuse?
+  `int min = 5; Predicate<Integer> p = x -> x > min;`
+  * `int n = 0; list.forEach(x -> n++);` :: n would be changed. Use a loop, or later a stream.
+  * `int min = 5; min = 6; Predicate<Integer> p = x -> x > min;` :: min has been changed, so it is no longer effectively final.
+  `List<Integer> out = new ArrayList<>(); list.forEach(x -> out.add(x));`
+py: Write `static Function<Double, Double> discount(int percent)`, which returns a function that takes the percentage off a price. And `static <T> Predicate<T> all(List<Predicate<T>> rules)`, which holds if all rules hold.
+  import java.util.*;
+  import java.util.function.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(discount(25).apply(80.0));
+          System.out.println(all(List.<Predicate<Integer>>of(x -> x > 0, x -> x < 10)).test(5));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.function.*;
+
+  public class Main {
+      static Function<Double, Double> discount(int percent) {
+          return price -> price * (100 - percent) / 100;
+      }
+
+      static <T> Predicate<T> all(List<Predicate<T>> rules) {
+          return x -> {
+              for (Predicate<T> r : rules) {
+                  if (!r.test(x)) {
+                      return false;
+                  }
+              }
+              return true;
+          };
+      }
+
+      public static void main(String[] args) {
+          System.out.println(discount(25).apply(80.0));
+          System.out.println(all(List.<Predicate<Integer>>of(x -> x > 0, x -> x < 10)).test(5));
+      }
+  }
+  ---
+  discount(25).apply(80.0) == 60.0 && discount(0).apply(5.0) == 5.0 :: The function takes the percentage off
+  discount(10).andThen(discount(50)).apply(100.0) == 45.0 :: Two discounts one after the other
+  all(List.<Predicate<Integer>>of(x -> x > 0, x -> x < 10)).test(5) :: Both rules hold for 5
+  !all(List.<Predicate<Integer>>of(x -> x > 0, x -> x < 10)).test(50) :: 50 breaks the second rule
+  all(new ArrayList<Predicate<String>>()).test("x") :: Without rules, everything is allowed
+? Why may a lambda not change a local variable from outside? | It may run later, when the method has long ended | Lambdas are not able to do any calculations of their own | Local variables are stored in a different file | The compiler cannot read more than one line | So Java copies the value, and a copy that changes would be confusing.
+? What does `longerThan(7)` return? | A condition that can be tested later | The value true or false, and right away | The number 7 as a text | A list of all long texts | Nothing is tested until test is called.
+
+= Look back: lambdas | Use functions in a small program.
+play: A price list with rules that are passed in. Add a rule: free shipping from 50 dollars.
+  import java.util.*;
+  import java.util.function.*;
+
+  public class Main {
+      static double total(List<Double> prices, List<UnaryOperator<Double>> rules) {
+          double sum = 0;
+          for (double p : prices) {
+              sum += p;
+          }
+          for (UnaryOperator<Double> r : rules) {
+              sum = r.apply(sum);
+          }
+          return sum;
+      }
+
+      public static void main(String[] args) {
+          List<UnaryOperator<Double>> rules = new ArrayList<>();
+          rules.add(s -> s > 40 ? s * 0.9 : s);
+          rules.add(s -> s + 4.95);
+          System.out.println(total(List.of(20.0, 30.0), rules));
+      }
+  }
+match: Which type would you choose?
+  a rule for passwords = `Predicate<String>`
+  turn a line into an object = `Function<String, Sale>`
+  what should happen after a click = `Runnable`
+  create a new, empty list when it is needed = `Supplier<List<String>>`
+sort: Lambda, method reference, or a method with a name of its own?
+  Method reference: only `s.trim()` is called ; only a new object is created
+  Lambda: `x -> x * 1.07`
+  Method with a name: twelve lines with three conditions ; the same rule is needed in five places
+out: What does this print?
+  List<Runnable> jobs = new ArrayList<>();
+  for (int i = 1; i <= 3; i++) {
+      int n = i;
+      jobs.add(() -> System.out.print(n * n + " "));
+  }
+  System.out.print("go ");
+  jobs.forEach(Runnable::run);
+  ---
+  1 4 9 go
+  go 9 9 9
+  go 1 2 3
+  why: The lambdas are only stored at first. They run at the end, each with its own n.
+spot: What does not fit?
+  `Supplier<Integer> s = () -> 5;`
+  * `Consumer<String> c = s -> s.length() > 3;` :: A comparison alone is no statement. A Consumer gives nothing back.
+  * `Function<String, Integer> f = s -> s;` :: The result would have to be an Integer.
+  `Predicate<String> p = String::isBlank;`
+py: Write `static void menu(Map<String, Runnable> commands, String input)`. It runs the command with this name. If there is none, it prints `unknown: NAME`.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          Map<String, Runnable> commands = new TreeMap<>();
+          commands.put("hello", () -> System.out.println("Hello!"));
+          commands.put("bye", () -> System.out.println("See you!"));
+          menu(commands, "hello");
+          menu(commands, "sing");
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static void menu(Map<String, Runnable> commands, String input) {
+          commands.getOrDefault(input, () -> System.out.println("unknown: " + input)).run();
+      }
+
+      public static void main(String[] args) {
+          Map<String, Runnable> commands = new TreeMap<>();
+          commands.put("hello", () -> System.out.println("Hello!"));
+          commands.put("bye", () -> System.out.println("See you!"));
+          menu(commands, "hello");
+          menu(commands, "sing");
+      }
+  }
+  ---
+  out.equals("Hello!\nunknown: sing\n") :: Runs the command, or reports it as unknown
+  ran("a") == 1 && ran("b") == 0 :: Only the chosen command runs
+  ---
+  class Probe { static int ran(String s) { int[] n = {0}; Map<String, Runnable> m = new HashMap<>(); m.put("a", () -> n[0]++); menu(m, s); return n[0]; } }
+? What is the advantage of a map with commands over a long switch? | New commands can be added without touching the method | A map is always sorted by the length of its keys | The switch is not able to compare any texts with each other | The program uses no memory for the commands | Behavior has become data.
+? How many abstract methods does the type of a lambda have? | Exactly one | None at all | At least two | As many as you like | Therefore Java knows which one the lambda fills.
+
+= Your first stream | Describe what you want, step by step.
+A **stream** lets elements pass through a chain of steps: a source, some steps in between, and one end. You say **what** should happen, and not how the loop runs.
+play: Change the condition and the step after it. Then take away `.toList()` and read the message.
+  import java.util.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          List<String> names = List.of("Ana", "Benjamin", "Omar", "Christina");
+          List<String> result = names.stream()
+              .filter(n -> n.length() > 3)
+              .map(String::toUpperCase)
+              .toList();
+          System.out.println(result);
+          System.out.println(names);
+      }
+  }
+order: How does a stream read? Put the chain in order: the lengths of all words with an “a”, sorted.
+  `words.stream()`
+  `.filter(w -> w.contains("a"))`
+  `.map(String::length)`
+  `.sorted()`
+  `.toList();`
+match: What does the step do?
+  `filter` = lets through only what fulfills the condition
+  `map` = turns each element into something else
+  `toList` = ends the chain and collects the elements
+  `count` = ends the chain and counts
+sort: Step in between, or end?
+  In between: `filter` ; `map` ; `sorted`
+  End: `toList` ; `count` ; `forEach`
+eval: What is the value?
+  List.of(1, 2, 3, 4).stream().filter(x -> x > 2).toList() | [1, 2] | [true, true] | 2
+  List.of(1, 2, 3).stream().map(x -> x * x).toList() | [1, 2, 3] | 14 | [2, 4, 6]
+  List.of("a", "bb").stream().map(String::length).toList() | [a, bb] | 3 | [2]
+  List.of(5, 6, 7).stream().filter(x -> x % 2 == 1).count() | [5, 7] | 12 | 1
+py: Write `static List<String> shout(List<String> words)`: all words with at least four letters, in capital letters, with an exclamation mark. Use a stream.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(shout(List.of("stop", "go", "wait")));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static List<String> shout(List<String> words) {
+          return words.stream()
+              .filter(w -> w.length() >= 4)
+              .map(w -> w.toUpperCase() + "!")
+              .toList();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(shout(List.of("stop", "go", "wait")));
+      }
+  }
+  ---
+  shout(List.of("stop", "go", "wait")).equals(List.of("STOP!", "WAIT!")) :: Short words disappear
+  shout(List.of()).isEmpty() :: An empty list stays empty
+  code.contains(".stream()") :: Uses a stream
+? Does a stream change the list from which it comes? | No, the list stays as it is | Yes, the filtered elements are deleted | Yes, but only if map is used | Only if the list is sorted | The result is something new.
+? What happens if the end of the chain is missing? | Nothing at all runs | It runs, but is not stored | The list becomes empty | Java adds toList by itself | The steps in between are only a plan until something asks for a result.
+
+= Filter and map in depth | Put steps in a sensible order.
+Each step receives what the one before it lets through. So the order matters. `flatMap` is a special map: if each element gives **several**, it puts them all into one single stream.
+play: Exchange `filter` and `map`. What has to change in the condition?
+  import java.util.*;
+
+  record Order(String customer, List<String> items) { }
+
+  public class Main {
+      public static void main(String[] args) {
+          List<Order> orders = List.of(
+              new Order("Ana", List.of("tea", "cup")),
+              new Order("Ben", List.of("cup")),
+              new Order("Ana", List.of("oats", "tea")));
+          System.out.println(orders.stream()
+              .filter(o -> o.customer().equals("Ana"))
+              .map(Order::items)
+              .toList());
+          System.out.println(orders.stream()
+              .filter(o -> o.customer().equals("Ana"))
+              .flatMap(o -> o.items().stream())
+              .distinct()
+              .toList());
+      }
+  }
+match: What comes out of the chain?
+  `Stream<Order>` with `.map(Order::customer)` = `Stream<String>`
+  `Stream<Order>` with `.map(Order::items)` = `Stream<List<String>>`
+  `Stream<Order>` with `.flatMap(o -> o.items().stream())` = a stream of all items
+  `Stream<Order>` with `.filter(...)` = `Stream<Order>`
+eval: What is the value?
+  Stream.of("a,b", "c").flatMap(s -> Arrays.stream(s.split(","))).toList() | [a,b, c] | [[a, b], [c]] | 3
+  Stream.of(1, 2, 3).map(x -> x + 1).filter(x -> x > 2).toList() | [3] | [2, 3, 4] | [4]
+  Stream.of(1, 2, 3).filter(x -> x > 2).map(x -> x + 1).toList() | [3, 4] | [3] | [2, 3, 4]
+  Stream.of(3, 3, 1).distinct().toList() | [1, 3] | [3] | [3, 3, 1]
+spot: Which chains do not compile?
+  `words.stream().map(String::length).filter(n -> n > 3)`
+  * `words.stream().map(String::length).filter(w -> w.startsWith("a"))` :: After map there are numbers, and no texts any more.
+  * `words.stream().filter(w -> w.length())` :: filter needs a yes or no.
+  `words.stream().filter(w -> !w.isEmpty()).map(w -> w.charAt(0))`
+py: Write `static List<String> tags(List<String> posts)`. It collects all words that begin with `#` and have at least one character more, from all posts, in small letters, without repetition, in the order in which they occur. Words are separated by spaces.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(tags(List.of("My new #Bike is fast", "#bike and #River tour # x")));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static List<String> tags(List<String> posts) {
+          return posts.stream()
+              .flatMap(p -> Arrays.stream(p.split(" +")))
+              .filter(w -> w.startsWith("#") && w.length() > 1)
+              .map(String::toLowerCase)
+              .distinct()
+              .toList();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(tags(List.of("My new #Bike is fast", "#bike and #River tour # x")));
+      }
+  }
+  ---
+  tags(List.of("My new #Bike is fast", "#bike and #River tour # x")).equals(List.of("#bike", "#river")) :: Each tag once, in small letters
+  tags(List.of("no tags here")).isEmpty() :: Posts without tags
+  tags(List.of()).isEmpty() :: No posts
+? Why usually `filter` before `map`? | Then less has to be converted | Java demands this order | map would empty the stream | filter works only at the beginning | Exception: the condition needs the converted value.
+? When do you need `flatMap`? | When each element brings a list of its own | When the stream is too long | When the elements are numbers | When two streams have to be compared with each other | Out of a stream of lists comes one flat stream.
+
+= Streams of numbers | Calculate without a loop.
+For numbers, there are `IntStream`, `LongStream` and `DoubleStream`. They can `sum`, `average`, `min` and `max`. `IntStream.range(0, 5)` gives 0 to 4, and `rangeClosed(1, 5)` gives 1 to 5.
+play: Calculate the sum of the squares of 1 to 10 as well.
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+      record Item(String name, int count, double price) { }
+
+      public static void main(String[] args) {
+          List<Item> cart = List.of(new Item("tea", 2, 3.5), new Item("cup", 1, 7.0), new Item("oats", 3, 2.0));
+          double total = cart.stream().mapToDouble(i -> i.count() * i.price()).sum();
+          int pieces = cart.stream().mapToInt(Item::count).sum();
+          System.out.println(pieces + " pieces for " + total);
+          System.out.println(IntStream.rangeClosed(1, 100).sum());
+          System.out.println(cart.stream().mapToDouble(Item::price).max().getAsDouble());
+      }
+  }
+eval: What is the value?
+  IntStream.range(0, 4).sum() | 10 | 4 | 0
+  IntStream.rangeClosed(1, 4).sum() | 6 | 4 | 24
+  IntStream.of(4, 8).average().getAsDouble() | 6 | 12.0 | 2.0
+  IntStream.rangeClosed(1, 5).filter(x -> x % 2 == 0).count() | 6 | 3 | [2, 4]
+  IntStream.range(0, 3).mapToObj(i -> "x" + i).toList() | [0, 1, 2] | x0x1x2 | [x1, x2, x3]
+match: How do you get from here to there?
+  `Stream<Item>` to a sum of int values = `mapToInt(...)`
+  `IntStream` to `Stream<Integer>` = `boxed()`
+  `IntStream` to texts = `mapToObj(i -> ...)`
+  `int[]` to a stream = `Arrays.stream(a)`
+spot: What is wrong?
+  `int s = list.stream().mapToInt(Integer::intValue).sum();`
+  * `int s = list.stream().sum();` :: A Stream of Integer does not know sum. First mapToInt.
+  * `double a = nums.average();` :: average gives an OptionalDouble, since there may be no numbers.
+  `int m = nums.max().orElse(0);`
+py: Write `static double average(List<Integer> points)` (0 for an empty list) and `static boolean isPrime(int n)`. Use `IntStream` in both. Hint: `noneMatch` asks whether a condition holds for none.
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(average(List.of(3, 4)) + " " + isPrime(97));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+      static double average(List<Integer> points) {
+          return points.stream().mapToInt(Integer::intValue).average().orElse(0);
+      }
+
+      static boolean isPrime(int n) {
+          return n > 1 && IntStream.rangeClosed(2, (int) Math.sqrt(n)).noneMatch(d -> n % d == 0);
+      }
+
+      public static void main(String[] args) {
+          System.out.println(average(List.of(3, 4)) + " " + isPrime(97));
+      }
+  }
+  ---
+  average(List.of(3, 4)) == 3.5 && average(List.of()) == 0 :: The average, also of an empty list
+  isPrime(2) && isPrime(3) && isPrime(97) :: 2, 3 and 97 are prime
+  !isPrime(1) && !isPrime(0) && !isPrime(9) && !isPrime(91) :: 0, 1, 9 and 91 are not
+? Why does `average()` not simply give a `double`? | There is no average of no numbers | The result could be too large | It is only calculated later on, when needed | Doubles cannot be printed | The Optional makes you think about the empty case.
+? What does `mapToInt` save, compared with `map`? | The wrapping of each number into an object | The end of the chain of the stream | The semicolon at the end of each of the lines | The import of the stream package | And it opens the way to sum, average and so on.
+
+= Sort, limit, search | Get exactly the part that you need.
+`sorted` takes a comparator. `limit(3)` lets only three through, and `skip(3)` leaves three out. `anyMatch`, `allMatch`, `noneMatch` and `findFirst` stop as soon as the answer is certain.
+play: Show places 2 and 3 in place of the first three. Then sort by name.
+  import java.util.*;
+
+  public class Main {
+      record Runner(String name, int seconds) { }
+
+      public static void main(String[] args) {
+          List<Runner> all = List.of(new Runner("Ana", 1501), new Runner("Ben", 1420),
+              new Runner("Cem", 1633), new Runner("Dia", 1399));
+          all.stream()
+              .sorted(Comparator.comparingInt(Runner::seconds))
+              .limit(3)
+              .forEach(r -> System.out.println(r.name() + " " + r.seconds() / 60 + ":" + r.seconds() % 60));
+          System.out.println(all.stream().anyMatch(r -> r.seconds() < 1400));
+      }
+  }
+eval: What is the value?
+  Stream.of(3, 1, 2).sorted().toList() | [3, 2, 1] | [3, 1, 2] | 6
+  Stream.of(3, 1, 2).sorted(Comparator.reverseOrder()).limit(2).toList() | [1, 2] | [3, 1] | [2, 3]
+  Stream.of(1, 2, 3, 4, 5).skip(3).toList() | [1, 2, 3] | [3, 4, 5] | [4]
+  Stream.of(2, 4, 6).allMatch(x -> x % 2 == 0) | false | [2, 4, 6] | 3
+  Stream.of(1, 5, 2).takeWhile(x -> x < 4).toList() | [1, 2] | [1, 5] | [5, 2]
+match: Which question is asked?
+  is there at least one? = `anyMatch`
+  does it hold for all? = `allMatch`
+  does it hold for none? = `noneMatch`
+  which is the first that fits? = `filter(...).findFirst()`
+spot: Which chains give something other than expected?
+  The three cheapest: `.sorted(byPrice).limit(3)`
+  * The three cheapest: `.limit(3).sorted(byPrice)` :: It takes the first three, and sorts only those.
+  * Is one of them free? `.allMatch(p -> p.cents() == 0)` :: It asks whether **all** are free.
+  The second page of ten each: `.skip(10).limit(10)`
+py: Write `static List<String> page(List<String> names, int number, int size)`: sorted by the alphabet without regard to upper and lower case, and then the page with this number (the first is 1).
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(page(List.of("cem", "Ana", "ben", "Dia", "Eva"), 2, 2));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static List<String> page(List<String> names, int number, int size) {
+          return names.stream()
+              .sorted(String.CASE_INSENSITIVE_ORDER)
+              .skip((long) (number - 1) * size)
+              .limit(size)
+              .toList();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(page(List.of("cem", "Ana", "ben", "Dia", "Eva"), 2, 2));
+      }
+  }
+  ---
+  page(List.of("cem", "Ana", "ben", "Dia", "Eva"), 1, 2).equals(List.of("Ana", "ben")) :: The first page
+  page(List.of("cem", "Ana", "ben", "Dia", "Eva"), 3, 2).equals(List.of("Eva")) :: The last page is shorter
+  page(List.of("a"), 5, 2).isEmpty() :: Behind the end there is nothing
+? What does `allMatch` give for an empty stream? | true | false | null | an exception | No element breaks the condition.
+? Why does `findFirst` give an Optional? | Perhaps nothing fits | The element is stored twice | It could be a number | The order is not known | More on Optional comes in the fourth week.
+
+= Look back: streams | Answer questions about a list of data.
+play: Ask one more question of your own about the books.
+  import java.util.*;
+
+  public class Main {
+      record Book(String title, String field, int pages, int year) { }
+
+      static final List<Book> BOOKS = List.of(
+          new Book("Rivers", "nature", 320, 2019), new Book("Bridges", "technology", 210, 2022),
+          new Book("Mountains", "nature", 180, 2023), new Book("Engines", "technology", 450, 2015),
+          new Book("Bread", "cooking", 95, 2021));
+
+      public static void main(String[] args) {
+          System.out.println(BOOKS.stream().filter(b -> b.year() > 2020).map(Book::title).sorted().toList());
+          System.out.println(BOOKS.stream().mapToInt(Book::pages).sum());
+          System.out.println(BOOKS.stream().map(Book::field).distinct().count());
+      }
+  }
+match: Which chain answers the question?
+  How many fields are there? = `.map(Book::field).distinct().count()`
+  Is there a book with over 400 pages? = `.anyMatch(b -> b.pages() > 400)`
+  The newest title? = `.sorted(Comparator.comparing(Book::year).reversed()).findFirst()`
+  The average number of pages? = `.mapToInt(Book::pages).average()`
+order: Put the chain in order: the two longest books about nature, only the titles.
+  `BOOKS.stream()`
+  `.filter(b -> b.field().equals("nature"))`
+  `.sorted(Comparator.comparing(Book::pages).reversed())`
+  `.limit(2)`
+  `.map(Book::title)`
+  `.toList()`
+py: Write `static List<String> longest(List<Book> books, String field, int n)`: the titles of the `n` longest books in this field, and for the same length by title.
+  import java.util.*;
+
+  record Book(String title, String field, int pages) { }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(longest(List.of(new Book("B", "x", 10), new Book("A", "x", 10), new Book("C", "x", 30)), "x", 2));
+      }
+  }
+  ---
+  import java.util.*;
+
+  record Book(String title, String field, int pages) { }
+
+  public class Main {
+      static List<String> longest(List<Book> books, String field, int n) {
+          return books.stream()
+              .filter(b -> b.field().equals(field))
+              .sorted(Comparator.comparing(Book::pages).reversed().thenComparing(Book::title))
+              .limit(n)
+              .map(Book::title)
+              .toList();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(longest(List.of(new Book("B", "x", 10), new Book("A", "x", 10), new Book("C", "x", 30)), "x", 2));
+      }
+  }
+  ---
+  longest(List.of(new Book("B", "x", 10), new Book("A", "x", 10), new Book("C", "x", 30)), "x", 2).equals(List.of("C", "A")) :: By length, then by title
+  longest(List.of(new Book("B", "x", 10), new Book("D", "y", 99)), "x", 5).equals(List.of("B")) :: Other fields do not count
+  longest(List.of(), "x", 3).isEmpty() :: No books
+sort: With which beginning?
+  From a list: `l.stream()`
+  From an array: `Arrays.stream(a)`
+  From single values: `Stream.of("a", "b")`
+  From a range of numbers: `IntStream.range(0, 10)`
+out: What does this print?
+  Stream.of("one", "two", "three")
+      .peek(s -> System.out.print(s + " "))
+      .filter(s -> s.length() > 3)
+      .findFirst();
+  ---
+  one two
+  three
+  nothing
+  why: Each element goes through the chain on its own. Only with three is the answer found.
+? What is the best way to read a stream? | One step per line, from top to bottom | From the last line of it up to the first one | Only the first and the last step | As a loop inside a loop | So write it that way too.
+
+= Collecting: lists, texts, maps | Turn a stream into what you need.
+`collect` with a **Collector** builds the result. `Collectors.joining(", ")` makes one text. `Collectors.toMap(key, value)` makes a map.
+play: Put the names in square brackets. `joining` also takes a beginning and an end.
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+      record Student(int id, String name, int points) { }
+
+      public static void main(String[] args) {
+          List<Student> all = List.of(new Student(7, "Ana", 81), new Student(9, "Ben", 64), new Student(12, "Cem", 92));
+          System.out.println(all.stream().map(Student::name).collect(Collectors.joining(", ")));
+          Map<Integer, String> names = all.stream().collect(Collectors.toMap(Student::id, Student::name));
+          System.out.println(names.get(9));
+          TreeSet<String> sorted = all.stream().map(Student::name).collect(Collectors.toCollection(TreeSet::new));
+          System.out.println(sorted.first());
+      }
+  }
+match: Which collector gives this?
+  one text with commas = `joining(", ")`
+  each name only once = `toSet()`
+  the student for each number = `toMap(Student::id, s -> s)`
+  a sorted set = `toCollection(TreeSet::new)`
+eval: What is the value?
+  Stream.of("a", "b", "c").collect(Collectors.joining("-")) | [a, b, c] | -a-b-c | abc
+  Stream.of("a", "b").collect(Collectors.joining(",", "<", ">")) | <a>,<b> | a,b | <a,b,>
+  Stream.of("x", "yy").collect(Collectors.toMap(s -> s, String::length)).get("yy") | yy | {x=1, yy=2} | 1
+  Stream.of(1, 1, 2).collect(Collectors.toSet()).size() | 3 | 1 | 4
+> If a key occurs twice, `toMap` stops with an `IllegalStateException`. Say what should happen then: `toMap(key, value, (old, now) -> old + now)`.
+out: What does this print?
+  Map<Character, Integer> m = Stream.of("tea", "toast", "cup")
+      .collect(Collectors.toMap(s -> s.charAt(0), String::length, Integer::sum));
+  System.out.println(m.get('t') + " " + m.get('c'));
+  ---
+  5 3
+  3 3
+  2 1
+  why: tea and toast share the key t, and the lengths 3 and 5 are added.
+py: Write `static Map<String, Integer> stock(List<String> lines)`. Each line looks like `tea:5`. If an item occurs several times, its numbers are added. The map is sorted by item.
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(stock(List.of("tea:5", "cup:2", "tea:3")));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+      static Map<String, Integer> stock(List<String> lines) {
+          return lines.stream()
+              .map(l -> l.split(":"))
+              .collect(Collectors.toMap(p -> p[0], p -> Integer.parseInt(p[1]), Integer::sum, TreeMap::new));
+      }
+
+      public static void main(String[] args) {
+          System.out.println(stock(List.of("tea:5", "cup:2", "tea:3")));
+      }
+  }
+  ---
+  stock(List.of("tea:5", "cup:2", "tea:3")).toString().equals("{cup=2, tea=8}") :: Added and sorted
+  stock(List.of()).isEmpty() :: No lines, no stock
+sort: What can go wrong with `toMap`?
+  Stops with an exception: two elements with the same key ; a value that is null
+  No problem: two elements with the same value ; an empty stream
+? `toList()` gives a list that … | cannot be changed | is always sorted | has room for ten elements | contains no numbers | If you want to add to it: collect(Collectors.toCollection(ArrayList::new)).
+? Why is `joining` better than adding texts in a loop? | It sets the separator only between the elements | It can handle only texts with one single letter | It sorts the texts before it joins them together | It changes the original list while it is joining | No comma too many at the end.
+
+= Grouping | Sort elements into drawers.
+`groupingBy` is the most useful collector: it puts elements with the same property together in a map. It answers questions such as “which orders for each customer?”.
+play: Group by the first letter of the name as well.
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+      record Trip(String name, String country, int days) { }
+
+      public static void main(String[] args) {
+          List<Trip> trips = List.of(new Trip("Andes", "Peru", 9), new Trip("Lima", "Peru", 3),
+              new Trip("Fjords", "Norway", 7), new Trip("Atlas", "Morocco", 5));
+          Map<String, List<Trip>> byCountry = trips.stream().collect(Collectors.groupingBy(Trip::country));
+          byCountry.get("Peru").forEach(System.out::println);
+          Map<String, Long> howMany = trips.stream().collect(Collectors.groupingBy(Trip::country, TreeMap::new, Collectors.counting()));
+          howMany.forEach((c, n) -> System.out.println(c + ": " + n));
+      }
+  }
+match: What type comes out?
+  `groupingBy(Trip::country)` = `Map<String, List<Trip>>`
+  `groupingBy(Trip::country, counting())` = `Map<String, Long>`
+  `groupingBy(Trip::country, summingInt(Trip::days))` = `Map<String, Integer>`
+  `partitioningBy(t -> t.days() > 5)` = `Map<Boolean, List<Trip>>`
+sort: Which drawers come out of `Stream.of("sea", "lake", "river", "pond").collect(groupingBy(String::length))`?
+  Drawer 3: sea
+  Drawer 4: lake ; pond
+  Drawer 5: river
+out: What does this print?
+  Map<Boolean, Long> m = IntStream.rangeClosed(1, 10).boxed()
+      .collect(Collectors.partitioningBy(x -> x % 3 == 0, Collectors.counting()));
+  System.out.println(m);
+  ---
+  {3=3}
+  {true=7, false=3}
+  {false=3, true=7}
+  why: 3, 6 and 9 can be divided by 3. The drawer false comes first.
+py: Write `static Map<String, Long> wordCount(String text)`, which counts how often each word occurs, in small letters, sorted by word. Everything that is not a letter separates words.
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(wordCount("The sea. The open, open sea!"));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+      static Map<String, Long> wordCount(String text) {
+          return Arrays.stream(text.toLowerCase().split("[^a-z]+"))
+              .filter(w -> !w.isEmpty())
+              .collect(Collectors.groupingBy(w -> w, TreeMap::new, Collectors.counting()));
+      }
+
+      public static void main(String[] args) {
+          System.out.println(wordCount("The sea. The open, open sea!"));
+      }
+  }
+  ---
+  wordCount("The sea. The open, open sea!").toString().equals("{open=2, sea=2, the=2}") :: Each word twice
+  wordCount("...").isEmpty() :: Only punctuation gives no words
+  wordCount("a A b").get("a") == 2L :: Upper and lower case do not matter
+spot: Which statements are right?
+  * `partitioningBy` always gives both drawers, `true` and `false`, even if one is empty. :: With groupingBy, empty drawers are missing.
+  `groupingBy` sorts the keys by itself.
+  * With `TreeMap::new` in the middle, the keys are sorted. :: The second parameter says which map is built.
+  `groupingBy` changes the original list.
+? Which question does `groupingBy` answer? | “What belongs together?” | “Which is the largest?” | “Is there one that fits?” | “In which order?” | And with a second collector: “how much of each?”.
+? `map.get("Peru")` after `groupingBy` gives null, although no error occurs. Why? | There is no element with this key | The map has not yet been filled | The list for this key is empty | Keys are always written in small letters | getOrDefault("Peru", List.of()) avoids the trap.
+
+= Collectors inside collectors | Calculate for each group.
+The second part of `groupingBy` says what happens **in each drawer**: count, add, take the average, take the largest, or convert first with `mapping`.
+play: Show the name of the best student in each class, in place of the average.
+  import java.util.*;
+  import java.util.stream.*;
+  import static java.util.stream.Collectors.*;
+
+  public class Main {
+      record Student(String name, String room, int points) { }
+
+      public static void main(String[] args) {
+          List<Student> all = List.of(new Student("Ana", "1a", 80), new Student("Ben", "1a", 60),
+              new Student("Cem", "1b", 95), new Student("Dia", "1b", 70));
+          Map<String, Double> average = all.stream().collect(groupingBy(Student::room, TreeMap::new, averagingInt(Student::points)));
+          System.out.println(average);
+          Map<String, String> names = all.stream().collect(groupingBy(Student::room, TreeMap::new, mapping(Student::name, joining("+"))));
+          System.out.println(names);
+      }
+  }
+match: What should happen in each drawer?
+  only the names, as a list = `mapping(Student::name, toList())`
+  the sum of the points = `summingInt(Student::points)`
+  the best one = `maxBy(comparingInt(Student::points))`
+  only those with over 70 points = `filtering(s -> s.points() > 70, toList())`
+eval: What is the value?
+  Stream.of("a", "bb", "cc").collect(Collectors.groupingBy(String::length, Collectors.counting())).get(2) | 1 | [bb, cc] | 4
+  Stream.of("a", "bb", "cc").collect(Collectors.groupingBy(String::length, Collectors.joining())).get(2) | bb, cc | 2 | [bb, cc]
+  Stream.of(1, 2, 3, 4).collect(Collectors.partitioningBy(x -> x > 2, Collectors.summingInt(x -> x))).get(true) | 3 | 10 | [3, 4]
+  Stream.of(2, 4).collect(Collectors.averagingInt(x -> x)) | 3 | 6.0 | 2.0
+out: What does this print?
+  var s = Stream.of(4, 9, 2).collect(Collectors.summarizingInt(x -> x));
+  System.out.println(s.getMin() + " " + s.getMax() + " " + s.getSum() + " " + s.getCount());
+  ---
+  4 2 15 3
+  2 9 5 3
+  2 9 15 4
+  why: One pass gives all of these numbers at once.
+spot: What is wrong?
+  `groupingBy(Student::room, counting())`
+  * `groupingBy(Student::room).counting()` :: The second collector goes **into** the parentheses.
+  * `groupingBy(s -> s.points() > 70, maxBy(Student::points))` :: maxBy needs a Comparator, such as Comparator.comparingInt(Student::points).
+  `groupingBy(Student::room, mapping(Student::name, toSet()))`
+py: Write `static Map<String, Integer> best(List<Result> all)`: for each player, the highest number of points, sorted by player.
+  import java.util.*;
+  import java.util.stream.*;
+
+  record Result(String player, int points) { }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(best(List.of(new Result("Ana", 5), new Result("Ben", 7), new Result("Ana", 9))));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.stream.*;
+
+  record Result(String player, int points) { }
+
+  public class Main {
+      static Map<String, Integer> best(List<Result> all) {
+          return all.stream().collect(Collectors.toMap(Result::player, Result::points, Math::max, TreeMap::new));
+      }
+
+      public static void main(String[] args) {
+          System.out.println(best(List.of(new Result("Ana", 5), new Result("Ben", 7), new Result("Ana", 9))));
+      }
+  }
+  ---
+  best(List.of(new Result("Ana", 5), new Result("Ben", 7), new Result("Ana", 9))).toString().equals("{Ana=9, Ben=7}") :: The highest for each player
+  best(List.of(new Result("A", -5), new Result("A", -9))).get("A") == -5 :: Negative points as well
+  best(List.of()).isEmpty() :: No results
+? What does `collectingAndThen(c, f)` do? | It collects with c, and then applies f to the result | It runs both of them at the same time | It collects only what f lets through | It sorts the result of c by f | For example to take the value out of the Optional that maxBy gives.
+? When is a simple loop better than five collectors inside each other? | When nobody can read the chain any more | When there are more than ten elements in it | When the elements are records | When the result is a map | Readable comes before short.
+
+= Reduce | Bring many values down to one.
+`reduce` goes through all elements, and keeps an interim result: `reduce(0, (sum, x) -> sum + x)`. The first value is the start, and also the result for an empty stream.
+play: Calculate the product in place of the sum. Which start value do you need?
+  import java.util.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          List<Integer> n = List.of(4, 2, 5);
+          System.out.println(n.stream().reduce(0, (a, b) -> {
+              System.out.println(a + " and " + b);
+              return a + b;
+          }));
+          System.out.println(n.stream().reduce(Integer::max).get());
+      }
+  }
+order: `Stream.of(2, 3, 4).reduce(1, (a, b) -> a * b)`. What is calculated?
+  Begin with 1
+  1 * 2 gives 2
+  2 * 3 gives 6
+  6 * 4 gives 24
+eval: What is the value?
+  Stream.of(1, 2, 3).reduce(10, Integer::sum) | 6 | 60 | 13
+  Stream.of("a", "b", "c").reduce("", (a, b) -> b + a) | "abc" | "cab" | ""
+  Stream.of(5, 9, 2).reduce(0, Math::max) | 5 | 16 | 2
+  Stream.<Integer>empty().reduce(7, Integer::sum) | 0 | null | 14
+match: Which start value is neutral?
+  for a sum = 0
+  for a product = 1
+  for joining texts = `""`
+  for “all of them” with `&&` = true
+spot: Where is `reduce` the wrong tool?
+  A product of numbers
+  * Joining 100,000 texts :: Each step copies the text so far. joining is made for it.
+  * Filling a list: `reduce(new ArrayList<>(), (l, x) -> { l.add(x); return l; }, ...)` :: reduce should create new values, and not change one. Use collect.
+  Adding amounts of type BigDecimal
+py: Write `static long factorial(int n)` with a `LongStream` and `reduce`, and `static String longest(List<String> l)`, the longest text, the first one if several are equally long, and `""` for an empty list.
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(factorial(5) + " " + longest(List.of("sea", "river", "ocean")));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+      static long factorial(int n) {
+          return LongStream.rangeClosed(1, n).reduce(1, (a, b) -> a * b);
+      }
+
+      static String longest(List<String> l) {
+          return l.stream().reduce("", (a, b) -> b.length() > a.length() ? b : a);
+      }
+
+      public static void main(String[] args) {
+          System.out.println(factorial(5) + " " + longest(List.of("sea", "river", "ocean")));
+      }
+  }
+  ---
+  factorial(5) == 120 && factorial(20) == 2432902008176640000L :: 5 and 20
+  factorial(0) == 1 && factorial(1) == 1 :: 0 and 1
+  longest(List.of("sea", "river", "ocean")).equals("river") :: The first of the longest
+  longest(List.of()).equals("") :: An empty list
+sort: `reduce` or something ready-made?
+  Ready-made: sum of int values ; largest element ; one text with commas
+  `reduce`: product ; adding amounts of type BigDecimal
+? Why does `reduce` without a start value give an Optional? | The stream could be empty | The result could be negative | The calculation could take long | The order could be wrong | With a start value, this one is the result for the empty stream.
+? What must hold for the function so that the stream may also be calculated in parts? | The grouping of the steps must not matter | The function must contain only one single line | The numbers must already be sorted | The function must print each step | a + (b + c) equals (a + b) + c. For subtraction this does not hold.
+
+= Look back: collecting | Write an evaluation.
+play: Add: what was sold most often?
+  import java.util.*;
+  import static java.util.stream.Collectors.*;
+
+  public class Main {
+      record Sale(String city, String item, int count, int cents) {
+          int total() {
+              return count * cents;
+          }
+      }
+
+      public static void main(String[] args) {
+          List<Sale> sales = List.of(new Sale("Lima", "tea", 3, 300), new Sale("Oslo", "cup", 1, 700),
+              new Sale("Lima", "cup", 2, 700), new Sale("Oslo", "tea", 5, 300));
+          Map<String, Integer> perCity = sales.stream().collect(groupingBy(Sale::city, TreeMap::new, summingInt(Sale::total)));
+          perCity.forEach((c, t) -> System.out.printf("%-6s %6.2f%n", c, t / 100.0));
+          System.out.println(sales.stream().map(Sale::item).distinct().sorted().collect(joining(", ")));
+      }
+  }
+match: Which collector for which question?
+  How much did each city bring in? = `groupingBy(Sale::city, summingInt(Sale::total))`
+  Which items were sold in each city? = `groupingBy(Sale::city, mapping(Sale::item, toSet()))`
+  Small and large sales = `partitioningBy(s -> s.total() > 1000)`
+  The price for each item, once = `toMap(Sale::item, Sale::cents, (a, b) -> a)`
+py: Write `static List<String> top(List<Sale> sales, int n)`: the `n` items with the highest turnover (count times cents, over all sales), as `tea 2400`. The highest comes first, and for the same turnover by name.
+  import java.util.*;
+  import java.util.stream.*;
+
+  record Sale(String item, int count, int cents) { }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(top(List.of(new Sale("tea", 3, 300), new Sale("cup", 1, 700), new Sale("tea", 5, 300)), 1));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.stream.*;
+
+  record Sale(String item, int count, int cents) { }
+
+  public class Main {
+      static List<String> top(List<Sale> sales, int n) {
+          Map<String, Integer> sums = sales.stream()
+              .collect(Collectors.groupingBy(Sale::item, TreeMap::new, Collectors.summingInt(s -> s.count() * s.cents())));
+          return sums.entrySet().stream()
+              .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
+              .limit(n)
+              .map(e -> e.getKey() + " " + e.getValue())
+              .toList();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(top(List.of(new Sale("tea", 3, 300), new Sale("cup", 1, 700), new Sale("tea", 5, 300)), 1));
+      }
+  }
+  ---
+  top(List.of(new Sale("tea", 3, 300), new Sale("cup", 1, 700), new Sale("tea", 5, 300)), 1).equals(List.of("tea 2400")) :: The sum over all sales counts
+  top(List.of(new Sale("b", 1, 5), new Sale("a", 1, 5), new Sale("c", 1, 9)), 3).equals(List.of("c 9", "a 5", "b 5")) :: The same turnover is sorted by name
+  top(List.of(), 3).isEmpty() :: No sales
+order: From data to a ranking list.
+  Group by item
+  Calculate the sum in each group
+  Go on with the entries of the map
+  Sort by value, downward
+  Take the first n
+sort: What is the result: one value, a list, or a map?
+  One value: `count()` ; `joining(",")`
+  A list: `toList()`
+  A map: `groupingBy(...)` ; `partitioningBy(...)`
+spot: What could be simpler?
+  * `.collect(Collectors.counting())` at the end of a stream :: .count() does the same.
+  `.collect(Collectors.joining(", "))`
+  * `.map(Sale::count).reduce(0, Integer::sum)` :: .mapToInt(Sale::count).sum() is clearer, and does not wrap the numbers.
+  `.mapToInt(Sale::count).max()`
+? How does one sort a map by its values? | Turn its entries into a stream and sort that | Call `sort()` on the map itself | Put it into a TreeMap, which sorts by value | It is not possible in Java, except with a loop | A TreeMap sorts by key.
+
+= Optional | Say openly that something may be missing.
+`null` is a trap: nobody sees from the outside that it may come. `Optional<User>` says it in the type: perhaps there is one. You cannot forget to think about it.
+play: Look for id 3. Then replace `orElse` by `orElseThrow()`.
+  import java.util.*;
+
+  public class Main {
+      record User(int id, String name) { }
+
+      static final List<User> USERS = List.of(new User(1, "Ana"), new User(2, "Ben"));
+
+      static Optional<User> find(int id) {
+          return USERS.stream().filter(u -> u.id() == id).findFirst();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(find(2));
+          System.out.println(find(2).map(User::name).orElse("nobody"));
+          find(1).ifPresent(u -> System.out.println("Hello " + u.name()));
+      }
+  }
+match: What does it do?
+  `orElse(x)` = gives the value, or x if there is none
+  `orElseThrow()` = gives the value, or stops with an exception
+  `ifPresent(f)` = runs f only if there is a value
+  `isEmpty()` = true if nothing is there
+eval: What is the value?
+  Optional.of(5).map(x -> x * 2).orElse(0) | 5 | 0 | Optional[10]
+  Optional.<Integer>empty().map(x -> x * 2).orElse(0) | 2 | null | Optional.empty
+  Optional.of("tea").filter(s -> s.length() > 5).isPresent() | true | "tea" | 3
+  Optional.ofNullable((String) null).orElse("none") | null | "" | Optional.empty
+spot: Which uses are not good?
+  `return list.stream().filter(...).findFirst();`
+  * `if (o.isPresent()) { use(o.get()); } else { use(x); }` :: use(o.orElse(x)) says it in one line.
+  * `Optional<String> name = null;` :: Now there are two kinds of nothing. Use Optional.empty().
+  * `o.get()` without checking :: It stops with an exception if nothing is there. If you want that, write orElseThrow().
+py: Write `static Optional<Integer> toNumber(String s)`: the number, or an empty Optional if the text is no number. And `static int sum(List<String> l)`, which adds all texts that are numbers. Hint: an Optional also has `stream()`.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(toNumber("42") + " " + toNumber("x") + " " + sum(List.of("4", "?", "6")));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static Optional<Integer> toNumber(String s) {
+          try {
+              return Optional.of(Integer.parseInt(s.trim()));
+          } catch (NumberFormatException e) {
+              return Optional.empty();
+          }
+      }
+
+      static int sum(List<String> l) {
+          return l.stream().flatMap(s -> toNumber(s).stream()).mapToInt(Integer::intValue).sum();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(toNumber("42") + " " + toNumber("x") + " " + sum(List.of("4", "?", "6")));
+      }
+  }
+  ---
+  toNumber("42").equals(Optional.of(42)) && toNumber(" 7 ").equals(Optional.of(7)) :: Numbers, also with spaces
+  toNumber("x").isEmpty() && toNumber("").isEmpty() :: Other texts give nothing
+  sum(List.of("4", "?", "6")) == 10 && sum(List.of()) == 0 :: Only the numbers are added
+? What is the difference between `Optional.of(x)` and `Optional.ofNullable(x)`? | With null, the first stops, and the second gives an empty one | The first one is for numbers only, and the second one is for texts | The first gives a list, and the second gives a single value | There is none, the second is only the older name | If null can come, take ofNullable.
+? Where does Optional belong above all? | As the result of a method that may find nothing | In each field of each class in the program | In place of every `if` that there is | As a parameter of each method | For an empty list, simply return the empty list.
+
+= Chains with Optional | Go on only if there is something.
+`map` changes the value if it is there. `flatMap` is for steps that themselves give an Optional. `filter` empties it if the condition fails. So whole chains of `if (x != null)` disappear.
+play: Which user gets “no city”? Follow the chain for each of them.
+  import java.util.*;
+
+  public class Main {
+      record Address(String city) { }
+      record User(String name, Address address) {
+          Optional<Address> home() {
+              return Optional.ofNullable(address);
+          }
+      }
+
+      static String city(Optional<User> u) {
+          return u.flatMap(User::home)
+              .map(Address::city)
+              .filter(c -> !c.isBlank())
+              .orElse("no city");
+      }
+
+      public static void main(String[] args) {
+          System.out.println(city(Optional.of(new User("Ana", new Address("Lima")))));
+          System.out.println(city(Optional.of(new User("Ben", null))));
+          System.out.println(city(Optional.of(new User("Cem", new Address(" ")))));
+          System.out.println(city(Optional.empty()));
+      }
+  }
+match: `map` or `flatMap`, `or` or `orElse`?
+  the function gives an ordinary value = `map`
+  the function itself gives an Optional = `flatMap`
+  a replacement value at the end = `orElse`
+  another way of looking, which may also find nothing = `or`
+out: What does this print?
+  static Optional<String> cache(String k) { System.out.print("cache "); return Optional.empty(); }
+  static Optional<String> disk(String k) { System.out.print("disk "); return Optional.of("v"); }
+  static Optional<String> net(String k) { System.out.print("net "); return Optional.of("w"); }
+  main:
+  System.out.println(cache("a").or(() -> disk("a")).or(() -> net("a")).get());
+  ---
+  cache disk net w
+  cache disk net v
+  disk v
+  why: or asks further only as long as nothing has been found.
+eval: What is the value?
+  Optional.of("7").map(Integer::parseInt).map(x -> x + 1).get() | "71" | 7 | Optional[8]
+  Optional.of("a").flatMap(s -> Optional.<String>empty()).isPresent() | true | "a" | null
+  Optional.of(3).stream().count() | 3 | 0 | [3]
+spot: What is hidden here?
+  `o.orElseGet(() -> load())`
+  * `o.orElse(load())` with an expensive `load` :: load runs in every case, even if the value is there. Use orElseGet.
+  `o.map(String::trim).filter(s -> !s.isEmpty())`
+  * `o.map(s -> find(s))`, where `find` gives an Optional :: Now it is an Optional in an Optional. Use flatMap.
+py: Settings are looked for in three places. Write `static int port(Map<String, String> args, Map<String, String> file)`: the value of `port` from `args`, or else from `file`, or else 8080. Values that are no number between 1 and 65535 count as missing in that place.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(port(Map.of(), Map.of("port", "9000")));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static Optional<Integer> read(Map<String, String> m) {
+          return Optional.ofNullable(m.get("port"))
+              .filter(s -> s.matches("\\d{1,5}"))
+              .map(Integer::parseInt)
+              .filter(n -> n >= 1 && n <= 65535);
+      }
+
+      static int port(Map<String, String> args, Map<String, String> file) {
+          return read(args).or(() -> read(file)).orElse(8080);
+      }
+
+      public static void main(String[] args) {
+          System.out.println(port(Map.of(), Map.of("port", "9000")));
+      }
+  }
+  ---
+  port(Map.of("port", "81"), Map.of("port", "9000")) == 81 :: The first place wins
+  port(Map.of(), Map.of("port", "9000")) == 9000 :: Otherwise the file
+  port(Map.of(), Map.of()) == 8080 :: Otherwise 8080
+  port(Map.of("port", "abc"), Map.of("port", "70000")) == 8080 :: Wrong values count as missing
+  port(Map.of("port", "0"), Map.of("port", "5")) == 5 :: 0 is not allowed
+sort: What do you return if nothing is found?
+  An Optional: the user with this number ; the largest element of a list
+  An empty list: all orders of a customer ; all files in a folder
+? Why `orElseGet` with a lambda? | It runs only if it is needed | It is easier to type than orElse | It may give back null without a warning | It stores the value for the next time | orElse needs a finished value, so that one is always calculated.
+? What does `flatMap` avoid? | An Optional inside an Optional | An empty list at the end of it | A value that is null | A loop inside a loop | Just as with streams: it makes one layer out of two.
+
+= Laziness and side effects | Know when what runs.
+Streams are **lazy**: nothing happens until the end asks. And each element goes through the whole chain before the next one comes. So endless streams are possible, as long as something stops them. But steps should not change anything outside: these are **side effects**.
+play: Set `limit(3)` to 5. Then put `limit` in front of `filter`.
+  import java.util.stream.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(Stream.iterate(1, x -> x * 2)
+              .peek(x -> System.out.print("[" + x + "] "))
+              .filter(x -> x > 5)
+              .limit(3)
+              .toList());
+      }
+  }
+out: What does this print?
+  Stream<Integer> s = Stream.of(1, 2, 3).map(x -> {
+      System.out.print("m" + x + " ");
+      return x;
+  });
+  System.out.print("start ");
+  System.out.print(s.filter(x -> x > 1).findFirst().get());
+  ---
+  m1 m2 m3 start 2
+  start m1 m2 m3 2
+  start 2
+  why: Nothing runs before findFirst. And after 2, no further element is needed.
+sort: Does it end by itself?
+  Ends: `Stream.iterate(1, x -> x + 1).limit(10).toList()` ; `Stream.iterate(1, x -> x < 100, x -> x * 3).toList()`
+  Never ends: `Stream.iterate(1, x -> x + 1).toList()` ; `Stream.generate(() -> 1).count()`
+spot: Which steps have a side effect that causes trouble?
+  * `names.stream().filter(...).forEach(n -> result.add(n))` :: toList() gives the same without changing something outside.
+  `names.stream().map(String::trim).toList()`
+  * `list.stream().forEach(x -> list.remove(x))` :: The list is changed while it is being read. Use removeIf.
+  `names.forEach(System.out::println)`
+match: What is the reason?
+  “stream has already been operated upon or closed” = a stream can be used only once
+  Nothing is printed by peek = the end of the chain is missing
+  The program never stops = an endless stream without a limit
+  `ConcurrentModificationException` = the source was changed inside the stream
+py: Write `static List<Integer> collatz(int n)`. From each number, go on: even numbers are halved, and odd ones are multiplied by 3 and increased by 1. The list begins with n and ends with 1. Use `Stream.iterate`.
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(collatz(6));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+      static List<Integer> collatz(int n) {
+          return Stream.concat(
+              Stream.iterate(n, x -> x != 1, x -> x % 2 == 0 ? x / 2 : 3 * x + 1),
+              Stream.of(1)).toList();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(collatz(6));
+      }
+  }
+  ---
+  collatz(6).equals(List.of(6, 3, 10, 5, 16, 8, 4, 2, 1)) :: The chain from 6
+  collatz(1).equals(List.of(1)) :: 1 is already the end
+  collatz(27).size() == 112 :: The long chain from 27
+? What is `peek` for? | Looking in while searching for a mistake | Changing the elements on their way through it | Leaving out the first element | Ending the chain | It should not stay in the finished program.
+? Why is laziness useful? | Only what is needed is calculated | The program then starts later | The list is stored on the disk | The elements are sorted by themselves | findFirst in a million elements is often finished after the first.
+
+= Stream or loop? | Choose what can be read more easily.
+Streams are good at filtering, converting and summing up. Loops are better if you need several results at once, have to stop in the middle for different reasons, or change something step by step. Both are good Java.
+play: The same task twice. Which version would you rather extend by “and remember the longest word”?
+  import java.util.*;
+
+  public class Main {
+      static int byLoop(List<String> words) {
+          int n = 0;
+          for (String w : words) {
+              if (w.length() > 3) {
+                  n += w.length();
+              }
+          }
+          return n;
+      }
+
+      static int byStream(List<String> words) {
+          return words.stream().mapToInt(String::length).filter(n -> n > 3).sum();
+      }
+
+      public static void main(String[] args) {
+          List<String> w = List.of("sea", "river", "lake");
+          System.out.println(byLoop(w) + " " + byStream(w));
+      }
+  }
+sort: What suits it better?
+  Stream: names of all customers from Lima, sorted ; the average of a column ; group orders by month
+  Loop: a game in which the state changes at each step ; go through two lists side by side ; exchange neighbors in an array
+spot: Which chains should be written differently?
+  `orders.stream().filter(Order::isOpen).map(Order::id).toList()`
+  * A chain of 14 steps with lambdas of 6 lines each :: Cut it into methods with names, or write a loop.
+  * `IntStream.range(0, l.size()).forEach(i -> System.out.println(l.get(i)))` :: for (var x : l) is simpler.
+  `words.stream().anyMatch(String::isBlank)`
+match: How does the chain become readable?
+  A long condition in `filter` = a method with a name, such as `this::isOverdue`
+  Everything in one line = one step per line
+  The same chain in three places = a method that returns the stream or the list
+  Names such as `x` and `y` = names from the subject
+py: This loop is to become a stream. `emails(people)` gives the addresses of all adults (18 or older) in small letters, sorted, without repetition.
+  import java.util.*;
+
+  record Person(String email, int age) { }
+
+  public class Main {
+      static List<String> emails(List<Person> people) {
+          List<String> result = new ArrayList<>();
+          for (Person p : people) {
+              if (p.age() >= 18) {
+                  String e = p.email().toLowerCase();
+                  result.add(e);
+              }
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(emails(List.of(new Person("Z@x.org", 20), new Person("a@x.org", 30), new Person("z@x.org", 41))));
+      }
+  }
+  ---
+  import java.util.*;
+
+  record Person(String email, int age) { }
+
+  public class Main {
+      static List<String> emails(List<Person> people) {
+          return people.stream()
+              .filter(p -> p.age() >= 18)
+              .map(p -> p.email().toLowerCase())
+              .distinct()
+              .sorted()
+              .toList();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(emails(List.of(new Person("Z@x.org", 20), new Person("a@x.org", 30), new Person("z@x.org", 41))));
+      }
+  }
+  ---
+  emails(List.of(new Person("Z@x.org", 20), new Person("a@x.org", 30), new Person("z@x.org", 41))).equals(List.of("a@x.org", "z@x.org")) :: Sorted, each address once
+  emails(List.of(new Person("k@x.org", 17), new Person("m@x.org", 18))).equals(List.of("m@x.org")) :: 18 counts as adult
+  code.contains(".stream()") && !code.contains("for (") :: A stream, and no loop
+out: What does this print?
+  List<Integer> a = List.of(1, 2, 3), b = List.of(4, 5, 6);
+  System.out.println(IntStream.range(0, 3).map(i -> a.get(i) * b.get(i)).sum());
+  ---
+  21
+  90
+  36
+  why: 1*4 + 2*5 + 3*6 = 32. With a range of indexes, a stream can also go through two lists.
+? Are streams always faster than loops? | No, for small lists the loop is often a little faster | Yes, always, since they were added to the language later | Yes, because they use several computers at once | No, they are a hundred times slower in each case | The difference seldom matters. Choose what is clearer.
+? What does `parallelStream()` promise? | It spreads the work over several cores, which pays off only for heavy work | It makes each and every program twice as fast, without any disadvantages at all | It sorts the elements while they are being worked through | It runs the chain backward if the list is long | For small lists, the distribution costs more than it brings.
+
+= Look back: lambdas and streams | Evaluate a log of visits.
+> Each line of the log: time, user, page, milliseconds. You answer questions with streams, and keep the lines that cannot be read.
+play: Add the slowest page for each user.
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+      record Visit(int minute, String user, String page, int ms) {
+          static Optional<Visit> parse(String line) {
+              String[] p = line.split(" ");
+              return p.length == 4 && p[0].matches("\\d+") && p[3].matches("\\d+")
+                  ? Optional.of(new Visit(Integer.parseInt(p[0]), p[1], p[2], Integer.parseInt(p[3])))
+                  : Optional.empty();
+          }
+      }
+
+      public static void main(String[] args) {
+          List<String> log = List.of("1 ana /home 30", "2 ben /shop 220", "broken", "4 ana /shop 180", "5 ana /home 25");
+          List<Visit> visits = log.stream().flatMap(l -> Visit.parse(l).stream()).toList();
+          System.out.println(visits.size() + " of " + log.size() + " lines");
+          System.out.println(visits.stream().collect(Collectors.groupingBy(Visit::page, TreeMap::new, Collectors.averagingInt(Visit::ms))).firstEntry());
+      }
+  }
+match: Which tool solves it?
+  Leave out lines that cannot be read = `flatMap(l -> parse(l).stream())`
+  The three slowest visits = `sorted(...).limit(3)`
+  Visits per user = `groupingBy(Visit::user, counting())`
+  Was anybody on /admin? = `anyMatch(v -> v.page().equals("/admin"))`
+py: Write `static Map<String, String> slowest(List<Visit> visits)`: for each user the page with the longest time (the first one, if equal), sorted by user.
+  import java.util.*;
+  import java.util.stream.*;
+
+  record Visit(String user, String page, int ms) { }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(slowest(List.of(new Visit("ana", "/home", 30), new Visit("ben", "/shop", 220), new Visit("ana", "/shop", 180))));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.stream.*;
+
+  record Visit(String user, String page, int ms) { }
+
+  public class Main {
+      static Map<String, String> slowest(List<Visit> visits) {
+          Map<String, Visit> best = visits.stream()
+              .collect(Collectors.toMap(Visit::user, v -> v, (a, b) -> b.ms() > a.ms() ? b : a, TreeMap::new));
+          Map<String, String> result = new TreeMap<>();
+          best.forEach((user, v) -> result.put(user, v.page()));
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(slowest(List.of(new Visit("ana", "/home", 30), new Visit("ben", "/shop", 220), new Visit("ana", "/shop", 180))));
+      }
+  }
+  ---
+  slowest(List.of(new Visit("ana", "/home", 30), new Visit("ben", "/shop", 220), new Visit("ana", "/shop", 180))).toString().equals("{ana=/shop, ben=/shop}") :: The slowest page for each user
+  slowest(List.of(new Visit("a", "/x", 5), new Visit("a", "/y", 5))).get("a").equals("/x") :: The first one, if equal
+  slowest(List.of()).isEmpty() :: No visits
+sort: Which method belongs to which type?
+  Stream: `limit` ; `sorted`
+  Optional: `orElse` ; `ifPresent`
+  Both: `map` ; `filter`
+spot: What would you change in a review?
+  `visits.stream().filter(v -> v.ms() > 100).count()`
+  * `visits.stream().filter(v -> v.ms() > 100).toList().size()` :: count() needs no list.
+  * `visits.stream().sorted(comparingInt(Visit::ms)).findFirst()` for the fastest :: min(comparingInt(Visit::ms)) does not sort everything.
+  `visits.stream().map(Visit::user).distinct().toList()`
+order: Solve a question about data with a stream.
+  Say the question in one sentence
+  Name the source
+  Filter out what does not belong
+  Convert it into what you need
+  Choose the end: value, list or map
+? Which sentence describes lambdas and streams best? | Behavior is passed on, and data flow through clear steps | They replace classes, records and interfaces in new programs | They make every program shorter and faster in each case | They are needed only for programs with very large lists | They do not replace loops, they stand next to them.

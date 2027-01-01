@@ -1,0 +1,35 @@
+[Oslo, Rome, Lima]
+{Lima=Ana/Cem, Oslo=Ben, Rome=Dia}
+{false=1, true=3}
+{Ana=31, Ben=25, Cem=45, Dia=31}
+33.0 40.75 IntSummaryStatistics{count=4, sum=132, min=25, average=33.000000, max=45}
+{Lima=8.875, Oslo=20.0, Rome=3.0} {Lima=Cem, Oslo=Ben, Rome=Dia}
+132/4 [] 132 4
+{Lima=[A, C, a, e, m, n], Oslo=[B, e, n], Rome=[D, a, i]}
+[Cem, Dia, Ana, Ben] Ben 33.0 40.75 true 3
+[x,xx,xxx,xxxx,xxxxx] [1, 2, 4, 8, 16, 32, 64, 128] [1, 3, 9, 27] [0, 3, 6, 9] 14 2 123 [5, 1][1, 4] a
+p1 p2 20
+stream has already been operated upon or closed
+Duplicate key a (attempted merging values 1 and 1)
+{a=2, b=1}
+[q] 5 ABC 7 4 false true
+6
+run
+Optional[Cem] Optional[3] Optional.empty Cem1 w 1 false
+has Cem
+No value present
+OptionalInt[3] OptionalDouble.empty
+3.142 9.0 6.0
+int 5big 50s 3arr 2ab3list 1nullDouble
+1t
+t
+Hello "you"
+  in line	tab
+end	x
+15
+10 4
+{yy=2, x=1} 14 2.414213562373095 6 [g, g] [1, 2] [1.0, 2.0, 3.0, 4.0]
+[6, 10]
+a[1]
+a[1]
+{false=100, true=110} [3, 2, 1] [a, b, c] 3 [1, 2] {20=1, 30=2, 40=1} 1

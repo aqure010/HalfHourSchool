@@ -1,0 +1,31 @@
+2027-01-31 2027-02-28 2029-02-28 2028-03-06 2026-12-27 SUNDAY JANUARY 31 true 31 true true 4151391 -1 1
+P1Y29D P-1Y-29D 394 56 12 1 394 P1Y14M3D P2Y2M3D P14D P0D 2027-02-28 2027-02-21
+java.time.DateTimeException: Invalid date 'February 29' as '2027' is not a leap year
+java.time.DateTimeException: Invalid date 'FEBRUARY 30'
+java.time.DateTimeException: Invalid value for MonthOfYear (valid values 1 - 12): 13
+java.time.DateTimeException: Invalid value for DayOfMonth (valid values 1 - 28/31): 32
+java.time.DateTimeException: Invalid date 'APRIL 31'
+java.time.format.DateTimeParseException: Text '2027-13-01' could not be parsed: Invalid value for MonthOfYear (valid values 1 - 12): 13
+java.time.format.DateTimeParseException: Text 'hello' could not be parsed at index 0
+java.time.format.DateTimeParseException: Text '2027-02-30' could not be parsed: Invalid date 'FEBRUARY 30'
+java.time.format.DateTimeParseException: Text '2027-2-3' could not be parsed at index 5
+java.time.format.DateTimeParseException: Text '2027-02-03x' could not be parsed, unparsed text found at index 10
+java.time.format.DateTimeParseException: Text '' could not be parsed at index 0
+java.time.format.DateTimeParseException: Text '25:00' could not be parsed: Invalid value for HourOfDay (valid values 0 - 23): 25
+java.time.DateTimeException: Invalid value for HourOfDay (valid values 0 - 23): 24
+Sunday, January 31, 2027 | 29/02/28 | 3:05 PM | 12:05 AM | Fri 03 Sep 2027 at 08:04:02 | 2027-09-03 | 2027-01-31 | 15:07
+java.time.temporal.UnsupportedTemporalTypeException: Unsupported field: DayOfWeek
+java.time.temporal.UnsupportedTemporalTypeException: Unsupported field: ClockHourOfAmPm
+java.time.format.DateTimeParseException: Text '31.01.2027' could not be parsed at index 2
+java.time.format.DateTimeParseException: Text '2027-01-01T10:00' could not be parsed, unparsed text found at index 10
+01:30 22:45 23:30:05 00:00 12:00 true 84600 2029190385 10:15:30.500 23:59:59.999999999 23:00
+2027-03-14T01:30 2027-04-01T00:00:05 2027-03-15T07:30 2027-04-14T01:30 PT430H30M5S 17 0 430 2027-03-14 01:30 1227598887 -1 2027-01-31T00:00 2027-01-31T09:05 2027-03-14T07:30
+PT2H15M 2 15 135 PT2H15M5S PT-2H-15M PT1.5S PT-1.5S PT48H PT0S 1 PT6H45M PT1H7M30S 8100 8100 65
+2027-01-01 2027-01-31 2027-02-01 2027-01-31 2027-01-24 2027-01-30 2027-01-04 2027-01-29
+MONDAY MONDAY JANUARY 29 1 May Tuesday false 28 2027-02-28 2028-02 HalfDays
+2027-03-14T01:30-05:00[America/New_York] 2027-03-14T03:30-04:00[America/New_York] 2027-03-15T01:30-04:00[America/New_York] 2027-03-14T11:30+05:00[Asia/Karachi] 2027-03-14T06:30:00Z -05:00 2027-03-14T03:30-04:00[America/New_York] 2027-11-07T01:30-04:00[America/New_York] 2027-03-14T06:30Z[UTC] 2027-01-15T08:00:00Z 1970-01-01T00:01:00Z PT23H
+java.time.zone.ZoneRulesException: Unknown time-zone ID: Mars/Base
+{2027-01-31=2, 2028-02-29=1} [2027-01-31, 2028-02-29, 2027-02-02, 2027-02-01]
+[2027-01-31, 2027-02-01, 2027-02-02]
+weekend
+{MONDAY=2, SUNDAY=1}

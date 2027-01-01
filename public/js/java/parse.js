@@ -68,7 +68,8 @@ export function parse(src, lib = false) {
   // ---- expressions
   const args = () => { need('('); const a = []; if (!at(')')) do a.push(expr()); while (at(',') && ++i); need(')'); return a; };
   const closeOf = k => { let d = 0; for (; k < T.length; k++) if (T[k].t === 'op') { if (T[k].v === '(') d++; else if (T[k].v === ')' && !--d) return k; } return -1; };
-  const isLambda = () => id() && at('->', 1) || at('(') && (c => c > 0 && T[c + 1]?.v === '->' && T[c + 1].t === 'op')(closeOf(i));
+  let caseArrow = -1; // the arrow after the condition of a case belongs to the case, and not to a lambda
+  const isLambda = () => id() && at('->', 1) && i + 1 !== caseArrow || at('(') && (c => c > 0 && c + 1 !== caseArrow && T[c + 1]?.v === '->' && T[c + 1].t === 'op')(closeOf(i));
   function lambda() {
     const p = T[i].p, ps = []; if (id()) { const t = T[i++]; ps.push({ n: t.v, p: t.p, e: t.e, ty: null }); } else { need('('); if (!at(')')) do { skipAnn(); while (at('final')) i++; if (id() && (at(',', 1) || at(')', 1))) { const t = T[i++]; ps.push({ n: t.v, p: t.p, e: t.e, ty: null }); } else { const isVar = word('var') && id(1), ty = type(), t = ident(); ps.push({ n: t.v, p: t.p, e: t.e, ty: isVar ? null : dims(ty) }); } } while (at(',') && ++i); need(')'); }
     need('->'); const body = at('{') ? block() : expr(); return N('Lambda', p, { ps, body });
@@ -176,7 +177,7 @@ export function parse(src, lib = false) {
   function switchX(val) {
     const p = T[i].p; i++; const x = paren('switch'); need('{'); const cs = []; let arrow = null;
     while (!at('}')) { if (T[i].t === 'eof') END(); const cp = T[i].p, c = { p: cp, labels: [], dflt: false, guard: null, body: null };
-      if (at('default')) { i++; c.dflt = true; } else { if (!at('case')) err(T[i], 'case, default, or \'}\' expected', 'Every line in a switch belongs to a case.'); i++; do { if (at('default')) { i++; c.dflt = true; } else { const k = look(i), pat = k > 0 && (T[k].t === 'id' && T[k].v !== 'when' || T[k].t === 'op' && T[k].v === '(' && T[i].t === 'id' && T[i].v[0] !== T[i].v[0].toLowerCase()); c.labels.push(pat ? pattern() : ternary()); } } while (at(',') && ++i); if (word('when')) { i++; c.guard = expr(); } }
+      if (at('default')) { i++; c.dflt = true; } else { if (!at('case')) err(T[i], 'case, default, or \'}\' expected', 'Every line in a switch belongs to a case.'); i++; do { if (at('default')) { i++; c.dflt = true; } else { const k = look(i), pat = k > 0 && (T[k].t === 'id' && T[k].v !== 'when' || T[k].t === 'op' && T[k].v === '(' && T[i].t === 'id' && T[i].v[0] !== T[i].v[0].toLowerCase()); c.labels.push(pat ? pattern() : ternary()); } } while (at(',') && ++i); if (word('when')) { i++; for (let k = i, d = 0; T[k].t !== 'eof'; k++) if (T[k].t === 'op') { if ('([{'.includes(T[k].v)) d++; else if (')]}'.includes(T[k].v)) { if (--d < 0) break; } else if (T[k].v === '->' && !d) { caseArrow = k; break; } } c.guard = expr(); caseArrow = -1; } }
       c.e = T[i - 1].e; const isArrow = at('->'); if (!isArrow && !at(':')) prevErr("':' or '->' expected", 'After the value of a case comes -> or a colon.'); if (arrow !== null && arrow !== isArrow) err(T[i], 'different case kinds used in the switch', 'Use -> in every case, or a colon in every case.'); arrow = isArrow; i++;
       if (isArrow) { if (at('{')) c.body = block(); else if (at('throw')) c.body = stmt(); else { const e = expr(); need(';'); c.body = N('CaseX', e.p, { x: e }); } } else { c.body = []; while (!at('case') && !at('default') && !at('}')) { if (T[i].t === 'eof') END(); c.body.push(stmt()); } }
       cs.push(c); }

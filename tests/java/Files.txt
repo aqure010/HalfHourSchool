@@ -1,0 +1,27 @@
+ana@site.com ana 0-12 4 3
+ben@home.org ben 14-26 18 3
+true true (\w+)@(\w+)\.(com|org) (\w+)@(\w+)\.(com|org)
+2027/05
+on 05.2027 and 06.2028 on 27 and 28 on 05 and 2028-06
+[a@b.com, c@d.org] a-b- [a, b, c] [a1, c3] 2
+java.lang.IllegalStateException: No match found
+java.lang.IllegalStateException: No match found
+true 2 false
+notes/a.txt a.txt notes notes/a.txt/x notes/b.txt a/c null 2 true ../z/q true
+java.nio.file.NoSuchFileException: notes/a.txt
+14 [one, two, three] 14 true true
+5
+[3, 3, 5]
+[notes/a.txt, notes/b.txt]
+notes;notes/a.txt;notes/b.txt
+java.nio.file.NoSuchFileException: nix
+java.nio.file.NoSuchFileException: nix
+java.nio.file.DirectoryNotEmptyException: notes
+java.nio.file.FileAlreadyExistsException: notes/b.txt
+false 3
+false
+> hello
+> you
+a
+5
+java.nio.file.NoSuchFileException: q.txt

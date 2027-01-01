@@ -1,0 +1,28 @@
+13.25 7.25 30.75 1.25 -10.25 1076.890625
+java.lang.ArithmeticException: Non-terminating decimal expansion; no exact representable decimal result.
+3.42 3.41666 0.125 25 4 3.00
+3 -3 3 -3 4 UP
+2 -2 2 -2 3 DOWN
+3 -2 3 -2 4 CEILING
+2 -3 2 -3 3 FLOOR
+3 -3 2 -3 4 HALF_UP
+2 -2 2 -3 3 HALF_DOWN
+2 -2 2 -3 4 HALF_EVEN
+java.lang.ArithmeticException: Rounding necessary
+0.1000000000000000055511151231257827021181583404541015625
+0.1 5 12.34 7 7
+false 0 621 -494185873 2.5 1E+2 100
+1.2E-7 1E+3 1000 1.23 12300 2 4 1025 1 10 10.25
+10.25|       3.0|1,234,567.90|10.25|12345678901234567890
+java.lang.NumberFormatException: Character a is neither a decimal digit number, decimal point, nor "e" notation exponential mark.
+java.lang.NumberFormatException
+java.lang.ArithmeticException: Division by zero
+123456789012345678901234567987 15241578753238836750495351562536198787501905199875019052100 1272750402189130710322005854 52 52 1881676372353657772546716040589641726257477229849409426207693797722198701224860897069000 30 45 -52
+1915528825 -1915528825 97 97 351364182882014 true 101 49 18ee90ff6c373e0ee4e3f0ad2 255 1312754386 -4362896299872285998 1.2345678901234568E29 776 true
+java.lang.NumberFormatException: For input string: "12x"
+java.lang.ArithmeticException: BigInteger out of int range
+java.lang.ArithmeticException: BigInteger divide by zero
+265252859812191058636308480000000
+1.00
+4.75
+3.5
