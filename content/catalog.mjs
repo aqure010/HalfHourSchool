@@ -4,6 +4,7 @@ export const catalog = [
   { id: 'python', group: 'Technology', title: 'Python', mark: 'Py', about: 'From your first line of code to automation, data, web services and science.', needs: 'None.' },
   { id: 'html', group: 'Technology', title: 'HTML', mark: '</>', about: 'Build web pages people can use on any device, with the CSS and JavaScript that go with them.', needs: 'None.' },
   { id: 'java', group: 'Technology', title: 'Java', mark: 'Jv', about: 'From first programs to large, well-tested applications.', needs: 'None. The Python course, Stage 1, makes the start easier.' },
+  { id: 'security', group: 'Technology', title: 'Ethical Hacking and Security Risk', mark: 'Sec', about: 'Protect systems, test them with permission, and advise companies as a security risk analyst.', needs: 'None. Some exercises in Stage 3 use the Python course, Stage 1.' },
   { id: 'quranic-arabic', group: 'Languages', title: 'Quranic Arabic', mark: 'العربية', lang: 'ar', about: 'Learn to read the Quran and understand it in Arabic, from the first letter to classical commentary.', needs: 'None.' },
   ...[
     ['urdu', 'Urdu', 'اردو', 'ur', 'Reading and writing Nastaliq, everyday talk, then news, prose and poetry.', 'None. Knowing the Arabic letters from Quranic Arabic, Category 1, helps.'],

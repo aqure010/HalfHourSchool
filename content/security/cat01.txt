@@ -1,0 +1,395 @@
+= What security is for | Name what needs protecting and why.
+Security is not about computers. It is about **what someone would lose**: a customer's trust, a working shop, a private message, a salary that arrives on time. Whatever has value is called an **asset**. Before anyone talks about tools, a good analyst asks: what matters here, and what happens if it goes wrong?
+match: What is the asset worth to its owner?
+  The customer list = trust, and a duty to keep personal data private
+  The ordering system = every hour without it costs sales
+  The recipe of a product = the lead over competitors
+  The payroll file = people get paid correctly, and salaries stay private
+sort: You advise a dental clinic. How bad would the loss be?
+  Very bad: Patient records are published ; The appointment system is down for a week
+  Annoying: The coffee price list is changed ; The old website pictures are lost
+order: Put the questions of an analyst in order.
+  What does this company live from?
+  Which systems and data does that depend on?
+  What could happen to them?
+  How bad would that be, and how likely is it?
+  What is worth doing about it?
+? Who can best say how valuable a system is? | The people whose work depends on it | The company that sold the software | The youngest person in the IT team | The technician who installed the system years ago | Technical people know how it works. The users know what stops without it.
+? Why do you not start with tools? | You would not know what to protect first | Tools are forbidden for beginners | Tools only work on large networks with many users | Every tool needs a contract of a year | A perfect lock on the wrong door helps nobody.
+
+= Confidentiality, integrity, availability | Use the three basic goals.
+Nearly every security problem breaks one of three things. **Confidentiality**: only the right people can read it. **Integrity**: it is correct, and nobody changed it secretly. **Availability**: it is there when it is needed. Together they are often called the CIA triad.
+match: Which question belongs to which goal?
+  Confidentiality = Who was able to read it?
+  Integrity = Is it still correct?
+  Availability = Can we use it now?
+  All three together = Can we rely on it?
+sort: Which goal is broken?
+  Confidentiality: A laptop with customer data is stolen ; An e-mail with salaries goes to the whole staff
+  Integrity: Someone changes the account number on an invoice ; A faulty program rounds all prices down
+  Availability: The web shop cannot be reached on the busiest day ; A broken disk takes the only copy of the files
+blank: Choose the goal.
+  A hospital can do without secrecy for a minute, but not without [availability]. | confidentiality | advertising
+  A signed contract must not change afterwards. That is [integrity]. | availability | confidentiality
+  A diary is about [confidentiality]. | integrity | availability
+? Ransomware locks all files, and the attackers also publish them. Which goals are broken? | Availability and confidentiality | Integrity only | Availability only | None, as long as you pay | The files cannot be used, and strangers can read them.
+? Can one goal harm another? | Yes, very strict locks can keep the right people out | No, more security is always better for all three | Yes, but only in small companies that have no IT department | No, they have nothing to do with each other | In an emergency room, a login that takes five minutes can cost a life.
+
+= Threat, weakness, risk | Keep three words apart.
+People mix these words up, and then they talk past each other. A **threat** is something that could do harm: a thief, a fire, a careless moment. A **vulnerability** is a weakness that lets it happen. **Risk** combines both with the damage: how likely is it, and how bad?
+match: Match the word with its example.
+  Threat = a group that sends fake invoices to companies
+  Vulnerability = payments are made without a second person checking
+  Impact = 40,000 dollars go to the wrong account
+  Control = a rule to confirm new account numbers by phone
+sort: Threat or vulnerability?
+  Threat: a burglar ; a flood ; an angry former employee
+  Vulnerability: a window that does not close ; a server in the cellar ; an account that was never switched off
+order: Tell the story of a risk in one line.
+  A threat exists
+  It finds a weakness
+  Something valuable is hit
+  The company suffers damage
+? An old server has a known weakness, but it is not connected to anything and holds no data. How high is the risk? | Low, since little could happen | Very high, since everything old is dangerous | Exactly as high as for the mail server | It cannot be judged | A weakness alone is not yet a large risk.
+? Which can a company change most easily? | Its own weaknesses | The number of criminals in the world | The weather | What attackers want | You close windows. You do not abolish burglars.
+
+= Controls | Know what protective measures do.
+A measure that lowers a risk is called a **control**. Some **prevent**, some **detect**, and some **correct** the damage. Good protection uses several, one behind the other. This is **defense in depth**: if one layer fails, the next one holds.
+match: What does each control do?
+  A lock on the server room = prevents
+  An alarm when many files change at once = detects
+  Restoring yesterday's backup = corrects
+  A sign that says “cameras in use” = discourages
+sort: Is it technology, a rule, or something physical?
+  Technical: an update that closes a hole ; a login with a second factor
+  Organizational: two people must approve large payments ; new staff are trained in the first week
+  Physical: a fence ; a locked cabinet for backup disks
+spot: Which of these are only one thin layer?
+  Login with a password and a code, alarms, and daily backups
+  * “We have a firewall, so nothing can happen.” :: If something gets past it, nothing else is there.
+  * “All our staff are careful.” :: People make mistakes, and there is no second check.
+  Separate networks, updates every week, and a tested recovery
+? What does defense in depth assume? | Each layer will fail at some time | The outer wall must be perfect | Attackers always give up after the first try | More rules always mean more safety | So you plan for what happens behind the broken layer.
+? A control costs 50,000 dollars a year and prevents a loss of about 2,000 a year. What does an analyst say? | There is a better use for the money | Buy it at once, since security has no price | Buy it and tell nobody | Ignore the risk from now on | Controls must be worth their cost. Perhaps a cheaper one lowers the risk enough.
+
+= Look back: what security protects | Describe a small company in security terms.
+A bakery sells at the counter and through an online shop. Its orders, recipes and staff data are on one computer in the office. The owner says: “We are too small for hackers.”
+match: Name the parts of the bakery's situation.
+  Online orders = an asset that needs availability
+  Staff data = an asset that needs confidentiality
+  Everything on one computer = a vulnerability
+  A broken disk, a thief, or malware = threats
+sort: What should the bakery do first, and what can wait?
+  First: make a backup outside the office ; switch on updates ; use a separate login for each person
+  Later: write a 40-page security manual ; buy a system that watches the whole network
+order: Advise the owner step by step.
+  Ask what stops the business if it fails
+  List the systems behind it
+  Find the weak points
+  Suggest the cheapest steps with the greatest effect
+  Agree who does what by when
+spot: Which sentences of the owner show a wrong idea?
+  “If the shop is down, we lose about 600 dollars a day.”
+  * “We are too small for hackers.” :: Many attacks are automatic and hit whoever is open. Size does not matter to them.
+  * “The computer is new, so the data are safe.” :: New disks fail too, and new computers get stolen.
+  “My nephew still has the password from last summer. That should change.”
+? Which single step protects the bakery best against a broken disk, theft and ransomware alike? | A backup that is kept elsewhere and tested | A stronger office door | A longer password that is changed each month | A newer computer | After all three, the data can be restored.
+? What is the right tone for this advice? | Plain words about the business, without fear | Technical terms, so that it sounds serious | Warnings until the owner is afraid | A complete list of every danger that is possible | Fear leads to panic purchases or to doing nothing.
+
+= Who attacks, and why | Tell the kinds of attackers apart.
+Attackers differ in what they want, how skilled they are, and how long they keep trying. If you know who would be interested in a company, you can prepare for the right thing.
+match: What drives each group?
+  Organized criminals = money, as fast as possible
+  State groups = information and influence, with much patience
+  Activists = attention for a cause
+  Insiders = a grudge, a debt, or simply a mistake
+sort: Who is the most likely attacker?
+  Criminals: a company must pay to get its files back ; stolen card numbers are offered for sale
+  State groups: plans of a satellite maker disappear quietly over a year ; a ministry is read along for months
+  Insiders: a salesman takes the customer list to his new job ; a payroll file is sent to the wrong person by mistake
+? What is special about an insider? | They already have access | They are always angry | They are better at programming than others | They work for a state | Many harmful events are mistakes, not bad intent.
+? Why do criminals attack small companies as well? | Automatic attacks reach everyone, and small ones are often open | Small companies have more money | The law does not protect small companies as well as it protects large ones | They want to practice | It costs almost nothing to try a thousand doors.
+? A shop for garden tools plans its defense mainly against foreign spies. What would you say? | Criminals who want money are far more likely | That is right, spies are everywhere | It needs no defense at all, since it only sells tools | Spies and criminals are the same | Plan for the likely attackers first.
+
+= How attacks usually begin | Know the common ways in.
+Most attacks do not start with genius. They start with something ordinary: a stolen password, a message that deceives someone, a system that was not updated, or a service that should never have been open to the internet.
+match: How does it look from the inside?
+  Stolen password = a login that looks normal, but from an unusual place
+  Deceptive message = an employee opens a file and nothing seems to happen
+  Missing update = a server behaves oddly weeks after a warning was published
+  Open service = a test database can be reached by the whole world
+sort: Which protection helps most?
+  Against stolen passwords: a second factor at login ; an alarm for logins from new countries
+  Against missing updates: a fixed update day ; a list of all systems
+  Against deception: a way to report strange messages ; payments confirmed by phone
+order: A typical attack, in the order in which it happens.
+  A way in is found
+  The attacker looks around quietly
+  More rights and more systems are taken over
+  Data are copied
+  The damage becomes visible
+? Why is it useful to know these steps? | Each of them is a chance to notice and stop it | So that you can carry them out yourself | They are needed to fill in the forms of the insurance | So that the last step comes sooner | Between the first and the last step there are often days or weeks.
+? Which statement is true? | Simple basics prevent a large share of attacks | Only expensive systems help | Attacks cannot be prevented | Attacks always begin with weaknesses that nobody knows | Updates, second factors, backups and few open services do most of the work.
+
+= Words you will meet | Understand the usual names for harmful things.
+**Malware** is the word for all harmful software. The names below describe what it does, and a single piece of malware can do several of these things.
+match: What does each one do?
+  Ransomware = locks files and demands money
+  Spyware = secretly watches and sends data away
+  Worm = spreads from computer to computer by itself
+  Trojan = hides inside something that looks useful
+match: And what do these attacks mean?
+  Phishing = a message that pretends to come from someone you trust
+  Denial of service = so many requests that a service cannot be reached
+  Zero-day = a weakness for which there is no update yet
+  Supply chain attack = the harm arrives through a supplier or a library
+sort: Is it malware, or an attack without any malware?
+  Malware: a program that encrypts all documents ; a hidden program that records the keyboard
+  No malware needed: a phone call that talks someone out of a code ; a fake invoice by e-mail
+? A company is told to pay, or its files stay locked. What do authorities usually advise? | Do not pay, report it, and restore from backups | Pay at once and tell nobody | Negotiate a discount and pay in several parts over the year | Wait until the files open again | Paying gives no guarantee, and it finances the next attack. The decision also needs legal advice.
+? Why is a zero-day special? | There is no update to install yet | It works only once | It costs nothing | It is always harmless | You need the other layers until the maker has repaired it.
+
+= Learning from real cases | Read an incident and find its causes.
+After an accident in the air, experts ask what led to it, not who can be blamed. Security works best in the same way. Here is an invented case, built from things that happen often.
+> A clinic used a remote access service for its technicians. An account of a former technician still worked. His password had been used on another site, and it was stolen there. On a Friday evening someone logged in with it. On Monday no computer started. The backup was on a disk that was always connected, so it was locked as well.
+order: Put the events in order.
+  The password is stolen on another site
+  The technician leaves, and his account stays open
+  Someone logs in on Friday evening
+  The attacker reaches all systems over the weekend
+  On Monday nothing starts
+spot: Which facts are causes that the clinic could have removed?
+  * The account of a former technician still worked. :: Accounts must be closed on the last day.
+  * A password alone was enough. :: A second factor would have stopped this login.
+  * The backup was always connected. :: One copy must be out of reach.
+  The attack happened on a Friday.
+  The clinic has 30 employees.
+match: Which control breaks the chain at which place?
+  A second factor = the stolen password is not enough
+  A checklist for people who leave = the old account does not exist
+  An alarm for logins at night = the attack is noticed on Friday
+  A backup out of reach = the clinic works again on Monday
+? What is a “root cause”? | The reason behind the reason, which must be removed | The person who made the first mistake on that day | The first computer that failed | The name of the malware | Ask “why?” several times until you reach something that can be changed.
+? Why avoid looking for a guilty person? | People hide mistakes when they fear punishment | Nobody ever does anything wrong | It is against the law | It takes too little time to find the one who did it | If mistakes stay hidden, nobody learns from them.
+
+= Look back: threats | Judge which threats matter for whom.
+An analyst does not treat all threats alike. The same threat can be a side issue for one company and deadly for another.
+sort: Which threat matters most to whom?
+  A web shop: the site cannot be reached in the week before the holidays
+  A law firm: confidential letters appear in public
+  A water company: someone changes the settings of a pump
+match: Match the finding with the right word.
+  No list of the servers that exist = vulnerability
+  A group that sends out fake job offers = threat
+  Three days without orders = impact
+  Training on fake messages = control
+order: You read about a new wave of attacks. What do you do?
+  Find out what is attacked and how
+  Check whether your company has it at all
+  Check whether it can be reached and is up to date
+  Close the gap, or limit it for the time being
+  Write down what you did and tell those responsible
+spot: Which headlines need a second look before you act on them?
+  * “All computers in the world at risk!” :: Ask which systems, in which versions, and under which conditions.
+  “Maker publishes an update for version 4.2 and tells how to check it”
+  * “This one tool stops all hackers” :: That is advertising.
+  “Authority lists weaknesses that are being used right now”
+? Which weaknesses come first when updates take time? | Those already used in attacks and reachable from outside | Those with the longest description | The oldest ones, in the order in which they were published | Those that are easiest to close | Public lists of weaknesses in use, such as the one by CISA in the United States, help with this.
+? What is “threat intelligence” in one plain sentence? | Knowledge about attackers that helps you decide | A secret list of passwords | A program that attacks back | A kind of firewall that is updated every hour | If it changes no decision, it is only news.
+
+= Permission makes the difference | Know the line you never cross.
+The same action can be a job or a crime. What separates them is **permission from someone who is allowed to give it**. A tester has it in writing, before anything starts. Without it, even a harmless look around in someone else's system can be punishable, and “I only wanted to help” is no defense.
+sort: Allowed or not?
+  Allowed: testing a system that you own and that stands alone ; testing within a signed contract ; practicing in a lab that was made for it
+  Not allowed: trying a neighbor's Wi-Fi password ; testing your employer's system because you are curious ; checking a shop's website for holes to offer your services
+match: What does each part of a permission settle?
+  Who gives it = the person has the authority to decide about the system
+  What is covered = a list of systems, and everything else is out
+  When = the start, the end and the hours
+  How = which methods are allowed and which are not
+spot: Which of these are no valid permission?
+  A contract signed by the managing director with a list of systems
+  * “A friend who works there said it is fine.” :: He probably cannot decide that for the company.
+  * “The website has no sign that forbids it.” :: Silence is not permission.
+  * “They have a cloud server, and I asked the cloud provider's chat.” :: The owner of the system must agree, and the provider has rules of its own.
+? You find an open door by accident while using a website. What do you do? | Stop, do not look further, and report it to the owner | See how far you can get, to write a good report | Tell it on social media, so that it is repaired soon | Ignore it and say nothing | Many companies publish how to report. Look for a page on security or a file called security.txt.
+? Your client asks you to “quickly check” a supplier's system too. What do you need? | The supplier's own written permission | Nothing, the client is paying | A promise to be careful with their data | A faster computer | The client can only decide about what belongs to the client.
+
+= What the law says | Know which laws matter, and when to ask a lawyer.
+Laws differ from country to country, and this course is no legal advice. But the basic idea is almost the same everywhere: **entering, disturbing or reading systems and data without permission is an offense**.
+match: Which law is it?
+  Computer Fraud and Abuse Act = the main United States law on unauthorized access
+  Computer Misuse Act 1990 = the main law on this in the United Kingdom
+  GDPR = the European rules on personal data
+  Terms of use = rules of a provider, which can add further limits
+sort: Which kind of rule is touched?
+  Access to systems: logging in with someone else's password ; switching off a competitor's website
+  Protection of personal data: a test report shows the names of patients ; a copy of the customer list stays on a tester's laptop
+blank: Choose the word.
+  Under the GDPR, a serious leak of personal data must normally be reported to the authority within [72 hours]. | 72 days | one year
+  A tester works only on systems that are [in scope]. | well known | badly protected
+  If you are unsure whether something is legal, [ask before you act]. | do it at night | do it quickly
+? A test runs in the United States, and the servers stand in Germany. Which law applies? | Possibly both, so this must be clarified first | Only the law of the tester's home | Only the law of the country that has more people | None, since it is the internet | This is exactly what the lawyers of both sides are for.
+? Your client works with health or card data. Why does that matter for you? | Further rules apply to what you may see and keep | You may look at everything | You need no contract then, since the data are protected anyway | The test is then free | Agree beforehand how such data are handled, and avoid seeing them at all.
+? Why is “no damage was done” a weak defense? | In many countries, the unauthorized access itself is the offense | Damage is always found later, often after many months | Judges do not know computers | It is a strong defense | The access can be punishable even when nothing was changed.
+
+= Written permission | Read the papers of a test.
+Before a professional test there are usually three papers. The **contract** says what is done for which price. The **scope** lists the systems. The **rules of engagement** say how the test is carried out. Testers also carry a signed letter that confirms the permission, in case someone asks or calls the police.
+match: In which paper would you look?
+  The list of addresses that may be tested = scope
+  The price and the liability = contract
+  Hours, forbidden methods and emergency numbers = rules of engagement
+  Proof for a guard who finds you in the building = letter of authorization
+order: From the first call to the first test.
+  The client says what worries them
+  Both agree on goals and systems
+  The papers are written and checked by lawyers
+  Someone with the authority signs them
+  Emergency contacts are tested with a call
+  The test begins
+spot: Which points are missing or dangerous in this scope?
+  Test period: 3 to 14 March, 9 a.m. to 6 p.m.
+  * “All systems of the company” :: Nobody knows exactly what that includes. Name the addresses.
+  Emergency contact: Ms. Reyes, with two phone numbers
+  * “The shop's server at our hosting partner” :: The partner must agree as well.
+  Not allowed: methods that could overload a service
+? During the test you find a system that is not on the list, but clearly belongs to the client. What do you do? | Stop there and ask for a written extension | Test it, since it belongs to the client | Test it carefully, but leave it out of the report | Delete it | The list is the limit, even when it looks like an oversight.
+? Who should sign for the client? | Someone who may decide about these systems | Whoever answers the phone | The newest employee in IT, who has the time | The tester, to save time | A signature without authority protects nobody.
+
+= Limits during the work | Recognize when to stop.
+Even with permission, not everything is allowed. A tester proves that a weakness exists with **as little intrusion as possible**. If you can show that a door is open, you do not need to walk through the whole house.
+sort: Enough, or too far?
+  Enough to prove it: a screenshot that shows access, with names made unreadable ; a harmless text file with your name as a sign
+  Too far: copying the whole customer database ; reading private letters out of curiosity ; switching off a machine to see what happens
+match: What do you do when this happens?
+  You see personal data by accident = stop looking, note it, and inform the contact
+  A service stops working = stop the test and call the emergency number
+  You find signs of a real attacker = report it at once and change nothing
+  You are unsure whether it is in scope = ask, and wait for the answer
+order: A service stops answering during your test.
+  Stop all your activities
+  Call the emergency contact
+  Say exactly what you did and when
+  Help to get the service running again
+  Write it down for the report
+? You find traces of a real break-in. Why must you change nothing? | They are evidence, and the company must decide what follows | The attacker could become angry and do even more damage | It is not your computer | The traces are worthless | The test pauses, and the response to the incident takes over.
+? What is the best proof for a finding? | The smallest one that convinces | The one with the most data in it | The most frightening one | A statement without any proof | Everything you copy must be protected later, and someone must answer for it.
+
+= Look back: law and permission | Decide difficult situations.
+Here you need judgment. When in doubt, the answer is nearly always the same: stop, ask, and get it in writing.
+sort: Go on, or stop and ask?
+  Go on: a system on the list, within the agreed hours ; repeating a check that the client asked for in writing
+  Stop and ask: the address on the list now belongs to another company ; the contact wrote “do whatever you like” in a chat ; the test would last two hours longer than agreed
+match: What is wrong in each case?
+  A student tests the university's system for a thesis and told nobody = no permission
+  A tester keeps screenshots with names for years = no agreed deletion
+  A tester publishes a hole the day after finding it = no time to repair it
+  A consultant tests a cloud service of a third company = the owner did not agree
+spot: Which offers would you turn down?
+  * “Get into my ex-partner's phone, I will pay well.” :: This is illegal, and it harms someone.
+  “Check whether our staff fall for a fake message. The works council has agreed.”
+  * “Show that our competitor is unsafe, then we will win the order.” :: The competitor did not agree.
+  “Test our new app before it goes online.”
+? Someone finds a hole, reports it, and demands money for silence. What is that? | Blackmail, whatever the hole is worth | A normal fee for good work that was not asked for | A bug bounty | A service contract | A reward is only earned when the owner offered it beforehand, under published rules.
+? What is a bug bounty program? | A company's public offer to test within its rules for a reward | A contest without rules | A public list of companies that have no protection against attacks | A kind of insurance | The rules are the permission. What they do not cover is not allowed.
+? Which sentence should you remember? | No written permission, no test | No damage, no problem | Who finds it may use it | The client is always right | This is the first rule of the profession.
+
+= The profession | Know the jobs in security.
+Security is a wide field. Testers look for weaknesses, analysts watch and judge, engineers build protection, and managers decide. Most people move between these jobs over the years.
+match: Who does what?
+  Penetration tester = looks for weaknesses on behalf of the owner
+  Security risk analyst = judges how serious they are and what should be done
+  Security operations analyst = watches alarms and examines them
+  Security engineer = builds and maintains the protection
+sort: Whose task is it?
+  Tester: checks whether a login can be bypassed in the agreed system ; proves a weakness with little intrusion
+  Risk analyst: compares two risks for the management ; suggests which weakness is repaired first
+  Operations: examines a login at 3 in the morning ; blocks an account that was taken over
+blank: Choose the words.
+  This course leads to the work of a [security risk analyst] who can also test. | system administrator only | software seller
+  Certificates can help, but [practice and clear reports] convince clients. | a black hoodie | many tools
+? Which skill is often missing in technically strong people? | Writing and explaining clearly | Typing fast | Knowing the name of every tool | Working at night | A finding that nobody understands does not get repaired.
+? You are new. What is a good way to gain experience legally? | Your own lab, training platforms and work in IT | Testing the websites of local shops and telling them later | Joining an anonymous group | Trying out tools at school without asking | There are many practice systems made for this purpose.
+
+= Honest reporting | Say what you found, and what you did not.
+Clients make expensive decisions on the basis of your words. So you report what you saw, how sure you are, and where you did not look. You do not make findings bigger to impress, or smaller to please.
+sort: Good or bad practice?
+  Good: “We could not test the mail server. It was out of scope.” ; “This is likely, but we have not confirmed it.”
+  Bad: calling every finding critical ; leaving out a mistake of your own during the test ; promising that the company is now safe
+match: Turn the sentence into a better one.
+  “Your network is a disaster.” = “Eleven of forty servers lack updates. Three of them can be reached from outside.”
+  “You are safe.” = “We found no serious weakness in these systems in these two weeks.”
+  “The admin failed.” = “There is no fixed day for updates.”
+  “Hackers could do anything.” = “With this access, orders could be read and changed.”
+spot: Which sentences do not belong in a report?
+  “The password policy allows six characters.”
+  * “Mr. Lee from accounting clicked on it. Typical.” :: Do not expose people. Describe the process.
+  * “A full list of all passwords is in the appendix.” :: The report would become a danger itself.
+  “We recommend a second factor for all remote access.”
+? The client asks you to remove a finding, because the auditor will read the report. What do you do? | Keep it, and offer to add what has been repaired since | Remove it, the client is paying | Remove it from the report and tell the auditor about it in secret | Delete the whole report | You may add the client's view. You may not hide a fact.
+? You caused a short failure yourself. Does it go into the report? | Yes, with the time and the cause | No, it was harmless | Only if somebody at the client noticed it | Only if the client asks | Trust is the capital of a tester.
+
+= Disclosing weaknesses | Report a hole so that people are protected.
+If you find a weakness in a product that many people use, others are in danger until it is repaired. The usual way is **coordinated disclosure**: you tell the maker first, agree on a time, and publish only when an update exists or the time is over. 90 days are common.
+order: Put the steps in order.
+  Write down the weakness so that it can be understood
+  Find the maker's contact for security reports
+  Report it over a protected channel
+  Agree on a date for publishing
+  The maker repairs it and publishes an update
+  Publish the facts, so that everyone updates
+match: Who does what?
+  Finder = reports and waits for the agreed time
+  Maker = confirms, repairs and informs the customers
+  CERT = helps when the maker does not answer, or when many are affected
+  CVE number = gives the weakness one name for everybody
+sort: Helpful or harmful?
+  Helpful: a clear description with the version ; an offer to check the repair ; a friendly reminder after two weeks
+  Harmful: publishing it without telling the maker ; selling it to strangers ; a threat in the first message
+? The maker does not answer at all. What is a sensible next step? | Turn to a CERT or coordination center | Publish everything on the same day | Attack the maker's own systems to prove it | Forget about it | Such centers, for example CERT/CC, know whom to ask and how long to wait.
+? What is a CVE entry? | A public record of one known weakness with its own number | A secret list that the police share with some companies | A certificate for testers | A type of malware | So everyone can be sure that they are talking about the same weakness.
+
+= Keeping secrets | Handle what clients entrust to you.
+After a test you know things that would be worth a lot to criminals. A tester who loses a report does more harm than the weakness itself.
+sort: Right or wrong?
+  Right: store reports encrypted ; give each client a separate folder ; delete the data on the agreed date
+  Wrong: send the report as an open e-mail attachment ; talk about a client by name in the train ; use real client data in a course
+match: What is the reason for each habit?
+  Encrypt the laptop = a lost device does not give away the client
+  Delete after the agreed time = what no longer exists cannot be stolen
+  Use only the tools that were agreed = no data end up with strangers
+  Write down who received the report = you know who has it if something leaks
+spot: What is risky about this way of working?
+  The report goes to two named people over a protected portal.
+  * A tester uploads a client's file to a free website to convert it. :: The file is now on a stranger's server.
+  * All client data of the last ten years are on one USB stick. :: One loss affects everybody.
+  Test accounts are deleted after the work.
+? Somebody at a conference asks which company had that funny hole. What do you say? | Nothing that leads to the client | The name, but not the details | The details, but not the name of the client's boss | Everything, since it is repaired | Even “a bank in our town” can be enough to guess it.
+? May you put a client's data into a public AI chat to write the report faster? | Only if the client has agreed to that service | Yes, it is only a tool | Yes, if you delete the chat right after that | Yes, without the company's name | You would pass confidential data to a third party.
+
+= Look back: security, law and ethics | Act as a professional from start to finish.
+A school asks you: “Could you test our network? We have no money for a contract. Just start tonight.” You like the school and want to help.
+order: What do you do?
+  Thank them and explain why it cannot start tonight
+  Ask what worries them most
+  Agree in writing on the systems, the time and the limits
+  Have the head of the school or its authority sign
+  Test carefully and report clearly
+  Help to repair the most important points
+spot: Which ideas are wrong, even though they are well meant?
+  * “It is for a good cause, so we need no papers.” :: A good cause is not permission.
+  Agree on how pupils' data are protected.
+  * “I will test the provider's server as well, so that it is complete.” :: The provider did not agree.
+  * “If I find something embarrassing, I will keep it to myself.” :: The school needs the truth to act.
+  Offer a small scope first.
+match: Repeat the key words.
+  Asset = something of value
+  Scope = the systems that may be tested
+  Coordinated disclosure = first the maker, then the public
+  Defense in depth = several layers, one behind the other
+sort: Which goal comes first here?
+  Confidentiality: pupils' health notes ; letters from the school counselor
+  Integrity: final grades ; the list of who may pick up a child
+  Availability: the phone for emergencies ; the system for the timetable on the first day
+? What makes someone an ethical hacker? | Permission, care and honest reporting | The right tools and the skill to use them | A certificate on the wall | Working for free | The skills are the same on both sides. The conduct is not.
+? Which word describes best what you sell to a client? | Trust | Fear | Tools | Secrets | Without it, nobody gives you the keys.

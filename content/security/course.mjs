@@ -1,0 +1,30 @@
+const S1 = 'Stage 1 of this course', S2 = 'Stage 2 of this course';
+export default {
+  headline: 'From no knowledge to testing and strengthening a company’s security',
+  intro: 'Learn how systems work, where they are weak, and how to fix them. Then learn to test them with permission, to weigh the risks, and to advise a company. The course teaches defense and authorized testing. It contains no ready-made attacks.',
+  skills: { law: 'Law and ethics', systems: 'Computers and networks', defense: 'Protecting systems', weakness: 'Recognizing weaknesses', testing: 'Authorized testing', risk: 'Risk analysis', response: 'Detection and response', report: 'Reporting and advice' },
+  stages: [
+    { n: 1, title: 'Groundwork', about: 'What security is for, what the law allows, how computers and networks work, and how people are protected. No prior knowledge.' },
+    { n: 2, title: 'Weaknesses and defenses', about: 'Encryption and identity, web applications, systems and cloud, and code: how each one fails and how it is repaired.', needs: S1 },
+    { n: 3, title: 'Authorized testing', about: 'Plan a test, agree on its limits, map and check systems, confirm findings with care, and report them so that they get fixed.', needs: S2 + '. For the script exercises, the Python course, Stage 1' },
+    { n: 4, title: 'Security risk analyst', about: 'Measure risk, work with the known standards, detect and handle incidents, and lead a security program.', needs: 'Stages 1 to 3' },
+  ],
+  categories: [
+    { stage: 1, skill: 'law', title: 'Security, law and ethics', about: 'What is protected and from whom, and the line between a tester and a criminal.', weeks: ['What security protects', 'Threats and the people behind them', 'The law and permission', 'Working as a professional'] },
+    { stage: 1, skill: 'systems', title: 'How computers and networks work', about: 'Programs, files, addresses, names, ports and protocols: the things you will later check.', weeks: ['Inside a computer', 'How data travels', 'Names, ports and services', 'The web'] },
+    { stage: 1, skill: 'systems', title: 'Linux and the command line', about: 'The system behind most servers: files, rights, processes and logs.', weeks: ['First commands', 'Files and rights', 'Processes and services', 'Logs and searching'] },
+    { stage: 1, skill: 'defense', title: 'People and everyday protection', about: 'Passwords, updates, backups and deception: what protects a small company tomorrow.', weeks: ['Accounts and passwords', 'Deception', 'Devices and updates', 'Backups and a first plan'] },
+    { stage: 2, skill: 'defense', title: 'Encryption and identity', about: 'Hashes, keys, certificates, logins and permissions, and the usual ways they are done wrong.', weeks: ['Hashing', 'Encryption and keys', 'Certificates and TLS', 'Logins and permissions'] },
+    { stage: 2, skill: 'weakness', title: 'Web application security', about: 'The well-known kinds of web weaknesses, seen in code and repaired there.', weeks: ['How web apps fail', 'Input and output', 'Access and sessions', 'Settings and components'] },
+    { stage: 2, skill: 'defense', title: 'Systems, networks and cloud', about: 'Harden servers, divide networks, and set up cloud accounts that forgive mistakes.', weeks: ['Hardening a server', 'Dividing a network', 'Cloud basics', 'Cloud mistakes and repairs'] },
+    { stage: 2, skill: 'weakness', title: 'Secure code and supply chain', about: 'Read code for weaknesses, model threats, and trust libraries with care.', weeks: ['Threat modeling', 'Reading code', 'Libraries and builds', 'Security in development'] },
+    { stage: 3, skill: 'testing', title: 'Planning an authorized test', about: 'Scope, contract, rules of engagement and safety, before anything is touched.', weeks: ['Kinds of tests', 'Scope and contract', 'Rules and safety', 'A full test plan'] },
+    { stage: 3, skill: 'testing', title: 'Mapping and vulnerability scanning', about: 'Find out what a client has, scan it gently, and tell real findings from noise.', weeks: ['Inventory', 'Scanning with care', 'Reading results', 'Scoring and ranking'] },
+    { stage: 3, skill: 'testing', title: 'Testing applications and access', about: 'Work through the OWASP testing guide in a lab of your own, and confirm findings without harm.', weeks: ['A lab of your own', 'Testing a web application', 'Testing access', 'Evidence without harm'] },
+    { stage: 3, skill: 'report', title: 'Reporting, fixing and retesting', about: 'Write findings that get fixed, present them, and prove that the repair works.', weeks: ['A good finding', 'The report', 'Presenting', 'Retesting'] },
+    { stage: 4, skill: 'risk', title: 'Risk analysis', about: 'Likelihood, impact and money: turn technical findings into decisions.', weeks: ['Assets and threats', 'Scales that work', 'Risk in numbers', 'Treating risk'] },
+    { stage: 4, skill: 'risk', title: 'Standards, controls and audits', about: 'NIST CSF, ISO 27001, CIS Controls and others, and how to use them without drowning.', weeks: ['The map of standards', 'Controls', 'Audits and evidence', 'Suppliers and privacy'] },
+    { stage: 4, skill: 'response', title: 'Detection and incident response', about: 'See an attack in the logs, contain it, recover, and learn from it.', weeks: ['Seeing an attack', 'The first hour', 'Recovery', 'Exercises and lessons'] },
+    { stage: 4, skill: 'report', title: 'Leading security, and capstone', about: 'A program, a budget and a board that listens, then a complete assessment of a model company.', weeks: ['A security program', 'Advising leaders', 'Capstone: assess', 'Capstone: report'] },
+  ],
+};

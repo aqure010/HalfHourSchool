@@ -1,0 +1,448 @@
+= What a computer does | Know the parts that matter for security.
+You can only protect what you understand. A computer has a **processor** that carries out instructions, **memory** that holds what is being worked on, and a **disk** that keeps data when the power is off. The **operating system**, such as Windows, Linux or macOS, manages all of it and decides who may do what.
+match: What is the job of each part?
+  Processor = carries out the instructions of programs
+  Memory = holds what is in use, and forgets it without power
+  Disk = keeps files, also when the computer is off
+  Operating system = shares out the parts and guards the access to them
+sort: Where are the data at this moment?
+  In memory: a text that you have typed but not saved ; the key of an encrypted disk while the computer is running
+  On the disk: last year's photos ; the installed programs ; a log file from yesterday
+order: You start a program. What happens?
+  You double-click its icon
+  The operating system checks whether you may run it
+  The program is loaded from the disk into memory
+  The processor carries out its instructions
+  The program asks the system when it wants to open a file
+? Why does a stolen laptop matter even if it is switched off? | The disk still holds the files | The memory still holds the passwords of all users | The processor can be read out with a magnet | It reports its own place to the thief | Unless the disk is encrypted, its files can be read in another computer.
+? What does an investigator lose if a suspicious computer is simply switched off? | What was only in memory | The complete disk with every file on it | The operating system and its updates | The name of the owner and the serial number | Some malware lives only in memory. That is why teams decide first, and then act.
+
+= Programs and processes | Understand what is running, and with which rights.
+A program is a file on the disk. When it runs, it becomes a **process**. Each process belongs to a user and has that user's rights. If a process is taken over, the attacker gets exactly those rights. So the rule is **least privilege**: give each person and each program only what the task needs.
+match: Match the term and its meaning.
+  Program = instructions in a file that is not running
+  Process = a program that is running at this moment
+  Service = a process that works in the background, often from the start
+  Administrator = a user who may change the whole system
+sort: Which rights does the task need?
+  Normal rights: reading e-mail ; writing a letter ; browsing the web
+  Administrator rights: installing a program for all users ; creating a new user ; changing the firewall
+spot: Where is the rule of least privilege broken?
+  * The web server runs as administrator. :: If it is taken over, the attacker owns the whole computer.
+  The accountant can open the accounts, but not the staff files.
+  * All employees work with administrator accounts every day. :: One wrong click then has full power.
+  The backup program may read the files, but not delete old backups.
+? An employee opens a harmful file. When is the damage smaller? | When the account has only normal rights | When the computer is new and has a large screen | When the file was sent by a friend | When the employee closes it again quickly | The harmful program starts with the rights of the person who opened it.
+? Why should an administrator have two accounts? | The powerful one is used only when it is needed | One of them is kept in case the other one is forgotten | The second one is for private e-mails | Two accounts are twice as fast on one computer | Mail and web are read with the normal account.
+
+= Bits, bytes and text | Read the notations that security tools use.
+A computer stores everything as numbers. A **bit** is 0 or 1. Eight bits are a **byte**, which can be 0 to 255. Tools often show bytes in **hexadecimal**: sixteen digits, 0 to 9 and then a to f, so two digits are one byte. `ff` is 255.
+|Decimal|Hexadecimal|Binary
+|0|`00`|`00000000`
+|10|`0a`|`00001010`
+|16|`10`|`00010000`
+|255|`ff`|`11111111`
+match: Match the numbers.
+  `0f` in hexadecimal = 15
+  `10` in hexadecimal = 16
+  `a0` in hexadecimal = 160
+  `101` in binary = 5
+sort: Encoded, encrypted, or hashed?
+  Encoded, and anyone can turn it back: text written in Base64 ; a letter as the number 65
+  Encrypted, and only the key turns it back: a message in a protected chat ; a locked disk
+  Hashed, and it cannot be turned back: a stored password, if it was done properly ; the fingerprint of a file
+> **Encoding** is not protection. Base64 looks mysterious, but it is only another way of writing. Anyone can turn it back in a second.
+spot: Which statements are wrong?
+  One byte has eight bits.
+  * “The password is safe, it is stored in Base64.” :: Base64 is an encoding. It can be read by everyone.
+  * “Hexadecimal numbers are encrypted numbers.” :: They are the same numbers, written in base sixteen.
+  Two hexadecimal digits describe one byte.
+? You see `68 69` in a tool, and learn that it means “hi”. What is this? | The same text, shown as bytes | A password that somebody has encrypted | A mistake in the tool | The address of a computer in a network | Each letter is stored as a number.
+? Why do tools use hexadecimal? | It is short and fits bytes exactly | It can be read only by experts with a license | It makes files smaller on the disk | It hides the contents from strangers | Two digits for each byte, always.
+
+= Files and what they hide | Judge a file by more than its name.
+The ending of a file name, such as `.pdf`, is only a hint. Anyone can change it. What a file really is shows in its first bytes. Files also carry **metadata**: the author, the time, sometimes the place where a photo was taken.
+match: What can each piece of metadata give away?
+  The author's name in a document = who works there, and how user names are formed
+  The place in a photo = where somebody lives or works
+  The version of the program = which weaknesses might fit
+  The history of changes = sentences that were deleted before sending
+sort: Would you open it?
+  With care, or not at all: `invoice.pdf.exe` ; a document that asks you to switch on macros ; a file from an unknown sender
+  Usually fine: a report that you asked your colleague for ; an update that the system itself offers
+order: You receive an unexpected file from a business partner.
+  Do not open it yet
+  Check the address of the sender exactly
+  Ask the partner through a channel you already know
+  Let the protection software check the file
+  Report it if the partner did not send it
+? A file is called `holiday.jpg.exe`. What is it? | A program that pretends to be a picture | A picture with very good quality and a second name | A picture that was saved twice | A folder with pictures from the holidays | Only the last ending counts. Windows often hides it, so switch the display of endings on.
+? What should happen before a company publishes documents? | Names and history are removed from the files | The files are renamed to hide the author's name | All files are turned into pictures with a code | The files are published at night only | Many tools have a function that removes personal data.
+
+= Look back: inside a computer | Connect the parts with security questions.
+match: Which idea answers the question?
+  What can this process do if it is taken over? = its rights
+  Can a thief read the disk? = disk encryption
+  Is this file really a picture? = its first bytes
+  Is this text protected, or only written differently? = encrypted or encoded
+sort: Which step protects best?
+  Against a thief: encrypt the disk ; lock the screen automatically
+  Against a harmful program: work without administrator rights ; install updates
+  Against giving away too much: remove metadata ; give documents neutral names
+order: A computer behaves strangely. Put the first steps in order.
+  Write down what you see, and when it began
+  Disconnect it from the network, but leave it on
+  Tell those responsible
+  Wait for instructions, and touch nothing else
+spot: Which settings would you change?
+  The screen locks after five minutes.
+  * Every user may install programs. :: Harmful programs can then be installed as well.
+  * The endings of file names are hidden. :: Disguised files are harder to recognize.
+  Updates are installed automatically each night.
+? Which sentence describes least privilege? | As many rights as needed, and no more | The fewest users that a company can manage with | No rights for anyone except the boss | The same rights for all, so that it stays fair | It applies to people, programs and services alike.
+? A tester writes: “The disk was not encrypted.” Which goal is in danger first? | Confidentiality | Availability of the whole network for all users | Integrity of the clock | None, as long as the laptop is not lost today | A lost laptop is a lost copy of the data.
+
+= Networks | See how computers find each other.
+In a **network**, computers exchange data. At home, a **router** connects your devices with each other and with the internet. Each device has an **address**. Data travel in small pieces, called **packets**, and each packet carries the address of the sender and of the receiver.
+match: What does each device do?
+  Switch = connects the devices within one network
+  Router = passes packets on between networks
+  Access point = connects devices by radio
+  Firewall = decides which connections may pass
+sort: Inside or outside?
+  In the local network: the printer in the hall ; the file server in the next room
+  On the internet: the server of a video site ; the website of your bank
+order: A packet travels from your laptop to a website.
+  The laptop writes the address of the website on the packet
+  It sends the packet to the router
+  The router passes it to the provider
+  Many routers pass it on, one after the other
+  The website's server receives it and answers
+? What does a packet carry besides the data? | The addresses of sender and receiver | The password of the user who has sent it | The name and the model of the computer | The complete path that it will take | So every router knows where to send it next.
+? Why can others in the same open Wi-Fi be a danger? | They can receive what is sent without protection | They can use up the battery of your laptop | They can change the name of your computer | They always see everything, even with encryption | So what matters is that the connection itself is encrypted.
+
+= IP addresses | Read addresses and recognize private ones.
+An **IPv4** address has four numbers from 0 to 255, such as `192.168.1.20`. Some ranges are **private**: they are used inside homes and companies and cannot be reached directly from the internet. `10.…`, `172.16.…` to `172.31.…` and `192.168.…` are private. `127.0.0.1` always means the computer itself. Newer **IPv6** addresses are longer, like `2001:db8::1`.
+sort: Private or public?
+  Private: `192.168.0.5` ; `10.20.30.40` ; `172.20.1.1`
+  Public: `8.8.8.8` ; `93.184.216.34`
+  The computer itself: `127.0.0.1`
+match: What does each one mean?
+  `192.168.1.0/24` = a network whose addresses differ only in the last number
+  `/32` at the end = exactly one address
+  `127.0.0.1` = this computer itself
+  `2001:db8::1` = an IPv6 address
+The number after the slash says how many bits at the front are fixed. `/24` fixes the first three numbers, so 256 addresses are left. `/16` fixes two, and leaves 65,536.
+spot: Which entries in a scope must be clarified before a test?
+  `203.0.113.10/32`, web server of the client
+  * `192.168.1.0/24`, with no site named :: Thousands of companies use this range. Which location is meant?
+  * `10.0.0.0/8`, “our network” :: That is more than 16 million addresses. Which of them are in use, and by whom?
+  `203.0.113.32/28`, the client's office in Denver
+? How many addresses does a `/24` network have? | 256 | 24 | 65,536 | 2,400 | The last number can be 0 to 255. Two of the addresses are usually reserved.
+? Two homes both have a device with `192.168.1.10`. Is that a problem? | No, private addresses are valid only inside each home | Yes, one of the two must be changed by the provider | Yes, both homes will lose their connection | No, but only if both have the same router | Towards the outside, the router uses its public address.
+
+= How data arrive complete | Know the difference between TCP and UDP.
+**TCP** first sets up a connection and then checks that every piece arrives in order. **UDP** just sends. TCP is like a phone call, UDP like calling out in a hall. TCP is used for websites, e-mail and files. UDP is used where speed matters more than every single piece: calls, games, name lookups.
+order: TCP sets up a connection in three steps.
+  The client asks: “May I talk to you?” (SYN)
+  The server answers: “Yes. Can you hear me?” (SYN-ACK)
+  The client confirms: “Yes.” (ACK)
+  The data are sent
+sort: TCP or UDP?
+  TCP: loading a web page ; copying a file ; sending an e-mail
+  UDP: a live video call ; a normal name lookup
+match: What do you learn from the answer of a server?
+  It accepts the connection = something is listening there
+  It refuses the connection = the computer is there, but nothing is listening
+  There is no answer at all = a firewall may be dropping the packets
+  It answers and greets with a name = you learn which program it is
+> This is all that a port scan does: it asks politely, and notes the answer. It is still only allowed with permission. Scans can look like an attack, and fragile devices can fail.
+? Why is TCP used for files? | No piece may be missing | It is the newer of the two and therefore safer | It hides the contents from others | It needs no address of the receiver | One wrong byte can make a file useless.
+? What does “no answer” mean in a scan? | Perhaps a firewall, perhaps nothing is there | The computer is certainly switched off at the moment | The port is open and ready for use | The server is being attacked by someone else | A good tester writes “not clear”, and not “closed”.
+
+= Firewalls and segments | Decide which connections are allowed.
+A **firewall** has rules: who may connect to whom, and for which service. The best basic rule is: **everything is forbidden that is not expressly allowed**. Inside a company, the network is divided into **segments**, so that a problem in one part does not reach all the others.
+sort: Allow it or block it?
+  Allow: visitors from the internet to the web server of the shop ; the web server to its own database
+  Block: the internet to the database ; the guest Wi-Fi to the payroll ; the coffee machine to the file server
+match: What belongs in which segment?
+  Guest Wi-Fi = visitors, with access to the internet only
+  Office = the staff's computers
+  Servers = databases and files
+  Production = machines that must never stop
+order: How are firewall rules read?
+  A packet arrives
+  The first rule is compared with it
+  If it does not fit, the next rule is compared
+  The first rule that fits decides
+  If no rule fits, the last rule forbids it
+spot: Which rules are dangerous?
+  From the office to the mail server: mail only
+  * From everywhere to everywhere: everything, “only until Friday”, entered two years ago :: Temporary rules stay. Give each an end date.
+  * From the internet to the database :: A database has no business with the internet.
+  From the internet to the web server: HTTPS only
+? An attacker has taken over a computer in the office. What does segmentation do? | It makes the way to the servers harder | It throws the attacker out of the network again | It makes a backup of the computer | It changes all the passwords in the company | More time and more obstacles mean more chances to notice it.
+? Why do companies check old firewall rules each year? | Nobody remembers why many of them exist | The rules stop working after twelve months of use | The makers of firewalls demand it by law | Old rules make the internet connection slower | Each rule needs a reason, an owner and a date.
+
+= Look back: how data travel | Follow a connection and find its weak places.
+match: Match the term and the picture.
+  IP address = the street and house number
+  Packet = an envelope with sender and receiver
+  Router = a sorting office
+  Firewall = a doorman with a list
+sort: What would you suggest?
+  For a hotel: a guest network that cannot reach the reception ; a separate network for the door locks
+  For a factory: machines in a segment of their own ; remote service only after approval
+order: A guest's infected laptop joins the hotel Wi-Fi. What should happen?
+  The laptop gets an address in the guest network
+  It looks for other computers
+  The firewall refuses every way to the hotel's systems
+  The attempts are recorded
+  Someone looks at the alarm
+spot: Which conclusions are wrong?
+  The server answers on port 443, so a service is listening there.
+  * “The address starts with 10, so it is a server on the internet.” :: This range is private.
+  * “We have a firewall, so we need no updates.” :: Permitted connections reach the service and its weaknesses.
+  No answer came, so the result is unclear.
+? A scope says “our office network”. Which question comes first? | Which addresses are these, and at which location? | How many people work there on a normal day? | Which color do the network cables have? | Is the network older than the building? | Exact addresses prevent you from testing a stranger.
+? Which basic rule belongs at the end of a firewall list? | Forbid everything else | Allow everything else, but write it down | Ask the user what should be done | Repeat the first rule once more | This is called “default deny”.
+
+= Names instead of numbers | Understand DNS.
+People remember names, computers use numbers. **DNS** translates `example.com` into an address. It works like a phone book that is spread over many servers. Whoever controls the DNS of a company can send its visitors and its mail somewhere else.
+order: Your browser looks for `www.example.com`.
+  It asks the DNS server of your provider or company
+  That server asks a root server who knows about `.com`
+  It asks the servers for `.com` who is responsible for `example.com`
+  The responsible server gives the address
+  The browser connects to this address
+match: What does each entry say?
+  A = the IPv4 address of a name
+  AAAA = the IPv6 address of a name
+  MX = which server takes the mail
+  TXT = free text, also with rules for protection against forged mail
+sort: Is it a good sign or a warning?
+  Warning: an old entry points to a cloud server that no longer belongs to you ; the login at the domain provider has no second factor
+  Good sign: there is a list of all names of the company ; changes need two people
+spot: Which names try to look like `mybank.com`?
+  `login.mybank.com`
+  * `mybank.com.secure-login.net` :: What counts is the part right before the first slash, read from the end: secure-login.net.
+  * `mybannk.com` :: One letter was doubled.
+  `www.mybank.com/help`
+? Someone gets access to your account at the domain provider. What can they do? | Redirect your website and your mail | Read all files on the laptops in your office | Switch off the power in the building | Only change the color of your website | So this account deserves the strongest protection of all.
+? Why are forgotten DNS entries a risk? | The place they point to may belong to someone else by now | They use a lot of electricity in the data center of the provider | They make the internet slower for others | They show that the company has too little money | An outsider could then publish something under your name.
+
+= Ports and services | Know which doors a computer has.
+One computer can offer many services. Each has a number, its **port**. The address is the house, and the port is the door. Ports go up to 65535, and the well-known services have fixed ones.
+|Port|Service|Note
+|22|SSH|remote control, encrypted
+|25|SMTP|mail between servers
+|53|DNS|names
+|80|HTTP|web, not encrypted
+|443|HTTPS|web, encrypted
+|3389|RDP|remote screen of Windows
+|5432|PostgreSQL|database
+match: Which port belongs to which service?
+  443 = encrypted websites
+  22 = remote control of Linux servers
+  53 = name lookups
+  3389 = the remote screen of Windows
+sort: May it be reached from the internet?
+  Usually yes: port 443 of a web shop ; port 25 of a mail server
+  Only through a VPN or for certain addresses: port 22 of a server ; port 3389 of an office computer
+  Never: port 5432 of a database
+spot: Which results of a check would you report?
+  443 open on the web server
+  * 5432 open to the whole internet :: Databases belong behind the web server.
+  * 3389 open on a computer in the office :: Remote screens are among the most common ways in for ransomware.
+  80 open, and it only forwards to 443
+? What is the “attack surface”? | Everything that can be reached and could be attacked | The size of the building in which the servers stand | The number of attacks in one month | The screen on which alarms are displayed | The smaller it is, the less there is to defend.
+? A service runs on port 2222 and not on 22. Is it safe now? | No, it is only a little harder to find | Yes, attackers look only at the well-known ports | Yes, if nobody is told about the new number | No, port 2222 is forbidden by the standard | Hiding is no replacement for a strong login and updates.
+
+= Protocols in plain sight | See why encryption on the way matters.
+A **protocol** is a set of rules for a conversation. Old protocols were made when everyone on the network knew each other. HTTP, FTP and Telnet send everything readable, passwords as well. Their modern replacements encrypt the connection.
+match: What replaces the old protocol?
+  HTTP = HTTPS
+  Telnet = SSH
+  FTP = SFTP
+  unprotected Wi-Fi = WPA3, or WPA2 with a strong password
+sort: What can a listener in the same network see?
+  Everything: a login over HTTP ; a file sent by FTP
+  Only that a connection exists, and to whom: a login over HTTPS ; work over SSH
+order: How does HTTPS protect a visit?
+  The browser asks the server for its certificate
+  It checks whether the certificate is valid for this name
+  Both agree on a secret key
+  Everything that follows is encrypted
+spot: Which statements are wrong?
+  HTTPS hides the contents of the page from listeners.
+  * “There is a lock in the browser, so the shop is honest.” :: The lock protects the way, not the intentions. Fraudsters use HTTPS too.
+  * “Our network is internal, so we need no encryption.” :: One infected computer is enough to listen.
+  SSH is the right way to control a server.
+? An old machine in a factory understands only Telnet. What is a sensible solution? | Put it in its own segment and control who may reach it | Connect it to the internet, so that the maker can watch it | Ignore it, since machines are never attacked | Switch it off immediately, whatever it is used for | If something cannot be made safe, you limit who can touch it.
+? What does a browser warning about a certificate mean? | It cannot be sure who is on the other side | The website is always dangerous and full of malware | The internet connection is too slow for the page | Your computer has a virus that must be removed | It can be a mistake of the operator, or someone in between. Do not enter passwords.
+
+= Tools that answer questions | Use the simple commands that every analyst knows.
+These commands exist on nearly every computer. They only ask questions that are allowed for your own systems and for normal use.
+|Command|Question
+|`ping example.com`|Does it answer?
+|`nslookup example.com`|Which address has this name?
+|`traceroute example.com`|Which way do the packets take?
+|`ipconfig` or `ip addr`|Which address do I have?
+|`netstat` or `ss`|Which connections does my computer have now?
+match: Which command helps?
+  Is the server reachable at all? = `ping`
+  Where does the name point to? = `nslookup`
+  Where does the connection get stuck? = `traceroute`
+  Is a program on my computer talking to a stranger? = `netstat` or `ss`
+order: “The website does not work.” Narrow it down step by step.
+  Does another website work?
+  Does the name give an address?
+  Does this address answer?
+  Is the port for the web open?
+  Does the server give an error message?
+sort: Is the result normal or worth a closer look?
+  Normal: the browser has ten connections to port 443 ; `ping` gets no answer, but the website works
+  Worth a look: the calculator has a connection to another country ; at 3 a.m. a printer sends data to the internet
+? `ping` gets no answer. What do you know? | Not much, since many servers ignore ping | The server is broken and must be restarted | The server has been taken over by attackers | Your own computer has no connection to the internet | Always use a second way to check.
+? Why does an analyst write down the time of each check? | So that results can be compared with the logs later | So that the client can see how fast the work was done | Because the commands work only at certain times | Because the law prescribes it for every command | Without exact times nobody can connect the events.
+
+= Look back: names, ports and services | Describe what a company shows to the world.
+A small travel agency asks you which of its doors are open. You have written permission for its three public addresses. Here is the result of the check.
+|Address|Open ports|What is it?
+|203.0.113.10|443|website
+|203.0.113.11|25, 443|mail
+|203.0.113.12|22, 80, 3389, 5432|“old server, nobody knows”
+spot: Which points do you report?
+  * 3389 on 203.0.113.12 is open. :: A remote screen must not be open to everyone.
+  * 5432 on 203.0.113.12 is open. :: A database is exposed.
+  * Nobody knows what 203.0.113.12 is for. :: A server without an owner gets no updates.
+  443 on 203.0.113.10 is open.
+  25 on 203.0.113.11 is open.
+order: What do you recommend for the old server?
+  Block its open ports from the internet at once
+  Find out who still uses it
+  Save the data that are needed
+  Switch it off, or give it an owner and updates
+  Check again from outside
+match: Explain it to the owner in plain words.
+  Open port 3389 = anybody in the world can try passwords there
+  Open port 5432 = the customer database has a door to the street
+  No owner = nobody would notice if something went wrong
+  443 on the website = this is how it should be
+sort: How urgent is it?
+  Today: block 3389 and 5432 from outside
+  This month: find an owner for the server ; write a list of all systems
+  No action: 443 on the website
+? Why do you not test passwords at port 3389, although it is open? | It was not agreed, and the finding is clear without it | It would take longer than the owner is willing to pay for | The port would close itself after the first attempt | It is impossible from a different network | The open door is the finding. You need not walk in.
+? What does this example show? | The greatest risk is often what nobody thinks of | Travel agencies should not have their own websites | Three public addresses are too many for a company | Mail servers are always the weakest place | A complete list of systems is the first protection of all.
+
+= How a web page is loaded | Follow request and answer.
+Your browser sends a **request**, and the server sends a **response**. A request has a method, such as `GET` for reading or `POST` for sending data. A response begins with a **status code**.
+|Code|Meaning
+|200|fine, here it is
+|301, 302|it is somewhere else
+|401|please log in first
+|403|you may not see this
+|404|there is nothing here
+|500|the server made a mistake
+match: What does the code tell you?
+  200 = everything is fine
+  403 = the server knows it, but you may not see it
+  404 = there is nothing at this address
+  500 = something in the server went wrong
+order: You click on “Buy”.
+  The browser sends a POST request with your order
+  The server checks who you are
+  It checks whether the order makes sense
+  It stores the order in the database
+  It sends back the page that says thank you
+sort: GET or POST?
+  GET: opening an article ; searching for shoes
+  POST: sending a contact form ; changing a password
+? Why should a password never be part of the address, as in `?password=...`? | Addresses are stored in logs and in the browser's history | Addresses can have no more than ten characters in all | The server cannot read anything after the question mark | The password would be translated into another language | Addresses are also easily copied and passed on.
+? A page answers 403 for one customer number and 404 for another. What might a tester note? | The difference reveals which numbers exist | The server is broken and should be restarted | The first customer has not paid for the page | Nothing, both codes mean exactly the same thing | Small differences in answers can give away information.
+
+= Browser and server | Know what you can trust, and what not.
+A web application has two sides. The **front end** runs in the visitor's browser. The **back end** runs on the company's server. Everything in the browser belongs to the visitor, who can read and change it. So **the server must check everything again**.
+sort: Can the visitor change it?
+  Yes: a hidden field in a form ; the price that is shown on the page ; a button that is grayed out
+  No, if the server is built well: the price in the database ; the rule about who may see an order
+spot: Where does the protection rest on the browser alone?
+  * The form accepts only numbers, and the server takes whatever arrives. :: The form can be bypassed.
+  The server calculates the price from its own list.
+  * The button “Delete” is invisible to normal users, but the server carries out the action for everybody. :: Invisible is not forbidden.
+  The server checks the rights at each request.
+match: Who is responsible for what?
+  Check in the browser = help the visitor to avoid typing mistakes
+  Check on the server = protect the data
+  Database = keep the data
+  HTTPS = protect the way between them
+? A shop sends the price along in a hidden form field. What can go wrong? | A buyer can send another price | The price is displayed in the wrong color | The form needs more time until it is loaded | Search engines will show the price in their results | The server must take the price from its own data.
+? Is the check in the browser useless, then? | No, it helps honest visitors, but it protects nothing | Yes, it should be removed from every website | No, it is the most important protection of all | Yes, unless it is written by a specialist | Both checks have their place. Only one of them is security.
+
+= Sessions and cookies | See how a website remembers you.
+Each request stands alone. So that the server knows you after the login, it gives the browser a small piece of text, a **cookie**, with a random session number. The browser sends it along each time. Whoever has this number **is** you for the server, without any password.
+order: From login to logout.
+  You send your user name and password
+  The server checks them and creates a session
+  The browser stores the cookie with its number
+  The browser sends the cookie with each request
+  At logout, the server deletes the session
+match: What does each setting of a cookie do?
+  Secure = it is only sent over HTTPS
+  HttpOnly = scripts in the page cannot read it
+  SameSite = it is not sent along with requests from other sites
+  An expiry time = the session ends by itself
+sort: Good or bad for a session?
+  Good: a long random number ; it ends after 30 minutes without activity ; a new number after each login
+  Bad: the number is simply the customer number ; it stays valid after logout ; it stands in the address
+? Why must the session number be random? | Otherwise others could guess it | Random numbers need less space in the database | Customers can remember it more easily | The law on cookies prescribes random numbers | If yours is 1001, somebody will try 1002.
+? You log out on a shared computer. What should the server do? | Make the session invalid on its side | Delete only the cookie in the browser | Send an e-mail to all of its customers | Change your password to a new random one | If only the cookie is deleted, a copied number would still work.
+
+= Databases behind the web | Understand where the data are and who asks for them.
+Most web applications keep their data in a **database**. The program sends it questions in a language called **SQL**. For example: “Give me all orders of customer 7.” The visitor never talks to the database directly. The program in between does, and it must ask carefully.
+match: What is the task of each layer?
+  Browser = shows pages and takes input
+  Application = checks who may do what, and asks the database
+  Database = stores the data and answers questions
+  Backup = brings the data back after a failure
+sort: Is the access of the application set up well?
+  Good: its database user can read and write orders, but cannot delete tables ; its password is kept in a protected place for secrets
+  Bad: it uses the administrator of the database ; the password stands in the source code on a public website
+spot: Which habits are dangerous?
+  * The program joins the visitor's text directly into its question to the database. :: The text can then change the question. This weakness is called SQL injection, and you will meet it in Stage 2.
+  The program hands the text over separately, as a pure value.
+  * Error messages from the database are shown to visitors. :: They reveal how it is built.
+  Visitors see a friendly message, and the details go into a log.
+order: A visitor opens “My orders”. What should happen?
+  The application reads the session
+  It finds out which customer this is
+  It asks the database only for the orders of this customer
+  It shows the result
+? Why should the application not use the administrator of the database? | A mistake in the program would then put everything in danger | The administrator is too slow for more than one visitor | The database refuses administrators during the daytime | It would cost a second license for the database | Least privilege again, this time for a program.
+? Who decides that customer 7 sees only the orders of customer 7? | The application, at each request | The browser, when it shows the page | The database, by itself and without any rule | The customer, by typing the right address | If this check is missing, a changed number in the address is enough.
+
+= Look back: the web | Follow an order through all layers.
+You have now seen the whole way: browser, name, address, port, encryption, server, session, database. This is the map that you will use when you test a web application.
+order: Put the layers in order, from the visitor to the data.
+  Browser
+  DNS
+  Firewall
+  Web server
+  Application
+  Database
+match: Which layer does the weakness belong to?
+  The name points to a server that no longer belongs to you = DNS
+  Port 5432 is open to the internet = firewall
+  The server software lacks an update = web server
+  A customer can see another customer's invoice = application
+sort: Who can change it?
+  The visitor: the address in the browser ; fields in a form ; their own cookies
+  Only the company: the rules of the firewall ; the prices in the database
+spot: Which sentences in a meeting should make you ask a question?
+  * “The page for administrators is safe, since nobody knows its address.” :: Hidden is not protected.
+  “Each request is checked on the server.”
+  * “The app checks the age, so the server need not.” :: The app is in the hands of the visitor.
+  “We delete sessions at logout.”
+? What is the most important sentence about web applications? | Never trust what comes from the browser | Every website needs at least two databases | Cookies should be forbidden on all websites | The address should be as short as possible | Nearly all web weaknesses in Stage 2 come from forgetting it.
+? A tester has permission for the web shop, but it uses the payment service of another company. What about that service? | It is out of scope without that company's permission | It is included, because the shop uses it every day | It may be tested as long as nothing is changed | It may be tested, but only on weekends | The map also shows you where the client's own ground ends.
