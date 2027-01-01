@@ -40,9 +40,8 @@ In this course, nothing after category 3 opens until the reading fluency gate is
 
 | Part | Status |
 |---|---|
-| Category 1, First programs: 20 lessons on printing, values, text, input and decisions | Ready |
-| Category 2, Loops and arrays: 20 lessons | Ready |
-| Category 3, Methods and classes, and Stages 2 to 4 (categories 4–12) | Planned |
+| Stage 1, Foundations (categories 1–3): 60 lessons, 311 activities on first programs, loops and arrays, methods and classes | Ready |
+| Stages 2 to 4 (categories 4–12) | Planned |
 
 Learners write and run real Java on the page. `public/js/java/` holds a checker and runner written for this site: it reads Java, checks the types, names and every way through a method, underlines mistakes while the learner types, and turns a correct program into JavaScript that runs in a background thread. It covers the language up to Java 21 and the common parts of the library, not every package. Nothing is downloaded from elsewhere, and no code leaves the browser. When a JDK is installed, the build also runs every program of the course with the real Java and stops if the results differ.
 

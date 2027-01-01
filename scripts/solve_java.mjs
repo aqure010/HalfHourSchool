@@ -10,8 +10,8 @@ export function solveJava(jobs) {
   const progs = [], add = (src, inputs, mine) => mine.err?.kind === 'Stopped' || progs.push({ src, inputs: inputs ?? [], mine }); const say = r => r.errors.length ? `line ${r.errors[0].line}: ${r.errors[0].text}` : r.err ? `${r.err.kind}: ${r.err.text}` : '';
   const res = jobs.map(j => {
     if ('eval' in j || 'out' in j) { const src = 'eval' in j ? valueOf(j.eval) : whole(j.out), r = run(src); add(src, [], r); if (r.errors.length) return `does not compile, ${say(r)}`; return (r.out.replace(/\n$/, '') + (r.err ? `${r.out ? '\n' : ''}${r.err.kind}` : '')) || 'nothing'; }
-    if (j.tests) { const first = j.tests.find(t => t.startsWith('in: ')), ins = first ? first.slice(4).split(' ; ') : [], full = s => s + (j.setup ? '\n' + j.setup : ''), s = check(j.sol, j.tests, j.setup), b = s.tests.filter(t => !t.ok), st = check(j.src, j.tests, j.setup); add(full(j.sol), ins, run(full(j.sol), { inputs: ins })); add(full(j.src), ins, run(full(j.src), { inputs: ins })); return { sol: s.errors.length ? say(s) : b.length || !s.tests.length ? JSON.stringify(b) : '', start: !st.errors.length && st.tests.every(t => t.ok) }; }
-    const src = j.src + (j.setup ? '\n' + j.setup : ''), r = run(src, { inputs: j.inputs }); add(src, j.inputs, r); return say(r) || null; });
+    if (j.tests) { const first = j.tests.find(t => t.startsWith('in: ')), ins = first ? first.slice(4).split(' ; ') : [], full = s => s, s = check(j.sol, j.tests, j.setup), b = s.tests.filter(t => !t.ok), st = check(j.src, j.tests, j.setup); add(full(j.sol), ins, run(full(j.sol), { inputs: ins })); add(full(j.src), ins, run(full(j.src), { inputs: ins })); return { sol: s.errors.length ? say(s) : b.length || !s.tests.length ? JSON.stringify(b) : '', start: !st.errors.length && st.tests.every(t => t.ok) }; }
+    const src = j.src, r = run(src, { inputs: j.inputs }); add(src, j.inputs, r); return say(r) || null; });
   compare(progs); return res;
 }
 function compare(progs) {

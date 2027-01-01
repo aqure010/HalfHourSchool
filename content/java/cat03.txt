@@ -1,0 +1,1902 @@
+= Your own methods | Give a piece of code a name and call it.
+A **method** is a block with a name. You write it once and **call** it as often as you like. `main` is a method too. New methods go beside `main`, inside the class, and never inside another method.
+play: Call `line()` in more places. Then change what it prints.
+  public class Main {
+      static void line() {
+          System.out.println("----------");
+      }
+
+      public static void main(String[] args) {
+          line();
+          System.out.println("Shopping list");
+          line();
+      }
+  }
+`void` means that the method gives nothing back. `static` means that it belongs to the class itself. You will see the other kind in two weeks.
+match: What does each part mean?
+  `static void line()` = the head of a method named line
+  `line();` = calls the method, so its block runs now
+  the block after the head = the instructions that the name stands for
+  `void` = the method gives nothing back
+out: What does this print?
+  static void a() {
+      System.out.print("a");
+  }
+  static void b() {
+      a();
+      System.out.print("b");
+  }
+  main:
+  b();
+  a();
+  ---
+  ba
+  ab
+  aba b
+  why: b() first calls a(), then prints b. After that, main calls a() again.
+py: Write a method `greet` that prints `Welcome!`. Call it three times from `main`.
+  public class Main {
+      // your method here
+
+      public static void main(String[] args) {
+
+      }
+  }
+  ---
+  public class Main {
+      static void greet() {
+          System.out.println("Welcome!");
+      }
+
+      public static void main(String[] args) {
+          greet();
+          greet();
+          greet();
+      }
+  }
+  ---
+  out.equals("Welcome!\nWelcome!\nWelcome!\n") :: Prints the line three times
+  code.contains("static void greet()") :: Has a method `greet`
+spot: Find the mistakes.
+  `static void stop() { }`
+  * `static void stop { }` :: The parentheses are missing, even when there is nothing inside them.
+  * `void static stop() { }` :: void stands directly before the name.
+  `stop();`
+  * `stop;` :: Without parentheses nothing is called.
+sort: Where does it belong?
+  Inside a method: `line();` ; `int x = 3;` ; `System.out.println(x);`
+  Beside the other methods, in the class: `static void line() { ... }` ; `public static void main(String[] args) { ... }`
+? You write a method and run the program, but nothing of it appears. Why? | Nobody calls the method | The method must stand below main | The method needs a longer name | void methods cannot print anything | Writing a method only defines it.
+? Does it matter whether a method stands above or below `main`? | No, Java finds it in both places | Yes, it must stand above | Yes, it must stand below it, at the end | Only if it is void | Put them in the order that reads best.
+
+= Values going in | Use parameters.
+Values that a method needs go into the parentheses. In the head they are **parameters**, with a type and a name. In the call you give the actual values, the **arguments**, in the same order.
+play: Call `box` with another text and width.
+  public class Main {
+      static void box(String text, int width) {
+          System.out.println("=".repeat(width));
+          System.out.println(text);
+          System.out.println("=".repeat(width));
+      }
+
+      public static void main(String[] args) {
+          box("Tickets", 12);
+          box("Lost and found", 20);
+      }
+  }
+match: Name each part of `static void box(String text, int width)` and its call `box("Hi", 5)`.
+  `String text` = a parameter that holds a text
+  `"Hi"` = the argument for the first parameter
+  `5` = the argument for the second parameter
+  `box` = the name of the method
+py: Write a method `stars` with an `int` parameter that prints one line with that many stars. Call it with 3, 1 and 5.
+  public class Main {
+
+      public static void main(String[] args) {
+
+      }
+  }
+  ---
+  public class Main {
+      static void stars(int n) {
+          System.out.println("*".repeat(n));
+      }
+
+      public static void main(String[] args) {
+          stars(3);
+          stars(1);
+          stars(5);
+      }
+  }
+  ---
+  out.equals("***\n*\n*****\n") :: Prints 3, 1 and 5 stars
+  code.contains("static void stars(int") :: `stars` takes an `int`
+out: What does this print?
+  static void twice(int n) {
+      n = n * 2;
+  }
+  main:
+  int n = 5;
+  twice(n);
+  System.out.println(n);
+  ---
+  10
+  0
+  25
+  why: The parameter is a copy. Changing it inside the method does not change the variable outside.
+spot: The method is `static void send(String to, int copies)`. Which calls are wrong?
+  `send("Ana", 2);`
+  * `send(2, "Ana");` :: The order is wrong. The text comes first.
+  * `send("Ana");` :: The second value is missing.
+  `send("Ben", 1 + 1);`
+  * `send("Ana", 2.5);` :: An int parameter cannot take 2.5.
+blank: Complete the method and its call.
+  static void hello([String] name) | int | void
+  hello(["Ana"]); | String | name
+  static void add(int a[,] int b) | ; | +
+? What is the difference between a parameter and an argument? | The parameter is in the head, the argument in the call | They are the same word in two languages | The parameter is always a number, the argument a text | The argument is in the head, the parameter in the call | The argument is the value, and the parameter is the name for it.
+? Inside a method you use a variable of `main`. What happens? | Java does not know it there | It works for numbers only | It always has the value 0 | The method changes it | A variable exists only in its own block. Hand the value over as a parameter.
+
+= Values coming back | Return a result.
+A method can work something out and give it back with `return`. Write the type of the result in place of `void`. The call then **stands for** the result: you can store it, print it or calculate with it.
+play: Use the result of `area` in a calculation.
+  public class Main {
+      static double area(double width, double height) {
+          return width * height;
+      }
+
+      public static void main(String[] args) {
+          double room = area(4, 3.5);
+          System.out.println(room);
+          System.out.println(area(2, 2) + area(1, 5));
+      }
+  }
+`return` also ends the method at once. Every way through the method must reach a return. If one is missing, Java says `missing return statement`.
+py: Write `max3`, which takes three `int` values and returns the largest.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(max3(4, 9, 2));
+      }
+  }
+  ---
+  public class Main {
+      static int max3(int a, int b, int c) {
+          int max = a;
+          if (b > max) {
+              max = b;
+          }
+          if (c > max) {
+              max = c;
+          }
+          return max;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(max3(4, 9, 2));
+      }
+  }
+  ---
+  max3(4, 9, 2) == 9 :: The largest is in the middle
+  max3(7, 1, 2) == 7 :: The largest is first
+  max3(1, 2, 8) == 8 :: The largest is last
+  max3(-5, -2, -9) == -2 :: Works below zero
+  max3(3, 3, 3) == 3 :: Works for equal values
+out: What does this print?
+  static String size(int n) {
+      if (n > 100) {
+          return "large";
+      }
+      if (n > 10) {
+          return "medium";
+      }
+      return "small";
+  }
+  main:
+  System.out.println(size(50) + " " + size(500) + " " + size(5));
+  ---
+  medium medium small
+  small large small
+  medium large
+  why: return ends the method, so no else is needed.
+match: Which head fits the method?
+  tells whether a number is even = `static boolean isEven(int n)`
+  prints a title = `static void title(String s)`
+  gives the average of two numbers = `static double average(double a, double b)`
+  counts the spaces in a text = `static int spaces(String s)`
+py: Write `isEven`, which returns `true` for even numbers. It needs only one line in its block.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(isEven(10));
+      }
+  }
+  ---
+  public class Main {
+      static boolean isEven(int n) {
+          return n % 2 == 0;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(isEven(10));
+      }
+  }
+  ---
+  isEven(10) :: 10 is even
+  !isEven(7) :: 7 is not
+  isEven(0) :: 0 is even
+  isEven(-4) :: -4 is even
+eval: What does each call give?
+  Math.abs(-3) + Math.abs(3) | 0 | -6 | 9
+  "tea".concat("pot") | "tea pot" | 6 | "pottea"
+? What is better for a calculation: print the result inside, or return it? | Return it, then the caller decides what to do | Print it, then the work is finished | Print it and return nothing | It makes no difference which of the two you do | A returned value can be printed, stored, tested or used further.
+? `static int f(int x) { if (x > 0) { return 1; } }` What does Java say? | `missing return statement` | nothing, it is correct | `unreachable statement` | `cannot find symbol` | For x = 0 the method would end without a value.
+
+= One task each | Cut a program into small methods.
+A good method does **one** thing, and its name says what. Then `main` reads like a summary. The details are in the methods, and each of them can be tested on its own.
+play: Read `main` first. You understand the program before you see any detail.
+  public class Main {
+      static double average(int[] a) {
+          double sum = 0;
+          for (int x : a) {
+              sum += x;
+          }
+          return sum / a.length;
+      }
+
+      static int countAbove(int[] a, double limit) {
+          int n = 0;
+          for (int x : a) {
+              if (x > limit) {
+                  n++;
+              }
+          }
+          return n;
+      }
+
+      public static void main(String[] args) {
+          int[] marks = {6, 9, 4, 10};
+          double avg = average(marks);
+          System.out.println("Average: " + avg);
+          System.out.println("Above average: " + countAbove(marks, avg));
+      }
+  }
+sort: Is it a good name for a method?
+  Clear: `countWords` ; `isLeapYear` ; `printReceipt`
+  Unclear: `doIt` ; `method2` ; `stuff`
+py: Write `reverse`, which returns a text backwards, and `isPalindrome`, which returns `true` when a text reads the same in both directions, without caring about capitals. `isPalindrome` should call `reverse`.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(isPalindrome("Level"));
+      }
+  }
+  ---
+  public class Main {
+      static String reverse(String s) {
+          String r = "";
+          for (int i = s.length() - 1; i >= 0; i--) {
+              r += s.charAt(i);
+          }
+          return r;
+      }
+
+      static boolean isPalindrome(String s) {
+          return s.equalsIgnoreCase(reverse(s));
+      }
+
+      public static void main(String[] args) {
+          System.out.println(isPalindrome("Level"));
+      }
+  }
+  ---
+  reverse("abc").equals("cba") :: reverse gives cba for abc
+  reverse("").equals("") :: reverse works for an empty text
+  isPalindrome("Level") :: Level is a palindrome
+  !isPalindrome("Java") :: Java is not
+  isPalindrome("x") :: A single letter is one
+match: What is the gain of each habit?
+  a method does one thing = it is easy to name and to test
+  a repeated block becomes a method = a mistake is fixed in one place
+  values come in as parameters = the method works for other data too
+  the result is returned = the caller decides what happens with it
+order: You find the same five lines in three places. What do you do?
+  Look at what differs between the three places
+  Write a method with these differences as parameters
+  Replace the first place with a call and test
+  Replace the other two places
+  Run all tests again
+? When should you cut a method in two? | When its name would need the word “and” | When it has more than one parameter or result | When it is called more than once | When it returns a boolean | readAndPrintAndSave does three things.
+? What does an array parameter receive? | A reference to the same array | A copy of all the values | Only the first value | The length of the array | If the method changes `a[0]`, the caller sees the change.
+
+= Look back: methods | Write, call and combine methods.
+Two methods may have the **same name** if their parameters differ. That is called **overloading**. Java picks the one that fits the call. You have used it all along: `println` takes a text, a number, or nothing.
+play: Two methods with one name.
+  public class Main {
+      static int area(int side) {
+          return side * side;
+      }
+
+      static int area(int width, int height) {
+          return width * height;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(area(5));
+          System.out.println(area(5, 3));
+      }
+  }
+out: What does this print?
+  static String f(int x) {
+      return "int";
+  }
+  static String f(String x) {
+      return "text";
+  }
+  main:
+  System.out.println(f(5) + " " + f("5") + " " + f(5 + "5"));
+  ---
+  int text int
+  int int int
+  text text text
+  why: 5 + "5" is a text.
+py: Write `clean`, which returns a text without outer spaces and in small letters, and `count`, which returns how often a `char` occurs in a text after cleaning it.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(count("  Banana ", 'a'));
+      }
+  }
+  ---
+  public class Main {
+      static String clean(String s) {
+          return s.trim().toLowerCase();
+      }
+
+      static int count(String s, char wanted) {
+          int n = 0;
+          for (char c : clean(s).toCharArray()) {
+              if (c == wanted) {
+                  n++;
+              }
+          }
+          return n;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(count("  Banana ", 'a'));
+      }
+  }
+  ---
+  clean("  Hi YOU ").equals("hi you") :: clean removes spaces and capitals
+  count("  Banana ", 'a') == 3 :: Banana has 3 a
+  count("Anna", 'a') == 2 :: Anna has 2, the capital counts too
+  count("", 'x') == 0 :: An empty text has none
+match: Which message belongs to which mistake?
+  calling `f("a")` when f takes an int = String cannot be converted to int
+  a path without a result = missing return statement
+  `int x = show();` with a void method = void cannot be converted to int
+  a method with an unknown name = cannot find symbol
+sort: What does the method do with its parameter?
+  Changes what the caller sees: `a[0] = 5;` with `int[] a` ; `Arrays.sort(a);` with `int[] a`
+  Changes only its own copy: `n++;` with `int n` ; `s = s + "!";` with `String s`
+? What makes two methods with the same name legal? | Their parameters differ | Their results differ | Their blocks differ | One of them is void | A different return type alone is not enough.
+? What does the line `return;` do in a void method? | It ends the method at once | It gives back 0 | Java refuses it | It starts the method again | Useful when there is nothing left to do.
+
+= Handing work on | Follow calls through several methods.
+When a method calls another one, it waits. When the other returns, it goes on at the same place. Java remembers all waiting methods on the **call stack**.
+play: Follow the order of the lines.
+  public class Main {
+      static int price(int nights) {
+          System.out.println("price starts");
+          int sum = base(nights) + 20;
+          System.out.println("price ends");
+          return sum;
+      }
+
+      static int base(int nights) {
+          System.out.println("  base works");
+          return nights * 80;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(price(2));
+      }
+  }
+order: In which order do the lines appear when main prints `price(2)`?
+  price starts
+  base works
+  price ends
+  180
+out: What does this print?
+  static int f(int x) {
+      return g(x) + 1;
+  }
+  static int g(int x) {
+      return x * 10;
+  }
+  main:
+  System.out.println(f(g(2)));
+  ---
+  21
+  200
+  210
+  why: g(2) is 20. Then f(20) is g(20) + 1, which is 201.
+py: Write `toMinutes(int hours, int minutes)`, which returns all minutes, and `duration(int h1, int m1, int h2, int m2)`, which returns the minutes between two times of the same day. `duration` should use `toMinutes`.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(duration(9, 50, 11, 5));
+      }
+  }
+  ---
+  public class Main {
+      static int toMinutes(int hours, int minutes) {
+          return hours * 60 + minutes;
+      }
+
+      static int duration(int h1, int m1, int h2, int m2) {
+          return toMinutes(h2, m2) - toMinutes(h1, m1);
+      }
+
+      public static void main(String[] args) {
+          System.out.println(duration(9, 50, 11, 5));
+      }
+  }
+  ---
+  toMinutes(2, 5) == 125 :: 2:05 is 125 minutes
+  duration(9, 50, 11, 5) == 75 :: From 9:50 to 11:05 it is 75
+  duration(8, 0, 8, 0) == 0 :: The same time gives 0
+match: What is it called?
+  the list of waiting methods = the call stack
+  the method that calls = the caller
+  the value that comes back = the result
+  the place where a variable can be used = its scope
+eval: What is the value?
+  Math.max(Math.min(5, 9), 3) | 9 | 3 | 8
+  "a-b-c".replace("-", "").length() | 5 | 2 | "abc"
+  String.valueOf(12).length() + 1 | 13 | 1 | 121
+? An error message lists several methods, one below the other. What is that list? | The calls that led to the error, the newest on top | All methods of the program in order | The methods that are still to run | The methods in which Java found no mistakes at all | It is the call stack at the moment of the error. Start reading at the top.
+? Two methods both have a variable `n`. Is that a problem? | No, each has its own n | Yes, the names must differ | Yes, they share one value | Only if both are ints | Each call has its own variables.
+
+= Methods that call themselves | Understand simple recursion.
+A method may call itself. That is **recursion**. It needs two things: a case that is so small that the answer is known, and a step that makes the problem smaller.
+play: 5! is 5 times 4! and so on, down to 1.
+  public class Main {
+      static int factorial(int n) {
+          if (n <= 1) {
+              return 1;
+          }
+          return n * factorial(n - 1);
+      }
+
+      public static void main(String[] args) {
+          System.out.println(factorial(5));
+      }
+  }
+order: How is `factorial(3)` worked out?
+  factorial(3) needs factorial(2)
+  factorial(2) needs factorial(1)
+  factorial(1) gives 1
+  factorial(2) gives 2
+  factorial(3) gives 6
+py: Write `sum(int n)`, which returns 1 + 2 + ... + n by calling itself. For 0 the result is 0. Use no loop.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(sum(10));
+      }
+  }
+  ---
+  public class Main {
+      static int sum(int n) {
+          if (n == 0) {
+              return 0;
+          }
+          return n + sum(n - 1);
+      }
+
+      public static void main(String[] args) {
+          System.out.println(sum(10));
+      }
+  }
+  ---
+  sum(10) == 55 :: 1 to 10 gives 55
+  sum(1) == 1 :: 1 gives 1
+  sum(0) == 0 :: 0 gives 0
+  !code.contains("for") && !code.contains("while") :: Uses no loop
+out: What does this print?
+  static void down(int n) {
+      if (n == 0) {
+          return;
+      }
+      System.out.print(n + " ");
+      down(n - 1);
+      System.out.print(n + " ");
+  }
+  main:
+  down(2);
+  ---
+  2 1
+  2 2 1 1
+  1 2 2 1
+  why: It prints 2 1 1 2. The second print waits until the inner call has finished.
+spot: Which methods never come to an end?
+  `static int f(int n) { return n == 0 ? 0 : f(n - 1); }` called with 5
+  * `static int g(int n) { return g(n - 1) + 1; }` :: There is no case where it stops.
+  * `static int h(int n) { return n == 0 ? 0 : h(n + 1); }` called with 5 :: n moves away from 0.
+match: Match the word and its meaning.
+  recursion = a method calls itself
+  base case = the small case whose answer is known
+  recursive step = makes the problem smaller
+  StackOverflowError = the calls never stopped
+? Which error do you get when the base case is missing? | StackOverflowError | NullPointerException | missing return statement | ArithmeticException | The list of waiting calls becomes too long.
+? When is recursion a good choice? | When the data is nested, such as folders in folders | When you count from 1 to 10 | When a loop is forbidden in Java | When the program must use as little memory as possible | For simple counting, a loop is clearer.
+
+= Notes for readers | Describe methods and check their input.
+Code is read more often than it is written. A comment of the form `/** ... */` above a method is called **Javadoc**. Editors show it to everyone who uses the method. Say what the method does, not how.
+play: Run it, then change the call so that the check stops the program.
+  public class Main {
+      /**
+       * Gives the price after a discount.
+       *
+       * @param price   the full price, 0 or more
+       * @param percent the discount, from 0 to 100
+       * @return the reduced price
+       */
+      static double reduced(double price, int percent) {
+          if (percent < 0 || percent > 100) {
+              throw new IllegalArgumentException("percent must be 0 to 100, but was " + percent);
+          }
+          return price * (100 - percent) / 100;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(reduced(80, 25));
+      }
+  }
+`throw` stops the method with an error that you choose. It is better to stop at once with a clear message than to go on with a wrong value.
+match: What does each line of Javadoc say?
+  the first sentence = what the method does
+  `@param` = what a parameter means
+  `@return` = what comes back
+  `@throws` = when the method stops with an error
+sort: Is the comment useful?
+  Useful: `// Prices are in cents, so that no digits are lost` ; `// The list starts at 1, as on the printed form`
+  Useless: `i++; // adds 1 to i` ; `// this is a method`
+py: Write `average(int[] a)`, which returns the average as a `double`. For an empty array it throws an `IllegalArgumentException`.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(average(new int[]{3, 4}));
+      }
+  }
+  ---
+  public class Main {
+      /** Gives the average of the values. */
+      static double average(int[] a) {
+          if (a.length == 0) {
+              throw new IllegalArgumentException("no values");
+          }
+          double sum = 0;
+          for (int x : a) {
+              sum += x;
+          }
+          return sum / a.length;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(average(new int[]{3, 4}));
+      }
+  }
+  ---
+  average(new int[]{3, 4}) == 3.5 :: 3 and 4 give 3.5
+  average(new int[]{10}) == 10 :: One value
+  refuses() :: Throws the error for an empty array
+  ---
+  class Probe { static boolean refuses() { try { Main.average(new int[0]); return false; } catch (IllegalArgumentException e) { return true; } } }
+blank: Choose the word.
+  A comment should explain the [reason], because the code already shows the steps. | length | author
+  A wrong argument should be refused [at once]. | never | at the end of the day
+  Javadoc starts with [`/**`]. | `//` | `#`
+? Where should a method check its input? | At the start, before it works with the values | At the end, just before the result is returned | In the last line of main | Only in a comment | Then the message names the real cause.
+? A comment says one thing and the code does another. What is likely? | The code was changed and the comment was not | The compiler will repair the comment for you | Comments run first | The comment wins at run time | Keep comments few and true.
+
+= Many arguments at once | Use varargs and choose good parameters.
+Three dots after the type let a method take any number of values. Inside the method they are an array.
+play: Call `total` with more values, and with none.
+  public class Main {
+      static int total(int... numbers) {
+          int sum = 0;
+          for (int n : numbers) {
+              sum += n;
+          }
+          return sum;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(total(1, 2, 3));
+          System.out.println(total());
+          System.out.println(total(new int[]{10, 20}));
+      }
+  }
+out: What does this print?
+  static String join(String sep, String... parts) {
+      String r = "";
+      for (int i = 0; i < parts.length; i++) {
+          r += (i == 0 ? "" : sep) + parts[i];
+      }
+      return r;
+  }
+  main:
+  System.out.println(join("+", "a", "b", "c") + join("-"));
+  ---
+  +a+b+c
+  a+b+c-
+  a+b+c+
+  why: The first text is the separator. The second call has no parts, so it gives an empty text.
+py: Write `smallest(int first, int... rest)`, which returns the smallest of all its values. Because of `first`, it can never be called without a value.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(smallest(7, 3, 9));
+      }
+  }
+  ---
+  public class Main {
+      static int smallest(int first, int... rest) {
+          int min = first;
+          for (int x : rest) {
+              min = Math.min(min, x);
+          }
+          return min;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(smallest(7, 3, 9));
+      }
+  }
+  ---
+  smallest(7, 3, 9) == 3 :: 7, 3, 9 gives 3
+  smallest(4) == 4 :: A single value
+  smallest(-1, 5, -8, 2) == -8 :: Works below zero
+match: Which head is right for the job?
+  any number of texts = `void printAll(String... lines)`
+  exactly two numbers = `int add(int a, int b)`
+  at least one number = `int max(int first, int... rest)`
+  one table of numbers = `int sumAll(int[][] table)`
+spot: Which calls or heads are hard to read or wrong?
+  `book("Ana", 3);`
+  * `book("Ana", true, false, true, 3);` :: Nobody can tell what the three booleans mean.
+  * `static void f(int... a, String s)` :: The dots may only stand at the last parameter, so Java refuses this.
+  `static void f(String s, int... a)`
+sort: Is varargs a good idea here?
+  Yes: a method that adds any number of values ; a method that prints all the names it is given
+  No: the width and the height of a rectangle ; a user name and a password
+? A method needs seven parameters. What does that suggest? | Some of them belong together in a class | The method should be void | Java allows only five | The names of the parameters are too short | You will write such classes next week.
+? What is `numbers` inside `total(int... numbers)`? | An array of int | A single int | A text with commas | A list of arguments that cannot be read | So `numbers.length` tells how many there are.
+
+= Look back: programs made of methods | Plan and write a program with several methods.
+Start with `main` and write it as if all the methods already existed. Then write them one by one. This is called working from the **top down**.
+play: A simple quiz. Add a question.
+  in: paris ; 8
+  import java.util.Scanner;
+
+  public class Main {
+      static boolean ask(Scanner in, String question, String answer) {
+          System.out.println(question);
+          boolean right = in.nextLine().trim().equalsIgnoreCase(answer);
+          System.out.println(right ? "Right!" : "No, it is " + answer + ".");
+          return right;
+      }
+
+      public static void main(String[] args) {
+          Scanner in = new Scanner(System.in);
+          int points = 0;
+          if (ask(in, "Capital of France?", "Paris")) {
+              points++;
+          }
+          if (ask(in, "How many legs has a spider?", "8")) {
+              points++;
+          }
+          System.out.println(points + " of 2");
+      }
+  }
+order: Work from the top down.
+  Write main as a list of calls
+  Write empty methods with the right heads
+  Fill the first method and test it
+  Fill the others one after the other
+  Read the whole program once more and improve the names
+py: Write three methods: `isValid(String s)` returns `true` if the text has exactly 5 characters and all are digits. `digitSum(String s)` adds up the digits. `check(String s)` returns `invalid` for a wrong text, `good` if the digit sum can be divided by 10, and `bad` otherwise.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(check("12340"));
+      }
+  }
+  ---
+  public class Main {
+      static boolean isValid(String s) {
+          if (s.length() != 5) {
+              return false;
+          }
+          for (char c : s.toCharArray()) {
+              if (!Character.isDigit(c)) {
+                  return false;
+              }
+          }
+          return true;
+      }
+
+      static int digitSum(String s) {
+          int sum = 0;
+          for (char c : s.toCharArray()) {
+              sum += c - '0';
+          }
+          return sum;
+      }
+
+      static String check(String s) {
+          if (!isValid(s)) {
+              return "invalid";
+          }
+          return digitSum(s) % 10 == 0 ? "good" : "bad";
+      }
+
+      public static void main(String[] args) {
+          System.out.println(check("12340"));
+      }
+  }
+  ---
+  isValid("12340") && !isValid("1234") && !isValid("12a40") :: isValid accepts only five digits
+  digitSum("12340") == 10 :: 1 + 2 + 3 + 4 + 0 is 10
+  check("12340").equals("good") :: 12340 is good
+  check("12345").equals("bad") :: 12345 is bad
+  check("x").equals("invalid") :: x is invalid
+match: Which method should call which?
+  `main` = calls the large steps of the program
+  `check` = calls isValid and digitSum
+  `isValid` = calls only methods of the library
+  a method without calls = does one small calculation itself
+out: What does this print?
+  static int f(int n) {
+      return n < 3 ? n : f(n - 2) + 1;
+  }
+  main:
+  System.out.println(f(7));
+  ---
+  7
+  3
+  1
+  why: f(7) is f(5) + 1, f(5) is f(3) + 1, f(3) is f(1) + 1, and f(1) is 1. Together that is 4.
+? What is the main gain of working from the top down? | You see early which methods you need | The program runs faster | You need no tests | main becomes longer than everything else | The plan is checked before you write the details.
+? Why does `ask` return a boolean and not print the points? | So that main can count and decide | Because methods may print only once | Because Scanner needs it | Because boolean is the smallest type | Each method keeps to its own task.
+
+= Classes and objects | Describe a thing with its own type.
+A **class** describes a kind of thing: which data it has and what it can do. An **object** is one such thing. `Book` is a class, and the book on your table is an object. The data of an object are its **fields**.
+play: Create a third book and print it.
+  class Book {
+      String title;
+      int pages;
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Book a = new Book();
+          a.title = "Rivers";
+          a.pages = 210;
+          Book b = new Book();
+          b.title = "Birds";
+          b.pages = 95;
+          System.out.println(a.title + ": " + a.pages);
+          System.out.println(b.title + ": " + b.pages);
+      }
+  }
+match: Name the parts.
+  `class Book` = describes what every book has
+  `new Book()` = creates one book
+  `a.title` = the title of the book a
+  `Book a` = a variable that can refer to a book
+sort: Class or object?
+  Class: the plan of a house type ; the form for an address, still empty ; `Dog`
+  Object: the house at 5 Oak Street ; the address of your school ; `new Dog()`
+py: Write a class `Song` with the fields `title` (a text) and `seconds` (a whole number). In `main`, create a song `Rain` with 185 seconds and print it as `Rain 3:05`.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+
+      }
+  }
+  ---
+  class Song {
+      String title;
+      int seconds;
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Song s = new Song();
+          s.title = "Rain";
+          s.seconds = 185;
+          System.out.printf("%s %d:%02d%n", s.title, s.seconds / 60, s.seconds % 60);
+      }
+  }
+  ---
+  out.trim().equals("Rain 3:05") :: Prints Rain 3:05
+  title().equals("x") && seconds() == 7 :: `Song` has the fields `title` and `seconds`
+  ---
+  class Probe { static Song s = new Song(); static String title() { s.title = "x"; return s.title; } static int seconds() { s.seconds = 7; return s.seconds; } }
+out: What does this print?
+  class Box {
+      int n;
+  }
+  public class Main {
+      public static void main(String[] args) {
+          Box a = new Box();
+          Box b = a;
+          b.n = 5;
+          Box c = new Box();
+          System.out.println(a.n + " " + c.n);
+      }
+  }
+  ---
+  0 0
+  5 5
+  0 5
+  why: a and b are the same object. c is a new one, and its field starts at 0.
+? How many objects does `Book x = new Book(); Book y = x;` create? | One | Two | None | It depends on the fields | Only `new` creates an object.
+? A field was never set. What does it hold? | 0, false or null, depending on its type | A random value that changes each time | The value of the last object | Nothing, reading it is refused | That is different from variables in a method, which must be set first.
+
+= Methods of an object | Let objects do things with their own data.
+Methods inside a class work with the fields of the object they are called on. They have **no** `static`, because they belong to each object.
+play: Let the second counter count as well.
+  class Counter {
+      int value;
+
+      void up() {
+          value++;
+      }
+
+      void reset() {
+          value = 0;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Counter visitors = new Counter();
+          Counter cars = new Counter();
+          visitors.up();
+          visitors.up();
+          cars.up();
+          System.out.println(visitors.value + " visitors, " + cars.value + " car");
+      }
+  }
+match: Who does the work?
+  `visitors.up()` = raises the value of visitors only
+  `cars.value` = reads the field of cars
+  `Counter.up()` = is refused, because no object is named
+  `Math.max(1, 2)` = is called on the class, since max is static
+py: Write a class `Lamp` with a field `boolean on`, a method `press()` that switches between on and off, and a method `state()` that returns `on` or `off` as a text.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Lamp desk = new Lamp();
+          desk.press();
+          System.out.println(desk.state());
+      }
+  }
+  ---
+  class Lamp {
+      boolean on;
+
+      void press() {
+          on = !on;
+      }
+
+      String state() {
+          return on ? "on" : "off";
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Lamp desk = new Lamp();
+          desk.press();
+          System.out.println(desk.state());
+      }
+  }
+  ---
+  pressed(0).equals("off") :: A new lamp is off
+  pressed(1).equals("on") :: One press switches it on
+  pressed(2).equals("off") :: Two presses switch it off
+  ---
+  class Probe { static String pressed(int n) { Lamp l = new Lamp(); for (int i = 0; i < n; i++) l.press(); return l.state(); } }
+out: What does this print?
+  class Tank {
+      int liters;
+      void fill(int n) {
+          liters += n;
+          if (liters > 50) {
+              liters = 50;
+          }
+      }
+  }
+  public class Main {
+      public static void main(String[] args) {
+          Tank t = new Tank();
+          t.fill(30);
+          t.fill(30);
+          System.out.println(t.liters);
+      }
+  }
+  ---
+  60
+  30
+  0
+  why: The method looks after the limit, so the tank never holds more than 50.
+sort: Should the method be static?
+  Static: `max(a, b)` of two numbers ; turn kilometers into miles
+  Belongs to an object: the balance of one account ; whether this lamp is on ; the age of this person
+? In `main` you write `up();` and get “non-static method cannot be referenced from a static context”. What is missing? | The object that should do it | The word void | A return value for the method | An import | Write `visitors.up();`.
+? Why is `t.fill(30)` better than `t.liters += 30`? | The method can check the limit | It is shorter | Fields cannot be changed | It uses less memory | The rule stands in one place, and every caller follows it.
+
+= Constructors | Give each object its values from the start.
+A **constructor** runs when an object is created. It has the name of the class and no return type. Inside it, `this.title` means the field of the new object, and `title` means the parameter.
+play: Try `new Book("Trees")` and read the message. Then add the missing value.
+  class Book {
+      String title;
+      int pages;
+
+      Book(String title, int pages) {
+          this.title = title;
+          this.pages = pages;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Book b = new Book("Rivers", 210);
+          System.out.println(b.title + ", " + b.pages + " pages");
+      }
+  }
+> As soon as you write a constructor, the empty `new Book()` no longer exists. That is good: no book can be created without its title.
+match: What does each one mean?
+  `this.title` = the field of this object
+  `title` inside the constructor = the parameter
+  `Book(String title)` in the class = a constructor
+  `new Book("Sea")` = creates a book and runs the constructor
+py: Write a class `Rectangle` with the `double` fields `width` and `height`, a constructor for both, and the methods `area()` and `isSquare()`.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Rectangle r = new Rectangle(3, 2.5);
+          System.out.println(r.area());
+      }
+  }
+  ---
+  class Rectangle {
+      double width;
+      double height;
+
+      Rectangle(double width, double height) {
+          this.width = width;
+          this.height = height;
+      }
+
+      double area() {
+          return width * height;
+      }
+
+      boolean isSquare() {
+          return width == height;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Rectangle r = new Rectangle(3, 2.5);
+          System.out.println(r.area());
+      }
+  }
+  ---
+  new Rectangle(3, 2.5).area() == 7.5 :: 3 by 2.5 has the area 7.5
+  new Rectangle(4, 4).isSquare() :: 4 by 4 is a square
+  !new Rectangle(4, 5).isSquare() :: 4 by 5 is not
+out: The author forgot `this`. What does it print?
+  class Cup {
+      int size;
+      Cup(int size) {
+          size = size;
+      }
+  }
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new Cup(3).size);
+      }
+  }
+  ---
+  3
+  null
+  6
+  why: size = size gives the parameter its own value. The field stays 0. It must be this.size = size.
+spot: Find the mistakes in a class named `Dog`.
+  `Dog(String name) { this.name = name; }`
+  * `void Dog(String name) { this.name = name; }` :: With void it is a normal method, not a constructor.
+  * `dog(String name) { this.name = name; }` :: The name must be written exactly like the class.
+  `Dog() { this.name = "unknown"; }`
+order: What happens at `new Book("Rivers", 210)`?
+  Java makes room for a new book
+  The fields start with 0 and null
+  The constructor gets the two values
+  The constructor fills the fields
+  The variable receives the reference to the book
+? May a class have several constructors? | Yes, if their parameters differ | No, each class has exactly one | Yes, if their names differ | Only if one is static | It is overloading again. One can call another with `this(...)`.
+? What is the purpose of a constructor? | To make sure that an object starts complete | To delete the old objects of this class first | To print the object | To name the class | After `new`, the object is ready to use.
+
+= Objects as text | Write toString and use arrays of objects.
+If you print an object, Java calls its method `toString()`. Without your own version you get something like `Book@1b2c3d`. Write one, and every `println` shows something useful.
+play: Add a fourth city.
+  class City {
+      String name;
+      int people;
+
+      City(String name, int people) {
+          this.name = name;
+          this.people = people;
+      }
+
+      @Override
+      public String toString() {
+          return name + " (" + people + ")";
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          City[] cities = {new City("Oslo", 717000), new City("Lima", 10092000), new City("Bergen", 291000)};
+          City largest = cities[0];
+          for (City c : cities) {
+              System.out.println(c);
+              if (c.people > largest.people) {
+                  largest = c;
+              }
+          }
+          System.out.println("Largest: " + largest);
+      }
+  }
+`@Override` says: this method replaces one that already exists. If you misspell the name, Java tells you.
+match: What does each line do?
+  `System.out.println(c)` = prints the text that toString gives
+  `"City: " + c` = also uses toString
+  `@Override` = asks Java to check that a method is really replaced
+  `City[] cities` = a row of references to cities
+py: Write a class `Product` with `name` and `cents` (a whole number), a constructor, and a `toString` that gives for example `Tea $3.05`. Then print every product of the array in `main` that costs less than 5 dollars.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Product[] all = {new Product("Tea", 305), new Product("Kettle", 2999), new Product("Cup", 499)};
+
+      }
+  }
+  ---
+  class Product {
+      String name;
+      int cents;
+
+      Product(String name, int cents) {
+          this.name = name;
+          this.cents = cents;
+      }
+
+      @Override
+      public String toString() {
+          return String.format("%s $%d.%02d", name, cents / 100, cents % 100);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Product[] all = {new Product("Tea", 305), new Product("Kettle", 2999), new Product("Cup", 499)};
+          for (Product p : all) {
+              if (p.cents < 500) {
+                  System.out.println(p);
+              }
+          }
+      }
+  }
+  ---
+  new Product("Tea", 305).toString().equals("Tea $3.05") :: Tea is shown as Tea $3.05
+  new Product("Kettle", 2999).toString().equals("Kettle $29.99") :: Kettle as Kettle $29.99
+  out.equals("Tea $3.05\nCup $4.99\n") :: Prints Tea and Cup
+out: What does this print?
+  class P {
+      int x;
+      P(int x) {
+          this.x = x;
+      }
+      public String toString() {
+          return "<" + x + ">";
+      }
+  }
+  public class Main {
+      public static void main(String[] args) {
+          P[] a = {new P(1), new P(2)};
+          a[0] = a[1];
+          a[1].x = 9;
+          System.out.println(a[0] + "" + a[1]);
+      }
+  }
+  ---
+  <1><9>
+  <2><9>
+  <1><2>
+  why: After a[0] = a[1] both places refer to the same object.
+order: Find the largest object of an array.
+  Take the first object as the largest so far
+  Go through all objects
+  Compare the field that matters
+  Remember the object, not only the number
+  Print the object you remembered
+? `City[] c = new City[3];` How many cities are there? | None, only three empty places | Three cities without names | One city | Three cities with the name null | Each place holds null until you put an object there.
+? Why are the prices stored in cents? | Whole numbers are exact, doubles are not | Cents are shorter to type | printf cannot print doubles | Java has no type for money amounts with a point | `0.1 + 0.2` gives `0.30000000000000004` with double.
+
+= Look back: your first classes | Model something with fields, constructor and methods.
+play: A to-do list, built from two classes. Add a method `remaining()` that counts the open tasks.
+  class Task {
+      String text;
+      boolean done;
+
+      Task(String text) {
+          this.text = text;
+      }
+
+      void finish() {
+          done = true;
+      }
+
+      @Override
+      public String toString() {
+          return (done ? "[x] " : "[ ] ") + text;
+      }
+  }
+
+  class TaskList {
+      Task[] tasks = new Task[10];
+      int count;
+
+      void add(String text) {
+          tasks[count] = new Task(text);
+          count++;
+      }
+
+      void print() {
+          for (int i = 0; i < count; i++) {
+              System.out.println((i + 1) + ". " + tasks[i]);
+          }
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          TaskList list = new TaskList();
+          list.add("Water the plants");
+          list.add("Call the school");
+          list.tasks[0].finish();
+          list.print();
+      }
+  }
+sort: You model a library. Field or method?
+  Field: the title of a book ; whether it is lent out ; the number of pages
+  Method: lend the book ; give it back ; tell whether it is longer than 300 pages
+order: How do you design a class?
+  Name the thing that you want to describe
+  List what one such thing knows: the fields
+  List what it can do: the methods
+  Decide what it needs from the start: the constructor
+  Create one object and try it
+py: Write a class `Timer` that starts with a number of seconds. `tick()` takes one away but never goes below 0. `finished()` returns whether it has reached 0. `toString()` gives minutes and seconds, such as `1:05`.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Timer t = new Timer(65);
+          t.tick();
+          System.out.println(t);
+      }
+  }
+  ---
+  class Timer {
+      int seconds;
+
+      Timer(int seconds) {
+          this.seconds = seconds;
+      }
+
+      void tick() {
+          if (seconds > 0) {
+              seconds--;
+          }
+      }
+
+      boolean finished() {
+          return seconds == 0;
+      }
+
+      @Override
+      public String toString() {
+          return String.format("%d:%02d", seconds / 60, seconds % 60);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Timer t = new Timer(65);
+          t.tick();
+          System.out.println(t);
+      }
+  }
+  ---
+  new Timer(65).toString().equals("1:05") :: 65 seconds are 1:05
+  after(2, 1).equals("0:01 false") :: 2 seconds, one tick
+  after(2, 5).equals("0:00 true") :: It stops at 0
+  ---
+  class Probe { static String after(int s, int n) { Timer t = new Timer(s); for (int i = 0; i < n; i++) t.tick(); return t + " " + t.finished(); } }
+match: Which mistake causes which message?
+  `new Task()` when the constructor needs a text = actual and formal argument lists differ in length
+  `list.tasks[5].finish()` with two tasks = NullPointerException
+  `Task.finish()` = non-static method cannot be referenced from a static context
+  `task.Done` = cannot find symbol
+out: What does this print?
+  class A {
+      int n = 1;
+      A twice() {
+          n *= 2;
+          return this;
+      }
+  }
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(new A().twice().twice().twice().n);
+      }
+  }
+  ---
+  2
+  6
+  1
+  why: twice() gives back the same object, so the calls can be chained: 2, 4, 8.
+? Two arrays with the same index for the same person: what replaces them? | One array of objects | Three arrays | A longer index | A static method | Name and time move into one class, such as Runner.
+
+= Private fields | Protect the data of an object.
+If everyone can change a field, no rule is safe. With `private`, only the class itself can reach it. Others use the methods, and the methods check the rules. This is called **encapsulation**.
+play: Try `a.balance = -100;` in `main` and read the message.
+  class Account {
+      private double balance;
+
+      void deposit(double amount) {
+          if (amount <= 0) {
+              throw new IllegalArgumentException("The amount must be above 0");
+          }
+          balance += amount;
+      }
+
+      boolean withdraw(double amount) {
+          if (amount <= 0 || amount > balance) {
+              return false;
+          }
+          balance -= amount;
+          return true;
+      }
+
+      double getBalance() {
+          return balance;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Account a = new Account();
+          a.deposit(50);
+          System.out.println(a.withdraw(80));
+          System.out.println(a.withdraw(20));
+          System.out.println(a.getBalance());
+      }
+  }
+match: What does each word allow?
+  `private` = only code of the same class
+  `public` = code from everywhere
+  a getter such as `getBalance()` = reading, but not changing
+  no setter = the value cannot be changed from outside
+py: Write a class `Thermostat` with a private `int` field that starts at 20. `warmer()` adds 1 and `colder()` takes 1 away, but it always stays between 10 and 30. `getDegrees()` returns the value.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Thermostat t = new Thermostat();
+          t.warmer();
+          System.out.println(t.getDegrees());
+      }
+  }
+  ---
+  class Thermostat {
+      private int degrees = 20;
+
+      void warmer() {
+          if (degrees < 30) {
+              degrees++;
+          }
+      }
+
+      void colder() {
+          if (degrees > 10) {
+              degrees--;
+          }
+      }
+
+      int getDegrees() {
+          return degrees;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Thermostat t = new Thermostat();
+          t.warmer();
+          System.out.println(t.getDegrees());
+      }
+  }
+  ---
+  go(0, 0) == 20 :: Starts at 20
+  go(3, 1) == 22 :: Three up and one down gives 22
+  go(50, 0) == 30 :: Never above 30
+  go(0, 50) == 10 :: Never below 10
+  code.contains("private int") :: The field is private
+  ---
+  class Probe { static int go(int up, int down) { Thermostat t = new Thermostat(); for (int i = 0; i < up; i++) t.warmer(); for (int i = 0; i < down; i++) t.colder(); return t.getDegrees(); } }
+sort: Should others be able to change it directly?
+  Keep it private: the balance of an account ; the number of items in a list ; the age that is worked out from a birth date
+  A method with a check: a new e-mail address ; the speed of a machine with a limit
+? What is the gain when a field is private? | The rules stand in one place and cannot be avoided | The program uses less memory | The field becomes faster to read | The field can no longer be changed, not even by the class | If a balance is ever wrong, only this class can be the cause.
+? Does every field need a getter and a setter? | No, only what others really need | Yes, Java requires both | Only number fields need them | Yes, otherwise the field is lost | A class with a setter for everything protects nothing.
+? You change a private field from `double` to `long` cents. Who notices? | Nobody outside, if the methods stay the same | Every class that uses the object | Only main, because the object is created there | The program must be written again | That freedom is the second gain.
+
+= Values that never change | Use final fields and immutable objects.
+A `final` field gets its value in the constructor and then never changes. If all fields are final, the object is **immutable**. Such objects are simple: nobody can change them behind your back. `String` works like this.
+play: `plus` gives a new object. The old one stays as it is.
+  class Money {
+      private final long cents;
+
+      Money(long cents) {
+          this.cents = cents;
+      }
+
+      Money plus(Money other) {
+          return new Money(cents + other.cents);
+      }
+
+      @Override
+      public String toString() {
+          return String.format("$%d.%02d", cents / 100, cents % 100);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Money a = new Money(250);
+          Money b = a.plus(new Money(199));
+          System.out.println(a);
+          System.out.println(b);
+      }
+  }
+`other.cents` is allowed although the field is private: private means private to the class, not to the single object.
+out: What does this print?
+  String s = "sea";
+  String t = s;
+  t = t.toUpperCase();
+  System.out.println(s + t);
+  ---
+  SEASEA
+  seasea
+  SEAsea
+  why: toUpperCase gives a new text. s still refers to the old one.
+py: Write an immutable class `Point` with two final `int` fields, a constructor, the methods `getX()` and `getY()`, and `move(int dx, int dy)`, which returns a **new** point.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Point p = new Point(1, 2);
+          Point q = p.move(3, 0);
+          System.out.println(p.getX() + " " + q.getX());
+      }
+  }
+  ---
+  class Point {
+      private final int x;
+      private final int y;
+
+      Point(int x, int y) {
+          this.x = x;
+          this.y = y;
+      }
+
+      int getX() {
+          return x;
+      }
+
+      int getY() {
+          return y;
+      }
+
+      Point move(int dx, int dy) {
+          return new Point(x + dx, y + dy);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Point p = new Point(1, 2);
+          Point q = p.move(3, 0);
+          System.out.println(p.getX() + " " + q.getX());
+      }
+  }
+  ---
+  new Point(1, 2).move(3, -1).getX() == 4 :: move changes x
+  new Point(1, 2).move(3, -1).getY() == 1 :: move changes y
+  same() :: The old point stays as it was
+  code.contains("final int") :: The fields are final
+  ---
+  class Probe { static boolean same() { Point p = new Point(1, 2); p.move(5, 5); return p.getX() == 1 && p.getY() == 2; } }
+match: What does `final` mean here?
+  `final int x = 5;` = a variable that keeps its value
+  `private final int x;` = a field that the constructor sets once
+  `final int[] a` = the name always means this array, but its values can change
+  `static final int MAX = 10;` = a constant of the class
+sort: Immutable or not?
+  Immutable: an amount of money ; a date ; a color
+  Changes during its life: a shopping cart ; a game in progress ; a bank account
+spot: Which lines does Java refuse, if `x` is a final field?
+  `this.x = x;` in the constructor
+  * `x++;` in a method :: The field already has its value.
+  `return new Point(x + 1, y);` in a method
+  * a constructor that never sets `x` :: Then x might not have been initialized.
+? You hand an immutable object to another method. What can it do to your object? | Read it, but not change it | Change it, if it is fast | Delete it | Change only the private fields | So you can share it without making a copy.
+? What does `a.plus(b);` do alone on a line? | The new object is created and lost | a is changed | b is changed | Java refuses the line because of its result | Store the result: `a = a.plus(b);`
+
+= Shared by all objects | Use static fields and equals.
+A `static` field exists **once** for the whole class, not once per object. It is right for constants and for counting all objects.
+play: Each ticket gets its own number. Create more of them.
+  class Ticket {
+      private static int next = 1;
+      private final int number;
+
+      Ticket() {
+          number = next;
+          next++;
+      }
+
+      int getNumber() {
+          return number;
+      }
+
+      static int sold() {
+          return next - 1;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Ticket a = new Ticket();
+          Ticket b = new Ticket();
+          System.out.println(a.getNumber() + " " + b.getNumber());
+          System.out.println("Sold: " + Ticket.sold());
+      }
+  }
+Two objects with the same data are not equal for Java, unless you say so. For that you write `equals`. In Stage 2, records will do it for you.
+play: Remove the method `equals` and run it again.
+  class Card {
+      private final String suit;
+      private final int value;
+
+      Card(String suit, int value) {
+          this.suit = suit;
+          this.value = value;
+      }
+
+      @Override
+      public boolean equals(Object o) {
+          return o instanceof Card c && suit.equals(c.suit) && value == c.value;
+      }
+
+      @Override
+      public int hashCode() {
+          return suit.hashCode() * 31 + value;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Card a = new Card("hearts", 7);
+          Card b = new Card("hearts", 7);
+          System.out.println(a == b);
+          System.out.println(a.equals(b));
+      }
+  }
+sort: Static or one per object?
+  Static: the highest number of players allowed ; how many objects were created ; the value of pi
+  One per object: the name of a player ; the points of a player ; the color of a car
+match: What does each one ask or mean?
+  `a == b` = is it the same object?
+  `a.equals(b)` = do they count as equal?
+  `o instanceof Card c` = is o a card? If so, call it c
+  `hashCode` = a number that must be the same for equal objects
+py: Write a class `Robot` with a name. Every robot also gets a number, counting from 1. `toString()` gives for example `R2 Bolt`. The static method `built()` returns how many robots exist.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Robot a = new Robot("Zip");
+          Robot b = new Robot("Bolt");
+          System.out.println(b + " of " + Robot.built());
+      }
+  }
+  ---
+  class Robot {
+      private static int count;
+      private final int number;
+      private final String name;
+
+      Robot(String name) {
+          count++;
+          this.number = count;
+          this.name = name;
+      }
+
+      static int built() {
+          return count;
+      }
+
+      @Override
+      public String toString() {
+          return "R" + number + " " + name;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Robot a = new Robot("Zip");
+          Robot b = new Robot("Bolt");
+          System.out.println(b + " of " + Robot.built());
+      }
+  }
+  ---
+  out.trim().equals("R2 Bolt of 2") :: Prints R2 Bolt of 2
+  three().endsWith("3") :: The third robot is counted
+  ---
+  class Probe { static String three() { int n = Robot.built(); new Robot("a"); new Robot("b"); new Robot("c"); return "" + (Robot.built() - n); } }
+out: What does this print?
+  class C {
+      static int a;
+      int b;
+      C() {
+          a++;
+          b++;
+      }
+  }
+  public class Main {
+      public static void main(String[] args) {
+          new C();
+          new C();
+          C c = new C();
+          System.out.println(C.a + " " + c.b);
+      }
+  }
+  ---
+  3 3
+  1 1
+  1 3
+  why: a is shared and was raised three times. Each object has its own b.
+? You write your own `equals`. What belongs to it? | A `hashCode` that fits | A `toString` that fits | A static counter | A second constructor | Collections such as HashMap use both.
+? Why should most fields **not** be static? | All objects would share one value | Static fields are slow | Static fields cannot be changed | They cannot be private | The name of one person would be the name of all.
+
+= Objects working together | Build a program from several classes.
+Real programs consist of many objects that ask each other for things. A field can hold another object: an order **has** a customer and **has** items.
+play: Follow the calls from `Order` to `Item`.
+  class Item {
+      private final String name;
+      private final int cents;
+      private final int count;
+
+      Item(String name, int cents, int count) {
+          this.name = name;
+          this.cents = cents;
+          this.count = count;
+      }
+
+      int total() {
+          return cents * count;
+      }
+
+      @Override
+      public String toString() {
+          return count + " x " + name;
+      }
+  }
+
+  class Order {
+      private final String customer;
+      private final Item[] items;
+
+      Order(String customer, Item... items) {
+          this.customer = customer;
+          this.items = items;
+      }
+
+      int total() {
+          int sum = 0;
+          for (Item i : items) {
+              sum += i.total();
+          }
+          return sum;
+      }
+
+      void print() {
+          System.out.println("Order for " + customer);
+          for (Item i : items) {
+              System.out.println("  " + i);
+          }
+          System.out.printf("  $%.2f%n", total() / 100.0);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Order o = new Order("Mona", new Item("bread", 320, 2), new Item("milk", 150, 1));
+          o.print();
+      }
+  }
+match: Which class should answer the question?
+  What does this line cost? = `Item`
+  What does everything together cost? = `Order`
+  What is the customer's address? = `Customer`
+  How many items of this kind are in stock? = `Stock`
+py: Use the class `Player`. Write a class `Team` with a constructor `Team(String name, Player... players)`, a method `total()` that adds all points, and `best()` that returns the player with the most points.
+  class Player {
+      private final String name;
+      private final int points;
+
+      Player(String name, int points) {
+          this.name = name;
+          this.points = points;
+      }
+
+      String getName() {
+          return name;
+      }
+
+      int getPoints() {
+          return points;
+      }
+  }
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Team t = new Team("Blue", new Player("Ana", 12), new Player("Ben", 20));
+          System.out.println(t.total() + " " + t.best().getName());
+      }
+  }
+  ---
+  class Player {
+      private final String name;
+      private final int points;
+
+      Player(String name, int points) {
+          this.name = name;
+          this.points = points;
+      }
+
+      String getName() {
+          return name;
+      }
+
+      int getPoints() {
+          return points;
+      }
+  }
+
+  class Team {
+      private final String name;
+      private final Player[] players;
+
+      Team(String name, Player... players) {
+          this.name = name;
+          this.players = players;
+      }
+
+      int total() {
+          int sum = 0;
+          for (Player p : players) {
+              sum += p.getPoints();
+          }
+          return sum;
+      }
+
+      Player best() {
+          Player best = players[0];
+          for (Player p : players) {
+              if (p.getPoints() > best.getPoints()) {
+                  best = p;
+              }
+          }
+          return best;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Team t = new Team("Blue", new Player("Ana", 12), new Player("Ben", 20));
+          System.out.println(t.total() + " " + t.best().getName());
+      }
+  }
+  ---
+  out.trim().equals("32 Ben") :: Prints 32 Ben
+  new Team("x", new Player("a", 5)).total() == 5 :: Works for one player
+  new Team("x", new Player("a", 9), new Player("b", 3), new Player("c", 4)).best().getName().equals("a") :: The best can be the first
+sort: Does it **have** one, or is it only a value?
+  Has another object: an order and its customer ; a car and its engine ; a school class and its pupils
+  A simple value: the color of a car as text ; the age of a pupil ; whether an order is paid
+order: What happens in `o.print()`?
+  The customer's name is printed
+  Each item is printed through its `toString`
+  `total()` of the order is called
+  The order asks each item for its `total()`
+  The sum is printed
+? `main` calculates the price of an order out of its items. What is wrong with that? | The work belongs to Order, which knows its items | main may not use loops | Prices must be static | Nothing, main should do as much as possible itself | Ask the object that has the data.
+? `Order` has the field `Item[] items`. Why does it call `i.total()` and not multiply itself? | Then only Item needs to know how a line is priced | Multiplying is not allowed in Order | A call is always shorter than reading two fields | Item is faster | If a discount per item comes later, only Item changes.
+
+= Look back: a small system of objects | Finish Stage 1 with a complete program.
+You now know the core of Java: values, decisions, loops, arrays, methods and classes. This lesson uses all of it.
+play: A library desk. Read the three classes, then add a method that counts the free books.
+  class Book {
+      private final String title;
+      private String reader;
+
+      Book(String title) {
+          this.title = title;
+      }
+
+      String getTitle() {
+          return title;
+      }
+
+      boolean isFree() {
+          return reader == null;
+      }
+
+      void lendTo(String reader) {
+          if (!isFree()) {
+              throw new IllegalStateException(title + " is already lent to " + this.reader);
+          }
+          this.reader = reader;
+      }
+
+      void giveBack() {
+          reader = null;
+      }
+
+      @Override
+      public String toString() {
+          return title + (isFree() ? " (free)" : " (" + reader + ")");
+      }
+  }
+
+  class Library {
+      private final Book[] books;
+
+      Library(Book... books) {
+          this.books = books;
+      }
+
+      Book find(String title) {
+          for (Book b : books) {
+              if (b.getTitle().equalsIgnoreCase(title)) {
+                  return b;
+              }
+          }
+          return null;
+      }
+
+      void print() {
+          for (Book b : books) {
+              System.out.println(b);
+          }
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Library lib = new Library(new Book("Rivers"), new Book("Birds"), new Book("Stars"));
+          lib.find("birds").lendTo("Omar");
+          lib.print();
+          Book missing = lib.find("Trees");
+          System.out.println(missing == null ? "Not found" : missing.toString());
+      }
+  }
+match: Which idea is used where?
+  `private String reader` = encapsulation
+  `isFree()` = a question that others may ask
+  `throw new IllegalStateException(...)` = refuses an action that makes no sense now
+  `return null` in `find` = says that nothing was found
+py: Write the class `Parking` for a car park with a fixed number of places. `enter()` returns `true` and takes a place if one is free, otherwise `false`. `leave()` frees a place, and throws an `IllegalStateException` if the car park is empty. `free()` returns the number of free places.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Parking p = new Parking(2);
+          System.out.println(p.enter() + " " + p.enter() + " " + p.enter());
+          p.leave();
+          System.out.println(p.free());
+      }
+  }
+  ---
+  class Parking {
+      private final int places;
+      private int cars;
+
+      Parking(int places) {
+          this.places = places;
+      }
+
+      boolean enter() {
+          if (cars == places) {
+              return false;
+          }
+          cars++;
+          return true;
+      }
+
+      void leave() {
+          if (cars == 0) {
+              throw new IllegalStateException("The car park is empty");
+          }
+          cars--;
+      }
+
+      int free() {
+          return places - cars;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Parking p = new Parking(2);
+          System.out.println(p.enter() + " " + p.enter() + " " + p.enter());
+          p.leave();
+          System.out.println(p.free());
+      }
+  }
+  ---
+  out.equals("true true false\n1\n") :: Two cars fit, the third does not
+  new Parking(5).free() == 5 :: A new car park is empty
+  refuses() :: `leave()` refuses when it is empty
+  code.contains("private") :: The fields are private
+  ---
+  class Probe { static boolean refuses() { try { new Parking(1).leave(); return false; } catch (IllegalStateException e) { return true; } } }
+order: From an idea to a program.
+  Describe in two sentences what the program does
+  Mark the things, which may become classes
+  Write down for each class what it knows and can do
+  Write and test the smallest class first
+  Connect the classes in main
+sort: What kind of mistake is it?
+  Java finds it before the program runs: a missing return ; a wrong type in a call ; access to a private field
+  It shows while the program runs: an index outside the array ; a call on null
+  Only tests find it: `<` where `<=` was meant ; a discount that is added and not taken away
+? `find` may return `null`. What must the caller do? | Check for null before using the result | Nothing, null behaves like an empty book | Call find a second time | Make the library static | Otherwise the program stops with a NullPointerException. Stage 2 shows better ways.
+? What is the most important question when you design classes? | Who knows the data, and who should do the work? | How many lines does each class have? | Which of the classes should come first in the file? | How can all fields be public? | Put the work where the data is.

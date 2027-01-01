@@ -18,15 +18,16 @@ export function run(src, o = {}) {
   const c = compile(src), w = c.warnings; if (c.errors.length) return { out: '', errors: c.errors, warnings: w }; if (!c.main) return { out: '', errors: [], warnings: w, err: { kind: 'No main method', text: 'the program has no place to start', hint: c.mainHint ?? 'A program starts at: public static void main(String[] args)' } };
   const { out, err, code } = execute(c, o, begin(c, o.args)); return { out, err, code, errors: [], warnings: w };
 }
+// setup may hold "class Probe { ... }" with helper methods for the tests. It is never mixed with the learner's own run.
 // Tests are Java: "expression :: message". Before each group, main runs with the lines of "in:", and its output is in the variable out.
 export function check(src, tests, setup = '', flush) {
-  const c = compile(src + '\n' + setup), w = c.warnings; if (c.errors.length) return { errors: c.errors, warnings: w, tests: tests.filter(t => !t.startsWith('in: ')).map(t => ({ ok: false, msg: t.split(' :: ').at(-1) })) };
+  const c = compile(src), help = /^\s*class Probe \{([\s\S]*)\}\s*$/.exec(setup)?.[1] ?? '', w = c.warnings; if (c.errors.length) return { errors: c.errors, warnings: w, tests: tests.filter(t => !t.startsWith('in: ')).map(t => ({ ok: false, msg: t.split(' :: ').at(-1) })) };
   const res = []; let inputs = [], out = null, err = null; const main = () => { if (out !== null) return; const r = c.main ? execute(c, { inputs, flush }, begin(c)) : { out: '', err: null }; out = r.out; err = r.err; };
   for (const t of tests) {
     if (t.startsWith('in: ')) { inputs = t.slice(4).split(' ; '); out = null; continue; } const k = t.lastIndexOf(' :: '), x = t.slice(0, k), msg = t.slice(k + 4), item = { ok: false, msg, given: inputs.length ? inputs : undefined }; res.push(item);
     const needs = /\b(out|lines)\b/.test(x); if (needs) { main(); if (err && !/\berr\b/.test(x)) { item.err = { ...err }; continue; } }
     const lit = JSON.stringify(out ?? '').replace(/[\u007f-\uffff]/g, m => `\\u${m.charCodeAt(0).toString(16).padStart(4, '0')}`), code = JSON.stringify(src).replace(/[\u007f-\uffff]/g, m => `\\u${m.charCodeAt(0).toString(16).padStart(4, '0')}`);
-    const head = `${src}\n${setup}\nclass Check__ ${c.classes.Main ? 'extends Main ' : ''}{ static String out = ${lit}; static String[] lines = out.split("\\n"); static String code = ${/\bcode\b/.test(x) ? code : '""'}; public static boolean test__() throws Throwable { return ${x}; } }`, d = compile(imports(head, x + setup));
+    const head = `${src}\nclass Check__ ${c.classes.Main ? 'extends Main ' : ''}{ static String out = ${lit}; static String[] lines = out.split("\\n"); static String code = ${/\bcode\b/.test(x) ? code : '""'}; ${help} public static boolean test__() throws Throwable { return ${x}; } }`, d = compile(imports(head, x + help));
     if (d.errors.length) { const e = d.errors[0]; item.err = { kind: 'Not found as asked', text: e.text, hint: 'Check the names, the parameters and the types that the exercise asks for.' }; item.build = e.text; continue; }
     const r = execute(d, { inputs: [], flush: undefined }, p => R.$I(p.get(d.classes.Check__)).test__$0$s()); if (r.err) item.err = r.err; else item.ok = r.value === true; }
   return { tests: res, errors: [], warnings: w };
