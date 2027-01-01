@@ -1,0 +1,756 @@
+= Recognizing an attack | Know what normal looks like.
+Most attacks are not loud. They look like ordinary work at the wrong time, from the wrong place, or in the wrong amount. So detection begins with a **baseline**: what is normal here? Then what deviates stands out.
+match: What could be behind it?
+  Login from two continents within an hour = a stolen password
+  An account of the accounting department starts administration programs at 3 a.m. = somebody else is using the account
+  Thousands of files are renamed in a few minutes = encryption has begun
+  A new rule forwards all mail to the outside = a mailbox was taken over
+sort: Look into it, or is it normal here?
+  Look into it: an administrator account was created at night ; the protection program was switched off on a server
+  Normal: the backup moves many data each night ; many failed logins on the Monday after the vacation
+spot: Which signs occur **before** the encryption?
+  * The protection on several computers is switched off. :: The attackers clear the way.
+  * Backups are deleted. :: So that you have to pay.
+  The ransom note appears.
+  * An account reaches unusually many computers within a short time. :: They spread out.
+order: How an attack typically develops.
+  First access, for example by a click or a stolen password
+  Looking around
+  Gaining more rights
+  Spreading to other systems
+  Taking data out
+  Encrypting, and demanding money
+? Attackers are often inside for days before they strike. What does this mean for you? | There is time to notice them, if somebody looks | It is too late as soon as the first click has been made | One can only wait for the ransom note to appear | The logs of the first days are of no importance | This time is called dwell time.
+? “Our protection program reported nothing, so all is well.” What do you think? | It can miss things, or have been switched off | It is right, since such programs notice everything | The report comes only at the end of the month | Attackers always trigger at least one alarm | Ask from time to time whether the silence is genuine.
+
+= Which logs you need | Collect what answers questions later.
+Collect with a purpose. The most important: logins, changes of rights, administration, mail, the firewall, the protection on computers, and the cloud. Send them to a **central** place where an attacker cannot delete them, with the same time everywhere.
+match: Which log answers the question?
+  Who logged in when, and from where? = login service
+  Which program started on this computer? = protection on the computers (EDR)
+  Where did the data go? = firewall and proxy
+  Who made the storage area public? = audit log of the cloud
+sort: How long do you keep them, roughly?
+  At least a year: logins ; changes of rights ; the cloud's audit log
+  Shorter is enough: detailed debug messages of a program
+spot: What makes logs worthless in a serious case?
+  * They are only on the server that was attacked. :: The attacker deletes them.
+  They are sent to a central place immediately.
+  * The clocks differ by eleven minutes. :: The order of events cannot be reconstructed.
+  * They contain only “login failed”, without a name or an address. :: Who, when, from where?
+py: Merge logs of several systems. Write `timeline(logs, offsets)`. `logs` is a dictionary: system to a list of `(seconds, text)`. `offsets` says by how many seconds the clock of the system is **fast** (subtract; missing means 0). Return a list `(seconds, system, text)`, sorted by the corrected time.
+  def timeline(logs, offsets):
+      return []
+
+  print(timeline({"web": [(100, "login")], "db": [(95, "export")]}, {"web": 10}))
+  ---
+  def timeline(logs, offsets):
+      return sorted((t - offsets.get(system, 0), system, text)
+                    for system, entries in logs.items() for t, text in entries)
+
+  print(timeline({"web": [(100, "login")], "db": [(95, "export")]}, {"web": 10}))
+  ---
+  timeline({"web": [(100, "login")], "db": [(95, "export")]}, {"web": 10}) == [(90, "web", "login"), (95, "db", "export")] :: The login came before the export
+  timeline({"a": [(2, "y"), (1, "x")]}, {}) == [(1, "a", "x"), (2, "a", "y")] :: Without a deviation
+  timeline({}, {}) == [] :: No logs
+order: Build up central logging.
+  Ask which questions you want to answer
+  Connect the most important sources
+  Synchronize the clocks
+  Protect the store against changes
+  Test with an example whether the question can be answered
+? Why not simply collect everything? | It costs a lot, and the important things drown in it | The law forbids every kind of log | Computers can store only a few logs on each of the days | More logs make the systems less secure | Begin with the logins, the cloud and the protection on computers.
+? Which data should not be in logs? | Passwords, card numbers, health data | Times and addresses of the systems | Names of programs that were started by users | Error codes of the web server | Logs are read by many, and kept for a long time.
+
+= Rules for alarms | Write rules that find attacks and do not disturb people.
+A **SIEM** brings logs together and applies rules: “ten failed logins, and then a successful one”. Each rule needs a reason, a way of checking it, and somebody who reacts. Too many false alarms make people blind: this is called **alert fatigue**.
+py: Write `guessing(events, n)`. `events` are `(name, ok)` in order of time. Return the sorted names where **at least** n failed logins in a row were followed directly by a successful one.
+  def guessing(events, n):
+      return []
+
+  E = [("ana", False), ("ben", True), ("ana", False), ("ana", False), ("ana", True)]
+  print(guessing(E, 3))
+  ---
+  def guessing(events, n):
+      fails, found = {}, set()
+      for name, ok in events:
+          if ok:
+              if fails.get(name, 0) >= n:
+                  found.add(name)
+              fails[name] = 0
+          else:
+              fails[name] = fails.get(name, 0) + 1
+      return sorted(found)
+
+  E = [("ana", False), ("ben", True), ("ana", False), ("ana", False), ("ana", True)]
+  print(guessing(E, 3))
+  ---
+  guessing(E, 3) == ["ana"] :: Three failures and a success
+  guessing(E, 4) == [] :: Not often enough
+  guessing([("a", False), ("a", True), ("a", False), ("a", True)], 2) == [] :: A success interrupts the row
+  guessing([("a", False)] * 50, 3) == [] :: Without a success, nobody got in
+match: Improve the rule.
+  “Each failed login” = at least ten in a row, followed by a success
+  “Login from abroad” = from a country in which nobody from us is at the moment
+  “Large download” = more than ten times what this person usually downloads
+  “New administrator” = always, and compared with an approved request
+sort: Is the rule worth an alarm in the middle of the night?
+  Yes: the protection is switched off on several servers ; backups are deleted
+  Tomorrow morning is enough: one computer lacks an update ; a single failed login by an administrator
+spot: What is missing in this rule? “If somebody logs in at night, send an e-mail to everybody.”
+  * What is normal here? There is a night shift. :: Without a baseline, only false alarms come.
+  * Who reacts? “Everybody” means nobody. :: One role, with a replacement.
+  A beautiful subject line
+  * What should be done then? :: Each alarm needs a short instruction.
+order: A rule through its life.
+  Derive it from a scenario
+  Try it out on old logs
+  Let it run quietly at first, and count
+  Adjust it
+  Activate it, with an instruction
+  Look regularly at whether it still helps
+? 200 alarms a day, 198 of them false. What do you do first? | Improve or switch off the noisiest rules | Hire 20 people who look at each and all of them | Ignore them until there are fewer | Switch off the whole system | The two real ones are otherwise overlooked.
+? How do you find out whether a rule works? | Trigger it on purpose, by agreement, and watch | Wait for a real attack on the company | Ask the maker of the system about it on the phone | Count how many lines the rule consists of | This is sometimes called purple teaming: attackers and defenders practice together.
+
+= MITRE ATT&CK for defenders | See what you would not notice.
+**MITRE ATT&CK** describes what attackers do: 14 tactics (goals), and below them hundreds of techniques. For defenders it is a map: for which techniques do we have logs and rules? Where are we blind?
+match: Which goal (tactic) is it?
+  A message with a harmful attachment = initial access
+  Looking for files and computers = discovery
+  Jumping to the next server = lateral movement
+  Sending data to the outside = exfiltration
+order: Use the map.
+  Choose attackers and techniques that fit your industry
+  Look up for each one whether you would see it
+  Mark the blind spots
+  Close the most important ones with logs and rules
+  Test them
+py: Write `blind(techniques, rules)`. `techniques` is a dictionary: technique to priority (1 to 3, 3 is the most important). `rules` is a dictionary: rule to a list of the techniques that it notices. Return the techniques without any rule, the most important ones first, then by name.
+  def blind(techniques, rules):
+      return []
+
+  T = {"phishing": 3, "new admin": 2, "usb": 1, "log deletion": 3}
+  print(blind(T, {"R1": ["phishing"], "R2": ["new admin", "phishing"]}))
+  ---
+  def blind(techniques, rules):
+      seen = {t for l in rules.values() for t in l}
+      return sorted((t for t in techniques if t not in seen), key=lambda t: (-techniques[t], t))
+
+  T = {"phishing": 3, "new admin": 2, "usb": 1, "log deletion": 3}
+  print(blind(T, {"R1": ["phishing"], "R2": ["new admin", "phishing"]}))
+  ---
+  blind(T, {"R1": ["phishing"], "R2": ["new admin", "phishing"]}) == ["log deletion", "usb"] :: Two blind spots, the more important first
+  blind(T, {}) == ["log deletion", "phishing", "new admin", "usb"] :: Without rules, everything is blind
+  blind({}, {"R": ["x"]}) == [] :: No techniques
+sort: What does the map help with?
+  It helps: speaking the same language as other teams ; deciding which rule comes next
+  It does not help: judging how much damage an attack would cause
+spot: Which uses are wrong?
+  “We begin with ten techniques that are common in our industry.”
+  * “We want 100 percent coverage of all techniques.” :: Impossible, and not worth it.
+  * “One rule for a technique, so it is covered.” :: There are many ways to do the same. Test it.
+  “We mark what we deliberately do not watch.”
+? What is a “tactic” in ATT&CK? | The goal of a step, such as spreading out | The name of a group of attackers | A program that the attackers use | A protection against an attack | The technique is the way to this goal.
+? What is “threat intelligence” good for? | It tells you who attacks companies like yours, and how | It replaces your own logs and rules completely | It predicts the day of the next attack on your own company | It contains the passwords of the attackers | Use it to choose the right rules, and not to collect reports.
+
+= Look back: seeing an attack | Read a night in the logs.
+```text
+01:12  login     m.ortiz    ok       from 203.0.113.77 (abroad)
+01:14  mail      m.ortiz    new rule: forward all to x@mail.example
+01:31  files     m.ortiz    opened 412 files in /contracts
+01:52  vpn       m.ortiz    connected
+02:05  server-3  m.ortiz    login refused
+02:06  server-4  m.ortiz    login ok
+02:20  server-4  protection switched off
+```
+match: What does the line mean?
+  01:12 = first access, probably with a stolen password
+  01:14 = the attackers want to read along permanently
+  01:31 = they are looking for valuable things
+  02:20 = they are preparing the next step
+order: What do you do in the next ten minutes?
+  Lock the account m.ortiz, and end all its sessions
+  Separate server-4 from the network, but leave it switched on
+  Inform the person responsible for incidents
+  Look for other accounts from the same address
+  Write down what you did, with the time
+sort: Which rule would have triggered when?
+  At 01:12: login from abroad, although the person is at home
+  At 01:14: forwarding to an outside address
+  At 02:20: protection switched off on a server
+spot: Which conclusions are justified?
+  * “There was no second factor for the mailbox, or it was bypassed.” :: A password alone was enough, or a request was confirmed.
+  “Ms. Ortiz is a criminal.”
+  * “412 files must be regarded as copied.” :: Until there is proof to the contrary.
+  “It is over, since it was only for an hour.”
+? Why not switch server-4 off? | Traces in its memory would be lost | It would use more electricity when starting | Switching off is not possible from a distance | The attackers would notice it in both cases | Separate it from the network: then it can do no harm, and the traces remain.
+? What is the first question to Ms. Ortiz in the morning? | “Did you confirm or enter anything unusual yesterday?” | “Why did you do that?” | “Have you already packed your things?” | “What is your password, please?” | Friendly and without blame: she is a witness, and the most important one.
+
+= Before it happens | Be prepared for the first hour.
+In an emergency, nobody reads a manual of 80 pages. What you need: a short plan, a list with phone numbers **on paper**, clear roles, and the decision beforehand about who may switch off the shop. NIST SP 800-61 describes the handling of incidents.
+match: Who does what?
+  Incident lead = decides, and keeps the overview
+  Technical team = examines, separates, restores
+  Communication = employees, customers, press
+  Law and privacy = duties to report, and contracts
+  Recorder = writes down everything with the time
+sort: Where must it be kept?
+  On paper, and at home: phone numbers ; the plan for the first hour
+  Separate from the company's network: backups ; a second way to communicate
+spot: Which plans will fail on a Sunday at 3 a.m.?
+  * The phone numbers are in the e-mail program. :: It is not running.
+  * “The management decides.” Who, and who replaces him? :: Name a person, and a deputy.
+  The lead may separate any system from the network without asking.
+  * The contract with the specialists is “being prepared”. :: Agree on help beforehand.
+order: Prepare yourself in a month.
+  Define roles, with deputies
+  Collect the phone numbers
+  Write two pages for the first hour
+  Arrange for outside help
+  Play it through once
+py: Write `on_call(plan, role, away)`. `plan[role]` is a list of names in order. Return the first one who is not in the set `away`, or `None`.
+  def on_call(plan, role, away):
+      return None
+
+  P = {"lead": ["Kim", "Omar"], "law": ["Roy"]}
+  print(on_call(P, "lead", {"Kim"}))
+  ---
+  def on_call(plan, role, away):
+      for name in plan.get(role, []):
+          if name not in away:
+              return name
+      return None
+
+  P = {"lead": ["Kim", "Omar"], "law": ["Roy"]}
+  print(on_call(P, "lead", {"Kim"}))
+  ---
+  on_call(P, "lead", set()) == "Kim" and on_call(P, "lead", {"Kim"}) == "Omar" :: The first one, then the deputy
+  on_call(P, "law", {"Roy"}) is None :: Nobody is there: a gap in the plan
+  on_call(P, "press", set()) is None :: This role is missing altogether
+? Why must the lead not examine computers himself? | Somebody has to keep the overview and decide | He usually understands nothing about computers | The law forbids it in most of the countries | He would otherwise earn more than the others | Both at once is done well by nobody.
+? What is the most valuable line in the plan? | Who may switch off what, without asking | The date on which the plan was written | The list of all standards that were used | The name of the author of the plan | It saves an hour of looking for somebody who decides.
+
+= Triage | Judge quickly, and correctly enough.
+Each report is sorted first: is it real? How serious is it? What is affected? Who must know? **Triage** comes from medicine. You do not need certainty, only enough for the next step. And better one call too many than one too few.
+sort: How urgent is it?
+  At once: files are being renamed on the file server ; a stranger is logged in as administrator
+  Today: an employee entered a password on a false page, and reported it immediately
+  This week: a single suspicious message, reported by three people, clicked by nobody
+match: Which question do you ask, and why?
+  “When did it begin?” = how far you have to look back
+  “Which systems and accounts?” = the extent
+  “Is it still going on?” = whether you must act at once
+  “Which data are there?” = whether duties to report arise
+order: A report comes in by phone.
+  Thank the person, and stay calm
+  Ask what was seen, when, and where
+  Ask not to switch off or delete anything
+  Judge how serious it is
+  Call the lead, or open a ticket
+py: Write `severity(active, sensitive, systems)`: `"critical"` if it is still active **and** (sensitive data are affected or more than 5 systems); `"high"` if it is active, or sensitive data are affected; `"medium"` if more than one system; otherwise `"low"`.
+  def severity(active, sensitive, systems):
+      return "low"
+
+  print(severity(True, True, 1))
+  ---
+  def severity(active, sensitive, systems):
+      if active and (sensitive or systems > 5):
+          return "critical"
+      if active or sensitive:
+          return "high"
+      return "medium" if systems > 1 else "low"
+
+  print(severity(True, True, 1))
+  ---
+  severity(True, True, 1) == "critical" and severity(True, False, 6) == "critical" :: Active, with sensitive data or many systems
+  severity(True, False, 5) == "high" and severity(False, True, 1) == "high" :: One of the two
+  severity(False, False, 2) == "medium" and severity(False, False, 1) == "low" :: Calm situations
+spot: Which reactions in the first minutes do harm?
+  * “I have already deleted the suspicious file.” :: Evidence is gone.
+  “I pulled out the network cable, and left the computer on.”
+  * “I logged in as administrator to have a look.” :: The attackers may now have this password too.
+  * “I wrote to everybody by e-mail.” :: The attackers may be reading along.
+? You are not sure whether it is serious. What do you do? | Call the lead, and say what you know and do not know | Wait until you are completely sure of it | Sleep on it, and look at it again tomorrow in peace and quiet | Ask the sender of the message directly | False alarms cost minutes, and silence costs days.
+? An employee reports that she clicked. What do you say first? | “Thank you for calling at once.” | “That was very careless of you.” | “You have had training on this, haven't you?” | “Please do not tell anybody about it.” | Then she will call the next time as well, and so will her colleagues.
+
+= Containing it | Stop the spread without destroying traces.
+**Containment**: stop the attackers from getting further. In the short term: separate computers, lock accounts, block addresses. But think first: if you act on one computer only, the attackers may notice it, and strike everywhere. Sometimes one prepares everything, and then closes all doors at once.
+match: What do you do about it?
+  One infected laptop = separate it from the network, and leave it on
+  A stolen account = lock it, end all sessions, withdraw tokens and app permissions
+  A server is controlled from outside = separate it, and block the address in the firewall
+  Encryption is spreading = separate whole areas of the network, and protect the backups first
+sort: Containment, or already recovery?
+  Containment: lock accounts ; take the server off the network
+  Recovery: restore files ; give everybody new passwords, and open the shop again
+spot: What is easily forgotten?
+  * A changed password does not end sessions that are open. :: End them separately.
+  The computer has a name.
+  * Backups are still connected to the network. :: Take them off at once.
+  * The attackers may have created a second account. :: Look for everything that is new.
+order: Encryption is spreading on a Saturday.
+  Take the backups off the network
+  Separate the affected areas
+  Call the lead, and the outside specialists
+  Find out through which account it is running
+  Lock this account
+  Secure traces
+py: From a list of connections, which computers could be affected? Write `reach(connections, first, start)`. `connections` are `(time, from, to)`. Beginning with `first` at the time `start`: whoever was contacted by an affected computer **at or after** the time at which that one became affected, is affected from then on. Return a dictionary computer to time.
+  def reach(connections, first, start):
+      return {first: start}
+
+  C = [(5, "a", "b"), (3, "b", "c"), (7, "b", "d"), (6, "x", "y")]
+  print(reach(C, "a", 4))
+  ---
+  def reach(connections, first, start):
+      hit = {first: start}
+      for t, a, b in sorted(connections):
+          if a in hit and hit[a] <= t and b not in hit:
+              hit[b] = t
+      return hit
+
+  C = [(5, "a", "b"), (3, "b", "c"), (7, "b", "d"), (6, "x", "y")]
+  print(reach(C, "a", 4))
+  ---
+  reach(C, "a", 4) == {"a": 4, "b": 5, "d": 7} :: c was contacted before b was affected
+  reach(C, "a", 6) == {"a": 6} :: The connection at 5 came before
+  reach([], "z", 0) == {"z": 0} :: Only the first computer
+? Why not turn off the whole network at the first sign? | It stops the business too, and is not always needed | The attackers would be angry about it | Networks cannot be switched on again | The insurance would pay double the amount in this case | But if encryption is spreading, it can be exactly right. Decide beforehand who may do this.
+? The attackers have been inside for weeks. What speaks for preparing first, and then closing everything at once? | If you close only one door, they use the others that they still have | The police demand it in each and every case by law | It is much cheaper to do all of the work on just one single day | The attackers are not able to notice preparations at all | Specialists decide this together with the lead, depending on the damage that is threatening.
+
+= Securing evidence | Keep traces so that they count.
+Traces answer: what happened, which data, how did they get in? They may be needed by the police, the insurance, or a court. So: first secure, then examine the **copy**. Write down who had what, and when: the **chain of custody**.
+order: From the most fleeting to the most lasting.
+  Memory of the running computer
+  Open network connections
+  Files on the disk
+  Logs in the central store
+  Backups of the last weeks
+match: Why do you do this?
+  Hash of the copy = later you can show that nothing was changed
+  Record with names and times = the chain is without gaps
+  Work only on the copy = the original stays untouched
+  Note the clock's deviation = times can be compared
+sort: Does it preserve traces?
+  Preserves: separate it from the network, and leave it on ; take a picture of the screen
+  Destroys: reinstall at once ; run a cleaning program
+py: Write `custody(steps)`. Each step is `(time, giver, receiver)` in any order. The chain is without gaps if, sorted by time, each giver is the receiver of the step before. Return `True` or `False`. Empty and single steps are fine.
+  def custody(steps):
+      return True
+
+  print(custody([(2, "Kim", "Lab"), (1, "Omar", "Kim")]))
+  ---
+  def custody(steps):
+      s = sorted(steps)
+      return all(a[2] == b[1] for a, b in zip(s, s[1:]))
+
+  print(custody([(2, "Kim", "Lab"), (1, "Omar", "Kim")]))
+  ---
+  custody([(2, "Kim", "Lab"), (1, "Omar", "Kim")]) :: Omar, Kim, laboratory
+  not custody([(1, "Omar", "Kim"), (2, "Roy", "Lab")]) :: How did Roy come by it?
+  custody([]) and custody([(1, "a", "b")]) :: No gap is possible
+spot: What makes evidence open to attack?
+  * The disk lay in an open office for two days. :: Anyone could have changed it.
+  The hash was calculated by two people.
+  * Nobody wrote down who made the copy. :: The chain has a gap.
+  * The examination was carried out on the original. :: It has changed since.
+? When do you call in specialists for forensics? | If it could come to court, or you have no experience with it | Never, because a good administrator can always do it himself | Only if the damage is higher than one million dollars | After you have reinstalled all of the computers yourself | Traces that have been trampled on cannot be brought back.
+? Should one inform the police? | Discuss it with management and lawyer, in extortion cases it is usually advised | No, since the police will take all the computers away at once for years | Yes, always, and before doing anything else about the attack, even separating computers | No, because one makes oneself punishable with the report | The FBI and CISA in the USA, and authorities elsewhere, take reports and can sometimes help.
+
+= Look back: the first hour | Lead through an emergency.
+> Saturday, 7:40 a.m. The night shift of a printing company calls: on three computers, there is a message demanding money. Files have strange endings. The large machine is still printing.
+order: The first hour.
+  Have the affected area taken off the network, and the backups too
+  Call the lead, and gather the small team
+  Begin the record
+  Find out what is affected, and what is still running
+  Call the specialists and the insurance
+  Decide on the machine: let it finish, or separate it
+  First information for the employees, by phone
+match: Who gets which task?
+  Omar, administrator = separate the areas, and check the backups
+  Kim, head of production = what must be printed by Monday?
+  Roy, lawyer = duties to report, and contracts with customers
+  Lena, recorder = time, decision, person
+sort: Say it now, or later?
+  Now, to the employees: “Do not switch on any computers, and do not write e-mails. Next information at 10.”
+  Later, when it is certain: how the attackers got in ; which data are affected
+spot: Which proposals do you refuse?
+  * “I will pay from my private account, then it is over.” :: Payment does not guarantee anything, and can be illegal. Management, lawyer and specialists decide.
+  * “I will write to the attackers from the company's mailbox.” :: No contact without specialists.
+  “I will drive around and bring everybody the phone list.”
+  * “I will reinstall the three computers quickly.” :: Traces, and they would be infected again.
+? At 8:30 the management asks: “When will everything be running again?” What do you answer? | “We do not know yet. I will report at 10 what we know by then.” | “By Monday morning at the latest, I promise you that.” | “Never again, I am afraid, since everything here has been lost.” | “That depends on how quickly we pay the attackers.” | A fixed time for the next report calms people more than a guess.
+? What was most valuable in this hour? | That roles and phone numbers were clear beforehand | That the attackers wrote a rather polite message to them | That it happened on a Saturday morning early | That the printing machine is particularly new | Prepare it on a quiet Tuesday.
+
+= Removing the cause | Throw the attackers out completely.
+Before you restore, you must know how they got in, and where they have settled. Otherwise they come back through the same door. Rebuild affected systems from clean sources, close the way in, change passwords and keys.
+order: From containment to a clean state.
+  Find the way in
+  Find everything that the attackers left behind
+  Close the way in
+  Rebuild the affected systems from a clean source
+  Change passwords, keys and tokens
+  Watch more closely for some weeks
+match: What may attackers leave behind?
+  A new administrator account = a second way in
+  A scheduled task = it brings the harmful program back each night
+  A mail rule = they read along
+  A permission for an app in the cloud = access without a password
+sort: Clean it, or rebuild it?
+  Rebuild: a server on which attackers had administrator rights ; a computer that was encrypted
+  Cleaning can be enough: a mailbox with a false rule, after the account has been secured
+spot: Which sentences should worry you?
+  * “We do not know how they got in, but everything is running again.” :: Then they know it better than you.
+  “The weakness in the VPN is closed, and all sessions have been ended.”
+  * “We have deleted the harmful file, so that is done.” :: Was it the only one?
+  * “The passwords will be changed next month.” :: They must be changed before the systems go back online.
+? Why rebuild, and not only clean? | One can never be sure to have found everything | It is always quicker than cleaning | Cleaning programs are forbidden after an attack | New computers are safe against attacks | With administrator rights, they could hide anywhere.
+? In which order are passwords changed? | After the attackers are out, and the most powerful accounts first | Before anything else, even while the attackers are still watching it | By the alphabet, so that nobody is forgotten | Only those that somebody has complained about | Otherwise they read the new ones too. In an emergency, one may do it twice.
+
+= Restoring | Bring the business back in the right order.
+What first? Not what is easiest, but what the business needs, and what other things depend on: first network and logins, then databases, then programs. Check each backup before you use it: is it **clean**, and from **before** the attack?
+py: Write `plan(needs, priority)`. `needs[s]` lists the systems that must run before s. `priority[s]` is a number (1 is the most urgent). Always start next, among the systems whose needs are all running, the one with the smallest number (if equal, by name). Return the order.
+  def plan(needs, priority):
+      return []
+
+  N = {"login": [], "db": ["login"], "shop": ["db"], "intranet": ["login"]}
+  print(plan(N, {"login": 1, "db": 2, "shop": 1, "intranet": 3}))
+  ---
+  def plan(needs, priority):
+      done, left = [], set(needs)
+      while left:
+          ready = [s for s in left if set(needs[s]) <= set(done)]
+          nxt = min(ready, key=lambda s: (priority[s], s))
+          done.append(nxt)
+          left.remove(nxt)
+      return done
+
+  N = {"login": [], "db": ["login"], "shop": ["db"], "intranet": ["login"]}
+  print(plan(N, {"login": 1, "db": 2, "shop": 1, "intranet": 3}))
+  ---
+  plan(N, {"login": 1, "db": 2, "shop": 1, "intranet": 3}) == ["login", "db", "shop", "intranet"] :: The shop needs the database first
+  plan({"b": [], "a": []}, {"a": 1, "b": 1}) == ["a", "b"] :: If equal, by name
+  plan({}, {}) == [] :: Nothing to start
+match: Which backup do you take?
+  The attackers came in on May 3, and it was noticed on May 20 = one from before May 3, with the data entered since then checked separately
+  Only one server is encrypted, and the way in is clear = the last clean one of this server
+  All the backups hung on the network and are encrypted = the copy that lay outside of the house
+  The restore has never been practiced = allow twice the time
+order: Restore one system.
+  Choose a clean backup
+  Restore it in a separate network
+  Look for traces of the attackers
+  Apply updates, and close the way in
+  Have the department test it
+  Connect it, and watch it
+sort: Who decides it?
+  The business: which system comes first ; whether orders are written on paper in the meantime
+  The technicians: in which network the restore takes place
+spot: What is often underestimated?
+  * Copying back 20 terabytes takes days. :: Measure it beforehand.
+  The logo on the website
+  * The data entered since the backup are missing. :: Somebody must enter them again.
+  * People are exhausted after 30 hours. :: Shifts, food, sleep: otherwise mistakes happen.
+? Why does the department test before it goes live? | It notices whether the data are complete and right | It has the most computers in the whole company | The technicians are on vacation by this time | The law demands a signature from this department each time | “It starts” does not yet mean “it is right”.
+? What does RTO tell you here? | By when a process must run again | How old the data may be at the most | How much the recovery may cost | Who leads the recovery | RPO is the other question: how much data may be lost.
+
+= Talking in a crisis | Inform honestly, early, and with one voice.
+Silence creates rumors. Say what you **know**, what you **do not know**, what you **are doing**, and **when** the next information comes. Do not speculate, and do not promise. One person speaks for the company.
+match: What does this group need to know?
+  Employees = what they may do now, and what they should tell callers
+  Customers = whether they are affected, and what they should do
+  Press = a short, confirmed statement
+  Authorities = facts, within the legal period
+sort: Say it, or not?
+  Say it: “Since this morning, we have had a disruption. Deliveries will be late.” ; “We do not yet know whether customer data are affected.”
+  Do not say it: “Customer data are surely not affected.” ; “It was probably an employee.”
+spot: What is wrong with this message? “Due to technical work, there may be slight delays.”
+  * It is not true, and that will come out. :: Trust is then gone.
+  * It does not say what customers should do. :: For example: change the password, watch out for false calls.
+  It is too short.
+  * It does not say when more will follow. :: So everybody calls.
+order: Write a message to customers.
+  What has happened, in one sentence
+  What it means for them
+  What you are doing
+  What they should do
+  Where they can ask questions
+  When you will report again
+? An employee posts a picture of the ransom note on a social network. What do you do? | Ask him kindly to remove it, and tell all who speaks for the company | Dismiss him on the same morning without talking to him | Post a better picture of it yourself, so that it looks more professional | Ignore it, since nobody ever reads such things there | Say it at the beginning: questions go to one person.
+? When do you apologize? | When people are affected, sincerely and without excuses | Never, because that is an admission of guilt in every country | Only if the newspapers demand it from the company | In each sentence, so that nobody can be angry any more | Have the wording checked by the lawyer. But people notice whether it is meant.
+
+= Duties to report | Know which clocks are running.
+Laws, contracts and insurers demand reports, often within short periods: the GDPR generally 72 hours, some contracts 24, and many US states have rules of their own for informing those affected. The clock often starts when you **become aware** of it. Your part: deliver the facts quickly. The lawyer decides.
+match: Who could have to be informed?
+  Personal data of people in the European Union = the data protection authority, and perhaps those affected
+  Health data in the USA = those affected and the Department of Health, by the HIPAA rules
+  Card data = the bank, and the card companies
+  Data of a corporate customer = this customer, by the contract
+py: Write `deadlines(aware, duties)`. `aware` is the hour at which you learned of it, and `duties` a dictionary: recipient to number of hours. Return a list `(hour, recipient)`, sorted by time, then by name. And `missed(list, now)`: the recipients whose time has passed (before `now`).
+  def deadlines(aware, duties):
+      return []
+
+  def missed(dl, now):
+      return []
+
+  D = deadlines(10, {"authority": 72, "customer X": 24, "insurer": 24})
+  print(D, missed(D, 40))
+  ---
+  def deadlines(aware, duties):
+      return sorted((aware + h, who) for who, h in duties.items())
+
+  def missed(dl, now):
+      return [who for t, who in dl if t < now]
+
+  D = deadlines(10, {"authority": 72, "customer X": 24, "insurer": 24})
+  print(D, missed(D, 40))
+  ---
+  deadlines(10, {"authority": 72, "customer X": 24, "insurer": 24}) == [(34, "customer X"), (34, "insurer"), (82, "authority")] :: The nearest comes first
+  missed(deadlines(0, {"a": 24}), 24) == [] :: At the last minute it is still in time
+  missed(deadlines(0, {"a": 24, "b": 48}), 30) == ["a"] :: One has passed
+sort: What can you say in the first report?
+  Already: since when you have known of it ; which kinds of data could be affected
+  To be added later: the exact number of those affected ; the cause
+order: Prepare the facts for the lawyer.
+  When did you become aware of it?
+  Which systems and data are affected?
+  How many people, in which countries?
+  What has already been done?
+  What is still unclear?
+spot: Which thoughts are dangerous?
+  * “We report only when we know everything.” :: By then the period has passed. A first report may be incomplete.
+  * “Nobody will find out.” :: It often comes out, and then it is more expensive.
+  “We report to the lawyer that it is unclear.”
+  * “The supplier will surely report it.” :: Your duty remains yours.
+? Encrypted data were stolen, and the key was not. What changes? | Often the duty to inform those affected ceases, so tell the lawyer | Nothing at all, as stolen data are always stolen data in every law | The incident no longer exists and can be deleted | The thieves must be informed about the encryption | This is one of the best arguments for encryption.
+? Why must the record contain the time of “becoming aware”? | Many periods begin with it | It is the birthday of the incident | The attackers will ask for it | It decides who is to blame | And it is often the first question of the authority.
+
+= Look back: recovery | Bring the printing company back.
+> Day 2. The way in was an old remote access without a second factor. Affected: file server, order program, 14 computers. Clean: the accounting in the cloud, and a backup from Thursday evening on a disk in the safe. Customers ask about their orders.
+order: The next steps.
+  Close the remote access, and look for other ways in
+  Set up network and logins anew
+  Restore the order program from Thursday's backup, in a separate network
+  Have the production test it
+  Set up the 14 computers anew
+  Enter Friday's orders again from paper and phone
+match: What do you tell whom?
+  Customers = orders until Thursday are there, and we will call everybody with an order from Friday
+  Employees = please use new passwords, and bring your computers to the meeting room
+  Insurance = the way in, the damage so far, the cost of the specialists
+  Management = order program tomorrow noon, file server the day after
+sort: Done, or only begun?
+  Done: the old remote access is removed, and checked from outside
+  Only begun: “we are watching more closely” ; “passwords will be changed step by step”
+spot: What do you have to look at once more?
+  * Were data taken out before the encryption? :: Look in the logs of the firewall. Many attackers extort a second time with this.
+  * Was Thursday's backup made before or after the break-in? :: If the attackers were already inside, traces may be in it.
+  Is the coffee ready?
+  * Did other companies have the same remote access by the same supplier? :: Warn them through the supplier.
+? The attackers offer a program for decryption for 80,000 dollars. What speaks against it? | No certainty, it finances the next attack, and it can be illegal | The price is too low to be believed by serious people | The program would only run on very old computers of one maker anyway | Nothing, it is the quickest way back in all of the cases | With a working backup, the question is settled. The decision lies with management and lawyer.
+? When is the incident over? | When the systems run, the way in is closed, and what was learned has been put into practice | As soon as the first computer can be switched on again without an error message | When the journalists have stopped calling the management of the company | After exactly thirty days, in accordance with the usual standards | The last part is the topic of the coming week.
+
+= Learning from it | Look back without blame.
+After an incident, everybody is tired. All the same: within two weeks, hold a **lessons learned** meeting. What happened? What went well? What did not? What do we change? Three improvements that are really carried out are better than thirty on paper.
+order: The meeting.
+  Go through the timeline together
+  Ask at each point: what did we know then?
+  Collect what went well
+  Collect what was missing
+  Choose a few improvements, with names and dates
+  Check after three months whether they were made
+match: Ask so that people answer.
+  “Who let them in?” = which protection was missing at this point?
+  “Why did you wait so long?” = what would have helped you to report sooner?
+  “Who forgot this?” = why was it possible to forget it?
+  “That must never happen again!” = how would we notice it sooner next time?
+py: Measure yourself. Write `times(t)` for a dictionary with the hours `start`, `noticed`, `contained`, `restored`. Return `(until noticed, until contained, until restored)`, each counted from the step before. If a later time is before an earlier one, raise a `ValueError`.
+  def times(t):
+      return (0, 0, 0)
+
+  print(times({"start": 0, "noticed": 30, "contained": 34, "restored": 90}))
+  ---
+  def times(t):
+      order = [t["start"], t["noticed"], t["contained"], t["restored"]]
+      steps = tuple(b - a for a, b in zip(order, order[1:]))
+      if any(s < 0 for s in steps):
+          raise ValueError("the times are not in order")
+      return steps
+
+  print(times({"start": 0, "noticed": 30, "contained": 34, "restored": 90}))
+  ---
+  times({"start": 0, "noticed": 30, "contained": 34, "restored": 90}) == (30, 4, 56) :: Three spans
+  times({"start": 5, "noticed": 5, "contained": 5, "restored": 5}) == (0, 0, 0) :: Everything at once
+  wrong() :: Times in the wrong order are noticed
+  ---
+  def wrong():
+      try:
+          times({"start": 9, "noticed": 1, "contained": 10, "restored": 11})
+          return False
+      except ValueError:
+          return True
+sort: Cause or symptom?
+  Cause: nobody was responsible for remote access ; there was no list of the ways in
+  Symptom: three computers showed a message
+spot: Which improvements are useful?
+  * “Second factor for every remote access, Omar, by June 15. Proof: list from the system.” :: Concrete, and testable.
+  “Be more careful.”
+  * “Practice the restore every three months, Kim.” :: It shortens the next incident.
+  “Employees must know security better.”
+? Why ask what went well, too? | It should happen again the next time | So that the meeting ends in a good mood | Because the auditor counts the praise | So that there is less to improve | For example: the night shift called at once.
+? The same causes appear in two incidents in a row. What does this mean? | The improvements were not carried out, or did not reach the cause | The attackers always take the same company twice, it is their custom | The second incident was only a repetition of the first report | The team needs a different form for the meeting in the future | Then the topic belongs in front of the management.
+
+= Exercises | Practice on a quiet day.
+In a **tabletop exercise**, the team sits at a table. Somebody reads out a story piece by piece, and everybody says what he would do. It costs two hours, and always shows the same thing: a phone number is missing, nobody knows who decides, the plan is on the encrypted server.
+order: Prepare a tabletop exercise.
+  Choose a goal: what do we want to find out?
+  Write a story with four or five turns
+  Invite the right people, including the management
+  Play through it, and take notes
+  Discuss it at once
+  Turn what was missing into tasks
+match: Which kind of exercise answers the question?
+  “Does each person know his role?” = discussion at the table
+  “Does the restore work, and how long does it take?” = a technical exercise with real systems
+  “Would we notice an attack?” = red team, or purple team
+  “Do we reach everybody on a Sunday?” = a test alarm by phone
+sort: A good turn in the story?
+  Good: “At 11 o'clock, a journalist calls.” ; “The administrator cannot be reached, he is on a plane.”
+  Poor: “Aliens land.” ; “Everything is destroyed, and nobody can do anything.”
+spot: What do you learn from these answers?
+  * “I would look it up in the plan.” “Where is it?” “On the server.” :: The plan must be on paper.
+  “I call Kim, and her number is on this card.”
+  * Three people say at the same time: “I decide that.” :: The roles are unclear.
+  * Nobody says anything about the customers. :: The role for communication is missing.
+py: Write `next_exercise(done, today)`. `done` is a dictionary: kind of exercise to the day of the last one (`None` if never). Return the kind that is most urgent: first those that were never done (by the alphabet), then the one that lies back furthest (if equal, by the alphabet).
+  def next_exercise(done, today):
+      return ""
+
+  print(next_exercise({"table": 300, "restore": None, "alarm": 100}, 400))
+  ---
+  def next_exercise(done, today):
+      return min(done, key=lambda k: (done[k] is not None, done[k] or 0, k))
+
+  print(next_exercise({"table": 300, "restore": None, "alarm": 100}, 400))
+  ---
+  next_exercise({"table": 300, "restore": None, "alarm": 100}, 400) == "restore" :: Never practiced comes first
+  next_exercise({"table": 300, "alarm": 100}, 400) == "alarm" :: The oldest one
+  next_exercise({"b": None, "a": None}, 1) == "a" :: By the alphabet
+? The exercise went badly. Is this a failure? | No, gaps were found without any damage | Yes, and the team must be replaced | Yes, and it must be kept secret | No, because exercises never really count | The reverse is suspicious: if everything goes smoothly, it was too easy.
+? Why should the management take part? | In an emergency it must decide, and should have done so before | It has the most time of all the people in the company | Otherwise the room would be much too large for such an exercise | So that it can see who of the employees makes mistakes | Shut down the shop or not: this is decided in minutes.
+
+= Getting better at detection | Use each incident and each exercise.
+Ask after each case: at which point **could** we have noticed it? Write a rule for it, and test it. So the net becomes denser over time. **Threat hunting** goes further: one looks for traces without an alarm, with a guess as the beginning.
+match: Turn the experience into a rule.
+  The attackers created an administrator at night = report each new administrator at once
+  Mail was forwarded to the outside = report each new forwarding to outside addresses
+  The protection was switched off = report if a computer has sent nothing for an hour
+  Backups were deleted = deletion needs a second person, and triggers an alarm
+order: Threat hunting.
+  Form a guess: “Somebody could be using old remote access programs”
+  Think about which traces this would leave
+  Search the logs for them
+  Clear up what you find
+  Turn the search into a rule, or close the gap
+py: Hunt for rare things: a program that runs on only one or two of many computers is worth a look. Write `rare(programs, limit)`. `programs` is a dictionary: computer to a list of programs. Return the sorted programs that occur on at most `limit` **different** computers.
+  def rare(programs, limit):
+      return []
+
+  P = {"pc1": ["office", "mail"], "pc2": ["office", "mail"], "pc3": ["office", "remote-x", "remote-x"]}
+  print(rare(P, 1))
+  ---
+  def rare(programs, limit):
+      n = {}
+      for l in programs.values():
+          for p in set(l):
+              n[p] = n.get(p, 0) + 1
+      return sorted(p for p, k in n.items() if k <= limit)
+
+  P = {"pc1": ["office", "mail"], "pc2": ["office", "mail"], "pc3": ["office", "remote-x", "remote-x"]}
+  print(rare(P, 1))
+  ---
+  rare(P, 1) == ["remote-x"] :: Only on one computer
+  rare(P, 2) == ["mail", "remote-x"] :: At most on two
+  rare({}, 5) == [] :: No computers
+sort: Hunting, or reacting to an alarm?
+  Hunting: “Let us look at whether there are programs that run on only one computer.”
+  Reacting: “The system reports a login from abroad.”
+spot: What shows that detection is improving?
+  * The time until something is noticed falls from 20 days to 2. :: The most important number.
+  The number of the logs doubles.
+  * More incidents are reported by your own people than by outsiders. :: You see for yourselves.
+  * Two rules that never helped were removed. :: Less noise.
+? A hunt finds nothing. Was it in vain? | No, you know more about what is normal, and may have closed a gap | Yes, because only a real find justifies all the time that was spent on it | Yes, and so one should never go hunting again in the company | No, since finding nothing proves that nobody is inside | But write down what was searched for, and how.
+? Can a small company with one administrator do this? | Partly, and for the rest there are services that watch around the clock | No, detection of attacks is something for very large corporations only | Yes, if the administrator gives up sleeping altogether | No, and therefore it need not collect any logs at all | Such a service is called MDR (managed detection and response).
+
+= Playbooks | Write down what to do in typical cases.
+A **playbook** is a short instruction for **one** kind of incident: stolen account, lost laptop, encrypted files, data sent to the wrong address. One page: how do I recognize it, what do I do first, whom do I call, when is it over?
+order: Playbook “stolen account”.
+  Lock the account, and end all sessions
+  Look for mail rules, app permissions and new devices
+  Look at what was read and sent
+  Warn the recipients of false messages
+  Set a new password and a second factor, and unlock it
+  Look at whether there is a duty to report
+match: Which playbook begins like this?
+  “When was it last seen, and is the disk encrypted?” = lost laptop
+  “Who received it, and can it be recalled?” = data to the wrong address
+  “Take the backups off the network” = encrypted files
+  “Call the bank” = false payment
+sort: Does it belong in a playbook?
+  Yes: the phone number of the bank ; who may lock an account
+  No: the history of the company ; a chapter on cryptography
+spot: What makes a playbook unusable?
+  * It has 30 pages. :: Nobody reads that at night.
+  * “Inform the responsible office.” :: Which one? Name and number.
+  It was tried out in an exercise.
+  * It mentions a system that was switched off two years ago. :: Look at it again after each change.
+py: Steps by themselves: write `run(playbook, state)`. `playbook` is a list of `(condition, step)`. `condition` is the name of a key in `state`, or `None` (always). Return the list of the steps whose condition is `None` or true in `state`.
+  def run(playbook, state):
+      return []
+
+  P = [(None, "lock account"), ("rule_found", "remove mail rule"), ("data_read", "call lawyer"), (None, "new password")]
+  print(run(P, {"rule_found": True}))
+  ---
+  def run(playbook, state):
+      return [step for cond, step in playbook if cond is None or state.get(cond)]
+
+  P = [(None, "lock account"), ("rule_found", "remove mail rule"), ("data_read", "call lawyer"), (None, "new password")]
+  print(run(P, {"rule_found": True}))
+  ---
+  run(P, {"rule_found": True}) == ["lock account", "remove mail rule", "new password"] :: Only what applies
+  run(P, {}) == ["lock account", "new password"] :: The steps without a condition
+  len(run(P, {"rule_found": True, "data_read": True})) == 4 :: Everything applies
+? Which steps can a computer take over (SOAR)? | Clear, reversible ones, such as locking an account | All of them, so that no people are needed any more | None, because computers cause the incidents | Only the writing of the final report | For steps that stop the business, a person should decide.
+? With which playbook do you begin? | With the case that is most frequent or most dangerous for you | With the one that is the easiest to be written down in an hour | With the one that stands first in the alphabet of incidents | With an extremely rare case, since everybody knows the others | For most companies: stolen account, and encrypted files.
+
+= Look back: detection and response | Put together a complete emergency concept.
+> The cooperative “Sunny Homes” manages 1,200 apartments with 20 employees. Programs: a rented program for tenants' data, mail in the cloud, a file server, an outside company for the computers. So far there is no plan.
+order: Build it up in a quarter.
+  Name a lead with a deputy, and collect phone numbers
+  Agree with the outside company on who does what, also on the weekend
+  Switch on logs for mail and the tenants' program, with a few alarms
+  Write two playbooks
+  Carry out an exercise at the table
+  Repair what was missing
+match: Which scenario do you practice, and what do you learn?
+  The head's mailbox was taken over = do you notice the forwarding?
+  The file server is encrypted on a Friday = how old is the backup, and who has the key to the safe?
+  A list of tenants went to the wrong address = who calls the lawyer, and how quickly?
+  The outside company cannot be reached = can you do the first hour alone?
+sort: What can 20 people do by themselves, and for what do they need help?
+  By themselves: lock an account ; take the file server off the network ; inform the tenants
+  Help from outside: secure traces ; watch around the clock
+spot: Which sentences of the management do you contradict?
+  “We need this plan on paper, at home too.”
+  * “We are too small to be attacked.” :: Attacks are mostly automatic, and do not ask about size.
+  * “The outside company takes care of it.” :: Does the contract say so? Also on Sunday?
+  * “We have a backup, so we need no plan.” :: And who decides, informs, restores?
+match: How do you recognize progress after a year?
+  Time until noticed = from weeks to hours
+  Restore = practiced four times, last time in five hours
+  Reports by employees = more than last year, and sooner
+  Plan = changed twice after exercises
+? What do you say to the one who fears that the plan will “frighten people”? | It takes away fear, since everybody knows what to do | Then we keep the plan secret from the employees | Fear is good, since it makes people work harder | Then we had better do without such a plan altogether | As with a fire drill.
+? You have finished this category. What is the sentence to keep? | It is decided beforehand how badly it turns out | Good protection makes all incidents impossible | Only large companies have to deal with incidents | In an emergency, the quickest one always wins | In the last category, you put everything together, and lead.

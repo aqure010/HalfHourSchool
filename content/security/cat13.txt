@@ -1,0 +1,767 @@
+= What risk means | Put a threat, a weakness and a loss into one sentence.
+A risk is not a finding. “TLS 1.0 is switched on” is a finding. A risk says: **who** could do **what**, by **which way**, and **what would it cost us**? Only then can somebody decide. A good sentence has the form: “*Cause* could lead to *event*, with *consequence*.”
+match: Turn the finding into a risk.
+  Backup never tested = after a failure, orders of several days could be lost for good
+  One login for everyone in accounting = a false payment could not be traced to anybody
+  Customer files can be read by link = addresses could become public, with penalties and lost customers
+  Only one person knows the system = if she is ill, the production could stand still for days
+sort: Finding or risk?
+  Finding: 12 servers lack updates ; the password has 8 characters
+  Risk: a known weakness could let attackers stop the shop for several days ; a stolen login could lead to false payments of up to 50,000 dollars
+spot: Which sentences cannot be used for a decision?
+  * “There is a cyber risk.” :: Who, what, how much?
+  “A stolen laptop could make 3,000 patient files public, because its disk is not encrypted.”
+  * “The firewall is a high risk.” :: Which event? With which consequence?
+  “If the only supplier fails, we cannot deliver for about two weeks.”
+order: Build a risk sentence.
+  Name what is valuable
+  Name what could happen to it
+  Name the way or the cause
+  Name the consequence for the business
+  Check whether somebody without technical knowledge understands it
+? Why is a risk always about the future? | If it has already happened, it is an incident | The past cannot be described in one sentence | Risks are only valid until the end of the year | Nobody is interested in the past of a company | Risk means: possible, but not certain.
+? What is the difference between inherent and residual risk? | Before the protective measures, and after them | In the technology, and in the heads of the people | For the company itself, and for its customers | In the last year, and in the coming year | The question is always: is what remains acceptable?
+
+= Assets and what depends on them | Find out what really counts.
+Risk analysis begins with the **business**, and not with the servers. Which processes earn the money? Which ones fulfill a duty? What do they depend on: people, programs, data, suppliers, buildings?
+order: Work from the business to the technology.
+  Which processes are most important?
+  How long may each of them stand still?
+  Which programs and data do they need?
+  Which servers and suppliers are behind them?
+  Who is responsible for each part?
+match: What does the bakery chain depend on?
+  The night shift bakes by a list = the order program must run until 2 a.m.
+  The stores sell with card payment = network and payment provider
+  Wages are paid on the 28th = the payroll program, at the end of the month
+  The recipe of the grandmother = a secret that must not leave the house
+sort: Is it critical for the business, or only annoying?
+  Critical: the order list is missing at 2 a.m. ; payment does not work on Saturday
+  Annoying: the intranet is down for an hour ; the printer on the second floor is broken
+spot: What is easily forgotten?
+  * The person who alone knows how something works :: People are assets too.
+  The main server
+  * The spreadsheet on which the whole planning rests :: Often no one in IT knows of it.
+  * The supplier of the supplier :: If his data center fails, yours stands still too.
+py: Dependencies: `NEEDS[x]` lists what x directly needs. Write `affected(needs, failed)`: the sorted list of everything that fails as well if `failed` fails, directly or by way of others, without `failed` itself.
+  NEEDS = {"baking": ["orders"], "orders": ["server", "network"], "payment": ["network"], "server": ["power"], "network": ["power"], "power": []}
+
+  def affected(needs, failed):
+      return []
+
+  print(affected(NEEDS, "server"))
+  ---
+  NEEDS = {"baking": ["orders"], "orders": ["server", "network"], "payment": ["network"], "server": ["power"], "network": ["power"], "power": []}
+
+  def affected(needs, failed):
+      down = {failed}
+      grown = True
+      while grown:
+          more = {x for x, n in needs.items() if x not in down and down & set(n)}
+          down |= more
+          grown = bool(more)
+      return sorted(down - {failed})
+
+  print(affected(NEEDS, "server"))
+  ---
+  affected(NEEDS, "server") == ["baking", "orders"] :: The server stops the orders, and so the baking
+  affected(NEEDS, "power") == ["baking", "network", "orders", "payment", "server"] :: Without power, everything fails
+  affected(NEEDS, "baking") == [] :: Nothing depends on baking
+  affected({"a": ["b"], "b": ["a"]}, "a") == ["b"] :: A circle does not lead to an endless loop
+? Why ask the departments, and not only IT? | They know what must not stand still, and when | They have more time for interviews than IT has | They know the versions of the servers better | They decide about the budget of the analysis | IT knows what runs. The department knows what it is for.
+? What is a “single point of failure”? | A part without which everything stands still, and that exists only once | A mistake that happens in only one of the departments of a company | A person who has made a serious mistake for the first time in his working life | The last point on the list of the risks of a company | That can be a server, a cable, or a person.
+
+= Who and what threatens us | Choose the threats that matter.
+Threats are not only criminals. There are mistakes, failures, fire, water, and suppliers who go bankrupt. Lists such as those in NIST SP 800-30 help you not to forget anything. But choose: a model company needs ten well-described scenarios, and not two hundred headings.
+sort: Which kind of threat is it?
+  Deliberate: extortion with encrypted files ; a former employee deletes data
+  By mistake: a list is sent to the wrong address ; a wrong setting in the cloud
+  Technical or natural: a hard disk breaks ; a flood in the basement
+match: What speaks for this threat at this company?
+  Shops with card payment = criminals look for payment data
+  A law firm with a large merger = competitors or spies could be interested
+  A server room in the basement next to a river = flooding
+  High turnover of staff = accounts that were not closed, and little knowledge
+spot: Which scenarios are usable?
+  * “An employee opens an attachment. Within a day, the files of three departments are encrypted.” :: Concrete enough to be estimated.
+  “Hackers.”
+  * “The cloud provider is down for eight hours on a Saturday.” :: Event, duration, time.
+  “Everything breaks.”
+order: Find scenarios with the team.
+  Collect freely, without judging
+  Compare with a list, so that nothing is missing
+  Put similar ones together
+  Leave out what does not apply here
+  Describe the ten most important ones in two sentences each
+? How do you find out how probable something is for this industry? | Reports on incidents, the insurer, and the company's own history | A feeling after the first conversation with the management | The number of films that have been made about the topic | The price of the best and newest protection that is offered against it | Reports such as Verizon's DBIR appear every year.
+? An insider threat does not mean distrust of everyone. What does it mean? | That a single account must not be able to do everything | That employees should be watched with cameras | That nobody may work from home any longer | That new employees get no access to anything | This protects against mistakes, and honest people against suspicion.
+
+= Impact | Judge what it would cost.
+The damage is more than the repair: the business stands still, people work extra hours, customers leave, lawyers and penalties cost money, and trust is lost. Ask for each scenario about several kinds of damage, and for a **range**, not for one number.
+match: Which kind of damage is it?
+  The shop is closed for two days = loss of income
+  Specialists restore the systems = cost of recovery
+  Letters to 8,000 customers, and a fine = legal duties
+  Large customers ask whether they can still trust us = reputation
+sort: Does it belong to the damage of a failure of three days?
+  Yes: overtime after the recovery ; contract penalties for late delivery ; goods that have spoiled
+  No: the usual wages that would have been paid anyway ; the price of the server five years ago
+spot: Which estimates are useful?
+  * “Between 20,000 and 90,000 dollars, most likely 45,000, because ...” :: A range with a reason.
+  “Very high.”
+  * “At least the sales of two days, so 24,000 dollars. Customers who leave come on top of that.” :: It says what is included.
+  “Priceless.”
+py: Write `outage_cost(hours, per_hour, overtime, penalty_after, penalty)`. The cost is `hours * per_hour + overtime`, and `penalty` is added if the failure lasts **longer** than `penalty_after` hours.
+  def outage_cost(hours, per_hour, overtime, penalty_after, penalty):
+      return 0
+
+  print(outage_cost(30, 800, 3000, 24, 10000))
+  ---
+  def outage_cost(hours, per_hour, overtime, penalty_after, penalty):
+      cost = hours * per_hour + overtime
+      if hours > penalty_after:
+          cost += penalty
+      return cost
+
+  print(outage_cost(30, 800, 3000, 24, 10000))
+  ---
+  outage_cost(30, 800, 3000, 24, 10000) == 37000 :: 24,000 + 3,000 + 10,000
+  outage_cost(24, 800, 3000, 24, 10000) == 22200 :: Exactly 24 hours are still without a penalty
+  outage_cost(0, 800, 0, 24, 10000) == 0 :: No failure, no cost
+order: Estimate the damage together with the department.
+  Describe the scenario once more
+  Ask what happens in the first hour, on the first day, in the first week
+  Ask about each kind of damage
+  Ask for the lowest and the highest realistic value
+  Write down what it is based on
+? Why a range in place of a single number? | It shows honestly how certain the estimate is | It can be calculated more quickly by a computer | The management cannot read single numbers well | A single number is forbidden in the standards | And it makes the conversation easier: nobody has to pretend to be exact.
+? Can human life be given in dollars? | No, it is a category of its own, and comes first | Yes, by the yearly wage of the person | Yes, by the amount of the insurance | No, and so it is left out of the analysis | If people could be hurt, this decides before any calculation.
+
+= Look back: assets and threats | Begin an analysis.
+> “Alpine Dairy”: 90 employees, cheese production, a cooling store, an online shop, deliveries to supermarkets with contract penalties. Servers in the basement. One electrician knows the control of the cooling.
+match: Complete the risk sentence.
+  If the cooling control fails on a weekend, = goods worth 200,000 dollars could spoil
+  If the delivery program is encrypted, = supermarkets could demand penalties from the second day on
+  If the electrician is ill, = nobody could repair the control quickly
+  If the river floods the basement, = all servers could fail at once
+sort: Where do you ask about it?
+  In production: how long does the cheese last without cooling?
+  In sales: what do the contracts say about penalties?
+  In IT: when was the backup last restored?
+order: What must be clarified first?
+  Can people come to harm, for example by spoiled goods?
+  What must not stand still longer than a day?
+  What does it depend on?
+  Which events are realistic?
+spot: What is missing in the list “server, firewall, laptops, shop”?
+  * The cooling store and its control :: Here is the most valuable thing.
+  * The electrician's knowledge :: A single point of failure.
+  * The contracts with the supermarkets :: They determine how expensive a failure becomes.
+  The coffee machine
+? The IT manager says: “The cooling is not IT.” What do you answer? | It hangs on the network, and the business hangs on it | Then it is not part of the analysis, of course | Then the electrician has to do an analysis of his own | Everything with a plug belongs to the IT department | Risks do not keep to departments.
+? What do you take to the next meeting? | Ten scenarios in two sentences each | A list with two hundred possible threats | The finished result, with exact numbers | An offer for a new firewall | The estimate is made together.
+
+= Scales that everybody reads in the same way | Define what “high” means.
+“Likely” means 30 percent to one person, and 80 to another. So scales need **definitions**: numbers, periods, examples. Otherwise you are comparing feelings.
+```text
+Likelihood                          Impact
+1 rare      less than once in 10 years   1 small    under 5,000 dollars
+2 unlikely  once in 3 to 10 years        2 medium   5,000 to 50,000
+3 possible  once in 1 to 3 years         3 large    50,000 to 500,000
+4 likely    several times a year         4 severe   over 500,000, or people harmed
+```
+match: Which level is it?
+  A laptop is lost twice a year, damage 3,000 dollars = likelihood 4, impact 1
+  A fire in the server room, about once in 50 years, 400,000 dollars = likelihood 1, impact 3
+  A failure of a day every two years, 30,000 dollars = likelihood 3, impact 2
+  An accident with injured people, very rare = likelihood 1, impact 4
+py: Write `likelihood(per_year)` with the scale above: at least 2 events per year gives 4, at least 1/3 gives 3, at least 0.1 gives 2, otherwise 1. And `impact(dollars, people)`: 4 if people can be harmed or the damage is over 500,000; 3 from 50,000; 2 from 5,000; otherwise 1.
+  def likelihood(per_year):
+      return 1
+
+  def impact(dollars, people=False):
+      return 1
+
+  print(likelihood(0.5), impact(30000))
+  ---
+  def likelihood(per_year):
+      return 4 if per_year >= 2 else 3 if per_year >= 1 / 3 else 2 if per_year >= 0.1 else 1
+
+  def impact(dollars, people=False):
+      if people or dollars > 500000:
+          return 4
+      return 3 if dollars >= 50000 else 2 if dollars >= 5000 else 1
+
+  print(likelihood(0.5), impact(30000))
+  ---
+  [likelihood(x) for x in (0.02, 0.1, 0.5, 2)] == [1, 2, 3, 4] :: The likelihood
+  [impact(x) for x in (4999, 5000, 50000, 500000, 500001)] == [1, 2, 3, 3, 4] :: The impact, with the edges
+  impact(0, True) == 4 :: People come first
+spot: Which scales are useless?
+  * “low, medium, high”, without any explanation :: Everybody imagines something different.
+  “3 = once in 1 to 3 years”
+  * A scale from 1 to 100 for a first estimate :: It pretends to an exactness that nobody has.
+  “4 = over 500,000 dollars, or people harmed”
+order: Develop a scale with the company.
+  Ask which loss would threaten the company's existence
+  Ask which loss one would hardly notice
+  Divide the space in between into steps
+  Add an example to each step
+  Try it out with three known cases
+sort: Who decides about the scale?
+  The management: from which amount on is a loss severe?
+  The analyst: how many steps are practical?
+? Why four or five steps, and not ten? | People cannot tell finer steps apart reliably | Ten steps do not fit on a page of paper | The standards forbid scales with more than five steps | With ten steps, every risk would be high | With four steps, nobody can hide in the middle.
+? Are the limits in dollars the same for each company? | No, 50,000 can be nothing, or the end | Yes, they are fixed in ISO 27005 | Yes, since a dollar is worth the same everywhere | No, they depend on the industry alone | So the scale comes from the company itself.
+
+= The matrix | Use the picture, and know its limits.
+In the **risk matrix**, likelihood and impact cross. At the top right is what needs action. It is good for an overview and a conversation. But it can mislead: two risks in the same field can differ by a factor of ten, and a product of 4 can be “rare and terrible” or “often and harmless”.
+py: Write `level(l, i)` with values from 1 to 4: `"act now"` if the product is at least 12, or if `i` is 4 and `l` at least 2; `"plan"` from 6 on; otherwise `"watch"`. But with `i == 4` it is never less than `"plan"`.
+  def level(l, i):
+      return "watch"
+
+  for i in range(4, 0, -1):
+      print(i, [level(l, i) for l in range(1, 5)])
+  ---
+  def level(l, i):
+      if l * i >= 12 or i == 4 and l >= 2:
+          return "act now"
+      if l * i >= 6 or i == 4:
+          return "plan"
+      return "watch"
+
+  for i in range(4, 0, -1):
+      print(i, [level(l, i) for l in range(1, 5)])
+  ---
+  level(4, 3) == "act now" and level(2, 4) == "act now" :: High products, and severe damage that is not rare
+  level(1, 4) == "plan" :: Severe damage is never only watched
+  level(3, 2) == "plan" and level(2, 2) == "watch" and level(4, 1) == "watch" :: The middle and the lower fields
+match: Where does it stand in the matrix?
+  Lost laptops, encrypted = often, little damage
+  Encryption of all files without a backup = possible, severe damage
+  Meteorite = extremely rare, severe damage
+  Typing error on the website = often, hardly any damage
+spot: What can the matrix hide?
+  * 5,001 and 49,999 dollars are in the same field. :: A factor of ten, and the same color.
+  * Two risks happen together, for example fire and the loss of the backup in the same room. :: The matrix looks at each one on its own.
+  The colors are red, yellow and green.
+  * Somebody moved a risk by one field, so that it is no longer red. :: Ask for the reasons behind each estimate.
+sort: What is the matrix good for?
+  Good for: an overview on one page ; a conversation with the management
+  Not good for: comparing the cost of a measure with its benefit ; adding up risks
+order: Work with the matrix in the team.
+  Everybody estimates alone
+  All show their estimates at the same time
+  Those who are far apart explain their reasons
+  Estimate once more
+  Write down the result, with the reason
+? Why should everybody estimate alone first? | Otherwise all follow the first or the loudest | It saves the time of the whole meeting | The law protects the secrecy of estimates | So that the results are as different as possible | Differences are valuable: somebody knows something that the others do not.
+? A product of 4 occurs for “rare and terrible” and for “often and harmless”. What follows? | Look at both values, and not only at the product | Calculate with the sum of both in place of the product | Leave out all the risks with a product of 4 | Use larger numbers for both of the scales | Rare and terrible needs a plan, and often and harmless a routine.
+
+= Estimating without deceiving yourself | Become better at guessing.
+People are bad at probabilities: what was in the news yesterday seems frequent. And we are too sure of ourselves. Against this help: a **base rate** from the past, splitting the question into parts, ranges, and looking back at old estimates.
+match: Which trap is it?
+  “There was an attack in the news yesterday, so we are next.” = what is fresh in the mind seems frequent
+  “It has never happened to us.” = short experience is taken for safety
+  “I said 40,000, so 45,000.” = one holds on to the first number
+  “Of course it was clear that this would happen.” = afterward, everything seems predictable
+order: Estimate “How often does a laptop with important data get lost?”
+  How many laptops are there? 60
+  How many are lost per year, in our records? About 2
+  On how many are important data? On every second one
+  How many of them are not encrypted? One in ten
+  So: 2 times 0.5 times 0.1, about once in ten years
+py: Write `calibration(guesses)`. Each guess is `(low, high, truth)`. Return the share of cases in which the truth was within the range (both ends included), rounded to two digits. An empty list gives `None`.
+  def calibration(guesses):
+      return None
+
+  print(calibration([(10, 20, 15), (5, 8, 9), (0, 100, 100)]))
+  ---
+  def calibration(guesses):
+      if not guesses:
+          return None
+      return round(sum(lo <= t <= hi for lo, hi, t in guesses) / len(guesses), 2)
+
+  print(calibration([(10, 20, 15), (5, 8, 9), (0, 100, 100)]))
+  ---
+  calibration([(10, 20, 15), (5, 8, 9), (0, 100, 100)]) == 0.67 :: Two of three were within the range
+  calibration([]) is None :: Without guesses, no statement
+  calibration([(1, 2, 3)]) == 0 :: None was within the range
+spot: Which answers help with an estimate?
+  * “In the last five years we had three failures of more than four hours.” :: A base rate of your own.
+  “I have a bad feeling.”
+  * “The insurer says: in companies of our size about 3 percent per year.” :: An outside view.
+  * “I am 90 percent sure that it is between 10 and 60 hours.” :: A range with a degree of certainty.
+sort: Your ranges are supposed to be right in 9 of 10 cases. What does the result tell you?
+  Too sure of yourself: 5 of 10 were right
+  Well estimated: 9 of 10 were right
+  Too careful: all were right, with enormous ranges
+? Why write down estimates? | You can compare them with reality later | The auditor pays for each written estimate | Spoken estimates are always too high | Otherwise somebody else could use them | This is the only way to become better.
+? Two experts estimate 2 percent and 20 percent. What do you do? | Ask both what their estimate is based on | Take the average, and go on at once | Take the higher one, to be on the safe side | Ask a third one, until two of them agree | Perhaps one of them knows of a measure that the other does not.
+
+= The risk register | Keep everything in one place.
+The **risk register** is the list with which a company steers. For each risk: sentence, owner, estimate, existing protection, decision, next step, date. It is short, and it is looked at regularly. A register that nobody reads is paper.
+match: Which field is it?
+  “A failure of the delivery program for over a day could lead to penalties of 15,000 dollars per day.” = risk
+  “Head of logistics” = owner
+  “Backup every night, restored last in March” = existing protection
+  “Second server by the end of June” = next step
+spot: Which entries are not in order?
+  Owner: R. Hill, head of sales
+  * Owner: IT :: A department is not a person.
+  * Next step: “keep an eye on it” :: What, who, when?
+  * Last look: three years ago :: The company has changed since then.
+py: Write `overdue(register, today)`. Each risk has `id`, `owner`, `review` (day of the next look) and `status` (`"open"` or `"closed"`). Return the sorted ids of the open risks whose look is before today, or that have no owner (empty text).
+  def overdue(register, today):
+      return []
+
+  R = [{"id": "R2", "owner": "Hill", "review": 50, "status": "open"}, {"id": "R1", "owner": "", "review": 200, "status": "open"}, {"id": "R3", "owner": "", "review": 1, "status": "closed"}]
+  print(overdue(R, 100))
+  ---
+  def overdue(register, today):
+      return sorted(r["id"] for r in register
+                    if r["status"] == "open" and (r["review"] < today or not r["owner"].strip()))
+
+  R = [{"id": "R2", "owner": "Hill", "review": 50, "status": "open"}, {"id": "R1", "owner": "", "review": 200, "status": "open"}, {"id": "R3", "owner": "", "review": 1, "status": "closed"}]
+  print(overdue(R, 100))
+  ---
+  overdue(R, 100) == ["R1", "R2"] :: One without an owner, and one overdue
+  overdue(R, 50) == ["R1"] :: On the day itself, it is not overdue
+  overdue([], 1) == [] :: An empty register
+order: A risk through the year.
+  It is reported
+  It is described and estimated
+  The owner decides what is done
+  The measure is carried out
+  It is estimated again
+  It is closed, or looked at regularly
+sort: Who is suitable as the owner of a risk?
+  Suitable: the head of production for the cooling ; the one who can decide about money and priorities
+  Not suitable: the intern who wrote it down ; the analyst from outside
+? Why should the owner not be the security department? | The one who carries the consequences must decide | Security people may not sign any documents | The department is usually too small for it | Owners must always be lawyers by training | Security advises. The business decides, and answers for it.
+? How many risks belong in the register of a company with 100 employees? | About 10 to 30 | At least 500 | Exactly 3 | One for each employee | Single weaknesses belong in the list of findings.
+
+= Look back: scales that work | Repair a poor risk list.
+> A company shows you its list: “1. Hackers: high. 2. Virus: high. 3. Employees: medium. 4. Server: high. Owner: IT. Last changed: 2023.”
+spot: What do you criticize?
+  * The entries are headings, and no risks. :: Cause, event, consequence are missing.
+  * Three of four are “high”, without a definition. :: What does high mean?
+  * “Owner: IT” for everything :: No person, and the wrong side.
+  The list has only four lines.
+match: How would it be better?
+  “Hackers: high” = encryption of the files after a click, possible, 50,000 to 300,000 dollars
+  “Employees: medium” = a payroll list sent to the wrong address, once in two years, 5,000 to 20,000 dollars
+  “Server: high” = failure of the order server for over a day, once in five years, 30,000 dollars
+  “Owner: IT” = head of sales, for everything that stops the orders
+order: The way to a better list.
+  Agree on a scale with the management
+  Hold a workshop with the departments
+  Write ten risk sentences
+  Estimate, and name owners
+  Agree on a look every three months
+sort: What do you bring to the workshop?
+  Yes: a list of typical scenarios ; numbers on past failures ; the draft of the scale
+  No: the finished result ; photos from hacker films
+? The management wants no “red” risks in the report. What do you say? | The color shows where you must decide, and hiding it does not help | Then we simply paint all of the red ones in yellow for this year | Red ones are only for those companies that have already been attacked before | Then the report will have to be written by somebody else | Explain what it would take to make red into yellow.
+? What is the quickest gain for this company? | Owners from the departments, and a date for each step | A better program for managing the list of risks | A scale with twenty steps in place of the present three | A longer list with at least one hundred lines | The list then begins to have an effect.
+
+= Risk in money | Calculate an expected loss.
+If you can estimate frequency and damage, you can calculate: **expected loss per year = frequency per year × damage for each event** (ALE, annualized loss expectancy). That allows you to compare risks with each other, and with the price of a measure. Keep in mind: the result is an estimate, and no prophecy.
+eval-note:
+match: How much is the expected loss per year?
+  Twice a year, 3,000 dollars each = 6,000 dollars
+  Once in 10 years, 200,000 dollars = 20,000 dollars
+  Once in 4 years, 40,000 dollars = 10,000 dollars
+  5 times a year, 500 dollars = 2,500 dollars
+py: Write `ale(per_year, loss)` and `worth_it(per_year, loss, per_year_after, loss_after, cost)`, which returns the yearly benefit of a measure: old expected loss minus new expected loss minus the yearly cost.
+  def ale(per_year, loss):
+      return 0
+
+  def worth_it(per_year, loss, per_year_after, loss_after, cost):
+      return 0
+
+  print(worth_it(0.5, 40000, 0.1, 40000, 6000))
+  ---
+  def ale(per_year, loss):
+      return per_year * loss
+
+  def worth_it(per_year, loss, per_year_after, loss_after, cost):
+      return ale(per_year, loss) - ale(per_year_after, loss_after) - cost
+
+  print(worth_it(0.5, 40000, 0.1, 40000, 6000))
+  ---
+  ale(0.25, 40000) == 10000 :: Once in four years
+  worth_it(0.5, 40000, 0.1, 40000, 6000) == 10000 :: 20,000 less 4,000 less 6,000
+  worth_it(1, 1000, 0, 0, 5000) == -4000 :: The protection costs more than it brings
+  worth_it(0.1, 500000, 0.1, 50000, 20000) == 25000 :: A measure can also reduce the damage
+sort: What does the measure reduce?
+  The frequency: a second factor for logins ; updates
+  The damage: a tested backup ; insurance ; separated networks
+spot: Where does the calculation mislead?
+  * “Once in 100 years, 50 million: 500,000 per year, so we put this aside.” :: If it happens, the company is gone. Here, the average says little.
+  “Two lost laptops a year, 3,000 dollars each.”
+  * “We have calculated 17,342.18 dollars.” :: An exactness that the estimate does not have.
+  “Roughly 10,000 to 30,000 dollars a year.”
+order: Compare three measures.
+  Estimate today's expected loss
+  Estimate for each measure what remains
+  Subtract the yearly cost
+  Look at whether one measure helps with several risks
+  Put them in order of their benefit
+? A measure has a negative benefit by the calculation. Must one leave it out? | Not if law, safety of people or a contract demand it | Yes, since a calculation is always the last word | Yes, unless the management likes the product very much | No, because all such calculations are wrong by nature | Money is one reason, and not the only one.
+? Why calculate at all, if everything is estimated? | The reasoning becomes visible and can be discussed | The numbers become more correct by multiplying them | Management does not accept any other language | The estimates then need no further reasons | Somebody can say: “The 40,000 seems too low to me.”
+
+= Ranges and chance | Calculate with uncertainty.
+In place of one number, use a range: “between 10,000 and 80,000, most likely 25,000”. Then let the computer play through the year thousands of times: that is a **Monte Carlo simulation**. The result says: “in 1 of 20 years, we lose more than X”. The **FAIR** model describes how to take risks apart for this.
+py: Play through the years. `simulate(p, low, mode, high, years, seed)` returns a list with the loss for each year: with probability `p`, the event happens, and then the loss is drawn with `r.triangular(low, high, mode)`. Use `r = random.Random(seed)`, and for each year first `r.random() < p`. Then write `share_over(losses, limit)`, the share of the years with more than `limit`.
+  import random
+
+  def simulate(p, low, mode, high, years, seed=1):
+      return [0] * years
+
+  def share_over(losses, limit):
+      return 0
+
+  L = simulate(0.3, 10000, 25000, 80000, 10000)
+  print(round(sum(L) / len(L)), share_over(L, 50000))
+  ---
+  import random
+
+  def simulate(p, low, mode, high, years, seed=1):
+      r = random.Random(seed)
+      return [r.triangular(low, high, mode) if r.random() < p else 0 for _ in range(years)]
+
+  def share_over(losses, limit):
+      return sum(x > limit for x in losses) / len(losses)
+
+  L = simulate(0.3, 10000, 25000, 80000, 10000)
+  print(round(sum(L) / len(L)), share_over(L, 50000))
+  ---
+  len(simulate(0.3, 1, 2, 3, 500)) == 500 and set(simulate(0, 1, 2, 3, 50)) == {0} :: One number for each year, and without events no loss
+  all(1 <= x <= 3 for x in simulate(1, 1, 2, 3, 200)) :: The losses are within the range
+  abs(sum(1 for x in simulate(0.3, 1, 2, 3, 20000) if x) / 20000 - 0.3) < 0.02 :: About 30 percent of the years have an event
+  share_over([0, 10, 20, 30], 10) == 0.5 :: Exactly the limit does not count as more
+match: How do you say the result?
+  Average 11,000 = “over many years, it costs us about 11,000 a year”
+  70 percent of the years with 0 = “in most years, nothing happens”
+  5 percent of the years over 55,000 = “once in 20 years, it becomes really expensive”
+  Largest value 79,000 = “in our model, it does not get worse than this”
+sort: What does the simulation show that the average hides?
+  It shows: how bad a bad year would be ; that most years are quiet
+  It does not show: whether the estimates were correct
+spot: Which statements are correct?
+  * “The simulation is only as good as the ranges that go into it.” :: Ten thousand runs do not repair a wrong estimate.
+  “With 10,000 runs, we know what will happen next year.”
+  * “We can play through the same with a better backup, and compare.” :: That is its greatest use.
+  “The model contains all dangers.”
+order: From a question to a picture.
+  Describe the scenario exactly
+  Estimate the frequency as a range
+  Estimate the damage as a range
+  Play through many years
+  Read off: average, a bad year, share without damage
+  Repeat it with the measure
+? What does the management want to know most? | How bad it could become, and how likely that is | Which function was used for drawing the random numbers | How many lines the program for the simulation has | The third digit after the point in the average | “In 1 of 20 years, more than 55,000” is a sentence for decisions.
+? When is this effort worth it? | For a few large decisions | For each single finding | Never, since it is only guessing | Only for banks and insurers | For most risks, a good scale is enough.
+
+= Chains and several risks | See what happens together.
+Risks are connected. If everything depends on one provider, ten “small” risks happen on the same day. And protective measures work in rows: an attacker must get past the mail filter **and** the employee **and** the protection on the computer.
+py: Write `passes(protections)`: the probability that an attack gets through all protections, if each stops the given share (`0.9` stops 90 percent), and they work independently. And `at_least_one(p, n)`: the probability that at least one of n independent events with probability p happens. Both rounded to 4 digits.
+  def passes(protections):
+      return 1
+
+  def at_least_one(p, n):
+      return 0
+
+  print(passes([0.9, 0.5, 0.8]), at_least_one(0.02, 50))
+  ---
+  def passes(protections):
+      result = 1
+      for s in protections:
+          result *= 1 - s
+      return round(result, 4)
+
+  def at_least_one(p, n):
+      return round(1 - (1 - p) ** n, 4)
+
+  print(passes([0.9, 0.5, 0.8]), at_least_one(0.02, 50))
+  ---
+  passes([0.9, 0.5, 0.8]) == 0.01 :: 10 percent, of which half, of which a fifth
+  passes([]) == 1 :: Without protection, everything gets through
+  at_least_one(0.02, 50) == 0.6358 :: With 50 employees, somebody clicks in most cases
+  at_least_one(0.5, 2) == 0.75 :: Two coins
+match: What does the calculation teach?
+  Three middling protections in a row = together they are strong
+  2 percent of employees click, and there are 50 = somebody will almost surely click
+  All servers with one provider = their failures are not independent
+  The same password on every system = one stolen password makes all protections fail at once
+spot: Where is independence an illusion?
+  * Backup and original are in the same room. :: A fire takes both.
+  The mail filter of maker A, and the protection on computers by maker B
+  * Both administrators fly to the conference on the same airplane. :: Knowledge can have a common cause of failure too.
+  * Two data centers, with the same power line :: Ask about what they have in common.
+sort: Does it make the chain longer for the attacker?
+  Yes: a second factor ; separated networks ; confirmation of payments by a second person
+  No: a second password with the same value ; a second door with the same key
+order: Look for common causes.
+  Write down the important protections
+  Ask for each one what it depends on
+  Mark what appears several times
+  Ask what would fail together
+  Separate the most important ones
+? “99 percent of the messages are stopped.” Why is that not enough alone? | With 10,000 messages a month, 100 still get through | A filter loses one percent of its strength each month | 99 percent is not permitted by the usual standards | The one percent always goes to the management | So the next layers must be good as well.
+? What is “concentration risk”? | Too much depends on one provider or place | Employees can no longer concentrate well | Too many employees work in one room | The company has too many different suppliers | It is growing, since many use the same few cloud providers.
+
+= Insurance and the price of protection | Spend money in the right place.
+Each dollar can be spent only once. The first dollars bring the most: updates, a second factor, a tested backup. Later, each further step costs more and brings less. An insurance takes over a part of the damage, but asks which protections you really have.
+sort: A large effect for little money, or the other way round?
+  Large effect, little money: a second factor for mail ; restoring the backup once as a test ; closing old accounts
+  Small effect, much money: a third firewall behind the second ; a data center of one's own for 20 employees
+match: What does the insurer ask, and why?
+  Is there a second factor for remote access? = the most frequent way in
+  Is the backup separated from the network? = it decides whether extortion works
+  How quickly are updates installed? = known weaknesses cause many of the claims
+  Is there an emergency plan? = the first hours determine the damage
+spot: What must you check in an insurance policy?
+  * From which amount on does it pay? :: The deductible may be higher than most of the damages.
+  * What is excluded? :: Often: known weaknesses, war, missing protections.
+  Which color does the brochure have?
+  * Were the questions on the form answered truthfully? :: A wrong statement can cost the protection.
+py: A budget: write `choose(measures, budget)`. Each measure has `name`, `cost` and `benefit`. Take them in the order of benefit per dollar, the highest first (if equal, by name), and take each one that still fits into the budget. Return the names in the order chosen.
+  def choose(measures, budget):
+      return []
+
+  M = [{"name": "mfa", "cost": 2, "benefit": 20}, {"name": "wall", "cost": 9, "benefit": 18}, {"name": "backup", "cost": 4, "benefit": 24}]
+  print(choose(M, 10))
+  ---
+  def choose(measures, budget):
+      chosen = []
+      for m in sorted(measures, key=lambda m: (-m["benefit"] / m["cost"], m["name"])):
+          if m["cost"] <= budget:
+              budget -= m["cost"]
+              chosen.append(m["name"])
+      return chosen
+
+  M = [{"name": "mfa", "cost": 2, "benefit": 20}, {"name": "wall", "cost": 9, "benefit": 18}, {"name": "backup", "cost": 4, "benefit": 24}]
+  print(choose(M, 10))
+  ---
+  choose(M, 10) == ["mfa", "backup"] :: The wall no longer fits
+  choose(M, 15) == ["mfa", "backup", "wall"] :: Everything fits
+  choose(M, 1) == [] and choose([], 5) == [] :: Nothing fits, and nothing to choose
+order: Spend a small budget.
+  Close what is open and costs nothing
+  Protect the accounts
+  Make sure that the backup works
+  Train people to report
+  Only then look at expensive products
+? Does insurance replace protective measures? | No, without basic protection one often gets none, or it does not pay | Yes, since the insurer also takes over the security of all of the systems | Yes, if the yearly fee is higher than the possible damage | No, because insurers are never allowed to pay for such cases | It is for what remains after good protection.
+? Why is the benefit of security so difficult to show? | One does not see what did not happen | It is always much smaller than the cost | It may not be calculated by law | Nobody has ever measured it | So measure what you can: time until repair, tested backups, reports.
+
+= Look back: risk in numbers | Calculate for Alpine Dairy.
+> The cooling control: a failure of over 12 hours about once in 8 years, damage 120,000 to 240,000 dollars. A second control costs 9,000 a year, and would make it once in 80 years. Lost laptops: 3 a year, 2,500 dollars each. Encryption costs 600 a year, and reduces the damage to 900 each.
+match: Calculate the expected loss per year (with 160,000 dollars for the cooling).
+  Cooling today = 20,000 dollars
+  Cooling with a second control = 2,000 dollars
+  Laptops today = 7,500 dollars
+  Laptops with encryption = 2,700 dollars
+match: What does each measure bring per year, after its cost?
+  Second control = 9,000 dollars
+  Encryption of the laptops = 4,200 dollars
+  Both together = 13,200 dollars
+  Doing nothing = 0 dollars, and the risk remains
+order: How do you present it?
+  Describe the scenario in one sentence
+  Say how sure the numbers are
+  Show today, and with the measure
+  Give a recommendation
+  Ask for a decision
+sort: What speaks for the second control beyond the calculation?
+  Yes: spoiled cheese could make people ill ; the supermarkets would end the contract
+  No: the maker has a nice brochure
+spot: Which questions from the management are justified?
+  * “Where does the ‘once in 8 years’ come from?” :: You should be able to answer: maker, records, comparison.
+  “Can you make the number smaller?”
+  * “What if it is once in 20 years?” :: Then 8,000 a year: play it through together.
+  * “Does the second control help with other risks as well?” :: A good question. It may do so.
+? With “once in 20 years” in place of 8, the measure no longer pays off by the calculation. What does this tell you? | The decision hangs on this estimate, so look at it more closely | The whole calculation was wrong, and it should be thrown away at once | The measure must under no circumstances be carried out | The frequency must be changed until the result fits again | Such a check is called a sensitivity analysis.
+? What do you recommend for the laptops? | Encryption, since it is cheap and clearly worth it | Nothing, because 7,500 dollars are not much | Forbid laptops in the whole of the company | Buy more expensive laptops that are lost less often | Often the program for it is already part of the system.
+
+= Four answers to a risk | Reduce, avoid, transfer, accept.
+For each risk there are four answers. **Reduce**: make it rarer or less harmful. **Avoid**: give up the thing that causes it. **Transfer**: by contract or insurance. **Accept**: live with it, knowingly and in writing. Often you combine them.
+sort: Which answer is it?
+  Reduce: a second factor ; a tested backup
+  Avoid: no longer store the card numbers ; give up the old shop
+  Transfer: insurance ; a payment service with a contract
+  Accept: the head of logistics signs for a failure of up to four hours
+match: Which answer suits it, and why?
+  A function that hardly anybody uses, with many weaknesses = avoid, switch it off
+  Rare and very expensive, such as a fire = transfer, and reduce
+  Often and cheap, such as broken keyboards = accept, and keep spare ones
+  Frequent and expensive = reduce, and at once
+spot: Which statements are wrong?
+  “A transferred risk still has an owner in our company.”
+  * “We have outsourced it, so it is no longer our problem.” :: The customers come to you.
+  * “We ignore it, so we have accepted it.” :: Accepting means: knowing it, deciding, signing.
+  “Avoiding can also mean giving up a business.”
+order: Decide about a risk.
+  Is it above what we are willing to bear?
+  Can we avoid it at all?
+  What does it cost to reduce it?
+  Can a part be transferred?
+  Is the rest acceptable, and who signs?
+? What is the trap with “transfer”? | Trust and legal duties remain with you | It is more expensive than all the rest in each case | It can be done only once for each of the risks | The insurer then decides about the company | Check what the contract really takes over.
+? When is “avoid” the best answer? | When the benefit is smaller than the danger | When the danger is small | When all the others avoid it too | Never, because it costs business | “Do we need this data at all?” is often the best question.
+
+= How much risk do we want? | Define the limits.
+**Risk appetite** is what a company is willing to take in order to reach its goals. **Tolerance** is the limit for a single thing: “the shop may be down for at most four hours”. Without such sentences, each department decides by feeling.
+match: Turn the feeling into a limit.
+  “The shop should always run.” = at most four hours of failure, twice a year
+  “We protect customer data.” = no customer data on devices without encryption, without exception
+  “We repair quickly.” = what is already being used by attackers, within seven days
+  “We are willing to try out new things.” = pilot projects with invented data need no approval
+sort: Little or much willingness to take risks, in a hospital?
+  Little: everything that concerns patients ; patient files
+  More: a new website for visitors ; trying out a program for the cafeteria plan
+spot: Which sentences about risk appetite can be used?
+  * “We accept no risk that could harm people.” :: Clear, and above all others.
+  “We want zero risk.”
+  * “Losses of up to 20,000 dollars for each event may be accepted by the head of the department.” :: It says who may decide what.
+  “Security is our highest priority.”
+py: Write `who_decides(loss, people)`. If people can be harmed: `"board"`. Otherwise up to 20,000: `"head of department"`, up to 200,000: `"management"`, above that: `"board"`.
+  def who_decides(loss, people=False):
+      return ""
+
+  print(who_decides(15000), who_decides(15000, True))
+  ---
+  def who_decides(loss, people=False):
+      if people or loss > 200000:
+          return "board"
+      return "head of department" if loss <= 20000 else "management"
+
+  print(who_decides(15000), who_decides(15000, True))
+  ---
+  who_decides(20000) == "head of department" and who_decides(20001) == "management" :: The first limit
+  who_decides(200000) == "management" and who_decides(200001) == "board" :: The second limit
+  who_decides(0, True) == "board" :: Danger to people always goes to the top
+order: Introduce limits.
+  Ask the management about its goals
+  Work out examples: would this be acceptable?
+  Write the limits in one page
+  Let the management approve them
+  Use them in the next decision
+? Why is “zero risk” not a goal? | It would mean giving up the business | It is too easy to reach for a company | It is reserved for hospitals and airlines | The auditors would have nothing to do | Every activity contains risk. The question is which one is worth it.
+? What do the limits change in daily life? | Small things can be decided quickly, and large ones go to the right table | Each decision needs the signature of the board and of all the departments | Nobody has to think about risks any more | The number of the risks becomes smaller by itself | They save time, and prevent secret acceptance.
+
+= A treatment plan | Turn decisions into work.
+The **treatment plan** lists what is done for each risk: measure, person responsible, date, cost, and how you will see that it works. Then the remaining risk is estimated again. If it is still too high, something is missing.
+match: Complete the plan for “failure of the cooling control”.
+  Measure = second control, with an alarm by text message
+  Responsible = head of production
+  Proof = switch off the first one as a test, twice a year
+  Remaining risk = both fail at once, about once in 80 years
+order: From decision to effect.
+  Decide on the measure
+  Name person, date and money
+  Carry it out
+  Test whether it works
+  Estimate the remaining risk
+  Have it approved
+spot: Which plans will fail?
+  * “Improve awareness, IT, as soon as possible” :: No content, no person, no date.
+  “Second factor for all mailboxes, L. Ortiz, by May 31, proof: export from the system”
+  * 40 measures, all by the end of the month :: Nobody can do this. Choose.
+  * A measure without money :: It will not be carried out.
+py: Write `progress(plan, today)`. Each measure has `due`, `done` (True or False) and `tested`. Return a dictionary with the numbers `works` (done and tested), `untested` (done, not tested), `late` (not done, and `due` before today) and `open` (the rest).
+  def progress(plan, today):
+      return {}
+
+  P = [{"due": 5, "done": True, "tested": True}, {"due": 5, "done": True, "tested": False}, {"due": 5, "done": False, "tested": False}, {"due": 50, "done": False, "tested": False}]
+  print(progress(P, 10))
+  ---
+  def progress(plan, today):
+      result = {"works": 0, "untested": 0, "late": 0, "open": 0}
+      for m in plan:
+          key = ("works" if m["tested"] else "untested") if m["done"] else "late" if m["due"] < today else "open"
+          result[key] += 1
+      return result
+
+  P = [{"due": 5, "done": True, "tested": True}, {"due": 5, "done": True, "tested": False}, {"due": 5, "done": False, "tested": False}, {"due": 50, "done": False, "tested": False}]
+  print(progress(P, 10))
+  ---
+  progress(P, 10) == {"works": 1, "untested": 1, "late": 1, "open": 1} :: One of each kind
+  progress(P, 5) == {"works": 1, "untested": 1, "late": 0, "open": 2} :: On the day itself, it is not late
+  progress([], 1) == {"works": 0, "untested": 0, "late": 0, "open": 0} :: An empty plan
+sort: Is this a proof that it works?
+  Proof: the backup was restored, and the orders were there ; the login without a second factor is refused
+  No proof: the program was bought ; the supplier says that it works
+? Why is “done” not enough? | A measure that does not work only calms us | The word is forbidden in the standards for risk | Nobody reads the column with this word | Measures must be carried out twice | An alarm that nobody receives is no alarm.
+? The remaining risk is still too high. What now? | Look for a further measure, or have it accepted at the right level | Change the estimate until it fits the limits | Delete the risk from the register, because enough was done | Begin the whole analysis again from the beginning | Both are honest ways. Changing the numbers is not.
+
+= Looking again | Keep the picture up to date.
+Companies change, and so do attackers. So there are fixed dates, and occasions: a new product, a move, an incident, a new law. **Key risk indicators** warn early: numbers that change **before** something happens.
+match: Which number warns of what?
+  Updates overdue for more than 30 days = known weaknesses stay open longer
+  Administrators without a second factor = a stolen password would be enough
+  Days since the last successful restore = whether the backup would help
+  Reports of suspicious messages by employees = whether people are paying attention
+sort: A warning beforehand, or only counting afterward?
+  Beforehand: share of the laptops without encryption ; open accounts of former employees
+  Afterward: number of incidents last year ; cost of the last failure
+spot: Which occasions call for a new look?
+  * The company buys another one. :: New systems, new people, new gaps.
+  The logo is changed.
+  * A supplier had an incident. :: Perhaps your data were there.
+  * A new law applies from January on. :: Duties change the damage.
+py: Write `alarm(values, limit, n)`, which is `True` if the last `n` values are all **above** the limit. With fewer than n values it is `False`.
+  def alarm(values, limit, n):
+      return False
+
+  print(alarm([3, 9, 8, 12], 7, 3))
+  ---
+  def alarm(values, limit, n):
+      return len(values) >= n and all(v > limit for v in values[-n:])
+
+  print(alarm([3, 9, 8, 12], 7, 3))
+  ---
+  alarm([3, 9, 8, 12], 7, 3) :: Three values above 7
+  not alarm([9, 9, 7], 7, 3) :: 7 is not above 7
+  not alarm([9, 9], 7, 3) :: Too few values
+  not alarm([9, 9, 9, 1], 7, 3) :: The last one is low again
+order: The yearly rhythm.
+  Each month: look at the indicators
+  Each quarter: go through the register with the owners
+  Each half-year: exercise one scenario
+  Once a year: check scale, limits and the whole list
+? Why three values in a row, and not a single one? | A single outlier is often chance | Three is a holy number in statistics | One value cannot be stored | The management meets three times a year | But with a very serious indicator, one value is enough.
+? An owner says for the fourth time: “No change.” What do you do? | Ask what was checked | Thank him, and go on | Strike the risk from the list | Take the risk away from him | A question such as “when was it last tested?” often changes the answer.
+
+= Look back: risk analysis | Carry out an analysis from beginning to end.
+> “Harbor Clinic”, a small dental center: 3 dentists, 12 employees, patient files in a rented program, X-ray pictures on a server of its own, appointments by phone and online. The backup is a hard disk that lies next to the server.
+order: The whole way.
+  Determine what matters: treatment, patient files, appointments
+  Collect scenarios
+  Agree on a scale
+  Estimate and sort
+  Decide and plan
+  Look again in six months
+match: Write the risks.
+  X-ray server fails, and the disk beside it burns too = pictures of several years could be lost
+  Program provider is down for a day = patients come, and nobody knows their files
+  A shared login at the front desk = nobody can tell who changed an appointment or a file
+  A lost phone with patient pictures = health data could become public
+sort: Which answer do you propose?
+  Reduce: a second copy of the pictures in a different place ; a login for each person
+  Avoid: no more patient pictures on private phones
+  Accept: online appointments are down for two hours
+spot: What is special about a clinic?
+  * Health data are particularly protected by law. :: In the USA, for example, by HIPAA. Ask a lawyer about duties.
+  * Wrong or missing data can harm patients. :: Integrity is as important as confidentiality.
+  It has a waiting room.
+  * X-ray devices often run on old systems. :: Separate them, and talk with the maker.
+match: How do you say it to the dentists?
+  Residual risk = what remains when all this is done
+  Single point of failure = the one disk on which everything depends
+  Likelihood 3 = about once in two years
+  Accepting a risk = you sign that you know it, and live with it
+? What do you recommend for tomorrow morning? | A second copy of the pictures, outside of the building | A complete analysis by the rules of a large hospital | An insurance with the highest sum that can be had anywhere | A new X-ray device with the newest system | It costs little, and protects against the worst loss.
+? You have finished this category. What does an analyst deliver? | A basis on which others can decide well | The certainty that nothing will happen any more | A list of everything that could ever go wrong | Decisions that nobody may question | Next come the standards with which one proves and compares this.

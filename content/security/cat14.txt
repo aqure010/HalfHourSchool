@@ -1,0 +1,699 @@
+= Why standards exist | Use the experience of others.
+You do not have to invent security. Standards collect what thousands of companies have learned. They give a common language, and make it possible to show others where you stand. But they are tools: a company can fulfill a standard on paper, and still be insecure.
+sort: Framework, standard to be certified by, or law?
+  Framework, voluntary: NIST Cybersecurity Framework ; CIS Controls
+  Standard with a certificate: ISO/IEC 27001
+  Law: HIPAA in the USA ; GDPR in the European Union
+match: Who wants what from you?
+  A large customer = an ISO 27001 certificate, or a SOC 2 report
+  A bank behind your card payments = PCI DSS
+  A health authority in the USA = the HIPAA rules
+  Your own management = a picture of where you stand, such as with the NIST CSF
+spot: Which attitudes do harm?
+  “We use the standard as a list of questions, and answer them for our company.”
+  * “We copy the policies of another company, and put our name on them.” :: Nobody lives by them, and an auditor notices it in an hour.
+  * “We have the certificate, so nothing can happen.” :: It says that there is a working process, and not that there are no gaps.
+  “We explain why a point does not apply to us.”
+order: Approach standards sensibly.
+  Ask which laws and contracts apply
+  Look at where you stand
+  Choose one framework as the main one
+  Close the largest gaps first
+  Assign further requirements to the same measures
+? Why not fulfill five standards one after the other? | They demand mostly the same, and one measure often serves all | It is forbidden to follow more than one standard at a time | The fifth standard always contradicts the first one in all points | Each of the standards is valid for a single year only | A table that assigns them to each other is called a mapping, or crosswalk.
+? What does “compliant” not mean? | Secure against every attack | In line with the rules | Checked by somebody | Documented | Compliance is the floor, and not the ceiling.
+
+= The NIST Cybersecurity Framework | Know the six functions.
+The **NIST CSF 2.0** orders everything into six functions: **Govern, Identify, Protect, Detect, Respond, Recover**. It does not say which product you need, but which results you should reach. So it suits a small bakery as well as a power plant.
+match: Which function is it?
+  Roles, rules, and the limits for risks = Govern
+  The inventory, and the risk analysis = Identify
+  Second factor, training, backups = Protect
+  Watching logs, and noticing something strange = Detect
+  The plan for the first hour = Respond
+  Restoring the systems, and informing customers = Recover
+order: A profile with the CSF.
+  Describe where you stand today in each function
+  Describe where you want to be
+  Find the gaps between the two
+  Put them in order by risk
+  Make a plan, and look at it again next year
+spot: Which typical gaps do you see?
+  Protect: a second factor for all
+  * Detect: “We would surely notice it.” :: By what? Who looks at it, and when?
+  * Recover: backup exists, never restored :: Then nobody knows whether it works.
+  * Govern: nobody has approved limits for risks :: So each department decides by feeling.
+sort: Which statement is about the CSF?
+  True: it is voluntary and free ; it describes results, and not products
+  False: one receives a certificate from NIST ; it is only for the US government
+py: A profile as numbers from 0 to 4 for each function. Write `gaps(today, goal)`: a list of `(function, gap)` for all functions whose goal is higher than today, the largest gap first, and if equal by name.
+  TODAY = {"Govern": 1, "Identify": 2, "Protect": 3, "Detect": 0, "Respond": 1, "Recover": 1}
+  GOAL = {"Govern": 2, "Identify": 3, "Protect": 3, "Detect": 2, "Respond": 3, "Recover": 3}
+
+  def gaps(today, goal):
+      return []
+
+  print(gaps(TODAY, GOAL))
+  ---
+  TODAY = {"Govern": 1, "Identify": 2, "Protect": 3, "Detect": 0, "Respond": 1, "Recover": 1}
+  GOAL = {"Govern": 2, "Identify": 3, "Protect": 3, "Detect": 2, "Respond": 3, "Recover": 3}
+
+  def gaps(today, goal):
+      found = [(f, goal[f] - today.get(f, 0)) for f in goal if goal[f] > today.get(f, 0)]
+      return sorted(found, key=lambda x: (-x[1], x[0]))
+
+  print(gaps(TODAY, GOAL))
+  ---
+  gaps(TODAY, GOAL) == [("Detect", 2), ("Recover", 2), ("Respond", 2), ("Govern", 1), ("Identify", 1)] :: Protect has reached its goal
+  gaps({}, {"Detect": 1}) == [("Detect", 1)] :: A missing value counts as 0
+  gaps({"a": 3}, {"a": 1}) == [] :: More than needed is no gap
+? What was new in version 2.0, from 2024? | The function Govern | The function Protect | A certificate for companies | A fee for using it | So responsibility and risk decisions stand at the center.
+? Is “level 4 everywhere” the right goal? | No, the goal depends on the risk and the business | Yes, since anything less than that would be negligent | Yes, because NIST demands it from everyone | No, since level 2 is enough for all companies | The framework itself says: adapt it.
+
+= ISO 27001 | Understand a management system.
+**ISO/IEC 27001** describes an **information security management system** (ISMS): not single protections, but how a company steers security. You can be certified by it. In Annex A stand 93 controls in four groups: organizational, people, physical, technological.
+match: Which group of controls is it?
+  Rules for suppliers = organizational
+  Training, and what happens when somebody leaves = people
+  Access to the server room = physical
+  Logging and encryption = technological
+order: The cycle plan, do, check, act.
+  Plan: analyze risks, choose measures
+  Do: carry them out
+  Check: internal audit, and a look by the management
+  Act: correct what does not work
+match: What is the document for?
+  Statement of Applicability = which of the 93 controls apply, and why
+  Scope = for which part of the company it holds
+  Risk treatment plan = what is done about which risk
+  Internal audit report = what does not yet work as described
+spot: What does a certificate **not** tell you?
+  * Whether the department with which you work is included :: Read the scope on the certificate.
+  Whether there is a management system
+  * Whether there was an incident last month :: It says nothing about this.
+  * Whether the product itself has weaknesses :: The system was checked, and not each product.
+sort: Must the company do it for ISO 27001?
+  Yes: analyze risks ; have the management look at it regularly ; carry out internal audits
+  No: carry out all 93 controls without exception ; buy a certain firewall
+? Who issues the certificate? | An accredited certification body | The ISO organization itself | The national police | The company itself, by signature | It comes back every year for a surveillance audit, and after three years for a new one.
+? A supplier shows you a certificate. What do you look at first? | Scope, date, and who issued it | The size of the logo on the page | The number of the pages | The color of the seal | The Statement of Applicability tells you more.
+
+= CIS Controls | Begin with what has the greatest effect.
+The **CIS Controls** are 18 topics with concrete steps, ordered by effect. They have three groups: **IG1** is the basic hygiene for everyone, **IG2** and **IG3** are for larger companies with more risk. For small companies, this is often the best start.
+order: The first five controls say: first know, then protect.
+  Inventory of devices
+  Inventory of programs
+  Protect data
+  Secure configuration
+  Manage accounts
+sort: Which implementation group fits?
+  IG1: a tradesman's business with 12 computers
+  IG2: a company with its own IT department and customer data
+  IG3: a large hospital ; an energy supplier
+match: Which question do you ask about the control?
+  Inventory of devices = which devices are in the network that nobody knows?
+  Access management = who still has rights that he does not need?
+  Malware defenses = on which computers is the protection missing?
+  Data recovery = when was a restore last tested?
+spot: Which entries in a self-assessment are believable?
+  * “Inventory: 94 percent of the devices, checked by a monthly scan.” :: Number, and way of checking.
+  “Everything done.”
+  * “Logs: collected from servers, but not yet from laptops.” :: It names the gap.
+  “Passwords are secure.”
+py: Write `coverage(answers)`. It is a dictionary: group (`"IG1"`, `"IG2"`) to a list of `True`/`False`. Return for each group the share of fulfilled steps in whole percent (rounded), and for empty lists 0.
+  def coverage(answers):
+      return {}
+
+  print(coverage({"IG1": [True, True, False], "IG2": []}))
+  ---
+  def coverage(answers):
+      return {g: round(100 * sum(a) / len(a)) if a else 0 for g, a in answers.items()}
+
+  print(coverage({"IG1": [True, True, False], "IG2": []}))
+  ---
+  coverage({"IG1": [True, True, False], "IG2": []}) == {"IG1": 67, "IG2": 0} :: Two of three, and nothing
+  coverage({"IG1": [True] * 56}) == {"IG1": 100} :: Everything is done
+  coverage({}) == {} :: No groups
+? How does CIS differ from the NIST CSF? | CIS says concretely what to do, and the CSF which results to reach | CIS is a law, and the CSF is only a recommendation by an agency | CIS is for networks only, and the CSF is for computer programs only | CIS costs money, and the CSF is handed out only to large companies | They go together well: the CSF for the picture, and CIS for the steps.
+? Why do the inventories stand at the beginning? | What you do not know, you cannot protect | They are the most difficult of all 18 controls | They were the first to be written, for no reason | They need the most expensive programs | All other controls build on them.
+
+= Look back: the map of standards | Advise which one fits.
+> Three companies ask: a tradesman's business with 12 employees; a software company whose customers ask for proof; a shop that takes card payments itself.
+match: What do you recommend?
+  The tradesman's business = CIS Controls, IG1
+  The software company = ISO 27001 or SOC 2, depending on where its customers are
+  The shop = PCI DSS, and better: a payment service, so that no card data reach it
+  All three = the six functions of the CSF as a picture for the management
+sort: What kind of document is it?
+  Says which result is to be reached: NIST CSF
+  Says what to do concretely: CIS Controls ; CIS Benchmarks
+  Says how to steer it: ISO 27001
+order: The software company wants to be certified in a year.
+  Get the management behind it, and define the scope
+  Find the gaps
+  Analyze risks, and choose controls
+  Live by it for some months, and collect evidence
+  Carry out an internal audit
+  The certification body comes
+spot: Which expectations must you correct?
+  * “We buy a package of documents, then we are done.” :: The auditor asks the employees what they do.
+  “It will also help us to work in a more orderly way.”
+  * “After the certificate, the work is over.” :: Every year somebody comes back.
+  * “That is the business of IT.” :: Personnel, purchasing and management are involved.
+? The tradesman asks whether he needs ISO 27001. What do you say? | Only if a customer demands it, otherwise begin with the basics | Yes, as soon as possible, since it is prescribed by law for all | No, companies with fewer than 50 employees may not be certified | Yes, since without it no insurance will ever pay for a loss | A certificate for 12 people costs more than it brings them.
+? What do all of these frameworks have in common? | Know what you have, judge risks, protect, notice, react, improve | They demand the same products by the same few large makers | They were all written by one and the same authority many years ago | They are all valid only within the United States of America | Whoever has understood this can find his way in each of them.
+
+= What a control is | Tell preventive, detective and corrective apart.
+A **control** is a measure that makes a risk smaller. It can be technical (a second factor), organizational (two signatures), or physical (a lock). And it can **prevent**, **detect**, or **correct**. Good protection mixes them.
+sort: Prevent, detect, or correct?
+  Prevent: a second factor ; separated networks
+  Detect: alarm for logins at night ; comparing orders with payments each month
+  Correct: restoring the backup ; locking a stolen account
+match: Which control belongs to the risk “false payments”?
+  Prevent = above 5,000 dollars, two people must approve
+  Detect = a daily list of all new bank details
+  Correct = a call to the bank to stop the payment
+  Deter = everybody knows that payments are checked
+spot: Which controls exist only on paper?
+  * “All administrators are checked each quarter.” The last list is two years old. :: It was not carried out.
+  “The server room is locked, and the log of the door is looked at monthly.”
+  * “Passwords must be changed if stolen.” Nobody knows who tells whom. :: A control needs somebody who does it.
+  “Backups are restored as a test on the first Monday of each month.”
+order: Design a control.
+  Which risk should it make smaller?
+  What exactly is done?
+  Who does it, and how often?
+  How does one see that it was done?
+  What happens if something is noticed?
+? What makes a control strong? | It works by itself, and cannot be bypassed easily | It is described on as many pages as possible in the manual | It was invented by the head of the company himself | It is known only to one single person in the company | “The system demands it” is stronger than “please remember it”.
+? What is a compensating control? | A different protection, if the actual one is not possible | A payment to those who suffered a loss | A control that checks the other controls | A control for the time of vacation | For example separating an old system that can no longer be updated.
+
+= Policies that are read | Write rules for people.
+The levels: a **policy** says what holds and why. A **standard** says what is demanded exactly. A **procedure** says step by step how. A **guideline** advises. Good policies are short, have an owner and a date, and can be fulfilled.
+match: Which level is it?
+  “Customer data are protected when they are stored and when they are sent.” = policy
+  “Laptops: disk encryption with AES-256, switched on by the device management” = standard
+  “1. Open the settings. 2. Choose Encryption. 3. ...” = procedure
+  “We recommend pass phrases made of four words.” = guideline
+spot: Which sentences do not belong in a policy?
+  “Losing a device must be reported within an hour.”
+  * “Security is everybody's business, and very important to us all.” :: It says nothing that one could do.
+  * “Employees must not make any mistakes.” :: Nobody can fulfill this.
+  “Exceptions are approved by the head of IT, for six months at most.”
+order: A policy comes into being.
+  Ask those who have to live by it
+  Write one or two pages
+  Try out whether it can be fulfilled
+  Have it approved by the management
+  Explain it, and train people
+  Look at it again after a year
+sort: Good or poor wording?
+  Good: “Report suspicious messages with the button ‘Report’.” ; “Work data are stored only in the company folder.”
+  Poor: “Appropriate measures are to be taken where applicable.” ; “Unauthorized use is forbidden.”
+py: Old policies: write `to_review(policies, today)`. Each one has `title`, `owner` (may be empty) and `reviewed` (day). Return the sorted titles whose last look is more than 365 days ago, or that have no owner.
+  def to_review(policies, today):
+      return []
+
+  print(to_review([{"title": "Travel", "owner": "Kim", "reviewed": 10}, {"title": "Access", "owner": "", "reviewed": 400}], 400))
+  ---
+  def to_review(policies, today):
+      return sorted(p["title"] for p in policies if today - p["reviewed"] > 365 or not p["owner"].strip())
+
+  print(to_review([{"title": "Travel", "owner": "Kim", "reviewed": 10}, {"title": "Access", "owner": "", "reviewed": 400}], 400))
+  ---
+  to_review([{"title": "Travel", "owner": "Kim", "reviewed": 10}, {"title": "Access", "owner": "", "reviewed": 400}], 400) == ["Access", "Travel"] :: One without an owner, and one too old
+  to_review([{"title": "A", "owner": "K", "reviewed": 35}], 400) == [] :: Exactly 365 days is still fine
+  to_review([], 1) == [] :: No policies
+? A rule is broken every day by everyone. What does this show? | Perhaps the rule does not fit the work | All employees are careless people | The rule needs a larger font size | The rule should be made stricter at once | Ask why. Often the safe way is simply too slow.
+? How long should the policy on the use of devices be? | Short enough that everybody reads it | At least thirty pages for legal reasons | As long as the one of a large bank | One sentence, without any examples | Details belong in standards and procedures.
+
+= Mapping controls | Fulfill several requirements at once.
+Different standards often demand the same in different words. So keep **one** list of your own controls, and assign the requirements to them. Then one proof answers five questions.
+match: Which single control answers these requirements?
+  “Access is reviewed regularly” (ISO) and “review user access” (SOC 2) = quarterly review of rights
+  “Protect data in transit” (CSF) and “encrypt card data on public networks” (PCI DSS) = TLS 1.2 or newer everywhere
+  “Train staff” (HIPAA) and “security awareness” (CIS) = yearly training with short reminders
+  “Test recovery” (CIS) and “restore backups” (ISO) = monthly restore test
+py: `CONTROLS` assigns to each control the requirements that it fulfills. Write `uncovered(controls, required)`: the sorted requirements that no control fulfills. And `most_useful(controls)`: the name of the control that covers the most requirements (if equal, the first by the alphabet).
+  CONTROLS = {"access review": ["ISO 5.18", "SOC CC6.2"], "tls": ["PCI 4.2", "CSF PR.DS"], "training": ["HIPAA 308a5", "CIS 14", "ISO 6.3"]}
+
+  def uncovered(controls, required):
+      return []
+
+  def most_useful(controls):
+      return ""
+
+  print(uncovered(CONTROLS, ["CIS 14", "CIS 11", "PCI 4.2"]), most_useful(CONTROLS))
+  ---
+  CONTROLS = {"access review": ["ISO 5.18", "SOC CC6.2"], "tls": ["PCI 4.2", "CSF PR.DS"], "training": ["HIPAA 308a5", "CIS 14", "ISO 6.3"]}
+
+  def uncovered(controls, required):
+      covered = {r for l in controls.values() for r in l}
+      return sorted(set(required) - covered)
+
+  def most_useful(controls):
+      return min(controls, key=lambda c: (-len(controls[c]), c))
+
+  print(uncovered(CONTROLS, ["CIS 14", "CIS 11", "PCI 4.2"]), most_useful(CONTROLS))
+  ---
+  uncovered(CONTROLS, ["CIS 14", "CIS 11", "PCI 4.2"]) == ["CIS 11"] :: One requirement is not covered
+  uncovered({}, ["b", "a"]) == ["a", "b"] :: Without controls, everything is open
+  most_useful(CONTROLS) == "training" and most_useful({"b": ["x"], "a": ["y"]}) == "a" :: Most requirements, then the alphabet
+order: Build up the list.
+  Write down which controls you already live by
+  Collect the requirements that apply to you
+  Assign them
+  Look at what remains uncovered
+  Look at controls that serve nobody
+sort: What does a mapping make easier?
+  Easier: the answer to a customer's questionnaire ; the preparation of the second audit
+  Not easier: the daily carrying out of the controls
+spot: What can go wrong?
+  * A requirement is assigned, although the control covers only a part of it. :: Note the part that is missing.
+  The list has an owner.
+  * Each department keeps its own list. :: Then there are five truths again.
+  * The mapping is made once, and never changed. :: New versions of the standards move the points.
+? A customer sends a questionnaire with 280 questions. What helps? | Answers prepared from your own list of controls, with evidence | Ticking “yes” everywhere, so that it goes quickly | Sending back only the link to your own website without a word | Writing each of the answers from the beginning again | Be honest: a wrong “yes” is a breach of contract.
+? A control serves no requirement and no risk. What do you do? | Ask whether it can be given up | Keep it, because it already exists | Invent a requirement for it | Carry it out twice as often | Each superfluous control takes time from a useful one.
+
+= Measuring controls | Know whether they work.
+A control can be designed well, and still not be carried out. So check two things: the **design** (would it make the risk smaller, if it were done?) and the **effectiveness** (is it done?). For this you take **samples**.
+match: Design or effectiveness: what was found?
+  Rights are reviewed yearly, but employees change weekly = poor design, since it comes too late
+  Rights should be reviewed quarterly, and two of four reviews are missing = not effective
+  Reviews take place, and nobody removes the wrong rights = no consequence, so no effect
+  Reviews take place, and the changes are documented = well designed, and effective
+py: Write `sample(items, n, seed)`, which draws n different items by chance with `random.Random(seed).sample` from the **sorted** list (all, if there are fewer), and returns them sorted. And `error_rate(results)`, the share of `False` in percent, rounded to one digit (0 for an empty list).
+  import random
+
+  def sample(items, n, seed):
+      return items
+
+  def error_rate(results):
+      return 0
+
+  print(sample(["c", "a", "b"], 2, 1), error_rate([True, False, True]))
+  ---
+  import random
+
+  def sample(items, n, seed):
+      pool = sorted(items)
+      return sorted(random.Random(seed).sample(pool, min(n, len(pool))))
+
+  def error_rate(results):
+      return round(100 * results.count(False) / len(results), 1) if results else 0
+
+  print(sample(["c", "a", "b"], 2, 1), error_rate([True, False, True]))
+  ---
+  len(sample(list(range(100)), 25, 7)) == 25 and len(set(sample(list(range(100)), 25, 7))) == 25 :: 25 different items
+  sample(["b", "a"], 5, 1) == ["a", "b"] :: Fewer items than asked for
+  sample([3, 1, 2], 2, 9) == sample([2, 3, 1], 2, 9) :: The order of the list does not matter
+  error_rate([True, False, True]) == 33.3 and error_rate([]) == 0 :: One of three
+order: Test the control “accounts are closed on the last day of work”.
+  Get the list of those who left from the personnel department
+  Draw a sample by chance
+  Look up for each one when the account was closed
+  Compare it with the last day of work
+  Write down deviations, and ask for the reasons
+spot: What makes a sample worthless?
+  * The department itself chooses the cases. :: It will hardly show the bad ones.
+  25 cases were drawn by chance out of 300.
+  * Only cases from the last week before the audit :: That is when everybody takes care.
+  * The list of all cases is incomplete. :: What is not on it cannot be drawn.
+sort: Which evidence is stronger?
+  Strong: an export from the system, with the date ; watching it being done
+  Weak: “we always do that” ; a screenshot without a date
+? 2 of 25 accounts were closed too late. What do you write? | The number, the period, the cause, and what follows from it | That the control works well, because 23 of 25 were all right | That the control has failed completely in all respects | Nothing, since two cases can always happen anywhere | How late? Were the accounts used in this time? This decides how serious it is.
+? Why does the personnel list come from the personnel department, and not from IT? | Otherwise the cases that IT never heard of are missing | IT is not allowed to keep any lists of persons at all | The personnel department draws better samples than IT | The auditor knows the people from there better | Always take the full population from the independent source.
+
+= Look back: controls | Design controls against one risk.
+> Risk: “By a forged e-mail, an employee in accounting could be led to change the bank details of a supplier, and transfer up to 60,000 dollars to criminals.”
+sort: Which kind of control is it?
+  Prevent: new bank details are confirmed by a call to the known number ; two people approve changes
+  Detect: a weekly list of all changed bank details goes to the head of accounting
+  Correct: a plan for the first hour, with the number of the bank
+match: Give each control its details.
+  Who = the accountant calls, and a second person approves
+  How often = at each change, without exception
+  Evidence = a note with the time, the name and the number called
+  If something is odd = stop the payment, and inform the head
+spot: Where could it be bypassed?
+  * The accountant calls the number that stands in the e-mail. :: Then the criminal answers. Only the number already stored counts.
+  The second person sees the original request.
+  * “Urgent, the boss is waiting.” :: The rule must hold for the boss as well.
+  * The same person has both logins. :: Then there are no two people.
+order: Check after three months whether it works.
+  Get the list of all changed bank details from the system
+  Draw a sample
+  Look for the note of the call
+  Look for the second approval
+  Report the result, and improve
+? Which control is the strongest here? | The program does not accept a change without a second login | A poster above the desk with the text “Caution!” | A sentence in the employment contract about care | A training course in the first week of work | What the system enforces does not depend on the mood of the day.
+? The confirmation by phone takes ten minutes each time. Is it worth it? | Yes, with a few changes a month and 60,000 dollars at stake | No, since ten minutes are always too much for a control | No, because criminals are able to listen in on each telephone | Yes, but only for suppliers from foreign countries | Put the effort and the risk side by side, and the decision is easy.
+
+= How an audit goes | Know what awaits you.
+An **audit** compares what should be with what is. Internal audits are done by your own people, who must not check their own work. External ones are done by customers, authorities, or certifiers. Auditors want **evidence**, and not promises.
+order: The course of an audit.
+  Scope and criteria are agreed on
+  The auditor asks for documents
+  Conversations and samples
+  Findings are discussed
+  The report
+  The company corrects, and proves it
+match: Which finding is it?
+  A required process does not exist at all = major nonconformity
+  One of 25 cases was not documented = minor nonconformity
+  It works, but could be simpler = opportunity for improvement
+  Exactly as described = conformity
+sort: Good or bad behavior in an audit?
+  Good: answer the question, and show the evidence ; say “I do not know, but Kim does”
+  Bad: invent something ; write missing records afterward
+spot: Which answers cause the auditor to dig deeper?
+  * “We have never had any incident.” :: Not one in five years? Perhaps nobody notices them.
+  “Here is the list of the last quarter, and here are the two exceptions.”
+  * “Normally we do that.” :: And when not?
+  * “The colleague who knows that is not here.” :: A process that depends on one person.
+? An auditor asks for a record that was forgotten. What do you do? | Say so, and explain what will happen differently | Write it quickly, with the date of last month | Say that it was lost during the move to the office | Change the topic, and offer some coffee | Forged evidence is far worse than a gap, and can be a crime.
+? Why may nobody audit his own work? | One overlooks one's own mistakes, and has an interest in the result | It would take much more time than an audit by any other person would | The work would then have to be done a second time | Nobody knows the work less well than the one who does it | In small companies, departments can check each other.
+
+= Evidence | Collect proof without extra work.
+Good evidence comes into being **by itself** when the work is done: a ticket, an export, a log. If you begin to collect two weeks before the audit, you suffer. Evidence must be complete, dated, and unchanged.
+match: Which evidence proves the statement?
+  “New employees are trained.” = list of the new ones, with the date of each training
+  “Changes are reviewed.” = the record of the review at each change in the program
+  “Backups are tested.” = the log of the last restore, with the result
+  “Weaknesses are repaired within the deadline.” = export with the dates of finding and closing
+sort: Which one is usable?
+  Usable: an export with the date and the system's name ; a ticket with approval and time
+  Not usable: a screenshot without a date ; an e-mail “all done”
+py: Training: write `untrained(staff, trained, today)`. `staff` is a dictionary name to first day of work, `trained` name to the day of the last training. Return the sorted names who have been there for more than 30 days and have never been trained, **or** whose training is more than 365 days ago.
+  def untrained(staff, trained, today):
+      return []
+
+  print(untrained({"Ana": 1, "Ben": 390, "Cem": 5}, {"Cem": 20}, 400))
+  ---
+  def untrained(staff, trained, today):
+      result = []
+      for name, start in staff.items():
+          last = trained.get(name)
+          if last is None and today - start > 30 or last is not None and today - last > 365:
+              result.append(name)
+      return sorted(result)
+
+  print(untrained({"Ana": 1, "Ben": 390, "Cem": 5}, {"Cem": 20}, 400))
+  ---
+  untrained({"Ana": 1, "Ben": 390, "Cem": 5}, {"Cem": 20}, 400) == ["Ana", "Cem"] :: Ana never, Cem too long ago, and Ben is still new
+  untrained({"A": 0}, {"A": 35}, 400) == [] :: Exactly 365 days is still fine
+  untrained({}, {"X": 1}, 400) == [] :: Whoever has left does not count
+order: Prepare an audit without stress.
+  Make a list: requirement, control, evidence, who delivers it
+  Let evidence be created automatically, where possible
+  Check a sample yourself every quarter
+  Close gaps, and write down why they arose
+  Hand over the evidence in one place
+spot: What can make evidence worthless?
+  * It can be changed afterward by anybody. :: Store it where nobody can edit it.
+  It comes directly from the system.
+  * It covers only two of the twelve months. :: The auditor asks about the whole period.
+  * Nobody knows how the list was created. :: Note the system, the filter and the date.
+? Should evidence contain personal data? | Only as much as the proof needs | Always, as complete as possible | Never, not even names | Only data of customers | Auditors, too, should not see more than necessary.
+? What is “continuous control monitoring”? | Programs check controls daily, in place of once a year | An auditor sits in the company's office during the entire year | Employees are filmed during their work | The manual is read aloud every day | For example: “Is the second factor on for all?”, every night.
+
+= Interviews and findings | Ask so that you learn how it really is.
+As an internal auditor, you talk to people who are nervous. Ask **open** questions: “Show me how you do that.” Listen, watch, and compare with what is written. A finding then has four parts: what should be (**criterion**), what is (**condition**), why (**cause**), and what follows from it (**effect**).
+match: Which part of the finding is it?
+  “By the policy, accounts are closed on the last day of work.” = criterion
+  “Two of 25 accounts were open for 19 and 40 days longer.” = condition
+  “The personnel department informs IT only at the end of the month.” = cause
+  “In this time, former employees could have read customer files.” = effect
+sort: A good or a poor question in an interview?
+  Good: “What do you do when somebody forgets the second factor?” ; “Show me the last case, please.”
+  Poor: “You do check that every time, don't you?” ; “Why does nobody here know the rules?”
+spot: Which findings are not finished?
+  * “Access management is weak.” :: No criterion, no condition, no numbers.
+  “The standard demands a quarterly review. In 2026, two of four took place. The reason was a vacant position. Wrong rights stayed in place for up to seven months.”
+  * “An employee made a mistake.” :: The cause lies in the process. Names do not belong in there.
+  “The log of the door was not looked at from May to August, since nobody had been named as a replacement.”
+order: An interview of thirty minutes.
+  Explain what it is about, and that it is not about blame
+  Let the person describe the work
+  Have a real case shown
+  Ask about exceptions
+  Sum up what you understood
+  Say what happens next
+py: Write `complete(finding)`. A finding is a dictionary. Return the sorted list of the parts that are missing or empty out of `cause`, `condition`, `criterion`, `effect`.
+  def complete(finding):
+      return []
+
+  print(complete({"criterion": "close on the last day", "condition": "2 of 25 late", "cause": " "}))
+  ---
+  def complete(finding):
+      return [p for p in ("cause", "condition", "criterion", "effect") if not finding.get(p, "").strip()]
+
+  print(complete({"criterion": "close on the last day", "condition": "2 of 25 late", "cause": " "}))
+  ---
+  complete({"criterion": "close on the last day", "condition": "2 of 25 late", "cause": " "}) == ["cause", "effect"] :: Two parts are missing
+  complete({p: "x" for p in ("cause", "condition", "criterion", "effect")}) == [] :: The finding is complete
+  complete({}) == ["cause", "condition", "criterion", "effect"] :: Everything is missing
+? What is said and what is written differ. What do you note? | Both, and then you look at how it is really done | Only what is written, because it has been approved | Only what is said, because people know it better | Nothing, until both of them agree with each other | Perhaps the work is good, and only the document is old.
+? Why discuss findings before the report is written? | Misunderstandings are cleared up, and the people help with the repair | The people are then able to delete the evidence in time | The auditor can leave out everything that is uncomfortable for somebody | The report may contain only what everybody has agreed to | No one should be surprised by a report.
+
+= SOC 2 and PCI DSS | Know two reports that customers ask for.
+**SOC 2** is a report by an independent auditor on a service company. Type I looks at **one day**, and Type II at a **period**, usually 3 to 12 months. **PCI DSS** holds for everybody who stores, processes or transmits card data. The best way with PCI: see to it that card data never reach you.
+match: What does the word mean?
+  SOC 2 Type I = the controls were suitably designed on one day
+  SOC 2 Type II = they worked over a period
+  Trust services criteria = security, availability, processing integrity, confidentiality, privacy
+  PCI scope = everything that touches card data, or is connected to it
+sort: Does it make the PCI scope smaller?
+  Smaller: a payment page of the provider ; separating the cash registers in a network of their own
+  Larger: writing down card numbers by phone ; storing card data “for later”
+order: Read a SOC 2 report of a supplier.
+  Which service does it cover, and which period?
+  What is the auditor's opinion?
+  Which exceptions were found?
+  Which controls must the customer carry out himself?
+  What has happened since the end of the period?
+spot: What do you pay attention to?
+  * The auditor's opinion is “qualified”. :: Something essential did not work. Read why.
+  The report has a cover page.
+  * “Complementary user entity controls” :: That is what **you** must do so that it is safe.
+  * The period ended 14 months ago. :: Ask for a newer one, or a letter for the time in between.
+? May card verification codes (the three digits) be stored after the payment? | No, never | Yes, if encrypted | Yes, for 30 days | Yes, with consent of the customer | PCI DSS forbids it after the authorization, even encrypted.
+? Why is Type II worth more? | It shows that controls work in daily life | It is printed on better paper | It has been written by two auditors together | It contains no exceptions | On one single day, anybody can look good.
+
+= Look back: audits | Prepare a company for its first audit.
+> A software company with 40 employees wants a SOC 2 Type II report in ten months. It has good technology, no written rules, and much knowledge in the heads of three people.
+order: The plan.
+  Define the scope: which product, which criteria?
+  Find gaps with an honest self-assessment
+  Write short rules that describe what is really done
+  Let evidence arise automatically
+  Live by it for a while, and test it yourselves
+  The period of the auditor begins
+match: What do you do about it?
+  Knowledge in three heads = write down procedures, and let others try them out
+  No written rules = five short policies, in place of fifty
+  Accounts of former employees = a fixed procedure between personnel and IT
+  Changes without a second look = switch on the review in the program for the source code
+sort: What does the auditor ask for?
+  Yes: the list of all changes in the period ; who left, and when the account was closed
+  No: the source code of the whole product, line by line ; salaries
+spot: Which ideas do you stop?
+  * “We write that we do it weekly, that sounds better.” :: Then you are measured by it. Write what you do.
+  “We begin with the things that would also help without an audit.”
+  * “We create the missing records for the last year.” :: That is forgery.
+  “We test ourselves in month six.”
+? What do you say to the developers who are afraid of paperwork? | Most evidence arises by itself if the work is done in the system | Nothing at all changes, and nobody will ever ask them about anything | They have to write a report on their work every evening | The audit concerns only the management, and not the developers | And keep this promise: no second list next to the tickets.
+? In month eight, a control fails for two weeks. What now? | Repair it, document it, and tell the auditor about it openly | Hide it, since it was only for two short weeks in the whole year | Begin the whole period again from the beginning at once | Change the rule, so that the two weeks fit into it | Exceptions with a good explanation are normal in a report.
+
+= Suppliers | Judge those on whom you depend.
+Your security ends at the weakest supplier. Sort them by **what they can do to you**: who has your data? Who has access? Without whom does everything stand still? For the critical ones, you ask more closely; for the florist, you do not.
+sort: How closely do you look?
+  Closely: the program with all customer data ; the company that maintains your servers remotely
+  Briefly: the supplier of office paper ; the florist
+match: Which question to the supplier uncovers what?
+  “When was your last penetration test, and may we see the summary?” = whether others have looked at it
+  “How quickly do you tell us about an incident?” = whether you can fulfill your own duties
+  “Who are your own suppliers?” = the chain behind them
+  “How do we get our data back at the end?” = whether you can ever leave
+order: The life of a supplier.
+  Judge what depends on it
+  Ask and check before signing
+  Put security into the contract
+  Look again every year
+  At the end: take back data, and close access
+spot: What must be in the contract?
+  * A deadline for reporting incidents, for example 24 or 48 hours :: Otherwise you learn of it from the newspaper.
+  * The right to check, or to see reports :: Without it, you can only hope.
+  The favorite color of the supplier
+  * What happens with the data at the end :: Returned, deleted, confirmed.
+py: Write `tier(s)` for a supplier with the truth values `data` (has sensitive data), `access` (has access to your systems) and `critical` (without him, you stand still). `critical` together with one of the others gives 1. One of the three alone, or `data` and `access` together, gives 2. None gives 3.
+  def tier(s):
+      return 3
+
+  print(tier({"data": True, "access": False, "critical": True}))
+  ---
+  def tier(s):
+      if s["critical"] and (s["data"] or s["access"]):
+          return 1
+      return 2 if any(s.values()) else 3
+
+  print(tier({"data": True, "access": False, "critical": True}))
+  ---
+  tier({"data": True, "access": False, "critical": True}) == 1 and tier({"data": True, "access": True, "critical": True}) == 1 :: The highest level
+  tier({"data": True, "access": True, "critical": False}) == 2 and tier({"data": False, "access": False, "critical": True}) == 2 :: The middle level
+  tier({"data": False, "access": False, "critical": False}) == 3 :: The florist
+? A supplier answers all 200 questions with “yes”. What do you do? | Ask for evidence on the three most important ones | Be glad, and file the questionnaire | Send him another 200 questions | End the contract with him immediately | Questionnaires are claims. Evidence is something else.
+? An important supplier has had an incident. What do you ask first? | Were our data or our access affected? | Who in his company was to blame for it? | Does the price of the service go down now? | How many customers have already left him? | Then: what must we do now? For example, change keys.
+
+= Privacy | Understand the duties toward people.
+**Privacy** is more than secrecy: people have rights to their data. You need a **reason** to use them, you may collect only what you need, and you must inform, correct and delete. The laws differ: **GDPR** in Europe, **HIPAA** for health data and the laws of single states in the USA, and others elsewhere. Here you learn the principles. For a particular case, ask a lawyer.
+match: Which principle is it?
+  Collect only what is needed = data minimization
+  Use data only for what they were collected for = purpose limitation
+  Delete when they are no longer needed = storage limitation
+  Say openly what is done with the data = transparency
+sort: Is it personal?
+  Personal: e-mail address ; customer number, if it leads to a person ; the location of a phone
+  Not personal: the number of all visitors on one day ; the temperature in the server room
+spot: Where is too much collected?
+  A newsletter asks for the e-mail address.
+  * A newsletter asks for the date of birth and the phone number. :: What for?
+  * An app with a flashlight wants to have all contacts. :: There is no reason for it.
+  * The applications of rejected people are kept for ten years. :: Lay down a period for deletion.
+order: Somebody asks: “Which data do you have about me?”
+  Confirm that the request has arrived
+  Make sure that it really is this person
+  Search all systems, including suppliers
+  Put it together understandably
+  Answer within the legal period
+py: Deletion periods: `KEEP` gives the number of days for each kind. Write `to_delete(records, today)`, the ids of all records whose period has passed (older than permitted). Unknown kinds raise a `ValueError`, so that nobody forgets to lay down a period.
+  KEEP = {"application": 180, "invoice": 3650, "log": 90}
+
+  def to_delete(records, today):
+      return []
+
+  print(to_delete([{"id": 1, "kind": "log", "day": 0}, {"id": 2, "kind": "invoice", "day": 0}], 100))
+  ---
+  KEEP = {"application": 180, "invoice": 3650, "log": 90}
+
+  def to_delete(records, today):
+      result = []
+      for r in records:
+          if r["kind"] not in KEEP:
+              raise ValueError("no period for " + r["kind"])
+          if today - r["day"] > KEEP[r["kind"]]:
+              result.append(r["id"])
+      return result
+
+  print(to_delete([{"id": 1, "kind": "log", "day": 0}, {"id": 2, "kind": "invoice", "day": 0}], 100))
+  ---
+  to_delete([{"id": 1, "kind": "log", "day": 0}, {"id": 2, "kind": "invoice", "day": 0}], 100) == [1] :: The log is too old, the invoice must be kept
+  to_delete([{"id": 1, "kind": "log", "day": 10}], 100) == [] :: Exactly 90 days is still permitted
+  unknown() :: Unknown kinds are noticed
+  ---
+  def unknown():
+      try:
+          to_delete([{"id": 1, "kind": "photo", "day": 0}], 1)
+          return False
+      except ValueError:
+          return True
+? Security and privacy: how are they connected? | Without security no privacy, but security alone is not enough | They are two words for exactly the same thing in the law | Privacy is the task of lawyers, and has nothing to do with security | Whoever has encryption has fulfilled all duties of privacy | One can protect data perfectly that one should never have collected.
+? After an incident with personal data, time is short. What does the GDPR say about the authority? | In general, report within 72 hours | Report within one year | Report only if somebody has complained about it | No report if the company is small | Other laws have other periods. So the lawyer belongs in the emergency plan.
+
+= Laws and contracts | Keep an overview of your duties.
+Which rules apply to you depends on country, industry, data, and contracts. A **register of obligations** lists them: source, what is demanded, who is responsible, how it is fulfilled. Analysts do not interpret laws, but they make sure that the right questions reach the lawyer.
+match: Which duty could come from where?
+  Health data of patients in the USA = HIPAA
+  Customers in the European Union = GDPR
+  Card payments = PCI DSS, by the contract with the bank
+  A supplier to the US Department of Defense = CMMC, based on NIST SP 800-171
+sort: Law, or contract?
+  Law: reporting a breach of personal data to authorities ; keeping tax records
+  Contract: 99.9 percent availability for a customer ; the penetration test that a customer demands
+order: Build a register of obligations.
+  List countries, industries and kinds of data
+  Ask the lawyer which laws apply
+  Collect what contracts demand
+  Translate each duty into a concrete task
+  Name somebody responsible
+  Check it once a year, and with each new contract
+spot: Which questions belong to the lawyer, and not to you?
+  Is the disk encrypted?
+  * “Do we have to report this incident?” :: You deliver the facts: what, when, how many, which data.
+  * “May we transfer these data to another country?” :: Rules differ and change.
+  When was the access logged?
+? A customer's contract demands “security according to the state of the art”. What do you propose? | Agree on concrete points, such as a named standard | Sign it, because nobody will ever look at it closely | Refuse each of the contracts with this customer | Buy the newest products of all the makers | Vague words become expensive when there is a dispute.
+? A new law applies in six months. What is your part? | Describe the gap between today and its demands | Wait until the first company has been fined for it | Interpret the law yourself, and decide alone | Ask the authority to postpone it for the company | So the management can plan time and money.
+
+= Presenting compliance | Show where you stand, without hiding anything.
+Management, customers and authorities want to know: do you fulfill it? A traffic light for 93 points helps nobody. Show a few themes, the largest gaps, what they mean, and what is being done. And keep apart: **fulfilled**, **partly**, **not**, **does not apply**.
+py: Write `summary(items)`. Each item has `theme` and `status` (`"yes"`, `"partly"`, `"no"`, `"n/a"`). Return a sorted list of `(theme, percent)`: `"yes"` counts 1, `"partly"` a half, and `"n/a"` is left out. Themes with only `"n/a"` are missing. Percent in whole numbers, rounded.
+  def summary(items):
+      return []
+
+  I = [{"theme": "access", "status": "yes"}, {"theme": "access", "status": "partly"}, {"theme": "backup", "status": "no"}, {"theme": "cards", "status": "n/a"}]
+  print(summary(I))
+  ---
+  def summary(items):
+      points = {"yes": 1, "partly": 0.5, "no": 0}
+      themes = {}
+      for i in items:
+          if i["status"] != "n/a":
+              themes.setdefault(i["theme"], []).append(points[i["status"]])
+      return sorted((t, round(100 * sum(p) / len(p))) for t, p in themes.items())
+
+  I = [{"theme": "access", "status": "yes"}, {"theme": "access", "status": "partly"}, {"theme": "backup", "status": "no"}, {"theme": "cards", "status": "n/a"}]
+  print(summary(I))
+  ---
+  summary(I) == [("access", 75), ("backup", 0)] :: The theme cards does not apply
+  summary([]) == [] :: Nothing to show
+  summary([{"theme": "x", "status": "partly"}]) == [("x", 50)] :: Partly is a half
+match: How do you say it?
+  87 percent fulfilled = the remaining 13 percent include the backup, and that is what counts
+  “partly” = it exists, but not for the laptops
+  “does not apply” = we have no card data, here is the reason
+  “not fulfilled” = open, with a date and a name
+sort: Honest or misleading?
+  Honest: showing the same scale as last year ; naming what was not examined
+  Misleading: counting “planned” as “fulfilled” ; leaving out the theme with the worst result
+spot: Which questions should the presentation answer?
+  * What is the largest gap, and what could happen because of it? :: Gaps are risks.
+  Which font do the policies use?
+  * What do we need from you? :: Money, a decision, a priority.
+  * Has it become better than last time? :: With the same way of measuring.
+order: Ten minutes for the management.
+  One picture with the themes
+  The two largest gaps, as risks
+  What has become better
+  What is planned, and what it costs
+  The decision that is needed
+? 98 percent are fulfilled, but there is no working backup. How do you present it? | The backup comes first, before the 98 percent | 98 percent, since this is an excellent result | The backup in the appendix on the last page | Only if somebody asks about the missing 2 percent | One gap can be worth more than all the rest.
+? Why say “does not apply” with a reason? | Otherwise it looks like a forgotten or hidden point | Otherwise the percentage would be over one hundred | The reason is needed for the calculation of the tax | It makes the list longer and more impressive | Next year, you will also be glad about the reason.
+
+= Look back: standards, controls and audits | Lead a company through the jungle.
+> “MediPlan” offers a program for doctors' offices in the USA and Germany, with 60 employees. Customers ask about ISO 27001 and SOC 2. It uses a cloud provider and a payment service.
+match: What do you assign?
+  Health data in the USA = HIPAA, and contracts with the doctors' offices about it
+  Patients in Germany = GDPR, with particularly strict rules for health data
+  Customers want proof = ISO 27001 for Europe, SOC 2 for the USA, with one common list of controls
+  Card payments = with the payment service, so that the scope stays small
+order: The plan for the first year.
+  Have the lawyer clarify the duties
+  Look at the gaps with the CSF
+  Build one common list of controls
+  Close the gaps with the highest risk
+  Internal audit
+  Certification, and then the SOC 2 report
+sort: Who is responsible for it?
+  MediPlan: who sees which patient file ; training of the employees
+  The cloud provider: power and building of the data center
+  The doctor's office: who in the office gets a login
+spot: What do you watch out for?
+  * The cloud provider's certificate does not cover MediPlan's own settings. :: Shared responsibility.
+  * A supplier in the background reads error messages that contain patient data. :: Who are the suppliers of the suppliers?
+  The office has modern chairs.
+  * “Partly fulfilled” stands at encryption of the backups. :: With health data, this is a serious gap.
+? What do you say when the sales department promises a customer the certificate for next month? | Name the real date, and offer what can already be shown | Say nothing, and hope that the customer forgets about it | Print a certificate of your own for the time in between | Ask the certification body to come already tomorrow | False promises come back as breaches of contract.
+? You have finished this category. What is the best use of standards? | As questions that help to protect what matters | As a shield against questions from customers | As a collection of documents for the cupboard | As a replacement for a risk analysis of one's own | Next: what happens when it goes wrong all the same.
