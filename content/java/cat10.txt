@@ -1,0 +1,1515 @@
+= Several things at once | Start a thread, and wait for it.
+A program can do several things **at the same time**: download, calculate, and stay responsive. Each of these activities is a **thread**. `start()` begins it, and `join()` waits until it has finished.
+> **How this page works:** here, the started threads run **one after the other**, in the order in which they are started. On your computer they really run side by side, and the order changes from run to run. The exercises are built in such a way that the result is the same in both cases.
+play: Start a third worker. Then leave out `join`, and think about what could happen on your computer.
+  public class Main {
+      static int a, b; // order may differ
+
+      public static void main(String[] args) throws InterruptedException {
+          Thread t1 = new Thread(() -> { for (int i = 1; i <= 1000; i++) a += i; });
+          Thread t2 = new Thread(() -> { for (int i = 1; i <= 1000; i++) b += i * 2; });
+          t1.start();
+          t2.start();
+          t1.join();
+          t2.join();
+          System.out.println(a + b);
+      }
+  }
+order: One thread, from beginning to end.
+  Create a Thread object with a task
+  `start()` lets it run
+  The main program goes on with its own work
+  `join()` waits for the end
+  Now the result may be used
+match: What does the call do?
+  `t.start()` = begins a new thread that runs the task
+  `t.run()` = runs the task in the current thread, without a new one
+  `t.join()` = waits until the thread has finished
+  `Thread.sleep(500)` = pauses for half a second
+sort: Is it worth having several threads?
+  Yes: ten downloads from slow servers ; a long calculation that can be divided, while the window stays usable
+  No: add up 50 numbers ; steps of which each needs the result of the one before
+spot: Where is the mistake?
+  `t.start(); t.join(); use(result);`
+  * `t.run();` to do something at the same time :: No new thread is created. It must be start().
+  * `t.start(); use(result);` :: The result may not be ready yet. First join.
+  * `t.start(); t.start();` :: A thread can be started only once: IllegalThreadStateException.
+py: Write `static long sum(int[] a) throws InterruptedException`. It divides the array into two halves, lets two threads add them, waits for both, and returns the total.
+  public class Main {
+
+      public static void main(String[] args) throws InterruptedException {
+          System.out.println(sum(new int[]{1, 2, 3, 4, 5}));
+      }
+  }
+  ---
+  public class Main {
+      static long sum(int[] a) throws InterruptedException {
+          long[] part = new long[2];
+          int mid = a.length / 2;
+          Thread t1 = new Thread(() -> { for (int i = 0; i < mid; i++) part[0] += a[i]; });
+          Thread t2 = new Thread(() -> { for (int i = mid; i < a.length; i++) part[1] += a[i]; });
+          t1.start();
+          t2.start();
+          t1.join();
+          t2.join();
+          return part[0] + part[1];
+      }
+
+      public static void main(String[] args) throws InterruptedException {
+          System.out.println(sum(new int[]{1, 2, 3, 4, 5}));
+      }
+  }
+  ---
+  total(1, 2, 3, 4, 5) == 15 && total() == 0 && total(7) == 7 :: Several numbers, none, and one
+  code.contains(".start()") && code.contains(".join()") :: Starts threads, and waits for them
+  ---
+  class Probe { static long total(int... a) { try { return sum(a); } catch (InterruptedException e) { return -1; } } }
+? Why does each thread get a place of its own in `part`? | So that they do not change the same value at the same time | So that the array can be sorted more quickly afterward | Because a thread can write only to the place 0 or 1 of an array | Because lambdas may not read any arrays from outside | What happens otherwise is the topic of the next week.
+? Two threads print lines. In which order do they appear on your computer? | In an order that can differ each time | Always the one started first comes first | Sorted by the alphabet of the lines | Always at the same time, on one line | You may never rely on the order without join or something similar.
+
+= What a thread is made of | Name threads, and deal with interruptions.
+Every program begins with the thread `main`. Each thread has a name, a life (new, running, waiting, finished), and a **stack of its own** for its calls. The **heap** with the objects is shared by all. You cannot kill a thread from outside, but only **ask** it to stop: `interrupt()`.
+match: What belongs to whom?
+  local variables = to each thread alone, on its stack
+  objects and their fields = to all threads together, on the heap
+  static fields = to all threads together, once for each class
+  the name = to one thread, useful in error reports
+order: The life of a thread.
+  New: the object exists
+  Runnable: start was called, and it runs or waits for a processor
+  Waiting: it sleeps, or waits for another thread
+  Terminated: the task has ended
+spot: What is not good?
+  `Thread t = new Thread(task, "mail-sender");`
+  * `catch (InterruptedException e) { }` :: The request to stop is swallowed. End the work, or set the flag again with Thread.currentThread().interrupt().
+  * `while (true) { work(); }` without a way to end it :: Ask for isInterrupted() in the condition.
+  `while (!Thread.currentThread().isInterrupted()) { work(); }`
+play: An exception in one thread does not end the others. Look at the output.
+  public class Main {
+      public static void main(String[] args) throws InterruptedException {
+          Thread t = new Thread(() -> {
+              System.out.println("I am " + Thread.currentThread().getName());
+              throw new IllegalStateException("task failed");
+          }, "worker-1"); // order may differ
+          t.start();
+          t.join();
+          System.out.println(Thread.currentThread().getName() + " goes on");
+      }
+  }
+sort: Shared or private?
+  Shared by threads: a `List` that both got in the constructor ; a static counter
+  Private to one thread: `int i` in its loop ; a list created in its own task
+out: What does this print?
+  static int depth(int n) {
+      return n == 0 ? 0 : 1 + depth(n - 1);
+  }
+  main:
+  int[] r = new int[1];
+  Thread t = new Thread(() -> r[0] = depth(50));
+  t.start();
+  t.join();
+  System.out.println(r[0] + " " + t.isAlive());
+  ---
+  50 true
+  0 false
+  0 true
+  why: After join, the thread has ended, and its result stands in the array.
+? Why does Java have no method for killing a thread at once? | It could leave data behind that are only half changed | It would be too difficult to program for the makers | Threads belong to the operating system and not to Java | A killed thread would begin again by itself immediately | An old method stop() existed, and is no longer usable for this reason.
+? What is a daemon thread? | One that does not keep the program from ending | One that runs faster than all of the others | One that cannot be seen in the error report of Java | One that was started by another thread | For example a thread that clears up in the background.
+
+= Virtual threads | Use thousands of threads.
+An ordinary thread costs about a megabyte of memory, so a few thousand are the limit. Since Java 21 there are **virtual threads**: very light, hundreds of thousands at the same time. They are ideal for tasks that mostly **wait**: for a server, a database, a file.
+```java
+try (var pool = Executors.newVirtualThreadPerTaskExecutor()) {
+    for (String url : urls) {
+        pool.submit(() -> download(url));
+    }
+} // waits here until all have finished
+```
+sort: Which kind of thread fits?
+  Virtual threads: 20,000 open connections that wait for answers ; asking 500 shops for a price
+  A few ordinary threads, as many as processor cores: converting videos ; calculating prime numbers
+match: What limits the speed?
+  Downloading 1,000 small files = waiting for the network
+  Compressing a large film = the processor
+  Reading a million lines from a slow disk = waiting for the disk
+  Sorting numbers in memory = the processor and the memory, and no waiting
+play: A thousand virtual threads. Each one counts.
+  import java.util.*;
+  import java.util.concurrent.atomic.AtomicInteger;
+
+  public class Main {
+      public static void main(String[] args) throws InterruptedException {
+          AtomicInteger finished = new AtomicInteger();
+          List<Thread> all = new ArrayList<>();
+          for (int i = 0; i < 1000; i++) {
+              all.add(Thread.startVirtualThread(finished::incrementAndGet));
+          }
+          for (Thread t : all) {
+              t.join();
+          }
+          System.out.println(finished.get());
+      }
+  }
+spot: Which statements are wrong?
+  “Virtual threads make waiting cheap.”
+  * “With virtual threads, a calculation runs a hundred times as fast.” :: There are not more processor cores than before.
+  * “Virtual threads need no protection for shared data.” :: The dangers are the same.
+  “They are written in the same way as ordinary threads.”
+order: What happens when a virtual thread waits for an answer?
+  It asks a server, and has to wait
+  Java takes it off the real thread, and stores its state
+  The real thread does something for another virtual thread
+  The answer arrives
+  Java lets it go on, on any free real thread
+? Why is one thread per request possible again with virtual threads? | A waiting thread hardly costs anything any more | The servers on the internet have become faster | Java sends all the requests in one single message | The number of requests is limited to one thousand | Simple, readable code with the performance that used to need complicated code.
+? How many ordinary threads make sense for pure calculation? | About as many as there are processor cores | As many as there are numbers to be calculated | Always exactly one thousand of them | As many as memory allows at all | More only take turns, and cost time for switching.
+
+= Dividing work | Cut a task into independent parts.
+The art is in cutting: parts that **do not need each other** can run side by side. At the end, the partial results are put together. The gain has a limit: what cannot be divided determines the time (**Amdahl's law**).
+py: Amdahl: if the share `p` of the work (0 to 1) can be divided among `n` cores, the speedup is `1 / ((1 - p) + p / n)`. Write `static double speedup(double p, int n)`, rounded to one digit after the point. And `static List<int[]> cut(int length, int parts)`: areas `{from, to}` (to excluded) that are as equal in size as possible, the larger ones first; empty areas are left out.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(speedup(0.9, 10));
+          for (int[] c : cut(10, 3)) {
+              System.out.println(c[0] + " to " + c[1]);
+          }
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static double speedup(double p, int n) {
+          return Math.round(10 / ((1 - p) + p / n)) / 10.0;
+      }
+
+      static List<int[]> cut(int length, int parts) {
+          List<int[]> result = new ArrayList<>();
+          int from = 0;
+          for (int i = 0; i < parts; i++) {
+              int size = length / parts + (i < length % parts ? 1 : 0);
+              if (size > 0) {
+                  result.add(new int[]{from, from + size});
+                  from += size;
+              }
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(speedup(0.9, 10));
+          for (int[] c : cut(10, 3)) {
+              System.out.println(c[0] + " to " + c[1]);
+          }
+      }
+  }
+  ---
+  speedup(0.9, 10) == 5.3 && speedup(1, 8) == 8 && speedup(0, 8) == 1 :: Ten cores make it 5.3 times as fast
+  areas(10, 3).equals("0-4 4-7 7-10") && areas(6, 2).equals("0-3 3-6") :: Parts of nearly equal size
+  areas(2, 5).equals("0-1 1-2") && areas(0, 3).equals("") :: Fewer elements than parts
+  ---
+  class Probe { static String areas(int l, int p) { StringBuilder s = new StringBuilder(); for (int[] c : cut(l, p)) s.append(c[0]).append("-").append(c[1]).append(" "); return s.toString().trim(); } }
+sort: Can it be divided well?
+  Well: convert 1,000 pictures ; count words in 50 books
+  Badly: a chain of calculations in which each step uses the one before ; write into one single file
+match: How is it put together at the end?
+  Sums of the parts = add the partial sums
+  Largest values of the parts = take the largest of them
+  Sorted parts = merge them, as in merge sort
+  Averages of the parts = not their average, but sum and number of each part
+order: Solve a task with several threads.
+  Measure how long it takes with one
+  Cut it into independent parts
+  Let each thread collect its own result
+  Wait for all
+  Put the results together
+  Measure again
+spot: What eats up the gain?
+  * Each thread gets ten numbers to add up. :: Starting the thread costs more than the work.
+  Each thread gets a million numbers.
+  * All write into the same list, with a lock. :: They stand in line.
+  * One part is 100 times as large as the others. :: All wait for this one.
+eval: What is the value?
+  Arrays.stream(new int[]{3, 4, 5}).parallel().sum() | 3 | 345 | 5
+  IntStream.rangeClosed(1, 100).parallel().filter(x -> x % 7 == 0).count() | 7 | 100 | 13
+? 90 percent of a program can be divided. How much faster can it become at most, even with endless cores? | Ten times | Ninety times | Twice | Without a limit | The remaining 10 percent take their time in any case.
+? Why may the average of averages be wrong? | The parts can have different sizes | Averages cannot be added in Java | The threads calculate in a different order | Division is not exact with threads | {1, 2, 3} and {10} have the averages 2 and 10, and together 4.
+
+= Look back: threads | Judge whether and how to divide.
+match: Name it.
+  Several threads on several cores at the same moment = parallel
+  Several tasks that take turns = concurrent
+  A light thread managed by Java = virtual thread
+  A request to please stop = interrupt
+sort: What is the better way?
+  Several threads: search 200 large files ; answer many customers at the same time
+  One thread: read ten lines ; a game in which each move depends on the last
+py: Write `static int countWord(List<String> texts, String word) throws InterruptedException`: one thread for each text, each with a place of its own for its number, and in the end the sum. Words are separated by everything that is not a letter; upper and lower case do not matter.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) throws InterruptedException {
+          System.out.println(countWord(List.of("The sea, the sea!", "No sea here.", "the"), "sea"));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static int countWord(List<String> texts, String word) throws InterruptedException {
+          int[] found = new int[texts.size()];
+          List<Thread> threads = new ArrayList<>();
+          for (int i = 0; i < texts.size(); i++) {
+              int place = i;
+              Thread t = new Thread(() -> {
+                  for (String w : texts.get(place).split("[^a-zA-Z]+")) {
+                      if (w.equalsIgnoreCase(word)) {
+                          found[place]++;
+                      }
+                  }
+              });
+              threads.add(t);
+              t.start();
+          }
+          for (Thread t : threads) {
+              t.join();
+          }
+          return Arrays.stream(found).sum();
+      }
+
+      public static void main(String[] args) throws InterruptedException {
+          System.out.println(countWord(List.of("The sea, the sea!", "No sea here.", "the"), "sea"));
+      }
+  }
+  ---
+  count("sea", "The sea, the sea!", "No sea here.", "the") == 3 :: Three in three texts
+  count("x") == 0 && count("the", "THE the") == 2 :: No texts, and upper case
+  code.contains("Thread") && code.contains("join") :: Uses threads, and waits
+  ---
+  class Probe { static int count(String w, String... t) { try { return countWord(List.of(t), w); } catch (InterruptedException e) { return -1; } } }
+order: The cautious way to threads.
+  Make it correct with one thread, with tests
+  Measure whether it is too slow
+  Look for a better algorithm first
+  Only then divide the work
+  Compare the results with the first version
+spot: Which sentences show experience?
+  * “First correct, then fast.” :: A quick wrong result helps nobody.
+  “More threads are always better.”
+  * “The slowest part determines the time.” :: Look for it by measuring.
+  * “I test it a thousand times, and under load.” :: Some mistakes appear only rarely.
+out: What does this print?
+  String[] r = new String[3];
+  Thread[] t = new Thread[3];
+  for (int i = 0; i < 3; i++) {
+      int n = i;
+      t[i] = new Thread(() -> r[n] = "x".repeat(n + 1));
+      t[i].start();
+  }
+  for (Thread x : t) {
+      x.join();
+  }
+  System.out.println(String.join("-", r));
+  ---
+  xxx-xx-x
+  x-x-x
+  xxx-xxx-xxx
+  why: Each thread writes into its own place. So the order in which they run does not matter.
+? What is the first rule for data and threads? | Share as little as possible | Share everything, so that nobody waits | Make each variable static | Use only whole numbers | What is not shared cannot be damaged.
+? What can go wrong if `join` is forgotten? | The result is read before it is ready | The thread runs a second time by itself | The program uses less memory | The compiler reports an error | And on your computer it sometimes works nevertheless. That makes it treacherous.
+
+= When two change the same thing | Recognize a race condition.
+`count++` looks like one step, but it is three: read, add, write. If two threads do this at the same time, both read 5, and both write 6. One step is lost. This is a **race condition**. It appears rarely, and then at a customer's.
+order: How an increment gets lost (count is 5).
+  Thread A reads 5
+  Thread B reads 5
+  Thread A writes 6
+  Thread B writes 6, although it should be 7
+py: Play the race yourself. `static int play(String steps)`: each letter is one step of this thread: the first `A` reads, and the second `A` writes the read value plus 1; then it begins again. The same for `B`. The shared value begins at 0. `"AABB"` gives 2, and `"ABAB"` gives 1.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(play("AABB") + " " + play("ABAB") + " " + play("ABBA"));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static int play(String steps) {
+          int shared = 0;
+          Map<Character, Integer> read = new HashMap<>();
+          for (char t : steps.toCharArray()) {
+              if (read.containsKey(t)) {
+                  shared = read.remove(t) + 1;
+              } else {
+                  read.put(t, shared);
+              }
+          }
+          return shared;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(play("AABB") + " " + play("ABAB") + " " + play("ABBA"));
+      }
+  }
+  ---
+  play("AABB") == 2 && play("ABAB") == 1 && play("ABBA") == 1 :: One after the other, and mixed
+  play("AAAABB") == 3 && play("") == 0 :: Three increments, and none
+  play("ABBBBA") == 1 :: A writes its old value over the work of B
+sort: Is it in danger if two threads do it at the same time?
+  In danger: `count++` ; `if (!map.containsKey(k)) map.put(k, v);` ; `balance = balance - amount;`
+  Safe: reading an immutable record ; calculating with local variables
+spot: Where can it go wrong?
+  * `if (seats > 0) { seats--; book(); }` :: Two see the last seat at the same time. This pattern is called check-then-act.
+  `final List<String> names = List.of("Ana", "Ben");` only read
+  * An `ArrayList` to which several threads add :: Elements are lost, or an exception occurs.
+  * `static SimpleDateFormat f` used by all :: This old class has a changing state inside. DateTimeFormatter is immutable.
+match: What is the reason?
+  The mistake appears only under load = then the steps overlap more often
+  With println in between it disappears = printing changes the times
+  In the test it always works = the order that causes trouble is rare
+  The sum is sometimes too small = increments were lost
+? Why is “it has worked a thousand times” no proof? | The unlucky order may be rare, and come tomorrow | The thousand runs were all on the same day | The computer learns to run the program after a while | Only a million runs count as proof in Java | So you must reason about it, and not only try it out.
+? What is an “atomic” step? | One that no other thread can see half done | One that runs on a single core of a processor | One that needs less than a microsecond | One that uses only whole numbers | count++ is not atomic.
+
+= Locks | Let only one in at a time.
+With `synchronized`, a thread takes the **lock** of an object. Others must wait until it is released. So read, add, write becomes one unit. All places that touch the same data must use the **same** lock.
+play: The account protects itself. What would happen with two withdrawals at the same time without `synchronized`?
+  public class Main {
+      static class Account {
+          private int cents;
+
+          Account(int cents) {
+              this.cents = cents;
+          }
+
+          synchronized boolean withdraw(int amount) {
+              if (amount > cents) {
+                  return false;
+              }
+              cents -= amount;
+              return true;
+          }
+
+          synchronized int balance() {
+              return cents;
+          }
+      }
+
+      public static void main(String[] args) throws InterruptedException {
+          Account a = new Account(100);
+          Thread[] all = new Thread[5];
+          for (int i = 0; i < all.length; i++) {
+              all[i] = new Thread(() -> a.withdraw(30));
+              all[i].start();
+          }
+          for (Thread t : all) {
+              t.join();
+          }
+          System.out.println(a.balance());
+      }
+  }
+spot: Which classes are still unsafe?
+  Both methods that touch `cents` are synchronized.
+  * `withdraw` is synchronized, and `balance` is not. :: It may see an old value. Protect reading as well.
+  * One method locks `this`, and the other one `new Object()`. :: Two different locks protect nothing.
+  * The list is protected, but a method returns the list itself. :: From outside, it is changed without the lock. Return a copy.
+match: What does it mean?
+  `synchronized void f()` = locks the object whose method it is
+  `static synchronized void f()` = locks the class
+  `synchronized (lock) { }` = locks the object lock, only for this block
+  `private final Object lock = new Object();` = a lock that nobody outside can reach
+order: Two threads want to enter the same synchronized method.
+  Thread A gets the lock
+  Thread B has to wait
+  Thread A leaves the method, and releases the lock
+  Thread B gets the lock, and sees what A has changed
+py: Write a thread-safe class `Seats` with a constructor for the number, `boolean book(int n)` (only if enough are free), `void cancel(int n)` (never more than the original number), and `int free()`. All methods are synchronized.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Seats s = new Seats(5);
+          System.out.println(s.book(3) + " " + s.book(3) + " " + s.free());
+      }
+  }
+  ---
+  class Seats {
+      private final int all;
+      private int free;
+
+      Seats(int all) {
+          this.all = all;
+          this.free = all;
+      }
+
+      synchronized boolean book(int n) {
+          if (n > free) {
+              return false;
+          }
+          free -= n;
+          return true;
+      }
+
+      synchronized void cancel(int n) {
+          free = Math.min(all, free + n);
+      }
+
+      synchronized int free() {
+          return free;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Seats s = new Seats(5);
+          System.out.println(s.book(3) + " " + s.book(3) + " " + s.free());
+      }
+  }
+  ---
+  out.trim().equals("true false 2") :: The second booking does not fit
+  cancelTooMany() == 4 :: Never more than there were at the beginning
+  code.split("synchronized").length >= 4 :: All three methods are protected
+  ---
+  class Probe { static int cancelTooMany() { Seats s = new Seats(4); s.book(1); s.cancel(9); return s.free(); } }
+sort: Inside or outside of the lock?
+  Inside: check and change of the same data
+  Outside: download a file ; write to the screen ; a long calculation with local values
+? Why should a lock be held only briefly? | All the others have to wait for it in the meantime | Locks lose their effect after a few seconds | Long locks use up far too much of the memory on the heap | The compiler allows ten lines of code at most | So first calculate, and then lock for a moment.
+? Does `synchronized` also do something besides keeping others out? | Changes become visible for the next one who takes the lock | It makes the method run faster than without the word | It stores the object on the disk of the computer as well | It writes each of the calls into a log file | Without it, a thread may see old values from its own cache.
+
+= Atomic values and volatile | Protect single values without a lock.
+For a single counter, a lock is much ado. `AtomicInteger` and its relatives do “read, change, write” in one unit. `volatile` only makes sure that all see the **newest** value: good for a stop sign, not enough for counting.
+py: Write the class `Stats` with an `AtomicInteger` for the number and an `AtomicInteger` for the largest value (begins at 0). `void add(int x)` counts and keeps the maximum (`accumulateAndGet` with `Math::max`), `int count()` and `int max()`.
+  import java.util.concurrent.atomic.AtomicInteger;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) throws InterruptedException {
+          Stats s = new Stats();
+          Thread a = new Thread(() -> { for (int i = 0; i < 100; i++) s.add(i); });
+          Thread b = new Thread(() -> { for (int i = 0; i < 100; i++) s.add(2 * i); });
+          a.start();
+          b.start();
+          a.join();
+          b.join();
+          System.out.println(s.count() + " " + s.max());
+      }
+  }
+  ---
+  import java.util.concurrent.atomic.AtomicInteger;
+
+  class Stats {
+      private final AtomicInteger count = new AtomicInteger(), max = new AtomicInteger();
+
+      void add(int x) {
+          count.incrementAndGet();
+          max.accumulateAndGet(x, Math::max);
+      }
+
+      int count() {
+          return count.get();
+      }
+
+      int max() {
+          return max.get();
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) throws InterruptedException {
+          Stats s = new Stats();
+          Thread a = new Thread(() -> { for (int i = 0; i < 100; i++) s.add(i); });
+          Thread b = new Thread(() -> { for (int i = 0; i < 100; i++) s.add(2 * i); });
+          a.start();
+          b.start();
+          a.join();
+          b.join();
+          System.out.println(s.count() + " " + s.max());
+      }
+  }
+  ---
+  out.trim().equals("200 198") :: Two threads with 100 values each
+  new Stats().count() == 0 && new Stats().max() == 0 :: A new object
+  code.contains("accumulateAndGet") || code.contains("updateAndGet") :: The maximum is also changed in one unit
+eval: What is the value?
+  new AtomicInteger(5).incrementAndGet() | 5 | 1 | 10
+  new AtomicInteger(5).getAndIncrement() | 6 | 1 | 4
+  new AtomicInteger(5).compareAndSet(4, 9) | true | 9 | 5
+  new AtomicInteger(5).updateAndGet(x -> x * 3) | 5 | 8 | 53
+match: Which tool suits it?
+  a sign “please stop” that one thread sets, and another reads = `volatile boolean`
+  a counter for all threads = `AtomicInteger`, or `LongAdder` under heavy load
+  two values that must fit together = a lock, or an immutable object in an AtomicReference
+  a value that never changes = `final`
+spot: Where is `volatile` not enough?
+  `volatile boolean stop;` set once
+  * `volatile int count; count++;` :: Still three steps. Take AtomicInteger.
+  * `volatile int from, to;` which should always be changed together :: Another thread can see the new from with the old to.
+  `volatile Config config;` exchanged as a whole, immutable
+order: `compareAndSet(old, new)`: changing without a lock.
+  Read the current value
+  Calculate the new one from it
+  Set it only if the old one is still there
+  If somebody was faster, begin again
+sort: One unit, or several steps?
+  One unit: `a.incrementAndGet()` ; `map.merge(k, 1, Integer::sum)` on a ConcurrentHashMap
+  Several steps: `a.set(a.get() + 1)` ; `if (a.get() > 0) a.decrementAndGet();`
+? Two AtomicIntegers are each safe. Is a class with both safe as well? | Not automatically, since both together are not one unit | Yes, always, because two safe parts make a safe whole | Yes, if both of them have been declared static | No, two of them in one class are forbidden | In between, another thread can see one changed and the other not yet.
+? Why does a thread without `volatile` perhaps never see the change of a boolean? | It may keep working with a copy of the old value | A boolean can only be changed by main | Changes are written at the end of the program | The compiler deletes the variable from the program | Processors and compilers may do this, as long as nobody says otherwise.
+
+= Deadlocks, and how to avoid them | Do not wait for each other for ever.
+Thread A holds lock 1, and waits for lock 2. Thread B holds lock 2, and waits for lock 1. Both wait for ever: a **deadlock**. The best remedy: everybody takes the locks in the **same order**.
+order: How a deadlock arises with two transfers.
+  Transfer 1 locks Ana's account
+  Transfer 2 locks Ben's account
+  Transfer 1 waits for Ben's account
+  Transfer 2 waits for Ana's account
+  Nobody can go on
+py: Who waits for whom? `static boolean deadlock(Map<String, String> waits)`: `waits.get("A")` is the thread for which A is waiting (each waits for at most one). Is there a circle?
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(deadlock(Map.of("A", "B", "B", "C", "C", "A")) + " " + deadlock(Map.of("A", "B", "B", "C")));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static boolean deadlock(Map<String, String> waits) {
+          for (String start : waits.keySet()) {
+              Set<String> seen = new HashSet<>();
+              for (String t = start; t != null; t = waits.get(t)) {
+                  if (!seen.add(t)) {
+                      return true;
+                  }
+              }
+          }
+          return false;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(deadlock(Map.of("A", "B", "B", "C", "C", "A")) + " " + deadlock(Map.of("A", "B", "B", "C")));
+      }
+  }
+  ---
+  deadlock(Map.of("A", "B", "B", "C", "C", "A")) && deadlock(Map.of("A", "B", "B", "A")) :: Circles with three and with two
+  !deadlock(Map.of("A", "B", "B", "C")) && !deadlock(Map.of()) :: A chain without a circle
+  deadlock(Map.of("X", "A", "A", "B", "B", "A")) :: X waits for a circle without belonging to it
+play: The transfer takes the account with the smaller number first. So no circle can arise.
+  public class Main {
+      static class Account {
+          final int id;
+          int cents;
+
+          Account(int id, int cents) {
+              this.id = id;
+              this.cents = cents;
+          }
+      }
+
+      static void transfer(Account from, Account to, int amount) {
+          Account first = from.id < to.id ? from : to, second = first == from ? to : from;
+          synchronized (first) {
+              synchronized (second) {
+                  from.cents -= amount;
+                  to.cents += amount;
+              }
+          }
+      }
+
+      public static void main(String[] args) throws InterruptedException {
+          Account a = new Account(1, 500), b = new Account(2, 500);
+          Thread x = new Thread(() -> { for (int i = 0; i < 100; i++) transfer(a, b, 1); });
+          Thread y = new Thread(() -> { for (int i = 0; i < 50; i++) transfer(b, a, 1); });
+          x.start();
+          y.start();
+          x.join();
+          y.join();
+          System.out.println(a.cents + " " + b.cents);
+      }
+  }
+match: Which problem is it?
+  Two wait for each other for ever = deadlock
+  Both keep stepping aside, and nobody gets on = livelock
+  One thread never gets its turn = starvation
+  The result depends on the order = race condition
+spot: What raises the danger of a deadlock?
+  All threads take the locks in the order of the account number.
+  * Inside a lock, a foreign method is called of which one knows nothing. :: It could take further locks.
+  * One method locks A and then B, and another one B and then A. :: The classic case.
+  * A lock is held while the user is asked for an answer. :: He may have gone to lunch.
+sort: Which remedy is it?
+  Prevents the circle: a fixed order of the locks ; only one lock at a time
+  Gives up in time: `tryLock(2, TimeUnit.SECONDS)`
+? A program stands still, and uses no processor time. How do you find out whether it is a deadlock? | With a thread dump, which shows who waits for what | By starting the program a second time next to it | By reading the last line of the source code | By measuring the temperature of the processor for a while | On your computer: jstack with the number of the process. Java even says “Found one Java-level deadlock”.
+? What is the simplest way to avoid deadlocks altogether? | Share immutable data, and hold at most one lock | Use more threads than there are locks in the program | Give each lock a longer name than the last one | Call all methods in the order of the alphabet | What is never locked can never block.
+
+= Look back: sharing safely | Choose the right protection.
+match: What is the best protection here?
+  Settings that are read at the start = an immutable record
+  A counter for visitors = `AtomicInteger` or `LongAdder`
+  A map into which many threads write = `ConcurrentHashMap`
+  Two balances that must fit together = one lock for both
+py: This class counts words for several threads. It is not safe. Repair it with a `ConcurrentHashMap` and **one** atomic operation for each word.
+  import java.util.*;
+  import java.util.concurrent.*;
+
+  class WordCounter {
+      private final Map<String, Integer> counts = new HashMap<>();
+
+      void add(String word) {
+          if (!counts.containsKey(word)) {
+              counts.put(word, 0);
+          }
+          counts.put(word, counts.get(word) + 1);
+      }
+
+      int get(String word) {
+          return counts.getOrDefault(word, 0);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          WordCounter c = new WordCounter();
+          for (String w : "a b a".split(" ")) {
+              c.add(w);
+          }
+          System.out.println(c.get("a") + " " + c.get("b") + " " + c.get("x"));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.concurrent.*;
+
+  class WordCounter {
+      private final Map<String, Integer> counts = new ConcurrentHashMap<>();
+
+      void add(String word) {
+          counts.merge(word, 1, Integer::sum);
+      }
+
+      int get(String word) {
+          return counts.getOrDefault(word, 0);
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          WordCounter c = new WordCounter();
+          for (String w : "a b a".split(" ")) {
+              c.add(w);
+          }
+          System.out.println(c.get("a") + " " + c.get("b") + " " + c.get("x"));
+      }
+  }
+  ---
+  out.trim().equals("2 1 0") :: It counts correctly
+  code.contains("new ConcurrentHashMap") :: A map for several threads
+  (code.contains(".merge(") || code.contains(".compute(")) && !code.contains("containsKey") :: One operation in place of check and change
+sort: Is this class safe for several threads?
+  Safe: `String` ; `LocalDate` ; a record of immutable parts ; `ConcurrentHashMap`
+  Not safe: `ArrayList` ; `HashMap` ; `StringBuilder`
+spot: What do you ask about in a review?
+  `private final List<Order> orders = List.copyOf(given);`
+  * `static Map<String, User> cache = new HashMap<>();` in a web server :: Every request is a thread of its own. ConcurrentHashMap.
+  * `getList()` returns the internal list :: Others change it without protection.
+  * `synchronized` in front of a method that waits for a server for ten seconds :: All the others wait as well.
+order: Make a class safe.
+  Find the data that several threads change
+  Ask whether sharing is necessary at all
+  Make immutable what can be immutable
+  Protect the rest with an atomic class or a lock
+  Write down by which lock it is protected
+out: What does this print?
+  ConcurrentHashMap<String, Integer> m = new ConcurrentHashMap<>();
+  m.merge("a", 1, Integer::sum);
+  m.merge("a", 1, Integer::sum);
+  m.computeIfAbsent("b", k -> 7);
+  m.computeIfAbsent("b", k -> 9);
+  System.out.println(m.get("a") + " " + m.get("b"));
+  ---
+  1 7
+  2 9
+  1 9
+  why: merge adds, and computeIfAbsent sets only if nothing is there yet.
+? Which idea solves most of these problems? | Immutable objects | More locks | Faster processors | Fewer classes | What nobody can change, everybody may read.
+? Is a `ConcurrentHashMap` enough, so that `if (!m.containsKey(k)) m.put(k, v)` is safe? | No, in between another thread can put something in | Yes, since each single method of the map is safe | Yes, if only one value is stored in it | No, because it has no method containsKey | Take putIfAbsent or computeIfAbsent: one single step.
+
+= Executors | Hand over tasks, and not threads.
+In practice you rarely create threads yourself. You hand **tasks** to an **ExecutorService**, a pool of threads that takes them one after the other. For each task you get a **Future**: a promise for a result.
+play: Hand over a third task. What happens if it throws an exception?
+  import java.util.concurrent.*;
+
+  public class Main {
+      static int slowSquare(int n) throws InterruptedException {
+          Thread.sleep(50);
+          return n * n;
+      }
+
+      public static void main(String[] args) throws Exception {
+          try (ExecutorService pool = Executors.newFixedThreadPool(4)) {
+              Future<Integer> a = pool.submit(() -> slowSquare(7));
+              Future<Integer> b = pool.submit(() -> slowSquare(8));
+              System.out.println("both are on their way");
+              System.out.println(a.get() + b.get());
+          }
+      }
+  }
+match: What does it do?
+  `submit(task)` = hands over the task, and gives back a Future
+  `future.get()` = waits for the result
+  `invokeAll(tasks)` = hands over all, and waits for all
+  `close()`, or `shutdown()` and waiting = takes no new tasks, and finishes the old ones
+order: Work with a pool.
+  Create the pool, in a try with parentheses
+  Hand over the tasks, and keep the Futures
+  Do something else in the meantime
+  Fetch the results with get
+  The pool is closed at the end of the try
+spot: What goes wrong?
+  * `pool.submit(a).get(); pool.submit(b).get();` :: The second one starts only when the first has finished. First submit both, then get.
+  `List<Future<Integer>> f = pool.invokeAll(tasks);`
+  * A pool is never closed. :: The program does not end.
+  * `Executors.newFixedThreadPool(10)` inside a method that is called a thousand times :: 10,000 threads. One pool for all.
+py: Write `static List<Integer> lengths(List<String> texts) throws Exception`: one task for each text, in a pool with 4 threads, and the results in the order of the texts.
+  import java.util.*;
+  import java.util.concurrent.*;
+
+  public class Main {
+
+      public static void main(String[] args) throws Exception {
+          System.out.println(lengths(List.of("sea", "river", "pond")));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.concurrent.*;
+
+  public class Main {
+      static List<Integer> lengths(List<String> texts) throws Exception {
+          try (ExecutorService pool = Executors.newFixedThreadPool(4)) {
+              List<Future<Integer>> futures = new ArrayList<>();
+              for (String t : texts) {
+                  futures.add(pool.submit(() -> t.length()));
+              }
+              List<Integer> result = new ArrayList<>();
+              for (Future<Integer> f : futures) {
+                  result.add(f.get());
+              }
+              return result;
+          }
+      }
+
+      public static void main(String[] args) throws Exception {
+          System.out.println(lengths(List.of("sea", "river", "pond")));
+      }
+  }
+  ---
+  out.trim().equals("[3, 5, 4]") :: The results in the order of the texts
+  test().equals("[]") && test("", "a").equals("[0, 1]") :: No texts, and an empty one
+  code.contains("submit") || code.contains("invokeAll") :: Uses the pool
+  ---
+  class Probe { static String test(String... t) { try { return lengths(List.of(t)).toString(); } catch (Exception e) { return e.toString(); } } }
+sort: `Runnable` or `Callable`?
+  `Runnable`, without a result: `() -> System.out.println("done")`
+  `Callable`, with a result: `() -> load(5)` ; `() -> 42`
+? An exception happens inside a task. Where do you see it? | With `get()`, as an ExecutionException with the cause | Immediately, as a red line in the output of the main program | Nowhere, since exceptions in tasks do not exist | In `submit`, before the task has even begun to run | If you never call get, it disappears silently.
+? Why a pool, and not a new thread for each task? | Threads are reused, and their number is limited | Tasks in a pool are always done twice, for safety | Only a pool is able to run a lambda expression | A pool needs no memory for the threads in it | With virtual threads this changes: there, one per task is fine.
+
+= CompletableFuture | Connect steps that come later.
+With `CompletableFuture` you say what should happen **as soon as** a result is there: convert, combine with another one, deal with an error. So you do not have to wait in the meantime.
+play: Let it also load the weather, and add it to the text.
+  import java.util.concurrent.*;
+
+  public class Main {
+      static String user(int id) {
+          return "Ana";
+      }
+
+      static int points(int id) {
+          return 120;
+      }
+
+      public static void main(String[] args) {
+          CompletableFuture<String> u = CompletableFuture.supplyAsync(() -> user(7));
+          CompletableFuture<Integer> p = CompletableFuture.supplyAsync(() -> points(7));
+          String text = u.thenApply(String::toUpperCase)
+              .thenCombine(p, (name, n) -> name + " has " + n + " points")
+              .join();
+          System.out.println(text);
+      }
+  }
+match: Which method do you need?
+  convert the result = `thenApply`
+  start a further request that itself gives a CompletableFuture = `thenCompose`
+  combine two results = `thenCombine`
+  give a replacement if it fails = `exceptionally`
+  wait for all = `allOf`
+out: What does this print?
+  var f = CompletableFuture.supplyAsync(() -> 10)
+      .thenApply(x -> x / 0)
+      .thenApply(x -> x + 1)
+      .exceptionally(e -> -1)
+      .thenApply(x -> x * 2);
+  System.out.println(f.join());
+  ---
+  22
+  -1
+  0
+  why: After the error, the next thenApply is skipped. exceptionally gives –1, and it goes on with that.
+spot: What is unfavorable?
+  * `a.join(); b.join(); c.join();` directly after starting each one :: If each is started only after the join of the one before, nothing runs side by side.
+  `thenCompose(id -> loadAsync(id))`
+  * `thenApply(id -> loadAsync(id))` :: The result is a CompletableFuture inside a CompletableFuture. Take thenCompose.
+  * No `exceptionally` and no `join` at the end :: Errors disappear silently.
+order: A page of a shop is put together.
+  Start product, price and reviews at the same time
+  Combine product and price
+  If the reviews fail, take an empty list
+  Put everything together when all are there
+  Send the page
+py: Write `static String page(Supplier<String> product, Supplier<Integer> price, Supplier<List<String>> reviews)`: all three asynchronously. The result looks like `tea, 300 cents, 2 reviews`. If the reviews fail, it says `0 reviews`. Errors in the other two are passed on.
+  import java.util.*;
+  import java.util.concurrent.*;
+  import java.util.function.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(page(() -> "tea", () -> 300, () -> List.of("good", "fine")));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.concurrent.*;
+  import java.util.function.*;
+
+  public class Main {
+      static String page(Supplier<String> product, Supplier<Integer> price, Supplier<List<String>> reviews) {
+          CompletableFuture<String> a = CompletableFuture.supplyAsync(product);
+          CompletableFuture<Integer> b = CompletableFuture.supplyAsync(price);
+          CompletableFuture<Integer> c = CompletableFuture.supplyAsync(reviews).thenApply(List::size).exceptionally(e -> 0);
+          return a.thenCombine(b, (name, cents) -> name + ", " + cents + " cents")
+              .thenCombine(c, (text, n) -> text + ", " + n + " reviews")
+              .join();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(page(() -> "tea", () -> 300, () -> List.of("good", "fine")));
+      }
+  }
+  ---
+  page(() -> "tea", () -> 300, () -> List.of("good", "fine")).equals("tea, 300 cents, 2 reviews") :: Everything arrives
+  page(() -> "cup", () -> 7, () -> { throw new IllegalStateException(); }).equals("cup, 7 cents, 0 reviews") :: Without the reviews, it goes on
+  fails() :: An error in the price is passed on
+  ---
+  class Probe { static boolean fails() { try { page(() -> "x", () -> { throw new IllegalStateException(); }, List::of); return false; } catch (CompletionException e) { return e.getCause() instanceof IllegalStateException; } } }
+sort: Virtual threads or CompletableFuture?
+  Virtual threads, simple code from top to bottom: load three things, and then go on ; a server with many waiting requests
+  CompletableFuture: an interface that demands it ; steps that are to be connected and passed on
+? What is the difference between `join()` and `get()`? | `get` announces checked exceptions, and `join` does not | `join` waits, and `get` never does so | `get` is newer, and `join` must not be used any more | `join` works only with numbers as a result, and `get` with all | In both cases, the real cause is inside the exception.
+? Three requests take 200, 300 and 250 milliseconds. How long do they take together, side by side? | About 300 | 750 | 200 | 250 | The slowest one determines the time.
+
+= Queues between threads | Separate producers from consumers.
+One thread produces, and another one consumes: a **BlockingQueue** in between uncouples them. `put` waits if it is full, and `take` waits if it is empty. So a fast producer cannot flood a slow consumer.
+play: The producer puts in orders, and then a sign for the end. Add a second kind of order.
+  import java.util.concurrent.*;
+
+  public class Main {
+      static final String END = "END";
+
+      public static void main(String[] args) throws InterruptedException {
+          BlockingQueue<String> queue = new LinkedBlockingQueue<>();
+          Thread producer = new Thread(() -> {
+              try {
+                  for (int i = 1; i <= 3; i++) {
+                      queue.put("order " + i);
+                  }
+                  queue.put(END);
+              } catch (InterruptedException e) {
+                  Thread.currentThread().interrupt();
+              }
+          });
+          producer.start();
+          for (String o = queue.take(); !o.equals(END); o = queue.take()) {
+              System.out.println("packed: " + o);
+          }
+          producer.join();
+      }
+  }
+match: What happens?
+  `put` on a full queue = waits until there is room
+  `take` on an empty queue = waits until something comes
+  `offer` on a full queue = gives back false immediately
+  `poll(1, TimeUnit.SECONDS)` = waits for one second at most
+order: The way of an order.
+  The website puts it into the queue, and answers the customer
+  The queue keeps it
+  A free worker takes it
+  He packs it, and reports it as done
+  He takes the next one
+sort: What is a queue good for?
+  Good: orders come in waves ; sending e-mails must not hold up the website
+  Not good: the customer needs the result immediately in the answer
+spot: What can go wrong?
+  * The queue has no limit, and the producer is always faster. :: At some point, memory is full.
+  The queue holds 1,000 elements at most.
+  * The consumer stops with an exception at a strange order. :: Catch it, set the order aside, and go on.
+  * The end was not thought of. :: The consumer waits for ever. Use a sign for the end, or interrupt.
+py: Play a limited queue through. `static String simulate(String steps, int max)`: `p` is the attempt to put something in, `t` to take something out. Return for each step one sign: `+` if putting in worked, `-` if taking out worked, `w` if one would have to wait (nothing changes then).
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(simulate("tppptt", 2));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static String simulate(String steps, int max) {
+          StringBuilder out = new StringBuilder();
+          int n = 0;
+          for (char c : steps.toCharArray()) {
+              if (c == 'p' && n < max) {
+                  n++;
+                  out.append('+');
+              } else if (c == 't' && n > 0) {
+                  n--;
+                  out.append('-');
+              } else {
+                  out.append('w');
+              }
+          }
+          return out.toString();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(simulate("tppptt", 2));
+      }
+  }
+  ---
+  simulate("tppptt", 2).equals("w++w--") :: Empty at the beginning, and full in the middle
+  simulate("", 3).equals("") && simulate("ppp", 0).equals("www") :: No steps, and a queue without room
+  simulate("ptptpt", 1).equals("+-+-+-") :: Always in turn
+? Why is a limited queue often better? | It slows down the producer before memory is full | It is faster than one without any limit in each case | It sorts the elements by itself while they wait | It can be used by more threads at the same time | This is called backpressure.
+? What is the advantage for the website if e-mails go through a queue? | It answers at once, even if the mail server is slow | The e-mails are written more beautifully by the queue | No e-mail can ever be lost on its way to the customer | The website no longer needs to know any addresses | And if the mail server is down, they are sent later.
+
+= Synchronizers and timeouts | Coordinate several threads.
+Sometimes threads must wait for each other: a **CountDownLatch** opens when n events have happened. A **Semaphore** lets at most n in at the same time. And everything that waits needs a **time limit**.
+match: Which tool is it?
+  Start only when all three services are ready = `CountDownLatch(3)`
+  At most five downloads at the same time = `Semaphore(5)`
+  Many may read at the same time, but only one may write = `ReadWriteLock`
+  Give up after two seconds = `tryLock`, or `get` with a time limit
+play: Three parts get ready, and only then does the program begin.
+  import java.util.concurrent.*;
+
+  public class Main {
+      public static void main(String[] args) throws InterruptedException {
+          CountDownLatch ready = new CountDownLatch(3);
+          for (String part : new String[]{"database", "mail", "cache"}) {
+              new Thread(() -> {
+                  ready.countDown(); // order may differ
+              }, part).start();
+          }
+          ready.await();
+          System.out.println("all ready, " + ready.getCount() + " missing");
+      }
+  }
+spot: Where is a time limit missing?
+  `future.get(2, TimeUnit.SECONDS)`
+  * `future.get()` in a web server :: If the other side never answers, this request hangs for ever.
+  * A request to another server without a timeout :: This is one of the most frequent causes of total failures.
+  `semaphore.tryAcquire(1, TimeUnit.SECONDS)`
+order: Use a Semaphore correctly.
+  Get a permit with acquire
+  Begin a try block
+  Do the work
+  Give the permit back in finally
+py: Write the class `Limiter` with a `Semaphore`. The constructor takes the number. `<T> Optional<T> run(Supplier<T> task)` runs the task if a place is free (`tryAcquire`), and returns its result; otherwise an empty Optional. The place is given back in every case, even after an exception. `int free()` returns the number of free places.
+  import java.util.*;
+  import java.util.concurrent.*;
+  import java.util.function.*;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Limiter l = new Limiter(1);
+          System.out.println(l.run(() -> "outer, inner " + l.run(() -> "x")).get() + ", free " + l.free());
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.concurrent.*;
+  import java.util.function.*;
+
+  class Limiter {
+      private final Semaphore places;
+
+      Limiter(int n) {
+          places = new Semaphore(n);
+      }
+
+      <T> Optional<T> run(Supplier<T> task) {
+          if (!places.tryAcquire()) {
+              return Optional.empty();
+          }
+          try {
+              return Optional.of(task.get());
+          } finally {
+              places.release();
+          }
+      }
+
+      int free() {
+          return places.availablePermits();
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Limiter l = new Limiter(1);
+          System.out.println(l.run(() -> "outer, inner " + l.run(() -> "x")).get() + ", free " + l.free());
+      }
+  }
+  ---
+  out.trim().equals("outer, inner Optional.empty, free 1") :: While the outer one is running, no place is free
+  new Limiter(2).run(() -> 5).get() == 5 && new Limiter(0).run(() -> 5).isEmpty() :: With and without a place
+  afterError() == 1 :: After an exception, the place is free again
+  ---
+  class Probe { static int afterError() { Limiter l = new Limiter(1); try { l.run(() -> { throw new IllegalStateException(); }); } catch (IllegalStateException e) { } return l.free(); } }
+sort: What do you do when a request takes too long?
+  Sensible: give up, and show a friendly message ; try again once after a pause ; take the last known value
+  Harmful: try again at once, without an end ; wait for ever
+? Why not simply try again at once a hundred times? | This makes the overloaded server collapse completely | It is more expensive than waiting for ever in each case | Java allows a repetition only once per minute | The answer would then arrive a hundred times over | Better: a few times, with pauses that get longer.
+? What does a latch do that `join` does not? | It waits for events, and not for the end of threads | It ends all the other threads immediately | It works only with virtual threads | It counts upward in place of downward | With a pool you have no threads that you could join.
+
+= Look back: executors | Write a program with many requests.
+> A price comparison asks five shops. Each one may take two seconds at most. Shops that fail are left out. The cheapest price is shown.
+match: Which part solves what?
+  one virtual thread for each shop = all are asked at the same time
+  `get(2, TimeUnit.SECONDS)` = nobody holds up the others
+  catching the exception for each shop = one failure does not ruin everything
+  `min(comparing(Offer::cents))` = the cheapest offer
+py: Write `static Optional<Offer> cheapest(List<Callable<Offer>> shops)`: ask all shops through a pool (`newVirtualThreadPerTaskExecutor`), leave out those that fail, and return the cheapest offer (the first one, if equal).
+  import java.util.*;
+  import java.util.concurrent.*;
+
+  record Offer(String shop, int cents) { }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(cheapest(List.of(() -> new Offer("A", 500), () -> { throw new IllegalStateException("down"); }, () -> new Offer("C", 450))));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.concurrent.*;
+
+  record Offer(String shop, int cents) { }
+
+  public class Main {
+      static Optional<Offer> cheapest(List<Callable<Offer>> shops) {
+          List<Offer> offers = new ArrayList<>();
+          try (ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {
+              List<Future<Offer>> futures = new ArrayList<>();
+              for (Callable<Offer> s : shops) {
+                  futures.add(pool.submit(s));
+              }
+              for (Future<Offer> f : futures) {
+                  try {
+                      offers.add(f.get(2, TimeUnit.SECONDS));
+                  } catch (ExecutionException | TimeoutException e) {
+                      // this shop is left out
+                  } catch (InterruptedException e) {
+                      Thread.currentThread().interrupt();
+                  }
+              }
+          }
+          return offers.stream().min(Comparator.comparingInt(Offer::cents));
+      }
+
+      public static void main(String[] args) {
+          System.out.println(cheapest(List.of(() -> new Offer("A", 500), () -> { throw new IllegalStateException("down"); }, () -> new Offer("C", 450))));
+      }
+  }
+  ---
+  cheapest(List.of(() -> new Offer("A", 500), () -> { throw new IllegalStateException("down"); }, () -> new Offer("C", 450))).get().shop().equals("C") :: The cheapest one, without the one that failed
+  cheapest(List.of()).isEmpty() && cheapest(List.of(() -> { throw new Exception("x"); })).isEmpty() :: No shops, and all have failed
+  cheapest(List.of(() -> new Offer("A", 5), () -> new Offer("B", 5))).get().shop().equals("A") :: The first one, if equal
+order: The same with `invokeAll`.
+  Put the tasks into a list
+  Call invokeAll, which waits for all
+  Go through the Futures
+  Catch the ExecutionException for each one
+  Choose the cheapest offer
+sort: Which number of threads?
+  As many as there are tasks, virtual: five shops, or five thousand
+  As many as there are cores: converting pictures
+spot: What would you improve?
+  * The results are always asked anew, although the prices change once an hour. :: A cache with an end time.
+  Each shop has a name.
+  * If all shops fail, the customer sees an empty page. :: Say what is the matter.
+  * Nobody notices that shop B has been failing for days. :: Write it into the log, and count failures.
+out: What does this print?
+  try (var pool = Executors.newFixedThreadPool(2)) {
+      Future<Integer> f = pool.submit(() -> Integer.parseInt("x"));
+      try {
+          System.out.print(f.get());
+      } catch (ExecutionException e) {
+          System.out.print(e.getCause().getClass().getSimpleName());
+      }
+  }
+  System.out.print(" end");
+  ---
+  ExecutionException end
+  x end
+  0 end
+  why: The real cause is inside: the text “x” is no number.
+? Why does the code catch exceptions for each Future separately? | So one failed shop does not hide the results of the others | So that the program becomes longer and more legible | Because an ExecutionException may be caught only once | Because the pool would be closed by itself after the first one | One try around everything would end the loop at the first failure.
+? Which of these is the best protection against an endless wait? | A time limit at each place that waits | A very fast network in the house | A pool with a great many threads | A friendly note on the page | Then the worst case is known beforehand.
+
+= How the virtual machine works | See what happens between source code and processor.
+`javac` turns your source code into **bytecode** (`.class`). The **JVM** reads it on every system. At first it interprets, then the **JIT compiler** translates the parts that run often into fast machine code. So a Java program becomes faster after a while: it warms up.
+order: From the source to the result.
+  You write Main.java
+  javac checks it, and creates Main.class
+  The JVM loads the class
+  It interprets the bytecode
+  It translates hot parts into machine code
+match: Name the part.
+  JDK = tools for developers, such as javac, with everything to run
+  JVM = the virtual machine that runs the bytecode
+  Bytecode = the same for Windows, Linux and macOS
+  JIT = the translator during the run
+sort: When is it noticed?
+  By the compiler: a missing semicolon ; an unknown method ; a String in an int
+  Only during the run: an index that is too large ; a wrong cast of an Object
+spot: Which statements are wrong?
+  “The same .class file runs on different systems.”
+  * “Java is interpreted, and so it is always slow.” :: Hot parts run as machine code.
+  * “The first second of a program shows how fast it is.” :: It has not warmed up yet.
+  * “This page uses the JVM.” :: It translates your Java into JavaScript, which the browser runs. On your computer, you use the real one.
+py: A tiny virtual machine. Write `static int run(List<String> code)`. The commands: `push N`, `add`, `mul`, `sub` (the lower one minus the upper one), `dup` (doubles the top one). The result is the top of the stack at the end.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(run(List.of("push 3", "push 4", "add", "dup", "mul")));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static int run(List<String> code) {
+          Deque<Integer> stack = new ArrayDeque<>();
+          for (String c : code) {
+              if (c.startsWith("push ")) {
+                  stack.push(Integer.parseInt(c.substring(5)));
+                  continue;
+              }
+              int top = stack.pop();
+              switch (c) {
+                  case "add" -> stack.push(stack.pop() + top);
+                  case "mul" -> stack.push(stack.pop() * top);
+                  case "sub" -> stack.push(stack.pop() - top);
+                  case "dup" -> {
+                      stack.push(top);
+                      stack.push(top);
+                  }
+                  default -> throw new IllegalArgumentException(c);
+              }
+          }
+          return stack.peek();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(run(List.of("push 3", "push 4", "add", "dup", "mul")));
+      }
+  }
+  ---
+  run(List.of("push 3", "push 4", "add", "dup", "mul")) == 49 :: (3 + 4) squared
+  run(List.of("push 10", "push 3", "sub")) == 7 :: 10 minus 3
+  run(List.of("push -5")) == -5 :: Only one number
+? Why is there bytecode at all, and not machine code directly? | One program runs on many kinds of computers | Bytecode is easier to read for people than Java | Machine code is forbidden on servers | The files would otherwise have no names | And the JIT can adapt it to the processor at hand.
+? What does “warming up” mean? | The JVM first finds out which parts are worth translating | The processor must reach its temperature for work first | The program first loads all of the pictures into its memory | The user gets used to the program | So measure only after many repetitions.
+
+= Memory and garbage collection | Know where your objects live.
+Objects lie on the **heap**. You never delete them yourself: the **garbage collector** looks for those that nobody can reach any more, and clears them away. All the same, memory can run full: when objects are still **reachable**, although nobody needs them.
+match: Where does it live?
+  `int n = 5;` in a method = on the stack of the thread
+  `new ArrayList<>()` = on the heap
+  the variable `list` that points to it = on the stack, as a reference
+  a static field = reachable for as long as the program runs
+sort: Can the garbage collector clear it away?
+  Yes: an object that was created in a method and not stored anywhere ; an old list, after `list = new ArrayList<>()`
+  No: an object in a static map ; the value of a variable that is still used
+spot: Where does a memory leak arise?
+  * `static List<byte[]> cache`, to which something is always added :: It never gets smaller. Limit it.
+  `var sb = new StringBuilder();` in a method
+  * Listeners are registered, and never removed. :: The sender keeps them all alive.
+  * A file is opened, and not closed. :: That is a different resource, but it runs out in the same way.
+py: Reachability: `refs.get(x)` lists which objects x points to. Write `static Set<String> garbage(Map<String, List<String>> refs, Set<String> roots)`: the sorted set of all objects (keys) that cannot be reached from the roots.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(garbage(Map.of("a", List.of("b"), "b", List.of(), "c", List.of("d"), "d", List.of("c")), Set.of("a")));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static Set<String> garbage(Map<String, List<String>> refs, Set<String> roots) {
+          Set<String> reached = new HashSet<>();
+          Deque<String> todo = new ArrayDeque<>(roots);
+          while (!todo.isEmpty()) {
+              String x = todo.pop();
+              if (reached.add(x)) {
+                  todo.addAll(refs.getOrDefault(x, List.of()));
+              }
+          }
+          Set<String> rest = new TreeSet<>(refs.keySet());
+          rest.removeAll(reached);
+          return rest;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(garbage(Map.of("a", List.of("b"), "b", List.of(), "c", List.of("d"), "d", List.of("c")), Set.of("a")));
+      }
+  }
+  ---
+  garbage(Map.of("a", List.of("b"), "b", List.of(), "c", List.of("d"), "d", List.of("c")), Set.of("a")).toString().equals("[c, d]") :: c and d point to each other, but nobody reaches them
+  garbage(Map.of("a", List.of("a")), Set.of("a")).isEmpty() :: A root stays
+  garbage(Map.of("x", List.of(), "y", List.of("x")), Set.of()).toString().equals("[x, y]") :: Without roots, everything is garbage
+order: How the collector works, greatly simplified.
+  Begin with the roots: stacks and static fields
+  Follow all references
+  Mark what is reached
+  Release the rest
+  Push what is left together
+? Two objects point only to each other. Are they cleared away? | Yes, since nobody else can reach them | No, since each one is still being used | Only if one of the two is set to null | Only at the end of the program | What counts is whether they can be reached from a root.
+? What does an OutOfMemoryError with “Java heap space” mean? | The heap is full, and nothing more can be released | The disk of the computer has no more room left for files | The program has too many lines of source code | A method has called itself too many times | Either you need more memory, or you hold on to too much. The second is more frequent.
+
+= Measuring and speeding up | Improve what really counts.
+Guessing where the time goes is almost always wrong. A **profiler** (such as Java Flight Recorder) shows it. Improve the largest part first. And measure small pieces with the tool **JMH**, since the JIT leads simple measurements astray.
+order: Make a program faster.
+  Say how fast it must be
+  Measure with realistic data
+  Find the most expensive place
+  Change this one place
+  Measure again, and run the tests
+  Stop when it is fast enough
+play: Two ways to put together a text. Look at the number of copied characters.
+  public class Main {
+      public static void main(String[] args) {
+          int n = 2000;
+          long copied = 0;
+          String s = "";
+          for (int i = 0; i < n; i++) {
+              copied += s.length() + 1;
+              s += "x";
+          }
+          System.out.printf("with +: %,d characters copied%n", copied);
+          StringBuilder sb = new StringBuilder();
+          for (int i = 0; i < n; i++) {
+              sb.append("x");
+          }
+          System.out.println("same result: " + s.equals(sb.toString()));
+      }
+  }
+match: What is probably the matter?
+  Much time in `String.concat` inside a loop = take a StringBuilder
+  Much time in `ArrayList.contains` = take a HashSet
+  Much time waiting for the database = one query in place of a thousand
+  The garbage collector runs all the time = too many short-lived objects, or too little memory
+spot: Which improvements are not worth it?
+  A HashSet in place of a list in the innermost loop
+  * `i++` replaced by `++i` in a for loop :: The JIT makes the same out of both.
+  * A part that takes 1 percent of the time, made twice as fast :: The program becomes half a percent faster.
+  * The code becomes unreadable, for a gain of 2 milliseconds a day :: Somebody has to understand it tomorrow.
+py: From measurements to a decision. Write `static String worst(Map<String, List<Integer>> ms)`: the name with the largest **total** time, with its share in whole percent, for example `load 75%`. Ties go to the first name by the alphabet. An empty map gives `nothing`.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(worst(Map.of("load", List.of(50, 100), "sort", List.of(30), "print", List.of(10, 10))));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static String worst(Map<String, List<Integer>> ms) {
+          Map<String, Integer> sums = new TreeMap<>();
+          ms.forEach((name, l) -> sums.put(name, l.stream().mapToInt(Integer::intValue).sum()));
+          int all = sums.values().stream().mapToInt(Integer::intValue).sum();
+          String best = null;
+          for (String n : sums.keySet()) {
+              if (best == null || sums.get(n) > sums.get(best)) {
+                  best = n;
+              }
+          }
+          return best == null ? "nothing" : best + " " + Math.round(100.0 * sums.get(best) / all) + "%";
+      }
+
+      public static void main(String[] args) {
+          System.out.println(worst(Map.of("load", List.of(50, 100), "sort", List.of(30), "print", List.of(10, 10))));
+      }
+  }
+  ---
+  worst(Map.of("load", List.of(50, 100), "sort", List.of(30), "print", List.of(10, 10))).equals("load 75%") :: 150 of 200 milliseconds
+  worst(Map.of("b", List.of(5), "a", List.of(5))).equals("a 50%") :: If equal, by the alphabet
+  worst(Map.of()).equals("nothing") :: No measurements
+sort: Which number tells you more about waiting customers?
+  More: the time within which 95 percent of the requests are answered ; the slowest requests of the day
+  Less: the average over the whole year ; the fastest request
+? “Premature optimization is the root of all evil.” What does this well-known sentence mean? | First write clearly and correctly, then measure, then improve | One may never improve the speed of any program at all | Fast programs always contain more mistakes than the slow ones do | Improvements are allowed only to people with experience | It is from Donald Knuth, and he also said that one should not miss the important 3 percent.
+? Why is a simple measurement with `System.nanoTime()` around a small loop often wrong? | The JIT may remove or change what has no effect | The method gives the time only in full seconds | Nanoseconds cannot be stored in a long variable | The clock of the computer stands still in loops | JMH is built for exactly these traps.
+
+= Limits and behavior under load | Think about what happens with many users.
+A program that serves ten users well can collapse with a thousand. Typical limits: threads, memory, connections to the database, slow partners. Measure **throughput** (requests per second) and **latency** (time for one request). Near the limit, waiting times grow suddenly.
+py: A waiting line: requests arrive at the times `arrivals` (sorted, in milliseconds), each needs `work` milliseconds, and there is **one** worker. Write `static List<Integer> waiting(List<Integer> arrivals, int work)`: how long does each one wait before it is its turn?
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(waiting(List.of(0, 10, 20, 100), 30));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static List<Integer> waiting(List<Integer> arrivals, int work) {
+          List<Integer> result = new ArrayList<>();
+          int free = 0;
+          for (int a : arrivals) {
+              int start = Math.max(a, free);
+              result.add(start - a);
+              free = start + work;
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(waiting(List.of(0, 10, 20, 100), 30));
+      }
+  }
+  ---
+  waiting(List.of(0, 10, 20, 100), 30).equals(List.of(0, 20, 40, 0)) :: The line grows, and then clears
+  waiting(List.of(0, 50, 100), 30).equals(List.of(0, 0, 0)) :: Enough time in between
+  waiting(List.of(), 5).isEmpty() && waiting(List.of(7, 7, 7), 2).equals(List.of(0, 2, 4)) :: None, and all at once
+match: What is the word for it?
+  Requests answered per second = throughput
+  Time from the question to the answer = latency
+  Time within which 95 of 100 answers arrive = 95th percentile
+  The part that limits everything = bottleneck
+sort: What helps against overload?
+  Helps: a cache for frequent answers ; refusing early and politely when it is too much ; a limit per customer
+  Does not help: more threads, if the database is the bottleneck ; repeating failed requests at once
+spot: What happens with a partner that suddenly answers ten times more slowly?
+  * All threads of the pool wait for him. :: Then nothing else works either. Use time limits.
+  The partner sends an apology.
+  * The queue grows, and memory fills up. :: Limit it.
+  * Customers press the button again, and make it worse. :: Show that it is being worked on.
+order: How a “circuit breaker” protects you.
+  Requests to the partner fail several times in a row
+  The breaker opens: for a while, nobody asks him any more
+  Customers get a replacement answer at once
+  After a pause, a single request is let through
+  If it succeeds, everything runs as before
+? The processor is 95 percent busy. Why is that dangerous, although it “still works”? | Waiting times grow sharply shortly before the limit | The processor will break within one hour | Java stops all programs at 96 percent | The other 5 percent are needed for the screen and the mouse | A small wave of requests is then enough for a traffic jam.
+? Why look at the 95th percentile, and not at the average? | The average hides that some people wait very long | The average cannot be calculated for times of day at all | The 95th percentile is always the smaller number | The standards forbid averages for programs | 99 requests in 10 ms and one in 10 seconds: the average of about 110 ms describes nobody.
+
+= Look back: concurrency and memory | Find the faults in a small server.
+> A colleague shows you a service for appointments. Under load, appointments are booked twice, it becomes slower each day, and sometimes it hangs completely.
+match: Which cause belongs to which complaint?
+  Appointments are booked twice = check and booking are not one unit
+  Slower each day, until the restart = a list grows without a limit
+  It sometimes hangs completely = two locks in a different order
+  One slow partner blocks everything = no time limits
+spot: Click the lines that you would change.
+  `private final Map<Integer, String> bookings = new ConcurrentHashMap<>();`
+  * `if (!bookings.containsKey(slot)) bookings.put(slot, name);` :: Two at the same time. putIfAbsent does it in one step.
+  * `static final List<String> log = new ArrayList<>();` with an entry for each request :: It grows, and it is not safe for threads.
+  * `partner.ask(slot)` without a time limit :: It can hang for ever.
+py: Write the class `Calendar`: `boolean book(int slot, String name)` books in **one** atomic step, and returns whether it worked. `boolean cancel(int slot, String name)` cancels only if the slot belongs to this name, also in one step. `Optional<String> who(int slot)`. Hint: `ConcurrentHashMap` has `putIfAbsent` and `remove(key, value)`.
+  import java.util.*;
+  import java.util.concurrent.*;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Calendar c = new Calendar();
+          System.out.println(c.book(9, "Ana") + " " + c.book(9, "Ben") + " " + c.cancel(9, "Ben") + " " + c.who(9));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.concurrent.*;
+
+  class Calendar {
+      private final ConcurrentHashMap<Integer, String> bookings = new ConcurrentHashMap<>();
+
+      boolean book(int slot, String name) {
+          return bookings.putIfAbsent(slot, name) == null;
+      }
+
+      boolean cancel(int slot, String name) {
+          return bookings.remove(slot, name);
+      }
+
+      Optional<String> who(int slot) {
+          return Optional.ofNullable(bookings.get(slot));
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Calendar c = new Calendar();
+          System.out.println(c.book(9, "Ana") + " " + c.book(9, "Ben") + " " + c.cancel(9, "Ben") + " " + c.who(9));
+      }
+  }
+  ---
+  out.trim().equals("true false false Optional[Ana]") :: The first one keeps the slot
+  again() :: After canceling, the slot is free
+  code.contains("putIfAbsent") || code.contains("compute") :: One step in place of check and change
+  ---
+  class Probe { static boolean again() { Calendar c = new Calendar(); c.book(1, "a"); return c.cancel(1, "a") && c.who(1).isEmpty() && c.book(1, "b") && !c.cancel(7, "x"); } }
+sort: What belongs to which topic?
+  Race condition: lost increments
+  Deadlock: two wait for each other
+  Memory leak: a static list that only grows
+  Overload: a queue without a limit
+order: Look for a mistake that appears only under load.
+  Collect when it appears, and what happens at the same time
+  Think about which data are shared
+  Go through possible orders of the steps
+  Write a test that runs it thousands of times side by side
+  Repair the cause
+  Let the test run on
+? What is your first question about each field of a class in a server? | Can several threads change it? | Does it have a beautiful name? | Is it longer than ten characters? | Was it written by a colleague? | If yes: how is it protected?
+? You have finished this category. Which advice do you give to a beginner? | Share little, make it immutable, and use the tools of the library | Write as many threads and as many locks of your own as is possible | Avoid threads in every program, since they are always wrong | Test it once, and if it works it will always work | Next you connect programs with databases and with each other.

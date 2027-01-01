@@ -43,7 +43,7 @@ In this course, nothing after category 3 opens until the reading fluency gate is
 | Stage 1, Foundations (categories 1–3): 60 lessons, 311 activities on first programs, loops and arrays, methods and classes | Ready |
 | Stage 2, Objects and sound programs (categories 4–6): 60 lessons, 303 activities on inheritance and records, collections, exceptions, tests and clean code. Needs Stage 1 | Ready |
 | Stage 3, Modern Java (categories 7–9): 60 lessons, 364 activities on lambdas and streams, sealed types, text, files and dates, algorithms and data structures. Needs Stage 2 | Ready |
-| Stage 4 (categories 10–12) | Planned |
+| Stage 4, Professional Java (categories 10–12): 60 lessons, 316 activities on threads and memory, build tools, databases and web services, architecture, and a capstone project, the workshop program “Wheelhouse”. Needs Stage 3 | Ready |
 
 Learners write and run real Java on the page. `public/js/java/` holds a checker and runner written for this site: it reads Java, checks the types, names and every way through a method, underlines mistakes while the learner types, and turns a correct program into JavaScript that runs in a background thread. It covers the language up to Java 21 and the common parts of the library, not every package. Files exist only in memory while a program runs, and threads do their work one after the other. Nothing is downloaded from elsewhere, and no code leaves the browser. When a JDK is installed, the build also runs every program of the course with the real Java and stops if the results differ.
 

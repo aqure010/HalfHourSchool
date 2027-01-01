@@ -1,0 +1,1528 @@
+= What architecture is | Make the decisions that are hard to change.
+**Architecture** is made of the decisions that are expensive to change later: how the program is divided, where the data live, who may know whom. It follows from the **quality goals**: should it be easy to change, quick, very reliable, cheap? You cannot have everything.
+sort: Is it a decision of architecture?
+  Yes, hard to change later: one program, or ten services ; which database holds the data ; who may call whom
+  No, quickly changed: the name of a local variable ; a for loop or a stream
+match: Which goal stands behind the wish?
+  “A change should be online on the same day” = easy to change and to deliver
+  “It must run even if one server fails” = reliability
+  “On the day of the sale, ten times as many come” = scalability
+  “Nobody but the doctor may see the data” = security
+py: Goals can be weighed. Write `static String choose(Map<String, Integer> weights, Map<String, Map<String, Integer>> options)`: each option has points for each goal (missing ones count 0). The result is the option with the largest sum of weight × points; if equal, the first by the alphabet.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(choose(Map.of("simple", 3, "scales", 1),
+              Map.of("one program", Map.of("simple", 5, "scales", 2), "ten services", Map.of("simple", 1, "scales", 5))));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static int points(Map<String, Integer> weights, Map<String, Integer> option) {
+          int sum = 0;
+          for (Map.Entry<String, Integer> w : weights.entrySet()) {
+              sum += w.getValue() * option.getOrDefault(w.getKey(), 0);
+          }
+          return sum;
+      }
+
+      static String choose(Map<String, Integer> weights, Map<String, Map<String, Integer>> options) {
+          String best = null;
+          for (String name : new TreeSet<>(options.keySet())) {
+              if (best == null || points(weights, options.get(name)) > points(weights, options.get(best))) {
+                  best = name;
+              }
+          }
+          return best;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(choose(Map.of("simple", 3, "scales", 1),
+              Map.of("one program", Map.of("simple", 5, "scales", 2), "ten services", Map.of("simple", 1, "scales", 5))));
+      }
+  }
+  ---
+  out.trim().equals("one program") :: 17 points against 8
+  pick(1, 10).equals("ten services") && pick(0, 0).equals("one program") :: Other weights, and a tie
+  ---
+  class Probe { static String pick(int a, int b) { Map<String, Map<String, Integer>> o = new HashMap<>(); o.put("ten services", Map.of("simple", 1, "scales", 5)); o.put("one program", Map.of("simple", 5)); return choose(Map.of("simple", a, "scales", b), o); } }
+spot: Which reasons are not good ones?
+  “Two people look after it, so it must remain simple.”
+  * “A very large company does it this way.” :: It has thousands of developers, and other problems.
+  * “I always wanted to try it out.” :: Try it out in a small experiment, and not in operation.
+  “We measured that one server is enough for five years.”
+order: Write down a decision (ADR, architecture decision record).
+  Title and date
+  What is the situation, and what is the question?
+  Which possibilities were there?
+  What did we decide, and why?
+  What are the consequences, also the bad ones?
+? Why write down the possibilities that were rejected? | So that nobody has to have the same discussion again in a year | So that the document looks longer and more important in the end | Because the customer pays for each possibility separately | So that the losers of the discussion can read their names | And if the reasons no longer hold, one sees that it can be decided anew.
+? When should you make a decision that is hard to change? | As late as sensible, when you know the most | As early as possible, on the first day at all costs | Never, since everything can be changed later | Always on the same day as all the other ones | Until then, keep it open, for example by an interface.
+
+= Layers and the inner core | Protect the rules from technology.
+Put the **rules of the subject** in the middle: they know neither the web nor the database. Around them lie the services, and outside are web, database and mail. Dependencies point only **inward**. This is called hexagonal architecture, or ports and adapters.
+```text
+  web  ->  service  ->  rules
+  database  ->  (interface in the service)
+```
+match: Where does the class belong?
+  `Money`, `Discount` = the core, the rules
+  `PlaceOrder`, which goes through the steps = the service
+  `OrderController` = outside, the web
+  `JdbcOrders implements OrderRepository` = outside, the database
+spot: Which dependency points in the wrong direction?
+  The controller calls the service.
+  * The class `Discount` imports `java.sql.Connection`. :: The rule knows the database.
+  * The service creates a `JdbcOrders` with new. :: It should know only the interface.
+  `JdbcOrders` knows the record `Order`.
+py: Let a program check the rule. The layers from the inside to the outside are `rules`, `service`, `web`. Write `static List<String> violations(List<String> imports)`: each entry is `FROM -> TO`, and it is not allowed if the target lies further outside than the source. Return the forbidden ones in the same order.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(violations(List.of("web -> service", "rules -> web", "service -> rules", "service -> web", "rules -> rules")));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static List<String> violations(List<String> imports) {
+          List<String> layers = List.of("rules", "service", "web");
+          return imports.stream().filter(i -> {
+              String[] p = i.split(" -> ");
+              return layers.indexOf(p[1]) > layers.indexOf(p[0]);
+          }).toList();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(violations(List.of("web -> service", "rules -> web", "service -> rules", "service -> web", "rules -> rules")));
+      }
+  }
+  ---
+  out.trim().equals("[rules -> web, service -> web]") :: Two point outward
+  violations(List.of("web -> rules")).isEmpty() && violations(List.of()).isEmpty() :: Inward is allowed, also over two layers
+sort: What can you test without a server and a database?
+  Without: the rules ; the service, with a repository in memory
+  Only with: the SQL in JdbcOrders
+order: A new wish: a discount for members.
+  Write a test for the rule in the core
+  Write the rule
+  The service asks whether the customer is a member
+  The controller needs no change
+  The page shows the discount
+? What is an “adapter” here? | A class that connects the core with one technology | A cable between the server and the database | A class that all of the others inherit from | A program that translates Java into another language | JdbcOrders for the database, a controller for the web.
+? The team changes the database. What should have to change? | Only the classes that talk to the database | Everything, since each single class needs some data | The rules for discounts and prices | The tests of the core | If more has to be changed, the technology has leaked inward.
+
+= Models of the subject | Speak the language of the people who use it.
+Use the words of the experts in the code: if the workshop says “job card”, then the class is called `JobCard` and not `DataRecord`. Build types that **cannot be wrong**: an `Email` that has been checked, an `Amount` that is never negative. Then you need no checks everywhere.
+py: Write the record `Quantity(int value)`, which allows 1 to 999 (otherwise an `IllegalArgumentException`), with `plus(Quantity)`. And the class `Order`: `add(String item, Quantity q)` adds up equal items, `ship()` changes the state, and after it `add` is forbidden (`IllegalStateException`). An empty order cannot be shipped. `items()` returns an unchangeable sorted copy.
+  import java.util.*;
+
+  // your types here
+
+  public class Main {
+      public static void main(String[] args) {
+          Order o = new Order();
+          o.add("tea", new Quantity(2));
+          o.add("cup", new Quantity(1));
+          o.add("tea", new Quantity(3));
+          o.ship();
+          System.out.println(o.items());
+      }
+  }
+  ---
+  import java.util.*;
+
+  record Quantity(int value) {
+      Quantity {
+          if (value < 1 || value > 999) {
+              throw new IllegalArgumentException("1 to 999, and not " + value);
+          }
+      }
+
+      Quantity plus(Quantity other) {
+          return new Quantity(value + other.value);
+      }
+  }
+
+  class Order {
+      private final Map<String, Quantity> items = new TreeMap<>();
+      private boolean shipped;
+
+      void add(String item, Quantity q) {
+          if (shipped) {
+              throw new IllegalStateException("already shipped");
+          }
+          items.merge(item, q, Quantity::plus);
+      }
+
+      void ship() {
+          if (items.isEmpty()) {
+              throw new IllegalStateException("nothing to ship");
+          }
+          shipped = true;
+      }
+
+      Map<String, Quantity> items() {
+          return Collections.unmodifiableMap(new TreeMap<>(items));
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Order o = new Order();
+          o.add("tea", new Quantity(2));
+          o.add("cup", new Quantity(1));
+          o.add("tea", new Quantity(3));
+          o.ship();
+          System.out.println(o.items());
+      }
+  }
+  ---
+  out.trim().equals("{cup=Quantity[value=1], tea=Quantity[value=5]}") :: Equal items are added up
+  bad(0) && bad(1000) && !bad(999) :: The limits of a quantity
+  closed() && empty() :: No changes after shipping, and no empty order
+  ---
+  class Probe { static boolean bad(int n) { try { new Quantity(n); return false; } catch (IllegalArgumentException e) { return true; } } static boolean closed() { Order o = new Order(); o.add("a", new Quantity(1)); o.ship(); try { o.add("b", new Quantity(1)); return false; } catch (IllegalStateException e) { return true; } } static boolean empty() { try { new Order().ship(); return false; } catch (IllegalStateException e) { return true; } } }
+match: Value or entity?
+  `Money(500, "EUR")`: two equal ones are the same = value, a record
+  A customer, who stays the same after a change of address = entity, with an id
+  A group that is changed only as a whole, such as an order with its items = aggregate
+  Something that has happened: `OrderShipped` = event
+sort: Which name comes from the subject?
+  From the subject: `JobCard` ; `cancel(Reason why)`
+  From technology: `DataManager` ; `setStatus(4)` ; `processObject`
+spot: Where can something impossible be stored?
+  `record Period(LocalDate from, LocalDate to)` with a check in the constructor
+  * `String status`, where anyone may write anything :: Take an enum, or a sealed interface.
+  * `boolean paid; LocalDate paidOn;` :: Paid without a date, or a date without being paid.
+  * `setShipped(false)` on an order that is already on its way :: Offer methods for real steps, and no setters.
+order: Learn to know a new subject.
+  Let the people show you their work
+  Collect their words in a list
+  Ask about exceptions: “What if ...?”
+  Write examples with real numbers
+  Build types with the same words, and show them to the people
+? “Order” means something different to sales than to the warehouse. What do you do? | Two models, each in its own area, and a translation between them | One large class with all the fields that both of them could need | Sales must use the words of the warehouse from now on | The word order is no longer used in the company at all | This is called a bounded context. One class for all becomes huge, and fits nobody.
+? What is the gain of an `Email` type in place of a String? | Whoever has one knows that it has been checked | It needs less memory than a String with the same text | E-mails are sent faster by the server with it | Strings cannot contain the sign @ in Java | And nobody can confuse it with a name as a parameter.
+
+= One program, or many services | Divide only when it pays.
+A **monolith** is one program, and it may be well divided inside. With **microservices**, the parts run separately and talk over the network. That gives teams independence. But each call can fail, data are distributed, and operation becomes more difficult. Advice: begin with **one well-ordered program**.
+sort: For which situation is it better?
+  One program: three developers ; a new product whose rules change daily
+  Several services: ten teams that want to deliver independently ; one part needs fifty times as many servers as the rest
+match: What becomes of it when you divide?
+  A method call = a request over the network, which can fail
+  A transaction = several steps, with a way to undo them
+  A stack trace = logs from five services, which must be brought together
+  One delivery = many, in the right order or independent
+spot: Which signs point to a “distributed monolith”?
+  * To deliver one service, four others must be delivered at the same time. :: Then the division gives you nothing.
+  * All services write into the same tables. :: Each one should own its data.
+  Each service can be down without the others failing.
+  * One page needs 30 calls one after the other. :: The cut is in the wrong place.
+py: With several services in a row, the risk grows. Write `static double together(double each, int n)`: each service runs for the share `each` of the time (for example 0.99), and a page needs all `n`. Return the share of the time in percent, rounded to one digit. And `static double withSpare(double each, int copies)`: one of several copies is enough.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(together(0.99, 30) + " " + withSpare(0.99, 2));
+      }
+  }
+  ---
+  public class Main {
+      static double round(double x) {
+          return Math.round(x * 1000) / 10.0;
+      }
+
+      static double together(double each, int n) {
+          return round(Math.pow(each, n));
+      }
+
+      static double withSpare(double each, int copies) {
+          return round(1 - Math.pow(1 - each, copies));
+      }
+
+      public static void main(String[] args) {
+          System.out.println(together(0.99, 30) + " " + withSpare(0.99, 2));
+      }
+  }
+  ---
+  together(0.99, 30) == 74.0 && together(0.999, 1) == 99.9 :: Thirty in a row: only 74 percent
+  withSpare(0.9, 2) == 99.0 && withSpare(0.5, 1) == 50.0 :: A spare copy helps a great deal
+order: Take a part out of a large program.
+  Order it inside the program first, with a clear interface
+  Give it its own tables
+  Let the others use only the interface
+  Measure whether it still pays to separate it
+  Replace the interface by calls over the network
+? What is an event, such as `OrderPlaced`, good for between services? | The sender need not know who is interested in it | The receiver gets the message before it has been sent | It makes the database of the sender unnecessary | It is always faster than each direct question | Mail, warehouse and statistics each react by themselves.
+? What does “eventually consistent” mean? | All parts agree after a short time, but not immediately | Data are wrong now and then, and it stays that way for ever | Everything is stored in one single transaction | The data are checked once at the end of the year | Ask the subject whether this is allowed: with a counter for likes yes, with the last seat no.
+
+= Look back: architecture | Judge a plan.
+> A sports club with 300 members wants a program for members and courses. Somebody suggests: eight services, three databases, and a message system.
+match: What do you ask first?
+  Who will look after it? = two volunteers, in the evening
+  How many use it at the same time? = perhaps twenty
+  What changes often? = courses and prices
+  What would be bad? = lost payments, and data of members in the wrong hands
+sort: Does it fit this club?
+  Fits: one program with clear packages ; one database with a daily backup ; a provider that takes care of the server
+  Does not fit: eight services ; a system of their own for messages
+py: Write `static List<String> order(Map<String, List<String>> needs)`: in which order do you build the parts, if each part needs others before it? If several are possible, take the first by the alphabet. With a circle, throw an `IllegalStateException`. Each part is a key.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(order(Map.of("web", List.of("service"), "service", List.of("rules", "storage"), "rules", List.of(), "storage", List.of("rules"))));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static List<String> order(Map<String, List<String>> needs) {
+          List<String> done = new ArrayList<>();
+          TreeSet<String> open = new TreeSet<>(needs.keySet());
+          while (!open.isEmpty()) {
+              String next = open.stream().filter(p -> done.containsAll(needs.get(p))).findFirst()
+                  .orElseThrow(() -> new IllegalStateException("circle in " + open));
+              open.remove(next);
+              done.add(next);
+          }
+          return done;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(order(Map.of("web", List.of("service"), "service", List.of("rules", "storage"), "rules", List.of(), "storage", List.of("rules"))));
+      }
+  }
+  ---
+  out.trim().equals("[rules, storage, service, web]") :: From the inside to the outside
+  order(Map.of("b", List.of(), "a", List.of())).equals(List.of("a", "b")) && order(Map.of()).isEmpty() :: Independent parts by the alphabet
+  circle() :: A circle is reported
+  ---
+  class Probe { static boolean circle() { try { order(Map.of("a", List.of("b"), "b", List.of("a"))); return false; } catch (IllegalStateException e) { return true; } } }
+order: From the wish to an architecture.
+  Ask about users, goals and limits
+  Name the three most important quality goals
+  Draw two or three possibilities
+  Try out the riskiest point with a small program
+  Decide, and write it down
+  Look again after half a year
+spot: Which sentences in a plan are weak?
+  * “The system should be fast.” :: How fast, for whom, with how many users?
+  “95 percent of the pages appear within one second, with 50 users.”
+  * “We use the most modern technology.” :: For what purpose?
+  “If the server fails, paper lists are enough for one day.”
+? What is the most important quality of an architecture? | It fits the goals and the people who work with it | It uses as many known patterns as is possible | It never has to be changed again later on | It looks tidy and beautiful when it is drawn on a large board | There is no best one, only a suitable one.
+? Why is “easy to change” almost always a goal? | You will know more later than you do today | Programs wear out like shoes | The law demands a change to every program each year | Changing is more fun than building | Requirements change, and mistakes become visible.
+
+= Secure Java | Write code that can take attacks.
+Most weaknesses come from a few mistakes: input is trusted, rights are not checked, secrets lie in the code, libraries are old. If you want to know more, the course **Ethical hacking** on this site goes into depth. Here you learn what it means for Java.
+spot: Which lines would you not let through?
+  * `"SELECT * FROM users WHERE name = '" + name + "'"` :: SQL injection. PreparedStatement.
+  * `new File("/uploads/" + fileName)` with a name from the user :: `../../secret` leads out of the folder. Normalize, and check.
+  * `if (password.equals(user.password))` :: Passwords are stored as a hash (Argon2, bcrypt), and never as text.
+  `Objects.requireNonNull(name)`
+py: Write `static Optional<Path> safe(Path folder, String name)`: the path of the file inside the folder, or empty if the name would lead out of it, if it is empty, or if it means the folder itself. Hint: `folder.resolve(name).normalize()` and `startsWith`.
+  import java.nio.file.*;
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          Path f = Path.of("/uploads");
+          System.out.println(safe(f, "a/b.txt") + " " + safe(f, "../etc/passwd") + " " + safe(f, "a/../c.txt"));
+      }
+  }
+  ---
+  import java.nio.file.*;
+  import java.util.*;
+
+  public class Main {
+      static Optional<Path> safe(Path folder, String name) {
+          Path base = folder.normalize(), p = base.resolve(name).normalize();
+          return p.startsWith(base) && !p.equals(base) ? Optional.of(p) : Optional.empty();
+      }
+
+      public static void main(String[] args) {
+          Path f = Path.of("/uploads");
+          System.out.println(safe(f, "a/b.txt") + " " + safe(f, "../etc/passwd") + " " + safe(f, "a/../c.txt"));
+      }
+  }
+  ---
+  out.trim().equals("Optional[/uploads/a/b.txt] Optional.empty Optional[/uploads/c.txt]") :: Inside, outside, and back inside
+  safe(Path.of("/uploads"), "../uploads2/x").isEmpty() :: A folder that only begins in the same way
+  safe(Path.of("/uploads"), "").isEmpty() && safe(Path.of("/uploads"), "/etc/x").isEmpty() :: Empty, and an absolute path
+match: Which protection against which danger?
+  PreparedStatement = SQL injection
+  Checking for each request who owns the data = reading other people's orders
+  Encoding when writing into HTML = foreign script in the page
+  Updating libraries = known weaknesses
+sort: May it appear in the log?
+  Yes: the number of the order ; the time ; the kind of error
+  No: the password ; the whole number of a card ; a session token
+order: A request arrives. Check in this order.
+  Who is it? (authentication)
+  Is the input in the right form?
+  May this person do this with exactly this object? (authorization)
+  Do it
+  Note in the log who did what
+? Why does `SecureRandom` exist besides `Random`? | The numbers of `Random` can be predicted from a few of them | `Random` gives only even numbers between zero and ten | `SecureRandom` is much faster, and it uses less of the battery | `Random` has been removed from the newer versions of Java | For tokens and passwords: always SecureRandom.
+? The page hides the button “Delete” from normal users. Is this enough? | No, the server must check the right with each request | Yes, for what cannot be seen cannot be pressed | Yes, if the button is also given another color | No, the button must also be made a little smaller on the page | Requests can be sent without the page.
+
+= Logs, metrics, traces | See what your program is doing.
+In operation, you cannot put in a `println`. So the program must tell by itself: **logs** (what happened?), **metrics** (how much, how fast?), and **traces** (which way did a request take?). Write logs with a library such as SLF4J, with levels.
+match: Which level?
+  A payment could not be booked = ERROR
+  The partner answered only at the second attempt = WARN
+  The program has started, version 1.4.0 = INFO
+  The value of a variable while looking for a mistake = DEBUG
+spot: Which log lines are not good?
+  * `log.error("Error!")` :: Which one, with what, for whom?
+  `log.warn("payment {} refused: {}", id, reason)`
+  * `catch (Exception e) { log.error("failed: " + e.getMessage()); }` :: The stack trace is missing. Pass e on as the last argument.
+  * `log.info("login of {} with {}", user, password)` :: Never passwords.
+py: From the log lines to numbers. Each line: `TIME LEVEL ORDER MS`, for example `10:05 INFO 17 240`. Write `static String report(List<String> lines)`: `N requests, E errors, p95 M ms`. The 95th percentile: sort the times, and take the one at place `ceil(0.95 * n)` (counted from 1). Without lines: `no requests`.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(report(List.of("10:05 INFO 17 240", "10:06 ERROR 18 3000", "10:07 INFO 19 100")));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static String report(List<String> lines) {
+          if (lines.isEmpty()) {
+              return "no requests";
+          }
+          int errors = 0;
+          List<Integer> times = new ArrayList<>();
+          for (String l : lines) {
+              String[] p = l.split(" ");
+              if (p[1].equals("ERROR")) {
+                  errors++;
+              }
+              times.add(Integer.parseInt(p[3]));
+          }
+          Collections.sort(times);
+          int place = (int) Math.ceil(0.95 * times.size());
+          return lines.size() + " requests, " + errors + " errors, p95 " + times.get(place - 1) + " ms";
+      }
+
+      public static void main(String[] args) {
+          System.out.println(report(List.of("10:05 INFO 17 240", "10:06 ERROR 18 3000", "10:07 INFO 19 100")));
+      }
+  }
+  ---
+  out.trim().equals("3 requests, 1 errors, p95 3000 ms") :: Three lines
+  hundred().equals("100 requests, 0 errors, p95 95 ms") :: The times 1 to 100
+  report(List.of()).equals("no requests") :: An empty log
+  ---
+  class Probe { static String hundred() { List<String> l = new ArrayList<>(); for (int i = 100; i >= 1; i--) l.add("10:00 INFO " + i + " " + i); return report(l); } }
+sort: Log, metric or trace?
+  Log: the reason why order 17 was refused
+  Metric: requests per minute ; how full the memory is
+  Trace: where 800 of the 900 milliseconds were spent
+order: An alarm at three o'clock at night.
+  Look at what customers notice
+  Look at the metrics: since when?
+  What was changed shortly before?
+  Undo it, if it fits
+  Look for the cause in the logs in peace
+  Write down what helps next time
+? When should an alarm wake a person? | When customers are affected, and a person has to do something | With each single line in the log that has the level WARN or higher | Once each night, so that everybody stays in practice | When the processor is at 50 percent for one second | Too many alarms are soon ignored, and then also the important one.
+? What is a correlation id? | A number that goes along with a request through all the services | The number of the server on which this copy of the program is running | The password with which the services know each other | The number of similar errors on the same day | With it, all lines about one request are found.
+
+= Delivering and running | Bring new versions to the customers without fear.
+Small, frequent deliveries are safer than one large one each year: if something breaks, the cause is among three changes, and not among 3,000. The package is usually a **container** with Java and your program. And there is always a **way back**.
+```text
+FROM eclipse-temurin:21-jre
+COPY target/shop.jar /app/shop.jar
+USER 1000
+CMD ["java", "-jar", "/app/shop.jar"]
+```
+match: How is it delivered?
+  New version next to the old one, then switch over = blue-green
+  First for 1 percent of the customers = canary
+  One server after the other = rolling
+  The code is there, but switched off = feature flag
+order: A careful delivery.
+  All checks are green
+  Migration of the database that the old version can live with
+  New version for a few customers
+  Compare errors and times
+  For everybody, or back
+py: The canary decides. Write `static String decide(int oldRequests, int oldErrors, int newRequests, int newErrors)`: `wait` with fewer than 100 new requests, `back` if the error rate of the new version is more than 1 percentage point higher than that of the old one, and otherwise `forward`. (No old requests count as a rate of 0.)
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(decide(10_000, 50, 200, 2) + " " + decide(10_000, 50, 200, 8) + " " + decide(10_000, 50, 20, 9));
+      }
+  }
+  ---
+  public class Main {
+      static double rate(int errors, int requests) {
+          return requests == 0 ? 0 : 100.0 * errors / requests;
+      }
+
+      static String decide(int oldRequests, int oldErrors, int newRequests, int newErrors) {
+          if (newRequests < 100) {
+              return "wait";
+          }
+          return rate(newErrors, newRequests) > rate(oldErrors, oldRequests) + 1 ? "back" : "forward";
+      }
+
+      public static void main(String[] args) {
+          System.out.println(decide(10_000, 50, 200, 2) + " " + decide(10_000, 50, 200, 8) + " " + decide(10_000, 50, 20, 9));
+      }
+  }
+  ---
+  out.trim().equals("forward back wait") :: 1 percent, 4 percent, too few
+  decide(0, 0, 100, 1).equals("forward") && decide(0, 0, 100, 2).equals("back") :: Exactly one point more is still allowed
+  decide(1000, 100, 1000, 20).equals("forward") :: Better than before
+spot: What makes going back impossible?
+  * The migration has deleted a column that the old version needs. :: Delete only when nobody reads it any more.
+  The old container is still stored.
+  * Nobody knows which version was running before. :: Number the versions, and write them down.
+  * The way back was never tried out. :: Practice it on a quiet day.
+sort: What belongs in the container?
+  Yes: the program ; the Java runtime
+  No: the password of the database ; the data of the customers ; the source code
+? What does the address `/health` tell? | Whether this copy of the program can take requests | Whether the developers of the program are well | How many customers have bought something in the shop today | Which version of the browser the customer uses | If not, the load balancer sends nothing there any more.
+? Why should a program be able to be stopped gently? | Running requests are finished before it ends | The fan of the server becomes quieter slowly | The user can read the last page to the end | Java would otherwise delete the program | It takes no new ones, and closes connections properly.
+
+= Old code | Change what you did not write.
+Most of the work happens in code that already exists, often without tests. Do not rewrite everything. First write **characterization tests**: they hold fast what the code does **today**, right or wrong. Then change it in small steps.
+order: Change old code safely.
+  Understand what it is used for
+  Write tests that record today's behavior
+  Separate what stands in the way, in small steps
+  Make the change
+  Leave it a little better than it was
+play: An old method. Try it with several inputs, and write down what it does. What happens with 0, and with 100?
+  public class Main {
+      static double calc(double a, int t, boolean f) {
+          double r = a;
+          if (t == 1) {
+              if (a > 100) { r = a * 0.9; }
+          } else if (t == 2) {
+              r = a * 0.8;
+              if (f) { r = r - 5; }
+          }
+          if (r < 0) { r = 0; }
+          return r;
+      }
+
+      public static void main(String[] args) {
+          for (double a : new double[]{0, 100, 101}) {
+              System.out.println(a + ": " + calc(a, 1, false) + " " + calc(a, 2, true) + " " + calc(a, 3, true));
+          }
+      }
+  }
+py: Rewrite the old method from above so that it is understandable: `static double price(double amount, Customer type, boolean voucher)` with `enum Customer { REGULAR, MEMBER, STAFF }` (1 is MEMBER, 2 is STAFF, everything else REGULAR). The behavior stays exactly the same.
+  enum Customer { REGULAR, MEMBER, STAFF }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(price(200, Customer.MEMBER, false) + " " + price(100, Customer.STAFF, true) + " " + price(50, Customer.REGULAR, true));
+      }
+  }
+  ---
+  enum Customer { REGULAR, MEMBER, STAFF }
+
+  public class Main {
+      static final double MEMBER_LIMIT = 100, VOUCHER = 5;
+
+      static double price(double amount, Customer type, boolean voucher) {
+          double price = switch (type) {
+              case REGULAR -> amount;
+              case MEMBER -> amount > MEMBER_LIMIT ? amount * 0.9 : amount;
+              case STAFF -> amount * 0.8 - (voucher ? VOUCHER : 0);
+          };
+          return Math.max(0, price);
+      }
+
+      public static void main(String[] args) {
+          System.out.println(price(200, Customer.MEMBER, false) + " " + price(100, Customer.STAFF, true) + " " + price(50, Customer.REGULAR, true));
+      }
+  }
+  ---
+  same() :: The same results as the old method, for 1,800 inputs
+  code.contains("switch") && !code.contains("calc(") :: The cases are visible, and the old method is gone
+  ---
+  class Probe { static double old(double a, int t, boolean f) { double r = a; if (t == 1) { if (a > 100) { r = a * 0.9; } } else if (t == 2) { r = a * 0.8; if (f) { r = r - 5; } } if (r < 0) { r = 0; } return r; } static boolean same() { for (int a = 0; a < 300; a++) for (int t = 0; t < 3; t++) for (int f = 0; f < 2; f++) if (Math.abs(old(a, t, f == 1) - price(a, Customer.values()[t], f == 1)) > 1e-9) return false; return true; } }
+match: What is it called?
+  A place where one can put in something else for a test = seam
+  Work that is put off, and costs more later = technical debt
+  The new program grows around the old one, and replaces it part by part = strangler pattern
+  A test that holds fast today's behavior = characterization test
+spot: Which plans are dangerous?
+  * “We write everything anew, and it will be ready in a year.” :: The old one goes on changing, and the new one has to learn all the exceptions again.
+  “We replace the calculation of the postage first.”
+  * “This strange `if` is surely unnecessary.” :: Perhaps it is an exception that somebody learned the hard way. Ask, and look in Git.
+  * “While I am at it, I also rename 200 files in the same change.” :: Separate tidying up from changing.
+sort: Improve now, or leave alone?
+  Now: you have to change it anyway ; it causes mistakes every week
+  Leave alone: it has run for ten years, and nobody needs to touch it
+? The characterization test shows that the old code rounds wrongly. What do you do? | Hold it fast first, ask, and correct it as a change of its own | Correct it quietly along the way, since it is so clearly wrong | Delete the test, so that nobody will notice the mistake | Tell no one, and leave the company in the next year | Perhaps other programs or invoices rely on it.
+? What helps most in understanding old code? | Running it with examples, tests, and looking at its history | Reading all files from the first to the last in the order of the alphabet | Changing something, and waiting for the customers' calls | Printing it out, and hanging it on the wall of the office | `git blame` and `git log` often say why something is so.
+
+= Look back: security and operations | Take over responsibility for a program.
+> You take over a booking program. There are no tests, the password of the database stands in the code, and it is delivered once a year, always with trouble.
+order: What do you do in the first weeks?
+  Make sure that there are backups, and that they can be read back
+  Move the password out of the code, and change it
+  Build a line that builds and delivers automatically
+  Write tests for the most important ways
+  Deliver a small change
+  Update the old libraries
+match: Which number shows progress?
+  How often we deliver = once a year becomes once a week
+  Time from the change to the customer = months become a day
+  Share of the deliveries with trouble = fewer
+  Time until it runs again = hours become minutes
+spot: Which findings are urgent?
+  * The password is in the history of Git. :: Deleting the line is not enough. Change the password.
+  The names of the variables are in two languages.
+  * The backup has been failing for three months. :: At once.
+  * A library has a weakness that is already being exploited. :: At once.
+py: Look for secrets in code. Write `static List<Integer> suspicious(List<String> lines)`: the numbers (from 1) of the lines in which a name that contains `password`, `secret` or `apikey` (in any case) gets a **text in quotation marks** that is not empty. Hint: a pattern such as `(?i)(password|secret|apikey)\w*\s*=\s*"[^"]+"`.
+  import java.util.*;
+  import java.util.regex.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(suspicious(List.of("String user = \"ana\";", "String dbPassword = \"tulip7\";", "String password = env.get(\"DB_PW\");", "apiKey=\"x1\"")));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.regex.*;
+
+  public class Main {
+      static final Pattern SECRET = Pattern.compile("(?i)(password|secret|apikey)\\w*\\s*=\\s*\"[^\"]+\"");
+
+      static List<Integer> suspicious(List<String> lines) {
+          List<Integer> result = new ArrayList<>();
+          for (int i = 0; i < lines.size(); i++) {
+              if (SECRET.matcher(lines.get(i)).find()) {
+                  result.add(i + 1);
+              }
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(suspicious(List.of("String user = \"ana\";", "String dbPassword = \"tulip7\";", "String password = env.get(\"DB_PW\");", "apiKey=\"x1\"")));
+      }
+  }
+  ---
+  out.trim().equals("[2, 4]") :: Two lines with a real value
+  suspicious(List.of("String password = \"\";", "SECRET_KEY = \"abc\"")).equals(List.of(2)) :: An empty text is none, and capital letters count
+  suspicious(List.of()).isEmpty() :: No lines
+sort: Whose task is it?
+  The program: check rights ; write logs without secrets
+  The operation: backups ; updates of the operating system
+? “Never change a running system.” What do you answer? | A system that is never changed becomes unsafe and hard to change | That is right, and it holds for all programs and for all times | Change it each day, whether there is a reason or not | Running systems cannot be changed at all, for purely technical reasons | Small, regular changes keep you in practice.
+? After a failure: what is a good review? | It looks for causes in the process, and not for somebody to blame | It finds out who was guilty, and tells this to everybody in the company | It is written only if customers have complained loudly enough | It proves that the failure could not have been prevented | Otherwise, nobody reports the next near miss.
+
+= The capstone: the task | Understand what “Wheelhouse” needs.
+> **Wheelhouse** is a workshop for bicycles with four mechanics. Until now, everything has been on paper cards. Ms. Lindqvist, the owner, tells you about it. In ten lessons you plan and build the program, with everything you have learned.
+match: What Ms. Lindqvist says, and what it means for the program.
+  “A card gets a number, and keeps it for ever” = a job with a unique id
+  “We first look at it, then the customer says yes, then we repair” = states with a fixed order
+  “Without a yes, nobody touches the bicycle” = a rule in the core
+  “On Friday I want to know what we earned” = a report
+sort: Is it a functional requirement, or a quality?
+  Functional: enter a job ; list all jobs that are ready ; calculate the price
+  Quality: even with dirty fingers it must go quickly ; nobody may lose a card ; only employees see telephone numbers
+spot: What do you still have to ask?
+  * What happens if the customer says no? :: Does looking at it cost something?
+  * May a price change after the yes? :: And who decides?
+  What is the favorite color of the mechanics?
+  * How long do you have to keep the cards? :: There are rules for invoices.
+order: The life of a job, as she describes it.
+  Received
+  Estimated: the price is known
+  Approved by the customer
+  Repaired
+  Picked up and paid
+py: Write the enum `State` with `RECEIVED, ESTIMATED, APPROVED, REPAIRED, CLOSED, CANCELED` and the method `boolean canBecome(State next)`: each one leads only to the next one in the series up to `CLOSED`. In addition, the first three can become `CANCELED`. `CLOSED` and `CANCELED` are the end.
+  // your enum here
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(State.RECEIVED.canBecome(State.ESTIMATED) + " " + State.RECEIVED.canBecome(State.REPAIRED) + " " + State.APPROVED.canBecome(State.CANCELED));
+      }
+  }
+  ---
+  import java.util.*;
+
+  enum State {
+      RECEIVED, ESTIMATED, APPROVED, REPAIRED, CLOSED, CANCELED;
+
+      boolean canBecome(State next) {
+          return switch (this) {
+              case RECEIVED -> next == ESTIMATED || next == CANCELED;
+              case ESTIMATED -> next == APPROVED || next == CANCELED;
+              case APPROVED -> next == REPAIRED || next == CANCELED;
+              case REPAIRED -> next == CLOSED;
+              case CLOSED, CANCELED -> false;
+          };
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(State.RECEIVED.canBecome(State.ESTIMATED) + " " + State.RECEIVED.canBecome(State.REPAIRED) + " " + State.APPROVED.canBecome(State.CANCELED));
+      }
+  }
+  ---
+  out.trim().equals("true false true") :: Forward, skipping, canceling
+  count() == 7 :: Exactly seven transitions are allowed
+  !State.REPAIRED.canBecome(State.CANCELED) && !State.CLOSED.canBecome(State.CANCELED) :: After the repair, nothing can be canceled
+  ---
+  class Probe { static int count() { int n = 0; for (State a : State.values()) for (State b : State.values()) if (a.canBecome(b)) n++; return n; } }
+? What is the best first question to Ms. Lindqvist? | “Show me how you worked on the last three cards.” | “Which database would you like to have for the program?” | “How many classes should the program consist of?” | “Do you want a monolith, or rather microservices?” | You learn from real examples, and also from the exceptions written in the margin.
+? She wishes for 25 things. How do you begin? | With the smallest version that is already useful every day | With all 25 at the same time, so that nothing is forgotten | With the most difficult one, even if nobody needs it | With the page for the colors and the logo of the workshop | Enter, estimate, approve, repair, close. The rest comes after it.
+
+= The capstone: the model | Design the types of the core.
+A job has a number, a customer, a bicycle, work steps and parts, a state. Money in cents. Every rule stands in **one** place. Before you write code, play the model through with examples.
+match: Which type fits?
+  Price = `long cents`, or a record `Money`
+  State = the enum `State`
+  Work step or part: one or the other, with different fields = a sealed interface with two records
+  Customer's answer, which may still be missing = `Optional`, or its own state
+py: Write `sealed interface Line` with the records `Work(String what, int minutes)` and `Part(String name, int count, long cents)`. And `static long total(List<Line> lines)`: work costs 1,500 cents for each **started** quarter of an hour; a part costs count × cents. From 20,000 cents on, 5 percent are taken off (rounded down to whole cents).
+  import java.util.*;
+
+  // your types here
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(total(List.of(new Work("adjust brakes", 20), new Part("brake pad", 2, 850))));
+      }
+  }
+  ---
+  import java.util.*;
+
+  sealed interface Line permits Work, Part { }
+  record Work(String what, int minutes) implements Line { }
+  record Part(String name, int count, long cents) implements Line { }
+
+  public class Main {
+      static final long QUARTER = 1500, DISCOUNT_FROM = 20_000;
+
+      static long price(Line l) {
+          return switch (l) {
+              case Work(String what, int minutes) -> (minutes + 14) / 15 * QUARTER;
+              case Part(String name, int count, long cents) -> count * cents;
+          };
+      }
+
+      static long total(List<Line> lines) {
+          long sum = lines.stream().mapToLong(Main::price).sum();
+          return sum >= DISCOUNT_FROM ? sum * 95 / 100 : sum;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(total(List.of(new Work("adjust brakes", 20), new Part("brake pad", 2, 850))));
+      }
+  }
+  ---
+  total(List.of(new Work("adjust brakes", 20), new Part("brake pad", 2, 850))) == 4700 :: 20 minutes are two quarters
+  total(List.of(new Work("x", 15))) == 1500 && total(List.of(new Work("x", 16))) == 3000 && total(List.of()) == 0 :: Exactly a quarter, and one minute more
+  total(List.of(new Part("wheel", 1, 20000))) == 19000 && total(List.of(new Part("wheel", 1, 19999))) == 19999 :: The discount begins at 20,000
+sort: Does it belong in the core?
+  Yes: without approval, no repair ; the discount from 200 dollars on
+  No: the job is stored as a line in a file ; the page shows numbers in green
+spot: Which design will cause trouble?
+  * `double price` :: 0.1 + 0.2 is not 0.3. Take cents.
+  `List<Line> lines`
+  * `String state = "aproved"` :: A typing error that no compiler notices. Take the enum.
+  * A method `setState(State s)` for everybody :: Then a job can jump over the approval. Offer methods for the steps.
+order: Design the model.
+  Underline the nouns in the description
+  Choose those that are needed for the first version
+  Write a type for each, which cannot be wrong
+  Play through three real cards
+  Ask Ms. Lindqvist about what does not fit
+? Why is the discount a named constant? | The number appears once, and its meaning can be read | Constants are calculated faster than numbers in Java | The compiler does not accept any numbers in methods | So that customers can change the value themselves | When it changes, you change one place.
+? Why does the switch over `Line` have no `default`? | The compiler then reports it if a new kind is added | A default is not allowed in the newer versions of Java | The program would otherwise run through both cases | Records cannot be compared with a default at all | That is the gain of `sealed`.
+
+= The capstone: storage and interfaces | Decide where the jobs live.
+For the first version, a **file** is enough: one job per line, readable, easy to back up. But the core knows only an interface `Jobs`. Later a database can take its place, without the rest noticing.
+sort: File or database?
+  A file is enough: one computer at the counter ; a few thousand jobs
+  A database is better: several people write at the same time ; searching by many criteria
+match: What does the interface promise?
+  `int nextId()` = a number that was never used before
+  `void save(Job j)` = stores a new one, or replaces the one with this id
+  `Optional<Job> find(int id)` = the job, or nothing
+  `List<Job> all()` = all, sorted by id
+py: Write the translation of a job to a line and back. `record Job(int id, String customer, State state, long cents)`. `static String toLine(Job j)`: the fields separated by `;`. In the name, `\` becomes `\\` and `;` becomes `\,`. `static Job fromLine(String line)` does the reverse. Names may contain `;` and `\`.
+  enum State { RECEIVED, ESTIMATED, APPROVED, REPAIRED, CLOSED, CANCELED }
+
+  record Job(int id, String customer, State state, long cents) { }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          String line = toLine(new Job(7, "Ana; Ben", State.APPROVED, 4700));
+          System.out.println(line);
+          System.out.println(fromLine(line));
+      }
+  }
+  ---
+  enum State { RECEIVED, ESTIMATED, APPROVED, REPAIRED, CLOSED, CANCELED }
+
+  record Job(int id, String customer, State state, long cents) { }
+
+  public class Main {
+      static String toLine(Job j) {
+          String name = j.customer().replace("\\", "\\\\").replace(";", "\\,");
+          return j.id() + ";" + name + ";" + j.state() + ";" + j.cents();
+      }
+
+      static Job fromLine(String line) {
+          String[] p = line.split(";");
+          StringBuilder name = new StringBuilder();
+          for (int i = 0; i < p[1].length(); i++) {
+              char c = p[1].charAt(i);
+              if (c == '\\') {
+                  i++;
+                  name.append(p[1].charAt(i) == ',' ? ';' : '\\');
+              } else {
+                  name.append(c);
+              }
+          }
+          return new Job(Integer.parseInt(p[0]), name.toString(), State.valueOf(p[2]), Long.parseLong(p[3]));
+      }
+
+      public static void main(String[] args) {
+          String line = toLine(new Job(7, "Ana; Ben", State.APPROVED, 4700));
+          System.out.println(line);
+          System.out.println(fromLine(line));
+      }
+  }
+  ---
+  out.equals("7;Ana\\, Ben;APPROVED;4700\nJob[id=7, customer=Ana; Ben, state=APPROVED, cents=4700]\n") :: The semicolon is protected
+  same("Kim") && same("a\\b") && same("\\,") && same(";;") && same("x\\") :: There and back gives the same, also with difficult names
+  ---
+  class Probe { static boolean same(String n) { Job j = new Job(1, n, State.RECEIVED, 0); return fromLine(toLine(j)).equals(j); } }
+order: Write the file without the danger of losing it.
+  Write everything into a new file next to it
+  Close it
+  Keep the old one as a backup
+  Put the new one in the place of the old one, in one step
+spot: What can happen with the file?
+  * The power fails in the middle of writing. :: Write into a new file, and then exchange.
+  * The disk breaks. :: A daily copy in another place.
+  The file is too short.
+  * An older version of the program reads a newer file. :: Write the version into the first line.
+? Why a test “there and back gives the same”? | It finds characters that get lost, with little effort | It is the only kind of test that works for files | It shows that the disk of the computer is still in order | It replaces all of the other tests of the program | This kind is also called a property or round-trip test.
+? What is a sign that the interface is well cut? | A version in memory for tests is written in a few lines | It has at least twenty methods for all cases | It contains the name of the file as a parameter everywhere | Each class of the program implements it | If you have to imitate SQL for it, something has leaked out.
+
+= The capstone: the plan | Cut the work into steps that can be shown.
+Plan **vertical slices**: each step goes through all layers, and can be shown to Ms. Lindqvist. Not “first the whole database, then all the pages”.
+order: Which slices, one after the other?
+  Receive a job, and show it in a list
+  Estimate and approve
+  Repair and close, with the price
+  Save, so that nothing is lost
+  The report for Friday
+sort: Is it a good slice?
+  Good: “receive a job, and see it again” ; “show the sum of the week”
+  Not good: “create all tables” ; “write all the classes” ; “the whole page, without function”
+match: What is the risk, and what do you do early?
+  The mechanics do not want to type = let one try the first slice
+  Data could be lost = build saving and the backup early
+  The price rule is not clear = calculate three old cards by hand
+  The computer in the workshop is ten years old = start a first version on it
+spot: Which estimates are not honest?
+  “Between three and five days, because I do not know the printer.”
+  * “Done in one day, if nothing comes up.” :: Something always comes up.
+  * “As long as you want.” :: The effort does not depend on the wish.
+  “This slice is about twice as large as the last one.”
+py: Write `static List<List<String>> weeks(List<String> slices, List<Integer> days, int perWeek)`: the slices in order, each completely within one week, as many as fit. A slice that is larger than a week throws an `IllegalArgumentException` with `cut NAME`.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(weeks(List.of("receive", "estimate", "close", "save", "report"), List.of(3, 2, 2, 2, 2), 5));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static List<List<String>> weeks(List<String> slices, List<Integer> days, int perWeek) {
+          List<List<String>> result = new ArrayList<>();
+          int free = 0;
+          for (int i = 0; i < slices.size(); i++) {
+              int d = days.get(i);
+              if (d > perWeek) {
+                  throw new IllegalArgumentException("cut " + slices.get(i));
+              }
+              if (d > free || result.isEmpty()) {
+                  result.add(new ArrayList<>());
+                  free = perWeek;
+              }
+              result.get(result.size() - 1).add(slices.get(i));
+              free -= d;
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(weeks(List.of("receive", "estimate", "close", "save", "report"), List.of(3, 2, 2, 2, 2), 5));
+      }
+  }
+  ---
+  out.trim().equals("[[receive, estimate], [close, save], [report]]") :: Three weeks
+  weeks(List.of(), List.of(), 5).isEmpty() && weeks(List.of("a"), List.of(5), 5).size() == 1 :: No slices, and one that fits exactly
+  tooBig().equals("cut b") :: A slice that is too large
+  ---
+  class Probe { static String tooBig() { try { weeks(List.of("a", "b"), List.of(1, 9), 5); return ""; } catch (IllegalArgumentException e) { return e.getMessage(); } } }
+? After the first slice, the mechanics say that the list is useless for them. What is this? | A cheap insight, since only three days were invested | A failure that one should better keep quiet about | A reason to give up the whole project at once | A mistake of the mechanics, who should get used to it | That is exactly why one shows something early.
+? What does “done” mean for a slice? | Tested, delivered, and used by somebody | The code runs on the developer's computer | The code has been written, but not yet tested | The class diagram has been drawn | Agree on it beforehand. Otherwise, 90 percent is soon done, for weeks.
+
+= Look back: the design | Check the plan before you build.
+> You show your plan to a colleague. She asks questions. Can you answer them?
+match: Her question, and your answer.
+  “What if two mechanics use it at the same time?” = at first one computer, later a database behind the same interface
+  “What if the price changes after the yes?” = back to ESTIMATED, and ask again
+  “Who sees the telephone numbers?” = only employees who are logged in
+  “How do we go back if it fails?” = the paper cards go on for two weeks
+py: She finds a gap: after an approval, the price can rise. Extend the rule. Write `static State afterPriceChange(State now, long approved, long changed)`: in `APPROVED`, a price that is more than 10 percent above the approved one leads back to `ESTIMATED`, and otherwise it stays. In `RECEIVED` and `ESTIMATED`, nothing changes. In all other states, an `IllegalStateException`.
+  enum State { RECEIVED, ESTIMATED, APPROVED, REPAIRED, CLOSED, CANCELED }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(afterPriceChange(State.APPROVED, 10_000, 11_000) + " " + afterPriceChange(State.APPROVED, 10_000, 11_001));
+      }
+  }
+  ---
+  enum State { RECEIVED, ESTIMATED, APPROVED, REPAIRED, CLOSED, CANCELED }
+
+  public class Main {
+      static State afterPriceChange(State now, long approved, long changed) {
+          return switch (now) {
+              case RECEIVED, ESTIMATED -> now;
+              case APPROVED -> changed * 10 > approved * 11 ? State.ESTIMATED : now;
+              default -> throw new IllegalStateException("price is fixed in state " + now);
+          };
+      }
+
+      public static void main(String[] args) {
+          System.out.println(afterPriceChange(State.APPROVED, 10_000, 11_000) + " " + afterPriceChange(State.APPROVED, 10_000, 11_001));
+      }
+  }
+  ---
+  out.trim().equals("APPROVED ESTIMATED") :: Exactly 10 percent is still all right
+  afterPriceChange(State.RECEIVED, 0, 500) == State.RECEIVED && afterPriceChange(State.APPROVED, 500, 100) == State.APPROVED :: Before the approval, and a lower price
+  fixed(State.REPAIRED) && fixed(State.CLOSED) && fixed(State.CANCELED) :: Afterward, the price is fixed
+  ---
+  class Probe { static boolean fixed(State s) { try { afterPriceChange(s, 1, 1); return false; } catch (IllegalStateException e) { return true; } } }
+sort: First version, or later?
+  First version: receive, estimate, approve, repair, close ; saving ; a backup
+  Later: photos of the damage ; messages to customers ; statistics for five years
+order: A review of a design.
+  Explain the goal and the limits
+  Go through one example from beginning to end
+  Let the others look for gaps
+  Note the questions, without defending yourself
+  Decide what changes
+spot: What is missing in the plan?
+  * What must be deleted, and when? :: Data of customers may not be kept for ever without a reason.
+  The order of the slices
+  * How do the mechanics learn it? :: Half an hour together at the counter.
+  * What happens when the program is down? :: Empty paper cards in the drawer.
+? Why have a plan checked by somebody else? | You no longer see your own assumptions | The other person then does the work | Two plans are always better than one program | It is the quickest way to start | A mistake on paper costs minutes, and in the program it costs days.
+? When is the design finished? | When the first slice can be built, and the large risks are known | When each single method has been drawn and described in full detail | When nobody in the company has any questions left | After exactly four weeks, whatever the project is like | The rest you learn while building.
+
+= Building the core | Write the class Job with all its rules.
+Now you build. In this lesson the core: a job that **cannot** break the rules. First read the tests, for they are the description.
+> From here on, it is worth building the project on your own computer at the same time: with an editor, Git, Maven and JUnit.
+py: Write the class `Job` with the constructor `Job(int id, String customer)`. The methods `estimate(long cents)`, `approve()`, `repaired()`, `close()`, `cancel()` change the state, with `State.canBecome`. A forbidden step throws an `IllegalStateException` such as `job 7: RECEIVED cannot become REPAIRED`. `estimate` needs more than 0 cents (`IllegalArgumentException`). An empty or blank name is refused too. There are also `id()`, `customer()`, `state()` and `cents()`.
+  enum State {
+      RECEIVED, ESTIMATED, APPROVED, REPAIRED, CLOSED, CANCELED;
+
+      boolean canBecome(State next) {
+          return next == CANCELED ? ordinal() < 3 : ordinal() < 4 && next.ordinal() == ordinal() + 1;
+      }
+  }
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Job j = new Job(7, "Ana");
+          j.estimate(4700);
+          j.approve();
+          System.out.println(j.id() + " " + j.customer() + " " + j.state() + " " + j.cents());
+          try {
+              j.close();
+          } catch (IllegalStateException e) {
+              System.out.println(e.getMessage());
+          }
+      }
+  }
+  ---
+  enum State {
+      RECEIVED, ESTIMATED, APPROVED, REPAIRED, CLOSED, CANCELED;
+
+      boolean canBecome(State next) {
+          return next == CANCELED ? ordinal() < 3 : ordinal() < 4 && next.ordinal() == ordinal() + 1;
+      }
+  }
+
+  class Job {
+      private final int id;
+      private final String customer;
+      private State state = State.RECEIVED;
+      private long cents;
+
+      Job(int id, String customer) {
+          if (customer == null || customer.isBlank()) {
+              throw new IllegalArgumentException("the name is missing");
+          }
+          this.id = id;
+          this.customer = customer;
+      }
+
+      private void become(State next) {
+          if (!state.canBecome(next)) {
+              throw new IllegalStateException("job " + id + ": " + state + " cannot become " + next);
+          }
+          state = next;
+      }
+
+      void estimate(long cents) {
+          if (cents <= 0) {
+              throw new IllegalArgumentException("the price must be more than 0");
+          }
+          become(State.ESTIMATED);
+          this.cents = cents;
+      }
+
+      void approve() {
+          become(State.APPROVED);
+      }
+
+      void repaired() {
+          become(State.REPAIRED);
+      }
+
+      void close() {
+          become(State.CLOSED);
+      }
+
+      void cancel() {
+          become(State.CANCELED);
+      }
+
+      int id() {
+          return id;
+      }
+
+      String customer() {
+          return customer;
+      }
+
+      State state() {
+          return state;
+      }
+
+      long cents() {
+          return cents;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Job j = new Job(7, "Ana");
+          j.estimate(4700);
+          j.approve();
+          System.out.println(j.id() + " " + j.customer() + " " + j.state() + " " + j.cents());
+          try {
+              j.close();
+          } catch (IllegalStateException e) {
+              System.out.println(e.getMessage());
+          }
+      }
+  }
+  ---
+  out.equals("7 Ana APPROVED 4700\njob 7: APPROVED cannot become CLOSED\n") :: The normal way, and a forbidden step
+  whole().equals("CLOSED") :: From the beginning to the end
+  unchanged() :: After a forbidden estimate, the price stays as it was
+  badName() && badPrice() :: No empty name, and no price of 0
+  ---
+  class Probe { static String whole() { Job j = new Job(1, "B"); j.estimate(1); j.approve(); j.repaired(); j.close(); return j.state().toString(); } static boolean unchanged() { Job j = new Job(1, "B"); j.estimate(5); j.approve(); try { j.estimate(9); return false; } catch (IllegalStateException e) { return j.cents() == 5 && j.state() == State.APPROVED; } } static boolean badName() { try { new Job(1, " "); return false; } catch (IllegalArgumentException e) { return true; } } static boolean badPrice() { Job j = new Job(1, "B"); try { j.estimate(0); return false; } catch (IllegalArgumentException e) { return j.state() == State.RECEIVED; } } }
+match: Which test checks which rule?
+  Close directly after receiving: exception = no step can be skipped
+  Cancel after the repair: exception = what is done must be paid
+  Estimate 0 cents: exception = a price must make sense
+  After an exception, state and price are as before = all or nothing
+order: Write the class with tests first.
+  Test: a new job has the state RECEIVED
+  The simplest class that passes it
+  Test: the normal way to the end
+  Test: each forbidden step
+  Tidy up: one private method for all changes
+spot: What weakens the class?
+  * `public State state;` :: Everybody can set everything.
+  `private void become(State next)`
+  * `void approve() { state = State.APPROVED; }` :: Without the check, it goes from any state.
+  * `if (!allowed) return;` without an exception :: The caller believes that it has worked.
+sort: Does this test belong to the core?
+  Yes: canceling after approval works ; the message names the number of the job
+  No: the file is written correctly ; the page shows the list
+? Why does `estimate` check the price before it changes the state? | So that nothing is half changed after a mistake | The price is a smaller number than the state | Java runs the checks only at the beginning | It makes no difference in which order it happens | First check everything, and then change everything.
+? Why is there no `setState`? | The methods have the names of real steps, and check the rules | Setters are no longer allowed at all in the newest version of Java | The state of a job never changes in the whole program | It would need too much memory for each of the jobs | “approve” is also the word that the mechanics use.
+
+= Building the storage | Save the jobs in a file.
+The file is read once at the start, and written after every change. On this page, files exist only while the program runs. On your computer they stay.
+py: Write the class `FileJobs` with the constructor `FileJobs(Path file)` (reads the file if it exists; empty lines are skipped), `void save(Job j)` (new or replaced, and written at once, sorted by id), `Optional<Job> find(int id)`, `List<Job> all()` and `int nextId()` (the largest plus 1, and 1 if there is none). An `IOException` becomes an `UncheckedIOException`. A line: `id;customer;cents`.
+  import java.io.*;
+  import java.nio.file.*;
+  import java.util.*;
+
+  record Job(int id, String customer, long cents) { }
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Path file = Path.of("jobs.txt");
+          FileJobs jobs = new FileJobs(file);
+          jobs.save(new Job(jobs.nextId(), "Ana", 0));
+          jobs.save(new Job(jobs.nextId(), "Ben", 300));
+          jobs.save(new Job(1, "Ana", 4700));
+          System.out.println(new FileJobs(file).all() + " next " + new FileJobs(file).nextId());
+      }
+  }
+  ---
+  import java.io.*;
+  import java.nio.file.*;
+  import java.util.*;
+
+  record Job(int id, String customer, long cents) { }
+
+  class FileJobs {
+      private final Path file;
+      private final TreeMap<Integer, Job> jobs = new TreeMap<>();
+
+      FileJobs(Path file) {
+          this.file = file;
+          if (!Files.exists(file)) {
+              return;
+          }
+          try {
+              for (String line : Files.readAllLines(file)) {
+                  if (!line.isBlank()) {
+                      String[] p = line.split(";");
+                      Job j = new Job(Integer.parseInt(p[0]), p[1], Long.parseLong(p[2]));
+                      jobs.put(j.id(), j);
+                  }
+              }
+          } catch (IOException e) {
+              throw new UncheckedIOException(e);
+          }
+      }
+
+      void save(Job j) {
+          jobs.put(j.id(), j);
+          List<String> lines = jobs.values().stream().map(x -> x.id() + ";" + x.customer() + ";" + x.cents()).toList();
+          try {
+              Files.write(file, lines);
+          } catch (IOException e) {
+              throw new UncheckedIOException(e);
+          }
+      }
+
+      Optional<Job> find(int id) {
+          return Optional.ofNullable(jobs.get(id));
+      }
+
+      List<Job> all() {
+          return List.copyOf(jobs.values());
+      }
+
+      int nextId() {
+          return jobs.isEmpty() ? 1 : jobs.lastKey() + 1;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Path file = Path.of("jobs.txt");
+          FileJobs jobs = new FileJobs(file);
+          jobs.save(new Job(jobs.nextId(), "Ana", 0));
+          jobs.save(new Job(jobs.nextId(), "Ben", 300));
+          jobs.save(new Job(1, "Ana", 4700));
+          System.out.println(new FileJobs(file).all() + " next " + new FileJobs(file).nextId());
+      }
+  }
+  ---
+  out.trim().equals("[Job[id=1, customer=Ana, cents=4700], Job[id=2, customer=Ben, cents=300]] next 3") :: Saved, replaced and read again
+  fresh() :: A new file begins with number 1
+  old().equals("9 C") :: Reads an existing file with an empty line
+  ---
+  class Probe { static boolean fresh() { FileJobs f = new FileJobs(Path.of("new.txt")); return f.nextId() == 1 && f.all().isEmpty() && f.find(1).isEmpty(); } static String old() { try { Files.writeString(Path.of("old.txt"), "8;C;5\n\n"); } catch (IOException e) { return "?"; } FileJobs f = new FileJobs(Path.of("old.txt")); return f.nextId() + " " + f.find(8).get().customer(); } }
+order: What happens with `save`?
+  Put the job into the map
+  Turn all jobs into lines
+  Write the lines into the file
+  Return to the caller, who can now be sure
+spot: What do you improve before it goes into operation?
+  * It writes directly over the only file. :: Into a new one, and then exchange with `Files.move` and `ATOMIC_MOVE`.
+  * A broken line stops the whole program at the start. :: Say which line it is, and do not simply skip it.
+  The jobs are sorted by number.
+  * A name with a semicolon destroys the line. :: You have already written toLine and fromLine for this.
+match: Which test protects you from what?
+  Write, open again, compare = something gets lost while saving
+  Open a file that does not exist = a crash on the first day
+  A name with special characters = broken lines
+  10,000 jobs = saving becomes noticeably slow
+sort: Where does it belong?
+  In `FileJobs`: lines and paths ; turning an IOException into another one
+  Not in it: whether a job may be closed ; the message for the user
+? Why an `UncheckedIOException`? | The interface should not reveal that there is a file behind it | Checked exceptions are forbidden in all constructors | The program goes on after it as if nothing had happened | An IOException cannot be caught in a stream, in a method or in a class | A database would throw an SQLException instead. The core should not notice.
+? Why is everything written again at each change, and not only the new line? | It is simple, and quick enough for a few thousand jobs | Files can only be written as a whole in every language | The mechanics would otherwise not see their jobs | The disk lasts longer when more is written on it | When it becomes too slow, you measure, and then change one class.
+
+= Building the service and the commands | Connect everything so that it can be used.
+The mechanics type short commands: `new Ana`, `estimate 1 4700`, `approve 1`, `list`. The service takes the steps, and the command reader turns texts into calls, and mistakes into friendly answers.
+py: Write the class `Desk` with `String run(String command)`. Commands: `new NAME` → `job 1 received`; `estimate ID CENTS` → `job 1 estimated`; `done ID` → `job 1 closed` (only if it has been estimated, otherwise `job 1 has no price yet`); `list` → all open jobs as `1 Ana 47.00`, one per line, or `no open jobs`. An unknown number: `there is no job 9`. Everything else, also wrong numbers: `I do not understand: ` and the command.
+  import java.util.*;
+  import java.util.stream.*;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Desk d = new Desk();
+          for (String c : List.of("new Ana Lind", "new Ben", "done 1", "estimate 1 4700", "list", "done 1", "list", "fly 3", "done 9")) {
+              System.out.println("> " + c);
+              System.out.println(d.run(c));
+          }
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.stream.*;
+
+  class Desk {
+      private record Job(int id, String customer, long cents) { }
+
+      private final Map<Integer, Job> open = new TreeMap<>();
+      private int last;
+
+      String run(String command) {
+          String[] p = command.strip().split(" ", 2);
+          String rest = p.length > 1 ? p[1].strip() : "";
+          try {
+              return switch (p[0]) {
+                  case "new" -> receive(rest, command);
+                  case "estimate" -> {
+                      String[] n = rest.split(" ");
+                      yield estimate(Integer.parseInt(n[0]), Long.parseLong(n[1]));
+                  }
+                  case "done" -> done(Integer.parseInt(rest));
+                  case "list" -> list();
+                  default -> unclear(command);
+              };
+          } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+              return unclear(command);
+          }
+      }
+
+      private String unclear(String command) {
+          return "I do not understand: " + command;
+      }
+
+      private String receive(String name, String command) {
+          if (name.isEmpty()) {
+              return unclear(command);
+          }
+          last++;
+          open.put(last, new Job(last, name, 0));
+          return "job " + last + " received";
+      }
+
+      private String estimate(int id, long cents) {
+          Job j = open.get(id);
+          if (j == null) {
+              return "there is no job " + id;
+          }
+          open.put(id, new Job(id, j.customer(), cents));
+          return "job " + id + " estimated";
+      }
+
+      private String done(int id) {
+          Job j = open.get(id);
+          if (j == null) {
+              return "there is no job " + id;
+          }
+          if (j.cents() == 0) {
+              return "job " + id + " has no price yet";
+          }
+          open.remove(id);
+          return "job " + id + " closed";
+      }
+
+      private String list() {
+          return open.isEmpty() ? "no open jobs" : open.values().stream()
+              .map(j -> String.format("%d %s %d.%02d", j.id(), j.customer(), j.cents() / 100, j.cents() % 100))
+              .collect(Collectors.joining("\n"));
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Desk d = new Desk();
+          for (String c : List.of("new Ana Lind", "new Ben", "done 1", "estimate 1 4700", "list", "done 1", "list", "fly 3", "done 9")) {
+              System.out.println("> " + c);
+              System.out.println(d.run(c));
+          }
+      }
+  }
+  ---
+  talk("new Ana Lind", "new Ben", "list").equals("job 1 received|job 2 received|1 Ana Lind 0.00\n2 Ben 0.00") :: Receive and list
+  talk("new Ana", "done 1", "estimate 1 4705", "list", "done 1", "list").equals("job 1 received|job 1 has no price yet|job 1 estimated|1 Ana 47.05|job 1 closed|no open jobs") :: The whole way
+  talk("done 9", "estimate 9 5").equals("there is no job 9|there is no job 9") :: Unknown numbers
+  talk("fly 3", "done x", "estimate 1", "new").equals("I do not understand: fly 3|I do not understand: done x|I do not understand: estimate 1|I do not understand: new") :: Nothing leads to a crash
+  ---
+  class Probe { static String talk(String... c) { Desk d = new Desk(); return Arrays.stream(c).map(d::run).collect(Collectors.joining("|")); } }
+match: Which answer helps the mechanic?
+  Typed a number that does not exist = “there is no job 9”
+  Forgot the price = “job 1 has no price yet”
+  Made a typing error in the command = “I do not understand: fly 3”, with a list of the commands
+  Everything worked = “job 1 closed”, short
+spot: What would annoy the people at the counter?
+  * `java.lang.NumberFormatException: For input string: "x"` :: Nobody there knows what this means.
+  “job 1 has no price yet”
+  * No answer at all after a command :: Did it work?
+  * Three questions “Are you sure?” for each step :: Better: steps that can be undone.
+order: The way of the command `done 1`.
+  Cut the text into its parts
+  Turn “1” into a number
+  Find the job
+  Check whether it may be closed
+  Change and save
+  Answer in one sentence
+sort: Who takes care of it?
+  The command reader: “x” is not a number ; the wording of the answer
+  The service and the core: no closing without a price ; the next free number
+? Why does the method return a text, and not print it itself? | It can be tested, and used later for a web page as well | Texts can be returned more quickly than they are printed | println is not allowed in any class other than Main | So that the texts can be sorted by the alphabet afterward | Only the outermost place prints.
+? How do you turn these commands into a web page later? | A new outer layer that calls the same service | Everything has to be written again from the beginning | By printing the web page with println in Desk | Not at all, since Java knows only the command line | The service does not know who is calling it.
+
+= Building the report | Answer the question for Friday.
+Ms. Lindqvist wants to know on Friday what came in this week: how many jobs were closed, how much that is, and who brought in the most. This is the work of streams.
+py: Write `static String report(List<Closed> all, LocalDate friday)` for the seven days that end on this Friday (inclusive). Lines: `Week to 2027-05-07`, `jobs: 3`, `total: 145.00`, then one line for each mechanic `Kim 2 97.00`, the largest sum first, and if equal by name. Without jobs, after the first line only `nothing closed`.
+  import java.time.*;
+  import java.util.*;
+  import java.util.stream.*;
+
+  record Closed(LocalDate day, String mechanic, long cents) { }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          LocalDate f = LocalDate.of(2027, 5, 7);
+          System.out.println(report(List.of(new Closed(f, "Kim", 4700), new Closed(f.minusDays(6), "Kim", 5000),
+              new Closed(f.minusDays(3), "Omar", 4800), new Closed(f.minusDays(7), "Omar", 99900)), f));
+      }
+  }
+  ---
+  import java.time.*;
+  import java.util.*;
+  import java.util.stream.*;
+
+  record Closed(LocalDate day, String mechanic, long cents) { }
+
+  public class Main {
+      static String money(long cents) {
+          return String.format("%d.%02d", cents / 100, cents % 100);
+      }
+
+      static String report(List<Closed> all, LocalDate friday) {
+          List<Closed> week = all.stream()
+              .filter(c -> !c.day().isAfter(friday) && c.day().isAfter(friday.minusDays(7)))
+              .toList();
+          String head = "Week to " + friday + "\n";
+          if (week.isEmpty()) {
+              return head + "nothing closed";
+          }
+          Map<String, LongSummaryStatistics> by = week.stream()
+              .collect(Collectors.groupingBy(Closed::mechanic, TreeMap::new, Collectors.summarizingLong(Closed::cents)));
+          String people = by.entrySet().stream()
+              .sorted(Comparator.comparing((Map.Entry<String, LongSummaryStatistics> e) -> e.getValue().getSum()).reversed())
+              .map(e -> e.getKey() + " " + e.getValue().getCount() + " " + money(e.getValue().getSum()))
+              .collect(Collectors.joining("\n"));
+          long total = week.stream().mapToLong(Closed::cents).sum();
+          return head + "jobs: " + week.size() + "\ntotal: " + money(total) + "\n" + people;
+      }
+
+      public static void main(String[] args) {
+          LocalDate f = LocalDate.of(2027, 5, 7);
+          System.out.println(report(List.of(new Closed(f, "Kim", 4700), new Closed(f.minusDays(6), "Kim", 5000),
+              new Closed(f.minusDays(3), "Omar", 4800), new Closed(f.minusDays(7), "Omar", 99900)), f));
+      }
+  }
+  ---
+  out.trim().equals("Week to 2027-05-07\njobs: 3\ntotal: 145.00\nKim 2 97.00\nOmar 1 48.00") :: The job from eight days ago does not count
+  report(List.of(), LocalDate.of(2027, 5, 7)).equals("Week to 2027-05-07\nnothing closed") :: A quiet week
+  tie().endsWith("Ana 1 0.05\nBen 1 0.05") :: With equal sums, by name
+  ---
+  class Probe { static String tie() { LocalDate f = LocalDate.of(2027, 5, 7); return report(List.of(new Closed(f, "Ben", 5), new Closed(f, "Ana", 5)), f); } }
+match: Which step answers which part?
+  “this week” = `filter` by the day
+  “for each mechanic” = `groupingBy`
+  “how much” = `mapToLong(...).sum()`
+  “the most first” = `sorted(...reversed())`
+spot: Which mistakes are typical for such reports?
+  * The first day is counted twice, or not at all. :: Test exactly the edges: 6 and 7 days ago.
+  The week has seven days.
+  * A new job from tomorrow slips in. :: Check both ends of the period.
+  * Only the numbers 47 and 5 appear, without cents. :: Format amounts always in the same way.
+order: Check the report together with the owner.
+  Take the paper cards of a past week
+  Enter them
+  Add them up by hand
+  Compare with the report
+  Clear up each difference, even one of a single cent
+sort: A number for the report, or a danger?
+  Useful: how many jobs are waiting for the customer's yes ; the sum of the week
+  Dangerous if used alone: jobs per mechanic, as a ranking of the people
+? Why is the last point delicate? | One takes the difficult jobs, and looks slow in the numbers | Streams cannot calculate any rankings of people | The mechanics have names that sound similar | The report would become much too long for one printed page | Numbers change how people work. Talk about what they are to be used for.
+? The sum differs from the cards by one cent. What do you do? | Look for the cause, since it may be a rounding mistake in the rule | Leave it, since one cent is not worth the work at all | Add one cent in the program, so that it fits | Take away the one card that does not fit in with all of the rest | A small difference often shows a large misunderstanding.
+
+= Look back: the release, and what comes next | Deliver Wheelhouse, and look at your way.
+> The program runs on the computer at the counter. In the first two weeks the paper cards go on. Ms. Lindqvist has already given you a list with new wishes.
+order: The day of the release.
+  All tests are green, and the version is 1.0.0
+  Try out the backup: save, delete, read back
+  Show the mechanics the five commands
+  Work together at the counter in the first hour
+  Write down what was difficult
+  Look at the errors in the evening
+py: A last piece from everything: undo. Write the generic class `History<T>` with the constructor `History(T start)`, `T now()`, `void change(UnaryOperator<T> step)`, `boolean undo()` and `boolean redo()` (each returns whether it was possible). A new change after an undo deletes what could have been redone.
+  import java.util.*;
+  import java.util.function.*;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          History<List<String>> h = new History<>(List.of());
+          for (String s : List.of("received", "estimated", "approved")) {
+              h.change(l -> {
+                  List<String> n = new ArrayList<>(l);
+                  n.add(s);
+                  return List.copyOf(n);
+              });
+          }
+          h.undo();
+          h.undo();
+          h.redo();
+          System.out.println(h.now() + " " + h.redo() + " " + h.redo());
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.function.*;
+
+  class History<T> {
+      private final Deque<T> back = new ArrayDeque<>(), forward = new ArrayDeque<>();
+      private T now;
+
+      History(T start) {
+          now = start;
+      }
+
+      T now() {
+          return now;
+      }
+
+      void change(UnaryOperator<T> step) {
+          T next = step.apply(now);
+          back.push(now);
+          forward.clear();
+          now = next;
+      }
+
+      boolean undo() {
+          if (back.isEmpty()) {
+              return false;
+          }
+          forward.push(now);
+          now = back.pop();
+          return true;
+      }
+
+      boolean redo() {
+          if (forward.isEmpty()) {
+              return false;
+          }
+          back.push(now);
+          now = forward.pop();
+          return true;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          History<List<String>> h = new History<>(List.of());
+          for (String s : List.of("received", "estimated", "approved")) {
+              h.change(l -> {
+                  List<String> n = new ArrayList<>(l);
+                  n.add(s);
+                  return List.copyOf(n);
+              });
+          }
+          h.undo();
+          h.undo();
+          h.redo();
+          System.out.println(h.now() + " " + h.redo() + " " + h.redo());
+      }
+  }
+  ---
+  out.trim().equals("[received, estimated] true false") :: Two back, one forward, one more, and then nothing is left
+  branch().equals("15 false 1 false") :: A new change deletes the redo
+  failed() == 1 :: If a step throws an exception, nothing has changed
+  ---
+  class Probe { static String branch() { History<Integer> h = new History<>(1); h.change(x -> x + 4); h.undo(); h.change(x -> x * 15); String s = h.now() + " " + h.redo(); h.undo(); return s + " " + h.now() + " " + h.undo(); } static int failed() { History<Integer> h = new History<>(1); try { h.change(x -> x / 0); } catch (ArithmeticException e) { } return h.undo() ? -1 : h.now(); } }
+match: Which wish leads to which part of this course?
+  “Two counters at the same time” = a database, and transactions
+  “Customers should see their state online” = a web service, and rights
+  “A message when it is ready” = a queue for e-mails
+  “Why was it so slow this morning?” = logs and metrics
+sort: What shows that you can program in Java?
+  Yes: you read a foreign class, and find the mistake ; you can say why you decided so ; you write a test before the repair
+  No: you know all the classes of the library by heart
+spot: What helps you to go on?
+  * Build something that somebody really uses, even if it is small. :: You learn most from real users.
+  * Contribute a small repair to an open project. :: You learn how others work.
+  Begin a new course every day, and finish none.
+  * Read good code, such as that of the JDK itself. :: The source code of ArrayList is open to everybody.
+? You have reached the end of the course. What is the best next step? | Build and deliver a program of your own, with tests | Learn all of the other programming languages at once | Read this course a second time without the exercises | Wait until somebody gives you a perfect task | This site is free, and not accredited: it gives you knowledge, and no certificate. A program that runs shows more.
+? Which sentence sums up this course best? | Make it work, make it clear, and only then make it fast | The one with the shortest program is always the best one | Whoever makes mistakes is not a real programmer | Good programs are finished once and for all | And talk with the people for whom you are building it.
