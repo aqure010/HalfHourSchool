@@ -1,0 +1,1860 @@
+= Counting steps | See how work grows with the amount of data.
+Two programs give the same result, but one needs a second for a million elements, and the other a week. What counts is not the time of one run, but how the number of steps **grows** when the data grow.
+play: Double `n` several times. Which number doubles, and which one quadruples?
+  public class Main {
+      public static void main(String[] args) {
+          int n = 1000;
+          long one = 0, two = 0;
+          for (int i = 0; i < n; i++) {
+              one++;
+              for (int j = 0; j < n; j++) {
+                  two++;
+              }
+          }
+          System.out.println("one loop:  " + one);
+          System.out.println("two loops: " + two);
+      }
+  }
+match: How many steps, roughly, for n elements?
+  one loop over all = n
+  a loop inside a loop = n times n
+  three loops one after the other = 3 times n
+  only look at the first element = 1
+eval: How many times does the innermost step run?
+  int c = 0; for (int i = 0; i < 10; i++) for (int j = 0; j < 10; j++) c++; c | 20 | 10 | 1000
+  int c = 0; for (int i = 0; i < 10; i++) for (int j = 0; j < i; j++) c++; c | 100 | 55 | 50
+  int c = 0; for (int i = 1; i < 1000; i *= 2) c++; c | 500 | 999 | 2
+  int c = 0; for (int i = 0; i < 10; i++) c++; for (int i = 0; i < 10; i++) c++; c | 100 | 10 | 1
+sort: n doubles. What happens to the number of steps?
+  Stays the same: read `a[5]`
+  Doubles: find the largest number ; add all numbers
+  Quadruples: compare each with each
+spot: Where is work wasted?
+  `for (int x : a) sum += x;`
+  * `for (int i = 0; i < l.size(); i++) if (l.contains(x)) ...` :: contains runs through the whole list each time. So it is a loop inside a loop.
+  * `while (!l.isEmpty()) l.remove(0);` on an ArrayList :: Each time, all the others move up by one place.
+  `if (set.contains(x))`
+py: `hasPair(a, sum)` asks whether two different places in the array add up to `sum`. The version here compares each with each. Write it with a `HashSet`, so that **one** pass is enough.
+  import java.util.*;
+
+  public class Main {
+      static boolean hasPair(int[] a, int sum) {
+          for (int i = 0; i < a.length; i++) {
+              for (int j = i + 1; j < a.length; j++) {
+                  if (a[i] + a[j] == sum) {
+                      return true;
+                  }
+              }
+          }
+          return false;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(hasPair(new int[]{4, 9, 1, 7}, 8));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static boolean hasPair(int[] a, int sum) {
+          Set<Integer> seen = new HashSet<>();
+          for (int x : a) {
+              if (seen.contains(sum - x)) {
+                  return true;
+              }
+              seen.add(x);
+          }
+          return false;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(hasPair(new int[]{4, 9, 1, 7}, 8));
+      }
+  }
+  ---
+  hasPair(new int[]{4, 9, 1, 7}, 8) && !hasPair(new int[]{4, 9, 1, 7}, 9) :: 1 + 7 makes 8, and no pair makes 9
+  !hasPair(new int[]{4}, 8) && hasPair(new int[]{4, 4}, 8) :: The same place may not be used twice
+  code.contains("HashSet") && code.split("for \\(").length == 2 :: One loop, and a HashSet
+? Why not simply measure with a stopwatch? | The result depends on the computer and on the amount of data | A stopwatch is not exact enough for a small loop with numbers | Java programs do not take any time at all to run | The number of steps changes from one run to the next | Measuring is useful too. But the growth tells you what happens with ten times the data.
+? A program with a loop inside a loop needs 1 second for 10,000 elements. How long for 100,000? | About 100 seconds | About 10 seconds | About 2 seconds | About 1 second | Ten times the data, a hundred times the steps.
+
+= Big O | Name the growth.
+Programmers write the growth with a capital O: **O(1)** constant, **O(log n)** logarithmic, **O(n)** linear, **O(n log n)**, **O(n²)** quadratic, **O(2ⁿ)** exponential. Constant factors and smaller parts are left out: 3n + 10 is O(n).
+match: Which growth is it?
+  look into an array at a place = O(1)
+  binary search in a sorted array = O(log n)
+  add all the elements = O(n)
+  compare each with each = O(n²)
+order: From the slowest growth to the fastest.
+  O(1)
+  O(log n)
+  O(n)
+  O(n log n)
+  O(n²)
+  O(2ⁿ)
+sort: How many steps for a million elements?
+  About 20: O(log n)
+  A million: O(n)
+  A million millions: O(n²)
+play: The table shows the steps. From which line on does it become hopeless?
+  public class Main {
+      public static void main(String[] args) {
+          System.out.printf("%8s %6s %10s %14s%n", "n", "log n", "n log n", "n squared");
+          for (int n = 10; n <= 1_000_000; n *= 10) {
+              double log = Math.log(n) / Math.log(2);
+              System.out.printf("%,8d %6.0f %,10.0f %,14d%n", n, log, n * log, (long) n * n);
+          }
+      }
+  }
+eval: Cost of the collections: which value comes out?
+  new ArrayList<>(List.of(5, 6, 7)).get(1) | 5 | 7 | 1
+  new HashSet<>(List.of(3, 4)).contains(9) | true | 9 | null
+  new TreeSet<>(List.of(8, 2, 5)).first() | 8 | 5 | 3
+match: What does the operation cost?
+  `ArrayList.contains(x)` = O(n)
+  `HashMap.get(k)`, on average = O(1)
+  `TreeMap.get(k)` = O(log n)
+  `Collections.sort(list)` = O(n log n)
+py: Write `static int firstDuplicate(int[] a)`: the first number that has already occurred before, or `-1`. One pass must be enough.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(firstDuplicate(new int[]{3, 8, 5, 8, 3}));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static int firstDuplicate(int[] a) {
+          Set<Integer> seen = new HashSet<>();
+          for (int x : a) {
+              if (!seen.add(x)) {
+                  return x;
+              }
+          }
+          return -1;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(firstDuplicate(new int[]{3, 8, 5, 8, 3}));
+      }
+  }
+  ---
+  firstDuplicate(new int[]{3, 8, 5, 8, 3}) == 8 :: 8 is repeated before 3
+  firstDuplicate(new int[]{1, 2, 3}) == -1 && firstDuplicate(new int[0]) == -1 :: No repetition
+  firstDuplicate(big()) == 49999 :: Also with 50,001 numbers
+  ---
+  class Probe { static int[] big() { int[] a = new int[50001]; for (int i = 0; i < 50000; i++) a[i] = i; a[50000] = 49999; return a; } }
+? Is an O(n) program always faster than an O(n²) program? | No, for small n the other one may be faster | Yes, for each amount of data and each computer | Yes, because O(n) always needs only a single step | No, both of them always take the same time | From some size on, O(n) wins in every case.
+? What does O say about the memory? | It can describe the growth of the memory just as well | Nothing at all, O is only ever used for the time in seconds | That each program needs the same amount of memory | How many bytes one single object needs exactly | A HashSet for the search costs O(n) memory. You trade memory for time.
+
+= Recursion and its cost | Solve a problem by a smaller one.
+A method may call itself: that is **recursion**. It needs a case where it stops, and each step must come closer to it. Sometimes it solves the same thing again and again. Then you store the results: **memoization**.
+play: Set n to 30. Look at how often it is called. Then look at the version with a memory.
+  import java.util.*;
+
+  public class Main {
+      static long calls = 0;
+      static Map<Integer, Long> known = new HashMap<>();
+
+      static long slow(int n) {
+          calls++;
+          return n < 2 ? n : slow(n - 1) + slow(n - 2);
+      }
+
+      static long fast(int n) {
+          calls++;
+          if (n < 2) {
+              return n;
+          }
+          if (!known.containsKey(n)) {
+              known.put(n, fast(n - 1) + fast(n - 2));
+          }
+          return known.get(n);
+      }
+
+      public static void main(String[] args) {
+          int n = 20;
+          System.out.println(slow(n) + " with " + calls + " calls");
+          calls = 0;
+          System.out.println(fast(n) + " with " + calls + " calls");
+      }
+  }
+order: `f(3)` with `static int f(int n) { return n == 0 ? 0 : n + f(n - 1); }`. What happens?
+  f(3) asks for f(2)
+  f(2) asks for f(1)
+  f(1) asks for f(0)
+  f(0) gives 0
+  f(1) gives 1, f(2) gives 3
+  f(3) gives 6
+out: What does this print?
+  static void p(int n) {
+      if (n == 0) {
+          return;
+      }
+      System.out.print(n);
+      p(n - 1);
+      System.out.print(n);
+  }
+  main:
+  p(3);
+  ---
+  321
+  321321
+  123321
+  why: First the number, then everything inside, then the number again: 3 2 1 1 2 3.
+spot: Which recursions never end, or end with a StackOverflowError?
+  `int f(int n) { return n <= 0 ? 0 : 1 + f(n - 1); }`
+  * `int f(int n) { return 1 + f(n - 1); }` :: There is no case in which it stops.
+  * `int f(int n) { return n == 0 ? 0 : f(n - 2); }` with n = 5 :: 5, 3, 1, –1: it jumps over 0.
+  * `int f(int n) { return n == 0 ? 0 : 1 + f(n); }` :: n does not get smaller.
+py: Write `static int depth(Object o)`: a list has depth 1 plus the largest depth of its elements, an empty list has depth 1, and everything else has depth 0. And `static List<Object> flat(List<?> l)`, which takes out all elements of nested lists, in order.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          List<Object> l = List.of(1, List.of(2, List.of(3)), 4);
+          System.out.println(depth(l) + " " + flat(l));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static int depth(Object o) {
+          if (!(o instanceof List<?> l)) {
+              return 0;
+          }
+          int max = 0;
+          for (Object x : l) {
+              max = Math.max(max, depth(x));
+          }
+          return 1 + max;
+      }
+
+      static List<Object> flat(List<?> l) {
+          List<Object> result = new ArrayList<>();
+          for (Object x : l) {
+              if (x instanceof List<?> inner) {
+                  result.addAll(flat(inner));
+              } else {
+                  result.add(x);
+              }
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          List<Object> l = List.of(1, List.of(2, List.of(3)), 4);
+          System.out.println(depth(l) + " " + flat(l));
+      }
+  }
+  ---
+  depth(List.of(1, List.of(2, List.of(3)), 4)) == 3 && depth(7) == 0 && depth(List.of()) == 1 :: The depth
+  flat(List.of(1, List.of(2, List.of(3)), 4)).equals(List.of(1, 2, 3, 4)) :: The elements in order
+  flat(List.of(List.of(), List.of(List.of()))).isEmpty() :: Empty lists inside each other
+match: Name the part.
+  `if (n == 0) return 1;` = the base case
+  `return n * f(n - 1);` = the recursive step
+  a map with finished results = memoization
+  too many open calls = StackOverflowError
+sort: Recursion or a loop?
+  Recursion: a folder with subfolders ; a formula with parentheses
+  Loop: add 1 to 1,000,000 ; print a list
+? Why does the slow version of the Fibonacci numbers take so long? | It calculates the same values over and over | The numbers are too large for a long | Recursion is forbidden for larger numbers in Java | It adds the numbers in the wrong order | Each step asks two questions, so it grows exponentially.
+? Why can a deep recursion fail, although it is correct? | Each open call takes up room on the stack | The compiler allows a hundred calls at most | Java forgets the first calls after a while | The result becomes negative after many calls | Several thousand levels are usually possible. For more, use a loop.
+
+= Choosing the data structure | Save time by the right choice.
+Often you do not need a clever algorithm, only the right collection. Ask: what do I do **most often**? Look up by key? Keep an order? Always take the smallest?
+match: What do you do most often, and what suits it?
+  look up by key = `HashMap`
+  take the smallest again and again = `PriorityQueue`
+  go through in sorted order = `TreeMap`
+  access by number = `ArrayList`
+  add at the end, and take away at the front = `ArrayDeque`
+sort: What does it cost?
+  O(1): `ArrayDeque.pollFirst()` ; `HashSet.add(x)` ; `ArrayList.add(x)` at the end, on average
+  O(log n): `PriorityQueue.poll()` ; `TreeSet.add(x)`
+  O(n): `ArrayList.add(0, x)` ; `list.contains(x)`
+play: Measure it: how many comparisons does each search need? Look for 900 and for 5.
+  import java.util.*;
+
+  public class Main {
+      static int steps;
+
+      static boolean inList(int[] a, int x) {
+          for (int y : a) {
+              steps++;
+              if (y == x) {
+                  return true;
+              }
+          }
+          return false;
+      }
+
+      static boolean binary(int[] a, int x) {
+          int lo = 0, hi = a.length - 1;
+          while (lo <= hi) {
+              steps++;
+              int mid = (lo + hi) / 2;
+              if (a[mid] == x) {
+                  return true;
+              }
+              if (a[mid] < x) {
+                  lo = mid + 1;
+              } else {
+                  hi = mid - 1;
+              }
+          }
+          return false;
+      }
+
+      public static void main(String[] args) {
+          int[] a = new int[1000];
+          for (int i = 0; i < a.length; i++) {
+              a[i] = i;
+          }
+          inList(a, 900);
+          System.out.println("one by one: " + steps);
+          steps = 0;
+          binary(a, 900);
+          System.out.println("halving: " + steps);
+      }
+  }
+spot: Which choices are unfortunate?
+  * `List<String> blocked` with 50,000 addresses, and `blocked.contains(a)` for each visitor :: A HashSet answers at once.
+  `Map<String, User> byEmail` for the login
+  * `TreeMap` although the order never matters :: A HashMap is faster.
+  * Sort the whole list after each new element, to take the smallest :: A PriorityQueue does this more cheaply.
+py: Write `static List<Integer> smallest(int[] a, int k)`: the k smallest numbers, sorted. Use a `PriorityQueue` that never holds more than k elements.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(smallest(new int[]{9, 4, 7, 1, 8, 2}, 3));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static List<Integer> smallest(int[] a, int k) {
+          PriorityQueue<Integer> largestFirst = new PriorityQueue<>(Comparator.reverseOrder());
+          for (int x : a) {
+              largestFirst.add(x);
+              if (largestFirst.size() > k) {
+                  largestFirst.poll();
+              }
+          }
+          List<Integer> result = new ArrayList<>(largestFirst);
+          Collections.sort(result);
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(smallest(new int[]{9, 4, 7, 1, 8, 2}, 3));
+      }
+  }
+  ---
+  smallest(new int[]{9, 4, 7, 1, 8, 2}, 3).equals(List.of(1, 2, 4)) :: The three smallest
+  smallest(new int[]{5, 5, 5}, 2).equals(List.of(5, 5)) :: Equal numbers count separately
+  smallest(new int[]{3, 1}, 5).equals(List.of(1, 3)) && smallest(new int[]{1}, 0).isEmpty() :: Fewer than k, and k = 0
+  code.contains("PriorityQueue") :: Uses a PriorityQueue
+? Why keep the **largest** on top when looking for the smallest? | So the one that has to leave is found at once | So that the result comes out in reverse order | A PriorityQueue can sort only in this direction | So the queue needs no memory for the others | With k elements in the queue, each step costs O(log k).
+? What do you do before making a program faster? | Measure where the time goes | Rewrite it in a different language | Replace each list by an array | Use as many threads as possible | Mostly it is one single place.
+
+= Look back: cost | Judge programs by their growth.
+match: What does this piece cost for n elements?
+  `for (x : a) if (set.contains(x)) n++;` = O(n)
+  `for (x : a) if (list.contains(x)) n++;` = O(n²)
+  `Arrays.sort(a);` = O(n log n)
+  `a[a.length - 1]` = O(1)
+eval: How often is it printed, for n = 8?
+  int c = 0; for (int i = 8; i > 0; i /= 2) c++; c | 8 | 3 | 16
+  int c = 0; for (int i = 0; i < 8; i += 2) c++; c | 8 | 3 | 16
+  int c = 0; for (int i = 0; i < 8; i++) for (int j = i; j < 8; j++) c++; c | 64 | 28 | 16
+sort: Possible or hopeless, for a million elements in one second?
+  Possible: O(n) ; O(n log n)
+  Hopeless: O(n²) ; O(2ⁿ)
+py: `common(a, b)` returns the numbers that occur in both arrays, each once, sorted. Write it so that it works for 100,000 elements each.
+  import java.util.*;
+
+  public class Main {
+      static List<Integer> common(int[] a, int[] b) {
+          List<Integer> result = new ArrayList<>();
+          for (int x : a) {
+              for (int y : b) {
+                  if (x == y && !result.contains(x)) {
+                      result.add(x);
+                  }
+              }
+          }
+          Collections.sort(result);
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(common(new int[]{5, 1, 5, 3}, new int[]{3, 5, 9}));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static List<Integer> common(int[] a, int[] b) {
+          Set<Integer> inA = new HashSet<>();
+          for (int x : a) {
+              inA.add(x);
+          }
+          Set<Integer> both = new TreeSet<>();
+          for (int y : b) {
+              if (inA.contains(y)) {
+                  both.add(y);
+              }
+          }
+          return new ArrayList<>(both);
+      }
+
+      public static void main(String[] args) {
+          System.out.println(common(new int[]{5, 1, 5, 3}, new int[]{3, 5, 9}));
+      }
+  }
+  ---
+  common(new int[]{5, 1, 5, 3}, new int[]{3, 5, 9}).equals(List.of(3, 5)) :: Each common number once
+  common(new int[0], new int[]{1}).isEmpty() :: An empty array
+  code.contains("HashSet") :: A HashSet in place of the inner loop
+spot: Which statements are right?
+  * “O(n) + O(n) is still O(n).” :: Constant factors are left out.
+  “O(1) means: it takes one second.”
+  * “A sorted array can be searched in O(log n).” :: Each step halves the area.
+  “A HashMap is always faster than an array.”
+out: What does this print?
+  static int f(int n) {
+      return n <= 1 ? 1 : f(n / 2) + 1;
+  }
+  main:
+  System.out.println(f(1) + " " + f(8) + " " + f(1000));
+  ---
+  1 3 9
+  1 8 1000
+  0 3 10
+  why: It counts how often one can halve, plus 1: 1, then 4, then 10.
+order: Make a slow program faster.
+  Measure which part takes the time
+  Estimate how it grows
+  Look for a better data structure or algorithm
+  Change it, and run the tests
+  Measure again
+? A colleague says: “We buy a computer that is twice as fast.” When does that hardly help? | When the steps grow with n² and the data keep growing | When the program is written in Java and not in another language | When the program uses a HashMap in more than one single place | When the old computer is less than three years old | Twice the speed allows only 1.4 times the data then.
+? What is the first question about each loop inside a loop? | Can a set or a map replace the inner one? | Can the two loops be written on one line? | Are the names of the variables short enough? | Is the outer loop a for or a while loop? | This is the most frequent improvement in practice.
+
+= Binary search | Halve the area each time.
+In a **sorted** array, look in the middle. Too small? Then go on to the right. Too large? To the left. A million elements need only 20 steps. Writing it correctly is harder than it looks: the mistakes are at the edges.
+play: Look for a number that is not there. What does `Arrays.binarySearch` give then?
+  import java.util.*;
+
+  public class Main {
+      static int search(int[] a, int x) {
+          int lo = 0, hi = a.length - 1;
+          while (lo <= hi) {
+              int mid = lo + (hi - lo) / 2;
+              System.out.println(lo + " to " + hi + ", middle " + a[mid]);
+              if (a[mid] == x) {
+                  return mid;
+              } else if (a[mid] < x) {
+                  lo = mid + 1;
+              } else {
+                  hi = mid - 1;
+              }
+          }
+          return -1;
+      }
+
+      public static void main(String[] args) {
+          int[] a = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+          System.out.println(search(a, 23));
+          System.out.println(Arrays.binarySearch(a, 23) + " " + Arrays.binarySearch(a, 24));
+      }
+  }
+order: Search for 7 in {1, 3, 5, 7, 9, 11, 13}.
+  The area is place 0 to 6, and the middle is 7
+  7 has been found at the first step
+  For 11: the middle 7 is too small
+  The new area is place 4 to 6, and the middle is 11
+spot: Which changes break the search?
+  `int mid = lo + (hi - lo) / 2;`
+  * `lo = mid;` in place of `lo = mid + 1;` :: With two elements left, it never ends.
+  * `while (lo < hi)` with this way of moving :: The last element is never looked at.
+  * Searching in an array that is not sorted :: The result is chance.
+eval: What is the value?
+  Arrays.binarySearch(new int[]{1, 4, 9}, 4) | 4 | -1 | 2
+  Arrays.binarySearch(new int[]{1, 4, 9}, 5) | -1 | 2 | 5
+  Collections.binarySearch(List.of("a", "c", "e"), "e") | "e" | -1 | 3
+py: Write `static int lower(int[] a, int x)`: the first place at which a number **greater than or equal to** x stands, or `a.length` if there is none. The array is sorted and may contain repetitions. Use halving.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(lower(new int[]{1, 4, 4, 4, 9}, 4));
+      }
+  }
+  ---
+  public class Main {
+      static int lower(int[] a, int x) {
+          int lo = 0, hi = a.length;
+          while (lo < hi) {
+              int mid = lo + (hi - lo) / 2;
+              if (a[mid] < x) {
+                  lo = mid + 1;
+              } else {
+                  hi = mid;
+              }
+          }
+          return lo;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(lower(new int[]{1, 4, 4, 4, 9}, 4));
+      }
+  }
+  ---
+  lower(new int[]{1, 4, 4, 4, 9}, 4) == 1 :: The first of several equal ones
+  lower(new int[]{1, 4, 9}, 5) == 2 && lower(new int[]{1, 4, 9}, 0) == 0 :: Between, and in front
+  lower(new int[]{1, 4, 9}, 10) == 3 && lower(new int[0], 1) == 0 :: Behind, and in an empty array
+  lower(new int[]{2, 2, 2}, 2) == 0 :: Only equal numbers
+match: Where is halving hidden in daily life?
+  look up a name in a phone book = open it in the middle
+  guess a number from 1 to 100 = ask “larger than 50?”
+  which change broke the program? = test the version in the middle (git bisect)
+  which price brings most? = no halving, if the curve has several peaks
+? How many steps does a billion sorted elements need at most? | About 30 | About 1,000 | About 500 million | One billion | 2 to the power of 30 is a little more than a billion.
+? When is it worth sorting first? | When you search many times afterward | When you search only once | When the array is already sorted | When the array is empty | Sorting costs O(n log n), and one pass through only O(n).
+
+= Simple sorting | Understand sorting step by step.
+**Insertion sort** works as with playing cards: take the next card, and push it to its place among the sorted ones. **Selection sort** looks for the smallest, and puts it in front. Both are O(n²), but easy to understand.
+play: Look at the steps. What happens if the array is already sorted?
+  import java.util.*;
+
+  public class Main {
+      static void insertionSort(int[] a) {
+          for (int i = 1; i < a.length; i++) {
+              int card = a[i], j = i - 1;
+              while (j >= 0 && a[j] > card) {
+                  a[j + 1] = a[j];
+                  j--;
+              }
+              a[j + 1] = card;
+              System.out.println(Arrays.toString(a));
+          }
+      }
+
+      public static void main(String[] args) {
+          insertionSort(new int[]{7, 3, 9, 1, 4});
+      }
+  }
+order: Insertion sort with {5, 2, 8, 1}.
+  {2, 5, 8, 1} after 2 was pushed in
+  {2, 5, 8, 1} after 8 stayed where it was
+  {1, 2, 5, 8} after 1 was pushed in
+  Finished
+out: What does this print?
+  int[] a = {4, 1, 3};
+  for (int i = 0; i < a.length - 1; i++) {
+      int min = i;
+      for (int j = i + 1; j < a.length; j++) {
+          if (a[j] < a[min]) {
+              min = j;
+          }
+      }
+      int t = a[i];
+      a[i] = a[min];
+      a[min] = t;
+      System.out.print(Arrays.toString(a) + " ");
+  }
+  ---
+  [1, 3, 4] [1, 3, 4]
+  [4, 1, 3] [1, 3, 4]
+  [1, 4, 3] [1, 4, 3]
+  why: First 1 and 4 change places, then 3 and 4.
+py: Write selection sort: `static void sort(List<String> l)` sorts the list in place by **length**, and texts of the same length by the alphabet. Without `sort` from the library.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          List<String> l = new ArrayList<>(List.of("river", "sea", "pond", "bay"));
+          sort(l);
+          System.out.println(l);
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static boolean before(String a, String b) {
+          return a.length() != b.length() ? a.length() < b.length() : a.compareTo(b) < 0;
+      }
+
+      static void sort(List<String> l) {
+          for (int i = 0; i < l.size() - 1; i++) {
+              int min = i;
+              for (int j = i + 1; j < l.size(); j++) {
+                  if (before(l.get(j), l.get(min))) {
+                      min = j;
+                  }
+              }
+              Collections.swap(l, i, min);
+          }
+      }
+
+      public static void main(String[] args) {
+          List<String> l = new ArrayList<>(List.of("river", "sea", "pond", "bay"));
+          sort(l);
+          System.out.println(l);
+      }
+  }
+  ---
+  sorted("river", "sea", "pond", "bay").equals("[bay, sea, pond, river]") :: By length, then by the alphabet
+  sorted("a").equals("[a]") && sorted().equals("[]") :: One element, and none
+  sorted("b", "a", "b", "a").equals("[a, a, b, b]") :: Equal elements
+  !code.contains(".sort(") && !code.contains(".sorted(") :: Without the library
+  ---
+  class Probe { static String sorted(String... s) { List<String> l = new ArrayList<>(List.of(s)); sort(l); return l.toString(); } }
+match: What is the case for insertion sort?
+  already sorted = only n steps
+  sorted backward = the most steps, n²/2
+  almost sorted = very quick
+  10 elements = quicker than complicated methods
+spot: Which statements are right?
+  * “For small arrays, simple methods are good.” :: Even the library uses insertion sort for small pieces.
+  “Selection sort is faster if the array is already sorted.”
+  * “Insertion sort needs no additional array.” :: It works in place.
+  “O(n²) is unusable in every case.”
+sort: Which method does this?
+  Insertion sort: pushes the next element into the sorted part
+  Selection sort: looks for the smallest of the rest
+? Why learn sorting, if `sort` exists? | You learn how algorithms are designed and compared | The method `sort` may be used only once in a program | The library cannot sort texts, but only whole numbers | Your own version is always faster than the library's | In daily work, always take the library.
+? What does “stable” mean for a sort? | Equal elements keep their order | It never stops with an error | It takes the same time each time | It changes nothing in the array | So you can sort first by name and then by city.
+
+= Fast sorting | Divide, and put together.
+**Merge sort** halves the array, sorts both halves in the same way, and joins two sorted halves in one pass. That gives O(n log n). **Quicksort** chooses an element, and puts the smaller ones to the left and the larger ones to the right.
+play: Look at how the pieces are joined.
+  import java.util.*;
+
+  public class Main {
+      static int[] sort(int[] a) {
+          if (a.length < 2) {
+              return a;
+          }
+          int mid = a.length / 2;
+          int[] l = sort(Arrays.copyOfRange(a, 0, mid)), r = sort(Arrays.copyOfRange(a, mid, a.length));
+          int[] out = new int[a.length];
+          int i = 0, j = 0;
+          for (int k = 0; k < out.length; k++) {
+              out[k] = j >= r.length || i < l.length && l[i] <= r[j] ? l[i++] : r[j++];
+          }
+          System.out.println(Arrays.toString(l) + " + " + Arrays.toString(r));
+          return out;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(Arrays.toString(sort(new int[]{5, 2, 9, 1, 7, 3})));
+      }
+  }
+order: Merge sort with {4, 1, 3, 2}.
+  Halve: {4, 1} and {3, 2}
+  Halve again, down to single elements
+  Join: {1, 4}
+  Join: {2, 3}
+  Join: {1, 2, 3, 4}
+match: What is true of it?
+  Merge sort = always O(n log n), needs a second array, stable
+  Quicksort = mostly very fast, but O(n²) in the worst case
+  Insertion sort = O(n²), but good for small or almost sorted data
+  `Collections.sort` = a clever mixture of merge and insertion, stable
+py: Write `static int[] merge(int[] a, int[] b)`: joins two **sorted** arrays into one sorted array, in one pass.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(Arrays.toString(merge(new int[]{1, 5, 9}, new int[]{2, 5})));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static int[] merge(int[] a, int[] b) {
+          int[] out = new int[a.length + b.length];
+          int i = 0, j = 0;
+          for (int k = 0; k < out.length; k++) {
+              if (j == b.length || i < a.length && a[i] <= b[j]) {
+                  out[k] = a[i++];
+              } else {
+                  out[k] = b[j++];
+              }
+          }
+          return out;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(Arrays.toString(merge(new int[]{1, 5, 9}, new int[]{2, 5})));
+      }
+  }
+  ---
+  Arrays.equals(merge(new int[]{1, 5, 9}, new int[]{2, 5}), new int[]{1, 2, 5, 5, 9}) :: Two arrays of different length
+  merge(new int[0], new int[0]).length == 0 && Arrays.equals(merge(new int[0], new int[]{3}), new int[]{3}) :: Empty arrays
+  Arrays.equals(merge(new int[]{7, 8}, new int[]{1, 2}), new int[]{1, 2, 7, 8}) :: One lies completely in front of the other
+  !code.contains("sort(") :: Without sorting
+spot: What can go wrong with quicksort?
+  * The first element is always chosen, and the array is already sorted. :: Then each step splits off only one element: O(n²). Choose the middle, or by chance.
+  The array contains negative numbers.
+  * All elements are equal, and the method does not expect it. :: Good versions put equal ones together in the middle.
+sort: Which one do you take?
+  `Arrays.sort` or `list.sort`: almost always
+  A method of your own: in an exercise ; in a very special case, after measuring
+out: What does this print?
+  record P(String n, int a) { }
+  List<P> l = new ArrayList<>(List.of(new P("c", 2), new P("a", 1), new P("b", 2)));
+  l.sort(Comparator.comparingInt(P::a));
+  l.forEach(p -> System.out.print(p.n()));
+  ---
+  abc
+  cab
+  cba
+  why: Sorting by a only. c and b are equal, and keep their order, since the sort is stable.
+? Why is merge sort faster than insertion sort for large arrays? | It halves log n times, and each level costs only n steps | It never compares any two of the elements with each other at all | It uses a faster part of the memory of the computer | It sorts only the first half and leaves the second | For a million elements: 20 million steps in place of 250 billion.
+? What does merge sort cost that insertion sort does not? | Memory for a second array | A sorted array at the beginning | A Comparator for the numbers | More than one program | Time is often bought with memory.
+
+= Searching and sorting in practice | Use the library with skill.
+In daily work you rarely write your own sort. But you must describe **by what** things are sorted, know whether the data are already sorted, and use this.
+play: Sort by city downward, and then by name.
+  import java.util.*;
+
+  public class Main {
+      record P(String name, String city, int age) { }
+
+      public static void main(String[] args) {
+          List<P> l = new ArrayList<>(List.of(new P("Ana", "Oslo", 30), new P("Ben", "Lima", 30),
+              new P("Cem", "Oslo", 25), new P("Dia", "Lima", 41)));
+          l.sort(Comparator.comparing(P::city).thenComparing(P::age, Comparator.reverseOrder()));
+          l.forEach(System.out::println);
+          System.out.println(Collections.max(l, Comparator.comparingInt(P::age)));
+      }
+  }
+match: What does the Comparator say?
+  `Comparator.comparing(P::name)` = by name, from A to Z
+  `Comparator.comparing(P::name).reversed()` = by name, from Z to A
+  `comparing(P::city).thenComparing(P::name)` = by city, and inside it by name
+  `nullsLast(naturalOrder())` = missing values at the end
+spot: Which Comparators are wrong?
+  `(a, b) -> Integer.compare(a.age(), b.age())`
+  * `(a, b) -> a.age() - b.age()` for numbers of any size :: With very large and very small numbers, the difference overflows.
+  * `(a, b) -> a.age() < b.age() ? -1 : 1` :: For equal ones it must give 0, or else sorting may stop with an exception.
+  `Comparator.comparingInt(P::age)`
+py: Appointments must not overlap. Write `static boolean canAttendAll(List<Meeting> l)`. A meeting that begins exactly when another one ends is allowed. Hint: sort by the beginning, and then only compare neighbors.
+  import java.util.*;
+
+  record Meeting(int start, int end) { }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(canAttendAll(List.of(new Meeting(13, 14), new Meeting(9, 11), new Meeting(11, 12))));
+      }
+  }
+  ---
+  import java.util.*;
+
+  record Meeting(int start, int end) { }
+
+  public class Main {
+      static boolean canAttendAll(List<Meeting> l) {
+          List<Meeting> s = new ArrayList<>(l);
+          s.sort(Comparator.comparingInt(Meeting::start));
+          for (int i = 1; i < s.size(); i++) {
+              if (s.get(i).start() < s.get(i - 1).end()) {
+                  return false;
+              }
+          }
+          return true;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(canAttendAll(List.of(new Meeting(13, 14), new Meeting(9, 11), new Meeting(11, 12))));
+      }
+  }
+  ---
+  canAttendAll(List.of(new Meeting(13, 14), new Meeting(9, 11), new Meeting(11, 12))) :: One after the other
+  !canAttendAll(List.of(new Meeting(9, 11), new Meeting(10, 12))) :: Two overlap
+  !canAttendAll(List.of(new Meeting(9, 17), new Meeting(12, 13))) :: One inside the other
+  canAttendAll(List.of()) :: No meetings
+sort: Sorting helps with which question?
+  It helps: are there duplicates? ; what is the value in the middle (median)? ; which two numbers are closest to each other?
+  It does not help: how large is the sum? ; what is the first element?
+eval: What is the value?
+  Collections.min(List.of("pear", "fig"), Comparator.comparing(String::length)) | "pear" | 3 | 4
+  Stream.of(5, 3, 9, 1).sorted().skip(1).findFirst().get() | 1 | 5 | 9
+  List.of(1, 2, 3).equals(Stream.of(3, 1, 2).sorted().toList()) | false | 0 | null
+order: Find the median of an array.
+  Make a copy
+  Sort the copy
+  Take the one in the middle
+  For an even number: the average of the two in the middle
+? Why sort a copy? | The caller may still need the old order | A copy is sorted faster than the original | Arrays cannot be sorted more than once | The original would become shorter | Changing what somebody passes in is an unpleasant surprise.
+? For the largest element alone: sort, or go through once? | Go through once, O(n) | Sort, O(n log n) | Both cost the same | Sort twice, to be sure | Sorting does more than is needed here.
+
+= Look back: searching and sorting | Solve typical tasks.
+match: Which idea leads to the goal?
+  two numbers with a certain sum in a sorted array = one finger at each end, moving inward
+  the k-th largest = a PriorityQueue with k elements
+  number of inversions, duplicates, gaps = sort first
+  a boundary in a sorted row = halve
+play: Two fingers: follow how they move.
+  public class Main {
+      public static void main(String[] args) {
+          int[] a = {1, 3, 4, 7, 11, 15};
+          int want = 15, i = 0, j = a.length - 1;
+          while (i < j) {
+              int s = a[i] + a[j];
+              System.out.println(a[i] + " + " + a[j] + " = " + s);
+              if (s == want) {
+                  break;
+              } else if (s < want) {
+                  i++;
+              } else {
+                  j--;
+              }
+          }
+      }
+  }
+py: Write `static int longestRun(int[] a)`: how long is the longest row of consecutive numbers that are contained in the array (in any order)? `{100, 4, 200, 1, 3, 2}` gives 4, because of 1, 2, 3, 4.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(longestRun(new int[]{100, 4, 200, 1, 3, 2}));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static int longestRun(int[] a) {
+          int[] s = a.clone();
+          Arrays.sort(s);
+          int best = 0, run = 0;
+          for (int i = 0; i < s.length; i++) {
+              if (i > 0 && s[i] == s[i - 1]) {
+                  continue;
+              }
+              run = i > 0 && s[i] == s[i - 1] + 1 ? run + 1 : 1;
+              best = Math.max(best, run);
+          }
+          return best;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(longestRun(new int[]{100, 4, 200, 1, 3, 2}));
+      }
+  }
+  ---
+  longestRun(new int[]{100, 4, 200, 1, 3, 2}) == 4 :: 1, 2, 3, 4
+  longestRun(new int[0]) == 0 && longestRun(new int[]{5}) == 1 :: None, and one number
+  longestRun(new int[]{1, 2, 2, 3}) == 3 :: Repetitions do not interrupt the row
+  longestRun(new int[]{-1, 0, 1, 9}) == 3 :: Negative numbers
+eval: What is the value?
+  Arrays.binarySearch(new int[]{2, 4, 6, 8}, 8) | 8 | 4 | -1
+  Stream.of(4, 2, 9).sorted(Comparator.reverseOrder()).toList() | [2, 4, 9] | [4, 2, 9] | 9
+  List.of(3, 1, 2).stream().max(Comparator.naturalOrder()).get() | 1 | [3] | 6
+sort: What does the method cost?
+  O(log n): binary search
+  O(n): two fingers ; joining two sorted arrays
+  O(n log n): merge sort ; `Arrays.sort`
+spot: Which assumptions must you check first?
+  * “The array is sorted.” :: Binary search and two fingers depend on it.
+  “The array consists of int.”
+  * “There is at least one element.” :: An empty array is the most frequent edge case.
+  * “Each number occurs only once.” :: Repetitions change many methods.
+? Two sorted files of 50 gigabytes each are to become one. How? | Join them line by line, as in merge sort | Read both into memory, and then sort | Load them into a PriorityQueue completely | That is impossible on an ordinary computer | Only one line of each file is needed in memory.
+? What do you do if you do not see the algorithm? | Solve a small example by hand, and watch what you do | Write a program with as many loops as are possible | Look for a larger computer that is able to try everything | Give the array a different name and begin again | The simple, slow version is also a good beginning: with it you can test the fast one.
+
+= Linked lists | Build a structure out of nodes.
+An array lies in one piece. A **linked list** consists of **nodes**: each knows its value and the next node. So inserting at the front is cheap, but reaching place 500 costs 500 steps.
+play: Draw it on paper while you read. Then add a method `size()`.
+  public class Main {
+      static class Node {
+          String value;
+          Node next;
+
+          Node(String value, Node next) {
+              this.value = value;
+              this.next = next;
+          }
+      }
+
+      public static void main(String[] args) {
+          Node head = new Node("a", new Node("b", new Node("c", null)));
+          head = new Node("new", head);
+          for (Node n = head; n != null; n = n.next) {
+              System.out.print(n.value + " -> ");
+          }
+          System.out.println("end");
+      }
+  }
+order: Insert a node x between a and b.
+  Create the node x
+  Let x point to b
+  Let a point to x
+  Now a leads to x, and x to b
+spot: What goes wrong?
+  `x.next = a.next; a.next = x;`
+  * `a.next = x; x.next = a.next;` :: x points to itself, and b is lost.
+  * `while (n.next != null) n = n.next;` with an empty list, where n is null :: NullPointerException. Check for null first.
+  `for (Node n = head; n != null; n = n.next)`
+match: What does it cost?
+  insert at the front of a linked list = O(1), two references change
+  insert at the front of an ArrayList = O(n), all the others move up
+  reach place i in a linked list = O(n), you go from node to node
+  reach place i in an ArrayList = O(1), the place is calculated
+py: Write the class `Chain` with `void addFirst(int x)`, `void addLast(int x)`, `void reverse()` and `String toString()` in the form `[3, 1, 2]`. Use nodes of your own, and no collections from the library.
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Chain c = new Chain();
+          c.addLast(1);
+          c.addLast(2);
+          c.addFirst(3);
+          System.out.println(c);
+          c.reverse();
+          System.out.println(c);
+      }
+  }
+  ---
+  class Chain {
+      private static class Node {
+          int value;
+          Node next;
+
+          Node(int value, Node next) {
+              this.value = value;
+              this.next = next;
+          }
+      }
+
+      private Node head, tail;
+
+      void addFirst(int x) {
+          head = new Node(x, head);
+          if (tail == null) {
+              tail = head;
+          }
+      }
+
+      void addLast(int x) {
+          if (head == null) {
+              addFirst(x);
+          } else {
+              tail.next = new Node(x, null);
+              tail = tail.next;
+          }
+      }
+
+      void reverse() {
+          Node before = null, n = head;
+          tail = head;
+          while (n != null) {
+              Node next = n.next;
+              n.next = before;
+              before = n;
+              n = next;
+          }
+          head = before;
+      }
+
+      @Override
+      public String toString() {
+          StringBuilder sb = new StringBuilder("[");
+          for (Node n = head; n != null; n = n.next) {
+              sb.append(n.value).append(n.next == null ? "" : ", ");
+          }
+          return sb.append("]").toString();
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Chain c = new Chain();
+          c.addLast(1);
+          c.addLast(2);
+          c.addFirst(3);
+          System.out.println(c);
+          c.reverse();
+          System.out.println(c);
+      }
+  }
+  ---
+  out.equals("[3, 1, 2]\n[2, 1, 3]\n") :: Insert and reverse
+  t().equals("[] [5] [5, 6]") :: Empty, one element, and adding after reversing
+  !code.contains("java.util") :: Without collections from the library
+  ---
+  class Probe { static String t() { Chain c = new Chain(); String a = c.toString(); c.reverse(); c.addLast(5); String b = c.toString(); c.reverse(); c.addLast(6); return a + " " + b + " " + c; } }
+sort: Which structure do you take in practice?
+  `ArrayList`: almost always ; access by number
+  `ArrayDeque`: a queue, or a stack
+  A list of your own: to learn it ; as part of another structure, such as a hash table
+? Why is an ArrayList usually faster, even where a linked list has the better O? | Its elements lie next to each other in memory | Its elements are sorted automatically by the library | It can hold only small elements | It leaves out the empty places | Modern processors read neighboring data very quickly.
+? What does the last node have as `next`? | null | the first node | itself | an empty node with 0 | At null, the loop knows that the end has been reached. In a circular list, it would be the first one.
+
+= Trees | Keep data sorted, and find them quickly.
+In a **binary search tree**, each node has at most two children: on the left everything that is smaller, on the right everything that is larger. Searching means: go left or right. If the tree is balanced, that takes O(log n). `TreeMap` works like this.
+play: Insert the numbers in sorted order. What does the depth look like then?
+  public class Main {
+      static class Node {
+          int value;
+          Node left, right;
+
+          Node(int value) {
+              this.value = value;
+          }
+      }
+
+      static Node insert(Node n, int x) {
+          if (n == null) {
+              return new Node(x);
+          }
+          if (x < n.value) {
+              n.left = insert(n.left, x);
+          } else if (x > n.value) {
+              n.right = insert(n.right, x);
+          }
+          return n;
+      }
+
+      static void print(Node n, int depth) {
+          if (n != null) {
+              print(n.right, depth + 1);
+              System.out.println("    ".repeat(depth) + n.value);
+              print(n.left, depth + 1);
+          }
+      }
+
+      public static void main(String[] args) {
+          Node root = null;
+          for (int x : new int[]{50, 30, 70, 20, 40, 80}) {
+              root = insert(root, x);
+          }
+          print(root, 0);
+      }
+  }
+match: Name the part of the tree.
+  Root = the topmost node
+  Leaf = a node without children
+  Depth = the number of steps from the root
+  Subtree = a node with everything below it
+order: Where does 45 go in the tree with 50, 30, 70, 20, 40, 80?
+  45 is smaller than 50: to the left
+  45 is larger than 30: to the right
+  45 is larger than 40: to the right
+  There is nothing there: 45 becomes the right child of 40
+py: Given is the record `Tree(Tree left, int value, Tree right)`, where a missing subtree is `null`. Write `static int height(Tree t)` (0 for null), `static boolean contains(Tree t, int x)` in a search tree, and `static List<Integer> sorted(Tree t)`, all values in order.
+  import java.util.*;
+
+  record Tree(Tree left, int value, Tree right) { }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          Tree t = new Tree(new Tree(null, 2, new Tree(null, 4, null)), 5, new Tree(null, 9, null));
+          System.out.println(height(t) + " " + contains(t, 4) + " " + sorted(t));
+      }
+  }
+  ---
+  import java.util.*;
+
+  record Tree(Tree left, int value, Tree right) { }
+
+  public class Main {
+      static int height(Tree t) {
+          return t == null ? 0 : 1 + Math.max(height(t.left()), height(t.right()));
+      }
+
+      static boolean contains(Tree t, int x) {
+          if (t == null) {
+              return false;
+          }
+          return x == t.value() || contains(x < t.value() ? t.left() : t.right(), x);
+      }
+
+      static List<Integer> sorted(Tree t) {
+          List<Integer> out = new ArrayList<>();
+          if (t != null) {
+              out.addAll(sorted(t.left()));
+              out.add(t.value());
+              out.addAll(sorted(t.right()));
+          }
+          return out;
+      }
+
+      public static void main(String[] args) {
+          Tree t = new Tree(new Tree(null, 2, new Tree(null, 4, null)), 5, new Tree(null, 9, null));
+          System.out.println(height(t) + " " + contains(t, 4) + " " + sorted(t));
+      }
+  }
+  ---
+  height(tree()) == 3 && height(null) == 0 :: The height
+  contains(tree(), 4) && contains(tree(), 9) && !contains(tree(), 3) && !contains(null, 1) :: Searching
+  sorted(tree()).equals(List.of(2, 4, 5, 9)) && sorted(null).isEmpty() :: All values in order
+  ---
+  class Probe { static Tree tree() { return new Tree(new Tree(null, 2, new Tree(null, 4, null)), 5, new Tree(null, 9, null)); } }
+sort: In which order are the nodes visited?
+  Left, node, right: gives the values of a search tree in sorted order
+  Node, left, right: copies a tree from top to bottom
+  Left, right, node: calculates the size of folders from the bottom
+spot: Which statements are right?
+  * “If you insert sorted numbers, a simple tree becomes a list.” :: Then searching costs O(n). Good trees balance themselves.
+  “Each tree has two children at every node.”
+  * “A folder with subfolders is a tree.” :: With any number of children.
+  “A TreeMap is faster than a HashMap in every case.”
+? Why does a TreeMap balance itself? | So that the depth stays at about log n | So that the keys are spread evenly on the disk | So that left and right contain the same values | So that it can be printed more beautifully | The technique behind it is called a red-black tree.
+? What can a TreeMap do that a HashMap cannot? | Give the next larger key quickly | Store two values for each key | Hold keys of different types | Find a key in one single step, without any search | ceilingKey, headMap and so on use the order.
+
+= Hashing | See why a HashMap is so fast.
+A `HashMap` calculates from the key a number, the **hash code**, and from that the place in an array. So it knows at once where to look. Two keys can have the same place: a **collision**. Then there is a small list at this place.
+play: Which words land in the same place? Change the number of places to 16.
+  import java.util.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          int places = 8;
+          List<List<String>> table = new ArrayList<>();
+          for (int i = 0; i < places; i++) {
+              table.add(new ArrayList<>());
+          }
+          for (String s : List.of("tea", "cup", "oats", "milk", "rice", "corn")) {
+              int place = Math.floorMod(s.hashCode(), places);
+              table.get(place).add(s);
+          }
+          for (int i = 0; i < places; i++) {
+              System.out.println(i + ": " + table.get(i));
+          }
+      }
+  }
+order: `map.get("tea")`. What happens?
+  Calculate the hash code of "tea"
+  Calculate the place from it
+  Look at the entries in this place
+  Compare the keys with equals
+  Return the value, or null
+spot: Which keys cause trouble?
+  a `record` with two fields
+  * A class with `equals`, but without `hashCode` :: Equal objects land in different places, and are not found.
+  * A list that is changed after it was put in :: Its hash code changes, and the entry cannot be found any more.
+  * `hashCode() { return 1; }` :: Permitted, but everything lands in one place: O(n).
+eval: What is the value?
+  "a".hashCode() == "a".hashCode() | false | 97 | null
+  new HashSet<>(List.of(1, 2, 3)).contains(2) | false | 1 | [2]
+  Math.floorMod(-7, 5) | -2 | 2 | -7
+  Integer.valueOf(42).hashCode() | 0 | 4 | 1
+py: Write a small hash table of your own. `Table` has 16 places, `void put(String key, int value)` (replaces the value of an existing key), `int get(String key, int otherwise)`, and `int size()`. No `HashMap` and no `TreeMap`.
+  import java.util.*;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Table t = new Table();
+          t.put("tea", 3);
+          t.put("cup", 5);
+          t.put("tea", 4);
+          System.out.println(t.get("tea", 0) + " " + t.get("oats", -1) + " " + t.size());
+      }
+  }
+  ---
+  import java.util.*;
+
+  class Table {
+      private static class Entry {
+          final String key;
+          int value;
+
+          Entry(String key, int value) {
+              this.key = key;
+              this.value = value;
+          }
+      }
+
+      private final List<List<Entry>> places = new ArrayList<>();
+      private int size;
+
+      Table() {
+          for (int i = 0; i < 16; i++) {
+              places.add(new ArrayList<>());
+          }
+      }
+
+      private List<Entry> place(String key) {
+          return places.get(Math.floorMod(key.hashCode(), places.size()));
+      }
+
+      void put(String key, int value) {
+          for (Entry e : place(key)) {
+              if (e.key.equals(key)) {
+                  e.value = value;
+                  return;
+              }
+          }
+          place(key).add(new Entry(key, value));
+          size++;
+      }
+
+      int get(String key, int otherwise) {
+          for (Entry e : place(key)) {
+              if (e.key.equals(key)) {
+                  return e.value;
+              }
+          }
+          return otherwise;
+      }
+
+      int size() {
+          return size;
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Table t = new Table();
+          t.put("tea", 3);
+          t.put("cup", 5);
+          t.put("tea", 4);
+          System.out.println(t.get("tea", 0) + " " + t.get("oats", -1) + " " + t.size());
+      }
+  }
+  ---
+  out.trim().equals("4 -1 2") :: Put, replace, look up
+  many() == 1000 :: A thousand keys are all found
+  !code.contains("HashMap") && !code.contains("TreeMap") :: A table of your own
+  ---
+  class Probe { static int many() { Table t = new Table(); for (int i = 0; i < 1000; i++) t.put("k" + i, i); int ok = 0; for (int i = 0; i < 1000; i++) if (t.get("k" + i, -1) == i) ok++; return ok; } }
+match: What is the reason?
+  A HashMap grows from time to time = so that few entries share one place
+  The order of a HashMap looks random = it follows the places, and not the insertion
+  `equals` is still needed = different keys can have the same hash code
+  Keys should be immutable = their place must not change
+? What does the contract between `equals` and `hashCode` demand? | Equal objects must have equal hash codes | Different objects must have different hash codes | Both methods must give back the same number | Only one of the two may be written | The other direction need not hold: collisions are permitted.
+? Why double the number of places when it gets full? | The lists in the places stay short that way | The keys in the places must be sorted anew each time | The hash codes become too large otherwise | Java demands an even number of elements | Then get remains O(1) on average.
+
+= Stacks, queues and heaps | Use order as a tool.
+A **stack** gives the last one first: undo, parentheses, going back. A **queue** gives the first one first: waiting lines. A **heap** (PriorityQueue) always gives the smallest. In Java, take `ArrayDeque` for the first two.
+play: Add the command “redo”. You need a second stack.
+  import java.util.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          Deque<String> history = new ArrayDeque<>();
+          String text = "";
+          for (String c : List.of("a", "b", "undo", "c", "undo", "undo")) {
+              if (c.equals("undo")) {
+                  text = history.pop();
+              } else {
+                  history.push(text);
+                  text += c;
+              }
+              System.out.println(c + " -> \"" + text + "\"");
+          }
+      }
+  }
+sort: Which structure fits?
+  Stack: the “back” button of a browser ; checking parentheses
+  Queue: print jobs in order ; visiting neighbors level by level
+  Heap: the most urgent patient next ; the next event in a simulation
+match: What does `ArrayDeque` call it?
+  put onto the stack = `push`
+  take from the stack = `pop`
+  join the queue = `add`
+  take from the front of the queue = `poll`
+out: What does this print?
+  PriorityQueue<Integer> h = new PriorityQueue<>(List.of(5, 1, 4));
+  h.add(2);
+  System.out.print(h.poll() + " " + h.poll() + " " + h.peek() + " " + h.size());
+  ---
+  5 1 4 2
+  1 2 4 1
+  5 4 2 2
+  why: Always the smallest: 1, then 2. peek shows 4 without taking it, so two remain.
+py: Write `static boolean balanced(String s)`: are the parentheses `()`, `[]` and `{}` correctly nested? Other characters do not matter.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(balanced("a[b(c)d]{}") + " " + balanced("(]"));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static boolean balanced(String s) {
+          Deque<Character> open = new ArrayDeque<>();
+          for (char c : s.toCharArray()) {
+              switch (c) {
+                  case '(' -> open.push(')');
+                  case '[' -> open.push(']');
+                  case '{' -> open.push('}');
+                  case ')', ']', '}' -> {
+                      if (open.isEmpty() || open.pop() != c) {
+                          return false;
+                      }
+                  }
+                  default -> { }
+              }
+          }
+          return open.isEmpty();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(balanced("a[b(c)d]{}") + " " + balanced("(]"));
+      }
+  }
+  ---
+  balanced("a[b(c)d]{}") && balanced("") :: Correct, and empty
+  !balanced("(]") && !balanced("([)]") :: Wrong kind, and crossed
+  !balanced("((") && !balanced("))") :: Not closed, and not opened
+order: Calculate `3 4 + 2 *` (postfix notation) with a stack.
+  Put 3 on it
+  Put 4 on it
+  Plus: take both, and put 7 on it
+  Put 2 on it
+  Times: take both, and put 14 on it
+spot: What is unfavorable?
+  `Deque<Integer> stack = new ArrayDeque<>();`
+  * `Stack<Integer> stack = new Stack<>();` in new code :: It is old and slower. The documentation itself recommends Deque.
+  * `LinkedList` as a queue for millions of elements :: ArrayDeque needs less memory and is faster.
+  `PriorityQueue<Job> q = new PriorityQueue<>(Comparator.comparing(Job::deadline));`
+? Is a PriorityQueue sorted inside? | No, only the smallest stands surely at the front | Yes, like a TreeSet in which repetitions are allowed | Yes, but only if numbers are in it | No, it is in the order of insertion | So printing it shows a strange order.
+? How does Java itself use a stack? | For the calls of methods | For all the variables of a class | For the files of a program | For the lines of the output | Hence “stack trace” and “StackOverflowError”.
+
+= Look back: structures | Choose, and build a cache.
+> A **cache** keeps what was used last, so that it need not be fetched again. If it is full, what was unused for the longest time leaves: **LRU**, least recently used.
+match: Which structure is behind it?
+  `TreeMap` = a balanced search tree
+  `HashMap` = an array of places with small lists
+  `PriorityQueue` = a heap
+  `ArrayDeque` = an array used as a ring
+py: Write the class `Cache` with a constructor for the largest size, `String get(String key)` (null if missing) and `void put(String key, String value)`. If there are too many, the one that was unused for the longest time leaves. `get` and `put` count as use. Hint: a `LinkedHashMap` keeps the order of insertion. Remove the entry and insert it again when it is used.
+  import java.util.*;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Cache c = new Cache(2);
+          c.put("a", "1");
+          c.put("b", "2");
+          c.get("a");
+          c.put("c", "3");
+          System.out.println(c.get("a") + " " + c.get("b") + " " + c.get("c"));
+      }
+  }
+  ---
+  import java.util.*;
+
+  class Cache {
+      private final int max;
+      private final Map<String, String> map = new LinkedHashMap<>();
+
+      Cache(int max) {
+          this.max = max;
+      }
+
+      String get(String key) {
+          String v = map.remove(key);
+          if (v != null) {
+              map.put(key, v);
+          }
+          return v;
+      }
+
+      void put(String key, String value) {
+          map.remove(key);
+          map.put(key, value);
+          if (map.size() > max) {
+              map.remove(map.keySet().iterator().next());
+          }
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Cache c = new Cache(2);
+          c.put("a", "1");
+          c.put("b", "2");
+          c.get("a");
+          c.put("c", "3");
+          System.out.println(c.get("a") + " " + c.get("b") + " " + c.get("c"));
+      }
+  }
+  ---
+  out.trim().equals("1 null 3") :: b was unused for the longest time
+  again().equals("9 null") :: Putting again counts as use, and replaces the value
+  new Cache(1).get("x") == null :: An empty cache
+  ---
+  class Probe { static String again() { Cache c = new Cache(2); c.put("a", "1"); c.put("b", "2"); c.put("a", "9"); c.put("c", "3"); return c.get("a") + " " + c.get("b"); } }
+order: How does a cache help with a slow database?
+  Look in the cache
+  If it is there: return it at once
+  If not: ask the database
+  Put the answer into the cache
+  If it is too full, remove the oldest
+sort: What is a good candidate for a cache?
+  Good: the exchange rates of today ; the picture of a product
+  Dangerous: the balance of an account ; the number of free seats in the last minute
+spot: What can go wrong with a cache?
+  * The data have changed, but the cache still gives the old ones. :: The hardest question of caches: when is something out of date?
+  * It grows without a limit. :: At some point the memory is full.
+  The cache is empty at the start.
+  * The cache forgets to note who may see the data. :: Then somebody sees data of others.
+eval: What is the value?
+  new ArrayDeque<>(List.of(1, 2, 3)).pollLast() | 1 | [1, 2] | 2
+  new TreeMap<>(Map.of(10, "a", 20, "b")).ceilingKey(11) | 10 | 11 | "b"
+  new PriorityQueue<>(List.of(4, 2, 8)).peek() | 4 | 8 | 3
+  new LinkedHashMap<>(Map.of("k", 1)).containsValue(1) | false | 1 | "k"
+? Which structure would you choose for an address book with a search by beginnings of names? | A TreeMap, since all names with the same beginning stand together | A HashMap, since it finds each single name in one step | A stack, since the last name was entered last | An array, sorted by the telephone number | tailMap("Mar") begins at the right place.
+? What is the common idea of trees, hash tables and heaps? | Keep a little order, so that one need not look at everything | Store each of the values at least twice, for safety | Put off all of the work until the program is about to be ended | Use as few lines of code as is possible at all | Each one pays something when inserting, and saves it when searching.
+
+= Graphs | Model connections.
+A **graph** consists of points (nodes) and connections (edges): cities and roads, people and friendships, pages and links. In Java, a `Map<String, List<String>>` is often enough: for each point its neighbors.
+play: Add the city of Bonn with a connection to Ulm in both directions.
+  import java.util.*;
+
+  public class Main {
+      static final Map<String, List<String>> G = new TreeMap<>();
+
+      static void connect(String a, String b) {
+          G.computeIfAbsent(a, k -> new ArrayList<>()).add(b);
+          G.computeIfAbsent(b, k -> new ArrayList<>()).add(a);
+      }
+
+      public static void main(String[] args) {
+          connect("Ulm", "Köln");
+          connect("Ulm", "Jena");
+          connect("Köln", "Kiel");
+          G.forEach((city, n) -> System.out.println(city + ": " + n));
+          System.out.println(G.get("Ulm").size() + " connections from Ulm");
+      }
+  }
+match: What are the points, and what are the connections?
+  Road map = towns and roads
+  Web = pages and links
+  Course plan = courses and “must be taken before”
+  Build of a program = files and “needs”
+sort: Directed (one way only) or undirected?
+  Directed: a link from page A to page B ; A follows B ; a one-way street
+  Undirected: a road in both directions ; A and B are siblings
+spot: Which representation does not fit?
+  `Map<String, List<String>>` for 10,000 towns with 4 neighbors each
+  * `boolean[10000][10000]` for 10,000 towns with 4 neighbors each :: 100 million fields, and almost all are false.
+  * A list of all edges, if you ask “who are the neighbors of X?” a million times :: Each time the whole list would have to be searched.
+  `Map<String, Map<String, Integer>>`, if each road has a length
+py: Write `static Map<String, Integer> degrees(List<String> edges)`. Each edge looks like `a-b`, and holds in both directions. Return for each point the number of its connections, sorted.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(degrees(List.of("a-b", "a-c", "c-d")));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static Map<String, Integer> degrees(List<String> edges) {
+          Map<String, Integer> result = new TreeMap<>();
+          for (String e : edges) {
+              for (String p : e.split("-")) {
+                  result.merge(p, 1, Integer::sum);
+              }
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(degrees(List.of("a-b", "a-c", "c-d")));
+      }
+  }
+  ---
+  degrees(List.of("a-b", "a-c", "c-d")).toString().equals("{a=2, b=1, c=2, d=1}") :: Each edge counts for both ends
+  degrees(List.of()).isEmpty() :: No edges
+  degrees(List.of("x-y", "y-z", "z-x")).values().stream().mapToInt(i -> i).sum() == 6 :: The sum is twice the number of edges
+out: What does this print?
+  Map<String, List<String>> g = Map.of("a", List.of("b", "c"), "b", List.of("c"), "c", List.of());
+  int n = 0;
+  for (List<String> l : g.values()) {
+      n += l.size();
+  }
+  System.out.println(g.size() + " " + n + " " + g.get("a").contains("c"));
+  ---
+  3 3 false
+  2 3 true
+  3 6 true
+  why: Three points, three directed edges, and a leads directly to c.
+order: Solve a problem with a graph.
+  Ask what the points are
+  Ask what the connections are, and whether they have a direction
+  Ask whether connections have a weight, such as a length
+  Translate the question: is there a way? the shortest? a circle?
+  Choose the known method for it
+? What is a tree, seen as a graph? | A connected graph without circles | A graph with only one single point | A graph in which each point has two edges | A graph that grows while the program runs | With n points it has exactly n – 1 edges.
+? Why is “friends of friends” a question about a graph? | It asks for points at distance 2 | It can be answered only by a database | It needs the names in sorted order | It counts all people in the world | You go along the edges twice.
+
+= Breadth-first and depth-first search | Visit everything that can be reached.
+**Breadth-first search** uses a queue: first all neighbors, then their neighbors. So it finds the **shortest way** if all connections are equally long. **Depth-first search** goes as far as it can, and then back. Both must remember what they have **already seen**.
+play: Look for the way from a to f. Then take away the line with `seen`. (It stops after ten seconds.)
+  import java.util.*;
+
+  public class Main {
+      static final Map<String, List<String>> G = Map.of(
+          "a", List.of("b", "c"), "b", List.of("d"), "c", List.of("d", "e"),
+          "d", List.of("f"), "e", List.of("f"), "f", List.of("a"));
+
+      public static void main(String[] args) {
+          Deque<String> queue = new ArrayDeque<>(List.of("a"));
+          Map<String, Integer> distance = new LinkedHashMap<>(Map.of("a", 0));
+          while (!queue.isEmpty()) {
+              String p = queue.poll();
+              for (String n : G.get(p)) {
+                  boolean seen = distance.containsKey(n);
+                  if (!seen) {
+                      distance.put(n, distance.get(p) + 1);
+                      queue.add(n);
+                  }
+              }
+          }
+          System.out.println(distance);
+      }
+  }
+sort: Which search do you take?
+  Breadth-first: the fewest changes of trains ; how many clicks from page A to page B?
+  Depth-first: is there any way at all? ; go through a folder with all its subfolders
+order: Breadth-first search.
+  Put the start into the queue, and mark it as seen
+  Take the first point from the queue
+  Put all its unseen neighbors into the queue, and mark them
+  Repeat until the queue is empty or the goal is reached
+py: A maze of text: `#` is a wall, `.` is free. Write `static int shortest(String[] maze)`: the smallest number of steps from the top left to the bottom right (up, down, left, right), or `-1` if there is no way. Start and goal are free.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(shortest(new String[]{"..#", "#..", "#.."}));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static int shortest(String[] maze) {
+          int h = maze.length, w = maze[0].length();
+          int[][] dist = new int[h][w];
+          Deque<int[]> queue = new ArrayDeque<>();
+          queue.add(new int[]{0, 0});
+          dist[0][0] = 1;
+          int[][] steps = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+          while (!queue.isEmpty()) {
+              int[] p = queue.poll();
+              for (int[] s : steps) {
+                  int y = p[0] + s[0], x = p[1] + s[1];
+                  if (y >= 0 && y < h && x >= 0 && x < w && maze[y].charAt(x) == '.' && dist[y][x] == 0) {
+                      dist[y][x] = dist[p[0]][p[1]] + 1;
+                      queue.add(new int[]{y, x});
+                  }
+              }
+          }
+          return dist[h - 1][w - 1] - 1;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(shortest(new String[]{"..#", "#..", "#.."}));
+      }
+  }
+  ---
+  shortest(new String[]{"..#", "#..", "#.."}) == 4 :: A way with four steps
+  shortest(new String[]{".#.", "##.", "..."}) == -1 :: No way
+  shortest(new String[]{"."}) == 0 :: Start and goal are the same
+  shortest(new String[]{"...", ".#.", "..."}) == 4 && shortest(new String[]{"....", "###.", "....", ".###", "...."}) == 13 :: A detour
+match: What happens in which structure?
+  Queue = the points nearest to the start come first
+  Stack or recursion = the last one found comes first
+  Set of the seen ones = prevents going in circles
+  Map “where did I come from?” = gives the way back at the end
+spot: Which mistakes are typical?
+  * A point is marked only when it is taken out of the queue. :: It can then be put in many times. Mark it when putting it in.
+  The queue begins with the start.
+  * Depth-first search for the shortest way. :: It finds **a** way, but perhaps a long one.
+  * A point without neighbors is missing in the map, and `get` gives null. :: Use getOrDefault(p, List.of()).
+? Why does breadth-first search find the shortest way? | It reaches all points at distance 1 first, then 2, then 3 | It tries out all ways, and compares their lengths at the end | It always goes in the direction of the goal | It sorts the points by their names beforehand | This holds only if all edges are equally long.
+? What does the search cost with n points and m edges? | O(n + m) | O(n²) in each case | O(log n) | O(2ⁿ) | Each point and each edge is looked at once.
+
+= Weighted ways and order | Find the cheapest way, and a possible order.
+If connections have different lengths, **Dijkstra's algorithm** helps: always go on from the point that is nearest so far. A PriorityQueue finds it. And if things depend on each other, **topological sorting** gives an order in which everything comes after what it needs.
+play: Make the road from a to b longer, for example 9. Which way is taken now?
+  import java.util.*;
+
+  public class Main {
+      record Step(String to, int cost) { }
+
+      static final Map<String, List<Step>> G = Map.of(
+          "a", List.of(new Step("b", 2), new Step("c", 7)),
+          "b", List.of(new Step("c", 3), new Step("d", 8)),
+          "c", List.of(new Step("d", 1)), "d", List.of());
+
+      public static void main(String[] args) {
+          Map<String, Integer> best = new TreeMap<>();
+          PriorityQueue<Step> open = new PriorityQueue<>(Comparator.comparingInt(Step::cost));
+          open.add(new Step("a", 0));
+          while (!open.isEmpty()) {
+              Step s = open.poll();
+              if (best.putIfAbsent(s.to(), s.cost()) != null) {
+                  continue;
+              }
+              System.out.println(s.to() + " costs " + s.cost());
+              for (Step n : G.get(s.to())) {
+                  open.add(new Step(n.to(), s.cost() + n.cost()));
+              }
+          }
+      }
+  }
+order: Dijkstra with a→b 2, a→c 7, b→c 3. In which order are the distances fixed?
+  a with 0
+  b with 2
+  c with 5, by way of b
+  The entry c with 7 is ignored
+match: Which method for which question?
+  the fewest connections = breadth-first search
+  the shortest way in miles = Dijkstra
+  an order for courses with prerequisites = topological sorting
+  is there a circle of dependencies? = topological sorting does not finish
+py: Write `static List<String> order(Map<String, List<String>> needs)`. `needs.get("cake")` lists what must come before the cake. All tasks are keys. Return an order in which everything comes after what it needs; if several are possible at the same time, the first one by the alphabet. If there is a circle, throw an `IllegalStateException`.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(order(Map.of("eat", List.of("bake"), "bake", List.of("mix", "heat"), "mix", List.of(), "heat", List.of())));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static List<String> order(Map<String, List<String>> needs) {
+          List<String> done = new ArrayList<>();
+          Set<String> open = new TreeSet<>(needs.keySet());
+          while (!open.isEmpty()) {
+              String next = open.stream()
+                  .filter(t -> done.containsAll(needs.get(t)))
+                  .findFirst()
+                  .orElseThrow(() -> new IllegalStateException("circle in " + open));
+              open.remove(next);
+              done.add(next);
+          }
+          return done;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(order(Map.of("eat", List.of("bake"), "bake", List.of("mix", "heat"), "mix", List.of(), "heat", List.of())));
+      }
+  }
+  ---
+  order(Map.of("eat", List.of("bake"), "bake", List.of("mix", "heat"), "mix", List.of(), "heat", List.of())).equals(List.of("heat", "mix", "bake", "eat")) :: First what nothing else is needed for
+  order(Map.of("b", List.of(), "a", List.of())).equals(List.of("a", "b")) && order(Map.of()).isEmpty() :: Independent tasks by the alphabet
+  circle() :: A circle is noticed
+  ---
+  class Probe { static boolean circle() { try { order(Map.of("a", List.of("b"), "b", List.of("a"))); return false; } catch (IllegalStateException e) { return true; } } }
+sort: Does Dijkstra work here?
+  Works: roads with lengths in miles ; flights with prices
+  Does not work: edges with negative costs
+spot: Where is a topological order hidden?
+  * The build tool compiles libraries before the program. :: A needs B, so B first.
+  * A spreadsheet recalculates its cells. :: A cell after those from which it is calculated.
+  The list of all employees by name
+  * The plan of a course of study with prerequisites :: This site works with them too.
+out: What does this print?
+  PriorityQueue<int[]> q = new PriorityQueue<>(Comparator.comparingInt(x -> x[1]));
+  q.add(new int[]{1, 9});
+  q.add(new int[]{2, 4});
+  q.add(new int[]{3, 6});
+  System.out.print(q.poll()[0] + " " + q.poll()[0]);
+  ---
+  1 2
+  4 6
+  2 1
+  why: The smallest second number comes first: 4 (point 2), then 6 (point 3).
+? Why may Dijkstra fix the nearest point for good? | Every detour over others would be at least as long | The other points have already been deleted | The PriorityQueue contains only one element | It checks this point once more at the end of the program | This holds only without negative costs.
+? A navigation system knows millions of roads. What does it do beyond Dijkstra? | It prefers the direction of the goal, and prepares main roads | It tries all possible ways, one after the other | It asks the driver at each crossing | It uses only the first thousand roads | One such extension is called A* (“A star”).
+
+= Backtracking and dynamic programming | Try out with a system, and do not calculate twice.
+With **backtracking**, you take a step, try on, and take it back if it leads nowhere. **Dynamic programming** solves small parts first, and builds the large ones from the stored results.
+play: All ways to choose from three things. How many lines will there be for four?
+  import java.util.*;
+
+  public class Main {
+      static void choose(List<String> all, int i, List<String> chosen) {
+          if (i == all.size()) {
+              System.out.println(chosen);
+              return;
+          }
+          choose(all, i + 1, chosen);
+          chosen.add(all.get(i));
+          choose(all, i + 1, chosen);
+          chosen.removeLast();
+      }
+
+      public static void main(String[] args) {
+          choose(List.of("tent", "lamp", "map"), 0, new ArrayList<>());
+      }
+  }
+order: Backtracking in general.
+  Is the solution complete? Then report it
+  Otherwise go through all possible next steps
+  Take a step, if it is allowed
+  Go on from there
+  Take the step back
+match: Which method suits it?
+  Solve a Sudoku = try out, and take back what leads nowhere
+  The fewest coins for an amount = build up a table from small amounts
+  All orders of four letters = choose one, go on, and choose the next one
+  The 50th Fibonacci number = a simple loop that keeps the last two
+py: Write `static int coins(int[] kinds, int amount)`: the smallest number of coins with which the amount can be paid exactly, or `-1`. There is any number of each kind. Build an array `best[0..amount]`.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(coins(new int[]{1, 5, 8}, 10) + " " + coins(new int[]{5}, 7));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static int coins(int[] kinds, int amount) {
+          int[] best = new int[amount + 1];
+          Arrays.fill(best, Integer.MAX_VALUE);
+          best[0] = 0;
+          for (int a = 1; a <= amount; a++) {
+              for (int k : kinds) {
+                  if (k <= a && best[a - k] != Integer.MAX_VALUE) {
+                      best[a] = Math.min(best[a], best[a - k] + 1);
+                  }
+              }
+          }
+          return best[amount] == Integer.MAX_VALUE ? -1 : best[amount];
+      }
+
+      public static void main(String[] args) {
+          System.out.println(coins(new int[]{1, 5, 8}, 10) + " " + coins(new int[]{5}, 7));
+      }
+  }
+  ---
+  coins(new int[]{1, 5, 8}, 10) == 2 :: 5 + 5, and not 8 + 1 + 1
+  coins(new int[]{5}, 7) == -1 && coins(new int[]{5}, 0) == 0 :: Impossible, and nothing to pay
+  coins(new int[]{1, 2, 5}, 11) == 3 :: 5 + 5 + 1
+  coins(new int[]{7, 3}, 1000) == 144 :: A large amount
+spot: Where does the greedy method “always take the largest” fail?
+  * Coins 1, 5, 8 and the amount 10 :: 8 + 1 + 1 are three coins, and 5 + 5 only two.
+  Coins 1, 5, 10, 25 and the amount 30
+  * Pack a backpack by taking the heaviest thing first :: Several smaller things can be worth more together.
+  The largest number from a list
+sort: How many possibilities are there?
+  Grows enormously: all orders of 20 towns ; all subsets of 60 things
+  Harmless: all pairs out of 100 elements
+out: What does this print?
+  long[] w = new long[11];
+  w[0] = w[1] = 1;
+  for (int i = 2; i <= 10; i++) {
+      w[i] = w[i - 1] + w[i - 2];
+  }
+  System.out.println(w[3] + " " + w[10]);
+  ---
+  3 55
+  2 89
+  5 100
+  why: The ways to climb stairs with steps of one or two: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89.
+? How do you recognize a task for dynamic programming? | The same smaller questions come up again and again | The task contains the word “dynamic” somewhere | The data change again and again while the program is running | There is only one possible solution | And the best solution is made up of the best solutions of parts.
+? What makes backtracking fast enough? | Breaking off early when a way can no longer succeed | Trying out the steps in the order of the alphabet | Using another programming language that is faster than Java | Leaving out the step of taking back | This is called pruning.
+
+= Look back: algorithms | Put your knowledge together.
+match: Which tool solves the problem?
+  “Did you mean ...?” for typing errors = distance between words, by dynamic programming
+  The next free meeting room = sort by time, or a heap
+  Who can see my post through friends of friends? = breadth-first search
+  Is this user name taken, out of 100 million? = hash table
+order: Attack an unknown task.
+  Repeat the task in your own words, with an example
+  Think of edge cases
+  Name a simple solution and its cost
+  Look for what is done twice
+  Write the better solution
+  Test it against the simple one
+py: How different are two words? Write `static int distance(String a, String b)`: the smallest number of letters to insert, delete or replace, to get from a to b. Build a table: `d[i][j]` for the first i letters of a and the first j of b.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(distance("kitten", "sitting"));
+      }
+  }
+  ---
+  public class Main {
+      static int distance(String a, String b) {
+          int[][] d = new int[a.length() + 1][b.length() + 1];
+          for (int i = 0; i <= a.length(); i++) {
+              for (int j = 0; j <= b.length(); j++) {
+                  if (i == 0 || j == 0) {
+                      d[i][j] = i + j;
+                  } else {
+                      int replace = d[i - 1][j - 1] + (a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1);
+                      d[i][j] = Math.min(replace, 1 + Math.min(d[i - 1][j], d[i][j - 1]));
+                  }
+              }
+          }
+          return d[a.length()][b.length()];
+      }
+
+      public static void main(String[] args) {
+          System.out.println(distance("kitten", "sitting"));
+      }
+  }
+  ---
+  distance("kitten", "sitting") == 3 :: Two replaced, one added
+  distance("", "abc") == 3 && distance("abc", "abc") == 0 :: From nothing, and the same word
+  distance("river", "rver") == 1 && distance("flaw", "lawn") == 2 :: One letter deleted; one deleted and one added
+  distance("a".repeat(300), "b".repeat(300)) == 300 :: Long words
+sort: What is the cost?
+  O(log n): binary search ; `TreeMap.get`
+  O(n log n): sorting
+  O(n · m): distance between two words
+  O(2ⁿ): try all subsets
+spot: Which habits make you better?
+  * Write the slow version first, and test the fast one against it. :: So you find mistakes at the edges.
+  Learn all algorithms by heart.
+  * Say aloud what the program does with an example. :: You notice gaps.
+  * Ask for the cost at each solution. :: Soon it happens by itself.
+eval: What is the value?
+  new TreeSet<>(List.of(1, 5, 9)).floor(7) | 9 | 7 | 1
+  Stream.of(1, 2, 3, 4).reduce(1, (a, b) -> a * b) | 10 | 4 | 0
+  new ArrayDeque<>(List.of("a", "b")).peekFirst() | "b" | "ab" | null
+? You have finished Stage 3. Which question do you now ask of each program? | How does it behave with a thousand times the data? | How many lines does it have without its comments? | Which version of Java was the first to run it? | Could it also be written without any methods? | In Stage 4, several things happen at the same time, and programs become large.
+? What counts more in daily work than knowing an algorithm by heart? | Recognizing which kind of problem it is | Writing it without using any library | Knowing the year in which it was invented | Programming it in less than ten minutes | The library has most of them ready.
