@@ -1,0 +1,1702 @@
+= Sealed interfaces | List every kind there is.
+Sometimes you know all kinds: a payment is by card, in cash, or by transfer. With `sealed` you say: **only these**. Then the compiler knows when you have forgotten one.
+play: Add a third payment, `Transfer(String iban)`. Which place does Java remind you of?
+  sealed interface Payment permits Card, Cash { }
+  record Card(String lastDigits) implements Payment { }
+  record Cash(int given) implements Payment { }
+
+  public class Main {
+      static String describe(Payment p) {
+          return switch (p) {
+              case Card c -> "card ending in " + c.lastDigits();
+              case Cash c -> "cash, " + c.given() + " given";
+          };
+      }
+
+      public static void main(String[] args) {
+          System.out.println(describe(new Card("4417")));
+          System.out.println(describe(new Cash(50)));
+      }
+  }
+match: What does the word do?
+  `sealed` = only the listed types may belong to it
+  `permits` = the list of these types
+  `final` = nobody may extend this class
+  `non-sealed` = from here on, everybody may extend it again
+sort: Is a sealed interface a good choice?
+  Yes: the result is either a success or a failure ; a shape is a circle, a square or a triangle
+  No: plug-ins that other people will write later ; a list of 10,000 products
+spot: What does Java refuse, for `sealed interface Shape permits Circle, Square { }`?
+  `record Circle(double r) implements Shape { }`
+  * `record Star(int n) implements Shape { }` :: Star is not on the list.
+  * `class Square implements Shape { }` :: It must say how it goes on: final, sealed or non-sealed. Records are always final.
+  `final class Square implements Shape { }`
+py: Write a sealed interface `Shape` with the records `Circle(double r)`, `Square(double side)` and `Rect(double w, double h)`, and `static double area(Shape s)` with a switch and without a default.
+  // your types here
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(area(new Rect(2, 3)));
+      }
+  }
+  ---
+  sealed interface Shape permits Circle, Square, Rect { }
+  record Circle(double r) implements Shape { }
+  record Square(double side) implements Shape { }
+  record Rect(double w, double h) implements Shape { }
+
+  public class Main {
+      static double area(Shape s) {
+          return switch (s) {
+              case Circle c -> Math.PI * c.r() * c.r();
+              case Square q -> q.side() * q.side();
+              case Rect r -> r.w() * r.h();
+          };
+      }
+
+      public static void main(String[] args) {
+          System.out.println(area(new Rect(2, 3)));
+      }
+  }
+  ---
+  area(new Rect(2, 3)) == 6 && area(new Square(4)) == 16 :: Rectangle and square
+  Math.abs(area(new Circle(1)) - Math.PI) < 1e-9 :: Circle
+  code.contains("sealed") && !code.contains("default") :: Sealed, and without a default
+? Why is a missing `default` an advantage here? | The compiler reports each new kind that you forget | The program becomes shorter by exactly one line each time | A default would throw an exception in every single case | Java does not allow a default together with records | With a default, a new kind would slip through without notice.
+? Where must the permitted types be? | In the same package, or the same module | In the same method | In the java.util package, with the others | On the same computer as the compiler | In small programs, they are simply in the same file.
+
+= Patterns in instanceof and switch | Recognize a type, and use it at once.
+In the past, you had to check, convert, and store. Now a **pattern** does all three: `if (o instanceof String s)` gives you `s` right away. In a `switch`, `when` adds a condition.
+play: Add a case for negative numbers. Where must it stand?
+  import java.util.*;
+
+  public class Main {
+      static String describe(Object o) {
+          return switch (o) {
+              case null -> "nothing";
+              case Integer i when i > 1000 -> "a large number";
+              case Integer i -> "the number " + i;
+              case String s when s.isBlank() -> "an empty text";
+              case String s -> "a text with " + s.length() + " characters";
+              case List<?> l -> "a list with " + l.size() + " elements";
+              default -> "a " + o.getClass().getSimpleName();
+          };
+      }
+
+      public static void main(String[] args) {
+          for (Object o : new Object[]{5, 5000, "tea", " ", List.of(1, 2), 2.5, null}) {
+              System.out.println(describe(o));
+          }
+      }
+  }
+order: In which order must these cases stand?
+  `case Integer i when i < 0 -> ...`
+  `case Integer i when i > 1000 -> ...`
+  `case Integer i -> ...`
+  `default -> ...`
+spot: What does not compile?
+  `if (o instanceof String s && s.length() > 3) { }`
+  * `if (o instanceof String s || s.length() > 3) { }` :: With “or”, s might not exist.
+  * `case String s -> 1; case String s when s.isEmpty() -> 2;` :: The second can never be reached, since the first takes all texts.
+  `if (!(o instanceof String s)) { return; } System.out.println(s);`
+match: What does the part do?
+  `instanceof Circle c` = checks the type, and gives the object the name c
+  `when c.r() > 10` = an additional condition for the case
+  `case null` = catches null, which would otherwise be an exception
+  `default` = everything that did not fit before
+out: What does this print?
+  static int f(Object o) {
+      return switch (o) {
+          case String s when s.length() > 2 -> 1;
+          case String s -> 2;
+          case Integer i when i % 2 == 0 -> 3;
+          default -> 4;
+      };
+  }
+  main:
+  System.out.println("" + f("sea") + f("a") + f(7) + f(8));
+  ---
+  1234
+  1143
+  1244
+  why: sea has three letters, a has one, 7 is odd and so falls to default, and 8 is even.
+py: Write `static String json(Object o)`. `null` gives `null`, numbers and truth values stay as they are, texts get double quotes, and a list gives `[...]` with commas, where each element is treated in the same way. Other objects throw an `IllegalArgumentException`.
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(json(List.of(1, "a", List.of(true))));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+      static String json(Object o) {
+          return switch (o) {
+              case null -> "null";
+              case Number n -> n.toString();
+              case Boolean b -> b.toString();
+              case String s -> "\"" + s + "\"";
+              case List<?> l -> l.stream().map(Main::json).collect(Collectors.joining(",", "[", "]"));
+              default -> throw new IllegalArgumentException("unknown type: " + o.getClass().getSimpleName());
+          };
+      }
+
+      public static void main(String[] args) {
+          System.out.println(json(List.of(1, "a", List.of(true))));
+      }
+  }
+  ---
+  json(List.of(1, "a", List.of(true))).equals("[1,\"a\",[true]]") :: Lists inside lists
+  json(null).equals("null") && json(2.5).equals("2.5") :: null and numbers
+  json(List.of()).equals("[]") :: An empty list
+  refused() :: Other objects are refused
+  ---
+  class Probe { static boolean refused() { try { json(new int[1]); return false; } catch (IllegalArgumentException e) { return true; } } }
+? What happens if `o` is null, and there is no `case null`? | A NullPointerException is thrown | The default case of the switch is run | Nothing at all happens | The first case is run | So decide on purpose what null should mean.
+? When is a method in each class better than a switch over types? | When others should be able to add new kinds | When there are more than three kinds of things | When the classes are all records without methods | When the switch has no default at all | Sealed plus switch is good when the kinds are fixed, and the operations grow.
+
+= Taking records apart | Look inside with a pattern.
+A **record pattern** takes a record apart: `case Rect(double w, double h)`. You get the parts at once. It works inside each other as well, and `var` saves writing the types.
+play: Add a shape `Line(Point a, Point b)`, and calculate its length.
+  record Point(int x, int y) { }
+  sealed interface Shape permits Circle, Box { }
+  record Circle(Point center, int r) implements Shape { }
+  record Box(Point a, Point b) implements Shape { }
+
+  public class Main {
+      static String where(Shape s) {
+          return switch (s) {
+              case Circle(Point(var x, var y), var r) when x == 0 && y == 0 -> "circle in the middle, radius " + r;
+              case Circle(Point p, int r) -> "circle at " + p;
+              case Box(Point(var x1, var y1), Point(var x2, var y2)) -> "box, " + (x2 - x1) + " by " + (y2 - y1);
+          };
+      }
+
+      public static void main(String[] args) {
+          System.out.println(where(new Circle(new Point(0, 0), 5)));
+          System.out.println(where(new Circle(new Point(3, 1), 5)));
+          System.out.println(where(new Box(new Point(1, 1), new Point(4, 3))));
+      }
+  }
+match: Which pattern fits?
+  take a Point apart = `Point(int x, int y)`
+  let Java find out the types = `Point(var x, var y)`
+  take a Point inside a Circle apart = `Circle(Point(var x, var y), var r)`
+  keep the whole Point = `Circle(Point p, var r)`
+out: What does this print?
+  record P(int a, int b) { }
+  Object o = new P(3, 4);
+  if (o instanceof P(int a, int b) && a < b) {
+      System.out.print(b - a);
+  }
+  if (!(o instanceof P(var a, var b) && a > b)) {
+      System.out.print("x");
+  }
+  ---
+  1
+  x
+  34
+  why: 3 is smaller than 4, so 1. The second condition does not hold, so its negation does: x.
+spot: Which patterns do not fit `record Order(String id, int count)`?
+  `case Order(var id, var n) -> ...`
+  * `case Order(var id) -> ...` :: All parts must be named. There are two of them.
+  * `case Order(int count, String id) -> ...` :: The order is that of the record.
+  `case Order(String id, int n) when n > 0 -> ...`
+py: Formulas as data: `Num(int v)`, `Add(Expr a, Expr b)` and `Mul(Expr a, Expr b)`. Write `static int value(Expr e)` and `static String text(Expr e)`. An Add inside a Mul gets parentheses.
+  sealed interface Expr permits Num, Add, Mul { }
+  record Num(int v) implements Expr { }
+  record Add(Expr a, Expr b) implements Expr { }
+  record Mul(Expr a, Expr b) implements Expr { }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          Expr e = new Mul(new Add(new Num(2), new Num(3)), new Num(4));
+          System.out.println(text(e) + " = " + value(e));
+      }
+  }
+  ---
+  sealed interface Expr permits Num, Add, Mul { }
+  record Num(int v) implements Expr { }
+  record Add(Expr a, Expr b) implements Expr { }
+  record Mul(Expr a, Expr b) implements Expr { }
+
+  public class Main {
+      static int value(Expr e) {
+          return switch (e) {
+              case Num(int v) -> v;
+              case Add(Expr a, Expr b) -> value(a) + value(b);
+              case Mul(Expr a, Expr b) -> value(a) * value(b);
+          };
+      }
+
+      static String text(Expr e) {
+          return switch (e) {
+              case Num(int v) -> "" + v;
+              case Add(Expr a, Expr b) -> text(a) + " + " + text(b);
+              case Mul(Expr a, Expr b) -> inMul(a) + " * " + inMul(b);
+          };
+      }
+
+      static String inMul(Expr e) {
+          return e instanceof Add ? "(" + text(e) + ")" : text(e);
+      }
+
+      public static void main(String[] args) {
+          Expr e = new Mul(new Add(new Num(2), new Num(3)), new Num(4));
+          System.out.println(text(e) + " = " + value(e));
+      }
+  }
+  ---
+  out.trim().equals("(2 + 3) * 4 = 20") :: Text and value of the example
+  value(new Add(new Num(1), new Mul(new Num(2), new Num(3)))) == 7 :: 1 + 2 * 3
+  text(new Add(new Num(1), new Mul(new Num(2), new Num(3)))).equals("1 + 2 * 3") :: No parentheses where none are needed
+  text(new Num(5)).equals("5") :: A single number
+sort: What is it well suited for?
+  Record patterns: trees of records ; messages with a fixed structure
+  Calling a method: a class with private fields ; a value that is calculated
+? What does `var` in a pattern mean? | Java takes the type from the record | The value may be changed again later on | The type is always Object | The part is left out | The type is fixed all the same.
+? What do record, sealed and pattern give you together? | Data with a fixed form, and complete handling of every case | Programs that no longer need any methods or any classes at all | Faster access to all files on the disk of the computer | Classes that can be changed while the program is running | This style is called data-oriented programming.
+
+= Results as types | Return success and failure honestly.
+An exception is for the unexpected. But a wrong entry is quite normal. Then a **result type** says it openly: `Ok(value)` or `Error(message)`. The caller must look at both.
+play: Add a check that the age is not above 130.
+  sealed interface Result<T> permits Ok, Err { }
+  record Ok<T>(T value) implements Result<T> { }
+  record Err<T>(String message) implements Result<T> { }
+
+  public class Main {
+      static Result<Integer> age(String s) {
+          if (!s.matches("-?\\d{1,9}")) {
+              return new Err<>("“" + s + "” is not a number");
+          }
+          int n = Integer.parseInt(s);
+          return n < 0 ? new Err<>("An age cannot be negative") : new Ok<>(n);
+      }
+
+      public static void main(String[] args) {
+          for (String s : new String[]{"31", "x", "-4"}) {
+              System.out.println(switch (age(s)) {
+                  case Ok<Integer>(Integer n) -> "ok: " + n;
+                  case Err<Integer>(String m) -> "error: " + m;
+              });
+          }
+      }
+  }
+sort: Exception, Optional, or a result type?
+  Exception: the database has suddenly disappeared
+  Optional: there is no user with this number
+  Result type: the form has wrong entries, and the user should learn why
+match: What does the caller see in the head of the method?
+  `int parse(String s)` = nothing about a possible failure
+  `int parse(String s) throws ParseException` = it can fail, and I must catch it
+  `Optional<Integer> parse(String s)` = there may be no result, without a reason
+  `Result<Integer> parse(String s)` = there is a result, or a reason
+spot: Which pieces of code lose information?
+  * `catch (Exception e) { return null; }` :: Nobody learns what has happened.
+  `return new Err<>("Line 3: " + e.getMessage());`
+  * `return -1;` as a sign for an error :: Nobody notices it in the type, and –1 may be a real value.
+  `case Err<Integer>(String m) -> show(m);`
+py: Write `static List<String> check(String name, String email, int age)`. It returns **all** mistakes: `name is missing` (blank), `email has no @`, `age must be 0 to 130`. Without mistakes, the list is empty.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(check(" ", "ana", 200));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static List<String> check(String name, String email, int age) {
+          List<String> mistakes = new ArrayList<>();
+          if (name.isBlank()) {
+              mistakes.add("name is missing");
+          }
+          if (!email.contains("@")) {
+              mistakes.add("email has no @");
+          }
+          if (age < 0 || age > 130) {
+              mistakes.add("age must be 0 to 130");
+          }
+          return mistakes;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(check(" ", "ana", 200));
+      }
+  }
+  ---
+  check(" ", "ana", 200).size() == 3 :: All three mistakes are reported
+  check("Ana", "a@b.org", 30).isEmpty() :: Correct entries give an empty list
+  check("Ana", "a@b.org", 131).equals(List.of("age must be 0 to 130")) && check("Ana", "a@b.org", 130).isEmpty() :: 130 is allowed, 131 is not
+  check("", "a@b.org", 0).equals(List.of("name is missing")) :: Only the name
+order: A form is checked.
+  The user sends the entries
+  The program checks all of them, and collects the mistakes
+  If there are mistakes, it shows them all at once
+  The user corrects them
+  Only now is the object created
+? Why report all mistakes at once, and not only the first? | The user does not have to send the form five times | The program would otherwise run forever without any result | Exceptions can be thrown only once a day | The list has to contain at least two entries | For this, an exception at the first mistake is unsuitable.
+? What may a result type not replace? | Exceptions for real failures, such as a full disk | Methods that return a number | Records with two fields | Lists with several elements | If nobody nearby can react, an exception is right.
+
+= Look back: modern types | Model an order.
+play: Add the state `Returned(String reason)`. Let the compiler show you where something is missing.
+  import java.util.*;
+
+  sealed interface State permits Open, Paid, Shipped { }
+  record Open() implements State { }
+  record Paid(int cents) implements State { }
+  record Shipped(String number) implements State { }
+
+  record Order(String id, State state) {
+      Order pay(int cents) {
+          if (!(state instanceof Open)) {
+              throw new IllegalStateException(id + " is not open");
+          }
+          return new Order(id, new Paid(cents));
+      }
+  }
+
+  public class Main {
+      static String text(Order o) {
+          return o.id() + ": " + switch (o.state()) {
+              case Open() -> "waiting for payment";
+              case Paid(var cents) -> "paid, " + cents / 100.0;
+              case Shipped(var number) -> "on its way, " + number;
+          };
+      }
+
+      public static void main(String[] args) {
+          Order o = new Order("A1", new Open());
+          System.out.println(text(o));
+          System.out.println(text(o.pay(1250)));
+      }
+  }
+match: Why is this better than one class with five fields that may be null?
+  Each state has only its own data = a number for the shipment exists only when it was shipped
+  Impossible combinations = cannot be written down at all
+  A new state = the compiler shows all places that must change
+  Immutable records = nobody changes an order unnoticed
+py: Write `static Order next(Order o, String event)`: from `Open` with `pay` to `Paid`, from `Paid` with `ship` to `Shipped`, from `Open` with `cancel` to `Canceled`. Everything else throws an `IllegalStateException`.
+  sealed interface State permits Open, Paid, Shipped, Canceled { }
+  record Open() implements State { }
+  record Paid() implements State { }
+  record Shipped() implements State { }
+  record Canceled() implements State { }
+  record Order(String id, State state) { }
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(next(new Order("A1", new Open()), "pay"));
+      }
+  }
+  ---
+  sealed interface State permits Open, Paid, Shipped, Canceled { }
+  record Open() implements State { }
+  record Paid() implements State { }
+  record Shipped() implements State { }
+  record Canceled() implements State { }
+  record Order(String id, State state) { }
+
+  public class Main {
+      static Order next(Order o, String event) {
+          State s = switch (o.state()) {
+              case Open() when event.equals("pay") -> new Paid();
+              case Open() when event.equals("cancel") -> new Canceled();
+              case Paid() when event.equals("ship") -> new Shipped();
+              default -> throw new IllegalStateException(event + " is not possible now");
+          };
+          return new Order(o.id(), s);
+      }
+
+      public static void main(String[] args) {
+          System.out.println(next(new Order("A1", new Open()), "pay"));
+      }
+  }
+  ---
+  next(new Order("A", new Open()), "pay").equals(new Order("A", new Paid())) :: An open order is paid
+  next(next(new Order("A", new Open()), "pay"), "ship").state() instanceof Shipped :: Then it is shipped
+  next(new Order("A", new Open()), "cancel").state() instanceof Canceled :: An open one can be canceled
+  refuses(new Open(), "ship") && refuses(new Paid(), "cancel") && refuses(new Shipped(), "pay") :: Everything else is refused
+  ---
+  class Probe { static boolean refuses(State s, String e) { try { next(new Order("x", s), e); return false; } catch (IllegalStateException x) { return true; } } }
+sort: `enum` or sealed interface with records?
+  `enum`: the days of the week ; small, medium, large
+  Sealed: each state brings data of its own ; a message is either a text or a picture with a size
+spot: What is a sign that a sealed type would help?
+  * `if (type.equals("card")) ... else if (type.equals("cash")) ...` in six places :: Types as texts: every typing error stays hidden.
+  A class with two fields that are always set
+  * A comment: `// iban is only set if type is TRANSFER` :: The type should say so, and not a comment.
+  * Four fields, of which three are always null :: These are four kinds in one class.
+out: What does this print?
+  sealed interface S permits A, B { }
+  record A(int n) implements S { }
+  record B(S in) implements S { }
+  static int depth(S s) {
+      return switch (s) {
+          case A a -> a.n();
+          case B(var in) -> 1 + depth(in);
+      };
+  }
+  main:
+  System.out.println(depth(new B(new B(new A(5)))));
+  ---
+  5
+  2
+  3
+  why: Two B around an A with 5. Each B adds 1.
+? You add a new record to a sealed interface. What happens? | Each switch without a default stops compiling until it is complete | The program runs as before, and ignores the new kind | All of the old objects in memory change into the new kind at once | The compiler adds the missing cases by itself | The error messages are your list of tasks.
+? What is the advantage of `Order` being immutable? | An old state stays as it was, and can be compared | It takes up less room on the disk | It can be printed without having a toString of its own | It may have at most two fields | Changing means: a new object.
+
+= Strings in depth | Know how texts behave.
+A `String` never changes. Each method gives a **new** one. `strip`, `isBlank`, `repeat`, `lines`, `chars` and `formatted` save a lot of work. If you put together a text in a loop, take a `StringBuilder`.
+play: Count the vowels as well.
+  import java.util.stream.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          String s = "  A quiet harbor  ";
+          System.out.println("[" + s.strip() + "]");
+          System.out.println(s.strip().chars().filter(Character::isLetter).count());
+          System.out.println("=".repeat(20));
+          System.out.println("%-8s|%5.1f|%03d".formatted("tea", 3.456, 7));
+          System.out.println(new StringBuilder("harbor").reverse());
+      }
+  }
+eval: What is the value?
+  "a-b-c".replace("-", "") | "a-b-c" | "a b c" | 3
+  "Harbor".indexOf("b") | 4 | 2 | -1
+  "one two".substring(4) | "one" | "one " | "e two"
+  "x,y,,".split(",").length | 4 | 3 | 1
+  "abc".compareTo("abd") | 0 | 1 | true
+match: What does it do?
+  `"%5d".formatted(42)` = right-aligned, five places wide
+  `"%-5s".formatted("a")` = left-aligned, five places wide
+  `"%.2f".formatted(3.14159)` = two digits after the point
+  `"%,d".formatted(1234567)` = with commas between the thousands
+spot: What does not do what was wanted?
+  * `s.toUpperCase();` alone on a line :: The result is lost. s = s.toUpperCase();
+  `String t = s.strip();`
+  * `if (answer == "yes")` :: It compares objects. Use equals.
+  * `"1.2.3".split(".")` :: The point has a special meaning there. Write split("\\.").
+py: Write `static boolean isPalindrome(String s)`: does the text read the same backward, if only letters count, and upper and lower case do not matter? And `static String initials(String name)`: `ana maria lopez` becomes `A.M.L.`
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(isPalindrome("Never odd or even") + " " + initials("ana maria lopez"));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+      static boolean isPalindrome(String s) {
+          String t = s.toLowerCase().replaceAll("[^a-z]", "");
+          return new StringBuilder(t).reverse().toString().equals(t);
+      }
+
+      static String initials(String name) {
+          return Arrays.stream(name.strip().split("\\s+"))
+              .map(w -> w.substring(0, 1).toUpperCase() + ".")
+              .collect(Collectors.joining());
+      }
+
+      public static void main(String[] args) {
+          System.out.println(isPalindrome("Never odd or even") + " " + initials("ana maria lopez"));
+      }
+  }
+  ---
+  isPalindrome("Never odd or even") && isPalindrome("") && !isPalindrome("river") :: Spaces and case do not matter
+  isPalindrome("A man, a plan, a canal: Panama!") :: Punctuation does not matter
+  initials("ana maria lopez").equals("A.M.L.") && initials("  bo  ").equals("B.") :: One letter for each word
+sort: `+` or `StringBuilder`?
+  `+` is fine: a message made of three parts ; a text in a log line
+  `StringBuilder`: a text from 50,000 pieces in a loop
+? Why is `+` in a large loop slow? | Each step copies the whole text so far | Java sorts the letters after each step | The plus sign is calculated as a number first | Each text is written to the disk in between | With n pieces, that is about n times n/2 copied characters.
+? What is the difference between `length()` and the number of visible signs? | Some signs, such as emojis, need two or more places | There is none, both of them are always equal | Spaces are not counted by `length()` | Capital letters count as two places in some languages | Java counts in units of 16 bits.
+
+= Text blocks and formats | Write longer texts legibly.
+Three double quotes begin a **text block**: several lines, without `\n` and without escaping the quotes. The common indentation is removed.
+play: Add a line with the total. Move the closing quotes to the left, and see what happens to the indentation.
+  public class Main {
+      record Item(String name, int count, double price) { }
+
+      public static void main(String[] args) {
+          String html = """
+              <ul>
+                <li class="first">tea</li>
+                <li>cup</li>
+              </ul>
+              """;
+          System.out.print(html);
+          Item[] items = {new Item("tea", 2, 3.5), new Item("cup", 12, 7)};
+          for (Item i : items) {
+              System.out.printf("%-6s %3d x %6.2f = %7.2f%n", i.name(), i.count(), i.price(), i.count() * i.price());
+          }
+      }
+  }
+match: What does the part of the format mean?
+  `%-6s` = text, six places, aligned to the left
+  `%3d` = whole number, three places, aligned to the right
+  `%6.2f` = six places, two of them after the point
+  `%n` = new line
+out: What does this print?
+  String t = """
+      a
+        b
+      c""";
+  System.out.println(t.lines().map(String::length).toList());
+  ---
+  [1, 1, 1]
+  [7, 9, 7]
+  [1, 3, 1, 0]
+  why: The common indentation is gone. Only the two extra spaces before b remain.
+eval: What is the value?
+  String.format("%05d", 42) | "42000" | "   42" | "42"
+  String.format("%.1f", 2.25) | "2.2" | "2.25" | "3"
+  String.format("%s has %d", "Ana", 3) | "%s has 3" | "Ana has" | "3 has Ana"
+  String.format("%d%%", 50) | "50%%" | "50" | "%50"
+  String.join("/", "a", "b") | "/a/b" | "ab" | "a/b/"
+spot: Which formats stop with an exception?
+  `"%d".formatted(5)`
+  * `"%d".formatted(5.0)` :: %d wants a whole number. For doubles use %f.
+  * `"%s %s".formatted("a")` :: There is one value too few.
+  `"%.2f".formatted(5.0)`
+py: Write `static String table(Map<String, Integer> m)`: one line for each entry, the name on the left filled up with **points** to 12 places, then the number right-aligned in 5 places. Each line ends with `\n`.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.print(table(new TreeMap<>(Map.of("tea", 300, "coffee", 1250))));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static String table(Map<String, Integer> m) {
+          StringBuilder sb = new StringBuilder();
+          m.forEach((name, n) -> sb.append(name)
+              .append(".".repeat(Math.max(0, 12 - name.length())))
+              .append("%5d\n".formatted(n)));
+          return sb.toString();
+      }
+
+      public static void main(String[] args) {
+          System.out.print(table(new TreeMap<>(Map.of("tea", 300, "coffee", 1250))));
+      }
+  }
+  ---
+  table(new TreeMap<>(Map.of("tea", 300, "coffee", 1250))).equals("coffee...... 1250\ntea.........  300\n") :: Both lines are aligned
+  table(Map.of()).equals("") :: An empty map
+  table(Map.of("a very long name", 1)).equals("a very long name    1\n") :: A long name is not cut
+sort: What is a text block good for?
+  Good: a piece of HTML or SQL ; an e-mail with several lines
+  Unnecessary: a single word
+? How do you write a line in the source that is too long, without a line break in the result? | With a backslash at the end of the line | With two spaces at the beginning of the line | With a plus sign inside the text block | That is not possible in a text block | It joins the line with the next one.
+? Why `%n` in place of `\n` in `printf`? | It is the line end of the operating system | It is a shorter way of writing it | `\n` is not allowed in printf | It also adds an empty line below | On this page both are the same.
+
+= Regular expressions | Describe the form of a text.
+A **regular expression** describes a pattern: `\d{4}` means four digits. In Java, each backslash must be doubled inside quotes: `"\\d{4}"`. `matches` asks whether the **whole** text fits.
+```text
+\d digit      \w letter, digit, _     \s space      .  any sign
++ one or more   * none or more   ? none or one   {2,4} two to four
+[abc] one of them   [^abc] none of them   (a|b) a or b
+```
+eval: What is the value?
+  "2027".matches("\\d{4}") | false | 4 | "2027"
+  "a27".matches("\\d+") | true | 2 | 27
+  "color".matches("colou?r") | false | "color" | 5
+  "a1b22".replaceAll("\\d+", "#") | "a#b##" | "ab" | "#"
+  "a, b ,c".split("\\s*,\\s*").length | 5 | 1 | 2
+match: Which pattern describes it?
+  a US zip code such as 33431 or 33431-0123 = `\d{5}(-\d{4})?`
+  a word in capital letters = `[A-Z]+`
+  a time such as 09:30 = `([01]\d|2[0-3]):[0-5]\d`
+  a name that begins with a letter = `[a-zA-Z]\w*`
+sort: Does it match `[a-z]+\d?` completely?
+  Yes: `abc` ; `tea7`
+  No: `7tea` ; `tea77` ; `Tea`
+spot: Where is the pattern wrong?
+  `s.split("\\|")` to split at a vertical bar
+  * `s.split("|")` to split at a vertical bar :: | means “or”. So it splits after each sign.
+  * `s.matches("@")` to ask whether an @ occurs :: matches checks the whole text. Use contains.
+  `s.replaceAll("\\s+", " ")` for several spaces
+py: Write `static boolean isUserName(String s)`: 3 to 12 signs, begins with a small letter, then small letters, digits or `_`. And `static String clean(String phone)`, which leaves only the digits of a phone number.
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(isUserName("ana_7") + " " + clean("+1 (561) 555-0100"));
+      }
+  }
+  ---
+  public class Main {
+      static boolean isUserName(String s) {
+          return s.matches("[a-z][a-z0-9_]{2,11}");
+      }
+
+      static String clean(String phone) {
+          return phone.replaceAll("\\D", "");
+      }
+
+      public static void main(String[] args) {
+          System.out.println(isUserName("ana_7") + " " + clean("+1 (561) 555-0100"));
+      }
+  }
+  ---
+  isUserName("ana") && isUserName("abcdefghijkl") :: 3 and 12 signs are allowed
+  !isUserName("an") && !isUserName("abcdefghijklm") && !isUserName("7ana") && !isUserName("Ana") :: Too short, too long, digit first, capital letter
+  clean("+1 (561) 555-0100").equals("15615550100") :: Only digits remain
+? Why is a regular expression for e-mail addresses best kept simple? | The real rules are so complicated that strict patterns refuse genuine addresses | Java does not allow the sign @ inside of a regular expression for texts | Long patterns are not compiled, but ignored without a message | Every address has exactly the same number of signs before the @ | Check for an @, and then send a message for confirmation.
+? What does `+` after `\\d` mean? | One or more of them | Exactly one of them | None or one | Add the digits | So an empty text does not fit.
+
+= Searching with Pattern and Matcher | Take parts out of a text.
+If you need the **parts**, take `Pattern` and `Matcher`. Parentheses form **groups**. With `(?<year>\\d{4})`, a group even has a name. `find()` goes from match to match.
+play: Take out the hour and the minute as well.
+  import java.util.regex.*;
+
+  public class Main {
+      static final Pattern LINE = Pattern.compile("(?<date>\\d{4}-\\d\\d-\\d\\d) (?<time>\\d\\d:\\d\\d) (?<level>[A-Z]+) (?<text>.*)");
+
+      public static void main(String[] args) {
+          String log = "2027-05-04 09:12 ERROR disk full\n2027-05-04 09:15 INFO cleaned up\nnonsense";
+          Matcher m = LINE.matcher(log);
+          while (m.find()) {
+              System.out.println(m.group("level") + " at " + m.group("time") + ": " + m.group("text"));
+          }
+      }
+  }
+match: What does the method do?
+  `matches()` = does the whole text fit?
+  `find()` = looks for the next place that fits
+  `group(1)` = the part in the first parentheses
+  `group()` = the whole match
+order: Work with a pattern.
+  Compile the pattern once, and store it as a constant
+  Create a matcher for the text
+  Call find or matches
+  Only if the answer is yes: read the groups
+out: What does this print?
+  var m = java.util.regex.Pattern.compile("(\\w)(\\d+)").matcher("a12 b7 cc");
+  while (m.find()) {
+      System.out.print(m.group(2) + m.group(1) + " ");
+  }
+  ---
+  a12 b7
+  12a 7b 0c
+  a1 b7
+  why: Group 1 is the letter, and group 2 are the digits. In cc there is no digit.
+spot: What goes wrong?
+  * `m.group(1)` without calling `find` or `matches` before :: IllegalStateException: No match found.
+  `if (m.matches()) { use(m.group(1)); }`
+  * `Pattern.compile(...)` inside a loop over a million lines :: Compiling is expensive. Do it once, outside.
+  `m.results().map(r -> r.group(1)).toList()`
+py: Write `static Map<String, String> params(String url)`. From `/search?q=tea&page=2` it takes the parts after the question mark: `{page=2, q=tea}`, sorted. Without parts, the map is empty. Names consist of `\w+`, and values of everything except `&`.
+  import java.util.*;
+  import java.util.regex.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(params("/search?q=tea&page=2"));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.regex.*;
+
+  public class Main {
+      static final Pattern PART = Pattern.compile("[?&](\\w+)=([^&]*)");
+
+      static Map<String, String> params(String url) {
+          Map<String, String> result = new TreeMap<>();
+          Matcher m = PART.matcher(url);
+          while (m.find()) {
+              result.put(m.group(1), m.group(2));
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(params("/search?q=tea&page=2"));
+      }
+  }
+  ---
+  params("/search?q=tea&page=2").toString().equals("{page=2, q=tea}") :: Two parts
+  params("/home").isEmpty() :: Without parts
+  params("/a?x=&y=1").toString().equals("{x=, y=1}") :: An empty value is allowed
+eval: What is the value?
+  Pattern.compile("[aeiou]").matcher("river").results().count() | 5 | true | 1
+  Pattern.compile("(\\d+)-(\\d+)").matcher("10-20").replaceAll("$2-$1") | "$2-$1" | "10-20" | "2010"
+  Pattern.matches("[a-c]+", "abcd") | true | 3 | "abc"
+sort: `contains` or a regular expression?
+  `contains`, `startsWith`, `split`: does the text contain “error”? ; does the line begin with #?
+  Regular expression: all dates in a text ; a part number of two letters and four digits
+? Why `[^&]*` and not `.*` for the value? | `.*` would swallow everything up to the end | `.*` does not match any letters at all | `[^&]*` is the only one that Java knows | Both mean the same, it is a matter of taste | Patterns take as much as they can. This is called greedy.
+? When should you use no regular expression? | For nested structures such as HTML or JSON | For dates and times of day in any language | For texts with more than one line | For texts with digits | For these, there are parsers.
+
+= Look back: text | Read a small format of your own.
+> A file with settings: `name = value`, lines with `#` are comments, and `[section]` begins a section.
+play: Add: if a value is in quotes, they are removed.
+  import java.util.*;
+  import java.util.regex.*;
+
+  public class Main {
+      static Map<String, String> read(String text) {
+          Map<String, String> result = new LinkedHashMap<>();
+          String section = "";
+          for (String line : text.lines().map(String::strip).toList()) {
+              if (line.isEmpty() || line.startsWith("#")) {
+                  continue;
+              }
+              if (line.matches("\\[\\w+]")) {
+                  section = line.substring(1, line.length() - 1) + ".";
+                  continue;
+              }
+              String[] p = line.split("\\s*=\\s*", 2);
+              if (p.length < 2) {
+                  throw new IllegalArgumentException("Not understood: " + line);
+              }
+              result.put(section + p[0], p[1]);
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(read("""
+              # the shop
+              title = Green Basket
+              [db]
+              host = localhost
+              url = a=b
+              """));
+      }
+  }
+match: Why this detail?
+  `split("\\s*=\\s*", 2)` = a value may itself contain an equals sign
+  `strip` at the beginning = spaces in front do not matter
+  an exception with the line = the user finds the mistake
+  `LinkedHashMap` = the order of the file is kept
+spot: Which lines should the program refuse?
+  `title = tea`
+  * `title tea` :: No equals sign.
+  * `[db` :: The bracket is not closed.
+  `# title tea`
+py: Write `static List<String> csv(String line)`. Commas separate fields. A field in double quotes may contain commas, and the quotes disappear: `tea,"large, blue",5` gives three fields.
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(csv("tea,\"large, blue\",5"));
+      }
+  }
+  ---
+  import java.util.*;
+
+  public class Main {
+      static List<String> csv(String line) {
+          List<String> fields = new ArrayList<>();
+          StringBuilder field = new StringBuilder();
+          boolean quoted = false;
+          for (char c : line.toCharArray()) {
+              if (c == '"') {
+                  quoted = !quoted;
+              } else if (c == ',' && !quoted) {
+                  fields.add(field.toString());
+                  field.setLength(0);
+              } else {
+                  field.append(c);
+              }
+          }
+          fields.add(field.toString());
+          return fields;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(csv("tea,\"large, blue\",5"));
+      }
+  }
+  ---
+  csv("tea,\"large, blue\",5").equals(List.of("tea", "large, blue", "5")) :: A comma inside quotes does not separate
+  csv("a,,b").equals(List.of("a", "", "b")) :: Empty fields stay
+  csv("").equals(List.of("")) && csv("x").equals(List.of("x")) :: One field
+sort: What do you take?
+  `split`: simple lists without quotes
+  A loop over the characters: fields in quotes
+  A finished library: large CSV files from strangers
+eval: What is the value?
+  "a=b=c".split("=", 2)[1] | "b" | "a" | "c"
+  "  x ".strip().length() | 4 | 0 | 2
+  "Tea".chars().filter(Character::isUpperCase).count() | 3 | 2 | "T"
+  "a\nb\n".lines().count() | 3 | 4 | 1
+? What belongs in an error message when reading a text? | The line, and what was expected | The word “error” in capital letters | The name of the programmer | The whole file once more | Then the user can repair it himself.
+? Why no regular expression for CSV with quotes? | It soon becomes longer and less readable than the loop | Commas are not allowed in regular expressions in Java | Regular expressions can handle only one line at a time | Quotes cannot be written inside a Java text at all | It is possible, but hardly anybody can change it later.
+
+= Reading and writing files | Keep data beyond the end of the program.
+`Path` names a file, and `Files` works with it. On this page, files live in a small storage that exists **only while the program runs**. On your computer, the same program works with real files.
+play: Append a fourth line. Then read a file that does not exist.
+  import java.io.IOException;
+  import java.nio.file.*;
+  import java.util.*;
+
+  public class Main {
+      public static void main(String[] args) throws IOException {
+          Path file = Path.of("list.txt");
+          Files.writeString(file, "tea\ncup\n");
+          Files.writeString(file, "oats\n", StandardOpenOption.APPEND);
+          List<String> lines = Files.readAllLines(file);
+          System.out.println(lines.size() + " lines: " + lines);
+          System.out.println(Files.exists(file) + ", " + Files.size(file) + " bytes");
+      }
+  }
+match: What does it do?
+  `Files.readString(p)` = reads the whole file as one text
+  `Files.readAllLines(p)` = reads the file as a list of lines
+  `Files.writeString(p, s)` = writes a text, and replaces the old content
+  `Files.write(p, lines)` = writes a list, one line for each element
+order: Change a file safely.
+  Read the file
+  Change the content in memory
+  Write the result into a new file next to it
+  Rename the new file to the old name
+spot: Where is there danger?
+  * `Files.writeString(p, s)` for a log :: The old content is gone. Use APPEND.
+  `Files.writeString(p, s, StandardOpenOption.CREATE, StandardOpenOption.APPEND)`
+  * `Path.of("C:\\Users\\ana\\list.txt")` in the program :: It works on one computer only. Use a relative path or a setting.
+  * `Files.readString(p)` with a file of 20 gigabytes :: It does not fit into memory. Read line by line.
+py: Write `static int addAll(Path list, List<String> items) throws IOException`. It appends those items that are not yet in the file, each on a line of its own, and returns how many were added. If the file does not exist, it is created.
+  import java.io.IOException;
+  import java.nio.file.*;
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) throws IOException {
+          Path p = Path.of("shop.txt");
+          System.out.println(addAll(p, List.of("tea", "cup")) + " " + addAll(p, List.of("cup", "oats")));
+          System.out.println(Files.readAllLines(p));
+      }
+  }
+  ---
+  import java.io.IOException;
+  import java.nio.file.*;
+  import java.util.*;
+
+  public class Main {
+      static int addAll(Path list, List<String> items) throws IOException {
+          Set<String> known = new LinkedHashSet<>(Files.exists(list) ? Files.readAllLines(list) : List.of());
+          int before = known.size();
+          known.addAll(items);
+          Files.write(list, known);
+          return known.size() - before;
+      }
+
+      public static void main(String[] args) throws IOException {
+          Path p = Path.of("shop.txt");
+          System.out.println(addAll(p, List.of("tea", "cup")) + " " + addAll(p, List.of("cup", "oats")));
+          System.out.println(Files.readAllLines(p));
+      }
+  }
+  ---
+  out.equals("2 1\n[tea, cup, oats]\n") :: Only new items are added
+  test("a", "a").equals("1[a]") :: The same item twice in one call counts once
+  test().equals("0[]") :: No items
+  ---
+  class Probe { static String test(String... i) throws Exception { Path p = Path.of("t.txt"); return addAll(p, List.of(i)) + "" + Files.readAllLines(p); } }
+sort: What belongs in a file, and what does not?
+  In a file: settings ; exported tables ; the log
+  Better elsewhere: passwords in plain text ; data that 50 users change at the same time
+? Why do the methods of `Files` announce an `IOException`? | The disk, the rights or the file may fail at any time | Files are always much slower than the memory of a computer | Java does not know the names of the files beforehand | The exception is only needed on old operating systems | So the compiler forces you to think about it.
+? Where is the file with `Path.of("list.txt")`? | In the folder from which the program was started | Always on the desktop of the user | In the folder in which Java has been installed | In the first folder that contains a list.txt | This is called a relative path.
+
+= Folders and paths | Find your way in a file system.
+Build paths with `resolve`, and never by joining texts with slashes. `Files.list` shows a folder, and `Files.walk` goes into all subfolders. Both give a stream that you close with try-with-resources.
+play: Let it list only the files that end in `.txt`.
+  import java.io.IOException;
+  import java.nio.file.*;
+  import java.util.stream.*;
+
+  public class Main {
+      public static void main(String[] args) throws IOException {
+          Path root = Path.of("project");
+          Files.createDirectories(root.resolve("docs/old"));
+          Files.writeString(root.resolve("readme.md"), "hello");
+          Files.writeString(root.resolve("docs/plan.txt"), "step 1");
+          Files.writeString(root.resolve("docs/old/plan.txt"), "step 0");
+          try (Stream<Path> all = Files.walk(root)) {
+              all.filter(Files::isRegularFile).sorted().forEach(System.out::println);
+          }
+      }
+  }
+eval: What is the value?
+  Path.of("a/b/c.txt").getFileName().toString() | "a/b" | "c" | ".txt"
+  Path.of("a/b/c.txt").getParent().toString() | "c.txt" | "a" | "b"
+  Path.of("a").resolve("b.txt").toString() | "ab.txt" | "b.txt" | "a.b.txt"
+  Path.of("a/b/../c").normalize().toString() | "a/b/c" | "a/b/../c" | "c"
+  Path.of("x/notes.txt").toString().endsWith(".txt") | false | "x" | ".txt"
+match: What do you need?
+  create a folder with everything above it = `Files.createDirectories(p)`
+  only the direct content of a folder = `Files.list(p)`
+  everything below as well = `Files.walk(p)`
+  move or rename = `Files.move(a, b)`
+spot: What is not good?
+  `dir.resolve(name)`
+  * `dir + "/" + name` :: Errors with double or missing slashes. Use resolve.
+  * `Files.walk(p).filter(...)` without try :: The folder stays open.
+  * `dir.resolve(nameFromTheUser)` without a check :: With “../” it leads out of the folder. Compare the normalized path with the folder.
+py: Write `static Map<String, Integer> countByEnding(Path root) throws IOException`: how many files are there for each ending (the part after the last point, in small letters, and `-` without a point), sorted?
+  import java.io.IOException;
+  import java.nio.file.*;
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+
+      public static void main(String[] args) throws IOException {
+          Files.createDirectories(Path.of("p/q"));
+          Files.writeString(Path.of("p/a.txt"), "");
+          Files.writeString(Path.of("p/q/b.TXT"), "");
+          Files.writeString(Path.of("p/Makefile"), "");
+          System.out.println(countByEnding(Path.of("p")));
+      }
+  }
+  ---
+  import java.io.IOException;
+  import java.nio.file.*;
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+      static Map<String, Integer> countByEnding(Path root) throws IOException {
+          try (Stream<Path> all = Files.walk(root)) {
+              return all.filter(Files::isRegularFile)
+                  .map(p -> p.getFileName().toString())
+                  .map(n -> n.contains(".") ? n.substring(n.lastIndexOf('.') + 1).toLowerCase() : "-")
+                  .collect(Collectors.toMap(e -> e, e -> 1, Integer::sum, TreeMap::new));
+          }
+      }
+
+      public static void main(String[] args) throws IOException {
+          Files.createDirectories(Path.of("p/q"));
+          Files.writeString(Path.of("p/a.txt"), "");
+          Files.writeString(Path.of("p/q/b.TXT"), "");
+          Files.writeString(Path.of("p/Makefile"), "");
+          System.out.println(countByEnding(Path.of("p")));
+      }
+  }
+  ---
+  out.trim().equals("{-=1, txt=2}") :: Subfolders and capital letters
+  test("a.tar.gz", "b.gz").equals("{gz=2}") :: Only the last ending counts
+  test().equals("{}") :: An empty folder
+  ---
+  class Probe { static String test(String... names) throws Exception { Path d = Path.of("t"); Files.createDirectories(d); for (String n : names) Files.writeString(d.resolve(n), "x"); return countByEnding(d).toString(); } }
+sort: Absolute or relative?
+  Absolute: `/home/ana/list.txt`
+  Relative: `docs/plan.txt` ; `../list.txt` ; `list.txt`
+? `Files.delete(folder)` stops with a `DirectoryNotEmptyException`. Why? | A folder must be empty before it can be deleted | Folders can be deleted only by the administrator | The folder is being used by another program now | The name of the folder contains a space | So nobody deletes a whole tree by mistake.
+? Why does `Files.walk` need try-with-resources? | The stream holds the folder open until it is closed | The files would otherwise be deleted after reading | Streams without a try are not allowed in Java at all | Otherwise the subfolders would be left out of it | Thousands of open folders at some point stop the program.
+
+= Large files, line by line | Read what does not fit into memory.
+`Files.lines` and `BufferedReader` read **one line at a time**. So a program with little memory can read a file of any size. To write piece by piece, use a `BufferedWriter`.
+play: Let it also count the lines with INFO.
+  import java.io.*;
+  import java.nio.file.*;
+  import java.util.stream.*;
+
+  public class Main {
+      public static void main(String[] args) throws IOException {
+          Path log = Path.of("app.log");
+          try (BufferedWriter w = Files.newBufferedWriter(log)) {
+              for (int i = 1; i <= 1000; i++) {
+                  w.write(i % 100 == 0 ? "ERROR number " + i : "INFO number " + i);
+                  w.newLine();
+              }
+          }
+          try (Stream<String> lines = Files.lines(log)) {
+              System.out.println(lines.filter(l -> l.startsWith("ERROR")).count());
+          }
+          try (BufferedReader r = Files.newBufferedReader(log)) {
+              System.out.println(r.readLine());
+              System.out.println(r.readLine());
+          }
+      }
+  }
+match: Which tool fits?
+  a small file, everything at once = `Files.readString`
+  a huge log, only the errors = `Files.lines` with `filter`
+  reading line by line, with conditions of your own = `BufferedReader`
+  writing a million lines = `BufferedWriter`
+order: The usual loop with a `BufferedReader`.
+  Open it with try-with-resources
+  Read a line, and store it in a variable
+  Stop if it is null
+  Work on the line
+  Go back to reading the next line
+spot: What is wrong?
+  `while ((line = r.readLine()) != null) { use(line); }`
+  * `while (r.readLine() != null) { use(r.readLine()); }` :: Two lines are read each time, and every second one is lost.
+  * `w.write("x")` without `close` :: What is still in the buffer is never written.
+  `try (BufferedWriter w = Files.newBufferedWriter(p)) { ... }`
+py: Write `static void errorsOnly(Path in, Path out) throws IOException`. It copies all lines with `ERROR` into the file `out`, each with its line number in front: `3: ERROR disk full`.
+  import java.io.*;
+  import java.nio.file.*;
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) throws IOException {
+          Files.write(Path.of("a.log"), List.of("INFO start", "INFO x", "ERROR disk full"));
+          errorsOnly(Path.of("a.log"), Path.of("b.log"));
+          System.out.print(Files.readString(Path.of("b.log")));
+      }
+  }
+  ---
+  import java.io.*;
+  import java.nio.file.*;
+  import java.util.*;
+
+  public class Main {
+      static void errorsOnly(Path in, Path out) throws IOException {
+          try (BufferedReader r = Files.newBufferedReader(in); BufferedWriter w = Files.newBufferedWriter(out)) {
+              String line;
+              for (int n = 1; (line = r.readLine()) != null; n++) {
+                  if (line.contains("ERROR")) {
+                      w.write(n + ": " + line);
+                      w.newLine();
+                  }
+              }
+          }
+      }
+
+      public static void main(String[] args) throws IOException {
+          Files.write(Path.of("a.log"), List.of("INFO start", "INFO x", "ERROR disk full"));
+          errorsOnly(Path.of("a.log"), Path.of("b.log"));
+          System.out.print(Files.readString(Path.of("b.log")));
+      }
+  }
+  ---
+  out.equals("3: ERROR disk full\n") :: The line with its number
+  test("ERROR a", "x", "ERROR b").equals("1: ERROR a\n3: ERROR b\n") :: Several errors
+  test("x").equals("") :: No errors, an empty file
+  ---
+  class Probe { static String test(String... l) throws Exception { Files.write(Path.of("i"), List.of(l)); errorsOnly(Path.of("i"), Path.of("o")); return Files.readString(Path.of("o")); } }
+sort: What happens with a file of 50 gigabytes and 1 gigabyte of memory?
+  Works: `Files.lines(p).count()` ; a loop with `readLine`
+  Stops with an error: `Files.readAllLines(p)` ; `Files.readString(p)`
+? Why does a “buffered” writer write faster? | It collects small pieces, and writes them together | It leaves out the spaces between the words | It writes into two files at the same time | It compresses the whole text before writing any of it | Each access to the disk costs time, whether for 1 or 8,000 bytes.
+? What is a charset, such as UTF-8? | The rule for turning characters into bytes | The font in which the file is displayed on the screen | The maximum length of a line in the file | The password of an encrypted file | Java uses UTF-8 here by default. Old files may be written differently.
+
+= Objects to files and back | Store your data in a form that lasts.
+Your objects live in memory. To store them, you turn them into text: lines with separators, or **JSON**. Reading back is the more difficult half, because the file may be damaged, or come from an older version.
+play: Put a wrong line into the file. What should happen with the others?
+  import java.io.IOException;
+  import java.nio.file.*;
+  import java.util.*;
+
+  public class Main {
+      record Task(String title, boolean done) {
+          String toLine() {
+              return (done ? "x" : " ") + "|" + title;
+          }
+
+          static Task fromLine(String line) {
+              if (!line.matches("[x ]\\|.+")) {
+                  throw new IllegalArgumentException("Not a task: " + line);
+              }
+              return new Task(line.substring(2), line.charAt(0) == 'x');
+          }
+      }
+
+      public static void main(String[] args) throws IOException {
+          Path file = Path.of("tasks.txt");
+          List<Task> tasks = List.of(new Task("buy tea", true), new Task("call Ben", false));
+          Files.write(file, tasks.stream().map(Task::toLine).toList());
+          List<Task> again = Files.readAllLines(file).stream().map(Task::fromLine).toList();
+          System.out.println(again);
+          System.out.println(again.equals(tasks));
+      }
+  }
+order: There and back.
+  Turn each object into a line
+  Write the lines
+  Read the lines
+  Check each line
+  Turn it into an object
+match: Which form suits it?
+  a table for a spreadsheet = CSV
+  nested data for other programs = JSON
+  a few settings that people change by hand = `name = value`
+  many data that are searched and changed = a database
+spot: What should you think of?
+  * What if the title contains a `|`? :: With split at every |, the title would be cut. Separate only at the first one.
+  * What if the program crashes while writing? :: Write into a new file, and then rename it.
+  What if the file is called tasks2.txt?
+  * What if the next version has one more field? :: Write a version number into the first line.
+py: JSON for a simple object. Write `static String toJson(Map<String, Object> m)`: texts in double quotes, where `"` and `\` inside get a backslash in front, numbers and truth values without quotes: `{"name":"Ana","age":31}`. The order is that of the map.
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          Map<String, Object> m = new LinkedHashMap<>();
+          m.put("name", "Ana");
+          m.put("age", 31);
+          System.out.println(toJson(m));
+      }
+  }
+  ---
+  import java.util.*;
+  import java.util.stream.*;
+
+  public class Main {
+      static String quote(String s) {
+          return "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\"";
+      }
+
+      static String toJson(Map<String, Object> m) {
+          return m.entrySet().stream()
+              .map(e -> quote(e.getKey()) + ":" + (e.getValue() instanceof String s ? quote(s) : e.getValue()))
+              .collect(Collectors.joining(",", "{", "}"));
+      }
+
+      public static void main(String[] args) {
+          Map<String, Object> m = new LinkedHashMap<>();
+          m.put("name", "Ana");
+          m.put("age", 31);
+          System.out.println(toJson(m));
+      }
+  }
+  ---
+  out.trim().equals("{\"name\":\"Ana\",\"age\":31}") :: The example
+  toJson(Map.of("a", "say \"hi\"")).equals("{\"a\":\"say \\\"hi\\\"\"}") :: Quotes inside the text
+  toJson(Map.of("p", "c:\\x")).equals("{\"p\":\"c:\\\\x\"}") :: Backslashes inside the text
+  toJson(Map.of()).equals("{}") && toJson(Map.of("t", true)).equals("{\"t\":true}") :: An empty map, and a truth value
+sort: In real projects: by yourself or with a library?
+  By yourself: five settings in a small tool
+  With a library such as Jackson: reading JSON from strangers ; objects with lists and dates
+? What is the best test for storing and reading? | Writing and reading back gives equal objects | The file that is written is as small as possible | The file can be opened in the browser | The program prints no message | Try it with unusual texts: empty, with quotes, with several lines.
+? Should the program stop if line 7 of 1,000 is damaged? | Report the line, and decide on purpose what should happen | Always stop, and delete the whole file so that nobody uses it | Never report it, because users do not understand it | Yes, since damaged lines are contagious for the others | For a bank other rules hold than for a shopping list.
+
+= Look back: files | Build a small diary on the command line.
+play: Add the command `find WORD`.
+  in: add 2027-05-04 First day at the lake ; add 2027-05-05 Rain, read a book ; list ; count ; quit
+  import java.io.IOException;
+  import java.nio.file.*;
+  import java.util.*;
+
+  public class Main {
+      static final Path FILE = Path.of("diary.txt");
+
+      static void add(String entry) throws IOException {
+          if (!entry.matches("\\d{4}-\\d\\d-\\d\\d .+")) {
+              System.out.println("Please write: add YYYY-MM-DD text");
+              return;
+          }
+          Files.writeString(FILE, entry + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+      }
+
+      static List<String> all() throws IOException {
+          return Files.exists(FILE) ? Files.readAllLines(FILE) : List.of();
+      }
+
+      public static void main(String[] args) throws IOException {
+          Scanner in = new Scanner(System.in);
+          while (in.hasNextLine()) {
+              String[] p = in.nextLine().strip().split(" ", 2);
+              switch (p[0]) {
+                  case "add" -> add(p.length > 1 ? p[1] : "");
+                  case "list" -> all().stream().sorted().forEach(System.out::println);
+                  case "count" -> System.out.println(all().size() + " entries");
+                  case "quit" -> { return; }
+                  default -> System.out.println("Commands: add, list, count, quit");
+              }
+          }
+      }
+  }
+match: Which part has which task?
+  `add` = checks the entry and appends it
+  `all` = reads, and copes with a missing file
+  `main` = understands the commands
+  `FILE` = the only place with the name of the file
+py: Write the class `Counter` with a constructor for a `Path`, `int next()`, which returns the next number (beginning with 1) and stores it in the file. A new `Counter` with the same file goes on counting. If the content is no number, it begins again with 1. An `IOException` becomes an `UncheckedIOException`.
+  import java.io.*;
+  import java.nio.file.*;
+
+  // your class here
+
+  public class Main {
+      public static void main(String[] args) {
+          Counter c = new Counter(Path.of("n.txt"));
+          System.out.println(c.next() + " " + c.next() + " " + new Counter(Path.of("n.txt")).next());
+      }
+  }
+  ---
+  import java.io.*;
+  import java.nio.file.*;
+
+  class Counter {
+      private final Path file;
+
+      Counter(Path file) {
+          this.file = file;
+      }
+
+      int next() {
+          try {
+              String old = Files.exists(file) ? Files.readString(file).strip() : "0";
+              int n = (old.matches("\\d{1,9}") ? Integer.parseInt(old) : 0) + 1;
+              Files.writeString(file, "" + n);
+              return n;
+          } catch (IOException e) {
+              throw new UncheckedIOException(e);
+          }
+      }
+  }
+
+  public class Main {
+      public static void main(String[] args) {
+          Counter c = new Counter(Path.of("n.txt"));
+          System.out.println(c.next() + " " + c.next() + " " + new Counter(Path.of("n.txt")).next());
+      }
+  }
+  ---
+  out.trim().equals("1 2 3") :: The number is kept in the file
+  after("41") == 42 && after("41\n") == 42 :: It goes on from the content
+  after("hello") == 1 && after("") == 1 :: Damaged content begins again
+  ---
+  class Probe { static int after(String s) throws Exception { Path p = Path.of("x.txt"); Files.writeString(p, s); return new Counter(p).next(); } }
+spot: What should be improved in this program for real use?
+  `static final Path FILE = Path.of("diary.txt");`
+  * Two people use the same file at the same time. :: Entries can be lost. Then a database is right.
+  * There is no copy of the file. :: A backup belongs to it.
+  * An entry can contain `\n`. :: Here the input is one line, but other ways in could break the format.
+sort: Which exception is it?
+  `NoSuchFileException`: reading `diary.txt` before the first entry
+  `FileAlreadyExistsException`: `Files.createDirectory` for the second time
+  `DirectoryNotEmptyException`: deleting a folder with files
+? Why does `all()` check whether the file exists? | At the first start, there is no diary yet | Java deletes files that are not used | Reading is not allowed without this check | The file could be too large | An empty diary is no error.
+? Which part would you test first? | `add` with correct and wrong entries | The name of the constant FILE, and its type | The class Scanner from the library | The word quit | The rules are there, and there mistakes happen.
+
+= Dates | Calculate with days correctly.
+Never calculate with dates by hand: months have different lengths, and there are leap years. `LocalDate` can do it. Like a String, it never changes: `plusDays` gives a new date.
+play: On what day of the week were you born? And how many days ago was that?
+  import java.time.*;
+  import java.time.temporal.ChronoUnit;
+
+  public class Main {
+      public static void main(String[] args) {
+          LocalDate start = LocalDate.of(2027, 1, 31);
+          System.out.println(start.plusMonths(1));
+          System.out.println(start.plusDays(30));
+          System.out.println(start.getDayOfWeek());
+          System.out.println(ChronoUnit.DAYS.between(start, LocalDate.of(2027, 12, 31)));
+          System.out.println(start.isBefore(LocalDate.parse("2027-02-01")));
+          System.out.println(Period.between(LocalDate.of(1990, 5, 20), start));
+      }
+  }
+eval: What is the value?
+  LocalDate.of(2028, 2, 28).plusDays(1).toString() | "2028-03-01" | "2028-02-28" | "2028-2-29"
+  LocalDate.of(2027, 3, 31).minusMonths(1).toString() | "2027-02-31" | "2027-03-01" | "2027-03-03"
+  LocalDate.of(2027, 5, 1).isAfter(LocalDate.of(2027, 5, 1)) | true | 0 | null
+  LocalDate.of(2100, 1, 1).isLeapYear() | true | 2100 | 366
+  LocalDate.of(2027, 2, 10).lengthOfMonth() | 29 | 10 | 30
+match: What does the class stand for?
+  `LocalDate` = a day without a time
+  `LocalTime` = a time of day without a date
+  `Period` = a span in years, months and days
+  `DayOfWeek` = Monday to Sunday
+spot: What does not work as intended?
+  * `date.plusDays(7);` alone on a line :: The result is lost. date = date.plusDays(7);
+  `LocalDate due = date.plusWeeks(2);`
+  * `LocalDate.of(2027, 2, 30)` :: DateTimeException: this day does not exist.
+  * `if (a == b)` with two dates :: Compare with equals, isBefore and isAfter.
+py: Write `static int age(LocalDate born, LocalDate today)` in full years. And `static LocalDate nextWorkday(LocalDate d)`: the next day that is neither a Saturday nor a Sunday.
+  import java.time.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(age(LocalDate.of(1990, 5, 20), LocalDate.of(2027, 5, 19)));
+          System.out.println(nextWorkday(LocalDate.of(2027, 5, 7)));
+      }
+  }
+  ---
+  import java.time.*;
+
+  public class Main {
+      static int age(LocalDate born, LocalDate today) {
+          return Period.between(born, today).getYears();
+      }
+
+      static LocalDate nextWorkday(LocalDate d) {
+          LocalDate next = d.plusDays(1);
+          while (next.getDayOfWeek() == DayOfWeek.SATURDAY || next.getDayOfWeek() == DayOfWeek.SUNDAY) {
+              next = next.plusDays(1);
+          }
+          return next;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(age(LocalDate.of(1990, 5, 20), LocalDate.of(2027, 5, 19)));
+          System.out.println(nextWorkday(LocalDate.of(2027, 5, 7)));
+      }
+  }
+  ---
+  age(LocalDate.of(1990, 5, 20), LocalDate.of(2027, 5, 19)) == 36 && age(LocalDate.of(1990, 5, 20), LocalDate.of(2027, 5, 20)) == 37 :: One day makes the difference
+  nextWorkday(LocalDate.of(2027, 5, 7)).equals(LocalDate.of(2027, 5, 10)) :: After Friday comes Monday
+  nextWorkday(LocalDate.of(2027, 5, 10)).equals(LocalDate.of(2027, 5, 11)) :: After Monday comes Tuesday
+sort: `Period` or a number of days?
+  `Period`: “one month from now” ; an age in years
+  Days: “within 14 days” ; how many nights at the hotel
+? Why not simply calculate `days / 365` for an age? | Leap years make the result wrong around the birthday | The division of two whole numbers is not allowed | 365 is too large for the type int in Java | The result would be negative for people who are older | At 40 years, it is about ten days off.
+? January 31 plus one month gives February 28. What does Java do? | It takes the last day that exists in this month | It throws an exception, since there is no such day | It goes on to March 3 by itself | It gives the date as null | So “plus one month, minus one month” does not always lead back.
+
+= Times and durations | Measure spans, and add them.
+`LocalTime` is a time of day, `LocalDateTime` a day with a time. A `Duration` is an exact span in hours, minutes and seconds. After midnight, `LocalTime` begins again at 00:00.
+play: The night shift begins at 22:30 and ends at 06:15. How long is it? Use LocalDateTime.
+  import java.time.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          LocalTime a = LocalTime.of(9, 15), b = LocalTime.parse("17:40");
+          Duration d = Duration.between(a, b);
+          System.out.println(d);
+          System.out.println(d.toHours() + " h " + d.toMinutesPart() + " min");
+          System.out.println(a.plusHours(20));
+          LocalDateTime x = LocalDateTime.of(2027, 5, 4, 22, 30);
+          System.out.println(x.plusHours(8));
+      }
+  }
+eval: What is the value?
+  LocalTime.of(23, 50).plusMinutes(20).toString() | "24:10" | "23:70" | "00:20"
+  Duration.ofMinutes(135).toHours() | 2.25 | 135 | 3
+  Duration.ofMinutes(135).toMinutesPart() | 135 | 2 | 25
+  Duration.ofSeconds(90).toString() | "90S" | "1:30" | "PT90S"
+  Duration.between(LocalTime.of(10, 0), LocalTime.of(9, 30)).isNegative() | false | 30 | null
+match: `Period` or `Duration`, and why?
+  “the cake needs 45 minutes” = `Duration`, an exact span
+  “the contract runs for 6 months” = `Period`, months of different length
+  “the flight takes 9 hours” = `Duration`, independent of the calendar
+  “40 years old” = `Period`, by the calendar
+out: What does this print?
+  LocalDateTime t = LocalDateTime.of(2027, 12, 31, 23, 30);
+  System.out.println(t.plusMinutes(45));
+  System.out.println(t.toLocalDate().plusDays(1).getYear());
+  ---
+  2027-12-31T24:15
+  2027
+  ---
+  2027-12-31T00:15
+  2028
+  why: 45 minutes later it is the next year: 2028-01-01T00:15.
+spot: Where is a trap?
+  * `Duration.between(LocalTime.of(22, 0), LocalTime.of(6, 0))` for a night shift :: It gives minus 16 hours. Times of day do not know the next day.
+  `Duration.between(startDateTime, endDateTime)`
+  * `d.toMinutes()` for the minutes next to the hours :: It gives all the minutes. toMinutesPart gives the rest.
+  `d.plus(Duration.ofMinutes(5))`
+py: Write `static String worked(List<String> shifts)`. Each shift looks like `22:30-06:15`. If the end is before the beginning, it is on the next day. Return the sum as `H:MM`.
+  import java.time.*;
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(worked(List.of("09:00-12:30", "22:30-06:15")));
+      }
+  }
+  ---
+  import java.time.*;
+  import java.util.*;
+
+  public class Main {
+      static String worked(List<String> shifts) {
+          Duration sum = Duration.ZERO;
+          for (String s : shifts) {
+              String[] p = s.split("-");
+              Duration d = Duration.between(LocalTime.parse(p[0]), LocalTime.parse(p[1]));
+              sum = sum.plus(d.isNegative() ? d.plusHours(24) : d);
+          }
+          return "%d:%02d".formatted(sum.toHours(), sum.toMinutesPart());
+      }
+
+      public static void main(String[] args) {
+          System.out.println(worked(List.of("09:00-12:30", "22:30-06:15")));
+      }
+  }
+  ---
+  worked(List.of("09:00-12:30", "22:30-06:15")).equals("11:15") :: A day shift and a night shift
+  worked(List.of()).equals("0:00") :: No shifts
+  worked(Collections.nCopies(5, "08:00-16:00")).equals("40:00") :: More than 24 hours are counted on
+sort: Which class do you take?
+  `LocalTime`: the store opens at 9
+  `LocalDateTime`: appointment on May 4 at 3 p.m.
+  `Duration`: the film lasts 110 minutes
+  `LocalDate`: date of birth
+? What does `PT7H45M` mean? | A duration of 7 hours and 45 minutes | The time of day, a quarter to eight in the morning | 7 months and 45 days from now on | A package with the number 745 | This is how Java writes a Duration. It is an international norm, ISO 8601.
+? How do you measure how long a piece of code takes? | Take the time before and after, and form the difference | Count the lines, and multiply by the speed of the computer | Look at the clock on the wall while the program is running | Use `LocalDate.now()` before and after the piece of code | For exact measurements: System.nanoTime(), and many repetitions.
+
+= Time zones and formats | Show times for people, store them for computers.
+9 a.m. in New York is not 9 a.m. in Karachi. An **Instant** is a point in time for the whole world. A **ZonedDateTime** shows it with a place. Rule: store Instants, and show them in the user's zone. For display, `DateTimeFormatter` writes the date as you like.
+play: Show the meeting for Tokyo (`Asia/Tokyo`) too, and change the pattern.
+  import java.time.*;
+  import java.time.format.DateTimeFormatter;
+
+  public class Main {
+      public static void main(String[] args) {
+          DateTimeFormatter f = DateTimeFormatter.ofPattern("EEE, MMM d, h:mm a");
+          ZonedDateTime meeting = ZonedDateTime.of(LocalDateTime.of(2027, 5, 4, 9, 0), ZoneId.of("America/New_York"));
+          System.out.println(meeting.toInstant());
+          for (String z : new String[]{"America/New_York", "Europe/Berlin", "Asia/Karachi"}) {
+              System.out.println(z + ": " + meeting.withZoneSameInstant(ZoneId.of(z)).format(f));
+          }
+          System.out.println(LocalDate.parse("24/12/2027", DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+      }
+  }
+match: What does the letter in the pattern stand for?
+  `yyyy` = the year
+  `MM` = the month with two digits
+  `mm` = the minutes
+  `EEEE` = the day of the week, written out
+sort: What do you store, and what do you show?
+  Store: an `Instant` ; `2027-05-04` for a birthday
+  Show: “Tue, May 4, 9:00 AM” ; “yesterday”
+spot: Where is the mistake?
+  `DateTimeFormatter.ofPattern("yyyy-MM-dd")`
+  * `DateTimeFormatter.ofPattern("yyyy-mm-dd")` :: mm are the minutes. For a LocalDate, that is an exception.
+  * `date.format(DateTimeFormatter.ofPattern("HH:mm"))` with a `LocalDate` :: A day has no hours.
+  * “I add six hours, then it is the time in Berlin.” :: Because of daylight saving time, the difference is not always the same.
+out: What does this print?
+  var ny = ZoneId.of("America/New_York");
+  var t = ZonedDateTime.of(LocalDateTime.of(2027, 3, 13, 9, 0), ny);
+  System.out.println(Duration.between(t, t.plusDays(1)).toHours());
+  ---
+  24
+  25
+  9
+  why: In this night, the clocks go forward one hour in New York. So the day has only 23 hours.
+py: Write `static String range(LocalDate a, LocalDate b)`: `May 4–9, 2027` in the same month, `May 30 – Jun 2, 2027` in the same year, and otherwise `Dec 30, 2027 – Jan 2, 2028`. Use the long dash `–`.
+  import java.time.*;
+  import java.time.format.DateTimeFormatter;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(range(LocalDate.of(2027, 5, 4), LocalDate.of(2027, 5, 9)));
+      }
+  }
+  ---
+  import java.time.*;
+  import java.time.format.DateTimeFormatter;
+
+  public class Main {
+      static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("MMM d"), FULL = DateTimeFormatter.ofPattern("MMM d, yyyy");
+
+      static String range(LocalDate a, LocalDate b) {
+          if (a.getYear() != b.getYear()) {
+              return a.format(FULL) + " – " + b.format(FULL);
+          }
+          if (a.getMonth() != b.getMonth()) {
+              return a.format(DAY) + " – " + b.format(FULL);
+          }
+          return a.format(DAY) + "–" + b.getDayOfMonth() + ", " + b.getYear();
+      }
+
+      public static void main(String[] args) {
+          System.out.println(range(LocalDate.of(2027, 5, 4), LocalDate.of(2027, 5, 9)));
+      }
+  }
+  ---
+  range(LocalDate.of(2027, 5, 4), LocalDate.of(2027, 5, 9)).equals("May 4–9, 2027") :: The same month
+  range(LocalDate.of(2027, 5, 30), LocalDate.of(2027, 6, 2)).equals("May 30 – Jun 2, 2027") :: The same year
+  range(LocalDate.of(2027, 12, 30), LocalDate.of(2028, 1, 2)).equals("Dec 30, 2027 – Jan 2, 2028") :: Two years
+? Why store an Instant, and not “9:00”? | 9:00 without a place is a different moment everywhere | An Instant takes up less room on the screen of a phone | 9:00 cannot be sorted in any programming language | The user prefers to read an Instant | The zone is added only when it is displayed.
+? When is a `LocalDate` without a zone right? | For a birthday or a public holiday | For the start of a video conference | For the time of a payment | For an entry in a log | It is the same day, wherever you are.
+
+= Exact amounts of money | Calculate with cents, or with BigDecimal.
+`0.1 + 0.2` is `0.30000000000000004` with `double`. That is unusable for money. Either calculate with whole cents, or with **BigDecimal**. And always say **how** you round.
+play: Replace `HALF_UP` by `DOWN` and by `HALF_EVEN`.
+  import java.math.*;
+
+  public class Main {
+      public static void main(String[] args) {
+          System.out.println(0.1 + 0.2);
+          System.out.println(new BigDecimal("0.1").add(new BigDecimal("0.2")));
+          BigDecimal net = new BigDecimal("19.99");
+          BigDecimal tax = net.multiply(new BigDecimal("0.07"));
+          System.out.println(tax);
+          System.out.println(tax.setScale(2, RoundingMode.HALF_UP));
+          System.out.println(new BigDecimal("10").divide(new BigDecimal("3"), 2, RoundingMode.HALF_UP));
+      }
+  }
+eval: What is the value?
+  new BigDecimal("2.50").add(new BigDecimal("1.5")).toString() | "4" | "4.0" | "4.000"
+  new BigDecimal("2.0").equals(new BigDecimal("2.00")) | true | 0 | 2
+  new BigDecimal("2.0").compareTo(new BigDecimal("2.00")) | 1 | true | -1
+  new BigDecimal("2.345").setScale(2, RoundingMode.HALF_UP).toString() | "2.34" | "2.345" | "2.4"
+  new BigDecimal("7").multiply(new BigDecimal("0.50")).toString() | "3.5" | "3" | "350"
+match: How does it round 2.5 and 3.5 to whole numbers?
+  `HALF_UP` = 3 and 4
+  `HALF_DOWN` = 2 and 3
+  `HALF_EVEN` = 2 and 4
+  `UP` = always away from zero, also for 2.1
+spot: What is wrong with amounts of money?
+  * `new BigDecimal(0.1)` :: It takes over the inexact double. Write new BigDecimal("0.1").
+  `new BigDecimal("0.1")`
+  * `new BigDecimal("1").divide(new BigDecimal("3"))` :: The result never ends, so it is an exception. Say places and rounding.
+  * `a.equals(b)` for “the same amount” :: 2.0 and 2.00 count as different. Use compareTo.
+py: Write `static List<BigDecimal> split(BigDecimal amount, int n)`. It divides an amount with two digits after the point among `n` people, so that the sum is exact. The first ones get one cent more.
+  import java.math.*;
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(split(new BigDecimal("10.00"), 3));
+      }
+  }
+  ---
+  import java.math.*;
+  import java.util.*;
+
+  public class Main {
+      static List<BigDecimal> split(BigDecimal amount, int n) {
+          long cents = amount.movePointRight(2).longValue();
+          List<BigDecimal> parts = new ArrayList<>();
+          for (int i = 0; i < n; i++) {
+              parts.add(BigDecimal.valueOf(cents / n + (i < cents % n ? 1 : 0), 2));
+          }
+          return parts;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(split(new BigDecimal("10.00"), 3));
+      }
+  }
+  ---
+  split(new BigDecimal("10.00"), 3).toString().equals("[3.34, 3.33, 3.33]") :: The first one pays one cent more
+  split(new BigDecimal("10.00"), 4).toString().equals("[2.50, 2.50, 2.50, 2.50]") :: Without a remainder
+  split(new BigDecimal("100.01"), 7).stream().reduce(BigDecimal.ZERO, BigDecimal::add).compareTo(new BigDecimal("100.01")) == 0 :: The sum is exact
+sort: `double` or `BigDecimal`?
+  `double`: the length of a path ; the average temperature
+  `BigDecimal` or whole cents: an invoice ; the balance of an account
+? Why can `double` not represent 0.1 exactly? | It stores numbers in the binary system, where 0.1 never ends | It has room for only one or two digits after the decimal point | It rounds all numbers up to the next whole number | The decimal point takes up a place of its own in it | Just as 1/3 never ends in the decimal system.
+? You round each of 1,000 positions and add them up. Why does the sum differ from the rounded total? | Small differences through rounding add up | BigDecimal forgets some of the places after a while | Addition changes the order of numbers | 1,000 is too much for BigDecimal | So lay down, together with accounting, where rounding takes place.
+
+= Look back: types, text, files and time | Write an invoice program.
+> From a file with lines such as `2027-05-04;tea;3;2.50`, an invoice is to come: due in 14 days, with 7 percent tax.
+play: Add a line with the number of positions.
+  import java.io.IOException;
+  import java.math.*;
+  import java.nio.file.*;
+  import java.time.*;
+  import java.time.format.DateTimeFormatter;
+  import java.util.*;
+
+  public class Main {
+      record Position(LocalDate day, String item, int count, BigDecimal price) {
+          static Position parse(String line) {
+              String[] p = line.split(";");
+              return new Position(LocalDate.parse(p[0]), p[1], Integer.parseInt(p[2]), new BigDecimal(p[3]));
+          }
+
+          BigDecimal total() {
+              return price.multiply(BigDecimal.valueOf(count));
+          }
+      }
+
+      public static void main(String[] args) throws IOException {
+          Path file = Path.of("may.csv");
+          Files.write(file, List.of("2027-05-04;tea;3;2.50", "2027-05-10;cup;1;7.95"));
+          List<Position> all = Files.readAllLines(file).stream().map(Position::parse).toList();
+          BigDecimal net = all.stream().map(Position::total).reduce(BigDecimal.ZERO, BigDecimal::add);
+          BigDecimal tax = net.multiply(new BigDecimal("0.07")).setScale(2, RoundingMode.HALF_UP);
+          LocalDate last = all.stream().map(Position::day).max(Comparator.naturalOrder()).orElseThrow();
+          all.forEach(p -> System.out.printf("%s %-6s %3d %8.2f%n", p.day(), p.item(), p.count(), p.total()));
+          System.out.printf("Net %.2f, tax %.2f, total %.2f%n", net, tax, net.add(tax));
+          System.out.println("Due on " + last.plusDays(14).format(DateTimeFormatter.ofPattern("MMMM d, yyyy")));
+      }
+  }
+match: Which tool from this category is it?
+  `record Position` = data with a fixed form
+  `split(";")` = text
+  `Files.readAllLines` = files
+  `plusDays(14)` = dates
+  `setScale(2, HALF_UP)` = exact amounts
+py: Write `static List<String> problems(List<String> lines)`. It checks each line `date;item;count;price`, and returns for wrong ones `line N: REASON`, with the reasons `4 fields needed`, `date`, `count` or `price` (the first one that applies; counts are whole numbers from 1, and prices have the form `2.50`).
+  import java.time.*;
+  import java.time.format.DateTimeParseException;
+  import java.util.*;
+
+  public class Main {
+
+      public static void main(String[] args) {
+          System.out.println(problems(List.of("2027-05-04;tea;3;2.50", "2027-02-30;tea;3;2.50", "x")));
+      }
+  }
+  ---
+  import java.time.*;
+  import java.time.format.DateTimeParseException;
+  import java.util.*;
+
+  public class Main {
+      static Optional<String> problem(String line) {
+          String[] p = line.split(";", -1);
+          if (p.length != 4) {
+              return Optional.of("4 fields needed");
+          }
+          try {
+              LocalDate.parse(p[0]);
+          } catch (DateTimeParseException e) {
+              return Optional.of("date");
+          }
+          if (!p[2].matches("[1-9]\\d{0,6}")) {
+              return Optional.of("count");
+          }
+          return p[3].matches("\\d+\\.\\d\\d") ? Optional.empty() : Optional.of("price");
+      }
+
+      static List<String> problems(List<String> lines) {
+          List<String> result = new ArrayList<>();
+          for (int i = 0; i < lines.size(); i++) {
+              int n = i + 1;
+              problem(lines.get(i)).ifPresent(r -> result.add("line " + n + ": " + r));
+          }
+          return result;
+      }
+
+      public static void main(String[] args) {
+          System.out.println(problems(List.of("2027-05-04;tea;3;2.50", "2027-02-30;tea;3;2.50", "x")));
+      }
+  }
+  ---
+  problems(List.of("2027-05-04;tea;3;2.50", "2027-02-30;tea;3;2.50", "x")).equals(List.of("line 2: date", "line 3: 4 fields needed")) :: A day that does not exist, and too few fields
+  problems(List.of("2027-05-04;tea;0;2.50", "2027-05-04;tea;2;2.5")).equals(List.of("line 1: count", "line 2: price")) :: Count and price
+  problems(List.of()).isEmpty() :: No lines, no problems
+spot: What would you ask the accounting department?
+  * “Is the tax rounded for each position, or only at the end?” :: The results can differ by cents.
+  “Which variable names do you like?”
+  * “Does the time for payment begin with the last delivery or with the invoice?” :: That is a rule of the business, and not of the program.
+  * “What should happen with wrong lines?” :: Stop, or leave out and report?
+sort: Sealed type, exception, or Optional?
+  Exception: the file cannot be read
+  Optional: perhaps there is a problem in this line
+  Sealed type: payment by card, in cash or by transfer, each with data of its own
+? Why does `reduce` begin with `BigDecimal.ZERO`? | The sum of no positions is 0 | BigDecimal cannot be negative | The first position is left out | It is the only constant of BigDecimal | And without a start value, an Optional would come out.
+? What would you check before sending the first real invoice? | The results against some that were calculated by hand | Whether the file has a short and beautiful name | Whether the program runs in under one single millisecond | The number of the lines in the source code | Best of all, turn these examples into tests.
